@@ -1,17 +1,17 @@
 package defpackage;
-public final class aje implements fz7 {
-    public static final aje a = new Object();
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class aje {
+    public static final Charset a;
+    public static final byte[] b;
 
     static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

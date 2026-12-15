@@ -1,15 +1,8 @@
 package defpackage;
 public final class eoc {
-    public final byte a;
-    public final byte b;
-
-    public eoc(int i) {
-        this.a = (byte) (i & 224);
-        this.b = (byte) (i & 31);
-    }
-
-    public eoc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+    public final float[] a = new float[20];
+    public final long[] b = new long[20];
+    public float c = 0.0f;
+    public int d = 0;
+    public int e = 0;
 }

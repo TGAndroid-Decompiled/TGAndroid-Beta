@@ -1,32 +1,17 @@
 package defpackage;
+public final class m6f implements gz7 {
+    public static final m6f a = new Object();
 
-import android.os.Build;
-import java.lang.reflect.Field;
-public abstract class m6f {
-    public static Boolean a;
-    public static int b;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+    }
 
-    public static boolean a() {
-        Boolean bool;
-        int intValue;
-        Boolean bool2 = a;
-        if (bool2 != null) {
-            return bool2.booleanValue();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        try {
-            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
-            declaredField.setAccessible(true);
-            intValue = ((Integer) declaredField.get(null)).intValue();
-        } catch (Exception unused) {
-            bool = Boolean.FALSE;
-            a = bool;
-        }
-        if (intValue < 100000) {
-            return false;
-        }
-        b = intValue - 90000;
-        bool = Boolean.TRUE;
-        a = bool;
-        return bool.booleanValue();
+        throw new ClassCastException();
     }
 }

@@ -1,119 +1,68 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 public final class fu9 {
-    public final TL_iv.RichText a;
-    public final IdentityHashMap b;
+    public final du9 a;
+    public final ArrayList b;
     public final int c;
     public final int d;
+    public final gu9 e;
+    public int f;
+    public int g;
+    public gu9 h;
 
-    public fu9(TL_iv.RichText richText, IdentityHashMap identityHashMap, int i, int i2) {
-        this.a = richText;
-        this.b = identityHashMap;
+    public fu9(du9 du9Var, ArrayList arrayList, int i, int i2, gu9 gu9Var, int i3, int i4, gu9 gu9Var2) {
+        this.a = du9Var;
+        this.b = arrayList;
         this.c = i;
         this.d = i2;
+        this.e = gu9Var;
+        this.f = i3;
+        this.g = i4;
+        this.h = gu9Var2;
     }
 
-    public static fu9 a(cu9 cu9Var, ir irVar) {
-        IdentityHashMap identityHashMap = new IdentityHashMap();
-        ws9 ws9Var = (ws9) irVar.c;
-        SpannableStringBuilder o = cu9Var.o(ws9Var.a, ws9Var.b, identityHashMap);
-        Spanned spanned = (Spanned) irVar.d;
-        int spanEnd = spanned.getSpanEnd(ws9Var);
-        int i = irVar.b;
-        int i2 = spanEnd - i;
-        if (o.length() == i2 && TextUtils.regionMatches(o, 0, spanned, i, i2)) {
-            return new fu9(ws9Var.a, identityHashMap, o.length(), ws9Var.b);
-        }
-        bg4.d("RichQuote: laid out text doesn't match the formatted one");
-        return null;
-    }
-
-    public final TL_iv.RichText b(int i, int i2) {
-        int max = Math.max(0, i);
-        int i3 = this.c;
-        int min = Math.min(i3, i2);
-        if (max >= min) {
-            return null;
-        }
-        TL_iv.RichText richText = this.a;
-        if (max == 0 && min == i3) {
-            return richText;
-        }
-        return c(richText, max, min);
-    }
-
-    public final TL_iv.RichText c(TL_iv.RichText richText, int i, int i2) {
-        int[] iArr;
+    public final TL_iv.RichText a(int i) {
+        int i2;
         int i3;
-        int i4;
-        if (richText != null && (iArr = (int[]) this.b.get(richText)) != null && (i3 = iArr[0]) != (i4 = iArr[1]) && i4 > i && i3 < i2) {
-            if (i > i3 || i4 > i2) {
-                if (richText instanceof TL_iv.textPlain) {
-                    String str = ((TL_iv.textPlain) richText).text;
-                    if (str != null && str.length() == i4 - i3) {
-                        int max = Math.max(i, i3) - i3;
-                        int min = Math.min(i2, i4) - i3;
-                        if (max > 0 && max < str.length() && Character.isLowSurrogate(str.charAt(max))) {
-                            max--;
-                        }
-                        if (min > 0 && min < str.length() && Character.isLowSurrogate(str.charAt(min))) {
-                            min++;
-                        }
-                        TL_iv.textPlain textplain = new TL_iv.textPlain();
-                        textplain.text = str.substring(max, min);
-                        return textplain;
-                    }
-                } else if (richText instanceof TL_iv.textConcat) {
-                    ArrayList<TL_iv.RichText> arrayList = new ArrayList<>();
-                    ArrayList<TL_iv.RichText> arrayList2 = richText.texts;
-                    int size = arrayList2.size();
-                    int i5 = 0;
-                    while (i5 < size) {
-                        TL_iv.RichText richText2 = arrayList2.get(i5);
-                        i5++;
-                        TL_iv.RichText c = c(richText2, i, i2);
-                        if (c != null) {
-                            arrayList.add(c);
-                        }
-                    }
-                    if (!arrayList.isEmpty()) {
-                        if (arrayList.size() == 1) {
-                            return arrayList.get(0);
-                        }
-                        TL_iv.textConcat textconcat = new TL_iv.textConcat();
-                        textconcat.texts = arrayList;
-                        return textconcat;
-                    }
-                } else {
-                    if (!(richText instanceof TL_iv.textMath) && !(richText instanceof TL_iv.textCustomEmoji) && !(richText instanceof TL_iv.textDate) && !(richText instanceof TL_iv.textDiff) && !(richText instanceof TL_iv.textButton)) {
-                        TL_iv.RichText richText3 = richText.text;
-                        if (richText3 != null) {
-                            TL_iv.RichText c2 = c(richText3, i, i2);
-                            if (c2 != null) {
-                                try {
-                                    richText = (TL_iv.RichText) TLObject.deepCopy(richText, new id8((byte) 26));
-                                } catch (Exception e) {
-                                    bg4.g(e, true);
-                                    richText = null;
-                                }
-                                if (richText != null) {
-                                    richText.text = c2;
-                                }
-                            }
-                        }
-                    }
-                    return richText;
-                }
-            }
-            return richText;
+        if (i == this.c) {
+            i2 = this.d;
+        } else {
+            i2 = 0;
         }
-        return null;
+        if (i == this.f) {
+            i3 = this.g;
+        } else {
+            i3 = Integer.MAX_VALUE;
+        }
+        if (i2 == 0 && i3 == Integer.MAX_VALUE) {
+            return (TL_iv.RichText) this.b.get(i);
+        }
+        return b(i).b(i2, i3);
+    }
+
+    public final gu9 b(int i) {
+        if (i == this.c) {
+            return this.e;
+        }
+        int i2 = this.f;
+        ArrayList arrayList = this.b;
+        du9 du9Var = this.a;
+        if (i == i2) {
+            gu9 gu9Var = this.h;
+            if (gu9Var == null) {
+                TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
+                IdentityHashMap identityHashMap = new IdentityHashMap();
+                gu9 gu9Var2 = new gu9(richText, identityHashMap, du9Var.o(richText, 0, identityHashMap).length(), 0);
+                this.h = gu9Var2;
+                return gu9Var2;
+            }
+            return gu9Var;
+        }
+        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
+        IdentityHashMap identityHashMap2 = new IdentityHashMap();
+        return new gu9(richText2, identityHashMap2, du9Var.o(richText2, 0, identityHashMap2).length(), 0);
     }
 }

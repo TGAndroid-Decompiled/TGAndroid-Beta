@@ -1,32 +1,19 @@
 package defpackage;
+public final class xld extends and {
+    public final transient Object[] e;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-public final class xld implements SuccessContinuation, exe, OnFailureListener {
-    public static final xld a = new Object();
-
-    @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public xld(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xld.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = sy9.h;
-        if (bundle != null && bundle.containsKey("google.messenger")) {
-            return Tasks.forResult(null);
-        }
-        return Tasks.forResult(bundle);
+    public final int size() {
+        return 1;
     }
 }

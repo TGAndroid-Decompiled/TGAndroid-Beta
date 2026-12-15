@@ -1,17 +1,29 @@
 package defpackage;
-public final class gvd implements fz7 {
-    public static final gvd a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class gvd extends jsd {
+    public final kvd h;
+
+    public gvd(kvd kvdVar) {
+        super((byte) 1);
+        this.h = kvdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        kvd kvdVar = this.h;
+        olf.a(i, kvdVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = kvdVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

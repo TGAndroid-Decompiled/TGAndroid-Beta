@@ -1,17 +1,18 @@
 package defpackage;
-public final class a6e implements fz7 {
-    public static final a6e a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcelable;
+public abstract class a6e {
+    public static Object a(Bundle bundle) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            return t4.h(bundle);
         }
-        throw new ClassCastException();
+        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
+        if (Intent.class.isInstance(parcelable)) {
+            return parcelable;
+        }
+        return null;
     }
 }

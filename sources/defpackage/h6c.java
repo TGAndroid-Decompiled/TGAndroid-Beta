@@ -1,29 +1,42 @@
 package defpackage;
-public enum h6c extends a7c {
+public enum h6c extends c7c {
     public h6c() {
-        super("AfterDoctypeName", 53);
+        super("BeforeDoctypeName", 51);
     }
 
     @Override
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        boolean j = ul1Var.j();
-        v4c v4cVar = a7c.a;
-        if (j) {
-            k4cVar.l(this);
-            k4cVar.j();
-            k4cVar.c = v4cVar;
-        } else if (ul1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            ul1Var.a();
-        } else if (ul1Var.m('>')) {
-            k4cVar.j();
-            k4cVar.a(v4cVar);
-        } else if (ul1Var.l("PUBLIC")) {
-            k4cVar.c = a7c.s0;
-        } else if (ul1Var.l("SYSTEM")) {
-            k4cVar.c = a7c.y0;
-        } else {
-            k4cVar.m(this);
-            k4cVar.a(a7c.D0);
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        c4c c4cVar = m4cVar.m;
+        boolean o = ul1Var.o();
+        i6c i6cVar = c7c.q0;
+        if (o) {
+            c4cVar.s();
+            m4cVar.c = i6cVar;
+            return;
         }
+        char d = ul1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != 65535) {
+                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                        c4cVar.s();
+                        c4cVar.e.append(d);
+                        m4cVar.c = i6cVar;
+                        return;
+                    }
+                    return;
+                }
+                m4cVar.l(this);
+                c4cVar.s();
+                m4cVar.j();
+                m4cVar.c = c7c.a;
+                return;
+            }
+            return;
+        }
+        m4cVar.m(this);
+        c4cVar.s();
+        c4cVar.e.append((char) 65533);
+        m4cVar.c = i6cVar;
     }
 }

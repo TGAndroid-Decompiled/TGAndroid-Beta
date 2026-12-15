@@ -1,17 +1,19 @@
 package defpackage;
-public final class sue implements fz7 {
-    public static final sue a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
+public abstract class sue {
+    public static long a(double d) {
+        m7f.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        if (exponent == -1023) {
+            return doubleToRawLongBits << 1;
+        }
+        return doubleToRawLongBits | 4503599627370496L;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static boolean b(double d) {
+        if (Math.getExponent(d) <= 1023) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

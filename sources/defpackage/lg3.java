@@ -4,39 +4,39 @@ import android.view.Surface;
 import java.util.ArrayDeque;
 import java.util.List;
 import java.util.concurrent.Executor;
-public final class lg3 implements pqc {
-    public final dpc a;
-    public final epc b;
-    public final jpc c;
+public final class lg3 implements rqc {
+    public final fpc a;
+    public final gpc b;
+    public final lpc c;
     public final ArrayDeque d;
-    public final wn4 e;
+    public final xn4 e;
     public Surface f;
-    public hs4 g;
+    public is4 g;
     public long h;
-    public nqc i;
+    public pqc i;
     public Executor j;
-    public bpc k;
+    public dpc k;
 
-    public lg3(dpc dpcVar, epc epcVar, wqb wqbVar) {
-        this.a = dpcVar;
-        this.b = epcVar;
-        dpcVar.k = wqbVar;
-        wn4 wn4Var = new wn4(new ow2(dpcVar, (byte) 20));
-        this.e = wn4Var;
-        this.c = new jpc(new vj2(this), dpcVar, epcVar, wn4Var);
+    public lg3(fpc fpcVar, gpc gpcVar, arb arbVar) {
+        this.a = fpcVar;
+        this.b = gpcVar;
+        fpcVar.k = arbVar;
+        xn4 xn4Var = new xn4(new ow2(fpcVar, (byte) 20));
+        this.e = xn4Var;
+        this.c = new lpc(new vj2(this), fpcVar, gpcVar, xn4Var);
         this.d = new ArrayDeque();
-        this.g = new hs4(new gs4());
+        this.g = new is4(new hs4());
         this.h = -9223372036854775807L;
-        this.i = nqc.C;
+        this.i = pqc.C;
         this.j = new tc((byte) 2);
         this.k = new Object();
     }
 
     @Override
     public final boolean a() {
-        jpc jpcVar = this.c;
-        long j = jpcVar.k;
-        if (j != -9223372036854775807L && jpcVar.j == j) {
+        lpc lpcVar = this.c;
+        long j = lpcVar.k;
+        if (j != -9223372036854775807L && lpcVar.j == j) {
             return true;
         }
         return false;
@@ -55,7 +55,7 @@ public final class lg3 implements pqc {
     }
 
     @Override
-    public final void d(Surface surface, iwa iwaVar) {
+    public final void d(Surface surface, jwa jwaVar) {
         this.f = surface;
         this.a.f(surface);
     }
@@ -63,16 +63,16 @@ public final class lg3 implements pqc {
     @Override
     public final void e() {
         this.b.b();
-        dpc dpcVar = this.a;
-        dpcVar.d = false;
-        dpcVar.h = -9223372036854775807L;
-        ipc ipcVar = dpcVar.b;
-        ipcVar.d = false;
-        fpc fpcVar = ipcVar.c;
-        if (fpcVar != null) {
-            fpcVar.b();
+        fpc fpcVar = this.a;
+        fpcVar.d = false;
+        fpcVar.h = -9223372036854775807L;
+        kpc kpcVar = fpcVar.b;
+        kpcVar.d = false;
+        hpc hpcVar = kpcVar.c;
+        if (hpcVar != null) {
+            hpcVar.b();
         }
-        ipcVar.a();
+        kpcVar.a();
     }
 
     @Override
@@ -82,44 +82,44 @@ public final class lg3 implements pqc {
     }
 
     @Override
-    public final void g(hs4 hs4Var, long j, int i, List list) {
+    public final void g(is4 is4Var, long j, int i, List list) {
         long j2;
         long j3;
-        k7f.p(list.isEmpty());
-        int i2 = hs4Var.A;
-        int i3 = hs4Var.B;
-        hs4 hs4Var2 = this.g;
-        int i4 = hs4Var2.A;
-        jpc jpcVar = this.c;
-        if (i2 != i4 || i3 != hs4Var2.B) {
-            ir irVar = jpcVar.d;
-            long j4 = jpcVar.i;
+        m7f.p(list.isEmpty());
+        int i2 = is4Var.A;
+        int i3 = is4Var.B;
+        is4 is4Var2 = this.g;
+        int i4 = is4Var2.A;
+        lpc lpcVar = this.c;
+        if (i2 != i4 || i3 != is4Var2.B) {
+            ir irVar = lpcVar.d;
+            long j4 = lpcVar.i;
             if (j4 == -9223372036854775807L) {
                 j2 = 0;
             } else {
                 j2 = j4 + 1;
             }
-            irVar.b(j2, new qqc(i2, i3));
+            irVar.b(j2, new sqc(i2, i3));
         }
-        float f = hs4Var.F;
+        float f = is4Var.F;
         if (f != this.g.F) {
-            wn4 wn4Var = this.e;
-            wn4Var.f = f;
-            wn4Var.a.c();
-            wn4Var.b.c();
-            wn4Var.c = false;
-            wn4Var.d = -9223372036854775807L;
-            wn4Var.e = 0;
-            wn4Var.c();
+            xn4 xn4Var = this.e;
+            xn4Var.f = f;
+            xn4Var.a.c();
+            xn4Var.b.c();
+            xn4Var.c = false;
+            xn4Var.d = -9223372036854775807L;
+            xn4Var.e = 0;
+            xn4Var.c();
         }
-        this.g = hs4Var;
+        this.g = is4Var;
         if (j != this.h) {
-            if (jpcVar.f.c == 0) {
-                jpcVar.b.e(i);
-                jpcVar.m = j;
+            if (lpcVar.f.c == 0) {
+                lpcVar.b.e(i);
+                lpcVar.m = j;
             } else {
-                ir irVar2 = jpcVar.e;
-                long j5 = jpcVar.i;
+                ir irVar2 = lpcVar.e;
+                long j5 = lpcVar.i;
                 if (j5 == -9223372036854775807L) {
                     j3 = -4611686018427387904L;
                 } else {
@@ -138,24 +138,24 @@ public final class lg3 implements pqc {
 
     @Override
     public final void i() {
-        jpc jpcVar = this.c;
-        long j = jpcVar.i;
+        lpc lpcVar = this.c;
+        long j = lpcVar.i;
         if (j == -9223372036854775807L) {
             j = Long.MIN_VALUE;
-            jpcVar.i = Long.MIN_VALUE;
-            jpcVar.j = Long.MIN_VALUE;
+            lpcVar.i = Long.MIN_VALUE;
+            lpcVar.j = Long.MIN_VALUE;
         }
-        jpcVar.k = j;
+        lpcVar.k = j;
     }
 
     @Override
     public final void j(int i) {
-        ipc ipcVar = this.a.b;
-        if (ipcVar.i == i) {
+        kpc kpcVar = this.a.b;
+        if (kpcVar.i == i) {
             return;
         }
-        ipcVar.i = i;
-        ipcVar.c(true);
+        kpcVar.i = i;
+        kpcVar.c(true);
     }
 
     @Override
@@ -165,45 +165,45 @@ public final class lg3 implements pqc {
     }
 
     @Override
-    public final boolean l(long j, qt6 qt6Var) {
-        this.d.add(qt6Var);
-        jpc jpcVar = this.c;
-        ix4 ix4Var = jpcVar.f;
-        int i = ix4Var.c;
-        long[] jArr = (long[]) ix4Var.e;
+    public final boolean l(long j, rt6 rt6Var) {
+        this.d.add(rt6Var);
+        lpc lpcVar = this.c;
+        jx4 jx4Var = lpcVar.f;
+        int i = jx4Var.c;
+        long[] jArr = (long[]) jx4Var.e;
         if (i == jArr.length) {
             int length = jArr.length << 1;
             if (length >= 0) {
                 ?? r5 = new long[length];
                 int length2 = jArr.length;
-                int i2 = ix4Var.a;
+                int i2 = jx4Var.a;
                 int i3 = length2 - i2;
                 System.arraycopy(jArr, i2, r5, 0, i3);
-                System.arraycopy((long[]) ix4Var.e, 0, r5, i3, i2);
-                ix4Var.a = 0;
-                int i4 = ix4Var.c;
-                ix4Var.b = i4 - 1;
-                ix4Var.e = r5;
-                ix4Var.d = length - 1;
+                System.arraycopy((long[]) jx4Var.e, 0, r5, i3, i2);
+                jx4Var.a = 0;
+                int i4 = jx4Var.c;
+                jx4Var.b = i4 - 1;
+                jx4Var.e = r5;
+                jx4Var.d = length - 1;
                 i = i4;
                 jArr = r5;
             } else {
-                prb.a();
+                trb.a();
                 return false;
             }
         }
-        int i5 = (ix4Var.b + 1) & ix4Var.d;
-        ix4Var.b = i5;
+        int i5 = (jx4Var.b + 1) & jx4Var.d;
+        jx4Var.b = i5;
         jArr[i5] = j;
-        ix4Var.c = i + 1;
-        jpcVar.i = j;
-        jpcVar.k = -9223372036854775807L;
+        jx4Var.c = i + 1;
+        lpcVar.i = j;
+        lpcVar.k = -9223372036854775807L;
         this.j.execute(new xf3(this, (byte) 1));
         return true;
     }
 
     @Override
-    public final boolean m(hs4 hs4Var) {
+    public final boolean m(is4 is4Var) {
         return true;
     }
 
@@ -212,49 +212,49 @@ public final class lg3 implements pqc {
         boolean z2;
         boolean z3 = false;
         if (z) {
-            dpc dpcVar = this.a;
-            dpcVar.b.b();
-            dpcVar.f = -9223372036854775807L;
-            dpcVar.e = Math.min(dpcVar.e, 1);
-            dpcVar.h = -9223372036854775807L;
-            dpcVar.m = false;
+            fpc fpcVar = this.a;
+            fpcVar.b.b();
+            fpcVar.f = -9223372036854775807L;
+            fpcVar.e = Math.min(fpcVar.e, 1);
+            fpcVar.h = -9223372036854775807L;
+            fpcVar.m = false;
         }
         this.b.b();
-        jpc jpcVar = this.c;
-        ir irVar = jpcVar.d;
-        ix4 ix4Var = jpcVar.f;
-        ix4Var.a = 0;
-        ix4Var.b = -1;
-        ix4Var.c = 0;
-        jpcVar.i = -9223372036854775807L;
-        jpcVar.j = -9223372036854775807L;
-        jpcVar.k = -9223372036854775807L;
-        ir irVar2 = jpcVar.e;
+        lpc lpcVar = this.c;
+        ir irVar = lpcVar.d;
+        jx4 jx4Var = lpcVar.f;
+        jx4Var.a = 0;
+        jx4Var.b = -1;
+        jx4Var.c = 0;
+        lpcVar.i = -9223372036854775807L;
+        lpcVar.j = -9223372036854775807L;
+        lpcVar.k = -9223372036854775807L;
+        ir irVar2 = lpcVar.e;
         if (irVar2.s() > 0) {
             if (irVar2.s() > 0) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            k7f.f(z2);
+            m7f.f(z2);
             while (irVar2.s() > 1) {
                 irVar2.l();
             }
             Object l = irVar2.l();
             l.getClass();
-            jpcVar.m = ((Long) l).longValue();
+            lpcVar.m = ((Long) l).longValue();
         }
         if (irVar.s() > 0) {
             if (irVar.s() > 0) {
                 z3 = true;
             }
-            k7f.f(z3);
+            m7f.f(z3);
             while (irVar.s() > 1) {
                 irVar.l();
             }
             Object l2 = irVar.l();
             l2.getClass();
-            irVar.b(0L, (qqc) l2);
+            irVar.b(0L, (sqc) l2);
         }
         this.d.clear();
     }
@@ -268,8 +268,8 @@ public final class lg3 implements pqc {
     public final void p(long j, long j2) {
         try {
             this.c.a(j, j2);
-        } catch (c94 e) {
-            throw new oqc(e, this.g);
+        } catch (d94 e) {
+            throw new qqc(e, this.g);
         }
     }
 
@@ -284,8 +284,8 @@ public final class lg3 implements pqc {
     }
 
     @Override
-    public final void s(bpc bpcVar) {
-        this.k = bpcVar;
+    public final void s(dpc dpcVar) {
+        this.k = dpcVar;
     }
 
     @Override
@@ -296,7 +296,7 @@ public final class lg3 implements pqc {
     @Override
     public final void u(pd3 pd3Var) {
         this.i = pd3Var;
-        this.j = lr3.a;
+        this.j = mr3.a;
     }
 
     @Override
@@ -306,9 +306,9 @@ public final class lg3 implements pqc {
 
     @Override
     public final void w() {
-        dpc dpcVar = this.a;
-        if (dpcVar.e == 0) {
-            dpcVar.e = 1;
+        fpc fpcVar = this.a;
+        if (fpcVar.e == 0) {
+            fpcVar.e = 1;
         }
     }
 

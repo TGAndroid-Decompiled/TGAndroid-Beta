@@ -1,38 +1,17 @@
 package defpackage;
+public final class ive implements gz7 {
+    public static final ive a = new Object();
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-public abstract class ive implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
     }
 
-    public static ive d(byte... bArr) {
-        bArr.getClass();
-        xve xveVar = new xve(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return sif.a(xveVar);
-        } finally {
-            try {
-                xveVar.close();
-            } catch (IOException unused) {
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final ive b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (ive) cls.cast(this);
-        }
-        throw new Exception(io4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        throw new ClassCastException();
     }
 }

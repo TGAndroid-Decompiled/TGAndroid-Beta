@@ -1,3 +1,12 @@
 package defpackage;
-public final class y1a extends b2 {
+public interface y1a {
+    int a();
+
+    void b();
+
+    boolean j();
+
+    int o(long j);
+
+    int t(rq4 rq4Var, nc3 nc3Var, int i);
 }

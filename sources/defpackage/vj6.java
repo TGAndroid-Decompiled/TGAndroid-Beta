@@ -1,29 +1,40 @@
 package defpackage;
-public final class vj6 implements Runnable {
-    public final byte a;
-    public final bk6 b;
-    public final Integer c;
 
-    public vj6(bk6 bk6Var, Integer num, byte b) {
+import android.location.Location;
+import org.telegram.messenger.Utilities;
+public final class vj6 implements fw2 {
+    public final byte a;
+    public final ck6 b;
+
+    public vj6(ck6 ck6Var, byte b) {
         this.a = b;
-        this.b = bk6Var;
-        this.c = num;
+        this.b = ck6Var;
     }
 
     @Override
-    public final void run() {
+    public final void accept(Object obj) {
         byte b = this.a;
-        Integer num = this.c;
-        bk6 bk6Var = this.b;
+        ck6 ck6Var = this.b;
         switch (b) {
             case 0:
-                if (!bk6Var.b.isEmpty()) {
-                    bm.f3(new vj6(bk6Var, num, (byte) 1));
-                    return;
-                }
+                ck6Var.m((Location) obj);
                 return;
             default:
-                bk6Var.getNotificationCenter().k(79, num);
+                Integer num = (Integer) obj;
+                ck6Var.getClass();
+                int intValue = num.intValue();
+                if (intValue != 0) {
+                    if (intValue != 1) {
+                        if (intValue == 2) {
+                            Utilities.d.b(new tj6(ck6Var, (byte) 3));
+                            return;
+                        }
+                        return;
+                    }
+                    Utilities.d.b(new wj6(ck6Var, num, (byte) 0));
+                    return;
+                }
+                Utilities.d.b(new elc((byte) 25, ck6Var, true));
                 return;
         }
     }

@@ -2,7 +2,7 @@ package defpackage;
 
 import java.io.Serializable;
 import java.util.Iterator;
-public final class na3 extends zpb implements sv4 {
+public final class na3 extends dqb implements tv4 {
     public Object a;
     public Serializable b;
     public Object c;
@@ -11,12 +11,12 @@ public final class na3 extends zpb implements sv4 {
     public int f;
     public byte h;
     public final jb3 n;
-    public final zha r;
+    public final aia r;
 
-    public na3(jb3 jb3Var, zha zhaVar, qz2 qz2Var) {
+    public na3(jb3 jb3Var, aia aiaVar, qz2 qz2Var) {
         super(1, qz2Var);
         this.n = jb3Var;
-        this.r = zhaVar;
+        this.r = aiaVar;
     }
 
     @Override
@@ -26,7 +26,7 @@ public final class na3 extends zpb implements sv4 {
 
     @Override
     public final Object invoke(Object obj) {
-        return ((na3) create((qz2) obj)).invokeSuspend(mjc.a);
+        return ((na3) create((qz2) obj)).invokeSuspend(ojc.a);
     }
 
     @Override

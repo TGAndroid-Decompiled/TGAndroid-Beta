@@ -1,46 +1,41 @@
 package defpackage;
+
+import java.util.Locale;
+import java.util.UUID;
 public final class fja {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final o93 e;
-    public final String f;
-    public final String g;
+    public final b2c a;
+    public final fnc b;
 
-    public fja(String str, String str2, int i, long j, o93 o93Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = o93Var;
-        this.f = str3;
-        this.g = str4;
+    public fja(b2c b2cVar, fnc fncVar) {
+        b2cVar.getClass();
+        fncVar.getClass();
+        this.a = b2cVar;
+        this.b = fncVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof fja) {
-                fja fjaVar = (fja) obj;
-                if (!dy5.a(this.a, fjaVar.a) || !dy5.a(this.b, fjaVar.b) || this.c != fjaVar.c || this.d != fjaVar.d || !this.e.equals(fjaVar.e) || !this.f.equals(fjaVar.f) || !dy5.a(this.g, fjaVar.g)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    public final yia a(yia yiaVar) {
+        String str;
+        int i;
+        String str2;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = qnb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        if (yiaVar != null && (str2 = yiaVar.b) != null) {
+            str = str2;
+        } else {
+            str = lowerCase;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.d;
-        return this.g.hashCode() + zu2.h((this.e.hashCode() + ((((zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
-    }
-
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+        if (yiaVar != null) {
+            i = yiaVar.c + 1;
+        } else {
+            i = 0;
+        }
+        int i2 = i;
+        this.a.getClass();
+        return new yia(lowerCase, str, i2, b2c.a().b);
     }
 }

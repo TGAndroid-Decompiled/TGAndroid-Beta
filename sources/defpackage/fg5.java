@@ -1,9 +1,14 @@
 package defpackage;
-public final class fg5 extends eh9 {
-    public final gg5 v;
 
-    public fg5(gg5 gg5Var) {
-        super(gg5Var);
-        this.v = gg5Var;
-    }
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.RectF;
+public final class fg5 {
+    public int a;
+    public int b;
+    public final RectF c = new RectF();
+    public final Path d = new Path();
+    public final RectF e = new RectF();
+    public final RectF f = new RectF();
+    public final PointF g = new PointF();
 }

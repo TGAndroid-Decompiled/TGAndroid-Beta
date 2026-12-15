@@ -67,7 +67,7 @@ public abstract class ur2 implements Iterator {
                         }
                         this.c = i;
                     } else {
-                        g95.p();
+                        h95.p();
                     }
                 } else {
                     vg.b();
@@ -86,7 +86,7 @@ public abstract class ur2 implements Iterator {
                         }
                         this.c = i;
                     } else {
-                        g95.p();
+                        h95.p();
                     }
                 } else {
                     vg.b();
@@ -105,7 +105,7 @@ public abstract class ur2 implements Iterator {
                         }
                         this.c = i;
                     } else {
-                        g95.p();
+                        h95.p();
                     }
                 } else {
                     vg.b();
@@ -126,7 +126,7 @@ public abstract class ur2 implements Iterator {
                     if (this.d >= 0) {
                         z = true;
                     }
-                    k7f.o("no calls to next() since the last call to remove()", z);
+                    m7f.o("no calls to next() since the last call to remove()", z);
                     this.b += 32;
                     int i = this.d;
                     Object obj = wr2.w;
@@ -155,7 +155,7 @@ public abstract class ur2 implements Iterator {
                         this.d = -1;
                         return;
                     }
-                    prb.b("no calls to next() since the last call to remove()");
+                    trb.b("no calls to next() since the last call to remove()");
                     return;
                 }
                 vg.b();
@@ -178,7 +178,7 @@ public abstract class ur2 implements Iterator {
                         this.d = -1;
                         return;
                     }
-                    prb.b("no calls to next() since the last call to remove()");
+                    trb.b("no calls to next() since the last call to remove()");
                     return;
                 }
                 vg.b();

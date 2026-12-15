@@ -1,14 +1,20 @@
 package defpackage;
-public final class awa extends zpb implements gw4 {
-    @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new zpb(2, qz2Var);
+public final class awa extends rz2 {
+    public kq7 a;
+    public boolean b;
+    public Object c;
+    public final cwa d;
+    public int e;
+
+    public awa(cwa cwaVar, qz2 qz2Var) {
+        super(qz2Var);
+        this.d = cwaVar;
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        mjc mjcVar = mjc.a;
-        ((awa) create((kq4) obj, (qz2) obj2)).invokeSuspend(mjcVar);
-        return mjcVar;
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(null, this);
     }
 }

@@ -16,7 +16,7 @@ public final class gq0 {
     public final Paint k;
     public final io l;
     public int m;
-    public final wv9 n;
+    public final xv9 n;
     public final nk2 o;
     public final tf1 p;
 
@@ -34,7 +34,7 @@ public final class gq0 {
         this.k = new Paint(1);
         io ioVar = new io(true, false, true);
         this.l = ioVar;
-        wv9 V = cyb.V(0, 9, 9);
+        xv9 V = eyb.V(0, 9, 9);
         this.n = V;
         nk2 nk2Var = new nk2(-1);
         this.o = nk2Var;

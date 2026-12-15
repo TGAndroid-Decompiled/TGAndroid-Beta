@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.UndoView;
-public final class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i45, aoa, gf9 {
+public final class tj3 implements tf9, uf9, pk4, vd, i45, wz7, j45, boa, hf9 {
     public final byte a;
     public final om3 b;
 
@@ -49,7 +49,7 @@ public final class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i45, aoa, gf9 {
 
     @Override
     public final int h() {
-        return this.b.getThemedColor(cyb.X5);
+        return this.b.getThemedColor(eyb.X5);
     }
 
     public final void i(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
@@ -91,7 +91,7 @@ public final class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i45, aoa, gf9 {
                         return;
                     }
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 9:
@@ -101,7 +101,7 @@ public final class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i45, aoa, gf9 {
                     om3Var.getParentActivity().startActivity(intent3);
                     return;
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                     return;
                 }
         }
@@ -113,14 +113,14 @@ public final class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i45, aoa, gf9 {
     }
 
     @Override
-    public final ndd r1(View view, ndd nddVar) {
+    public final pdd r1(View view, pdd pddVar) {
         UndoView[] undoViewArr;
         om3 om3Var = this.b;
-        om3Var.w.j(nddVar);
-        uw5 I0 = bm.I0(nddVar, false);
+        om3Var.w.j(pddVar);
+        vw5 I0 = bm.I0(pddVar, false);
         om3Var.l4 = I0.b;
         om3Var.m4 = I0.d;
-        int i = nddVar.a.f(8).d;
+        int i = pddVar.a.f(8).d;
         if (om3Var.n4 != i) {
             om3Var.n4 = i;
             om3Var.fragmentView.requestLayout();
@@ -139,9 +139,9 @@ public final class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i45, aoa, gf9 {
         }
         gl3 gl3Var = om3Var.H3;
         if (gl3Var != null) {
-            rrc.b(gl3Var, nddVar);
+            trc.b(gl3Var, pddVar);
         }
-        return ndd.b;
+        return pdd.b;
     }
 
     @Override

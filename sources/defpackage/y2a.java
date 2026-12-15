@@ -1,36 +1,41 @@
 package defpackage;
 
+import android.os.Bundle;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class y2a extends z2a {
-    public final TLRPC.Chat b;
+import org.telegram.ui.ProfileActivity;
+public final class y2a extends a3a {
+    public final TLRPC.User b;
 
-    public y2a(String str, TLRPC.Chat chat) {
+    public y2a(String str, TLRPC.User user) {
         super(str);
-        this.b = chat;
-    }
-
-    @Override
-    public final String a() {
-        return hi6.M0(2131754814, null);
+        this.b = user;
     }
 
     @Override
     public final String b() {
-        return this.b.title;
+        return tlc.r(this.b);
     }
 
     @Override
     public final void c(e eVar) {
-        eVar.presentFragment(gw1.da(-this.b.id));
+        TLRPC.User user = this.b;
+        if (user.id == glc.h(glc.t0).e()) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", user.id);
+            bundle.putBoolean("my_profile", true);
+            eVar.presentFragment(new ProfileActivity(bundle, null));
+            return;
+        }
+        eVar.presentFragment(ProfileActivity.b3(user.id));
     }
 
     @Override
     public final void d(ImageReceiver imageReceiver) {
-        ad0 ad0Var = new ad0((yxb) null);
-        TLRPC.Chat chat = this.b;
-        ad0Var.p(chat);
-        imageReceiver.U(chat, ad0Var, null);
+        ad0 ad0Var = new ad0((ayb) null);
+        TLRPC.User user = this.b;
+        ad0Var.q(user);
+        imageReceiver.U(user, ad0Var, null);
     }
 }

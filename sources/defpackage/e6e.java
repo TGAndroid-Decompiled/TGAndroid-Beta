@@ -1,33 +1,24 @@
 package defpackage;
-public final class e6e extends the {
-    private static final e6e zzb;
-    private int zzd;
-    private String zze = "";
 
-    static {
-        e6e e6eVar = new e6e();
-        zzb = e6eVar;
-        the.k(e6e.class, e6eVar);
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+public abstract class e6e {
+    public static void a(InputStream inputStream, ByteArrayOutputStream byteArrayOutputStream) {
+        inputStream.getClass();
+        byte[] bArr = new byte[8192];
+        int read = inputStream.read(bArr);
+        while (read >= 0) {
+            byteArrayOutputStream.write(bArr, 0, read);
+            read = inputStream.read(bArr);
+        }
     }
 
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new vfe(zzb);
-                }
-                return new e6e();
-            }
-            return new lqe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
-        }
-        return (byte) 1;
+    public static final byte[] b(InputStream inputStream) {
+        inputStream.getClass();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(8192, inputStream.available()));
+        a(inputStream, byteArrayOutputStream);
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        byteArray.getClass();
+        return byteArray;
     }
 }

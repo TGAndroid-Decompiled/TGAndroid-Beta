@@ -1,37 +1,29 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class u54 implements d03, Serializable {
-    public static final u54 a = new Object();
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class u54 extends FrameLayout {
+    public int a;
 
-    @Override
-    public final b03 get(c03 c03Var) {
-        c03Var.getClass();
-        return null;
-    }
-
-    public final int hashCode() {
-        return 0;
+    public u54(Context context) {
+        this(context, 8);
     }
 
     @Override
-    public final d03 minusKey(c03 c03Var) {
-        c03Var.getClass();
-        return this;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 
-    @Override
-    public final d03 plus(d03 d03Var) {
-        d03Var.getClass();
-        return d03Var;
+    public void setHeight(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
+        }
     }
 
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override
-    public final Object fold(Object obj, gw4 gw4Var) {
-        return obj;
+    public u54(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 }

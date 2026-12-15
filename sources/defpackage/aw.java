@@ -17,26 +17,26 @@ public final class aw implements View.OnScrollChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                fwb fwbVar = ((o) ((gp5) obj)).Q0;
-                if (fwbVar != null && fwbVar.w()) {
-                    fwbVar.v();
+                hwb hwbVar = ((o) ((hp5) obj)).Q0;
+                if (hwbVar != null && hwbVar.w()) {
+                    hwbVar.v();
                     return;
                 }
                 return;
             default:
-                ed4 ed4Var = (ed4) obj;
-                float f = ed4Var.d0;
+                fd4 fd4Var = (fd4) obj;
+                float f = fd4Var.d0;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < ed4Var.a0; i5++) {
-                            if (ed4Var.p(i5)) {
+                        for (int i5 = 0; i5 < fd4Var.a0; i5++) {
+                            if (fd4Var.p(i5)) {
                             }
                         }
                         return;
                     }
                     return;
                 }
-                ed4Var.requestLayout();
+                fd4Var.requestLayout();
                 return;
         }
     }

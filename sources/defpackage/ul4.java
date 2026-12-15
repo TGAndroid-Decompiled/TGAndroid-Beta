@@ -1,10 +1,11 @@
 package defpackage;
+public final class ul4 extends gn9 {
+    public final float c;
+    public final int d;
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class ul4 implements Comparator, Serializable {
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return Float.compare(((tl4) obj).c, ((tl4) obj2).c);
+    public ul4(float f, float f2, float f3, int i) {
+        super(f, f2);
+        this.c = f3;
+        this.d = i;
     }
 }

@@ -1,28 +1,16 @@
 package defpackage;
+public final class nqb {
+    public int a;
+    public float b;
+    public float c;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
-public final class nqb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Switch b;
-
-    public nqb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    public nqb(float f, float f2, int i) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                return;
-            default:
-                r1.e = null;
-                return;
-        }
+    public final Object clone() {
+        return new nqb(this.b, this.c, this.a);
     }
 }

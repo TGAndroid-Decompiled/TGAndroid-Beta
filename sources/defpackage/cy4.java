@@ -2,14 +2,17 @@ package defpackage;
 
 import java.util.AbstractList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.RandomAccess;
-public final class cy4 extends AbstractList implements RandomAccess {
-    public final kx4[] a;
-    public final pd3 b;
+public final class cy4 extends AbstractList implements List, RandomAccess {
+    public final Object[] a;
+    public final lx4[] b;
+    public final pd3 c;
 
-    public cy4(kx4[] kx4VarArr, pd3 pd3Var) {
-        this.a = kx4VarArr;
-        this.b = pd3Var;
+    public cy4(List list, lx4[] lx4VarArr, pd3 pd3Var) {
+        this.a = list.toArray();
+        this.b = lx4VarArr;
+        this.c = pd3Var;
     }
 
     @Override
@@ -22,32 +25,43 @@ public final class cy4 extends AbstractList implements RandomAccess {
 
     @Override
     public final Object get(int i) {
-        return this.b.B(this.a[i]);
+        Object[] objArr = this.a;
+        if (i < objArr.length) {
+            return objArr[i];
+        }
+        return this.c.B(this.b[i - objArr.length]);
     }
 
     @Override
     public final int indexOf(Object obj) {
-        kx4 kx4Var;
-        if (obj instanceof tu6) {
-            kx4Var = this.b.G((tu6) obj);
-        } else {
-            kx4Var = null;
-        }
-        if (kx4Var != null) {
-            v23 v23Var = kx4.k;
-            kx4[] kx4VarArr = this.a;
-            int binarySearch = Arrays.binarySearch(kx4VarArr, kx4Var, v23Var);
-            if (binarySearch >= 0 && kx4VarArr[binarySearch] == kx4Var) {
-                return binarySearch;
-            }
-            for (int i = 0; i < kx4VarArr.length; i++) {
-                if (kx4VarArr[i].a == kx4Var.a) {
+        int binarySearch;
+        int i = 0;
+        while (true) {
+            Object[] objArr = this.a;
+            if (i < objArr.length) {
+                if (objArr[i] == obj) {
                     return i;
                 }
+                i++;
+            } else if (obj instanceof uu6) {
+                lx4 G = this.c.G((uu6) obj);
+                lx4[] lx4VarArr = this.b;
+                if (G != null && (binarySearch = Arrays.binarySearch(lx4VarArr, G, lx4.k)) >= 0 && lx4VarArr[binarySearch] == G) {
+                    return objArr.length + binarySearch;
+                }
+                if (G != null) {
+                    for (int i2 = 0; i2 < lx4VarArr.length; i2++) {
+                        if (lx4VarArr[i2].a == G.a) {
+                            return objArr.length + i2;
+                        }
+                    }
+                    return -1;
+                }
+                return -1;
+            } else {
+                return -1;
             }
-            return -1;
         }
-        return -1;
     }
 
     @Override
@@ -57,6 +71,14 @@ public final class cy4 extends AbstractList implements RandomAccess {
 
     @Override
     public final int size() {
-        return this.a.length;
+        return this.a.length + this.b.length;
+    }
+
+    @Override
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
+        sb.append(this.a.length);
+        sb.append(" + ");
+        return qs9.k(sb, this.b.length, "]");
     }
 }

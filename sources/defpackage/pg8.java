@@ -1,37 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class pg8 extends mf0 {
-    public final Paint H;
-    public long I;
-    public Drawable J;
-    public Drawable K;
-    public final tg8 L;
-
-    public pg8(tg8 tg8Var, Context context) {
-        super(context);
-        this.L = tg8Var;
-        this.H = new Paint(1);
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pg8.onDraw(android.graphics.Canvas):void");
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class pg8 extends FrameLayout {
+    public ImageView a;
+    public ImageView b;
+    public TextView c;
+    public int d;
 
     @Override
     public final void onMeasure(int i, int i2) {
-        boolean z;
-        super.onMeasure(i, i2);
-        tg8 tg8Var = this.L;
-        tu6 tu6Var = tg8Var.K;
-        if (tu6Var != null && tu6Var.M) {
-            z = true;
+        int i3;
+        if (View.MeasureSpec.getMode(i) == 1073741824) {
+            i3 = View.MeasureSpec.getSize(i);
         } else {
-            z = false;
+            i3 = this.d;
         }
-        tg8Var.l(z);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+    }
+
+    public void setItemSize(int i) {
+        this.d = i;
+    }
+
+    public void setType(int i) {
+        TextView textView = this.c;
+        ImageView imageView = this.b;
+        ImageView imageView2 = this.a;
+        if (i == 0) {
+            imageView2.setImageResource(2131232540);
+            imageView.setImageResource(2131232541);
+            textView.setText(ii6.M0(2131752568, null));
+            imageView2.setLayoutParams(j3f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            imageView.setLayoutParams(j3f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            return;
+        }
+        imageView2.setImageResource(2131232542);
+        imageView.setImageResource(2131232543);
+        textView.setText(ii6.M0(2131750427, null));
+        imageView2.setLayoutParams(j3f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        imageView.setLayoutParams(j3f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
     }
 }

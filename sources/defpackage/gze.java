@@ -1,19 +1,17 @@
 package defpackage;
+public final class gze implements gz7 {
+    public static final gze a = new Object();
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public abstract class gze {
-    public abstract void b();
-
-    public abstract void c(Canvas canvas);
-
-    public boolean d() {
-        return false;
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
     }
 
-    public abstract void e(float f);
-
-    public void a(Rect rect, RectF rectF) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

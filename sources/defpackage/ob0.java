@@ -1,24 +1,24 @@
 package defpackage;
-public final class ob0 extends ur7 {
-    public final tr7 a;
-    public final sr7 b;
+public final class ob0 extends vr7 {
+    public final ur7 a;
+    public final tr7 b;
 
-    public ob0(tr7 tr7Var, sr7 sr7Var) {
-        this.a = tr7Var;
-        this.b = sr7Var;
+    public ob0(ur7 ur7Var, tr7 tr7Var) {
+        this.a = ur7Var;
+        this.b = tr7Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ur7) {
-            ur7 ur7Var = (ur7) obj;
-            tr7 tr7Var = this.a;
-            if (tr7Var != null ? tr7Var.equals(((ob0) ur7Var).a) : ((ob0) ur7Var).a == null) {
-                sr7 sr7Var = this.b;
-                ob0 ob0Var = (ob0) ur7Var;
-                if (sr7Var != null ? sr7Var.equals(ob0Var.b) : ob0Var.b == null) {
+        if (obj instanceof vr7) {
+            vr7 vr7Var = (vr7) obj;
+            ur7 ur7Var = this.a;
+            if (ur7Var != null ? ur7Var.equals(((ob0) vr7Var).a) : ((ob0) vr7Var).a == null) {
+                tr7 tr7Var = this.b;
+                ob0 ob0Var = (ob0) vr7Var;
+                if (tr7Var != null ? tr7Var.equals(ob0Var.b) : ob0Var.b == null) {
                     return true;
                 }
             }
@@ -29,16 +29,16 @@ public final class ob0 extends ur7 {
     public final int hashCode() {
         int hashCode;
         int i = 0;
-        tr7 tr7Var = this.a;
-        if (tr7Var == null) {
+        ur7 ur7Var = this.a;
+        if (ur7Var == null) {
             hashCode = 0;
         } else {
-            hashCode = tr7Var.hashCode();
+            hashCode = ur7Var.hashCode();
         }
         int i2 = (hashCode ^ 1000003) * 1000003;
-        sr7 sr7Var = this.b;
-        if (sr7Var != null) {
-            i = sr7Var.hashCode();
+        tr7 tr7Var = this.b;
+        if (tr7Var != null) {
+            i = tr7Var.hashCode();
         }
         return i2 ^ i;
     }

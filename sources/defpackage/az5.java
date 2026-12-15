@@ -1,32 +1,23 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class az5 extends ClickableSpan {
-    public final vy0[] a;
-    public final TLRPC.TL_chatInviteImporter b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class az5 extends vg9 {
+    public final ob6 a;
+    public final mz5 b;
 
-    public az5(vy0[] vy0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
-        this.a = vy0VarArr;
-        this.b = tL_chatInviteImporter;
+    public az5(mz5 mz5Var, ob6 ob6Var) {
+        this.b = mz5Var;
+        this.a = ob6Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(ProfileActivity.b3(this.b.user_id));
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        mz5 mz5Var = this.b;
+        mz5Var.D0();
+        if (mz5Var.H1 && !mz5Var.G1) {
+            if (mz5Var.I1 - this.a.M0() < 10) {
+                mz5Var.z0();
+            }
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

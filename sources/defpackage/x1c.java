@@ -1,39 +1,48 @@
 package defpackage;
-public final class x1c implements x1a {
-    public final x1a a;
+public final class x1c {
+    public static final w1c Companion = new Object();
+    public final long a;
     public final long b;
+    public final long c;
 
-    public x1c(x1a x1aVar, long j) {
-        this.a = x1aVar;
-        this.b = j;
-    }
-
-    @Override
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override
-    public final void b() {
-        this.a.b();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override
-    public final int t(qq4 qq4Var, nc3 nc3Var, int i) {
-        int t = this.a.t(qq4Var, nc3Var, i);
-        if (t == -4) {
-            nc3Var.e += this.b;
+    public x1c(int i, long j, long j2, long j3) {
+        if (1 == (i & 1)) {
+            this.a = j;
+            this.b = (i & 2) == 0 ? j * 1000 : j2;
+            if ((i & 4) == 0) {
+                this.c = j / 1000;
+                return;
+            } else {
+                this.c = j3;
+                return;
+            }
         }
-        return t;
+        h7f.a(i, 1, v1c.a.d());
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof x1c) && this.a == ((x1c) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public x1c(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

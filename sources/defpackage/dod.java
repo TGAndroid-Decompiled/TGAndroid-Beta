@@ -1,3 +1,6 @@
 package defpackage;
-public final class dod extends ued {
+public @interface dod {
+    int zza();
+
+    xnd zzb() default xnd.a;
 }

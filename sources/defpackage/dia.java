@@ -1,18 +1,19 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
 public final class dia implements View.OnClickListener {
-    public final TLRPC.TL_authorization a;
-    public final kia b;
+    public final lia a;
 
-    public dia(kia kiaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = kiaVar;
-        this.a = tL_authorization;
+    public dia(lia liaVar) {
+        this.a = liaVar;
     }
 
     @Override
     public final void onClick(View view) {
-        this.b.y0(this.a.country);
+        hb9 hb9Var = this.a.j1;
+        if (!hb9Var.b() && hb9Var.getAnimatedDrawable() != null) {
+            hb9Var.getAnimatedDrawable().I(40);
+            hb9Var.d();
+        }
     }
 }

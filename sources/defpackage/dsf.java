@@ -1,84 +1,14 @@
 package defpackage;
+public final class dsf {
+    public final Integer a;
+    public final Integer b;
+    public final Integer c;
+    public final Integer d;
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-public class dsf extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
-
-    public dsf(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
-    }
-
-    @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public void close() {
-        a3.i(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new usf(Executors.callable(runnable, obj));
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return (ne6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        String valueOf = String.valueOf(this.a);
-        return obj + "[" + valueOf + "]";
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return (ne6) super.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return (ne6) super.submit(callable);
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new usf(callable);
+    public dsf(aia aiaVar) {
+        this.a = (Integer) aiaVar.b;
+        this.b = (Integer) aiaVar.c;
+        this.c = (Integer) aiaVar.d;
+        this.d = (Integer) aiaVar.e;
     }
 }

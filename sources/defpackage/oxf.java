@@ -1,4 +1,32 @@
 package defpackage;
-public abstract class oxf extends ted implements bld {
-    public static final int b = 0;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class oxf extends c4 {
+    public static final Parcelable.Creator<oxf> CREATOR = new okd((byte) 7);
+    public final boolean a;
+
+    public oxf(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof oxf) || this.a != ((oxf) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        o9f.s(parcel, r);
+    }
 }

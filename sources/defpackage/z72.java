@@ -1,13 +1,13 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class z72 implements g62, vd, xl7 {
+public final class z72 implements g62, vd, yl7 {
     public final byte a;
-    public final xmc b;
+    public final zmc b;
 
-    public z72(xmc xmcVar, byte b) {
+    public z72(zmc zmcVar, byte b) {
         this.a = b;
-        this.b = xmcVar;
+        this.b = zmcVar;
     }
 
     @Override
@@ -17,22 +17,22 @@ public final class z72 implements g62, vd, xl7 {
 
     @Override
     public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new aq8(messageMedia));
+        this.b.a(new bq8(messageMedia));
     }
 
     @Override
     public final void o(de deVar, int i) {
         byte b = this.a;
-        xmc xmcVar = this.b;
+        zmc zmcVar = this.b;
         switch (b) {
             case 1:
-                if (xmcVar != null) {
-                    xmcVar.a(Boolean.FALSE);
+                if (zmcVar != null) {
+                    zmcVar.a(Boolean.FALSE);
                     return;
                 }
                 return;
             default:
-                xmcVar.a(deVar.h(i, true, true));
+                zmcVar.a(deVar.h(i, true, true));
                 return;
         }
     }

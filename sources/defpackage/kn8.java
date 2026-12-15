@@ -1,23 +1,58 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
 public final class kn8 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
-    public jn8[] f;
-    public jn8[] g;
-    public jn8[] h;
-    public jn8[] i;
-    public Bitmap j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public Bitmap o;
-    public int p;
-    public Bitmap q;
-    public String r;
+    public byte a;
+    public Object b;
+    public Object c;
+
+    public kn8() {
+        this.b = DesugarCollections.synchronizedMap(new mva(0));
+        this.a = (byte) 0;
+    }
+
+    public final void a(String str, s96 s96Var) {
+        Map map = (Map) this.b;
+        if (!map.containsKey(str)) {
+            map.put(str, s96Var);
+            if (this.a > 0) {
+                new bi9(Looper.getMainLooper(), (byte) 4).post(new b02(this, s96Var, str, (byte) 4));
+                return;
+            }
+            return;
+        }
+        hi6.j(e37.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+    }
+
+    public final void b(Bundle bundle) {
+        Bundle bundle2;
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            s96 s96Var = (s96) entry.getValue();
+            if (bundle != null) {
+                bundle2 = bundle.getBundle((String) entry.getKey());
+            } else {
+                bundle2 = null;
+            }
+            s96Var.onCreate(bundle2);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((s96) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
+        }
+    }
+
+    public kn8(int i) {
+        this.a = i;
+    }
 }

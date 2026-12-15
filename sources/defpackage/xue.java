@@ -1,50 +1,17 @@
 package defpackage;
+public final class xue implements gz7 {
+    public static final xue a = new Object();
 
-import java.util.Arrays;
-public final class xue extends ive {
-    public final String a;
-
-    public xue(String str) {
-        this.a = str;
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        ive iveVar = (ive) obj;
-        int zza = iveVar.zza();
-        int c = ive.c((byte) 96);
-        if (c != zza) {
-            return c - iveVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        String str = ((xue) iveVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() != length) {
-            return str2.length() - str.length();
-        }
-        return str2.compareTo(str);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || xue.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((xue) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(ive.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return o40.l(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override
-    public final int zza() {
-        return ive.c((byte) 96);
+        throw new ClassCastException();
     }
 }

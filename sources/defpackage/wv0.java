@@ -2,16 +2,16 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Wallet.c;
-public final class wv0 implements qmc {
+public final class wv0 implements smc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public wv0(b5d b5dVar, c cVar, TLRPC.User user, String str) {
+    public wv0(d5d d5dVar, c cVar, TLRPC.User user, String str) {
         this.a = (byte) 18;
-        this.b = b5dVar;
+        this.b = d5dVar;
         this.c = cVar;
         this.e = user;
         this.d = str;

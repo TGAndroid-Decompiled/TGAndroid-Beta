@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
-public final class lp0 implements xmc {
+public final class lp0 implements zmc {
     public final byte a;
     public final up0 b;
 

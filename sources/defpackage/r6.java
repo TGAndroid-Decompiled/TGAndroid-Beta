@@ -10,7 +10,7 @@ public final class r6 {
     public int e;
     public Drawable f;
     public int g;
-    public yxb h;
+    public ayb h;
     public float i;
     public Boolean j;
     public Boolean k;
@@ -63,7 +63,7 @@ public final class r6 {
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    ((xmc) obj).a(this.m);
+                    ((zmc) obj).a(this.m);
                 }
                 this.n = null;
             }

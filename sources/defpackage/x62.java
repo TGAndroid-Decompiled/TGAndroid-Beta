@@ -57,7 +57,7 @@ public final class x62 extends AnimatorListenerAdapter {
                 }
                 return;
             default:
-                qed qedVar = chatAttachAlertPhotoLayout.x0;
+                sed sedVar = chatAttachAlertPhotoLayout.x0;
                 chatAttachAlertPhotoLayout.G1.e();
                 chatAttachAlertPhotoLayout.N1 = false;
                 chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
@@ -77,9 +77,9 @@ public final class x62 extends AnimatorListenerAdapter {
                 if (kdVar != null) {
                     kdVar.setVisibility(8);
                 }
-                if (qedVar != null) {
-                    qedVar.setVisibility(8);
-                    qedVar.setTag(null);
+                if (sedVar != null) {
+                    sedVar.setVisibility(8);
+                    sedVar.setTag(null);
                 }
                 cv cvVar = chatAttachAlertPhotoLayout.K;
                 if (cvVar != null) {

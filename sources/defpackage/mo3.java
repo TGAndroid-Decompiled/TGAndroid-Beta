@@ -54,7 +54,7 @@ public final class mo3 {
                 } else {
                     str = strArr[i3] + "Vertex";
                 }
-                this.a[i3] = vte.a(context, j(context, str), j(context, strArr[i3] + "Fragment"));
+                this.a[i3] = xte.a(context, j(context, str), j(context, strArr[i3] + "Fragment"));
             }
             float[] a = a(context, "frames");
             this.m = a;
@@ -111,7 +111,7 @@ public final class mo3 {
             throw new IllegalStateException("Invalid Swift diamond camera data");
         } catch (Exception e) {
             b();
-            vu3.f("Cannot load Swift diamond", e);
+            wu3.f("Cannot load Swift diamond", e);
             throw null;
         }
     }
@@ -153,7 +153,7 @@ public final class mo3 {
 
     public static float i(float f) {
         float max = Math.max(0.0f, Math.min(1.0f, f));
-        return j4c.z(max, 2.0f, 3.0f, max * max);
+        return l4c.z(max, 2.0f, 3.0f, max * max);
     }
 
     public static String j(Context context, String str) {
@@ -207,7 +207,7 @@ public final class mo3 {
                 }
                 float[] fArr2 = this.m;
                 float f12 = fArr2[(i8 * 42) + i10];
-                fArr[i10] = io4.z(fArr2[((1 + i8) * 42) + i10], f12, f11, f12);
+                fArr[i10] = jo4.z(fArr2[((1 + i8) * 42) + i10], f12, f11, f12);
                 i10++;
             }
             float f13 = i;
@@ -258,11 +258,11 @@ public final class mo3 {
                     i4 = i16;
                     GLES20.glFramebufferTexture2D(i17, 36064, 3553, iArr3[i16], i4);
                     if (GLES20.glCheckFramebufferStatus(i17) != 36053) {
-                        prb.b("Incomplete diamond framebuffer");
+                        trb.b("Incomplete diamond framebuffer");
                         return;
                     }
                 } else {
-                    prb.b("Incomplete diamond framebuffer");
+                    trb.b("Incomplete diamond framebuffer");
                     return;
                 }
             }

@@ -49,7 +49,7 @@ public final class ql3 extends UndoView {
             }
             if (i2 >= 0) {
                 om3Var.f0[0].d.f();
-                bm.f3(new pl7(this, i2, (TLRPC.Dialog) om3Var.T1.remove(i2), (byte) 18));
+                bm.f3(new ql7(this, i2, (TLRPC.Dialog) om3Var.T1.remove(i2), (byte) 18));
             } else {
                 om3Var.V4(false, true);
             }

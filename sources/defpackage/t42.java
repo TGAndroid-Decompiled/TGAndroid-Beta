@@ -9,16 +9,16 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
-public final class t42 implements xmc {
+public final class t42 implements zmc {
     public final byte a;
     public final boolean b;
     public final int c;
     public final Object d;
     public final Object e;
 
-    public t42(pfb pfbVar, boolean z, int i, List list) {
+    public t42(qfb qfbVar, boolean z, int i, List list) {
         this.a = (byte) 2;
-        this.d = pfbVar;
+        this.d = qfbVar;
         this.b = z;
         this.c = i;
         this.e = list;
@@ -42,8 +42,8 @@ public final class t42 implements xmc {
             case 1:
                 TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj2;
                 Long l = (Long) obj;
-                ef8 ef8Var = ((ae8) obj3).a;
-                TLRPC.User user = ef8Var.E2.getAdapter().x0;
+                ff8 ff8Var = ((be8) obj3).a;
+                TLRPC.User user = ff8Var.E2.getAdapter().x0;
                 if (user != null) {
                     j = user.id;
                 } else {
@@ -53,102 +53,102 @@ public final class t42 implements xmc {
                 hashMap.put("id", botInlineResult.id);
                 hashMap.put("query_id", String.valueOf(botInlineResult.query_id));
                 hashMap.put("bot", String.valueOf(j));
-                TLRPC.User user2 = ef8Var.E2.getAdapter().x0;
+                TLRPC.User user2 = ff8Var.E2.getAdapter().x0;
                 if (user2 == null) {
                     str = "";
                 } else {
                     str = user2.username;
                 }
                 hashMap.put("bot_name", str);
-                e eVar = ef8Var.k0.f;
-                accountInstance = ef8Var.getAccountInstance();
+                e eVar = ff8Var.k0.f;
+                accountInstance = ff8Var.getAccountInstance();
                 long j2 = j;
-                qga.R(this.c, ef8Var.c1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, ef8Var.p1.a, eVar, this.b);
-                ef8Var.C1.setFieldText("");
+                rga.R(this.c, ff8Var.c1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, ff8Var.p1.a, eVar, this.b);
+                ff8Var.C1.setFieldText("");
                 if (l.longValue() > 0) {
                     z2 = false;
                 }
-                ef8Var.U(z2);
-                py6.d0(ef8Var.d2).w0(j2, false);
+                ff8Var.U(z2);
+                qy6.d0(ff8Var.d2).w0(j2, false);
                 return;
             case 2:
-                pfb pfbVar = (pfb) obj3;
+                qfb qfbVar = (qfb) obj3;
                 List list = (List) obj2;
                 Long l2 = (Long) obj;
-                rfb rfbVar = pfbVar.q;
-                TLObject c2 = lj7.s1(pfbVar.c).c2(pfbVar.D);
-                pfbVar.G = false;
+                sfb sfbVar = qfbVar.q;
+                TLObject c2 = mj7.s1(qfbVar.c).c2(qfbVar.D);
+                qfbVar.G = false;
                 if (c2 != null) {
-                    pfbVar.q(i, list, z);
+                    qfbVar.q(i, list, z);
                     return;
                 }
-                pfbVar.J = 0;
-                pfbVar.H = "";
-                bm.r(rfbVar);
-                bm.f3(rfbVar);
+                qfbVar.J = 0;
+                qfbVar.H = "";
+                bm.r(sfbVar);
+                bm.f3(sfbVar);
                 return;
             default:
-                final yic yicVar = (yic) obj2;
+                final ajc ajcVar = (ajc) obj2;
                 final u71 u71Var = new u71((boolean[]) obj3, i, (Runnable) obj, (byte) 7);
                 if (z) {
-                    zic zicVar = yicVar.i;
-                    if (yicVar.a) {
+                    bjc bjcVar = ajcVar.i;
+                    if (ajcVar.a) {
                         TL_account.confirmBotConnection confirmbotconnection = new TL_account.confirmBotConnection();
-                        confirmbotconnection.bot_id = lj7.s1(zicVar.a).o1(yicVar.c);
-                        ConnectionsManager.getInstance(zicVar.a).sendRequestTyped(confirmbotconnection, new bh7(yicVar, u71Var, (byte) 17));
+                        confirmbotconnection.bot_id = mj7.s1(bjcVar.a).o1(ajcVar.c);
+                        ConnectionsManager.getInstance(bjcVar.a).sendRequestTyped(confirmbotconnection, new ch7(ajcVar, u71Var, (byte) 17));
                         return;
                     }
                     TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
-                    changeauthorizationsettings.hash = yicVar.b;
+                    changeauthorizationsettings.hash = ajcVar.b;
                     changeauthorizationsettings.confirmed = true;
-                    ConnectionsManager.getInstance(zicVar.a).sendRequest(changeauthorizationsettings, new RequestDelegate() {
+                    ConnectionsManager.getInstance(bjcVar.a).sendRequest(changeauthorizationsettings, new RequestDelegate() {
                         @Override
                         public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                             switch (r3) {
                                 case 0:
-                                    yic yicVar2 = yicVar;
-                                    yicVar2.getClass();
-                                    bm.f3(new xic(yicVar2, tLObject, u71Var, tL_error));
+                                    ajc ajcVar2 = ajcVar;
+                                    ajcVar2.getClass();
+                                    bm.f3(new zic(ajcVar2, tLObject, u71Var, tL_error));
                                     return;
                                 case 1:
-                                    yic yicVar3 = yicVar;
-                                    yicVar3.getClass();
-                                    bm.f3(new xic(yicVar3, u71Var, tLObject, tL_error, (byte) 2));
+                                    ajc ajcVar3 = ajcVar;
+                                    ajcVar3.getClass();
+                                    bm.f3(new zic(ajcVar3, u71Var, tLObject, tL_error, (byte) 2));
                                     return;
                                 default:
-                                    yic yicVar4 = yicVar;
-                                    yicVar4.getClass();
-                                    bm.f3(new xic(yicVar4, u71Var, tLObject, tL_error, (byte) 0));
+                                    ajc ajcVar4 = ajcVar;
+                                    ajcVar4.getClass();
+                                    bm.f3(new zic(ajcVar4, u71Var, tLObject, tL_error, (byte) 0));
                                     return;
                             }
                         }
                     });
                     return;
                 }
-                zic zicVar2 = yicVar.i;
-                if (yicVar.a) {
+                bjc bjcVar2 = ajcVar.i;
+                if (ajcVar.a) {
                     TL_account.updateConnectedBot updateconnectedbot = new TL_account.updateConnectedBot();
                     updateconnectedbot.deleted = true;
-                    updateconnectedbot.bot = lj7.s1(zicVar2.a).o1(yicVar.c);
+                    updateconnectedbot.bot = mj7.s1(bjcVar2.a).o1(ajcVar.c);
                     updateconnectedbot.recipients = new TL_account.TL_inputBusinessBotRecipients();
-                    ConnectionsManager.getInstance(zicVar2.a).sendRequest(updateconnectedbot, new RequestDelegate() {
+                    ConnectionsManager.getInstance(bjcVar2.a).sendRequest(updateconnectedbot, new RequestDelegate() {
                         @Override
                         public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                             switch (r3) {
                                 case 0:
-                                    yic yicVar2 = yicVar;
-                                    yicVar2.getClass();
-                                    bm.f3(new xic(yicVar2, tLObject, u71Var, tL_error));
+                                    ajc ajcVar2 = ajcVar;
+                                    ajcVar2.getClass();
+                                    bm.f3(new zic(ajcVar2, tLObject, u71Var, tL_error));
                                     return;
                                 case 1:
-                                    yic yicVar3 = yicVar;
-                                    yicVar3.getClass();
-                                    bm.f3(new xic(yicVar3, u71Var, tLObject, tL_error, (byte) 2));
+                                    ajc ajcVar3 = ajcVar;
+                                    ajcVar3.getClass();
+                                    bm.f3(new zic(ajcVar3, u71Var, tLObject, tL_error, (byte) 2));
                                     return;
                                 default:
-                                    yic yicVar4 = yicVar;
-                                    yicVar4.getClass();
-                                    bm.f3(new xic(yicVar4, u71Var, tLObject, tL_error, (byte) 0));
+                                    ajc ajcVar4 = ajcVar;
+                                    ajcVar4.getClass();
+                                    bm.f3(new zic(ajcVar4, u71Var, tLObject, tL_error, (byte) 0));
                                     return;
                             }
                         }
@@ -156,25 +156,25 @@ public final class t42 implements xmc {
                     return;
                 }
                 TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-                resetauthorization.hash = yicVar.b;
-                ConnectionsManager.getInstance(zicVar2.a).sendRequest(resetauthorization, new RequestDelegate() {
+                resetauthorization.hash = ajcVar.b;
+                ConnectionsManager.getInstance(bjcVar2.a).sendRequest(resetauthorization, new RequestDelegate() {
                     @Override
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                         switch (r3) {
                             case 0:
-                                yic yicVar2 = yicVar;
-                                yicVar2.getClass();
-                                bm.f3(new xic(yicVar2, tLObject, u71Var, tL_error));
+                                ajc ajcVar2 = ajcVar;
+                                ajcVar2.getClass();
+                                bm.f3(new zic(ajcVar2, tLObject, u71Var, tL_error));
                                 return;
                             case 1:
-                                yic yicVar3 = yicVar;
-                                yicVar3.getClass();
-                                bm.f3(new xic(yicVar3, u71Var, tLObject, tL_error, (byte) 2));
+                                ajc ajcVar3 = ajcVar;
+                                ajcVar3.getClass();
+                                bm.f3(new zic(ajcVar3, u71Var, tLObject, tL_error, (byte) 2));
                                 return;
                             default:
-                                yic yicVar4 = yicVar;
-                                yicVar4.getClass();
-                                bm.f3(new xic(yicVar4, u71Var, tLObject, tL_error, (byte) 0));
+                                ajc ajcVar4 = ajcVar;
+                                ajcVar4.getClass();
+                                bm.f3(new zic(ajcVar4, u71Var, tLObject, tL_error, (byte) 0));
                                 return;
                         }
                     }
@@ -191,11 +191,11 @@ public final class t42 implements xmc {
         this.c = i;
     }
 
-    public t42(boolean[] zArr, int i, boolean z, yic yicVar) {
+    public t42(boolean[] zArr, int i, boolean z, ajc ajcVar) {
         this.a = (byte) 3;
         this.d = zArr;
         this.c = i;
         this.b = z;
-        this.e = yicVar;
+        this.e = ajcVar;
     }
 }

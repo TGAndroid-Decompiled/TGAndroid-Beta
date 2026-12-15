@@ -2,71 +2,84 @@ package defpackage;
 
 import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-public final class bx4 implements GestureDetector.OnGestureListener {
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+public final class bx4 implements Runnable {
     public final byte a;
-    public final gx4 b;
+    public final float b;
+    public final float c;
+    public final Object d;
 
-    public bx4(gx4 gx4Var, int i) {
-        this.b = gx4Var;
-        this.a = i;
+    public bx4(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        gx4 gx4Var = this.b;
-        ValueAnimator valueAnimator = gx4Var.d0;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            gx4Var.d0.cancel();
-            gx4Var.d0 = null;
+    public final void run() {
+        View view;
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                cx4 cx4Var = (cx4) obj;
+                hx4 hx4Var = cx4Var.b;
+                ValueAnimator valueAnimator = hx4Var.d0;
+                zw4 zw4Var = hx4Var.i0;
+                zw4 zw4Var2 = hx4Var.h0;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    hx4Var.d0.cancel();
+                    hx4Var.d0 = null;
+                }
+                AnimatorSet animatorSet = hx4Var.e0;
+                if (animatorSet != null) {
+                    animatorSet.removeAllListeners();
+                    hx4Var.e0.cancel();
+                    hx4Var.e0 = null;
+                }
+                if (Math.abs(hx4Var.b.d) > 10.0f) {
+                    hx4Var.l();
+                    return;
+                }
+                bm.r(hx4Var.f0);
+                hx4Var.e0 = new AnimatorSet();
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(hx4Var.b.d, f2);
+                ofFloat.addUpdateListener(zw4Var2);
+                ofFloat.setDuration(220L);
+                f73 f73Var = f73.h;
+                ofFloat.setInterpolator(f73Var);
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 0.0f);
+                ofFloat2.addUpdateListener(zw4Var2);
+                ofFloat2.setStartDelay(220L);
+                ofFloat2.setDuration(600L);
+                OvershootInterpolator overshootInterpolator = bm.H;
+                ofFloat2.setInterpolator(overshootInterpolator);
+                ValueAnimator ofFloat3 = ValueAnimator.ofFloat(hx4Var.b.i, f);
+                ofFloat3.addUpdateListener(zw4Var);
+                ofFloat3.setDuration(220L);
+                ofFloat3.setInterpolator(f73Var);
+                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(f, 0.0f);
+                ofFloat4.addUpdateListener(zw4Var);
+                ofFloat4.setStartDelay(220L);
+                ofFloat4.setDuration(600L);
+                ofFloat4.setInterpolator(overshootInterpolator);
+                hx4Var.e0.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4);
+                hx4Var.e0.addListener(new zi2(cx4Var, (byte) 29));
+                hx4Var.e0.start();
+                return;
+            default:
+                eg9 eg9Var = (eg9) ((u06) obj).b;
+                if (eg9Var.d1 != null && (view = eg9Var.M1) != null) {
+                    eg9Var.r1(view, f2, f, true);
+                    eg9Var.d1 = null;
+                    return;
+                }
+                return;
         }
-        AnimatorSet animatorSet = gx4Var.e0;
-        if (animatorSet != null) {
-            animatorSet.removeAllListeners();
-            gx4Var.e0.cancel();
-            gx4Var.e0 = null;
-        }
-        bm.r(gx4Var.f0);
-        gx4Var.a = true;
-        return true;
-    }
-
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        return false;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-        this.b.g();
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        ww4 ww4Var = this.b.b;
-        if (this.a == 4) {
-            ww4Var.d -= f * 0.5f;
-            ww4Var.i -= f2 * 0.05f;
-            return true;
-        }
-        ww4Var.d = (f * 0.5f) + ww4Var.d;
-        ww4Var.i = (f2 * 0.05f) + ww4Var.i;
-        return true;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
-        SecureRandom secureRandom = Utilities.b;
-        bm.g3(new ax4(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
-        return true;
-    }
-
-    @Override
-    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

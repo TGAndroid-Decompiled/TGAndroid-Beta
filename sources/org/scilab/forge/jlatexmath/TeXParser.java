@@ -258,7 +258,7 @@ public class TeXParser {
                 if (this.isPartial) {
                     return new ColorAtom(new RomanAtom(new TeXFormula("\\backslash ".concat(command)).root), (Color) null, Color.RED);
                 }
-                ao0.j(io4.x("Unknown symbol or command or predefined TeXFormula: '", command, "'"));
+                ao0.j(jo4.x("Unknown symbol or command or predefined TeXFormula: '", command, "'"));
                 return null;
             }
         } catch (FormulaNotFoundException unused2) {
@@ -372,7 +372,7 @@ public class TeXParser {
                 }
                 return new JavaFontRenderingAtom(this.parseString.substring(i4, i5 + 1), externalFont);
             } else if (this.isPartial) {
-                return new ColorAtom(new RomanAtom(new TeXFormula(io4.n(convertToRomanNumber, "\\text{(Unknown char ", ")}")).root), (Color) null, Color.RED);
+                return new ColorAtom(new RomanAtom(new TeXFormula(jo4.n(convertToRomanNumber, "\\text{(Unknown char ", ")}")).root), (Color) null, Color.RED);
             } else {
                 throw new ParseException("Unknown character : '" + Character.toString(convertToRomanNumber) + "' (or " + ((int) convertToRomanNumber) + ")");
             }

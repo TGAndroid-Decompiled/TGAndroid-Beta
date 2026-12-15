@@ -1,5 +1,5 @@
 package defpackage;
-public final class hl2 implements owa {
+public final class hl2 implements pwa {
     public final fl2 a;
     public final jl2 b;
 

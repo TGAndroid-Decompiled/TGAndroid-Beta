@@ -1,18 +1,12 @@
 package defpackage;
-
-import android.content.Context;
-import android.os.Handler;
 public final class rt6 {
-    public final Context a;
-    public boolean b;
-    public b53 c;
-    public short d;
-    public Handler e;
-    public l94 f;
-    public byte g;
+    public final ct6 a;
+    public final int b;
+    public final ut6 c;
 
-    public rt6(Context context) {
-        this.a = context;
-        this.c = new b53(context, (byte) 1);
+    public rt6(ut6 ut6Var, ct6 ct6Var, int i, long j) {
+        this.c = ut6Var;
+        this.a = ct6Var;
+        this.b = i;
     }
 }

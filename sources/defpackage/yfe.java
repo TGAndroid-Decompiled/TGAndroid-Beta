@@ -1,17 +1,37 @@
 package defpackage;
-public final class yfe implements fz7 {
-    public static final yfe a = new Object();
+
+import java.io.PrintStream;
+public abstract class yfe {
+    public static final uhf a;
 
     static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+        uhf sfeVar;
+        Integer num = null;
+        try {
+            try {
+                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+            } catch (Exception e) {
+                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
+                e.printStackTrace(System.err);
+            }
+            if (num != null && num.intValue() >= 19) {
+                sfeVar = new sfe((byte) 1);
+            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
+                sfeVar = new oge();
+            } else {
+                sfeVar = new sfe((byte) 0);
+            }
+        } catch (Throwable th) {
+            PrintStream printStream = System.err;
+            String name = sfe.class.getName();
+            StringBuilder sb = new StringBuilder(name.length() + 133);
+            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
+            sb.append(name);
+            sb.append("will be used. The error is: ");
+            printStream.println(sb.toString());
+            th.printStackTrace(System.err);
+            sfeVar = new sfe((byte) 0);
         }
-        throw new ClassCastException();
+        a = sfeVar;
     }
 }

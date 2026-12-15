@@ -1,17 +1,13 @@
 package defpackage;
-public final class pdf implements fz7 {
-    public static final pdf a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+public abstract class pdf {
+    public static byte a(long j) {
+        boolean z;
+        if ((j >> 8) == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        m7f.d(j, "out of range: %s", z);
+        return (byte) j;
     }
 }

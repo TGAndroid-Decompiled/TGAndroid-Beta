@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class gv6 {
+
+import android.support.v4.media.session.a;
+public final class gv6 extends a {
 }

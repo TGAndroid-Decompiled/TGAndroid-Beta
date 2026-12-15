@@ -1,17 +1,14 @@
 package defpackage;
-public final class o5f implements fz7 {
-    public static final o5f a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import java.math.RoundingMode;
+public abstract class o5f {
+    public static int a(long j, long j2) {
+        if (j > 0 && j2 > 0) {
+            long b0 = pmc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
+            if (b0 > 0 && b0 <= 2147483647L) {
+                return (int) b0;
+            }
         }
-        throw new ClassCastException();
+        return -2147483647;
     }
 }

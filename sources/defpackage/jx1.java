@@ -4,7 +4,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.c;
-public final class jx1 implements smc {
+public final class jx1 implements umc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -30,7 +30,7 @@ public final class jx1 implements smc {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
                 boolean[] zArr = (boolean[]) obj6;
-                wxc wxcVar = (wxc) obj5;
+                zxc zxcVar = (zxc) obj5;
                 String str = (String) obj4;
                 Boolean bool = (Boolean) obj;
                 Integer num = (Integer) obj2;
@@ -41,7 +41,7 @@ public final class jx1 implements smc {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     chatActivityEnterView.N0 = System.currentTimeMillis();
-                    wxcVar.run();
+                    zxcVar.run();
                     long K2 = chatActivityEnterView.K2(str, new kp1(chatActivityEnterView, bool, num, num2, (byte) 4));
                     if (num.intValue() == 0) {
                         z = true;
@@ -54,9 +54,9 @@ public final class jx1 implements smc {
                 return;
             case 1:
                 c cVar = (c) obj7;
-                xmc xmcVar = (xmc) obj6;
+                zmc zmcVar = (zmc) obj6;
                 byte[] bArr = (byte[]) obj5;
-                y85 y85Var = (y85) obj4;
+                z85 z85Var = (z85) obj4;
                 TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
@@ -67,28 +67,28 @@ public final class jx1 implements smc {
                         if (str2 == null) {
                             str2 = "NULL_ERROR";
                         }
-                        xmcVar.a(str2);
+                        zmcVar.a(str2);
                         return;
                     }
                     return;
                 }
                 cVar.D0(walletState);
-                new p95(i2, c.C(), cVar.y()).q(dlc.h(i2).e(), bArr, y85Var, xmcVar);
+                new q95(i2, c.C(), cVar.y()).q(glc.h(i2).e(), bArr, z85Var, zmcVar);
                 cVar.c0();
                 return;
             default:
-                b5d b5dVar = (b5d) obj7;
+                d5d d5dVar = (d5d) obj7;
                 c cVar2 = (c) obj6;
                 TLRPC.User user = (TLRPC.User) obj5;
                 String str3 = (String) obj4;
                 String str4 = (String) obj;
                 Boolean bool2 = (Boolean) obj2;
-                xmc xmcVar2 = (xmc) obj3;
-                if (!c.b(b5dVar.f, cVar2.y())) {
-                    xmcVar2.a("WALLET_CHANGED");
+                zmc zmcVar2 = (zmc) obj3;
+                if (!c.b(d5dVar.f, cVar2.y())) {
+                    zmcVar2.a("WALLET_CHANGED");
                     return;
                 } else {
-                    cVar2.r0(user, str3, 0L, str4, null, b5dVar.e, null, new to9(b5dVar, xmcVar2, (byte) 27), null);
+                    cVar2.r0(user, str3, 0L, str4, null, d5dVar.e, null, new uo9(d5dVar, zmcVar2, (byte) 27), null);
                     return;
                 }
         }

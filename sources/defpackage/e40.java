@@ -16,7 +16,7 @@ public final class e40 implements Runnable {
 
     @Override
     public final void run() {
-        rjc rjcVar;
+        tjc tjcVar;
         byte b = this.a;
         long j = this.c;
         long j2 = this.b;
@@ -69,35 +69,35 @@ public final class e40 implements Runnable {
                 ((zp3) obj).j(j2, Math.max(120L, j - j2));
                 return;
             case 4:
-                lj7 lj7Var = (lj7) obj;
-                to6 to6Var = lj7Var.L1;
-                HashMap hashMap = lj7Var.N1;
+                mj7 mj7Var = (mj7) obj;
+                uo6 uo6Var = mj7Var.L1;
+                HashMap hashMap = mj7Var.N1;
                 if (j2 != 0) {
                     String str = j + "_" + j2;
-                    dj7 dj7Var = (dj7) hashMap.get(str);
-                    if (dj7Var != null) {
-                        lj7Var.P(dj7Var);
-                        lj7Var.M1.remove(dj7Var);
+                    ej7 ej7Var = (ej7) hashMap.get(str);
+                    if (ej7Var != null) {
+                        mj7Var.P(ej7Var);
+                        mj7Var.M1.remove(ej7Var);
                         hashMap.remove(str);
                         return;
                     }
                     return;
                 }
-                dj7 dj7Var2 = (dj7) to6Var.f(j);
-                if (dj7Var2 != null) {
-                    lj7Var.P(dj7Var2);
-                    lj7Var.K1.remove(dj7Var2);
-                    to6Var.l(j);
+                ej7 ej7Var2 = (ej7) uo6Var.f(j);
+                if (ej7Var2 != null) {
+                    mj7Var.P(ej7Var2);
+                    mj7Var.K1.remove(ej7Var2);
+                    uo6Var.l(j);
                     return;
                 }
                 return;
             default:
-                j8d j8dVar = (j8d) obj;
-                j8dVar.h = j2;
-                j8dVar.n = j;
-                za zaVar = j8dVar.a;
-                if (zaVar != null && (rjcVar = zaVar.h3) != null && zaVar.H) {
-                    rjcVar.O(true);
+                m8d m8dVar = (m8d) obj;
+                m8dVar.h = j2;
+                m8dVar.n = j;
+                za zaVar = m8dVar.a;
+                if (zaVar != null && (tjcVar = zaVar.h3) != null && zaVar.H) {
+                    tjcVar.O(true);
                     return;
                 }
                 return;

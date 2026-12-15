@@ -1,51 +1,74 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import android.os.SystemClock;
+import android.util.Pair;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-public final class d24 implements qr5 {
-    public byb a;
-    public TLRPC.TL_theme b;
-    public TLRPC.TL_chatThemeUniqueGift c;
-    public int d;
-    public int e = -1;
-    public SparseIntArray f;
-    public String g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
+public final class d24 implements zmc {
+    public final byte a;
+    public final long b;
+    public final Object c;
 
-    public final long a() {
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            return tL_theme.id;
-        }
-        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-        if (tL_chatThemeUniqueGift != null) {
-            return tL_chatThemeUniqueGift.gift.gift_id;
-        }
-        return 0L;
+    public d24(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    public final TLRPC.ThemeSettings b(int i) {
-        ArrayList<TLRPC.ThemeSettings> arrayList;
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            arrayList = tL_theme.settings;
-        } else {
-            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-            if (tL_chatThemeUniqueGift != null) {
-                arrayList = tL_chatThemeUniqueGift.theme_settings;
-            }
-            return null;
+    @Override
+    public final void a(Object obj) {
+        long j;
+        byte b = this.a;
+        long j2 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ResultCallback resultCallback = (ResultCallback) obj2;
+                z5d z5dVar = (z5d) obj;
+                if (resultCallback != null) {
+                    resultCallback.onComplete(new Pair(Long.valueOf(j2), z5dVar));
+                    return;
+                }
+                return;
+            case 1:
+                rcb rcbVar = (rcb) obj2;
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null) {
+                    sv7.f(glc.t0).d(new iw6(rcbVar, tL_messages_emojiGroups, this.b, (byte) 29));
+                    return;
+                }
+                return;
+            case 2:
+                vjb vjbVar = (vjb) obj2;
+                TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
+                de deVar = vjbVar.H;
+                if (deVar != null) {
+                    deVar.b(350L);
+                    vjbVar.H = null;
+                }
+                if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
+                    TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
+                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                        TLRPC.Peer peer = channelParticipant.peer;
+                        if (peer != null) {
+                            j = si3.n(peer);
+                            if (j < 0) {
+                            }
+                        } else {
+                            j = channelParticipant.user_id;
+                        }
+                        tL_chatParticipant.user_id = j;
+                        tL_chatParticipants.participants.add(tL_chatParticipant);
+                    }
+                    vjbVar.e(j2, tL_chatParticipants);
+                    return;
+                }
+                return;
+            default:
+                bm.g3(new iwc((hyc) obj2, (String) obj, (byte) 1), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
+                return;
         }
-        if (arrayList != null && i >= 0 && arrayList.size() > i) {
-            return arrayList.get(i);
-        }
-        return null;
     }
 }

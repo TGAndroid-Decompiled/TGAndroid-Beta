@@ -1,55 +1,35 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class eld extends ted {
-    public final byte b;
-    public final TaskCompletionSource c;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class eld {
+    public final af1 a;
 
-    public eld(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 14);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public eld(af1 af1Var) {
+        this.a = af1Var;
     }
 
-    @Override
-    public final void Q(Status status, boolean z) {
-        switch (this.b) {
-            case 1:
-                dbf.a(status, Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void R(Status status, ka8 ka8Var) {
-        switch (this.b) {
-            case 0:
-                int i = w80.b;
-                boolean b = status.b();
-                TaskCompletionSource taskCompletionSource = this.c;
-                if (b) {
-                    taskCompletionSource.setResult(ka8Var);
-                    return;
-                } else {
-                    taskCompletionSource.setException(z1e.a(status));
-                    return;
+    public final void a() {
+        af1 af1Var = this.a;
+        aod aodVar = af1Var.e;
+        if (aodVar != null) {
+            try {
+                vi9 vi9Var = af1Var.j;
+                if (vi9Var != null) {
+                    vi9Var.u();
                 }
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void S(int i, boolean z) {
-        switch (this.b) {
-            case 1:
-                dbf.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
+                pnd pndVar = (pnd) aodVar;
+                Parcel R = pndVar.R();
+                int i = cwd.a;
+                R.writeInt(0);
+                pndVar.V(R, 1);
+            } catch (RemoteException e) {
+                af1.m.a(e, "Unable to call %s on %s.", "onConnected", aod.class.getSimpleName());
+            }
+            cjd cjdVar = af1Var.l;
+            if (cjdVar != null) {
+                mo2.L((mo2) cjdVar.b, new pxf(new kn8(3)));
+            }
         }
     }
 }

@@ -8,13 +8,13 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class ds0 extends dtc {
+public final class ds0 extends ftc {
     public final byte W;
     public Object a0;
     public final FrameLayout b0;
 
-    public ds0(FrameLayout frameLayout, Context context, yxb yxbVar, Object obj, byte b) {
-        super(context, yxbVar);
+    public ds0(FrameLayout frameLayout, Context context, ayb aybVar, Object obj, byte b) {
+        super(context, aybVar);
         this.W = b;
         this.b0 = frameLayout;
         this.a0 = obj;
@@ -26,16 +26,16 @@ public final class ds0 extends dtc {
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                kpa kpaVar = (kpa) frameLayout;
-                String currentLang = kpaVar.getCurrentLang();
+                lpa lpaVar = (lpa) frameLayout;
+                String currentLang = lpaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    kpaVar.H.W0();
+                    lpaVar.H.W0();
                     return;
                 }
                 return;
             case 1:
-                ((lpa) frameLayout).o();
+                ((mpa) frameLayout).o();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).W();
@@ -43,8 +43,8 @@ public final class ds0 extends dtc {
                 }
                 return;
             default:
-                ((ppa) frameLayout).b.c0.get(i, -1);
-                ((opa) this.a0).d.T0(1.0f);
+                ((qpa) frameLayout).b.c0.get(i, -1);
+                ((ppa) this.a0).d.T0(1.0f);
                 return;
         }
     }
@@ -53,18 +53,18 @@ public final class ds0 extends dtc {
     public final void c() {
         switch (this.W) {
             case 1:
-                lpa lpaVar = (lpa) this.b0;
-                ctc ctcVar = lpaVar.n;
-                if (lpaVar.b() && ctcVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = lpaVar.L;
+                mpa mpaVar = (mpa) this.b0;
+                etc etcVar = mpaVar.n;
+                if (mpaVar.b() && etcVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = mpaVar.L;
                     if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(hi6.M0(2131750047, null)));
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(ii6.M0(2131750047, null)));
                         ip2 ip2Var = new ip2(2131232586, 0);
                         ip2Var.H = 0.8f;
                         spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
-                        lpaVar.L = spannableStringBuilder;
+                        mpaVar.L = spannableStringBuilder;
                     }
-                    ctcVar.a(-1, spannableStringBuilder);
+                    etcVar.a(-1, spannableStringBuilder);
                     return;
                 }
                 return;
@@ -80,10 +80,10 @@ public final class ds0 extends dtc {
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                z = ((kpa) frameLayout).H.F1;
+                z = ((lpa) frameLayout).H.F1;
                 break;
             case 1:
-                z = ((lpa) frameLayout).h();
+                z = ((mpa) frameLayout).h();
                 break;
             default:
                 return super.d(motionEvent);
@@ -97,17 +97,17 @@ public final class ds0 extends dtc {
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                kpa kpaVar = (kpa) frameLayout;
-                String currentLang = kpaVar.getCurrentLang();
+                lpa lpaVar = (lpa) frameLayout;
+                String currentLang = lpaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    kpaVar.H.W0();
+                    lpaVar.H.W0();
                     return;
                 }
                 return;
             case 1:
-                lpa lpaVar = (lpa) frameLayout;
-                lpaVar.o();
+                mpa mpaVar = (mpa) frameLayout;
+                mpaVar.o();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).W();
@@ -116,10 +116,10 @@ public final class ds0 extends dtc {
                         fragmentView.invalidate();
                     }
                 }
-                lpaVar.s();
+                mpaVar.s();
                 return;
             default:
-                ((opa) this.a0).d.T0(((ppa) frameLayout).b.getAnimatingIndicatorProgress());
+                ((ppa) this.a0).d.T0(((qpa) frameLayout).b.getAnimatingIndicatorProgress());
                 return;
         }
     }
@@ -128,11 +128,11 @@ public final class ds0 extends dtc {
     public final void y(int i) {
         switch (this.W) {
             case 0:
-                kpa kpaVar = (kpa) this.b0;
-                String currentLang = kpaVar.getCurrentLang();
+                lpa lpaVar = (lpa) this.b0;
+                String currentLang = lpaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    kpaVar.H.W0();
+                    lpaVar.H.W0();
                     return;
                 }
                 return;
@@ -145,13 +145,13 @@ public final class ds0 extends dtc {
     public final void z(int i, boolean z) {
         switch (this.W) {
             case 2:
-                int i2 = ((ppa) this.b0).b.c0.get(i, -1);
-                qsa qsaVar = ((opa) this.a0).d;
+                int i2 = ((qpa) this.b0).b.c0.get(i, -1);
+                rsa rsaVar = ((ppa) this.a0).d;
                 if (i2 <= 0) {
-                    qsaVar.b1(8, z);
+                    rsaVar.b1(8, z);
                     return;
                 } else {
-                    qsaVar.b1(qsaVar.y1(i2).a, z);
+                    rsaVar.b1(rsaVar.y1(i2).a, z);
                     return;
                 }
             default:
@@ -160,9 +160,9 @@ public final class ds0 extends dtc {
         }
     }
 
-    public ds0(kpa kpaVar, Context context) {
+    public ds0(lpa lpaVar, Context context) {
         super(context, null);
         this.W = (byte) 0;
-        this.b0 = kpaVar;
+        this.b0 = lpaVar;
     }
 }

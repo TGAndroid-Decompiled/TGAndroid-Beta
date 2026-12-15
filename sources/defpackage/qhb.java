@@ -1,9 +1,10 @@
 package defpackage;
 
-import android.media.MediaExtractor;
-import java.io.Closeable;
+import java.util.ArrayList;
 public interface qhb {
-    String c();
+    void a(ArrayList arrayList);
 
-    Closeable f(MediaExtractor mediaExtractor);
+    void c(long j, long j2, boolean z);
+
+    void f();
 }

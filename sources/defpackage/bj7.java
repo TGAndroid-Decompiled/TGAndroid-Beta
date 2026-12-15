@@ -1,226 +1,262 @@
 package defpackage;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import org.telegram.tgnet.TLRPC;
 public final class bj7 {
-    public final boolean a;
-    public final int b;
-    public final ArrayList c = new ArrayList();
-    public final to6 d = new to6();
+    public boolean b;
+    public int c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int a = 0;
+    public final int[] g = new int[6];
+    public final int[] h = new int[6];
 
-    public bj7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public static defpackage.bj7 b(int r19, java.lang.String r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bj7.b(int, java.lang.String):bj7");
-    }
-
-    public static bj7 c(int i, TLRPC.TL_help_peerColors tL_help_peerColors) {
-        boolean z;
-        try {
-            bj7 bj7Var = new bj7(i, tL_help_peerColors.hash);
-            for (int i2 = 0; i2 < tL_help_peerColors.colors.size(); i2++) {
-                aj7 b = aj7.b(tL_help_peerColors.colors.get(i2));
-                if (b != null) {
-                    if (b.c < 7 && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    b.b = z;
-                    if (!b.d) {
-                        bj7Var.c.add(b);
-                    }
-                    bj7Var.d.k(b.c, b);
-                }
-            }
-            return bj7Var;
-        } catch (Exception e) {
-            bg4.g(e, true);
+    public static bj7 a(TLRPC.EmojiStatus emojiStatus) {
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
             return null;
         }
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        bj7 bj7Var = new bj7();
+        bj7Var.c = -1;
+        bj7Var.d = true;
+        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
+        int[] iArr = bj7Var.g;
+        iArr[0] = i;
+        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
+        iArr[1] = i2;
+        iArr[2] = i;
+        iArr[3] = i2;
+        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
+        iArr[4] = i3;
+        iArr[5] = i3;
+        System.arraycopy(iArr, 0, bj7Var.h, 0, 6);
+        bj7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
+        return bj7Var;
     }
 
-    public final int a(int i, boolean z) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                aj7 aj7Var = (aj7) arrayList.get(i2);
-                if (!aj7Var.d && i >= aj7Var.l(z)) {
-                    i3++;
+    public static bj7 b(TLRPC.TL_help_peerColorOption tL_help_peerColorOption) {
+        if (tL_help_peerColorOption == null) {
+            return null;
+        }
+        bj7 bj7Var = new bj7();
+        bj7Var.c = tL_help_peerColorOption.color_id;
+        bj7Var.d = tL_help_peerColorOption.hidden;
+        int i = tL_help_peerColorOption.flags;
+        if ((i & 8) != 0) {
+            bj7Var.e = tL_help_peerColorOption.channel_min_level;
+        }
+        if ((i & 16) != 0) {
+            bj7Var.f = tL_help_peerColorOption.group_min_level;
+        }
+        System.arraycopy(p(tL_help_peerColorOption.colors), 0, bj7Var.g, 0, 6);
+        System.arraycopy(p(tL_help_peerColorOption.dark_colors), 0, bj7Var.h, 0, 6);
+        return bj7Var;
+    }
+
+    public static int[] p(TLRPC.help_PeerColorSet help_peercolorset) {
+        ArrayList<Integer> arrayList;
+        int[] iArr = new int[6];
+        iArr[0] = 0;
+        iArr[1] = 0;
+        iArr[2] = 0;
+        iArr[3] = 0;
+        iArr[4] = 0;
+        iArr[5] = 0;
+        if (help_peercolorset instanceof TLRPC.TL_help_peerColorSet) {
+            arrayList = ((TLRPC.TL_help_peerColorSet) help_peercolorset).colors;
+        } else if (help_peercolorset instanceof TLRPC.TL_help_peerColorProfileSet) {
+            TLRPC.TL_help_peerColorProfileSet tL_help_peerColorProfileSet = (TLRPC.TL_help_peerColorProfileSet) help_peercolorset;
+            ArrayList<Integer> arrayList2 = tL_help_peerColorProfileSet.palette_colors;
+            ArrayList<Integer> arrayList3 = tL_help_peerColorProfileSet.bg_colors;
+            ArrayList<Integer> arrayList4 = tL_help_peerColorProfileSet.story_colors;
+            ArrayList<Integer> arrayList5 = new ArrayList<>();
+            if (arrayList2 != null) {
+                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
+                    arrayList5.add(arrayList2.get(i));
                 }
-                i2++;
-            } else {
-                return i3;
+            }
+            if (arrayList3 != null) {
+                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
+                    arrayList5.add(arrayList3.get(i2));
+                }
+            }
+            if (arrayList4 != null) {
+                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
+                    arrayList5.add(arrayList4.get(i3));
+                }
+            }
+            arrayList = arrayList5;
+        } else {
+            arrayList = null;
+        }
+        if (arrayList != null) {
+            if (arrayList.size() > 0) {
+                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
+            }
+            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
+                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
             }
         }
+        return iArr;
     }
 
-    public final aj7 d(int i) {
-        return (aj7) this.d.f(i);
-    }
-
-    public final int e(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                aj7 aj7Var = (aj7) arrayList.get(i);
-                if (!aj7Var.d) {
-                    i2 = Math.max(i2, aj7Var.l(z));
-                }
-                i++;
-            } else {
-                return i2;
-            }
+    public final int c(boolean z) {
+        if (o(z)) {
+            return j(z);
         }
+        return h(z);
+    }
+
+    public final int d(boolean z) {
+        int[] iArr;
+        if (o(z)) {
+            if (z) {
+                iArr = this.h;
+            } else {
+                iArr = this.g;
+            }
+            return iArr[3];
+        }
+        return h(z);
+    }
+
+    public final int e(int i, ayb aybVar) {
+        boolean o;
+        int[] iArr;
+        int i2;
+        if (i >= 0 && i <= 5) {
+            if (this.b && (i2 = this.c) >= 0 && i2 < 7) {
+                return eyb.u0(eyb.l8[i2], aybVar);
+            }
+            if (aybVar != null) {
+                o = aybVar.a();
+            } else {
+                o = eyb.I.o();
+            }
+            if (o) {
+                iArr = this.h;
+            } else {
+                iArr = this.g;
+            }
+            return iArr[i];
+        }
+        return 0;
     }
 
     public final int f() {
-        int i = 0;
-        int e = e(false);
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                aj7 aj7Var = (aj7) arrayList.get(i);
-                if (!aj7Var.d) {
-                    e = Math.min(e, aj7Var.e);
-                }
-                i++;
-            } else {
-                return e;
-            }
+        int[] iArr;
+        if (eyb.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
         }
+        return iArr[0];
     }
 
-    public final boolean g() {
-        ArrayList arrayList;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (((aj7) arrayList.get(i)).e > 0) {
-                z = false;
-            }
-            if (((aj7) arrayList.get(i)).c < 7) {
-                z2 = true;
-            }
-            i++;
+    public final int g() {
+        int[] iArr;
+        if (eyb.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
         }
-        boolean z3 = this.a;
-        if (z3 && !z) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    if (((aj7) obj).f > 0) {
-                        z = false;
-                        break;
-                    }
-                } else {
-                    z = true;
-                    break;
-                }
-            }
-        }
-        if (z || (!z3 && !z2)) {
-            return true;
-        }
-        return false;
+        return iArr[1];
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = this.b;
-        if (i != 0) {
-            sb.append("@");
-            sb.append(i);
-            sb.append("^");
+    public final int h(boolean z) {
+        int[] iArr;
+        if (z) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
         }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                aj7 aj7Var = (aj7) arrayList.get(i2);
-                if (i2 > 0) {
-                    sb.append(";");
-                }
-                int[] iArr = aj7Var.h;
-                int[] iArr2 = aj7Var.g;
-                sb.append("#");
-                if (aj7Var.d) {
-                    sb.append("H");
-                }
-                if (aj7Var.e != 0 || aj7Var.f != 0) {
-                    sb.append("[");
-                    sb.append(aj7Var.e);
-                    sb.append(",");
-                    sb.append(aj7Var.f);
-                    sb.append("]");
-                }
-                sb.append(aj7Var.c);
-                sb.append("{");
-                sb.append(iArr2[0]);
-                if (iArr2[1] != iArr2[0]) {
-                    sb.append(",");
-                    sb.append(iArr2[1]);
-                    int i3 = iArr2[2];
-                    int i4 = iArr2[0];
-                    if (i3 != i4 || iArr2[3] != i4) {
-                        sb.append(",");
-                        sb.append(iArr2[2]);
-                        sb.append(",");
-                        sb.append(iArr2[3]);
-                        int i5 = iArr2[4];
-                        int i6 = iArr2[0];
-                        if (i5 != i6 || iArr2[5] != i6) {
-                            sb.append(",");
-                            sb.append(iArr2[4]);
-                            sb.append(",");
-                            sb.append(iArr2[5]);
-                        }
-                    }
-                }
-                if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
-                    sb.append("@");
-                    sb.append(iArr[0]);
-                    if (iArr[1] != iArr[0]) {
-                        sb.append(",");
-                        sb.append(iArr[1]);
-                        int i7 = iArr[2];
-                        int i8 = iArr[0];
-                        if (i7 != i8 || iArr[3] != i8) {
-                            sb.append(",");
-                            sb.append(iArr[2]);
-                            sb.append(",");
-                            sb.append(iArr[3]);
-                            int i9 = iArr[4];
-                            int i10 = iArr[0];
-                            if (i9 != i10 || iArr[5] != i10) {
-                                sb.append(",");
-                                sb.append(iArr[4]);
-                                sb.append(",");
-                                sb.append(iArr[5]);
-                            }
-                        }
-                    }
-                }
-                sb.append("}");
-                i2++;
+        return iArr[1];
+    }
+
+    public final int i() {
+        int[] iArr;
+        if (eyb.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[2];
+    }
+
+    public final int j(boolean z) {
+        int[] iArr;
+        if (z) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[2];
+    }
+
+    public final int k() {
+        int[] iArr;
+        if (eyb.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[4];
+    }
+
+    public final int l(boolean z) {
+        if (z) {
+            return this.f;
+        }
+        return this.e;
+    }
+
+    public final int m(boolean z) {
+        int[] iArr;
+        if (o(z)) {
+            if (z) {
+                iArr = this.h;
             } else {
-                return sb.toString();
+                iArr = this.g;
             }
+            return iArr[4];
         }
+        return j(z);
+    }
+
+    public final int n(boolean z) {
+        boolean o = o(z);
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        if (o) {
+            if (z) {
+                iArr = iArr2;
+            }
+            return iArr[5];
+        }
+        if (z) {
+            iArr = iArr2;
+        }
+        return iArr[3];
+    }
+
+    public final boolean o(boolean z) {
+        int[] iArr;
+        int[] iArr2 = this.g;
+        int[] iArr3 = this.h;
+        if (z) {
+            iArr = iArr3;
+        } else {
+            iArr = iArr2;
+        }
+        int i = iArr[5];
+        if (z) {
+            iArr2 = iArr3;
+        }
+        if (i == iArr2[0]) {
+            return false;
+        }
+        return true;
     }
 }

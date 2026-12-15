@@ -1,15 +1,26 @@
 package defpackage;
+
+import org.telegram.messenger.voip.VideoCapturerDevice;
 public final class roc implements Runnable {
     public final byte a;
-    public final Object b;
+    public final VideoCapturerDevice b;
 
-    public roc(Object obj, byte b) {
+    public roc(VideoCapturerDevice videoCapturerDevice, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = videoCapturerDevice;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.roc.run():void");
+        byte b = this.a;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onDestroy$8();
+                return;
+            default:
+                videoCapturerDevice.lambda$onDestroy$9();
+                return;
+        }
     }
 }

@@ -1,4 +1,9 @@
 package defpackage;
+
+import android.content.Context;
+import java.util.List;
 public interface cw5 {
-    void a(String str, rp6 rp6Var);
+    List a();
+
+    Object b(Context context);
 }

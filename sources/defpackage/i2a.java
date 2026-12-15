@@ -1,42 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class i2a implements Runnable {
-    public final byte a;
-    public final k2a b;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+public final class i2a extends h2a {
+    public byte d;
 
-    public i2a(k2a k2aVar, byte b) {
-        this.a = b;
-        this.b = k2aVar;
+    public static i2a d(String str, SharedPreferences sharedPreferences) {
+        ?? h2aVar = new h2a();
+        h2aVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
+        h2aVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
+        h2aVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
+        return h2aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        k2a k2aVar = this.b;
-        switch (b) {
-            case 0:
-                k2aVar.o = false;
-                k2aVar.l = false;
-                return;
-            case 1:
-                k2aVar.o = false;
-                return;
-            case 2:
-                k2aVar.k();
-                return;
-            case 3:
-                k2aVar.g(false);
-                return;
-            default:
-                if (!k2aVar.o) {
-                    k2aVar.o = true;
-                    ArrayList arrayList = new ArrayList(k2aVar.j);
-                    zl7 a0 = zl7.a0(k2aVar.a);
-                    a0.a.b(new eq9(k2aVar, a0, arrayList, (byte) 11));
-                    return;
+    public final void b() {
+        super.b();
+        r9f.f(this.d);
+    }
+
+    public final CharSequence c(int i) {
+        StringBuilder sb = new StringBuilder();
+        if (a()) {
+            if (this.a) {
+                sb.append(ii6.M0(2131745560, null));
+            }
+            if (this.b) {
+                if (sb.length() != 0) {
+                    sb.append(", ");
                 }
-                return;
+                sb.append(ii6.M0(2131745553, null));
+                long j = this.c;
+                if (j > 0 && j < 4194304000L) {
+                    sb.append(" (");
+                    sb.append(bm.j0(this.c, true, false));
+                    sb.append(")");
+                }
+            }
+        } else {
+            sb.append(ii6.M0(2131745561, null));
         }
+        LongSparseArray l = glc.h(i).l(this.d);
+        if (l.size() != 0) {
+            if (sb.length() != 0) {
+                sb.append(", ");
+            }
+            sb.append(ii6.G(l.size(), "Exception", Integer.valueOf(l.size())));
+        }
+        return sb;
+    }
+
+    public final void e(String str, SharedPreferences sharedPreferences) {
+        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
     }
 }

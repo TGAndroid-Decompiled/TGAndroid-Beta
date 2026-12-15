@@ -1,22 +1,46 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-public interface rpc {
-    void onError(tpc tpcVar, Exception exc);
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+public final class rpc implements ca3 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
 
-    void onRenderedFirstFrame();
+    public rpc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
+    }
 
-    void onRenderedFirstFrame(ok okVar);
+    @Override
+    public final void addTransferListener(ddc ddcVar) {
+        this.a.addTransferListener(ddcVar);
+    }
 
-    void onSeekFinished(ok okVar);
+    @Override
+    public final void close() {
+        this.a.close();
+    }
 
-    void onSeekStarted(ok okVar);
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
 
-    void onStateChanged(boolean z, int i);
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
 
-    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+    @Override
+    public final long open(ia3 ia3Var) {
+        ha3 a = ia3Var.a();
+        a.e = ia3Var.e + this.b;
+        return this.a.open(a.a());
+    }
 
-    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
-
-    void onVideoSizeChanged(int i, int i2, int i3, float f);
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
+    }
 }

@@ -7,92 +7,49 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class i07 extends c4 {
-    public static final Parcelable.Creator<i07> CREATOR = new zvd((byte) 14);
-    public String a;
+    public static final Parcelable.Creator<i07> CREATOR = new bwd((byte) 12);
+    public int a;
     public String b;
-    public int c;
-    public String d;
-    public h07 e;
-    public int f;
-    public ArrayList h;
-    public int n;
-    public long r;
-    public boolean s;
+    public ArrayList c;
+    public ArrayList d;
+    public double e;
 
     public final JSONObject b() {
         JSONObject jSONObject = new JSONObject();
         try {
-            if (!TextUtils.isEmpty(this.a)) {
-                jSONObject.put("id", this.a);
+            int i = this.a;
+            if (i != 0) {
+                if (i == 1) {
+                    jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
+                }
+            } else {
+                jSONObject.put("containerType", "GENERIC_CONTAINER");
             }
             if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("entity", this.b);
+                jSONObject.put("title", this.b);
             }
-            switch (this.c) {
-                case 1:
-                    jSONObject.put("queueType", "ALBUM");
-                    break;
-                case 2:
-                    jSONObject.put("queueType", "PLAYLIST");
-                    break;
-                case 3:
-                    jSONObject.put("queueType", "AUDIOBOOK");
-                    break;
-                case 4:
-                    jSONObject.put("queueType", "RADIO_STATION");
-                    break;
-                case 5:
-                    jSONObject.put("queueType", "PODCAST_SERIES");
-                    break;
-                case 6:
-                    jSONObject.put("queueType", "TV_SERIES");
-                    break;
-                case 7:
-                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
-                    break;
-                case 8:
-                    jSONObject.put("queueType", "LIVE_TV");
-                    break;
-                case 9:
-                    jSONObject.put("queueType", "MOVIE");
-                    break;
-            }
-            if (!TextUtils.isEmpty(this.d)) {
-                jSONObject.put("name", this.d);
-            }
-            h07 h07Var = this.e;
-            if (h07Var != null) {
-                jSONObject.put("containerMetadata", h07Var.b());
-            }
-            String b = q4f.b(Integer.valueOf(this.f));
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            ArrayList arrayList = this.h;
+            ArrayList arrayList = this.c;
             if (arrayList != null && !arrayList.isEmpty()) {
                 JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.h;
+                ArrayList arrayList2 = this.c;
                 int size = arrayList2.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray.put(((j07) obj).c());
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    jSONArray.put(((sz6) obj).d());
                 }
-                jSONObject.put("items", jSONArray);
+                jSONObject.put("sections", jSONArray);
             }
-            jSONObject.put("startIndex", this.n);
-            long j = this.r;
-            if (j != -1) {
-                Pattern pattern = ef1.a;
-                jSONObject.put("startTime", j / 1000.0d);
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                jSONObject.put("containerImages", wkd.b(this.d));
             }
-            jSONObject.put("shuffle", this.s);
+            jSONObject.put("containerDuration", this.e);
         } catch (JSONException unused) {
         }
         return jSONObject;
@@ -102,7 +59,7 @@ public final class i07 extends c4 {
         if (this != obj) {
             if (obj instanceof i07) {
                 i07 i07Var = (i07) obj;
-                if (TextUtils.equals(this.a, i07Var.a) && TextUtils.equals(this.b, i07Var.b) && this.c == i07Var.c && TextUtils.equals(this.d, i07Var.d) && h6f.a(this.e, i07Var.e) && this.f == i07Var.f && h6f.a(this.h, i07Var.h) && this.n == i07Var.n && this.r == i07Var.r && this.s == i07Var.s) {
+                if (this.a == i07Var.a && TextUtils.equals(this.b, i07Var.b) && j6f.a(this.c, i07Var.c) && j6f.a(this.d, i07Var.d) && this.e == i07Var.e) {
                     return true;
                 }
                 return false;
@@ -113,39 +70,33 @@ public final class i07 extends c4 {
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         List unmodifiableList;
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 2, this.a);
-        m9f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        m9f.q(parcel, 4, 4);
+        int r = o9f.r(parcel, 20293);
+        int i2 = this.a;
+        o9f.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        m9f.l(parcel, 5, this.d);
-        m9f.k(parcel, 6, this.e, i);
-        int i3 = this.f;
-        m9f.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        ArrayList arrayList = this.h;
+        o9f.l(parcel, 3, this.b);
+        ArrayList arrayList = this.c;
+        List list = null;
         if (arrayList == null) {
             unmodifiableList = null;
         } else {
             unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
         }
-        m9f.p(parcel, 8, unmodifiableList);
-        int i4 = this.n;
-        m9f.q(parcel, 9, 4);
-        parcel.writeInt(i4);
-        long j = this.r;
-        m9f.q(parcel, 10, 8);
-        parcel.writeLong(j);
-        boolean z = this.s;
-        m9f.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        m9f.s(parcel, r);
+        o9f.p(parcel, 4, unmodifiableList);
+        ArrayList arrayList2 = this.d;
+        if (arrayList2 != null) {
+            list = DesugarCollections.unmodifiableList(arrayList2);
+        }
+        o9f.p(parcel, 5, list);
+        double d = this.e;
+        o9f.q(parcel, 6, 8);
+        parcel.writeDouble(d);
+        o9f.s(parcel, r);
     }
 }

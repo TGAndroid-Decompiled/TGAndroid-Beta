@@ -1,8 +1,8 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class esc {
-    public csc b;
-    public final ArrayList a = new ArrayList();
-    public final dsc c = new Object();
+    public final ls1 a;
+
+    public esc(ls1 ls1Var) {
+        this.a = ls1Var;
+    }
 }

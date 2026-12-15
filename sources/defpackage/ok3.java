@@ -31,7 +31,7 @@ public final class ok3 implements Runnable {
                         z = false;
                     }
                     float f = om3Var.O;
-                    nb6 nb6Var = (nb6) nm3Var.a.getLayoutManager();
+                    ob6 ob6Var = (ob6) nm3Var.a.getLayoutManager();
                     View view = null;
                     int i2 = Integer.MAX_VALUE;
                     int i3 = -1;
@@ -55,7 +55,7 @@ public final class ok3 implements Runnable {
                             } else {
                                 i = i3;
                             }
-                            nb6Var.g1(i, (int) top);
+                            ob6Var.g1(i, (int) top);
                             return;
                         }
                         return;

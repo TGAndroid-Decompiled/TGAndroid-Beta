@@ -1,18 +1,17 @@
 package defpackage;
-public enum tze {
-    BROADCAST_ACTION_UNSPECIFIED(0),
-    PURCHASES_UPDATED_ACTION(1),
-    LOCAL_PURCHASES_UPDATED_ACTION(2),
-    ALTERNATIVE_BILLING_ACTION(3);
-    
-    public final byte a;
+public final class tze implements gz7 {
+    public static final tze a = new Object();
 
-    tze(int i) {
-        this.a = i;
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

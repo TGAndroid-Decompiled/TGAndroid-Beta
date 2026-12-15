@@ -1,318 +1,109 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PointF;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.util.SparseIntArray;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class ka7 extends g74 {
-    public int A0;
-    public int B0;
-    public boolean C0;
-    public boolean D0;
-    public final SparseIntArray E0;
-    public final ia7 F0;
-    public z97 G0;
-    public z97 H0;
-    public z97 I0;
-    public z97 J0;
-    public z97 K0;
-    public z97 L0;
-    public z97 M0;
-    public z97 N0;
-    public final da7 s0;
-    public final ea7 t0;
-    public final ArrayList u0;
-    public final va7 v0;
-    public boolean w0;
-    public boolean x0;
-    public TextureView y0;
-    public boolean z0;
+public final class ka7 extends g74 {
+    public final Paint n;
+    private Path r;
 
-    public ka7(Context context, PointF pointF, ArrayList arrayList, cn0 cn0Var, boolean z, v10 v10Var) {
-        super(context, pointF);
-        gy4 gy4Var;
-        TLRPC.Message message;
-        TLRPC.Message tL_messageService;
-        Boolean C;
-        TLRPC.MessageFwdHeader messageFwdHeader;
-        TLRPC.Peer peer;
-        this.u0 = new ArrayList();
-        this.A0 = 1;
-        this.B0 = 1;
-        this.C0 = true;
-        this.D0 = cyb.I.o();
-        this.E0 = new SparseIntArray();
-        i58 i58Var = (i58) this;
-        this.F0 = new ia7(i58Var);
-        setRotation(0.0f);
-        setScale(1.0f);
-        for (int i = 0; i < arrayList.size(); i++) {
-            ab7 ab7Var = (ab7) arrayList.get(i);
-            TLRPC.Message message2 = ab7Var.k;
-            int i2 = message2.date;
-            if (message2 instanceof TLRPC.TL_message) {
-                tL_messageService = new TLRPC.TL_message();
-            } else if (message2 instanceof TLRPC.TL_messageService) {
-                tL_messageService = new TLRPC.TL_messageService();
-            } else {
-                message = message2;
-                C = dib.C(ab7Var);
-                if (C != null && C.booleanValue() && (messageFwdHeader = message.fwd_from) != null && (peer = messageFwdHeader.from_id) != null) {
-                    message.from_id = peer;
-                    message.peer_id = peer;
-                    message.flags &= -5;
-                    message.fwd_from = null;
-                }
-                message.voiceTranscriptionOpen = false;
-                int i3 = ab7Var.K1;
-                ab7 ab7Var2 = new ab7(i3, message, ab7Var.C, lj7.s1(i3).d, lj7.s1(ab7Var.K1).b, null, null, true, true, 0L, true, z, false, 0);
-                ab7Var2.P5();
-                this.u0.add(ab7Var2);
-            }
-            tL_messageService.id = message2.id;
-            tL_messageService.from_id = message2.from_id;
-            tL_messageService.peer_id = message2.peer_id;
-            tL_messageService.date = message2.date;
-            tL_messageService.expire_date = message2.expire_date;
-            tL_messageService.action = message2.action;
-            tL_messageService.message = message2.message;
-            tL_messageService.media = message2.media;
-            tL_messageService.flags = message2.flags;
-            tL_messageService.flags2 = message2.flags2;
-            tL_messageService.rich_message = message2.rich_message;
-            tL_messageService.translatedRichMessage = message2.translatedRichMessage;
-            tL_messageService.mentioned = message2.mentioned;
-            tL_messageService.media_unread = message2.media_unread;
-            tL_messageService.out = message2.out;
-            tL_messageService.unread = message2.unread;
-            tL_messageService.entities = message2.entities;
-            tL_messageService.via_bot_name = message2.via_bot_name;
-            tL_messageService.reply_markup = message2.reply_markup;
-            tL_messageService.views = message2.views;
-            tL_messageService.forwards = message2.forwards;
-            tL_messageService.replies = message2.replies;
-            tL_messageService.edit_date = message2.edit_date;
-            tL_messageService.silent = message2.silent;
-            tL_messageService.post = message2.post;
-            tL_messageService.from_scheduled = message2.from_scheduled;
-            tL_messageService.legacy = message2.legacy;
-            tL_messageService.edit_hide = message2.edit_hide;
-            tL_messageService.pinned = message2.pinned;
-            tL_messageService.fwd_from = message2.fwd_from;
-            tL_messageService.via_bot_id = message2.via_bot_id;
-            tL_messageService.reply_to = message2.reply_to;
-            tL_messageService.post_author = message2.post_author;
-            tL_messageService.grouped_id = message2.grouped_id;
-            tL_messageService.reactions = message2.reactions;
-            tL_messageService.restriction_reason = message2.restriction_reason;
-            tL_messageService.ttl_period = message2.ttl_period;
-            tL_messageService.noforwards = message2.noforwards;
-            tL_messageService.invert_media = message2.invert_media;
-            tL_messageService.send_state = message2.send_state;
-            tL_messageService.fwd_msg_id = message2.fwd_msg_id;
-            tL_messageService.attachPath = message2.attachPath;
-            tL_messageService.params = message2.params;
-            tL_messageService.random_id = message2.random_id;
-            tL_messageService.local_id = message2.local_id;
-            tL_messageService.dialog_id = message2.dialog_id;
-            tL_messageService.ttl = message2.ttl;
-            tL_messageService.destroyTime = message2.destroyTime;
-            tL_messageService.destroyTimeMillis = message2.destroyTimeMillis;
-            tL_messageService.layer = message2.layer;
-            tL_messageService.seq_in = message2.seq_in;
-            tL_messageService.seq_out = message2.seq_out;
-            tL_messageService.with_my_score = message2.with_my_score;
-            tL_messageService.replyMessage = message2.replyMessage;
-            tL_messageService.reqId = message2.reqId;
-            tL_messageService.realId = message2.realId;
-            tL_messageService.stickerVerified = message2.stickerVerified;
-            tL_messageService.isThreadMessage = message2.isThreadMessage;
-            tL_messageService.voiceTranscription = message2.voiceTranscription;
-            tL_messageService.voiceTranscriptionOpen = message2.voiceTranscriptionOpen;
-            tL_messageService.voiceTranscriptionRated = message2.voiceTranscriptionRated;
-            tL_messageService.voiceTranscriptionFinal = message2.voiceTranscriptionFinal;
-            tL_messageService.voiceTranscriptionForce = message2.voiceTranscriptionForce;
-            tL_messageService.voiceTranscriptionId = message2.voiceTranscriptionId;
-            tL_messageService.premiumEffectWasPlayed = message2.premiumEffectWasPlayed;
-            tL_messageService.originalLanguage = message2.originalLanguage;
-            tL_messageService.translatedToLanguage = message2.translatedToLanguage;
-            tL_messageService.translatedText = message2.translatedText;
-            tL_messageService.replyStory = message2.replyStory;
-            message = tL_messageService;
-            C = dib.C(ab7Var);
-            if (C != null) {
-                message.from_id = peer;
-                message.peer_id = peer;
-                message.flags &= -5;
-                message.fwd_from = null;
-            }
-            message.voiceTranscriptionOpen = false;
-            int i32 = ab7Var.K1;
-            ab7 ab7Var22 = new ab7(i32, message, ab7Var.C, lj7.s1(i32).d, lj7.s1(ab7Var.K1).b, null, null, true, true, 0L, true, z, false, 0);
-            ab7Var22.P5();
-            this.u0.add(ab7Var22);
-        }
-        this.v0 = null;
-        if (this.u0.size() > 1) {
-            va7 va7Var = new va7();
-            this.v0 = va7Var;
-            va7Var.d.addAll(this.u0);
-            va7Var.a = ((ab7) this.u0.get(0)).d1();
-            va7Var.a();
-        }
-        da7 da7Var = new da7(i58Var, context);
-        this.s0 = da7Var;
-        addView(da7Var, h3f.c(-1.0f, -1));
-        ea7 ea7Var = new ea7(i58Var, context, this.F0);
-        this.t0 = ea7Var;
-        ea7Var.setAdapter(new ga7(i58Var, context, cn0Var, v10Var, z));
-        ha7 ha7Var = new ha7(i58Var, (byte) 0);
-        ha7Var.O = new is1(i58Var, (byte) 8);
-        ea7Var.setLayoutManager(ha7Var);
-        ea7Var.i(new js1((byte) 8));
-        da7Var.addView(ea7Var, h3f.c(-1.0f, -1));
-        if (v10Var != null && v10Var.g) {
-            bi3 bi3Var = new bi3(i58Var, (byte) 28);
-            gy4 gy4Var2 = new gy4(i58Var, (byte) 18);
-            v10Var.b = bi3Var;
-            v10Var.c = gy4Var2;
-            TextureView textureView = (TextureView) v10Var.a;
-            if (textureView != null) {
-                bi3Var.a(textureView);
-            }
-            if (v10Var.d && (gy4Var = (gy4) v10Var.c) != null) {
-                gy4Var.a(Integer.valueOf(v10Var.e), Integer.valueOf(v10Var.f));
-            }
-        }
-        k();
-    }
-
-    public yd2 getCell() {
-        ea7 ea7Var = this.t0;
-        if (ea7Var != null) {
-            for (int i = 0; i < ea7Var.getChildCount(); i++) {
-                if (ea7Var.getChildAt(i) instanceof yd2) {
-                    return (yd2) ea7Var.getChildAt(i);
-                }
-            }
-            return null;
-        }
-        return null;
+    public ka7(la7 la7Var, Context context) {
+        super(la7Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final f74 a() {
-        return new ja7(this, getContext());
+    public final int a(float f, float f2) {
+        float M = bm.M(19.5f);
+        float M2 = bm.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float measuredHeight = getMeasuredHeight() - f3;
+        float f4 = (measuredHeight / 2.0f) + M2;
+        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
+            return 1;
+        }
+        float f5 = M2 + measuredWidth;
+        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
+            return 2;
+        }
+        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
+            return 3;
+        }
+        return 0;
     }
 
     @Override
-    public float getBounceScale() {
-        return 0.02f;
-    }
-
-    @Override
-    public af9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
         }
-        float scaleX = viewGroup.getScaleX();
-        return new af9(((getPositionX() * scaleX) - (((getScale() * getMeasuredWidth()) / 2.0f) * scaleX)) - bm.M(35.5f), ((getPositionY() * scaleX) - (((getScale() * getMeasuredHeight()) / 2.0f) * scaleX)) - bm.M(35.5f), (getScale() * getMeasuredWidth() * scaleX) + bm.M(71.0f), (getScale() * getMeasuredHeight() * scaleX) + bm.M(71.0f));
-    }
-
-    @Override
-    public final void k() {
-        setX(getPositionX() - (getMeasuredWidth() / 2.0f));
-        setY(getPositionY() - (getMeasuredHeight() / 2.0f));
-        m();
-        if (this.x0) {
-            s();
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
         }
-    }
-
-    @Override
-    public final void onMeasure(int r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka7.onMeasure(int, int):void");
-    }
-
-    public final float r(RectF rectF) {
-        u4b u4bVar;
-        float y;
-        float f;
-        float f2;
-        float M;
-        float f3 = 2.1474836E9f;
-        float f4 = -2.1474836E9f;
-        int i = 0;
-        float f5 = 2.1474836E9f;
-        float f6 = -2.1474836E9f;
-        while (true) {
-            ea7 ea7Var = this.t0;
-            if (i < ea7Var.getChildCount()) {
-                View childAt = ea7Var.getChildAt(i);
-                boolean z = childAt instanceof yd2;
-                da7 da7Var = this.s0;
-                if (z) {
-                    yd2 yd2Var = (yd2) childAt;
-                    if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().i4() && yd2Var.getPhotoImage() != null) {
-                        f = yd2Var.getX() + da7Var.getX() + yd2Var.getPhotoImage().L0;
-                        f2 = yd2Var.getPhotoImage().w() + yd2Var.getX() + da7Var.getX();
-                        M = yd2Var.getY() + da7Var.getY() + yd2Var.getPhotoImage().M0;
-                        y = yd2Var.getPhotoImage().x() + yd2Var.getY() + da7Var.getY();
-                    } else {
-                        float x = childAt.getX() + da7Var.getX() + yd2Var.getBackgroundDrawableLeft() + bm.M(1.0f);
-                        if (this.v0 == null) {
-                            x += bm.M(8.0f);
-                        }
-                        float x2 = ((childAt.getX() + da7Var.getX()) + yd2Var.getBackgroundDrawableRight()) - bm.M(1.66f);
-                        float y2 = childAt.getY() + da7Var.getY() + yd2Var.getBackgroundDrawableTop();
-                        y = ((childAt.getY() + da7Var.getY()) + yd2Var.getBackgroundDrawableBottom()) - bm.M(1.0f);
-                        f = x;
-                        f2 = x2;
-                        M = bm.M(2.0f) + y2;
-                    }
-                    f3 = Math.min(Math.min(f3, f), f2);
-                    f6 = Math.max(Math.max(f6, f), f2);
-                    f5 = Math.min(Math.min(f5, M), y);
-                    f4 = Math.max(Math.max(f4, M), y);
-                } else if (childAt instanceof lm1) {
-                    lm1 lm1Var = (lm1) childAt;
-                    if (lm1Var instanceof ih2) {
-                        ih2 ih2Var = (ih2) lm1Var;
-                        if (ih2Var.y0 != null && (u4bVar = ih2Var.E0) != null && u4bVar.Q != null) {
-                            float x3 = lm1Var.getX() + da7Var.getX() + lm1Var.getBoundsLeft();
-                            float x4 = lm1Var.getX() + da7Var.getX() + lm1Var.getBoundsRight();
-                            float y3 = lm1Var.getY() + da7Var.getY();
-                            float y4 = lm1Var.getY() + da7Var.getY() + lm1Var.getMeasuredHeight();
-                            f3 = Math.min(Math.min(f3, x3), x4);
-                            f6 = Math.max(Math.max(f6, x3), x4);
-                            f5 = Math.min(Math.min(f5, y3), y4);
-                            f4 = Math.max(Math.max(f4, y3), y4);
-                        }
-                    }
-                }
-                i++;
-            } else {
-                rectF.set(f3, f5, f6, f4);
-                return bm.M(goa.U0);
-            }
-        }
-    }
-
-    public final void s() {
-        ea7 ea7Var = this.t0;
-        ea7Var.invalidate();
-        for (int i = 0; i < ea7Var.getChildCount(); i++) {
-            ea7Var.getChildAt(i).invalidate();
-        }
-    }
-
-    public void setupTheme(defpackage.dib r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka7.setupTheme(dib):void");
+        float O = bm.O(5.66f);
+        float M = bm.M(2.0f) + O + bm.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = bm.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = bm.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

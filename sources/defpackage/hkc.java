@@ -1,61 +1,19 @@
 package defpackage;
+public final class hkc extends w68 {
+    public final zu5 c;
 
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
-public final class hkc extends ikc {
-    @Override
-    public final boolean h() {
-        if (!super.h()) {
-            return false;
-        }
-        try {
-            Class<?> cls = this.a.getClass();
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getByte", Object.class, cls2);
-            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
-            cls.getMethod("getBoolean", Object.class, cls2);
-            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
-            cls.getMethod("getFloat", Object.class, cls2);
-            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
-            cls.getMethod("getDouble", Object.class, cls2);
-            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
-            return true;
-        } catch (Throwable th) {
-            jkc.i(th);
-            return false;
-        }
+    public hkc(String str, ji9 ji9Var) {
+        super(str, null, false, 1);
+        this.c = zu5.q(ji9Var);
     }
 
     @Override
-    public final boolean i() {
-        Unsafe unsafe = this.a;
-        if (unsafe != null) {
-            try {
-                Class<?> cls = unsafe.getClass();
-                cls.getMethod("objectFieldOffset", Field.class);
-                Class<?> cls2 = Long.TYPE;
-                cls.getMethod("getLong", Object.class, cls2);
-                if (jkc.c() != null) {
-                    try {
-                        Class<?> cls3 = unsafe.getClass();
-                        cls3.getMethod("getByte", cls2);
-                        cls3.getMethod("putByte", cls2, Byte.TYPE);
-                        cls3.getMethod("getInt", cls2);
-                        cls3.getMethod("putInt", cls2, Integer.TYPE);
-                        cls3.getMethod("getLong", cls2);
-                        cls3.getMethod("putLong", cls2, cls2);
-                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
-                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
-                        return true;
-                    } catch (Throwable th) {
-                        jkc.i(th);
-                        return false;
-                    }
-                }
-            } catch (Throwable th2) {
-                jkc.i(th2);
-            }
+    public final String getMessage() {
+        String message = super.getMessage();
+        zu5 zu5Var = this.c;
+        if (zu5Var.isEmpty()) {
+            return message;
         }
-        return false;
+        return message + "\nsniff failures: " + zu5Var;
     }
 }

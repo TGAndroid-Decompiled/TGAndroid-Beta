@@ -1,37 +1,34 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class m8b implements TextWatcher {
-    public boolean a;
-    public int b = 2;
-    public final EditTextBoldCursor c;
-    public final x28 d;
-    public final long e;
-    public final boolean f;
-    public final o61 h;
-    public final TextView n;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class m8b extends ReplacementSpan {
+    public final Paint a;
+    public final vub b;
+    public final int c;
 
-    public m8b(EditTextBoldCursor editTextBoldCursor, x28 x28Var, long j, boolean z, o61 o61Var, TextView textView) {
-        this.c = editTextBoldCursor;
-        this.d = x28Var;
-        this.e = j;
-        this.f = z;
-        this.h = o61Var;
-        this.n = textView;
+    public m8b(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(eyb.p1(0.1f, i));
+        this.b = new vub(str, 13.0f, bm.o());
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m8b.afterTextChanged(android.text.Editable):void");
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = bm.P;
+        int i6 = i3 + i5;
+        rectF.set(f, (i6 - bm.M(20.0f)) / 2.0f, bm.M(12.0f) + f + this.b.c, (bm.M(20.0f) + i6) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), this.a);
+        int i7 = this.c;
+        this.b.c(f + bm.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (bm.M(12.0f) + this.b.c);
     }
 }

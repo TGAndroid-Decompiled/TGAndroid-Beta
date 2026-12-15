@@ -1,24 +1,44 @@
 package defpackage;
-public final class mec implements r56, q56 {
-    public final hfc a;
-    public final ab7 b;
-    public final e31 c;
-    public final kr2 d;
 
-    public mec(hfc hfcVar, ab7 ab7Var, e31 e31Var, kr2 kr2Var) {
-        this.a = hfcVar;
-        this.b = ab7Var;
-        this.c = e31Var;
-        this.d = kr2Var;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+public final class mec extends ScrollView {
+    public Drawable a;
+    public gn b;
+    public boolean c;
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        gn gnVar = this.b;
+        if (canScrollVertically(-1)) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float e = gnVar.e(false, f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131231243);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
+        }
     }
 
     @Override
-    public final void a(String str) {
-        bm.f3(new n6b(this.a, this.b, str, this.c, this.d, (byte) 9));
-    }
-
-    @Override
-    public final void k(Exception exc) {
-        bm.f3(new a2b(this.a, this.b, this.c, this.d, (byte) 17));
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
+        }
     }
 }

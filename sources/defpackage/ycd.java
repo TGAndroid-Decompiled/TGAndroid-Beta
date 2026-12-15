@@ -1,15 +1,44 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.animation.Interpolator;
-public final class ycd {
-    public xcd a;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
+public final class ycd extends zcd {
+    public final WindowInsetsAnimation e;
 
-    public ycd(int i, Interpolator interpolator, long j) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            this.a = new wcd(pf3.b(i, interpolator, j));
-        } else {
-            this.a = new xcd(i, interpolator, j);
-        }
+    public ycd(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
+    }
+
+    public static vw5 e(WindowInsetsAnimation.Bounds bounds) {
+        return vw5.c(bounds.getUpperBound());
+    }
+
+    public static vw5 f(WindowInsetsAnimation.Bounds bounds) {
+        return vw5.c(bounds.getLowerBound());
+    }
+
+    public static void g(FrameLayout frameLayout, ncd ncdVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new xcd(ncdVar));
+    }
+
+    @Override
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

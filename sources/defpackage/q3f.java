@@ -1,17 +1,24 @@
 package defpackage;
-public final class q3f implements fz7 {
-    public static final q3f a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
+import java.util.List;
+public abstract class q3f {
+    public static void a(mob mobVar, int i, ew2 ew2Var) {
+        long d = mobVar.d(i);
+        List g = mobVar.g(d);
+        if (!g.isEmpty()) {
+            if (i != mobVar.h() - 1) {
+                long d2 = mobVar.d(i + 1) - mobVar.d(i);
+                if (d2 > 0) {
+                    ew2Var.accept(new k73(d, d2, g));
+                    return;
+                }
+                return;
+            }
+            trb.a();
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static void b(defpackage.mob r12, defpackage.vob r13, defpackage.ew2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q3f.b(mob, vob, ew2):void");
     }
 }

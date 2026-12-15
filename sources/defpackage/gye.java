@@ -1,17 +1,10 @@
 package defpackage;
-public final class gye implements fz7 {
-    public static final gye a = new Object();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)));
+public abstract class gye {
+    public static final java.lang.Object a(defpackage.kq4 r5, defpackage.rz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gye.a(kq4, rz2):java.lang.Object");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final java.lang.Object b(defpackage.kq4 r4, defpackage.rz2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gye.b(kq4, rz2):java.lang.Object");
     }
 }

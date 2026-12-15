@@ -1,235 +1,62 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class r6b implements RequestDelegate {
-    public final byte a;
-    public final t6b b;
+public final class r6b implements zmc {
+    public final e7b a;
+    public final long b;
+    public final int c;
+    public final boolean[] d;
+    public final smc e;
+    public final Context f;
+    public final ayb g;
+    public final TLRPC.ChatInvite h;
+    public final String i;
 
-    public r6b(t6b t6bVar, byte b) {
-        this.a = b;
-        this.b = t6bVar;
+    public r6b(e7b e7bVar, long j, int i, boolean[] zArr, smc smcVar, Context context, ayb aybVar, TLRPC.ChatInvite chatInvite, String str) {
+        this.a = e7bVar;
+        this.b = j;
+        this.c = i;
+        this.d = zArr;
+        this.e = smcVar;
+        this.f = context;
+        this.g = aybVar;
+        this.h = chatInvite;
+        this.i = str;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final t6b t6bVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        t6b t6bVar2 = t6bVar;
-                        switch (b2) {
-                            case 0:
-                                long j = t6bVar2.b;
-                                int i = t6bVar2.a;
-                                ArrayList arrayList = t6bVar2.e;
-                                if (tLObject2 instanceof TL_stars.TL_starGiftCollections) {
-                                    arrayList.clear();
-                                    arrayList.addAll(((TL_stars.TL_starGiftCollections) tLObject2).collections);
-                                    t6bVar2.j();
-                                    int size = arrayList.size();
-                                    int i2 = 0;
-                                    while (i2 < size) {
-                                        Object obj = arrayList.get(i2);
-                                        i2++;
-                                        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
-                                        if (t6bVar2.e(tL_starGiftCollection.collection_id) == null) {
-                                            u6b u6bVar = new u6b(i, j, false);
-                                            int i3 = tL_starGiftCollection.collection_id;
-                                            u6bVar.c = true;
-                                            u6bVar.d = i3;
-                                            t6bVar2.h.put(Integer.valueOf(i3), u6bVar);
-                                        }
-                                    }
-                                    t6bVar2.d = true;
-                                    t6bVar2.c = false;
-                                    rv7.f(i).k(235, Long.valueOf(j), t6bVar2);
-                                    return;
-                                } else if (tLObject2 instanceof TL_stars.TL_starGiftCollectionsNotModified) {
-                                    t6bVar2.j();
-                                    t6bVar2.d = true;
-                                    t6bVar2.c = false;
-                                    rv7.f(i).k(235, Long.valueOf(j), t6bVar2);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            case 1:
-                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
-                                    TL_stars.TL_starGiftCollection tL_starGiftCollection2 = (TL_stars.TL_starGiftCollection) tLObject2;
-                                    int f = t6bVar2.f(tL_starGiftCollection2.collection_id);
-                                    if (f >= 0) {
-                                        t6bVar2.e.set(f, tL_starGiftCollection2);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
-                                    TL_stars.TL_starGiftCollection tL_starGiftCollection3 = (TL_stars.TL_starGiftCollection) tLObject2;
-                                    int f2 = t6bVar2.f(tL_starGiftCollection3.collection_id);
-                                    if (f2 >= 0) {
-                                        t6bVar2.e.set(f2, tL_starGiftCollection3);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                t6bVar2.getClass();
-                                return;
-                        }
-                    }
-                });
+    public final void a(Object obj) {
+        zmc zmcVar = (zmc) obj;
+        e7b e7bVar = this.a;
+        long j = e7bVar.f.amount;
+        long j2 = this.b;
+        int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+        boolean[] zArr = this.d;
+        smc smcVar = this.e;
+        TLRPC.ChatInvite chatInvite = this.h;
+        String str = this.i;
+        if (i < 0) {
+            boolean j5 = mj7.s1(this.c).j5();
+            Context context = this.f;
+            ayb aybVar = this.g;
+            if (!j5) {
+                if (zmcVar != null) {
+                    zmcVar.a(Boolean.FALSE);
+                }
+                if (!zArr[0]) {
+                    smcVar.a("cancelled", 0L);
+                    zArr[0] = true;
+                }
+                e7b.d0(context, aybVar);
                 return;
-            case 1:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        t6b t6bVar2 = t6bVar;
-                        switch (b2) {
-                            case 0:
-                                long j = t6bVar2.b;
-                                int i = t6bVar2.a;
-                                ArrayList arrayList = t6bVar2.e;
-                                if (tLObject2 instanceof TL_stars.TL_starGiftCollections) {
-                                    arrayList.clear();
-                                    arrayList.addAll(((TL_stars.TL_starGiftCollections) tLObject2).collections);
-                                    t6bVar2.j();
-                                    int size = arrayList.size();
-                                    int i2 = 0;
-                                    while (i2 < size) {
-                                        Object obj = arrayList.get(i2);
-                                        i2++;
-                                        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
-                                        if (t6bVar2.e(tL_starGiftCollection.collection_id) == null) {
-                                            u6b u6bVar = new u6b(i, j, false);
-                                            int i3 = tL_starGiftCollection.collection_id;
-                                            u6bVar.c = true;
-                                            u6bVar.d = i3;
-                                            t6bVar2.h.put(Integer.valueOf(i3), u6bVar);
-                                        }
-                                    }
-                                    t6bVar2.d = true;
-                                    t6bVar2.c = false;
-                                    rv7.f(i).k(235, Long.valueOf(j), t6bVar2);
-                                    return;
-                                } else if (tLObject2 instanceof TL_stars.TL_starGiftCollectionsNotModified) {
-                                    t6bVar2.j();
-                                    t6bVar2.d = true;
-                                    t6bVar2.c = false;
-                                    rv7.f(i).k(235, Long.valueOf(j), t6bVar2);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            case 1:
-                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
-                                    TL_stars.TL_starGiftCollection tL_starGiftCollection2 = (TL_stars.TL_starGiftCollection) tLObject2;
-                                    int f = t6bVar2.f(tL_starGiftCollection2.collection_id);
-                                    if (f >= 0) {
-                                        t6bVar2.e.set(f, tL_starGiftCollection2);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
-                                    TL_stars.TL_starGiftCollection tL_starGiftCollection3 = (TL_stars.TL_starGiftCollection) tLObject2;
-                                    int f2 = t6bVar2.f(tL_starGiftCollection3.collection_id);
-                                    if (f2 >= 0) {
-                                        t6bVar2.e.set(f2, tL_starGiftCollection3);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                t6bVar2.getClass();
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                t6bVar.getClass();
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        t6b t6bVar2 = t6bVar;
-                        switch (b2) {
-                            case 0:
-                                long j = t6bVar2.b;
-                                int i = t6bVar2.a;
-                                ArrayList arrayList = t6bVar2.e;
-                                if (tLObject2 instanceof TL_stars.TL_starGiftCollections) {
-                                    arrayList.clear();
-                                    arrayList.addAll(((TL_stars.TL_starGiftCollections) tLObject2).collections);
-                                    t6bVar2.j();
-                                    int size = arrayList.size();
-                                    int i2 = 0;
-                                    while (i2 < size) {
-                                        Object obj = arrayList.get(i2);
-                                        i2++;
-                                        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
-                                        if (t6bVar2.e(tL_starGiftCollection.collection_id) == null) {
-                                            u6b u6bVar = new u6b(i, j, false);
-                                            int i3 = tL_starGiftCollection.collection_id;
-                                            u6bVar.c = true;
-                                            u6bVar.d = i3;
-                                            t6bVar2.h.put(Integer.valueOf(i3), u6bVar);
-                                        }
-                                    }
-                                    t6bVar2.d = true;
-                                    t6bVar2.c = false;
-                                    rv7.f(i).k(235, Long.valueOf(j), t6bVar2);
-                                    return;
-                                } else if (tLObject2 instanceof TL_stars.TL_starGiftCollectionsNotModified) {
-                                    t6bVar2.j();
-                                    t6bVar2.d = true;
-                                    t6bVar2.c = false;
-                                    rv7.f(i).k(235, Long.valueOf(j), t6bVar2);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            case 1:
-                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
-                                    TL_stars.TL_starGiftCollection tL_starGiftCollection2 = (TL_stars.TL_starGiftCollection) tLObject2;
-                                    int f = t6bVar2.f(tL_starGiftCollection2.collection_id);
-                                    if (f >= 0) {
-                                        t6bVar2.e.set(f, tL_starGiftCollection2);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
-                                    TL_stars.TL_starGiftCollection tL_starGiftCollection3 = (TL_stars.TL_starGiftCollection) tLObject2;
-                                    int f2 = t6bVar2.f(tL_starGiftCollection3.collection_id);
-                                    if (f2 >= 0) {
-                                        t6bVar2.e.set(f2, tL_starGiftCollection3);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                t6bVar2.getClass();
-                                return;
-                        }
-                    }
-                });
-                return;
+            }
+            boolean[] zArr2 = {false};
+            z8b z8bVar = new z8b(context, aybVar, j2, 1, chatInvite.title, new fh7(e7bVar, zArr2, str, chatInvite, zArr, smcVar, zmcVar, (byte) 18), 0L);
+            z8bVar.setOnDismissListener(new vv0(e7bVar, zmcVar, zArr2, zArr, smcVar, (byte) 2));
+            z8bVar.show();
+            return;
         }
+        e7bVar.Z(str, chatInvite, new j5b(zmcVar, zArr, smcVar));
     }
 }

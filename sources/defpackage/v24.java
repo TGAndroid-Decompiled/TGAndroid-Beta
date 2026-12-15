@@ -1,53 +1,60 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class v24 implements Runnable {
-    public final byte a;
-    public final i54 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class v24 extends FrameLayout {
+    public final boolean a;
+    public final p54 b;
 
-    public v24(i54 i54Var, byte b) {
-        this.a = b;
-        this.b = i54Var;
+    public v24(p54 p54Var, Context context, boolean z) {
+        super(context);
+        this.b = p54Var;
+        this.a = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        i54 i54Var = this.b;
-        switch (b) {
-            case 0:
-                a34 a34Var = i54Var.x.R.H0;
-                if (!a34Var.G) {
-                    a34Var.d(true);
-                    Utilities.B(new v24(i54Var, (byte) 1), new h54(i54Var, (byte) 0));
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = i54Var.r;
-                ArrayList arrayList2 = i54Var.h;
-                j54 j54Var = i54Var.x;
-                o54 o54Var = j54Var.R;
-                if (j54Var.N == i54Var.b) {
-                    arrayList2.remove(arrayList);
-                    j54Var.F = i54Var.c;
-                    j54Var.G = i54Var.d;
-                    j54Var.H = i54Var.e;
-                    j54Var.I = i54Var.f;
-                    j54Var.J = arrayList2;
-                    j54Var.K = i54Var.n;
-                    j54Var.L = new ArrayList(arrayList);
-                    o54Var.H0.d(false);
-                    ig9 adapter = o54Var.E0.getAdapter();
-                    j54 j54Var2 = o54Var.A0;
-                    if (adapter != j54Var2) {
-                        o54Var.E0.setAdapter(j54Var2);
-                    }
-                    j54Var.f();
-                    return;
-                }
-                return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        p54 p54Var = this.b;
+        c34 c34Var = p54Var.C0;
+        x24 x24Var = p54Var.E0;
+        b34 b34Var = p54Var.H0;
+        if (!this.a && (view == x24Var || view == b34Var)) {
+            canvas.save();
+            float y = c34Var.getY() + c34Var.getMeasuredHeight() + 1.0f;
+            if (view == x24Var) {
+                y = Math.max(y, b34Var.getY() + b34Var.getMeasuredHeight() + 1.0f);
+            }
+            canvas.clipRect(0.0f, y - (bm.M(16.0f) * p54Var.a.e), getMeasuredWidth(), getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        p54 p54Var = this.b;
+        p54Var.L0 = true;
+        p54Var.Z();
+        i34 i34Var = p54Var.U0;
+        if (i34Var != null) {
+            i34Var.a();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        p54 p54Var = this.b;
+        p54Var.L0 = false;
+        p54Var.Z();
+        i34 i34Var = p54Var.U0;
+        if (i34Var != null) {
+            i34Var.a();
         }
     }
 }

@@ -1,69 +1,52 @@
 package defpackage;
-public final class e66 implements by3 {
-    public final String a;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import org.telegram.messenger.a;
+import ru.noties.jlatexmath.JLatexMathAndroid;
+import ru.noties.jlatexmath.JLatexMathDrawable;
+public final class e66 {
+    public static volatile boolean e = false;
+    public final Bitmap a;
     public final int b;
-    public final s68 c;
-    public final nf1 d;
-    public dcc e;
-    public String f;
-    public hs4 g;
-    public byte h;
-    public int i;
-    public int j;
-    public short k;
-    public long l;
-    public boolean m;
-    public int n;
-    public int o;
-    public int p;
-    public boolean q;
-    public long r;
-    public int s;
-    public long t;
-    public int u;
-    public String v;
+    public final int c;
+    public final int d;
 
-    public e66(String str, int i) {
-        this.a = str;
+    public e66(Bitmap bitmap, int i, int i2, int i3) {
+        this.a = bitmap;
         this.b = i;
-        s68 s68Var = new s68(1024);
-        this.c = s68Var;
-        byte[] bArr = s68Var.a;
-        this.d = new nf1(bArr.length, bArr);
-        this.l = -9223372036854775807L;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override
-    public final void b(defpackage.s68 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e66.b(s68):void");
-    }
-
-    @Override
-    public final void d() {
-        this.h = (byte) 0;
-        this.l = -9223372036854775807L;
-        this.m = false;
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        this.l = j;
-    }
-
-    @Override
-    public final void h(db4 db4Var, tgc tgcVar) {
-        tgcVar.a();
-        tgcVar.b();
-        this.e = db4Var.m0(tgcVar.d, 1);
-        tgcVar.b();
-        this.f = tgcVar.e;
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void f() {
+    public static e66 a(String str, float f, boolean z) {
+        if (str != null && !str.isEmpty()) {
+            try {
+                if (!e) {
+                    synchronized (e66.class) {
+                        if (!e) {
+                            JLatexMathAndroid.init(a.b);
+                            e = true;
+                        }
+                    }
+                }
+                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
+                int intrinsicWidth = build.getIntrinsicWidth();
+                int intrinsicHeight = build.getIntrinsicHeight();
+                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
+                    int i = 0;
+                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+                    build.draw(new Canvas(createBitmap));
+                    if (z) {
+                        i = build.icon().getIconDepth();
+                    }
+                    return new e66(createBitmap, intrinsicWidth, intrinsicHeight, i);
+                }
+            } catch (Throwable th) {
+                cg4.g(th, true);
+            }
+        }
+        return null;
     }
 }

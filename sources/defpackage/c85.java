@@ -1,40 +1,75 @@
 package defpackage;
+
+import org.telegram.ui.Wallet.c;
 public final class c85 implements Runnable {
     public final byte a;
-    public final qmc b;
-    public final Exception c;
+    public final smc b;
 
-    public c85(qmc qmcVar, Exception exc, byte b) {
-        this.a = b;
-        this.b = qmcVar;
-        this.c = exc;
+    public c85(c cVar, smc smcVar) {
+        this.a = (byte) 0;
+        this.b = smcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = "NULL_ERROR";
-        Exception exc = this.c;
-        qmc qmcVar = this.b;
+        smc smcVar = this.b;
         switch (b) {
             case 0:
-                if (exc.getMessage() != null) {
-                    str = exc.getMessage();
-                }
-                qmcVar.a(null, str);
+                c.m("getSecretPhrase: password request closed without a result");
+                smcVar.a(null, "WALLET_SEND_CANCELLED");
                 return;
             case 1:
-                if (exc.getMessage() != null) {
-                    str = exc.getMessage();
-                }
-                qmcVar.a(null, str);
+                smcVar.a(null, "CANCELLED");
                 return;
             case 2:
-                qmcVar.a(null, exc.getMessage());
+                smcVar.a(null, "EMPTY");
+                return;
+            case 3:
+                smcVar.a(Boolean.FALSE, null);
+                return;
+            case 4:
+                smcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                return;
+            case 5:
+                smcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                return;
+            case 6:
+                cg4.b("StarsController.buy onCanceled");
+                bm.f3(new c85(smcVar, (byte) 3));
+                return;
+            case 7:
+                smcVar.a(null, Boolean.FALSE);
+                return;
+            case 8:
+                smcVar.a(null, "Wallet engine is closed");
+                return;
+            case 9:
+                smcVar.a(null, "NO_WALLET_ENGINE");
+                return;
+            case 10:
+                smcVar.a(null, "NO_WALLET_ENGINE");
+                return;
+            case 11:
+                smcVar.a(null, "Recovery phrase is required");
+                return;
+            case 12:
+                smcVar.a(null, "Transaction hash is required");
+                return;
+            case 13:
+                smcVar.a(null, "NO_WALLET_ENGINE");
+                return;
+            case 14:
+                smcVar.a(null, "NO_WALLET_ENGINE");
                 return;
             default:
-                qmcVar.a(null, exc.getMessage());
+                smcVar.a(null, "NO_WALLET_ENGINE");
                 return;
         }
+    }
+
+    public c85(smc smcVar, byte b) {
+        this.a = b;
+        this.b = smcVar;
     }
 }

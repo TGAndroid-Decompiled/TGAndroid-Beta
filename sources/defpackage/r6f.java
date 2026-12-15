@@ -1,79 +1,31 @@
 package defpackage;
+
+import j$.util.DesugarCollections;
+import java.util.List;
 public abstract class r6f {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            switch (charAt) {
-                case '!':
-                case '\"':
-                case '#':
-                case '$':
-                case '%':
-                case '&':
-                case '\'':
-                case '(':
-                case ')':
-                case '*':
-                case '+':
-                case ',':
-                case '-':
-                case '.':
-                case '/':
-                    return true;
-                default:
-                    switch (charAt) {
-                        case ':':
-                        case ';':
-                        case '<':
-                        case '=':
-                        case '>':
-                        case '?':
-                        case '@':
-                            return true;
-                        default:
-                            switch (charAt) {
-                                case '[':
-                                case '\\':
-                                case ']':
-                                case '^':
-                                case '_':
-                                case '`':
-                                    return true;
-                                default:
-                                    switch (charAt) {
-                                        case '{':
-                                        case '|':
-                                        case '}':
-                                        case '~':
-                                            return true;
-                                        default:
-                                            return false;
-                                    }
-                            }
-                    }
-            }
-        }
-        return false;
-    }
+    public static final b7f a = new Object();
+    public static final p7f b = new Object();
 
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
-        }
-        return i2;
-    }
+    public abstract void a(f3f f3fVar, f3f f3fVar2, long j);
 
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) bgf.l(obj, j);
+        if (list instanceof w6f) {
+            unmodifiableList = ((w6f) list).zze();
+        } else if (!b7f.c.isAssignableFrom(list.getClass())) {
+            if ((list instanceof qbf) && (list instanceof c5f)) {
+                c5f c5fVar = (c5f) list;
+                if (c5fVar.zza()) {
+                    c5fVar.zzb();
+                    return;
+                }
+                return;
             }
-            i++;
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } else {
+            return;
         }
-        return i2;
+        bgf.d(j, obj, unmodifiableList);
     }
 }

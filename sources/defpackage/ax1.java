@@ -11,9 +11,9 @@ public final class ax1 implements ValueAnimator.AnimatorUpdateListener {
     public final Object d;
     public final Object e;
 
-    public ax1(kw5 kw5Var, pp8 pp8Var, e21 e21Var, float f) {
-        this.c = kw5Var;
-        this.d = pp8Var;
+    public ax1(lw5 lw5Var, qp8 qp8Var, e21 e21Var, float f) {
+        this.c = lw5Var;
+        this.d = qp8Var;
         this.e = e21Var;
         this.b = f;
     }
@@ -68,21 +68,21 @@ public final class ax1 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 e21 e21Var = (e21) obj;
-                oj9 oj9Var = ((kw5) obj3).a;
+                pj9 pj9Var = ((lw5) obj3).a;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z98 z98Var = new z98(new pp8[]{(pp8) obj2});
+                aa8 aa8Var = new aa8(new qp8[]{(qp8) obj2});
                 e21Var.getClass();
                 if (e21Var instanceof a21) {
                     currentColor = -1;
                 } else {
-                    currentColor = oj9Var.getCurrentColor();
+                    currentColor = pj9Var.getCurrentColor();
                 }
-                z98Var.c = currentColor;
-                z98Var.d = floatValue2 * f2;
-                z98Var.e = e21Var;
-                b68 painting = oj9Var.getPainting();
+                aa8Var.c = currentColor;
+                aa8Var.d = floatValue2 * f2;
+                aa8Var.e = e21Var;
+                c68 painting = pj9Var.getPainting();
                 if (painting.L == null) {
-                    painting.f.f(new r47(painting, z98Var, true, true, null, (byte) 1));
+                    painting.f.f(new s47(painting, aa8Var, true, true, null, (byte) 1));
                     return;
                 }
                 return;

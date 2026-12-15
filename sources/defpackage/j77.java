@@ -1,316 +1,325 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Collections;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.TextView;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
-public abstract class j77 implements w67 {
-    public final boolean a;
-    public boolean b;
-    public final e g;
-    public final FrameLayout h;
-    public final z67 i;
-    public final long j;
-    public final int k;
-    public final boolean l;
-    public FrameLayout m;
-    public wcb n;
-    public wcb o;
-    public dg9 p;
-    public qo4 q;
+import org.telegram.ui.LaunchActivity;
+public final class j77 extends Dialog {
+    public final i77 E;
+    public final k77 F;
+    public final int a;
+    public final int b;
+    public final Drawable c;
+    public final TextView d;
+    public final TextView e;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final l29 h;
+    public final g77 n;
     public TLRPC.TL_chatInviteImporter r;
-    public i77 s;
-    public String t;
-    public a77 u;
-    public int v;
-    public boolean w;
-    public boolean y;
-    public boolean z;
-    public final ArrayList c = new ArrayList();
-    public final LongSparseArray d = new LongSparseArray();
-    public final ArrayList e = new ArrayList();
-    public final c77 f = new c77(this);
-    public boolean x = true;
-    public boolean A = true;
-    public boolean B = true;
-    public final a77 C = new a77(this, (byte) 0);
-    public final br2 D = new br2(this, (byte) 25);
+    public ValueAnimator s;
+    public mf0 w;
+    public BitmapDrawable x;
+    public float y;
 
-    public j77(e eVar, FrameLayout frameLayout, long j, boolean z) {
-        this.g = eVar;
-        this.h = frameLayout;
-        this.j = j;
-        int currentAccount = eVar.getCurrentAccount();
-        this.k = currentAccount;
-        this.a = bf2.U(currentAccount, j);
-        this.l = z;
-        this.i = z67.a(currentAccount);
-    }
-
-    public static void k(View view, boolean z, boolean z2) {
-        boolean z3;
-        float f;
-        if (view != null) {
-            int i = 0;
-            if (view.getVisibility() == 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            if (z == z3 && f == view.getAlpha()) {
-                return;
-            }
-            if (z2) {
-                if (z) {
-                    view.setAlpha(0.0f);
-                }
-                view.setVisibility(0);
-                view.animate().alpha(f).setDuration(150L).start();
-                return;
-            }
-            if (!z) {
-                i = 4;
-            }
-            view.setVisibility(i);
-        }
-    }
-
-    public final wcb a() {
+    public j77(k77 k77Var, Activity activity, eg9 eg9Var, ayb aybVar, boolean z) {
+        super(activity, 2131755353);
         int i;
-        int i2;
-        if (this.n == null) {
-            e eVar = this.g;
-            wcb wcbVar = new wcb(eVar.getParentActivity(), null, 16, eVar.getResourceProvider());
-            this.n = wcbVar;
-            boolean z = this.a;
-            if (z) {
-                i = 2131747792;
-            } else {
-                i = 2131747841;
-            }
-            wcbVar.d.setText(hi6.M0(i, null));
-            fd6 fd6Var = this.n.e;
-            if (z) {
-                i2 = 2131747791;
-            } else {
-                i2 = 2131747840;
-            }
-            fd6Var.setText(hi6.M0(i2, null));
-            this.n.setAnimateLayoutChange(true);
-            this.n.setVisibility(8);
-        }
-        return this.n;
-    }
-
-    public final qo4 b() {
-        if (this.q == null) {
-            e eVar = this.g;
-            qo4 qo4Var = new qo4(eVar.getParentActivity(), eVar.getResourceProvider());
-            this.q = qo4Var;
-            qo4Var.setAlpha(0.0f);
-            if (this.B) {
-                ezb.h(cyb.X5, eVar.getResourceProvider(), this.q);
-            }
-            this.q.e(cyb.X5, cyb.U6, -1);
-            this.q.setViewType(15);
-            this.q.setMemberRequestButton(this.a);
-        }
-        return this.q;
-    }
-
-    public final wcb c() {
-        if (this.o == null) {
-            e eVar = this.g;
-            wcb wcbVar = new wcb(eVar.getParentActivity(), null, 1, eVar.getResourceProvider());
-            this.o = wcbVar;
-            if (this.B) {
-                ezb.h(cyb.X5, eVar.getResourceProvider(), wcbVar);
-            }
-            this.o.d.setText(hi6.M0(2131747813, null));
-            this.o.e.setText(hi6.M0(2131745447, null));
-            this.o.setAnimateLayoutChange(true);
-            this.o.setVisibility(8);
-        }
-        return this.o;
-    }
-
-    public final void d(TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z) {
-        TLRPC.User user = (TLRPC.User) this.d.get(tL_chatInviteImporter.user_id);
-        if (user == null) {
-            return;
-        }
-        TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest = new TLRPC.TL_messages_hideChatJoinRequest();
-        tL_messages_hideChatJoinRequest.approved = z;
-        int i = this.k;
-        tL_messages_hideChatJoinRequest.peer = lj7.s1(i).j1(-this.j);
-        tL_messages_hideChatJoinRequest.user_id = lj7.s1(i).q1(user);
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_hideChatJoinRequest, new qi2(this, tL_chatInviteImporter, z, user, tL_messages_hideChatJoinRequest));
-    }
-
-    public final void e() {
-        boolean z = true;
-        if (this.A) {
-            TLRPC.TL_messages_chatInviteImporters tL_messages_chatInviteImporters = (TLRPC.TL_messages_chatInviteImporters) this.i.a.get(this.j);
-            if (tL_messages_chatInviteImporters != null) {
-                this.z = true;
-                g(tL_messages_chatInviteImporters, null, true, true);
-                z = false;
-            }
-        }
-        bm.f3(new clc((byte) 27, this, z));
-    }
-
-    public void f(String str, boolean z, boolean z2) {
-        boolean z3;
-        int i;
-        int i2;
-        boolean isEmpty = TextUtils.isEmpty(str);
-        ArrayList arrayList = this.e;
-        if (isEmpty) {
-            if (arrayList.isEmpty() && !z) {
-                z3 = false;
-            } else {
-                z3 = true;
-            }
-            wcb wcbVar = this.n;
-            if (wcbVar != null) {
-                if (z3) {
-                    i2 = 4;
-                } else {
-                    i2 = 0;
-                }
-                wcbVar.setVisibility(i2);
-            }
-            wcb wcbVar2 = this.o;
-            if (wcbVar2 != null) {
-                wcbVar2.setVisibility(4);
-            }
+        this.F = k77Var;
+        Drawable mutate = getContext().getResources().getDrawable(2131232591).mutate();
+        this.c = mutate;
+        TextView textView = new TextView(getContext());
+        this.d = textView;
+        TextView textView2 = new TextView(getContext());
+        this.e = textView2;
+        i77 i77Var = new i77(this, getContext());
+        this.E = i77Var;
+        setCancelable(true);
+        i77Var.setVisibility(4);
+        int i2 = eyb.A8;
+        e eVar = k77Var.g;
+        eyb.u0(i2, eVar.getResourceProvider());
+        gzb.x(i77Var, mutate, i2, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+        mutate.setCallback(i77Var);
+        Rect rect = new Rect();
+        mutate.getPadding(rect);
+        this.a = rect.top;
+        this.b = rect.left;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, aybVar);
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        gzb.h(i2, eVar.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
+        i77Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout);
+        ?? bd0Var = new bd0(getContext());
+        this.n = bd0Var;
+        l29 l29Var = new l29(activity, eVar.getActionBar(), eg9Var, bd0Var);
+        this.h = l29Var;
+        l29Var.setCreateThumbFromParent(true);
+        i77Var.addView(l29Var);
+        bd0Var.setProfileGalleryView(l29Var);
+        i77Var.addView(bd0Var);
+        textView.setMaxLines(1);
+        gzb.X(textView, eyb.A6, eVar.getResourceProvider());
+        textView.setTextSize(16.0f);
+        textView.setTypeface(bm.o());
+        i77Var.addView(textView);
+        gzb.X(textView2, eyb.s6, eVar.getResourceProvider());
+        textView2.setTextSize(14.0f);
+        i77Var.addView(textView2);
+        c8 c8Var = new c8(0, aybVar, activity, true, false);
+        int i3 = eyb.y8;
+        int i4 = eyb.z8;
+        c8Var.c(i3, i4);
+        int i5 = eyb.C5;
+        c8Var.i(1.0f, i5);
+        if (z) {
+            i = 2131754371;
         } else {
-            if (this.c.isEmpty() && !z) {
-                z3 = false;
-            } else {
-                z3 = true;
+            i = 2131754366;
+        }
+        c8Var.k(ii6.M0(i, null), 2131232350, null);
+        c8Var.setOnClickListener(new View.OnClickListener(this) {
+            public final j77 b;
+
+            {
+                this.b = this;
             }
-            wcb wcbVar3 = this.n;
-            if (wcbVar3 != null) {
-                wcbVar3.setVisibility(4);
-            }
-            wcb wcbVar4 = this.o;
-            if (wcbVar4 != null) {
-                if (z3) {
-                    i = 4;
-                } else {
-                    i = 0;
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                j77 j77Var = this.b;
+                switch (b) {
+                    case 0:
+                        k77 k77Var2 = j77Var.F;
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = j77Var.r;
+                        if (tL_chatInviteImporter != null) {
+                            k77Var2.d(tL_chatInviteImporter, true);
+                        }
+                        k77Var2.s.e(false);
+                        k77Var2.r = null;
+                        return;
+                    case 1:
+                        j77Var.d();
+                        return;
+                    default:
+                        k77 k77Var3 = j77Var.F;
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = j77Var.r;
+                        if (tL_chatInviteImporter2 != null) {
+                            k77Var3.d(tL_chatInviteImporter2, false);
+                        }
+                        k77Var3.s.e(false);
+                        k77Var3.r = null;
+                        return;
                 }
-                wcbVar4.setVisibility(i);
             }
+        });
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
+        c8 c8Var2 = new c8(0, aybVar, activity, false, false);
+        c8Var2.c(i3, i4);
+        c8Var2.i(1.0f, i5);
+        c8Var2.k(ii6.M0(2131745235, null), 2131232265, null);
+        c8Var2.setOnClickListener(new View.OnClickListener(this) {
+            public final j77 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                j77 j77Var = this.b;
+                switch (b) {
+                    case 0:
+                        k77 k77Var2 = j77Var.F;
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = j77Var.r;
+                        if (tL_chatInviteImporter != null) {
+                            k77Var2.d(tL_chatInviteImporter, true);
+                        }
+                        k77Var2.s.e(false);
+                        k77Var2.r = null;
+                        return;
+                    case 1:
+                        j77Var.d();
+                        return;
+                    default:
+                        k77 k77Var3 = j77Var.F;
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = j77Var.r;
+                        if (tL_chatInviteImporter2 != null) {
+                            k77Var3.d(tL_chatInviteImporter2, false);
+                        }
+                        k77Var3.s.e(false);
+                        k77Var3.r = null;
+                        return;
+                }
+            }
+        });
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var2);
+        c8 c8Var3 = new c8(0, aybVar, activity, false, true);
+        c8Var3.c(eyb.k7, eyb.j7);
+        c8Var3.i(1.0f, i5);
+        c8Var3.k(ii6.M0(2131751327, null), 2131232338, null);
+        c8Var3.setOnClickListener(new View.OnClickListener(this) {
+            public final j77 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                j77 j77Var = this.b;
+                switch (b) {
+                    case 0:
+                        k77 k77Var2 = j77Var.F;
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = j77Var.r;
+                        if (tL_chatInviteImporter != null) {
+                            k77Var2.d(tL_chatInviteImporter, true);
+                        }
+                        k77Var2.s.e(false);
+                        k77Var2.r = null;
+                        return;
+                    case 1:
+                        j77Var.d();
+                        return;
+                    default:
+                        k77 k77Var3 = j77Var.F;
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = j77Var.r;
+                        if (tL_chatInviteImporter2 != null) {
+                            k77Var3.d(tL_chatInviteImporter2, false);
+                        }
+                        k77Var3.s.e(false);
+                        k77Var3.r = null;
+                        return;
+                }
+            }
+        });
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var3);
+    }
+
+    public final int c() {
+        int measuredHeight = this.d.getMeasuredHeight() + bm.M(12.0f) + this.h.getMeasuredHeight();
+        TextView textView = this.e;
+        if (textView.getVisibility() != 8) {
+            measuredHeight += textView.getMeasuredHeight() + bm.M(4.0f);
         }
-        k(this.p, z3, true);
-        if (arrayList.isEmpty()) {
-            wcb wcbVar5 = this.n;
-            if (wcbVar5 != null) {
-                wcbVar5.setVisibility(0);
-            }
-            wcb wcbVar6 = this.o;
-            if (wcbVar6 != null) {
-                wcbVar6.setVisibility(4);
-            }
-            k(this.q, false, false);
-            if (this.y && this.l) {
-                this.g.getActionBar().x().h(true);
-            }
+        return this.f.getMeasuredHeight() + bm.M(12.0f) + measuredHeight;
+    }
+
+    public final void d() {
+        k77 k77Var = this.F;
+        e eVar = k77Var.g;
+        if (this.r != null) {
+            k77Var.b = true;
+            super.dismiss();
+            eVar.dismissCurrentDialog();
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", this.r.user_id);
+            eVar.presentFragment(new gw1(bundle));
         }
     }
 
-    public final void g(org.telegram.tgnet.TLRPC.TL_messages_chatInviteImporters r19, java.lang.String r20, boolean r21, boolean r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j77.g(org.telegram.tgnet.TLRPC$TL_messages_chatInviteImporters, java.lang.String, boolean, boolean):void");
+    @Override
+    public final void dismiss() {
+        e(false);
     }
 
-    public final void h(View view) {
-        long j;
-        if (view instanceof x67) {
-            if (this.y) {
-                bm.w1(this.g.getParentActivity().getCurrentFocus());
-            }
-            no6 no6Var = new no6(this, (x67) view, (byte) 20);
-            if (this.y) {
-                j = 100;
-            } else {
-                j = 0;
-            }
-            bm.g3(no6Var, j);
+    public final void e(boolean z) {
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        int[] iArr = new int[2];
+        this.w.getLocationOnScreen(iArr);
+        float f = 1.0f;
+        l29 l29Var = this.h;
+        float width = (this.w.getWidth() * 1.0f) / l29Var.getMeasuredWidth();
+        float width2 = (this.w.getWidth() / 2.0f) / width;
+        float f2 = 1.0f - width;
+        float left = iArr[0] - (l29Var.getLeft() + ((int) ((l29Var.getMeasuredWidth() * f2) / 2.0f)));
+        float top = iArr[1] - (l29Var.getTop() + ((int) ((c() * f2) / 2.0f)));
+        int i = (-this.f.getTop()) / 2;
+        float f3 = 0.0f;
+        if (!z) {
+            f3 = 1.0f;
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f);
+        this.s = ofFloat;
+        ofFloat.addUpdateListener(new e77(this, width, left, top, width2, i, (byte) 0));
+        this.s.addListener(new h77(this, z, width, (byte) 0));
+        this.s.setDuration(220L);
+        this.s.setInterpolator(f73.f);
+        this.s.start();
     }
 
-    public final void i(boolean z) {
+    public final void f() {
         int i;
-        dg9 dg9Var = this.p;
-        if (dg9Var != null && (i = !this.f.c.B ? 1 : 0) >= 0 && i < dg9Var.getChildCount()) {
-            this.p.getChildAt(i).setEnabled(z);
+        BitmapDrawable bitmapDrawable = this.x;
+        if (bitmapDrawable != null) {
+            i = bitmapDrawable.getAlpha();
+        } else {
+            i = 255;
         }
+        Resources resources = getContext().getResources();
+        i77 i77Var = this.E;
+        int measuredWidth = (int) (i77Var.getMeasuredWidth() / 6.0f);
+        int measuredHeight = (int) (i77Var.getMeasuredHeight() / 6.0f);
+        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.scale(0.16666667f, 0.16666667f);
+        canvas.save();
+        e eVar = this.F.g;
+        ((LaunchActivity) eVar.getParentActivity()).N().getView().draw(canvas);
+        canvas.drawColor(hp2.o(-16777216, 76));
+        Dialog visibleDialog = eVar.getVisibleDialog();
+        if (visibleDialog != null) {
+            visibleDialog.getWindow().getDecorView().draw(canvas);
+        }
+        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / 180));
+        BitmapDrawable bitmapDrawable2 = new BitmapDrawable(resources, createBitmap);
+        this.x = bitmapDrawable2;
+        bitmapDrawable2.setAlpha(i);
+        getWindow().setBackgroundDrawable(this.x);
     }
 
-    public final void j(String str) {
-        if (this.u != null) {
-            Utilities.g.a(this.u);
-            this.u = null;
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        getWindow().setWindowAnimations(2131755178);
+        setContentView(this.E, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = getWindow().getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.dimAmount = 0.0f;
+        attributes.gravity = 51;
+        attributes.flags = (attributes.flags & (-3)) | (-2147417856);
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
         }
-        int i = 0;
-        if (this.v != 0) {
-            ConnectionsManager.getInstance(this.k).cancelRequest(this.v, false);
-            this.v = 0;
-        }
-        this.t = str;
-        if (this.z && this.e.isEmpty()) {
-            k(this.q, false, false);
-            return;
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        c77 c77Var = this.f;
-        if (isEmpty) {
-            c77Var.E(this.e);
-            k(this.p, true, true);
-            k(this.q, false, false);
-            wcb wcbVar = this.o;
-            if (wcbVar != null) {
-                wcbVar.setVisibility(4);
-            }
-            if (str == null && this.l) {
-                t7 i2 = this.g.getActionBar().x().i(0);
-                if (this.e.isEmpty()) {
-                    i = 8;
-                }
-                i2.setVisibility(i);
-            }
-        } else {
-            c77Var.E(Collections.EMPTY_LIST);
-            k(this.p, false, false);
-            k(this.q, true, true);
-            sr3 sr3Var = Utilities.g;
-            a77 a77Var = new a77(this, (byte) 2);
-            this.u = a77Var;
-            sr3Var.c(a77Var, 300L);
-        }
-        if (str != null) {
-            wcb wcbVar2 = this.n;
-            if (wcbVar2 != null) {
-                wcbVar2.setVisibility(4);
-            }
-            wcb wcbVar3 = this.o;
-            if (wcbVar3 != null) {
-                wcbVar3.setVisibility(4);
-            }
-        }
+        getWindow().setAttributes(attributes);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        bm.g3(new g86(this, (byte) 27), 80L);
     }
 }

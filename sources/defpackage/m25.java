@@ -1,55 +1,83 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-public final class m25 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public final RectF c;
-    public final boolean d;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class m25 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public m25(int i, boolean z) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new RectF();
-        this.d = z;
-        textPaint.setTypeface(bm.q1("fonts/rmono.ttf"));
-        textPaint.setTextSize(bm.M(13.0f));
-        textPaint.setColor(i);
-        paint.setColor(cyb.p1(0.08f, i));
+    public m25(byte b, Object obj, Object obj2, Object obj3, Object obj4, TLRPC.TL_error tL_error) {
+        this.a = b;
+        this.b = obj;
+        this.f = tL_error;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    private final void a() {
+        fs7 fs7Var = (fs7) this.b;
+        TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) this.c;
+        TLRPC.TL_inputPhoneContact tL_inputPhoneContact = (TLRPC.TL_inputPhoneContact) this.d;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
+        TLRPC.TL_contacts_importContacts tL_contacts_importContacts = (TLRPC.TL_contacts_importContacts) this.e;
+        e eVar = fs7Var.B1;
+        fs7Var.w1 = false;
+        if (tL_contacts_importedContacts != null) {
+            if (!tL_contacts_importedContacts.users.isEmpty()) {
+                mj7.s1(fs7Var.a).k4(tL_contacts_importedContacts.users, false);
+                mj7.s1(fs7Var.a).J3(tL_contacts_importedContacts.users.get(0), null, eVar, 1);
+                fs7Var.dismiss();
+                return;
+            } else if (eVar.getParentActivity() == null) {
+                return;
+            } else {
+                bm.W3(fs7Var.M1, true, 0.5f, true, true);
+                bm.W3(fs7Var.N1, false, 0.5f, true, true);
+                dk.u(eVar, tL_inputPhoneContact.first_name, tL_inputPhoneContact.last_name, tL_inputPhoneContact.phone);
+                return;
+            }
+        }
+        bm.W3(fs7Var.M1, true, 0.5f, true, true);
+        bm.W3(fs7Var.N1, false, 0.5f, true, true);
+        dk.c0(fs7Var.a, tL_error, eVar, tL_contacts_importContacts, new Object[0]);
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        TextPaint textPaint = this.a;
-        float measureText = textPaint.measureText(charSequence, i, i2);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = this.c;
-        rectF.set(f, f2 - bm.M(9.5f), f + measureText + bm.M(8.0f), bm.M(9.5f) + f2);
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), this.b);
-        if (this.d) {
-            int color = textPaint.getColor();
-            int p1 = cyb.p1(0.0f, color);
-            float M = f + bm.M(4.0f);
-            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, p1, p1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
-        }
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        canvas.drawText(charSequence, i, i2, f + bm.M(4.0f), zu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
-        textPaint.setShader(null);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m25.run():void");
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return bm.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
+    public m25(KeyEvent.Callback callback, TLObject tLObject, Object obj, TLRPC.TL_error tL_error, TLObject tLObject2, byte b) {
+        this.a = b;
+        this.b = callback;
+        this.c = tLObject;
+        this.d = obj;
+        this.f = tL_error;
+        this.e = tLObject2;
+    }
+
+    public m25(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+    }
+
+    public m25(Object obj, Object obj2, TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = tLObject;
+        this.e = tLObject2;
+        this.f = tL_error;
     }
 }

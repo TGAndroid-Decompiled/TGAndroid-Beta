@@ -3,7 +3,7 @@ package defpackage;
 import android.net.Uri;
 public final class zj2 {
     public final String a;
-    public final rz6 b;
+    public final sz6 b;
     public final Uri c;
     public final String d;
     public final int e;

@@ -1,62 +1,84 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class kb4 implements TextView.OnEditorActionListener {
-    public final jb4 a;
-    public final int b;
-    public final ab7 c;
-    public final boolean d;
-    public final de[] e;
-    public final View f;
-    public final nb4 g;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class kb4 extends yw3 {
+    public final fm f2;
+    public int g2;
+    public final io h2;
+    public final int i2;
+    public final ayb j2;
 
-    public kb4(nb4 nb4Var, jb4 jb4Var, int i, ab7 ab7Var, boolean z, de[] deVarArr, View view) {
-        this.g = nb4Var;
-        this.a = jb4Var;
-        this.b = i;
-        this.c = ab7Var;
-        this.d = z;
-        this.e = deVarArr;
-        this.f = view;
+    public kb4(Activity activity, ayb aybVar, int i, ayb aybVar2) {
+        super(activity, aybVar);
+        this.i2 = i;
+        this.j2 = aybVar2;
+        this.f2 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.h2 = ioVar;
+        ioVar.n(0.2f, 160L, f73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        String charSequence;
-        if (i != 6) {
-            return false;
-        }
-        jb4 jb4Var = this.a;
-        if (jb4Var.getText().toString().length() > this.b) {
-            bm.C3(jb4Var);
-            return true;
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {jb4Var.getText()};
-        nb4 nb4Var = this.g;
-        tL_textWithEntities.entities = py6.d0(nb4Var.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence2 = charSequenceArr[0];
-        if (charSequence2 == null) {
-            charSequence = "";
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.g2 < 0) {
+            i = eyb.j7;
         } else {
-            charSequence = charSequence2.toString();
+            i = eyb.J5;
         }
-        tL_textWithEntities.text = charSequence;
-        nb4Var.a(this.c, tL_textWithEntities, this.d);
-        de[] deVarArr = this.e;
-        de deVar = deVarArr[0];
-        if (deVar != null) {
-            deVar.dismiss();
+        int a = this.f2.a(eyb.u0(i, this.j2), false);
+        io ioVar = this.h2;
+        ioVar.u(a);
+        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        ioVar.draw(canvas);
+    }
+
+    @Override
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(2131296493) != null) {
+            return;
         }
-        if (deVarArr[0] == nb4.i) {
-            nb4.i = null;
+        menu.removeItem(16908341);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131753658, null));
+        spannableStringBuilder.setSpan(new fic(bm.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ii6.M0(2131748808, null));
+        spannableStringBuilder2.setSpan(new fic(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
+        menu.add(2131296498, 2131296500, 8, ii6.M0(2131751703, null));
+        menu.add(2131296498, 2131296505, 9, ii6.M0(2131745979, null));
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        io ioVar = this.h2;
+        if (ioVar != null) {
+            this.g2 = this.i2 - charSequence.length();
+            ioVar.a();
+            if (this.g2 > 4) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.g2);
+            }
+            ioVar.t(valueOf, true, true);
         }
-        View view = this.f;
-        if (view != null) {
-            view.requestFocus();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
+            return false;
         }
         return true;
     }

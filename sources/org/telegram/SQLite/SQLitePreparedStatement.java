@@ -86,7 +86,7 @@ public class SQLitePreparedStatement {
                     sb.append(this.query);
                     sb.append(" took ");
                     sb.append(elapsedRealtime);
-                    ps9.r("ms", sb);
+                    qs9.r("ms", sb);
                 }
             }
             try {
@@ -94,7 +94,7 @@ public class SQLitePreparedStatement {
                 finalize(this.sqliteStatementHandle);
             } catch (SQLiteException e) {
                 if (o21.a) {
-                    bg4.e(e.getMessage(), e);
+                    cg4.e(e.getMessage(), e);
                 }
             }
         }
@@ -130,7 +130,7 @@ public class SQLitePreparedStatement {
                         } else if (obj instanceof Long) {
                             sQLitePreparedStatement.bindLong(sQLitePreparedStatement.sqliteStatementHandle, i2, ((Long) obj).longValue());
                         } else {
-                            id8.h();
+                            jd8.h();
                             return null;
                         }
                     }
@@ -145,7 +145,7 @@ public class SQLitePreparedStatement {
             }
             return new SQLiteCursor(this);
         }
-        id8.h();
+        jd8.h();
         return null;
     }
 

@@ -1,21 +1,26 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.view.View;
-public final class ixc extends View {
-    public mxa a;
-    public boolean b;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class ixc extends Drawable {
+    public final int a = -15130842;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        mxa mxaVar;
-        if (!this.b && (mxaVar = this.a) != null) {
-            mxaVar.b(canvas, this);
-        }
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

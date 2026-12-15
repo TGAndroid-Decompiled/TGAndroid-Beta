@@ -1,36 +1,30 @@
 package defpackage;
-
-import android.view.View;
-public final class sm8 implements View.OnClickListener {
+public final class sm8 implements Runnable {
     public final byte a;
-    public final tm8 b;
-    public final Runnable c;
+    public final um8 b;
 
-    public sm8(tm8 tm8Var, Runnable runnable, byte b) {
+    public sm8(um8 um8Var, byte b) {
         this.a = b;
-        this.b = tm8Var;
-        this.c = runnable;
+        this.b = um8Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        tm8 tm8Var = this.b;
+        um8 um8Var = this.b;
         switch (b) {
             case 0:
-                kva kvaVar = tm8Var.d;
-                if (kvaVar.I) {
-                    tm8Var.I = runnable;
-                    kvaVar.a(true);
-                    return;
-                }
+                um8Var.d.a(false);
                 return;
             default:
-                kva kvaVar2 = tm8Var.d;
-                if (kvaVar2.I) {
-                    tm8Var.I = runnable;
-                    kvaVar2.a(true);
+                Runnable runnable = um8Var.I;
+                um8Var.I = null;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                Runnable runnable2 = um8Var.J;
+                if (runnable2 != null) {
+                    runnable2.run();
                     return;
                 }
                 return;

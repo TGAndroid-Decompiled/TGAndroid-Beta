@@ -1,38 +1,44 @@
 package defpackage;
-public final class iu7 implements xmc {
-    public final boolean[] a;
-    public final int[] b;
-    public final boolean c;
-    public final xl4 d;
-    public final boolean e;
 
-    public iu7(boolean[] zArr, int[] iArr, boolean z, xl4 xl4Var, boolean z2) {
-        this.a = zArr;
-        this.b = iArr;
-        this.c = z;
-        this.d = xl4Var;
-        this.e = z2;
+import java.util.HashSet;
+public final class iu7 implements zmc {
+    public final byte a;
+    public final mu7 b;
+
+    public iu7(mu7 mu7Var, byte b) {
+        this.a = b;
+        this.b = mu7Var;
     }
 
     @Override
     public final void a(Object obj) {
-        xl4 xl4Var;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
-        boolean[] zArr = this.a;
-        if (!booleanValue) {
-            zArr[0] = true;
-        }
-        int[] iArr = this.b;
-        int i = iArr[0] - 1;
-        iArr[0] = i;
-        if (i == 0 && !zArr[0] && this.c && (xl4Var = this.d) != null) {
-            mt7 mt7Var = (mt7) xl4Var.b;
-            if (!mt7Var.h) {
-                if (this.e) {
-                    mt7Var.t1(1, true);
+        byte b = this.a;
+        mu7 mu7Var = this.b;
+        switch (b) {
+            case 0:
+                mu7Var.g0((HashSet) obj);
+                return;
+            case 1:
+                mu7Var.m0((String) obj);
+                return;
+            case 2:
+                int parseInt = Integer.parseInt((String) obj);
+                HashSet hashSet = mu7Var.s;
+                if (!hashSet.remove(Integer.valueOf(parseInt))) {
+                    hashSet.add(Integer.valueOf(parseInt));
                 }
-                bm.g3(new ls7(mt7Var, (byte) 3), 150L);
-            }
+                mu7Var.e0();
+                return;
+            case 3:
+                mu7Var.h0((String) obj);
+                return;
+            case 4:
+                mu7Var.i0((String) obj);
+                return;
+            default:
+                mu7Var.f = true;
+                mu7Var.I = ((Integer) obj).intValue();
+                return;
         }
     }
 }

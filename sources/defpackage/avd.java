@@ -1,17 +1,17 @@
 package defpackage;
-public final class avd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class avd implements gz7 {
+    public static final avd a = new Object();
 
-    public avd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(d37.o(String.valueOf(obj), "=", String.valueOf(this.c), j4c.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

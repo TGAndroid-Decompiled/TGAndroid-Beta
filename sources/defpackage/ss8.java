@@ -1,31 +1,18 @@
 package defpackage;
+public final class ss8 implements ja3 {
+    public final ja3 a;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public final class ss8 extends n56 implements qv4 {
-    public final byte b;
-    public final Context c;
-    public final Object d;
-
-    public ss8(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+    public ss8(ja3 ja3Var) {
+        this.a = ja3Var;
     }
 
     @Override
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                return yse.a(context, ((String) ((y86) obj).a).concat(".preferences_pb"));
-            default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
-        }
+    public final Object a(hw4 hw4Var, rz2 rz2Var) {
+        return this.a.a(new rs8(hw4Var, null, (byte) 0), rz2Var);
+    }
+
+    @Override
+    public final kq4 getData() {
+        return this.a.getData();
     }
 }

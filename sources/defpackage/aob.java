@@ -1,27 +1,64 @@
 package defpackage;
-public final class aob extends IllegalStateException {
-    public final byte a;
-    public final int b;
 
-    public aob(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aob.<init>(int, int):void");
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class aob {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public boolean f;
+    public long g;
+    public final za0 h;
+
+    public aob(za0 za0Var, int i) {
+        this.h = za0Var;
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && aob.class == obj.getClass()) {
-                aob aobVar = (aob) obj;
-                if (this.a == aobVar.a && this.b == aobVar.b) {
-                    return true;
-                }
-                return false;
+    public final void a() {
+        Object l;
+        za0 za0Var = this.h;
+        crb crbVar = (crb) za0Var.f;
+        r94 r94Var = (r94) za0Var.a;
+        if (!r94Var.k()) {
+            if (this.f) {
+                crbVar.g(2);
             }
-            return false;
+            this.f = false;
+            return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
+        j2c y0 = r94Var.y0();
+        if (y0.p()) {
+            l = null;
+        } else {
+            l = y0.l(r94Var.A());
+        }
+        int k0 = r94Var.k0();
+        int L = r94Var.L();
+        long n = r94Var.n();
+        if (l != null && k0 == -1) {
+            n -= pmc.i0(y0.g(l, (g2c) za0Var.e).e);
+        }
+        ((arb) za0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.f;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && n == this.e) {
+            if (elapsedRealtime - this.g >= i) {
+                ((m94) za0Var.c).a.t1(new d94(2, new dob(2, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.f = true;
+        this.g = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        this.e = n;
+        crbVar.g(2);
+        crbVar.a.sendEmptyMessageDelayed(2, i);
     }
 }

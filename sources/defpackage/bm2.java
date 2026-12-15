@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_stories;
 import org.xml.sax.Attributes;
-public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, sd2, dw5, r39, jm0, ela, w43 {
+public final class bm2 implements c03, jad, et2, kfe, gdc, l40, e02, r40, z59, sd2, ew5, s39, jm0, fla, w43 {
     public final byte a;
     public static final bm2 b = new bm2((byte) 1);
     public static final String[] c = new String[0];
@@ -200,8 +200,8 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final boolean A1(ab7 ab7Var) {
-        return ds1.a(ab7Var);
+    public final boolean A1(bb7 bb7Var) {
+        return ds1.a(bb7Var);
     }
 
     @Override
@@ -210,7 +210,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final gwb B2() {
+    public final iwb B2() {
         return null;
     }
 
@@ -236,7 +236,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
 
     @Override
     public final Object H(mo2 mo2Var) {
-        return new xwd((c9e) mo2Var.a(c9e.class), (o84) mo2Var.a(o84.class));
+        return new zwd((e9e) mo2Var.a(e9e.class), (p84) mo2Var.a(p84.class));
     }
 
     @Override
@@ -327,7 +327,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
                 return;
             default:
                 if (i2 != 1 && i2 != 2) {
-                    gi6.j("Output must be 2 or 1 channels");
+                    hi6.j("Output must be 2 or 1 channels");
                     return;
                 }
                 int min = Math.min(shortBuffer.remaining() / i, shortBuffer2.remaining() / i2);
@@ -339,7 +339,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
                         shortBuffer2.put(s2);
                         shortBuffer2.put(s3);
                     } else if (i2 == 1) {
-                        shortBuffer2.put(yhf.x3(s2, s3));
+                        shortBuffer2.put(aif.x3(s2, s3));
                     }
                 }
                 return;
@@ -367,7 +367,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final xm8 Y1() {
+    public final ym8 Y1() {
         return null;
     }
 
@@ -442,7 +442,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final boolean f2(ab7 ab7Var) {
+    public final boolean f2(bb7 bb7Var) {
         return true;
     }
 
@@ -463,7 +463,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
 
     @Override
     public final Object mo22get() {
-        return dnc.a;
+        return fnc.a;
     }
 
     @Override
@@ -472,7 +472,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final nka h0(yef yefVar, JSONObject jSONObject) {
+    public final oka h0(aff affVar, JSONObject jSONObject) {
         p40 p40Var;
         long currentTimeMillis;
         jSONObject.optInt("settings_version", 0);
@@ -494,7 +494,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
         } else {
             currentTimeMillis = (j * 1000) + System.currentTimeMillis();
         }
-        return new nka(currentTimeMillis, p40Var2, r10Var, optDouble, optDouble2, optInt2);
+        return new oka(currentTimeMillis, p40Var2, r10Var, optDouble, optDouble2, optInt2);
     }
 
     @Override
@@ -609,8 +609,8 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final cw5 v1(xt4 xt4Var) {
-        return new ew5(xt4Var);
+    public final dw5 v1(yt4 yt4Var) {
+        return new fw5(yt4Var);
     }
 
     @Override
@@ -624,7 +624,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final boolean y2(yd2 yd2Var, ab7 ab7Var) {
+    public final boolean y2(yd2 yd2Var, bb7 bb7Var) {
         return false;
     }
 
@@ -768,7 +768,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final void E1(xa7 xa7Var) {
+    public final void E1(ya7 ya7Var) {
     }
 
     @Override
@@ -816,7 +816,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final void b0(ab7 ab7Var) {
+    public final void b0(bb7 bb7Var) {
     }
 
     @Override
@@ -840,7 +840,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final void l0(ab7 ab7Var) {
+    public final void l0(bb7 bb7Var) {
     }
 
     @Override
@@ -924,7 +924,7 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final void c2(yd2 yd2Var, hc8 hc8Var) {
+    public final void c2(yd2 yd2Var, ic8 ic8Var) {
     }
 
     @Override
@@ -1036,6 +1036,6 @@ public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, s
     }
 
     @Override
-    public final void I1(ab7 ab7Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void I1(bb7 bb7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

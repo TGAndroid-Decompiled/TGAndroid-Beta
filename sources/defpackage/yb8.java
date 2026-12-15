@@ -1,48 +1,57 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class yb8 implements vz7, vd {
+import org.telegram.tgnet.tl.TL_stars;
+public final class yb8 implements smc {
     public final byte a;
-    public final xc8 b;
+    public final TL_stars.TL_starGiftUnique b;
+    public final long c;
+    public final ov7 d;
+    public final Object e;
+    public final Object f;
 
-    public yb8(xc8 xc8Var, byte b) {
+    public yb8(ov7 ov7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
         this.a = b;
-        this.b = xc8Var;
+        this.d = ov7Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
     @Override
-    public final void o(de deVar, int i) {
+    public final void a(Object obj, Object obj2) {
+        boolean z;
         byte b = this.a;
-        xc8 xc8Var = this.b;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        ov7 ov7Var = this.d;
         switch (b) {
-            case 1:
-                xc8Var.finishFragment();
+            case 0:
+                ((yc8) ov7Var).I0((boolean[]) obj4, this.b, this.c, (vb8) obj3, (v3b) obj, (u11) obj2);
                 return;
             default:
-                xc8Var.C0();
+                t4b t4bVar = (t4b) ov7Var;
+                b25 b25Var = (b25) obj3;
+                String str = (String) obj2;
+                ((u11) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    d3b d3bVar = t4bVar.L2;
+                    if (d3bVar != null) {
+                        if (b25Var != null) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        d3bVar.a(this.b, this.c, z);
+                    }
+                    if (b25Var != null) {
+                        bm.f3(new u15(b25Var, (byte) 3));
+                        t4bVar.M0 = true;
+                    }
+                    t4bVar.dismiss();
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final ndd r1(View view, ndd nddVar) {
-        uw5 I0 = bm.I0(nddVar, false);
-        xc8 xc8Var = this.b;
-        xc8Var.c0 = I0;
-        gc8 gc8Var = xc8Var.h.b;
-        int i = I0.a;
-        int paddingTop = gc8Var.getPaddingTop();
-        uw5 uw5Var = xc8Var.c0;
-        gc8Var.setPadding(i, paddingTop, uw5Var.c, bm.M(72.0f) + uw5Var.d);
-        gc8 gc8Var2 = xc8Var.n.b;
-        int i2 = xc8Var.c0.a;
-        int paddingTop2 = gc8Var2.getPaddingTop();
-        uw5 uw5Var2 = xc8Var.c0;
-        gc8Var2.setPadding(i2, paddingTop2, uw5Var2.c, bm.M(72.0f) + uw5Var2.d);
-        FrameLayout frameLayout = xc8Var.Q;
-        uw5 uw5Var3 = xc8Var.c0;
-        frameLayout.setPadding(uw5Var3.a, 0, uw5Var3.c, uw5Var3.d);
-        return ndd.b;
     }
 }

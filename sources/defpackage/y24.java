@@ -1,31 +1,39 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class y24 extends yp {
-    public final o54 c;
+import androidx.recyclerview.widget.RecyclerView;
+public final class y24 extends bc5 {
+    public final p54 Q;
 
-    public y24(o54 o54Var) {
-        this.c = o54Var;
+    public y24(p54 p54Var) {
+        super(5);
+        this.Q = p54Var;
     }
 
     @Override
-    public final int i(int i) {
-        o54 o54Var = this.c;
-        j54 j54Var = o54Var.A0;
-        ig9 adapter = o54Var.E0.getAdapter();
-        g54 g54Var = o54Var.z0;
-        if (adapter == g54Var) {
-            if (i == 0) {
-                return g54Var.d;
-            }
-            if (i == g54Var.s || (g54Var.h.get(i) != null && !(g54Var.h.get(i) instanceof TLRPC.Document))) {
-                return g54Var.d;
-            }
-            return 1;
-        } else if (i != j54Var.y && (j54Var.r.get(i) == null || (j54Var.r.get(i) instanceof TLRPC.Document))) {
-            return 1;
-        } else {
-            return g54Var.d;
+    public final int n0(int i, yj2 yj2Var, ch9 ch9Var) {
+        int n0 = super.n0(i, yj2Var, ch9Var);
+        p54 p54Var = this.Q;
+        if (n0 != 0 && p54Var.E0.getScrollState() == 1) {
+            p54Var.Y1 = false;
+            p54Var.Z();
+        }
+        if (p54Var.U0 == null) {
+            i34 i34Var = new i34(p54Var, p54Var.d1, p54Var.u1.a(), p54Var.u1.f(), (byte) 0);
+            p54Var.U0 = i34Var;
+            i34Var.a();
+        }
+        p54Var.U0.b();
+        return n0;
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+        try {
+            qb6 qb6Var = new qb6(recyclerView.getContext(), 2);
+            qb6Var.a = i;
+            v0(qb6Var);
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
     }
 }

@@ -1,29 +1,81 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import org.telegram.messenger.video.VideoFramesRewinder;
+import org.telegram.messenger.video.VideoPlayerRewinder;
 import org.telegram.ui.PhotoViewer;
-public final class qk8 extends mqc {
-    public final PhotoViewer i0;
+public final class qk8 extends VideoPlayerRewinder {
+    public final PhotoViewer a;
 
-    public qk8(PhotoViewer photoViewer, Context context, vi8 vi8Var) {
-        super(context, vi8Var);
-        this.i0 = photoViewer;
+    public qk8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
+        super(videoFramesRewinder);
+        this.a = photoViewer;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
+    public final void onRewindCanceled() {
+        up4 up4Var;
+        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
         Drawable[] drawableArr = PhotoViewer.f9;
-        this.i0.R2();
+        PhotoViewer photoViewer = this.a;
+        photoViewer.h1(obtain);
+        photoViewer.A1.d(false);
+        hn8 hn8Var = photoViewer.W8;
+        if (hn8Var != null && (up4Var = hn8Var.e) != null) {
+            up4Var.I.d(false);
+        }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.f9;
-            this.i0.R2();
+    public final void onRewindStart(boolean z) {
+        up4 up4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A1.c(false);
+        boolean z2 = !z;
+        photoViewer.A1.b(z2);
+        photoViewer.A1.d(true);
+        photoViewer.f0.invalidate();
+        hn8 hn8Var = photoViewer.W8;
+        if (hn8Var != null && (up4Var = hn8Var.e) != null) {
+            cpc cpcVar = up4Var.I;
+            cpcVar.c(false);
+            cpcVar.b(z2);
+            cpcVar.d(true);
+            ls1 ls1Var = up4Var.q;
+            if (ls1Var != null) {
+                ls1Var.invalidate();
+            }
+            np4 np4Var = up4Var.o;
+            if (np4Var != null) {
+                np4Var.invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void updateRewindProgressUi(long j, float f, boolean z) {
+        up4 up4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A1.e(Math.abs(j));
+        if (z) {
+            photoViewer.q3.h(false, f);
+            photoViewer.r3.invalidate();
+        }
+        hn8 hn8Var = photoViewer.W8;
+        if (hn8Var != null && (up4Var = hn8Var.e) != null) {
+            up4Var.I.e(0L);
+            if (z) {
+                up4Var.L = f;
+                ls1 ls1Var = up4Var.q;
+                if (ls1Var != null) {
+                    ls1Var.invalidate();
+                }
+                np4 np4Var = up4Var.o;
+                if (np4Var != null) {
+                    np4Var.invalidate();
+                }
+            }
         }
     }
 }

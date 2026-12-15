@@ -4,31 +4,31 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 public final class jn2 {
     public static final Logger f = Logger.getLogger(jn2.class.getName());
-    public static final boolean g = jkc.e;
-    public xi9 a;
+    public static final boolean g = lkc.e;
+    public yi9 a;
     public final byte[] b;
     public final int c;
     public int d;
-    public final tic e;
+    public final vic e;
 
-    public jn2(tic ticVar, int i) {
+    public jn2(vic vicVar, int i) {
         if (i >= 0) {
             int max = Math.max(i, 20);
             this.b = new byte[max];
             this.c = max;
-            this.e = ticVar;
+            this.e = vicVar;
             return;
         }
-        gi6.j("bufferSize must be >= 0");
+        hi6.j("bufferSize must be >= 0");
         throw null;
     }
 
     public static int f(String str) {
         int length;
         try {
-            length = mmc.a(str);
-        } catch (lmc unused) {
-            length = str.getBytes(yx5.a).length;
+            length = omc.a(str);
+        } catch (nmc unused) {
+            length = str.getBytes(zx5.a).length;
         }
         return h(length) + length;
     }
@@ -128,11 +128,11 @@ public final class jn2 {
                 int i3 = this.d;
                 if (i2 == 0) {
                     this.d = i3 + 1;
-                    jkc.j(bArr, i3, (byte) i);
+                    lkc.j(bArr, i3, (byte) i);
                     return;
                 }
                 this.d = i3 + 1;
-                jkc.j(bArr, i3, (byte) ((i | 128) & 255));
+                lkc.j(bArr, i3, (byte) ((i | 128) & 255));
                 i >>>= 7;
             }
         } else {
@@ -160,11 +160,11 @@ public final class jn2 {
                 int i2 = this.d;
                 if (i == 0) {
                     this.d = i2 + 1;
-                    jkc.j(bArr, i2, (byte) j);
+                    lkc.j(bArr, i2, (byte) j);
                     return;
                 }
                 this.d = i2 + 1;
-                jkc.j(bArr, i2, (byte) ((((int) j) | 128) & 255));
+                lkc.j(bArr, i2, (byte) ((((int) j) | 128) & 255));
                 j >>>= 7;
             }
         } else {
@@ -289,10 +289,10 @@ public final class jn2 {
         m(bArr, i, i2);
     }
 
-    public final void x(int i, p3 p3Var, c3a c3aVar) {
+    public final void x(int i, p3 p3Var, d3a d3aVar) {
         A(i, 2);
-        C(p3Var.a(c3aVar));
-        c3aVar.i(p3Var, this.a);
+        C(p3Var.a(d3aVar));
+        d3aVar.i(p3Var, this.a);
     }
 
     public final void y(int i, String str) {
@@ -308,7 +308,7 @@ public final class jn2 {
             int i2 = this.c;
             if (i > i2) {
                 byte[] bArr = new byte[length];
-                int b = mmc.a.b(str, bArr, 0, length);
+                int b = omc.a.b(str, bArr, 0, length);
                 C(b);
                 m(bArr, 0, b);
                 return;
@@ -323,24 +323,24 @@ public final class jn2 {
                 if (h2 == h) {
                     int i4 = i3 + h2;
                     this.d = i4;
-                    int b2 = mmc.a.b(str, bArr2, i4, i2 - i4);
+                    int b2 = omc.a.b(str, bArr2, i4, i2 - i4);
                     this.d = i3;
                     d((b2 - i3) - h2);
                     this.d = b2;
                     return;
                 }
-                int a = mmc.a(str);
+                int a = omc.a(str);
                 d(a);
-                this.d = mmc.a.b(str, bArr2, this.d, a);
+                this.d = omc.a.b(str, bArr2, this.d, a);
             } catch (ArrayIndexOutOfBoundsException e) {
                 throw new in2(e);
-            } catch (lmc e2) {
+            } catch (nmc e2) {
                 this.d = i3;
                 throw e2;
             }
-        } catch (lmc e3) {
+        } catch (nmc e3) {
             f.log(Level.WARNING, "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(yx5.a);
+            byte[] bytes = str.getBytes(zx5.a);
             try {
                 C(bytes.length);
                 w(0, bytes.length, bytes);

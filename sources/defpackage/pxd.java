@@ -1,17 +1,38 @@
 package defpackage;
-public final class pxd implements fz7 {
-    public static final pxd a = new Object();
+public abstract class pxd {
+    public static final int[] a;
+    public static final int[] b;
 
     static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+        int[] iArr = new int[a1e.values().length];
+        b = iArr;
+        try {
+            iArr[a1e.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        throw new ClassCastException();
+        try {
+            b[a1e.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            int[] iArr2 = b;
+            a1e a1eVar = a1e.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[dt8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

@@ -4,23 +4,23 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class k60 extends m60 {
-    public static final Parcelable.Creator<k60> CREATOR = new hxe((byte) 18);
-    public final gqe a;
-    public final gqe b;
-    public final gqe c;
+    public static final Parcelable.Creator<k60> CREATOR = new jxe((byte) 18);
+    public final iqe a;
+    public final iqe b;
+    public final iqe c;
     public final String[] d;
 
     public k60(byte[] bArr, byte[] bArr2, byte[] bArr3, String[] strArr) {
-        j7f.h(bArr);
-        gqe o = gqe.o(bArr.length, bArr);
-        j7f.h(bArr2);
-        gqe o2 = gqe.o(bArr2.length, bArr2);
-        j7f.h(bArr3);
-        gqe o3 = gqe.o(bArr3.length, bArr3);
+        l7f.h(bArr);
+        iqe o = iqe.o(bArr.length, bArr);
+        l7f.h(bArr2);
+        iqe o2 = iqe.o(bArr2.length, bArr2);
+        l7f.h(bArr3);
+        iqe o3 = iqe.o(bArr3.length, bArr3);
         this.a = o;
         this.b = o2;
         this.c = o3;
-        j7f.h(strArr);
+        l7f.h(strArr);
         this.d = strArr;
     }
 
@@ -31,7 +31,7 @@ public final class k60 extends m60 {
     public final boolean equals(Object obj) {
         if (obj instanceof k60) {
             k60 k60Var = (k60) obj;
-            if (h6f.a(this.a, k60Var.a) && h6f.a(this.b, k60Var.b) && h6f.a(this.c, k60Var.c)) {
+            if (j6f.a(this.a, k60Var.a) && j6f.a(this.b, k60Var.b) && j6f.a(this.c, k60Var.c)) {
                 return true;
             }
             return false;
@@ -44,25 +44,25 @@ public final class k60 extends m60 {
     }
 
     public final String toString() {
-        bn9 bn9Var = new bn9(getClass().getSimpleName(), (byte) 28);
-        lme lmeVar = cne.d;
+        cn9 cn9Var = new cn9(getClass().getSimpleName(), (byte) 28);
+        nme nmeVar = ene.d;
         byte[] p = this.a.p();
-        bn9Var.B(lmeVar.c(p.length, p), "keyHandle");
+        cn9Var.B(nmeVar.c(p.length, p), "keyHandle");
         byte[] p2 = this.b.p();
-        bn9Var.B(lmeVar.c(p2.length, p2), "clientDataJSON");
+        cn9Var.B(nmeVar.c(p2.length, p2), "clientDataJSON");
         byte[] p3 = this.c.p();
-        bn9Var.B(lmeVar.c(p3.length, p3), "attestationObject");
-        bn9Var.B(Arrays.toString(this.d), "transports");
-        return bn9Var.toString();
+        cn9Var.B(nmeVar.c(p3.length, p3), "attestationObject");
+        cn9Var.B(Arrays.toString(this.d), "transports");
+        return cn9Var.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.c(parcel, 2, this.a.p());
-        m9f.c(parcel, 3, this.b.p());
-        m9f.c(parcel, 4, this.c.p());
-        m9f.m(parcel, 5, this.d);
-        m9f.s(parcel, r);
+        int r = o9f.r(parcel, 20293);
+        o9f.c(parcel, 2, this.a.p());
+        o9f.c(parcel, 3, this.b.p());
+        o9f.c(parcel, 4, this.c.p());
+        o9f.m(parcel, 5, this.d);
+        o9f.s(parcel, r);
     }
 }

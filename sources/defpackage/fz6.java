@@ -1,108 +1,114 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-import java.util.List;
+import android.os.Bundle;
 public final class fz6 {
+    public static final fz6 f = new fz6(new ez6());
+    public static final String g;
+    public static final String h;
     public static final String i;
     public static final String j;
     public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Uri a;
-    public final String b;
-    public final cz6 c;
-    public final wy6 d;
-    public final List e;
-    public final String f;
-    public final yu5 g;
-    public final long h;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final float e;
 
     static {
-        String str = nmc.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
-        o = "6";
-        p = "7";
+        String str = pmc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
     }
 
-    public fz6(Uri uri, String str, cz6 cz6Var, wy6 wy6Var, List list, String str2, yu5 yu5Var, long j2) {
-        this.a = uri;
-        this.b = tm7.n(str);
-        this.c = cz6Var;
-        this.d = wy6Var;
-        this.e = list;
-        this.f = str2;
-        this.g = yu5Var;
-        vu5 p2 = yu5.p();
-        for (int i2 = 0; i2 < yu5Var.size(); i2++) {
-            jz6 jz6Var = (jz6) yu5Var.get(i2);
-            ?? obj = new Object();
-            obj.a = jz6Var.a;
-            obj.b = jz6Var.b;
-            obj.c = jz6Var.c;
-            obj.d = jz6Var.d;
-            obj.e = jz6Var.e;
-            obj.f = jz6Var.f;
-            obj.g = jz6Var.g;
-            p2.c(new jz6(obj));
+    public fz6(ez6 ez6Var) {
+        long j2 = ez6Var.a;
+        long j3 = ez6Var.b;
+        long j4 = ez6Var.c;
+        float f2 = ez6Var.d;
+        float f3 = ez6Var.e;
+        this.a = j2;
+        this.b = j3;
+        this.c = j4;
+        this.d = f2;
+        this.e = f3;
+    }
+
+    public final ez6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        return obj;
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        fz6 fz6Var = f;
+        long j2 = fz6Var.a;
+        long j3 = this.a;
+        if (j3 != j2) {
+            bundle.putLong(g, j3);
         }
-        p2.f();
-        this.h = j2;
+        long j4 = fz6Var.b;
+        long j5 = this.b;
+        if (j5 != j4) {
+            bundle.putLong(h, j5);
+        }
+        long j6 = fz6Var.c;
+        long j7 = this.c;
+        if (j7 != j6) {
+            bundle.putLong(i, j7);
+        }
+        float f2 = fz6Var.d;
+        float f3 = this.d;
+        if (f3 != f2) {
+            bundle.putFloat(j, f3);
+        }
+        float f4 = fz6Var.e;
+        float f5 = this.e;
+        if (f5 != f4) {
+            bundle.putFloat(k, f5);
+        }
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof fz6) {
-                fz6 fz6Var = (fz6) obj;
-                if (this.a.equals(fz6Var.a) && Objects.equals(this.b, fz6Var.b) && Objects.equals(this.c, fz6Var.c) && Objects.equals(this.d, fz6Var.d) && this.e.equals(fz6Var.e) && Objects.equals(this.f, fz6Var.f) && this.g.equals(fz6Var.g) && this.h == fz6Var.h) {
-                    return true;
-                }
-                return false;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof fz6)) {
             return false;
         }
-        return true;
+        fz6 fz6Var = (fz6) obj;
+        if (this.a == fz6Var.a && this.b == fz6Var.b && this.c == fz6Var.c && this.d == fz6Var.d && this.e == fz6Var.e) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4 = this.a.hashCode() * 31;
-        int i2 = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
+        int i2;
+        long j2 = this.a;
+        long j3 = this.b;
+        long j4 = this.c;
+        int i3 = ((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31;
+        float f2 = this.d;
+        int i4 = 0;
+        if (f2 != 0.0f) {
+            i2 = Float.floatToIntBits(f2);
         } else {
-            hashCode = str.hashCode();
+            i2 = 0;
         }
-        int i3 = (hashCode4 + hashCode) * 31;
-        cz6 cz6Var = this.c;
-        if (cz6Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = cz6Var.hashCode();
+        int i5 = (i3 + i2) * 31;
+        float f3 = this.e;
+        if (f3 != 0.0f) {
+            i4 = Float.floatToIntBits(f3);
         }
-        int i4 = (i3 + hashCode2) * 31;
-        wy6 wy6Var = this.d;
-        if (wy6Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = wy6Var.hashCode();
-        }
-        int hashCode5 = (this.e.hashCode() + ((i4 + hashCode3) * 31)) * 31;
-        String str2 = this.f;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return (int) (((this.g.hashCode() + ((hashCode5 + i2) * 31)) * 31 * 31) + this.h);
+        return i5 + i4;
     }
 }

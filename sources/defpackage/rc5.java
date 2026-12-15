@@ -1,36 +1,48 @@
 package defpackage;
 
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class rc5 implements qmc {
+import org.telegram.tgnet.Vector;
+public final class rc5 implements RequestDelegate {
     public final byte a;
-    public final uf5 b;
+    public final boolean b;
+    public final int c;
+    public final Object d;
 
-    public rc5(uf5 uf5Var, byte b) {
-        this.a = b;
-        this.b = uf5Var;
+    public rc5(ii6 ii6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = ii6Var;
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        uf5 uf5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                if (updates != null) {
-                    lj7.s1(uf5Var.j1.a).Z3(updates, false);
-                } else {
-                    uf5Var.getClass();
-                }
-                bm.f3(new kc5(uf5Var, (byte) 8));
+                bm.f3(new wt1((vf5) obj, tLObject, this.c, this.b, (byte) 5));
                 return;
-            default:
-                if (updates != null) {
-                    lj7.s1(uf5Var.j1.a).Z3(updates, false);
+            case 1:
+                ii6 ii6Var = (ii6) obj;
+                if (tLObject instanceof Vector) {
+                    bm.f3(new wt1(ii6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
                     return;
                 }
                 return;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                return;
         }
+    }
+
+    public rc5(ov7 ov7Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = ov7Var;
+        this.c = i;
+        this.b = z;
     }
 }

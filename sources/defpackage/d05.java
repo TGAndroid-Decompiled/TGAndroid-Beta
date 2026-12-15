@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.ArrayList;
 public interface d05 {
-    void q(a05 a05Var);
+    void c(ArrayList arrayList);
 }

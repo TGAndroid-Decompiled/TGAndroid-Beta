@@ -1,20 +1,24 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.view.View;
-public final class up8 implements View.OnAttachStateChangeListener {
-    public final vp8 a;
+import org.telegram.messenger.ImageReceiver;
+public abstract class up8 {
+    public final ImageReceiver a = new ImageReceiver(null);
 
-    public up8(vp8 vp8Var) {
-        this.a = vp8Var;
+    public void a(View view) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.p0(view);
+        imageReceiver.I();
     }
 
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.a.c.d();
+    public void b() {
+        this.a.K();
     }
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.a.c.e();
+    public void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

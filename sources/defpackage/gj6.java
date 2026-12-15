@@ -1,32 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
-public final class gj6 extends qsa {
-    public final nj6 C2;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class gj6 implements fra {
+    public final oj6 a;
 
-    public gj6(nj6 nj6Var, Context context, isa isaVar, nj6 nj6Var2, fj6 fj6Var, yxb yxbVar) {
-        super(context, 0L, isaVar, 0, null, null, null, 8, 0, nj6Var2, fj6Var, 0, yxbVar, null);
-        this.C2 = nj6Var;
+    public gj6(oj6 oj6Var) {
+        this.a = oj6Var;
     }
 
     @Override
-    public final boolean I() {
+    public final void W() {
+        int Y;
+        boolean z;
+        oj6 oj6Var = this.a;
+        hj6 hj6Var = oj6Var.R0;
+        if (hj6Var == null) {
+            Y = 0;
+        } else {
+            Y = hj6Var.Y(8);
+        }
+        oj6Var.S0.setText(ii6.G(Y, "LocationStories", new Object[0]));
+        ej6 ej6Var = oj6Var.Q;
+        if (Y > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (ej6Var.a0 != z) {
+            ej6Var.a0 = z;
+            ej6Var.f();
+            oj6Var.R.B0(0, bm.M(200.0f), null);
+        }
+    }
+
+    @Override
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override
+    public final eg9 d() {
+        return this.a.R;
+    }
+
+    @Override
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean t() {
         return true;
     }
 
     @Override
-    public final int M0() {
-        return 32;
-    }
-
-    @Override
-    public final int d1() {
-        return 3;
-    }
-
-    @Override
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.C2.T0;
+    public final void K() {
     }
 }

@@ -12,23 +12,23 @@ public final class zh implements ToLongFunction {
     public final long applyAsLong(Object obj) {
         switch (this.a) {
             case 0:
-                return ((ab7) obj).a1();
+                return ((bb7) obj).a1();
             case 1:
                 return Long.parseLong((String) obj);
             case 2:
-                return ((ox7) obj).e;
+                return ((px7) obj).e;
             case 3:
-                return ((ox7) obj).e;
+                return ((px7) obj).e;
             case 4:
-                ab7 ab7Var = ((pbb) obj).b;
-                if (ab7Var == null) {
+                bb7 bb7Var = ((qbb) obj).b;
+                if (bb7Var == null) {
                     return 0L;
                 }
-                return ab7Var.k.date;
+                return bb7Var.k.date;
             case 5:
-                return ((m3d) obj).I;
+                return ((o3d) obj).I;
             default:
-                return ((m3d) obj).J;
+                return ((o3d) obj).J;
         }
     }
 }

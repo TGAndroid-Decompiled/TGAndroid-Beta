@@ -1,17 +1,16 @@
 package defpackage;
-public final class l4e implements fz7 {
-    public static final l4e a = new Object();
-
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+public abstract class l4e {
+    public static boolean a(int i, int i2) {
+        if ((i & i2) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static int b(int i, int i2, boolean z) {
+        if (z) {
+            return i | i2;
         }
-        throw new ClassCastException();
+        return i & (~i2);
     }
 }

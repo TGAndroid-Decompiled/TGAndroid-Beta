@@ -8,40 +8,40 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public final class i52 extends p22 {
-    public final o54 J;
-    public final dg9 K;
-    public final nb6 L;
+    public final p54 J;
+    public final eg9 K;
+    public final ob6 L;
     public final HorizontalScrollView M;
     public final boolean N;
 
-    public i52(b32 b32Var, Context context, yxb yxbVar, boolean z) {
-        super(b32Var, yxbVar, context);
+    public i52(b32 b32Var, Context context, ayb aybVar, boolean z) {
+        super(b32Var, aybVar, context);
         this.N = z;
         this.n = true;
         e eVar = b32Var.k1;
         boolean z2 = !z ? 1 : 0;
-        o54 o54Var = new o54(eVar, z2, z, false, getContext(), true, null, null, false, yxbVar, false, true);
-        this.J = o54Var;
-        o54Var.x0 = false;
-        o54Var.I(z2, z, false, false);
-        o54Var.o2 = true;
-        e34 e34Var = o54Var.y;
-        if (e34Var != null) {
-            e34Var.setVisibility(8);
+        p54 p54Var = new p54(eVar, z2, z, false, getContext(), true, null, null, false, aybVar, false, true);
+        this.J = p54Var;
+        p54Var.x0 = false;
+        p54Var.I(z2, z, false, false);
+        p54Var.o2 = true;
+        f34 f34Var = p54Var.y;
+        if (f34Var != null) {
+            f34Var.setVisibility(8);
         }
-        o54Var.p2 = true;
-        ImageView imageView = o54Var.E;
+        p54Var.p2 = true;
+        ImageView imageView = p54Var.E;
         if (imageView != null) {
             imageView.setVisibility(8);
         }
-        o54Var.S2 = true;
-        addView(o54Var, h3f.c(-1.0f, -1));
-        HorizontalScrollView x = o54Var.x(z2 ? 1 : 0);
+        p54Var.S2 = true;
+        addView(p54Var, j3f.c(-1.0f, -1));
+        HorizontalScrollView x = p54Var.x(z2 ? 1 : 0);
         this.M = x;
-        dg9 w = o54Var.w(z2 ? 1 : 0);
+        eg9 w = p54Var.w(z2 ? 1 : 0);
         this.K = w;
         w.k(new y(this, (byte) 21));
-        this.L = (nb6) w.getLayoutManager();
+        this.L = (ob6) w.getLayoutManager();
         a(w);
         x.setTranslationY(Math.max(0, getCurrentItemTop()));
     }
@@ -61,9 +61,9 @@ public final class i52 extends p22 {
             M = 0;
         }
         int M2 = bm.M(36.0f) + M;
-        dg9 dg9Var = this.K;
-        if (dg9Var.getPaddingTop() != M2) {
-            dg9Var.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
+        eg9 eg9Var = this.K;
+        if (eg9Var.getPaddingTop() != M2) {
+            eg9Var.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
         }
     }
 
@@ -79,7 +79,7 @@ public final class i52 extends p22 {
         } else {
             i = 2131745292;
         }
-        setHeaderTitle(hi6.M0(i, null));
+        setHeaderTitle(ii6.M0(i, null));
         this.L.g1(0, 0);
     }
 
@@ -90,19 +90,19 @@ public final class i52 extends p22 {
 
     @Override
     public int getCurrentItemTop() {
-        dg9 dg9Var = this.K;
-        if (dg9Var.getChildCount() <= 0) {
-            dg9Var.setTopGlowOffset(dg9Var.getPaddingTop());
+        eg9 eg9Var = this.K;
+        if (eg9Var.getChildCount() <= 0) {
+            eg9Var.setTopGlowOffset(eg9Var.getPaddingTop());
             return Integer.MAX_VALUE;
         }
-        View childAt = dg9Var.getChildAt(0);
-        nf9 nf9Var = (nf9) dg9Var.I(childAt);
+        View childAt = eg9Var.getChildAt(0);
+        of9 of9Var = (of9) eg9Var.I(childAt);
         int top = childAt.getTop() - bm.M(36.0f);
         int M = bm.M(7.0f);
-        if (top < bm.M(7.0f) || nf9Var == null || nf9Var.b() != 0) {
+        if (top < bm.M(7.0f) || of9Var == null || of9Var.b() != 0) {
             top = M;
         }
-        dg9Var.setTopGlowOffset(top);
+        eg9Var.setTopGlowOffset(top);
         return top;
     }
 
@@ -132,8 +132,8 @@ public final class i52 extends p22 {
         return 1;
     }
 
-    public void setDelegate(p44 p44Var) {
-        this.J.setDelegate(p44Var);
+    public void setDelegate(q44 q44Var) {
+        this.J.setDelegate(q44Var);
     }
 
     @Override

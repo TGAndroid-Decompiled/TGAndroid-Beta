@@ -1,15 +1,20 @@
 package defpackage;
-public final class oq4 implements jq4 {
-    public final yv9 a;
-    public final sa3 b;
+public final class oq4 extends rz2 {
+    public Object a;
+    public int b;
+    public final pq4 c;
+    public Object d;
+    public lq4 e;
 
-    public oq4(yv9 yv9Var, sa3 sa3Var) {
-        this.a = yv9Var;
-        this.b = sa3Var;
+    public oq4(pq4 pq4Var, qz2 qz2Var) {
+        super(qz2Var);
+        this.c = pq4Var;
     }
 
     @Override
-    public final java.lang.Object g(defpackage.kq4 r9, defpackage.qz2 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oq4.g(kq4, qz2):java.lang.Object");
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.g(null, this);
     }
 }

@@ -1,41 +1,34 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class knd extends afd implements Set, j$.util.Set {
-    public transient kmd n;
+import android.util.Log;
+public final class knd extends bmd {
+    public final byte i;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public knd(cn9 cn9Var, String str, Object obj, byte b) {
+        super(cn9Var, str, obj);
+        this.i = b;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public final Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (ixf.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (ixf.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
         }
-        return i2;
     }
 }

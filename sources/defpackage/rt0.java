@@ -1,5 +1,5 @@
 package defpackage;
-public final class rt0 extends mwa {
+public final class rt0 extends nwa {
     @Override
     public final boolean H() {
         return false;

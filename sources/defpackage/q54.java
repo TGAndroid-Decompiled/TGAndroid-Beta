@@ -1,31 +1,22 @@
 package defpackage;
-public final class q54 implements qv5 {
-    public final boolean a;
-
-    public q54(boolean z) {
-        this.a = z;
-    }
+public final class q54 extends sp6 {
+    public final byte g;
 
     @Override
-    public final xu7 b() {
-        return null;
-    }
-
-    @Override
-    public final boolean isActive() {
-        return this.a;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Empty{");
-        if (this.a) {
-            str = "Active";
-        } else {
-            str = "New";
+    public final void a(l1e l1eVar) {
+        switch (this.g) {
+            case 0:
+                l1eVar.e(this);
+                return;
+            case 1:
+                l1eVar.r(this);
+                return;
+            case 2:
+                l1eVar.t(this);
+                return;
+            default:
+                l1eVar.u(this);
+                return;
         }
-        sb.append(str);
-        sb.append('}');
-        return sb.toString();
     }
 }

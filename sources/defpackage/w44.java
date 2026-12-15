@@ -1,45 +1,93 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class w44 {
-    public final ArrayList a = new ArrayList();
-    public final o54 b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class w44 extends FrameLayout implements xxb {
+    public final ImageView a;
+    public final TextView b;
+    public final RadialProgressView c;
+    public boolean d;
+    public final p54 e;
 
-    public w44(o54 o54Var) {
-        this.b = o54Var;
+    public w44(p54 p54Var, Context context) {
+        super(context);
+        this.e = p54Var;
+        fzb fzbVar = gzb.a;
+        ImageView imageView = new ImageView(getContext());
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231221);
+        int i = eyb.xf;
+        ayb aybVar = p54Var.a2;
+        gzb.s(imageView, i, aybVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, j3f.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        jo4.u(16.0f, 2131747853, 1, textView, null);
+        gzb.X(textView, i, aybVar);
+        addView(textView, j3f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, aybVar);
+        this.c = radialProgressView;
+        radialProgressView.setVisibility(8);
+        radialProgressView.setProgressColor(p54Var.y(eyb.b6));
+        addView(radialProgressView, j3f.e(-2, -2, 17));
     }
 
-    public final void a(String str, boolean z) {
-        o54 o54Var = this.b;
-        int i = o54Var.d1;
-        String x = io4.x("gif_search_", str, "_");
-        if (!z || !o54Var.m0.containsKey(x)) {
-            String str2 = str;
-            ek1 ek1Var = new ek1(this, str2, z, x, (byte) 5);
-            ArrayList arrayList = this.a;
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        if (this.d != z) {
+            this.d = z;
+            int i3 = 0;
             if (z) {
-                arrayList.add(x);
-                zl7.a0(i).N(x, ek1Var);
-                return;
+                i = 8;
+            } else {
+                i = 0;
             }
-            lj7 s1 = lj7.s1(i);
-            TLObject c2 = s1.c2(s1.r3);
-            if (!(c2 instanceof TLRPC.User)) {
-                return;
+            this.a.setVisibility(i);
+            if (z) {
+                i2 = 8;
+            } else {
+                i2 = 0;
             }
-            arrayList.add(x);
-            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-            if (str2 == null) {
-                str2 = "";
+            this.b.setVisibility(i2);
+            if (!z) {
+                i3 = 8;
             }
-            tL_messages_getInlineBotResults.query = str2;
-            tL_messages_getInlineBotResults.bot = s1.q1((TLRPC.User) c2);
-            tL_messages_getInlineBotResults.offset = "";
-            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, ek1Var, 2);
+            this.c.setVisibility(i3);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        p54 p54Var = this.e;
+        int measuredHeight = p54Var.i0.getMeasuredHeight();
+        if (!this.d) {
+            M = (int) (dt8.E(8.0f, measuredHeight - p54Var.c1, 3) * 1.7f);
+        } else {
+            M = measuredHeight - bm.M(80.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.c.setProgressColor(this.e.y(eyb.b6));
+            invalidate();
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

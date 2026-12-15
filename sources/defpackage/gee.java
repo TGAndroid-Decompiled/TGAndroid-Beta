@@ -1,28 +1,17 @@
 package defpackage;
+public final class gee implements gz7 {
+    public static final gee a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class gee implements IInterface {
-    public final IBinder a;
-
-    public gee(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

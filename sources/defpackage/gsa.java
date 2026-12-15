@@ -1,100 +1,151 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import android.util.SparseArray;
-import android.view.View;
 import java.util.ArrayList;
-import java.util.HashSet;
-public abstract class gsa extends jra {
-    public final HashSet l3;
-    public final ArrayList m3;
-    public final ArrayList n3;
-    public final ArrayList o3;
-    public TextPaint p3;
-    public StaticLayout q3;
-    public float r3;
-    public float s3;
-    public olc t3;
-    public int u3;
-    public final ArrayList v3;
+import java.util.HashMap;
+public final class gsa {
+    public boolean g;
+    public boolean h;
+    public int k;
+    public int m;
+    public int n;
+    public boolean o;
+    public int p;
+    public boolean r;
+    public int t;
+    public int u;
+    public boolean v;
+    public boolean w;
+    public final ArrayList a = new ArrayList();
+    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final ArrayList e = new ArrayList();
+    public final int[] f = {0, 0};
+    public final boolean[] i = {false, true};
+    public final int[] j = {0, 0};
+    public boolean l = true;
+    public byte q = 0;
+    public final ArrayList s = new ArrayList();
+    public final xg9 x = new xg9();
 
-    public gsa(Context context) {
-        super(context, null);
-        this.l3 = new HashSet();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new ArrayList();
-        this.v3 = new ArrayList();
-    }
-
-    public abstract boolean H1();
-
-    public boolean I1() {
-        return true;
-    }
-
-    public boolean J1() {
-        return true;
-    }
-
-    @Override
-    public void dispatchDraw(android.graphics.Canvas r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gsa.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        lf9 movingAdapter = getMovingAdapter();
-        if (J1() && getAdapter() == movingAdapter && H1() && (view instanceof tsa)) {
-            return true;
+    public final boolean a(bb7 bb7Var, int i, boolean z, boolean z2) {
+        SparseArray[] sparseArrayArr = this.b;
+        SparseArray sparseArray = sparseArrayArr[i];
+        int f1 = bb7Var.f1();
+        String str = bb7Var.Y;
+        if (sparseArray.indexOfKey(f1) >= 0) {
+            return false;
         }
-        return super.drawChild(canvas, view, j);
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            hashMap.put(str, arrayList);
+            ArrayList arrayList2 = this.c;
+            if (z) {
+                arrayList2.add(0, str);
+            } else {
+                arrayList2.add(str);
+            }
+        }
+        ArrayList arrayList3 = this.a;
+        if (z) {
+            arrayList.add(0, bb7Var);
+            arrayList3.add(0, bb7Var);
+        } else {
+            arrayList.add(bb7Var);
+            arrayList3.add(bb7Var);
+        }
+        sparseArrayArr[i].put(bb7Var.f1(), bb7Var);
+        int[] iArr = this.j;
+        if (!z2) {
+            if (bb7Var.f1() > 0) {
+                iArr[i] = Math.min(bb7Var.f1(), iArr[i]);
+                this.k = Math.max(bb7Var.f1(), this.k);
+            }
+        } else {
+            iArr[i] = Math.max(bb7Var.f1(), iArr[i]);
+            this.k = Math.min(bb7Var.f1(), this.k);
+        }
+        if (!this.v && bb7.N4(bb7Var.k)) {
+            this.v = true;
+        }
+        if (!this.w && bb7.T3(bb7Var.k)) {
+            this.w = true;
+        }
+        return true;
     }
 
-    public int getAnimateToColumnsCount() {
-        return 3;
-    }
-
-    public float getChangeColumnsProgress() {
-        return 0.0f;
-    }
-
-    public int getColumnsCount() {
-        return 3;
-    }
-
-    public SparseArray<Float> getMessageAlphaEnter() {
+    public final bb7 b(int i, int i2) {
+        SparseArray[] sparseArrayArr = this.b;
+        bb7 bb7Var = (bb7) sparseArrayArr[i2].get(i);
+        if (bb7Var != null) {
+            String str = bb7Var.Y;
+            HashMap hashMap = this.d;
+            ArrayList arrayList = (ArrayList) hashMap.get(str);
+            if (arrayList == null) {
+                return null;
+            }
+            arrayList.remove(bb7Var);
+            this.a.remove(bb7Var);
+            sparseArrayArr[i2].remove(bb7Var.f1());
+            if (arrayList.isEmpty()) {
+                hashMap.remove(str);
+                this.c.remove(str);
+            }
+            int[] iArr = this.f;
+            int i3 = iArr[i2] - 1;
+            iArr[i2] = i3;
+            if (i3 < 0) {
+                iArr[i2] = 0;
+            }
+            return bb7Var;
+        }
         return null;
     }
 
-    public lf9 getMovingAdapter() {
-        return null;
+    public final ArrayList c() {
+        if (this.r) {
+            return this.s;
+        }
+        return this.a;
     }
 
-    public int getPinchCenterPosition() {
-        return 0;
+    public final int d() {
+        if (this.r) {
+            return this.t;
+        }
+        return this.m;
     }
 
-    public lf9 getSupportingAdapter() {
-        return null;
+    public final int e() {
+        int[] iArr = this.f;
+        return iArr[0] + iArr[1];
     }
 
-    public jra getSupportingListView() {
-        return null;
+    public final void f(int i, int i2, int i3) {
+        SparseArray[] sparseArrayArr = this.b;
+        bb7 bb7Var = (bb7) sparseArrayArr[i].get(i2);
+        if (bb7Var != null) {
+            sparseArrayArr[i].remove(i2);
+            sparseArrayArr[i].put(i3, bb7Var);
+            bb7Var.k.id = i3;
+            int[] iArr = this.j;
+            iArr[i] = Math.min(i3, iArr[i]);
+        }
     }
 
-    public void G1(tsa tsaVar) {
-    }
-
-    public gsa(Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        this.l3 = new HashSet();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new ArrayList();
-        this.v3 = new ArrayList();
+    public final void g(boolean z) {
+        if (this.r != z) {
+            this.r = z;
+            if (z) {
+                this.t = this.m;
+                this.u = this.n;
+                ArrayList arrayList = this.s;
+                arrayList.clear();
+                arrayList.addAll(this.a);
+            }
+        }
     }
 }

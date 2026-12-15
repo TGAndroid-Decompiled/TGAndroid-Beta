@@ -1,17 +1,29 @@
 package defpackage;
-public final class cve implements fz7 {
-    public static final cve a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
+import java.util.concurrent.TimeUnit;
+public abstract class cve {
+    public static final long a(long j) {
+        long j2 = (j << 1) + 1;
+        int i = cv3.d;
+        int i2 = ev3.a;
+        return j2;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static final long b(long j) {
+        long j2 = j << 1;
+        int i = cv3.d;
+        int i2 = ev3.a;
+        return j2;
+    }
+
+    public static final long c(int i, gv3 gv3Var) {
+        if (gv3Var.compareTo(gv3.SECONDS) <= 0) {
+            return b(TimeUnit.NANOSECONDS.convert(i, gv3Var.a));
         }
-        throw new ClassCastException();
+        return d(i, gv3Var);
+    }
+
+    public static final long d(long r5, defpackage.gv3 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cve.d(long, gv3):long");
     }
 }

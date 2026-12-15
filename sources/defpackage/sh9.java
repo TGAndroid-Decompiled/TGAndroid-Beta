@@ -1,10 +1,21 @@
 package defpackage;
-public final class sh9 {
-    public static String a(qw4 qw4Var) {
-        String obj = qw4Var.getClass().getGenericInterfaces()[0].toString();
-        if (obj.startsWith("kotlin.jvm.functions.")) {
-            return obj.substring(21);
+public abstract class sh9 {
+    public static final th9 a;
+
+    static {
+        ?? r0 = 0;
+        try {
+            r0 = (th9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
         }
-        return obj;
+        if (r0 == 0) {
+            r0 = new Object();
+        }
+        a = r0;
+    }
+
+    public static uk2 a(Class cls) {
+        a.getClass();
+        return new uk2(cls);
     }
 }

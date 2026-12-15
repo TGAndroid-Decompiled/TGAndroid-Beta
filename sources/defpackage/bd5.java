@@ -1,17 +1,20 @@
 package defpackage;
-public final class bd5 extends ve3 {
-    public final uf5 F;
+public final class bd5 extends yp {
+    public final vf5 c;
 
-    public bd5(uf5 uf5Var) {
-        this.F = uf5Var;
+    public bd5(vf5 vf5Var) {
+        this.c = vf5Var;
     }
 
     @Override
-    public final void P(eh9 eh9Var) {
-        uf5 uf5Var = this.F;
-        uf5Var.F1.invalidate();
-        uf5Var.P3.invalidate();
-        uf5Var.b.invalidate();
-        uf5Var.A1();
+    public final int i(int i) {
+        int size = this.c.c4.e.size();
+        if (size > 1 && size != 2) {
+            if (size != 3 || i == 0 || i == 1) {
+                return 3;
+            }
+            return 6;
+        }
+        return 6;
     }
 }

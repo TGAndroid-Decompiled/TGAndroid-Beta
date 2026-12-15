@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class pk2 implements lsc {
+public final class pk2 implements nsc {
     public final byte a;
     public int b;
     public final View c;
@@ -20,22 +20,22 @@ public final class pk2 implements lsc {
             case 0:
                 return;
             default:
-                b19 b19Var = (b19) this.c;
-                ProfileActivity profileActivity = b19Var.n;
+                c19 c19Var = (c19) this.c;
+                ProfileActivity profileActivity = c19Var.n;
                 int k = profileActivity.o0.E0.k(i);
                 if (this.b != k) {
                     z = true;
                 } else {
                     z = false;
                 }
-                b19Var.a(z);
+                c19Var.a(z);
                 this.b = k;
                 if (profileActivity.r0 != null) {
                     if (profileActivity.T0.y()) {
-                        bm.g3(new gl8(b19Var, (byte) 24), 500L);
+                        bm.g3(new hl8(c19Var, (byte) 24), 500L);
                         return;
                     } else {
-                        b19Var.c();
+                        c19Var.c();
                         return;
                     }
                 }
@@ -45,19 +45,19 @@ public final class pk2 implements lsc {
 
     @Override
     public final void b(float f, int i, int i2) {
-        l45 l45Var;
+        m45 m45Var;
         byte b = this.a;
         View view = this.c;
         switch (b) {
             case 0:
-                if (i == ((k29) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                if (i == ((l29) view).getCurrentItem() && f == 0.0f && this.b == 1) {
                     d();
                     return;
                 }
                 return;
             default:
-                l45Var = ((e) ((b19) view).n).glassEngine;
-                l45Var.g();
+                m45Var = ((e) ((c19) view).n).glassEngine;
+                m45Var.g();
                 return;
         }
     }
@@ -77,12 +77,12 @@ public final class pk2 implements lsc {
     }
 
     public final void d() {
-        k29 k29Var = (k29) this.c;
-        if (k29Var.x0 != null) {
-            int currentItem = k29Var.getCurrentItem();
-            int k = k29Var.x0.k(currentItem) + k29Var.x0.j();
+        l29 l29Var = (l29) this.c;
+        if (l29Var.x0 != null) {
+            int currentItem = l29Var.getCurrentItem();
+            int k = l29Var.x0.k(currentItem) + l29Var.x0.j();
             if (currentItem != k) {
-                k29Var.x(k, false);
+                l29Var.x(k, false);
             }
         }
     }

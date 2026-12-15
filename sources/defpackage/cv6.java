@@ -1,127 +1,106 @@
 package defpackage;
 
-import android.os.Binder;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
 import android.os.Bundle;
-import android.os.IBinder;
 import android.os.Parcel;
+import android.support.v4.media.MediaDescriptionCompat;
 import android.support.v4.media.MediaMetadataCompat;
 import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.ParcelableVolumeInfo;
 import android.support.v4.media.session.PlaybackStateCompat;
-import android.text.TextUtils;
 import java.lang.ref.WeakReference;
-public final class cv6 extends Binder implements tq5 {
+import java.util.ArrayList;
+import java.util.List;
+public final class cv6 extends MediaController.Callback {
     public final WeakReference a;
 
-    public cv6(c17 c17Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(c17Var);
+    public cv6(d17 d17Var) {
+        this.a = new WeakReference(d17Var);
     }
 
     @Override
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        c17 c17Var = (c17) this.a.get();
-        if (c17Var != null) {
-            c17Var.e(2, playbackStateCompat, null);
-        }
-    }
-
-    @Override
-    public final void g(int i) {
-        c17 c17Var = (c17) this.a.get();
-        if (c17Var != null) {
-            c17Var.e(9, Integer.valueOf(i), null);
+    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
+        if (((d17) this.a.get()) != null) {
+            playbackInfo.getPlaybackType();
+            playbackInfo.getAudioAttributes();
+            if (Build.VERSION.SDK_INT >= 26) {
+            }
+            playbackInfo.getVolumeControl();
+            playbackInfo.getMaxVolume();
+            playbackInfo.getCurrentVolume();
         }
     }
 
     @Override
-    public final void i(int i) {
-        c17 c17Var = (c17) this.a.get();
-        if (c17Var != null) {
-            c17Var.e(12, Integer.valueOf(i), null);
+    public final void onExtrasChanged(Bundle bundle) {
+        w37.D(bundle);
+        d17 d17Var = (d17) this.a.get();
+    }
+
+    @Override
+    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
+        MediaMetadataCompat mediaMetadataCompat;
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            pt ptVar = MediaMetadataCompat.d;
+            if (mediaMetadata != null) {
+                Parcel obtain = Parcel.obtain();
+                mediaMetadata.writeToParcel(obtain, 0);
+                obtain.setDataPosition(0);
+                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+                obtain.recycle();
+                mediaMetadataCompat.b = mediaMetadata;
+            } else {
+                mediaMetadataCompat = null;
+            }
+            d17Var.a(mediaMetadataCompat);
         }
     }
 
     @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+    public final void onPlaybackStateChanged(PlaybackState playbackState) {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null && d17Var.c == null) {
+            d17Var.b(PlaybackStateCompat.a(playbackState));
         }
-        if (i == 1598968902) {
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        boolean z = false;
-        switch (i) {
-            case 1:
-                String readString = parcel.readString();
-                Bundle bundle = (Bundle) i0f.a(parcel, Bundle.CREATOR);
-                c17 c17Var = (c17) this.a.get();
-                if (c17Var != null) {
-                    c17Var.e(1, readString, bundle);
-                    break;
+    }
+
+    @Override
+    public final void onQueueChanged(List list) {
+        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        if (((d17) this.a.get()) != null && list != null) {
+            ArrayList arrayList = new ArrayList(list.size());
+            for (Object obj : list) {
+                if (obj != null) {
+                    MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
+                    mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(s37.b(queueItem)), s37.c(queueItem));
+                } else {
+                    mediaSessionCompat$QueueItem = null;
                 }
-                break;
-            case 2:
-                g95.i();
-                return false;
-            case 3:
-                N((PlaybackStateCompat) i0f.a(parcel, PlaybackStateCompat.CREATOR));
-                break;
-            case 4:
-                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) i0f.a(parcel, MediaMetadataCompat.CREATOR);
-                g95.i();
-                return false;
-            case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
-                g95.i();
-                return false;
-            case 6:
-                CharSequence charSequence = (CharSequence) i0f.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
-                g95.i();
-                return false;
-            case 7:
-                Bundle bundle2 = (Bundle) i0f.a(parcel, Bundle.CREATOR);
-                g95.i();
-                return false;
-            case 8:
-                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) i0f.a(parcel, ParcelableVolumeInfo.CREATOR);
-                g95.i();
-                return false;
-            case 9:
-                g(parcel.readInt());
-                break;
-            case 10:
-                parcel.readInt();
-                break;
-            case 11:
-                if (parcel.readInt() != 0) {
-                    z = true;
-                }
-                c17 c17Var2 = (c17) this.a.get();
-                if (c17Var2 != null) {
-                    c17Var2.e(11, Boolean.valueOf(z), null);
-                    break;
-                }
-                break;
-            case 12:
-                i(parcel.readInt());
-                break;
-            case 13:
-                c17 c17Var3 = (c17) this.a.get();
-                if (c17Var3 != null) {
-                    c17Var3.e(13, null, null);
-                    break;
-                }
-                break;
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
+                arrayList.add(mediaSessionCompat$QueueItem);
+            }
         }
-        return true;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this;
+    public final void onQueueTitleChanged(CharSequence charSequence) {
+        d17 d17Var = (d17) this.a.get();
+    }
+
+    @Override
+    public final void onSessionDestroyed() {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            d17Var.d();
+        }
+    }
+
+    @Override
+    public final void onSessionEvent(String str, Bundle bundle) {
+        w37.D(bundle);
+        d17 d17Var = (d17) this.a.get();
     }
 }

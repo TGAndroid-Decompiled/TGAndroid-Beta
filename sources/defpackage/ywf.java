@@ -1,94 +1,123 @@
 package defpackage;
+
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import sun.misc.Unsafe;
 public abstract class ywf {
-    public static final frd a;
+    public static final Unsafe a;
+    public static final Class b;
+    public static final kkc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
     static {
-        if (wwf.e && wwf.d) {
-            int i = dtf.a;
-        }
-        a = new frd((byte) 4);
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ywf.<clinit>():void");
     }
 
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
-                } else {
-                    g95.i();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
-                } else {
-                    return -1;
-                }
-            }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
-        } else {
-            return -1;
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
         }
     }
 
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ywf.b(java.lang.String, byte[], int, int):int");
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = ftf.a;
+        try {
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
+        } catch (Throwable unused) {
+            field = null;
+        }
+        if (field == null) {
+            try {
+                field2 = Buffer.class.getDeclaredField("address");
+            } catch (Throwable unused2) {
+                field2 = null;
+            }
+            if (field2 == null || field2.getType() != Long.TYPE) {
+                return null;
+            }
+            return field2;
+        }
+        return field;
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    public static void c(Object obj, long j, byte b2) {
+        kkc kkcVar = c;
+        long j2 = (-4) & j;
+        int i = kkcVar.a.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        kkcVar.a.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
+    }
+
+    public static void d(Object obj, long j, byte b2) {
+        kkc kkcVar = c;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        kkcVar.a.putInt(obj, j2, (kkcVar.a.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
+    }
+
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static boolean j(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
+            return true;
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new xwf(i, length2);
-                            }
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
+        return false;
+    }
+
+    public static boolean k(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+            return true;
         }
-        if (i2 >= length) {
-            return i2;
+        return false;
+    }
+
+    public static boolean l(Class cls) {
+        int i = ftf.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
-        oqf.d(i2 + 4294967296L);
-        return 0;
+    }
+
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
     }
 }

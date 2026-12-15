@@ -1,10 +1,17 @@
 package defpackage;
+public final class jzd implements gz7 {
+    public static final jzd a = new Object();
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class jzd extends ygf {
-    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(mzd.class, Thread.class, "a");
-    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(mzd.class, mzd.class, "b");
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(szd.class, mzd.class, "c");
-    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(szd.class, ezd.class, "b");
-    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(szd.class, Object.class, "a");
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

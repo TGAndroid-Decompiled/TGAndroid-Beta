@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.animation.ValueAnimator;
 import org.telegram.ui.Components.r;
-public final class ax5 implements Runnable {
+public final class ax5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final r b;
 
@@ -12,40 +12,22 @@ public final class ax5 implements Runnable {
     }
 
     @Override
-    public final void run() {
-        ey9 ey9Var;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         r rVar = this.b;
         switch (b) {
             case 0:
-                ey9 ey9Var2 = rVar.S;
-                if (ey9Var2 != null && ey9Var2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = rVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        rVar.B();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                int i = r.N0;
-                rVar.k();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
                 return;
             default:
-                int i2 = r.N0;
-                fy9 fy9Var = rVar.Q;
-                if (fy9Var != null && (ey9Var = rVar.S) != null) {
-                    if (ey9Var.a == 3) {
-                        rVar.r();
-                        return;
-                    } else if (ey9Var.e) {
-                        fy9Var.p();
-                        return;
-                    } else {
-                        return;
-                    }
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                gy9 gy9Var = rVar.Q;
+                if (gy9Var != null) {
+                    gy9Var.y(floatValue2);
+                    return;
                 }
                 return;
         }

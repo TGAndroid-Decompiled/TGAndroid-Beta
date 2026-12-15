@@ -1,17 +1,37 @@
 package defpackage;
-public final class edf implements fz7 {
-    public static final edf a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import java.util.Map;
+public abstract class edf {
+    public static bhc a(bhc bhcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (bhcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (bhc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                bhc bhcVar2 = new bhc();
+                int length = strArr.length;
+                while (i < length) {
+                    bhcVar2.a((bhc) map.get(strArr[i]));
+                    i++;
+                }
+                return bhcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                bhcVar.a((bhc) map.get(strArr[0]));
+                return bhcVar;
+            } else if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    bhcVar.a((bhc) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
-        throw new ClassCastException();
+        return bhcVar;
     }
 }

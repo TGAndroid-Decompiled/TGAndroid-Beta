@@ -36,12 +36,12 @@ public final class yc2 implements ValueAnimator.AnimatorUpdateListener {
             default:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 gw1 gw1Var2 = cd2Var.F;
-                mlc mlcVar = (mlc) view;
-                float measuredHeight2 = ((((cd2Var.G.getMeasuredHeight() - gw1Var2.R9) - gw1Var2.db) / 2.0f) - (mlcVar.getMeasuredHeight() / 2.0f)) + gw1Var2.R9;
-                if (mlcVar.getTop() > measuredHeight2) {
-                    f2 = measuredHeight2 - mlcVar.getTop();
+                olc olcVar = (olc) view;
+                float measuredHeight2 = ((((cd2Var.G.getMeasuredHeight() - gw1Var2.R9) - gw1Var2.db) / 2.0f) - (olcVar.getMeasuredHeight() / 2.0f)) + gw1Var2.R9;
+                if (olcVar.getTop() > measuredHeight2) {
+                    f2 = measuredHeight2 - olcVar.getTop();
                 }
-                mlcVar.setTranslationY((f2 * floatValue2) + ((1.0f - floatValue2) * f));
+                olcVar.setTranslationY((f2 * floatValue2) + ((1.0f - floatValue2) * f));
                 return;
         }
     }

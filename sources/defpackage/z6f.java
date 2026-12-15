@@ -1,56 +1,128 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class z6f extends p6f {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
+public abstract class z6f {
+    public static int a = 1500;
 
-    @Override
-    public final void a(d3f d3fVar, d3f d3fVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) zff.l(d3fVar2, j);
-        int size = list.size();
-        List list2 = (List) zff.l(d3fVar, j);
-        if (list2.isEmpty()) {
-            if (list2 instanceof u6f) {
-                list2 = new f6f(size);
-            } else if ((list2 instanceof obf) && (list2 instanceof a5f)) {
-                list2 = ((a5f) list2).zza(size);
-            } else {
-                list2 = new ArrayList(size);
-            }
-            zff.d(j, d3fVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                zff.d(j, d3fVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof kff) {
-                kff kffVar = (kff) list2;
-                List f6fVar = new f6f(kffVar.a.size() + size);
-                f6fVar.addAll(kffVar);
-                zff.d(j, d3fVar, f6fVar);
-                arrayList = f6fVar;
-            } else if ((list2 instanceof obf) && (list2 instanceof a5f)) {
-                a5f a5fVar = (a5f) list2;
-                if (!a5fVar.zza()) {
-                    list2 = a5fVar.zza(list2.size() + size);
-                    zff.d(j, d3fVar, list2);
+    public static boolean a() {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return false;
+        }
+        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
+    }
+
+    public static void b(String[] strArr, String[] strArr2, zmc zmcVar) {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) != 0) {
+                for (String str2 : strArr) {
+                    if (activity.shouldShowRequestPermissionRationale(str2)) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                        int i = eyb.F5;
+                        alertDialog$Builder.l(2131624120, 72, eyb.v0(null, i, false), null);
+                        alertDialog$Builder.m(i, null);
+                        alertDialog$Builder.a.U = bm.V2(ii6.M0(2131746951, null));
+                        alertDialog$Builder.j(ii6.M0(2131746942, null), new jf(activity, (byte) 3));
+                        alertDialog$Builder.g(ii6.M0(2131751731, null), null);
+                        alertDialog$Builder.a.show();
+                        zmcVar.a(Boolean.FALSE);
+                        return;
+                    }
                 }
+                e(strArr2, new pf8(strArr2, activity, zmcVar, (byte) 1));
+                return;
             }
-            list2 = arrayList;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        zmcVar.a(Boolean.TRUE);
+    }
+
+    public static void c(int i, int i2, String[] strArr, String[] strArr2, zmc zmcVar) {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
         }
-        if (size2 > 0) {
-            list = list2;
+        if (activity == null) {
+            return;
         }
-        zff.d(j, d3fVar, list);
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) == 0) {
+                zmcVar.a(Boolean.TRUE);
+                return;
+            }
+        }
+        for (String str2 : strArr) {
+            if (!activity.shouldShowRequestPermissionRationale(str2)) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                int i3 = eyb.F5;
+                alertDialog$Builder.l(i, 72, eyb.v0(null, i3, false), null);
+                alertDialog$Builder.m(i3, null);
+                alertDialog$Builder.a.U = bm.V2(ii6.M0(i2, null));
+                alertDialog$Builder.j(ii6.M0(2131746942, null), new jf(activity, (byte) 2));
+                alertDialog$Builder.g(ii6.M0(2131751731, null), null);
+                alertDialog$Builder.a.show();
+                zmcVar.a(Boolean.FALSE);
+                return;
+            }
+        }
+        e(strArr2, new pf8(strArr2, activity, zmcVar, (byte) 0));
+    }
+
+    public static boolean d(String str) {
+        Context context = LaunchActivity.I1;
+        if (context == null) {
+            context = bm.X(a.b);
+        }
+        if (context != null && context.checkSelfPermission(str) == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static void e(String[] strArr, zmc zmcVar) {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        int i = a;
+        a = i + 1;
+        ov7[] ov7VarArr = {new qf8(i, zmcVar, ov7VarArr)};
+        sv7.e().a(ov7VarArr[0], sv7.u5);
+        activity.requestPermissions(strArr, i);
+    }
+
+    public static void f() {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+        try {
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
     }
 }

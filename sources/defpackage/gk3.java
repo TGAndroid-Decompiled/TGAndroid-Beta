@@ -5,7 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
-public final class gk3 implements hp5 {
+public final class gk3 implements ip5 {
     public final byte a;
     public final e b;
     public final FrameLayout c;
@@ -19,9 +19,9 @@ public final class gk3 implements hp5 {
     }
 
     @Override
-    public final void a(sob sobVar, RectF rectF) {
+    public final void a(vob vobVar, RectF rectF) {
         byte b = this.a;
-        sobVar.b = true;
+        vobVar.b = true;
     }
 
     @Override
@@ -52,7 +52,7 @@ public final class gk3 implements hp5 {
                     if (nm3Var != null && nm3Var.getVisibility() == 0 && nm3Var.getAlpha() > 0.0f) {
                         float t3 = om3Var.t3();
                         if (nm3Var.G != null && t3 > 0.0f) {
-                            if (gtc.b(nm3Var.a, hm3Var, pointF)) {
+                            if (itc.b(nm3Var.a, hm3Var, pointF)) {
                                 canvas.save();
                                 canvas.clipRect(rectF);
                                 canvas.translate(pointF.x, pointF.y);
@@ -87,20 +87,20 @@ public final class gk3 implements hp5 {
                 }
                 return;
             default:
-                sbb sbbVar = (sbb) eVar;
+                tbb tbbVar = (tbb) eVar;
                 fe feVar = (fe) obj;
-                sab sabVar = sbbVar.T;
-                if (sabVar != null) {
-                    em0.a(sabVar, canvas, rectF, sabVar, frameLayout);
+                tab tabVar = tbbVar.T;
+                if (tabVar != null) {
+                    em0.a(tabVar, canvas, rectF, tabVar, frameLayout);
                 }
-                fi1 fi1Var = sbbVar.j0;
+                fi1 fi1Var = tbbVar.j0;
                 if (fi1Var != null) {
-                    dg9 dg9Var = fi1Var.G;
-                    em0.a(dg9Var, canvas, rectF, dg9Var, frameLayout);
+                    eg9 eg9Var = fi1Var.G;
+                    em0.a(eg9Var, canvas, rectF, eg9Var, frameLayout);
                 }
-                vk1 vk1Var = sbbVar.k0;
-                if (vk1Var != null && vk1Var.getParent() == sbbVar.i0 && sbbVar.k0.getVisibility() == 0) {
-                    sbbVar.k0.d(canvas, rectF, feVar);
+                vk1 vk1Var = tbbVar.k0;
+                if (vk1Var != null && vk1Var.getParent() == tbbVar.i0 && tbbVar.k0.getVisibility() == 0) {
+                    tbbVar.k0.d(canvas, rectF, feVar);
                     return;
                 }
                 return;

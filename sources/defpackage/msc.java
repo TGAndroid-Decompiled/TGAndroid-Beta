@@ -1,32 +1,11 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class msc extends x1 {
-    public static final Parcelable.Creator<msc> CREATOR = new w1((byte) 4);
-    public int c;
-    public Parcelable d;
-    public final ClassLoader e;
-
-    public msc(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        classLoader = classLoader == null ? msc.class.getClassLoader() : classLoader;
-        this.c = parcel.readInt();
-        this.d = parcel.readParcelable(classLoader);
-        this.e = classLoader;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" position=");
-        return ps9.k(sb, this.c, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeParcelable(this.d, i);
-    }
+import android.view.ViewGroup;
+public final class msc extends ViewGroup.LayoutParams {
+    public boolean a;
+    public int b;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
 }

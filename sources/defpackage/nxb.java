@@ -1,50 +1,96 @@
 package defpackage;
-public final class nxb implements xmc {
-    public final byte a;
-    public final boolean b;
-    public final String c;
 
-    public nxb(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.TextureView;
+import android.view.View;
+import java.util.ArrayList;
+public final class nxb extends TextureView {
+    public static Boolean f;
+    public lxb a;
+    public final oo b;
+    public final ArrayList c;
+    public Runnable d;
+    public boolean e;
+
+    public nxb(Context context, Runnable runnable) {
+        super(context);
+        this.b = new oo(this, (byte) 1);
+        this.c = new ArrayList();
+        this.d = runnable;
+        setOpaque(false);
+        setSurfaceTextureListener(new hy5(this, (byte) 5));
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        ayb aybVar = null;
-        xxb xxbVar = null;
-        String str = this.c;
-        boolean z = this.b;
-        x5d x5dVar = (x5d) obj;
-        switch (b) {
-            case 0:
-                if (x5dVar != null && z && cyb.vm.add(str)) {
-                    byb bybVar = cyb.I;
-                    if (bybVar != null) {
-                        aybVar = bybVar.i(false);
-                    }
-                    if (aybVar != null && str.equals(aybVar.o)) {
-                        cyb.s1(true);
-                        return;
+    public static void b(Runnable runnable) {
+        if (runnable == null) {
+            return;
+        }
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            bm.f3(runnable);
+        } else {
+            runnable.run();
+        }
+    }
+
+    public static boolean c() {
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(mj7.e1().getBoolean("nothanos", false));
+            f = bool;
+        }
+        if (bool != null && bool.booleanValue()) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void a(View view) {
+        int i = 0;
+        int i2 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            mxb mxbVar = (mxb) arrayList.get(i2);
+            if (mxbVar.a == view) {
+                Runnable runnable = mxbVar.d;
+                if (runnable != null) {
+                    b(runnable);
+                    mxbVar.d = null;
+                }
+                arrayList.remove(i2);
+                i2--;
+                z = true;
+            }
+            i2++;
+        }
+        if (!z) {
+            lxb lxbVar = this.a;
+            ArrayList arrayList2 = lxbVar.X;
+            if (lxbVar.b.get()) {
+                Handler handler = lxbVar.getHandler();
+                if (handler == null) {
+                    while (i < arrayList2.size()) {
+                        kxb kxbVar = (kxb) arrayList2.get(i);
+                        if (kxbVar.a.contains(view)) {
+                            Runnable runnable2 = kxbVar.f;
+                            if (runnable2 != null) {
+                                b(runnable2);
+                                kxbVar.f = null;
+                            }
+                            arrayList2.remove(i);
+                            i--;
+                        }
+                        i++;
                     }
                     return;
                 }
-                return;
-            default:
-                if (x5dVar != null && z && cyb.vm.add(str)) {
-                    byb bybVar2 = cyb.I;
-                    if (bybVar2 != null) {
-                        xxbVar = bybVar2.j0;
-                    }
-                    if (xxbVar != null && str.equals(xxbVar.c)) {
-                        cyb.s1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+                handler.sendMessage(handler.obtainMessage(5, view));
+            }
         }
     }
 }

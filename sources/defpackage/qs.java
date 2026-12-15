@@ -5,23 +5,23 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
-public final class qs extends iaf {
+public final class qs extends kaf {
     public final byte a;
 
     public qs(byte b) {
         this.a = b;
     }
 
-    public static d84 c(s68 s68Var) {
-        String v = s68Var.v();
+    public static e84 c(t68 t68Var) {
+        String v = t68Var.v();
         v.getClass();
-        String v2 = s68Var.v();
+        String v2 = t68Var.v();
         v2.getClass();
-        return new d84(v, v2, s68Var.u(), s68Var.u(), Arrays.copyOfRange(s68Var.a, s68Var.b, s68Var.c));
+        return new e84(v, v2, t68Var.u(), t68Var.u(), Arrays.copyOfRange(t68Var.a, t68Var.b, t68Var.c));
     }
 
     @Override
-    public final km7 b(mm7 mm7Var, ByteBuffer byteBuffer) {
+    public final lm7 b(nm7 nm7Var, ByteBuffer byteBuffer) {
         switch (this.a) {
             case 0:
                 if (byteBuffer.get() != 116) {
@@ -78,9 +78,9 @@ public final class qs extends iaf {
                 if (arrayList.isEmpty()) {
                     return null;
                 }
-                return new km7(arrayList);
+                return new lm7(arrayList);
             default:
-                return new km7(c(new s68(byteBuffer.limit(), byteBuffer.array())));
+                return new lm7(c(new t68(byteBuffer.limit(), byteBuffer.array())));
         }
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface tm4 {
+public final class tm4 extends e50 {
 }

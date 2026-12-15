@@ -1,20 +1,20 @@
 package defpackage;
-public final class mse implements fz7 {
-    public static final mse a = new Object();
-    public static final re4 b = new re4("detectorOptions", o40.o(j4c.q(c0e.class, new uyd(1))));
-    public static final re4 c = new re4("errorCodes", o40.o(j4c.q(c0e.class, new uyd(2))));
-    public static final re4 d = new re4("totalInitializationMs", o40.o(j4c.q(c0e.class, new uyd(3))));
-    public static final re4 e = new re4("loggingInitializationMs", o40.o(j4c.q(c0e.class, new uyd(4))));
-    public static final re4 f = new re4("otherErrors", o40.o(j4c.q(c0e.class, new uyd(5))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        rcf rcfVar = (rcf) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, rcfVar.a);
-        gz7Var.a(c, rcfVar.b);
-        gz7Var.a(d, null);
-        gz7Var.a(e, null);
-        gz7Var.a(f, null);
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
+public abstract class mse {
+    public static ia3 a(wk9 wk9Var, String str, qb9 qb9Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = qdf.d(str, qb9Var.c);
+        long j = qb9Var.a;
+        long j2 = qb9Var.b;
+        String a = wk9Var.a();
+        if (a == null) {
+            a = qdf.d(((gi0) wk9Var.b.get(0)).a, qb9Var.c).toString();
+        }
+        String str2 = a;
+        m7f.l(d, "The uri must be set.");
+        return new ia3(d, 1, null, oi9.h, j, j2, str2, i);
     }
 }

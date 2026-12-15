@@ -19,9 +19,9 @@ public abstract class p22 extends FrameLayout {
     public final o22 I;
     public CharSequence a;
     public int b;
-    public final yxb c;
+    public final ayb c;
     public final b32 d;
-    public dg9 e;
+    public eg9 e;
     public int f;
     public int h;
     public boolean n;
@@ -31,7 +31,7 @@ public abstract class p22 extends FrameLayout {
     public final RectF x;
     public View y;
 
-    public p22(b32 b32Var, yxb yxbVar, Context context) {
+    public p22(b32 b32Var, ayb aybVar, Context context) {
         super(context);
         this.s = new ArrayList();
         this.w = new ArrayList();
@@ -39,7 +39,7 @@ public abstract class p22 extends FrameLayout {
         this.G = new o22(this, (byte) 0);
         this.H = new o22(this, (byte) 1);
         this.I = new o22(this, (byte) 2);
-        this.c = yxbVar;
+        this.c = aybVar;
         this.d = b32Var;
     }
 
@@ -65,10 +65,10 @@ public abstract class p22 extends FrameLayout {
         return true;
     }
 
-    public final void a(dg9 dg9Var) {
+    public final void a(eg9 eg9Var) {
         b32 b32Var = this.d;
         if (b32Var.H4 != null) {
-            b32Var.e.b(dg9Var);
+            b32Var.e.b(eg9Var);
         }
     }
 
@@ -202,7 +202,7 @@ public abstract class p22 extends FrameLayout {
         return bm.M(4.0f);
     }
 
-    public ArrayList<gzb> getThemeDescriptions() {
+    public ArrayList<izb> getThemeDescriptions() {
         return null;
     }
 
@@ -233,9 +233,9 @@ public abstract class p22 extends FrameLayout {
     }
 
     public void j(ArrayList arrayList) {
-        dg9 dg9Var = this.e;
-        if (dg9Var != null) {
-            arrayList.add(dg9Var);
+        eg9 eg9Var = this.e;
+        if (eg9Var != null) {
+            arrayList.add(eg9Var);
         }
     }
 
@@ -271,12 +271,12 @@ public abstract class p22 extends FrameLayout {
         return false;
     }
 
-    public void setBlur3Capture(dg9 dg9Var) {
+    public void setBlur3Capture(eg9 eg9Var) {
         b32 b32Var = this.d;
         if (b32Var.H4 != null) {
-            b32Var.e.b(dg9Var);
+            b32Var.e.b(eg9Var);
         }
-        this.e = dg9Var;
+        this.e = eg9Var;
     }
 
     public final void setHeaderBackIcon(int i) {

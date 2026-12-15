@@ -1,13 +1,16 @@
 package defpackage;
 public final class mq4 extends rz2 {
-    public Throwable a;
-    public Object b;
-    public int c;
+    public lq4 a;
+    public ox8 b;
+    public h21 c;
+    public boolean d;
+    public Object e;
+    public int f;
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return yxe.a(null, null, null, this);
+        this.e = obj;
+        this.f |= Integer.MIN_VALUE;
+        return uxe.a(null, null, false, this);
     }
 }

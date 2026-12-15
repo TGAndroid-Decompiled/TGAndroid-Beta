@@ -1,10 +1,4 @@
 package defpackage;
-public final class u65 {
-    public final mo2 a;
-    public final fw2 b;
-
-    public u65(mo2 mo2Var, fw2 fw2Var) {
-        this.a = mo2Var;
-        this.b = fw2Var;
-    }
+public final class u65 implements gq5 {
+    public er6 a;
 }

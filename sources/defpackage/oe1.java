@@ -1,3 +1,3 @@
 package defpackage;
-public class oe1 extends snb {
+public class oe1 extends vnb {
 }

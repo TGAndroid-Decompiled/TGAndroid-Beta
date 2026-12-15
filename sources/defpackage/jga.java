@@ -1,23 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class jga {
-    public String a;
-    public String b;
-    public boolean c;
-    public String d;
-    public boolean e;
-    public TLRPC.TL_inputStickerSetItem f;
-    public xoc g;
+public final class jga implements RequestDelegate {
+    public final Runnable a;
+    public final kga b;
 
-    public final void a(int i, TLRPC.InputFile inputFile, Runnable runnable) {
-        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
-        tL_messages_uploadMedia.peer = new TLRPC.TL_inputPeerSelf();
-        TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
-        tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
-        tL_inputMediaUploadedDocument.file = inputFile;
-        tL_inputMediaUploadedDocument.mime_type = this.d;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_uploadMedia, new iga(this, runnable), 2);
+    public jga(kga kgaVar, Runnable runnable) {
+        this.b = kgaVar;
+        this.a = runnable;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new fq9(this, tLObject, this.a, (byte) 19));
     }
 }

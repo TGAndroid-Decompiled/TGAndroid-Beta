@@ -1,84 +1,51 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public final class ax4 implements Runnable {
+public final class ax4 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final float b;
     public final float c;
-    public final Object d;
+    public final float d;
+    public final Object e;
 
-    public ax4(Object obj, float f, float f2, byte b) {
+    public ax4(Object obj, float f, float f2, float f3, byte b) {
         this.a = b;
-        this.d = obj;
+        this.e = obj;
         this.b = f;
         this.c = f2;
+        this.d = f3;
     }
 
     @Override
-    public final void run() {
-        View view;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        Object obj = this.d;
+        float f = this.d;
+        float f2 = this.c;
+        float f3 = this.b;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                bx4 bx4Var = (bx4) obj;
-                gx4 gx4Var = bx4Var.b;
-                ValueAnimator valueAnimator = gx4Var.d0;
-                yw4 yw4Var = gx4Var.i0;
-                yw4 yw4Var2 = gx4Var.h0;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    gx4Var.d0.cancel();
-                    gx4Var.d0 = null;
-                }
-                AnimatorSet animatorSet = gx4Var.e0;
-                if (animatorSet != null) {
-                    animatorSet.removeAllListeners();
-                    gx4Var.e0.cancel();
-                    gx4Var.e0 = null;
-                }
-                if (Math.abs(gx4Var.b.d) > 10.0f) {
-                    gx4Var.l();
-                    return;
-                }
-                bm.r(gx4Var.f0);
-                gx4Var.e0 = new AnimatorSet();
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(gx4Var.b.d, f2);
-                ofFloat.addUpdateListener(yw4Var2);
-                ofFloat.setDuration(220L);
-                f73 f73Var = f73.h;
-                ofFloat.setInterpolator(f73Var);
-                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 0.0f);
-                ofFloat2.addUpdateListener(yw4Var2);
-                ofFloat2.setStartDelay(220L);
-                ofFloat2.setDuration(600L);
-                OvershootInterpolator overshootInterpolator = bm.H;
-                ofFloat2.setInterpolator(overshootInterpolator);
-                ValueAnimator ofFloat3 = ValueAnimator.ofFloat(gx4Var.b.i, f);
-                ofFloat3.addUpdateListener(yw4Var);
-                ofFloat3.setDuration(220L);
-                ofFloat3.setInterpolator(f73Var);
-                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(f, 0.0f);
-                ofFloat4.addUpdateListener(yw4Var);
-                ofFloat4.setStartDelay(220L);
-                ofFloat4.setDuration(600L);
-                ofFloat4.setInterpolator(overshootInterpolator);
-                gx4Var.e0.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4);
-                gx4Var.e0.addListener(new zi2(bx4Var, (byte) 29));
-                gx4Var.e0.start();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xw4 xw4Var = ((hx4) obj).b;
+                xw4Var.d = f3 * floatValue;
+                xw4Var.e = f2 * floatValue;
+                xw4Var.i = floatValue * f;
+                return;
+            case 1:
+                xh5 xh5Var = (xh5) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xh5Var.z0 = jo4.z(1.0f, floatValue2, 1.0f, f3 * floatValue2);
+                xh5Var.s0 = f2 * floatValue2;
+                xh5Var.t0 = f * floatValue2;
+                xh5Var.invalidate();
                 return;
             default:
-                dg9 dg9Var = (dg9) ((t06) obj).b;
-                if (dg9Var.d1 != null && (view = dg9Var.M1) != null) {
-                    dg9Var.r1(view, f2, f, true);
-                    dg9Var.d1 = null;
-                    return;
-                }
+                yuc yucVar = (yuc) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yucVar.f1 = jo4.z(1.0f, floatValue3, 1.0f, f3 * floatValue3);
+                yucVar.Y0 = f2 * floatValue3;
+                yucVar.Z0 = f * floatValue3;
+                yucVar.s.invalidate();
                 return;
         }
     }

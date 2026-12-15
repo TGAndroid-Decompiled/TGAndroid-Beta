@@ -1,38 +1,14 @@
 package defpackage;
+public final class wpc {
+    public final am7 a;
+    public final long b;
+    public final int c;
+    public final long d;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class wpc implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
-
-    public wpc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerHolderBase.k(videoPlayerHolderBase);
-                return;
-            case 1:
-                VideoPlayerHolderBase.j(videoPlayerHolderBase);
-                return;
-            case 2:
-                VideoPlayerHolderBase.h(videoPlayerHolderBase);
-                return;
-            case 3:
-                VideoPlayerHolderBase.g(videoPlayerHolderBase);
-                return;
-            case 4:
-                VideoPlayerHolderBase.a(videoPlayerHolderBase);
-                return;
-            default:
-                VideoPlayerHolderBase.f(videoPlayerHolderBase);
-                return;
-        }
+    public wpc(am7 am7Var, long j, int i, long j2) {
+        this.a = am7Var;
+        this.b = j;
+        this.c = i;
+        this.d = j2;
     }
 }

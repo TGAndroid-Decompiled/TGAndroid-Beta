@@ -1,105 +1,78 @@
 package defpackage;
+public final class fba extends d6 {
+    public final t7 a;
+    public final long b;
+    public final gba c;
 
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class fba extends wz0 implements nv7 {
-    public final int O1;
-    public final u6b P1;
-    public final HashSet Q1;
-    public final oa4 R1;
-    public final FrameLayout S1;
-    public final o61 T1;
-    public s06 U1;
-    public final i55 V1;
-    public final i55 W1;
-    public rjc X1;
-    public uw5 Y1;
-    public boolean Z1;
-    public int a2;
-
-    public fba(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.u71 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fba.<init>(org.telegram.ui.ActionBar.e, long, int, u71):void");
+    public fba(gba gbaVar, t7 t7Var, long j) {
+        this.c = gbaVar;
+        this.a = t7Var;
+        this.b = j;
     }
 
     @Override
-    public final cg9 B0(dg9 dg9Var) {
-        rjc rjcVar = new rjc(dg9Var, getContext(), this.a, 0, false, new fr8(this, (byte) 20), this.H0);
-        this.X1 = rjcVar;
-        rjcVar.r = false;
-        return rjcVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return hi6.M0(2131750198, null);
-    }
-
-    public final void T0() {
-        this.j1.setPadding(bm.M(9.0f) + this.Y1.a + this.s0, 0, bm.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
-        uw5 uw5Var = this.Y1;
-        int i = uw5Var.a;
-        int i2 = this.s0;
-        int i3 = uw5Var.d;
-        this.S1.setPadding(i + i2, 0, uw5Var.c + i2, i3);
-    }
-
-    public final boolean U0() {
-        dg9 dg9Var = this.j1;
-        if (dg9Var != null && dg9Var.H) {
-            for (int i = 0; i < dg9Var.getChildCount(); i++) {
-                if (dg9Var.getChildAt(i) instanceof qo4) {
-                    return true;
-                }
+    public final void b(int i) {
+        boolean w;
+        c8 c8Var;
+        c8 c8Var2;
+        gba gbaVar = this.c;
+        v6b v6bVar = gbaVar.P1;
+        if (i == 1) {
+            t06 t06Var = gbaVar.U1;
+            if (t06Var != null) {
+                t06Var.v();
             }
-        }
-        return false;
-    }
-
-    @Override
-    public final ndd V(ndd nddVar) {
-        this.Y1 = bm.I0(nddVar, false);
-        T0();
-        return ndd.b;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        rjc rjcVar;
-        if (i == rv7.J3 && (rjcVar = this.X1) != null) {
-            rjcVar.O(true);
-            if (U0()) {
-                this.P1.a();
+            t06 I = t06.I(gbaVar.c, gbaVar.H0, this.a);
+            gbaVar.U1 = I;
+            long e = glc.h(gbaVar.a).e();
+            long j = this.b;
+            if (j == e) {
+                w = true;
+            } else if (j >= 0) {
+                w = false;
+            } else {
+                w = bf2.w(5, mj7.s1(gbaVar.a).M0(Long.valueOf(-j)));
             }
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        rv7.f(this.a).n(this, rv7.J3);
-        super.dismiss();
-    }
-
-    @Override
-    public final void l0() {
-        super.l0();
-        try {
-            i55 i55Var = this.V1;
-            if (i55Var != null) {
-                i55Var.a(cyb.u0(cyb.X5, this.H0));
+            c8 c8Var3 = new c8(0, I.d, I.e, false, false);
+            I.c(c8Var3);
+            I.k();
+            c8 g = I.g();
+            g.setText(ii6.M0(2131750144, null));
+            c8 g2 = I.g();
+            g2.setText(ii6.M0(2131750148, null));
+            c8 g3 = I.g();
+            g3.setText(ii6.M0(2131750143, null));
+            c8 g4 = I.g();
+            g4.setText(ii6.M0(2131750145, null));
+            if (w) {
+                I.k();
+                c8 g5 = I.g();
+                g5.setText(ii6.M0(2131750150, null));
+                c8 g6 = I.g();
+                g6.setText(ii6.M0(2131750149, null));
+                c8Var2 = g6;
+                c8Var = g5;
+            } else {
+                c8Var = null;
+                c8Var2 = null;
             }
-            i55 i55Var2 = this.W1;
-            if (i55Var2 != null) {
-                i55Var2.a(cyb.u0(cyb.U6, this.H0));
+            eba ebaVar = new eba(this, c8Var3, g, g2, g3, g4, w, c8Var, c8Var2);
+            ebaVar.run();
+            c8Var3.setOnClickListener(new ly8(this, ebaVar, (byte) 11));
+            k39.l(g, v6bVar, ebaVar, 1);
+            k39.l(g2, v6bVar, ebaVar, 2);
+            k39.l(g3, v6bVar, ebaVar, 4);
+            k39.l(g4, v6bVar, ebaVar, 8);
+            if (w) {
+                k39.l(c8Var, v6bVar, ebaVar, 256);
+                k39.l(c8Var2, v6bVar, ebaVar, 512);
             }
-            int u0 = cyb.u0(cyb.U6, this.H0);
-            if (this.Z1 && u0 == this.a2) {
-                return;
-            }
-            this.Z1 = true;
-            this.a2 = u0;
-            o0(u0);
-        } catch (Exception e) {
-            bg4.g(e, true);
+            I.q0 = true;
+            I.Q = false;
+            I.s = (short) 0;
+            I.c0();
+        } else if (i == -1) {
+            gbaVar.dismiss();
         }
     }
 }

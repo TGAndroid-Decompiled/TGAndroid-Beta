@@ -1,58 +1,34 @@
 package defpackage;
 
 import android.os.Bundle;
-import java.util.ArrayList;
-public final class zpa extends gw1 {
-    public boolean Yd;
-    public final int Zd;
-    public final qsa ae;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class zpa implements gj5 {
+    public final rsa a;
 
-    public zpa(qsa qsaVar, Bundle bundle, int i) {
-        super(bundle);
-        this.ae = qsaVar;
-        this.Zd = i;
-        this.Yd = true;
+    public zpa(rsa rsaVar) {
+        this.a = rsaVar;
     }
 
     @Override
-    public final void onTransitionAnimationStart(boolean z, boolean z2) {
-        qsa qsaVar = this.ae;
-        csa csaVar = qsaVar.V;
-        if (this.Yd) {
-            if (this.k0 != null) {
-                ya("");
-                this.k0.P(csaVar.x, false);
-            }
-            ht1 ht1Var = this.D1;
-            if (ht1Var != null) {
-                ht1Var.e(csaVar.y, false);
-            }
-            py6 mediaDataController = qsaVar.y1.getMediaDataController();
-            int classGuid = getClassGuid();
-            xd9 xd9Var = csaVar.y;
-            String str = csaVar.x;
-            ArrayList arrayList = csaVar.n;
-            ArrayList arrayList2 = csaVar.h;
-            int i = csaVar.w;
-            boolean z3 = csaVar.s;
-            mediaDataController.R0 = xd9Var;
-            mediaDataController.e1 = str;
-            boolean[] zArr = mediaDataController.Y0;
-            zArr[0] = z3;
-            zArr[1] = true;
-            ArrayList arrayList3 = mediaDataController.a1;
-            arrayList3.clear();
-            arrayList3.addAll(arrayList2);
-            mediaDataController.b1.clear();
-            mediaDataController.b1.addAll(arrayList);
-            mediaDataController.n2();
-            int[] iArr = mediaDataController.X0;
-            iArr[0] = i;
-            iArr[1] = 0;
-            mediaDataController.f1 = this.Zd;
-            mediaDataController.getNotificationCenter().k(rv7.J0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
-            this.Yd = false;
+    public final void a(hj5 hj5Var, long j) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", j);
+        bundle.putBoolean("just_created_chat", true);
+        hj5Var.presentFragment(new gw1(bundle), true);
+        era eraVar = this.a.S;
+        e eVar = eraVar.r.y1;
+        if (eraVar.n != 0) {
+            eVar.getConnectionsManager().cancelRequest(eraVar.n, true);
+            eraVar.n = 0;
         }
-        super.onTransitionAnimationStart(z, z2);
+        eraVar.d.clear();
+        eraVar.e = false;
+        eraVar.h = false;
+        eraVar.E(0L);
+        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(eraVar.F()));
+        if (X1 != null) {
+            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
+        }
     }
 }

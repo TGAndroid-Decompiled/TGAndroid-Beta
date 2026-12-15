@@ -1,81 +1,169 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.view.View;
-public final class zeb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.accounts.Account;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.text.TextUtils;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.concurrent.locks.ReentrantLock;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class zeb {
+    public static final ReentrantLock c = new ReentrantLock();
+    public static zeb d;
+    public final ReentrantLock a = new ReentrantLock();
+    public final SharedPreferences b;
 
-    public zeb(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public zeb(Context context) {
+        this.b = context.getSharedPreferences("com.google.android.gms.signin", 0);
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                afb afbVar = (afb) obj2;
-                o95[] o95VarArr = (o95[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                for (int i = 0; i < o95VarArr.length; i++) {
-                    afbVar.c[i] = (afbVar.d[i] * floatValue) + ((1.0f - floatValue) * afbVar.e[i]);
+    public static zeb a(Context context) {
+        l7f.h(context);
+        ReentrantLock reentrantLock = c;
+        reentrantLock.lock();
+        try {
+            zeb zebVar = d;
+            if (zebVar == null) {
+                zebVar = new zeb(context.getApplicationContext());
+                d = zebVar;
+            }
+            return zebVar;
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    public static final String f(String str, String str2) {
+        return e37.o(str, ":", str2, new StringBuilder(str.length() + 1 + String.valueOf(str2).length()));
+    }
+
+    public final GoogleSignInAccount b() {
+        String e;
+        String e2 = e("defaultGoogleSignInAccount");
+        if (!TextUtils.isEmpty(e2) && (e = e(f("googleSignInAccount", e2))) != null) {
+            try {
+                return GoogleSignInAccount.b(e);
+            } catch (JSONException unused) {
+            }
+        }
+        return null;
+    }
+
+    public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
+        l7f.h(googleSignInAccount);
+        l7f.h(googleSignInOptions);
+        String str = googleSignInAccount.n;
+        d("defaultGoogleSignInAccount", str);
+        String f = f("googleSignInAccount", str);
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str2 = googleSignInAccount.a;
+            if (str2 != null) {
+                jSONObject.put("id", str2);
+            }
+            String str3 = googleSignInAccount.b;
+            if (str3 != null) {
+                jSONObject.put("tokenId", str3);
+            }
+            String str4 = googleSignInAccount.c;
+            if (str4 != null) {
+                jSONObject.put("email", str4);
+            }
+            String str5 = googleSignInAccount.d;
+            if (str5 != null) {
+                jSONObject.put("displayName", str5);
+            }
+            String str6 = googleSignInAccount.s;
+            if (str6 != null) {
+                jSONObject.put("givenName", str6);
+            }
+            String str7 = googleSignInAccount.w;
+            if (str7 != null) {
+                jSONObject.put("familyName", str7);
+            }
+            Uri uri = googleSignInAccount.e;
+            if (uri != null) {
+                jSONObject.put("photoUrl", uri.toString());
+            }
+            String str8 = googleSignInAccount.f;
+            if (str8 != null) {
+                jSONObject.put("serverAuthCode", str8);
+            }
+            jSONObject.put("expirationTime", googleSignInAccount.h);
+            jSONObject.put("obfuscatedIdentifier", str);
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = googleSignInAccount.r;
+            Scope[] scopeArr = (Scope[]) arrayList.toArray(new Scope[arrayList.size()]);
+            Arrays.sort(scopeArr, t07.f);
+            int i = 0;
+            for (Scope scope : scopeArr) {
+                jSONArray.put(scope.b);
+            }
+            jSONObject.put("grantedScopes", jSONArray);
+            jSONObject.remove("serverAuthCode");
+            d(f, jSONObject.toString());
+            String f2 = f("googleSignInOptions", str);
+            String str9 = googleSignInOptions.n;
+            String str10 = googleSignInOptions.h;
+            JSONObject jSONObject2 = new JSONObject();
+            try {
+                JSONArray jSONArray2 = new JSONArray();
+                ArrayList arrayList2 = googleSignInOptions.b;
+                Collections.sort(arrayList2, GoogleSignInOptions.G);
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    jSONArray2.put(((Scope) obj).b);
                 }
-                afbVar.invalidate();
-                return;
-            case 1:
-                lpb lpbVar = (lpb) obj2;
-                lpbVar.getClass();
-                ((kpb) obj).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lpbVar.i();
-                return;
-            case 2:
-                ((View) ((rcd) ((kx8) obj2).b).d.getParent()).invalidate();
-                return;
-            case 3:
-                View view = (View) obj2;
-                View view2 = (View) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = 1.0f - floatValue2;
-                view.setTranslationY(bm.M(8.0f) * f);
-                view.setAlpha(floatValue2);
-                view2.setTranslationY((-bm.M(6.0f)) * floatValue2);
-                view2.setAlpha(f);
-                return;
-            case 4:
-                gxc gxcVar = (gxc) obj2;
-                stc stcVar = (stc) obj;
-                stcVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                stcVar.c();
-                int i2 = stcVar.h;
-                if (((i2 >= 0 && i2 <= 2) || (i2 >= 180 && i2 <= 182)) && gxcVar.S) {
-                    gxcVar.R.pause();
-                    AnimatorSet animatorSet = gxcVar.Q;
-                    if (animatorSet != null) {
-                        animatorSet.pause();
-                        return;
-                    }
-                    return;
+                jSONObject2.put("scopes", jSONArray2);
+                Account account = googleSignInOptions.c;
+                if (account != null) {
+                    jSONObject2.put("accountName", account.name);
                 }
-                return;
-            case 5:
-                ((lyc) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((ba7) obj).invalidate();
-                return;
-            default:
-                syc sycVar = (syc) obj2;
-                int i3 = sycVar.e;
-                sycVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (sycVar.c - i3)) + i3);
-                int i4 = sycVar.f;
-                sycVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (sycVar.d - i4)) + i4);
-                ((dxc) obj).invalidate();
-                return;
+                jSONObject2.put("idTokenRequested", googleSignInOptions.d);
+                jSONObject2.put("forceCodeForRefreshToken", googleSignInOptions.f);
+                jSONObject2.put("serverAuthRequested", googleSignInOptions.e);
+                if (!TextUtils.isEmpty(str10)) {
+                    jSONObject2.put("serverClientId", str10);
+                }
+                if (!TextUtils.isEmpty(str9)) {
+                    jSONObject2.put("hostedDomain", str9);
+                }
+                d(f2, jSONObject2.toString());
+            } catch (JSONException e) {
+                trb.c(e);
+            }
+        } catch (JSONException e2) {
+            trb.c(e2);
+        }
+    }
+
+    public final void d(String str, String str2) {
+        ReentrantLock reentrantLock = this.a;
+        reentrantLock.lock();
+        try {
+            this.b.edit().putString(str, str2).apply();
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    public final String e(String str) {
+        ReentrantLock reentrantLock = this.a;
+        reentrantLock.lock();
+        try {
+            return this.b.getString(str, null);
+        } finally {
+            reentrantLock.unlock();
         }
     }
 }

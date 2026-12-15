@@ -17,11 +17,11 @@ public final class gd implements Runnable {
         View view = this.b;
         switch (b) {
             case 0:
-                if (view instanceof bxb) {
-                    bxb bxbVar = (bxb) view;
-                    if (!bxbVar.a) {
-                        bxbVar.a = true;
-                        bxbVar.invalidate();
+                if (view instanceof dxb) {
+                    dxb dxbVar = (dxb) view;
+                    if (!dxbVar.a) {
+                        dxbVar.a = true;
+                        dxbVar.invalidate();
                         return;
                     }
                     return;
@@ -44,16 +44,16 @@ public final class gd implements Runnable {
                 ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
                 return;
             case 7:
-                goa.H(0);
-                ((uwb) view).c.c(hi6.M0(2131743957, null), true, true);
+                hoa.H(0);
+                ((wwb) view).c.c(ii6.M0(2131743957, null), true, true);
                 return;
             case 8:
-                goa.H(1);
-                ((uwb) view).c.c(hi6.M0(2131743956, null), true, true);
+                hoa.H(1);
+                ((wwb) view).c.c(ii6.M0(2131743956, null), true, true);
                 return;
             default:
-                goa.H(2);
-                ((uwb) view).c.c(hi6.M0(2131743955, null), true, true);
+                hoa.H(2);
+                ((wwb) view).c.c(ii6.M0(2131743955, null), true, true);
                 return;
         }
     }

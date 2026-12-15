@@ -1,8 +1,7 @@
 package defpackage;
 
-import android.telephony.PhoneStateListener;
 import org.telegram.messenger.MediaController;
-public final class eu6 extends PhoneStateListener {
+public final class eu6 implements Runnable {
     public final MediaController a;
 
     public eu6(MediaController mediaController) {
@@ -10,7 +9,12 @@ public final class eu6 extends PhoneStateListener {
     }
 
     @Override
-    public final void onCallStateChanged(int i, String str) {
-        bm.f3(new f33(this, i, (byte) 24));
+    public final void run() {
+        MediaController mediaController = this.a;
+        bb7 bb7Var = mediaController.v0;
+        if (bb7Var == null) {
+            return;
+        }
+        xf4.H(bb7Var.K1).d0(mediaController.v0.F0(), true, false);
     }
 }

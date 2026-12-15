@@ -8,42 +8,42 @@ import java.util.List;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
-public final class rq1 extends g38 {
+public final class rq1 extends h38 {
     public final int c;
     public final SparseArray d;
     public final boolean e;
     public final List f;
-    public final ab7 g;
-    public final dc9 h;
-    public final ab7 i;
+    public final bb7 g;
+    public final ec9 h;
+    public final bb7 i;
     public final SparseIntArray j;
     public final int k;
-    public final nsc l;
+    public final psc l;
     public final ActionBarPopupWindow$ActionBarPopupWindowLayout m;
     public final int[] n;
     public final int o;
     public final gw1 p;
 
-    public rq1(gw1 gw1Var, int i, SparseArray sparseArray, boolean z, List list, ab7 ab7Var, dc9 dc9Var, ab7 ab7Var2, SparseIntArray sparseIntArray, int i2, nsc nscVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
+    public rq1(gw1 gw1Var, int i, SparseArray sparseArray, boolean z, List list, bb7 bb7Var, ec9 ec9Var, bb7 bb7Var2, SparseIntArray sparseIntArray, int i2, psc pscVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
         this.p = gw1Var;
         this.c = i;
         this.d = sparseArray;
         this.e = z;
         this.f = list;
-        this.g = ab7Var;
-        this.h = dc9Var;
-        this.i = ab7Var2;
+        this.g = bb7Var;
+        this.h = ec9Var;
+        this.i = bb7Var2;
         this.j = sparseIntArray;
         this.k = i2;
-        this.l = nscVar;
+        this.l = pscVar;
         this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
         this.n = iArr;
         this.o = i3;
     }
 
     @Override
-    public final void a(nsc nscVar, Object obj) {
-        nscVar.removeView((View) obj);
+    public final void a(psc pscVar, Object obj) {
+        pscVar.removeView((View) obj);
     }
 
     @Override
@@ -52,14 +52,14 @@ public final class rq1 extends g38 {
     }
 
     @Override
-    public final Object e(nsc nscVar, int i) {
+    public final Object e(psc pscVar, int i) {
         int i2;
         TLRPC.ReactionCount reactionCount;
         int i3;
         SparseArray sparseArray = this.d;
         View view = (View) sparseArray.get(i);
         if (view != null) {
-            nscVar.addView(view);
+            pscVar.addView(view);
             return view;
         }
         if (this.e) {
@@ -73,23 +73,23 @@ public final class rq1 extends g38 {
             reactionCount = null;
         }
         TLRPC.ReactionCount reactionCount2 = reactionCount;
-        Context context = nscVar.getContext();
+        Context context = pscVar.getContext();
         gw1 gw1Var = this.p;
         ew1 ew1Var = gw1Var.Ga;
         i3 = ((e) gw1Var).currentAccount;
-        qc9 qc9Var = new qc9(context, ew1Var, i3, this.g, reactionCount2, true);
-        dc9 dc9Var = this.h;
-        qc9Var.d(dc9Var.getSeenUsers());
-        qc9Var.H = new ff1(this, (byte) 6);
-        qc9Var.F = new q11(this, this.i, (byte) 16);
-        qc9Var.E = new zn0(this.j, i, this.k, this.l, this.m, this.n);
+        rc9 rc9Var = new rc9(context, ew1Var, i3, this.g, reactionCount2, true);
+        ec9 ec9Var = this.h;
+        rc9Var.d(ec9Var.getSeenUsers());
+        rc9Var.H = new ff1(this, (byte) 6);
+        rc9Var.F = new q11(this, this.i, (byte) 16);
+        rc9Var.E = new zn0(this.j, i, this.k, this.l, this.m, this.n);
         if (i2 < 0) {
-            qc9Var.setPredictiveCount(this.o);
-            dc9Var.setSeenCallback(new dx(qc9Var, (byte) 3));
+            rc9Var.setPredictiveCount(this.o);
+            ec9Var.setSeenCallback(new dx(rc9Var, (byte) 3));
         }
-        nscVar.addView(qc9Var);
-        sparseArray.put(i, qc9Var);
-        return qc9Var;
+        pscVar.addView(rc9Var);
+        sparseArray.put(i, rc9Var);
+        return rc9Var;
     }
 
     @Override

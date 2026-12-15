@@ -1,3 +1,3 @@
 package defpackage;
-public final class ot9 extends ut9 {
+public final class ot9 extends vt9 {
 }

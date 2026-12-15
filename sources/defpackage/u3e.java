@@ -1,17 +1,18 @@
 package defpackage;
-public final class u3e implements fz7 {
-    public static final u3e a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+import android.util.Base64;
+public abstract class u3e {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Base64.decode(str, 11);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
         }
-        throw new ClassCastException();
+        return Base64.encodeToString(bArr, 11);
     }
 }

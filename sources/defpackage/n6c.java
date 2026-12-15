@@ -1,11 +1,35 @@
 package defpackage;
-public enum n6c extends a7c {
+public enum n6c extends c7c {
     public n6c() {
-        super("Rawtext", 4);
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
     @Override
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        a7c.d(k4cVar, ul1Var, this, a7c.y);
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        c4c c4cVar = m4cVar.m;
+        char d = ul1Var.d();
+        if (d != 0) {
+            if (d != '\'') {
+                x4c x4cVar = c7c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        c4cVar.f.append(d);
+                        return;
+                    }
+                    m4cVar.l(this);
+                    m4cVar.j();
+                    m4cVar.c = x4cVar;
+                    return;
+                }
+                m4cVar.m(this);
+                m4cVar.j();
+                m4cVar.c = x4cVar;
+                return;
+            }
+            m4cVar.c = c7c.w0;
+            return;
+        }
+        m4cVar.m(this);
+        c4cVar.f.append((char) 65533);
     }
 }

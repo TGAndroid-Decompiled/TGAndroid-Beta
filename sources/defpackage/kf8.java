@@ -1,58 +1,62 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class kf8 extends ub9 {
-    public static final String c;
-    public final float b;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
+public final class kf8 extends x9d {
+    public static final byte[] e = {0, 0, -1, -1};
+    public int c;
+    public qd d;
 
-    static {
-        String str = nmc.a;
-        c = "1";
+    public static byte[] a(byte[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kf8.a(byte[]):byte[]");
     }
 
-    public kf8(float f) {
-        boolean z;
-        if (f >= 0.0f && f <= 100.0f) {
-            z = true;
-        } else {
-            z = false;
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i == 32768 || bArr.length < i) {
+            try {
+                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                Deflater deflater = new Deflater(-1, true);
+                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+                deflaterOutputStream.write(bArr, 0, bArr.length);
+                deflaterOutputStream.close();
+                deflater.end();
+                return a(byteArrayOutputStream.toByteArray());
+            } catch (Exception e2) {
+                throw new w9d(42, o40.j("Failed to compress the message: ", e2.getMessage()), e2);
+            }
         }
-        k7f.e("percent must be in the range of [0, 100]", z);
-        this.b = f;
+        return bArr;
     }
 
-    @Override
-    public final boolean b() {
-        if (this.b != -1.0f) {
-            return true;
+    public final byte[] c(byte[] bArr) {
+        qd qdVar = new qd(bArr.length + 4, (byte) 3);
+        qdVar.n0(bArr);
+        qdVar.n0(e);
+        qd qdVar2 = this.d;
+        if (qdVar2 == null) {
+            qdVar2 = new qd(0, (byte) 3);
+            this.d = qdVar2;
         }
-        return false;
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(ub9.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kf8)) {
-            return false;
+        int i = qdVar2.b;
+        try {
+            pg3.a(qdVar, qdVar2);
+            qd qdVar3 = this.d;
+            byte[] r0 = qdVar3.r0(i, qdVar3.b);
+            qd qdVar4 = this.d;
+            if (((ByteBuffer) qdVar4.c).capacity() > 0) {
+                int i2 = qdVar4.b;
+                byte[] r02 = qdVar4.r0(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(r02);
+                qdVar4.c = wrap;
+                wrap.position(r02.length);
+                qdVar4.b = r02.length;
+            }
+            return r0;
+        } catch (Exception e2) {
+            throw new w9d(43, o40.j("Failed to decompress the message: ", e2.getMessage()), e2);
         }
-        if (this.b != ((kf8) obj).b) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public kf8() {
-        this.b = -1.0f;
     }
 }

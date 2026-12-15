@@ -1,45 +1,89 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class k05 extends j05 {
-    public final l05 r;
+public abstract class k05 extends dg9 {
+    public final ayb c;
+    public boolean d;
+    public e e;
+    public TLRPC.TL_payments_checkedGiftCode f;
+    public String h;
+    public my0 n;
 
-    public k05(l05 l05Var, yxb yxbVar) {
-        super(yxbVar);
-        this.r = l05Var;
+    public k05(ayb aybVar) {
+        this.c = aybVar;
     }
 
     @Override
-    public final void E() {
-        String M0;
-        l05 l05Var = this.r;
-        String str = l05Var.R1;
-        if ((str == null || str.isEmpty()) && l05Var.O1.to_id == -1) {
-            M0 = hi6.M0(2131753321, null);
-        } else {
-            M0 = hi6.M0(2131753320, null);
-        }
-        new m41(l05Var.c, l05Var.H0).Q(2131623982, 36, M0).k(true);
+    public final boolean D(fh9 fh9Var) {
+        return false;
+    }
+
+    public abstract void E();
+
+    public abstract void F(TLObject tLObject);
+
+    @Override
+    public final int b() {
+        return 5;
     }
 
     @Override
-    public final void F(TLObject tLObject) {
-        l05 l05Var = this.r;
-        TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = l05Var.O1;
-        e eVar = l05Var.n1;
-        l05Var.dismiss();
-        if (tLObject instanceof TLRPC.Chat) {
-            eVar.presentFragment(gw1.da(-((TLRPC.Chat) tLObject).id));
-        } else if (tLObject instanceof TLRPC.User) {
-            eVar.presentFragment(gw1.da(((TLRPC.User) tLObject).id));
-        } else {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -si3.n(tL_payments_checkedGiftCode.from_id));
-            bundle.putInt("message_id", tL_payments_checkedGiftCode.giveaway_msg_id);
-            eVar.presentFragment(new gw1(bundle));
+    public final int d(int i) {
+        if (i != 0) {
+            if (i == 1) {
+                return 1;
+            }
+            if (i == 2) {
+                return 2;
+            }
+            if (i == 3) {
+                return 3;
+            }
+            if (i == 4) {
+                return 4;
+            }
+            return 5;
         }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.fh9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k05.t(fh9, int):void");
+    }
+
+    @Override
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        View cc6Var;
+        Context context = viewGroup.getContext();
+        ayb aybVar = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            cc6Var = new vl5(context, aybVar);
+                        } else {
+                            cc6Var = new View(context);
+                        }
+                    } else {
+                        cc6Var = new p8(context, aybVar);
+                        cc6Var.setPadding(0, 0, 0, bm.M(14.0f));
+                    }
+                } else {
+                    cc6Var = new nvb(context, aybVar);
+                }
+            } else {
+                cc6Var = new nsb(context, aybVar);
+            }
+        } else {
+            cc6Var = new cc6(context, aybVar);
+        }
+        return e37.h(cc6Var, cc6Var, -1, -2);
     }
 }

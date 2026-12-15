@@ -1,97 +1,45 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import org.telegram.messenger.Utilities;
-public final class x44 extends ImageView {
-    public int a;
-    public qm b;
-    public boolean c;
-    public bn d;
-    public c44 e;
-    public final ut5[] f;
-    public float h;
-    public ValueAnimator n;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class x44 {
+    public final ArrayList a = new ArrayList();
+    public final p54 b;
 
-    public x44(Context context) {
-        super(context);
-        this.f = new ut5[2];
-        setScaleType(ImageView.ScaleType.CENTER);
-        int i = cyb.c6;
-        wv9 V = cyb.V(cyb.v0(null, i, false), bm.M(2.0f), bm.M(2.0f));
-        azb M = ezb.M(i);
-        setBackground(V);
-        ezb.j(this, V, null, M, null);
+    public x44(p54 p54Var) {
+        this.b = p54Var;
     }
 
-    public final void a(my3 my3Var, boolean z) {
-        setImageDrawable(my3Var);
-        this.c = z;
-    }
-
-    public bn getSpan() {
-        return this.d;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (isPressed()) {
-            float f = this.h;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / bm.r) / 100.0f) + f;
-                this.h = min;
-                this.h = Utilities.i(min, 1.0f, 0.0f);
-                invalidate();
+    public final void a(String str, boolean z) {
+        p54 p54Var = this.b;
+        int i = p54Var.d1;
+        String x = jo4.x("gif_search_", str, "_");
+        if (!z || !p54Var.m0.containsKey(x)) {
+            String str2 = str;
+            ek1 ek1Var = new ek1(this, str2, z, x, (byte) 5);
+            ArrayList arrayList = this.a;
+            if (z) {
+                arrayList.add(x);
+                am7.a0(i).N(x, ek1Var);
+                return;
             }
+            mj7 s1 = mj7.s1(i);
+            TLObject c2 = s1.c2(s1.r3);
+            if (!(c2 instanceof TLRPC.User)) {
+                return;
+            }
+            arrayList.add(x);
+            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+            if (str2 == null) {
+                str2 = "";
+            }
+            tL_messages_getInlineBotResults.query = str2;
+            tL_messages_getInlineBotResults.bot = s1.q1((TLRPC.User) c2);
+            tL_messages_getInlineBotResults.offset = "";
+            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, ek1Var, 2);
         }
-        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
-        canvas.save();
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.view.View");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.n) != null) {
-                valueAnimator.removeAllListeners();
-                this.n.cancel();
-            }
-            if (!z) {
-                float f = this.h;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.n = ofFloat;
-                    ofFloat.addUpdateListener(new h02(this, (byte) 26));
-                    this.n.addListener(new zi2(this, (byte) 20));
-                    o40.p(5.0f, this.n);
-                    this.n.setDuration(350L);
-                    this.n.start();
-                }
-            }
-        }
-    }
-
-    public void setSpan(bn bnVar) {
-        this.d = bnVar;
     }
 }

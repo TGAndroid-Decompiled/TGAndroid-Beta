@@ -12,8 +12,8 @@ public final class at extends oa {
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
-        int i = eh9Var.f;
+    public final boolean D(fh9 fh9Var) {
+        int i = fh9Var.f;
         if (i != 2 && i != 0) {
             return true;
         }
@@ -35,7 +35,7 @@ public final class at extends oa {
     }
 
     @Override
-    public final void t(eh9 eh9Var, int i) {
+    public final void t(fh9 fh9Var, int i) {
         boolean z;
         boolean z2;
         if (i >= 0 && i < this.d.h.size()) {
@@ -47,54 +47,54 @@ public final class at extends oa {
             } else {
                 z = false;
             }
-            int i4 = eh9Var.f;
+            int i4 = fh9Var.f;
             if (i4 == 0) {
-                ((vl5) eh9Var.a).setText(zsVar.c);
+                ((wl5) fh9Var.a).setText(zsVar.c);
             } else if (i4 == 2) {
-                mvb mvbVar = (mvb) eh9Var.a;
+                ovb ovbVar = (ovb) fh9Var.a;
                 if (TextUtils.isEmpty(zsVar.c)) {
-                    mvbVar.setFixedSize(12);
-                    mvbVar.setText(null);
+                    ovbVar.setFixedSize(12);
+                    ovbVar.setText(null);
                     return;
                 }
-                mvbVar.setFixedSize(0);
-                mvbVar.setText(zsVar.c);
+                ovbVar.setFixedSize(0);
+                ovbVar.setText(zsVar.c);
             } else if (i4 == 1) {
-                avb avbVar = (avb) eh9Var.a;
+                cvb cvbVar = (cvb) fh9Var.a;
                 byte b = zsVar.d;
                 if (b == 1) {
                     z2 = this.d.d.keep_archived_unmuted;
-                    avbVar.setCheckBoxIcon(0);
+                    cvbVar.setCheckBoxIcon(0);
                 } else if (b == 4) {
                     z2 = this.d.d.keep_archived_folders;
-                    avbVar.setCheckBoxIcon(0);
+                    cvbVar.setCheckBoxIcon(0);
                 } else if (b == 7) {
                     bt btVar = this.d;
                     boolean z3 = btVar.d.archive_and_mute_new_noncontact_peers;
                     if (!btVar.getUserConfig().p() && !this.d.getMessagesController().n4.U0.f) {
                         i3 = 2131232539;
                     }
-                    avbVar.setCheckBoxIcon(i3);
+                    cvbVar.setCheckBoxIcon(i3);
                     z2 = z3;
                 } else {
                     return;
                 }
-                avbVar.f(zsVar.c, z2, z);
+                cvbVar.f(zsVar.c, z2, z);
             }
         }
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        View mvbVar;
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        View ovbVar;
         bt btVar = this.d;
         if (i == 0) {
-            mvbVar = new vl5(btVar.getParentActivity());
+            ovbVar = new wl5(btVar.getParentActivity());
         } else if (i == 1) {
-            mvbVar = new avb(btVar.getParentActivity());
+            ovbVar = new cvb(btVar.getParentActivity());
         } else {
-            mvbVar = new mvb(btVar.getParentActivity());
+            ovbVar = new ovb(btVar.getParentActivity());
         }
-        return new eh9(mvbVar);
+        return new fh9(ovbVar);
     }
 }

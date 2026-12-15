@@ -1,8 +1,12 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public abstract class wid extends r96 implements DialogInterface.OnCancelListener {
-    public abstract void a(mv2 mv2Var, int i);
+import android.app.AlertDialog;
+public final class wid extends cff {
+    public final AlertDialog a;
+    public final bua b;
 
-    public abstract void b();
+    public wid(bua buaVar, AlertDialog alertDialog) {
+        this.a = alertDialog;
+        this.b = buaVar;
+    }
 }

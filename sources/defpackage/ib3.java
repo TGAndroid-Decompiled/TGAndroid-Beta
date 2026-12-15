@@ -1,16 +1,16 @@
 package defpackage;
-public final class ib3 extends zpb implements gw4 {
-    public mh9 a;
+public final class ib3 extends dqb implements hw4 {
+    public nh9 a;
     public byte b;
     public Object c;
-    public final mh9 d;
+    public final nh9 d;
     public final jb3 e;
     public final Object f;
     public final boolean h;
 
-    public ib3(mh9 mh9Var, jb3 jb3Var, Object obj, boolean z, qz2 qz2Var) {
+    public ib3(nh9 nh9Var, jb3 jb3Var, Object obj, boolean z, qz2 qz2Var) {
         super(2, qz2Var);
-        this.d = mh9Var;
+        this.d = nh9Var;
         this.e = jb3Var;
         this.f = obj;
         this.h = z;
@@ -25,7 +25,7 @@ public final class ib3 extends zpb implements gw4 {
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
-        return ((ib3) create((ph4) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((ib3) create((qh4) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override

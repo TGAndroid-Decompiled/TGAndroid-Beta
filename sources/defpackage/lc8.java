@@ -1,50 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class lc8 extends b1c {
-    public final byte K = 1;
+import androidx.recyclerview.widget.RecyclerView;
+public final class lc8 extends vg9 {
+    public final boolean a;
+    public final rc8 b;
 
-    public lc8(Context context, fr5 fr5Var, int i) {
-        super(context, fr5Var, i);
-    }
-
-    public final void c(Canvas canvas) {
-        super.draw(canvas);
+    public lc8(rc8 rc8Var, int i) {
+        this.b = rc8Var;
+        this.a = i;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.K) {
-            case 0:
-                if (canvas.isHardwareAccelerated()) {
-                    super.draw(canvas);
-                    return;
-                } else {
-                    hsc.a(canvas, this, new lb7(this, (byte) 12));
-                    return;
-                }
-            default:
-                super.draw(canvas);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        v6b v6bVar;
+        rc8 rc8Var = this.b;
+        rc8Var.h();
+        if (rc8Var.L != null) {
+            if (rc8Var.K != null && rc8Var.b()) {
+                rc8Var.K.q(false);
                 return;
+            }
+            return;
         }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.K) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
+        yc8 yc8Var = rc8Var.q0;
+        if (this.a) {
+            v6bVar = yc8Var.c;
+        } else {
+            v6bVar = yc8Var.b;
         }
-    }
-
-    public lc8(Context context, fr5 fr5Var, int i, long j, yxb yxbVar) {
-        super(context, fr5Var, i, j, yxbVar);
+        if (v6bVar != null && rc8Var.b()) {
+            v6bVar.a();
+        }
     }
 }

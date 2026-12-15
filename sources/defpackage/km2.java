@@ -71,11 +71,11 @@ public final class km2 implements TextWatcher {
                 }
                 return;
             case 1:
-                jo6 jo6Var = (jo6) obj;
-                ho6 ho6Var = jo6Var.b;
-                if (!jo6Var.M) {
-                    int selectionStart = ho6Var.getSelectionStart();
-                    String obj3 = ho6Var.getText().toString();
+                ko6 ko6Var = (ko6) obj;
+                io6 io6Var = ko6Var.b;
+                if (!ko6Var.M) {
+                    int selectionStart = io6Var.getSelectionStart();
+                    String obj3 = io6Var.getText().toString();
                     if (this.b == 3) {
                         obj3 = obj3.substring(0, this.c).concat(obj3.substring(this.c + 1));
                         selectionStart--;
@@ -90,8 +90,8 @@ public final class km2 implements TextWatcher {
                         }
                         i15 = i16;
                     }
-                    jo6Var.M = true;
-                    String hintText = ho6Var.getHintText();
+                    ko6Var.M = true;
+                    String hintText = io6Var.getHintText();
                     if (hintText != null) {
                         int i17 = 0;
                         while (true) {
@@ -116,19 +116,19 @@ public final class km2 implements TextWatcher {
                     }
                     editable.replace(0, editable.length(), sb);
                     if (selectionStart >= 0) {
-                        ho6Var.setSelection(Math.min(selectionStart, ho6Var.length()));
+                        io6Var.setSelection(Math.min(selectionStart, io6Var.length()));
                     }
-                    ho6Var.invalidate();
-                    jo6Var.q();
-                    jo6Var.M = false;
+                    io6Var.invalidate();
+                    ko6Var.q();
+                    ko6Var.M = false;
                     return;
                 }
                 return;
             case 2:
-                es7 es7Var = (es7) obj;
-                if (!es7Var.u1) {
-                    int selectionStart2 = es7Var.F1.getSelectionStart();
-                    String obj4 = es7Var.F1.getText().toString();
+                fs7 fs7Var = (fs7) obj;
+                if (!fs7Var.u1) {
+                    int selectionStart2 = fs7Var.F1.getSelectionStart();
+                    String obj4 = fs7Var.F1.getText().toString();
                     if (this.b == 3) {
                         obj4 = obj4.substring(0, this.c).concat(obj4.substring(this.c + 1));
                         selectionStart2--;
@@ -143,8 +143,8 @@ public final class km2 implements TextWatcher {
                         }
                         i18 = i19;
                     }
-                    es7Var.u1 = true;
-                    String hintText2 = es7Var.F1.getHintText();
+                    fs7Var.u1 = true;
+                    String hintText2 = fs7Var.F1.getHintText();
                     if (hintText2 != null) {
                         int i20 = 0;
                         while (true) {
@@ -169,21 +169,21 @@ public final class km2 implements TextWatcher {
                     }
                     editable.replace(0, editable.length(), sb2);
                     if (selectionStart2 >= 0) {
-                        ds7 ds7Var = es7Var.F1;
-                        ds7Var.setSelection(Math.min(selectionStart2, ds7Var.length()));
+                        es7 es7Var = fs7Var.F1;
+                        es7Var.setSelection(Math.min(selectionStart2, es7Var.length()));
                     }
-                    es7Var.F1.invalidate();
-                    es7Var.u1 = false;
-                    es7Var.G0();
+                    fs7Var.F1.invalidate();
+                    fs7Var.u1 = false;
+                    fs7Var.G0();
                     return;
                 }
                 return;
             case 3:
-                r98 r98Var = (r98) obj;
-                if (!r98Var.b1) {
-                    pm5 pm5Var = (pm5) r98Var.Z[2];
-                    int selectionStart3 = pm5Var.getSelectionStart();
-                    String obj5 = pm5Var.getText().toString();
+                s98 s98Var = (s98) obj;
+                if (!s98Var.b1) {
+                    qm5 qm5Var = (qm5) s98Var.Z[2];
+                    int selectionStart3 = qm5Var.getSelectionStart();
+                    String obj5 = qm5Var.getText().toString();
                     if (this.b == 3) {
                         obj5 = obj5.substring(0, this.c).concat(obj5.substring(this.c + 1));
                         selectionStart3--;
@@ -198,8 +198,8 @@ public final class km2 implements TextWatcher {
                         }
                         i21 = i22;
                     }
-                    r98Var.b1 = true;
-                    String hintText3 = pm5Var.getHintText();
+                    s98Var.b1 = true;
+                    String hintText3 = qm5Var.getHintText();
                     if (hintText3 != null) {
                         int i23 = 0;
                         while (true) {
@@ -222,21 +222,21 @@ public final class km2 implements TextWatcher {
                             }
                         }
                     }
-                    pm5Var.setText(sb3);
+                    qm5Var.setText(sb3);
                     if (selectionStart3 >= 0) {
-                        pm5Var.setSelection(Math.min(selectionStart3, pm5Var.length()));
+                        qm5Var.setSelection(Math.min(selectionStart3, qm5Var.length()));
                     }
-                    pm5Var.invalidate();
-                    r98Var.b1 = false;
+                    qm5Var.invalidate();
+                    s98Var.b1 = false;
                     return;
                 }
                 return;
             default:
                 p pVar = (p) obj;
                 if (!pVar.o0) {
-                    pm5 pm5Var2 = (pm5) pVar.f[9];
-                    int selectionStart4 = pm5Var2.getSelectionStart();
-                    String obj6 = pm5Var2.getText().toString();
+                    qm5 qm5Var2 = (qm5) pVar.f[9];
+                    int selectionStart4 = qm5Var2.getSelectionStart();
+                    String obj6 = qm5Var2.getText().toString();
                     if (this.b == 3) {
                         obj6 = obj6.substring(0, this.c).concat(obj6.substring(this.c + 1));
                         selectionStart4--;
@@ -252,7 +252,7 @@ public final class km2 implements TextWatcher {
                         i24 = i25;
                     }
                     pVar.o0 = true;
-                    String hintText4 = pm5Var2.getHintText();
+                    String hintText4 = qm5Var2.getHintText();
                     if (hintText4 != null) {
                         int i26 = 0;
                         while (true) {
@@ -275,11 +275,11 @@ public final class km2 implements TextWatcher {
                             }
                         }
                     }
-                    pm5Var2.setText(sb4);
+                    qm5Var2.setText(sb4);
                     if (selectionStart4 >= 0) {
-                        pm5Var2.setSelection(Math.min(selectionStart4, pm5Var2.length()));
+                        qm5Var2.setSelection(Math.min(selectionStart4, qm5Var2.length()));
                     }
-                    pm5Var2.invalidate();
+                    qm5Var2.invalidate();
                     pVar.o0 = false;
                     return;
                 }

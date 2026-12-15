@@ -1,6 +1,31 @@
 package defpackage;
-public class em4 extends e50 {
-    public em4(int r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.em4.<init>(int, java.lang.String):void");
+
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+public abstract class em4 {
+    public static boolean a(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.hasEnrolledFingerprints();
+        } catch (Exception e) {
+            cg4.g(e, true);
+            return false;
+        }
+    }
+
+    public static boolean b(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.isHardwareDetected();
+        } catch (Exception e) {
+            cg4.g(e, true);
+            return false;
+        }
     }
 }

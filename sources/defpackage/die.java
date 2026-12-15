@@ -1,17 +1,17 @@
 package defpackage;
+public final class die implements gz7 {
+    public static final die a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class die implements dn9 {
-    public final Status a;
-    public final int b;
-
-    public die(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

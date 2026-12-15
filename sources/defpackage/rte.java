@@ -1,17 +1,18 @@
 package defpackage;
-public final class rte implements fz7 {
-    public static final rte a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import android.os.Build;
+public abstract class rte {
+    public static boolean a(int i) {
+        if (i == 8 || i == 7) {
+            return true;
         }
-        throw new ClassCastException();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 31 && (i == 26 || i == 27)) {
+            return true;
+        }
+        if (i2 >= 33 && i == 30) {
+            return true;
+        }
+        return false;
     }
 }

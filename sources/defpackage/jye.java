@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class jye {
-    public final byte a = 1;
+public final class jye implements gz7 {
+    public static final jye a = new Object();
 
-    public abstract Object d();
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)));
+    }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return d().toString();
-            default:
-                return super.toString();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

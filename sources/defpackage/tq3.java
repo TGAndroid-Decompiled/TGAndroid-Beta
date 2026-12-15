@@ -1,64 +1,31 @@
 package defpackage;
+public final class tq3 implements Runnable {
+    public final byte a;
+    public final cr3 b;
 
-import java.util.ArrayList;
-import org.telegram.ui.PrivacyControlActivity;
-public final class tq3 implements iq3, wi5 {
-    public final int a;
-    public final boolean b;
-    public final Object c;
-
-    public tq3(int i, Object obj, boolean z) {
-        this.c = obj;
-        this.a = i;
-        this.b = z;
+    public tq3(cr3 cr3Var, byte b) {
+        this.a = b;
+        this.b = cr3Var;
     }
 
     @Override
-    public final void a(float[] r10, long r11, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tq3.a(float[], long, int):void");
-    }
-
-    @Override
-    public final void b(ArrayList arrayList, boolean z, boolean z2) {
-        char c;
-        PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) this.c;
-        boolean[] zArr = privacyControlActivity.G;
-        int i = privacyControlActivity.V;
-        int i2 = this.a;
-        boolean z3 = this.b;
-        int i3 = 0;
-        boolean z4 = true;
-        if (i2 == i) {
-            privacyControlActivity.J = arrayList;
-            byte b = privacyControlActivity.K;
-            if (!z3 || !z2) {
-                z4 = false;
-            }
-            zArr[b] = z4;
-            while (i3 < privacyControlActivity.J.size()) {
-                privacyControlActivity.I.remove(privacyControlActivity.J.get(i3));
-                i3++;
-            }
-        } else {
-            boolean[] zArr2 = privacyControlActivity.F;
-            byte b2 = privacyControlActivity.K;
-            if (b2 == 2) {
-                c = 0;
-            } else {
-                c = 1;
-            }
-            zArr2[c] = z;
-            if (!z3 || !z2) {
-                z4 = false;
-            }
-            zArr[b2] = z4;
-            privacyControlActivity.I = arrayList;
-            while (i3 < privacyControlActivity.I.size()) {
-                privacyControlActivity.J.remove(privacyControlActivity.I.get(i3));
-                i3++;
-            }
+    public final void run() {
+        byte b = this.a;
+        cr3 cr3Var = this.b;
+        switch (b) {
+            case 0:
+                cr3Var.h = true;
+                cr3Var.d(null);
+                return;
+            case 1:
+                cr3Var.d(null);
+                return;
+            case 2:
+                cr3Var.d(null);
+                return;
+            default:
+                cr3Var.f(2, "I recorded it this morning on my way to the office.");
+                return;
         }
-        privacyControlActivity.P0();
-        privacyControlActivity.a.f();
     }
 }

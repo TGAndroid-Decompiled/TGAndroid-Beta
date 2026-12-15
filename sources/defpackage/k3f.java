@@ -1,17 +1,15 @@
 package defpackage;
-public final class k3f implements fz7 {
-    public static final k3f a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, new svd(1)));
+public abstract class k3f {
+    public static x86 a(rv4 rv4Var) {
+        am5 am5Var = am5.d;
+        ?? obj = new Object();
+        obj.a = rv4Var;
+        obj.b = am5Var;
+        return obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static yqb b(rv4 rv4Var) {
+        rv4Var.getClass();
+        return new yqb(rv4Var);
     }
 }

@@ -1,17 +1,31 @@
 package defpackage;
-public final class nme implements fz7 {
-    public static final nme a = new Object();
+public final class nme extends ene {
+    public final char[] e;
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)));
+    public nme(hme hmeVar) {
+        super(hmeVar, (Character) null);
+        this.e = new char[512];
+        if (hmeVar.b.length == 16) {
+            for (int i = 0; i < 256; i++) {
+                char[] cArr = this.e;
+                char[] cArr2 = hmeVar.b;
+                cArr[i] = cArr2[i >>> 4];
+                cArr[i | 256] = cArr2[i & 15];
+            }
+            return;
+        }
+        jd8.h();
+        throw null;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        mgf.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
-        throw new ClassCastException();
     }
 }

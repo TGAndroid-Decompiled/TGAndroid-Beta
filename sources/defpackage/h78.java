@@ -1,38 +1,22 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class h78 implements Runnable {
-    public final byte a;
-    public final t78 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class h78 extends FrameLayout {
+    public final hb9 a;
 
-    public h78(t78 t78Var, byte b) {
-        this.a = b;
-        this.b = t78Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        t78 t78Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = t78Var.r;
-                if (!t78Var.Q && t78Var.isAttachedToWindow() && t78Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    bm.H3(editTextBoldCursor);
-                    return;
-                }
-                return;
-            default:
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(t78Var.b0, 0.0f);
-                t78Var.T = ofFloat;
-                ofFloat.addUpdateListener(new i78(t78Var, (byte) 0));
-                ofFloat.addListener(new b48(t78Var, (byte) 2));
-                ofFloat.setDuration(420L);
-                ofFloat.setInterpolator(f73.h);
-                ofFloat.start();
-                return;
-        }
+    public h78(Context context) {
+        super(context);
+        ?? imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setOnClickListener(new ec7(this, (byte) 9));
+        int M = bm.M(120.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
+        layoutParams.gravity = 1;
+        addView((View) imageView, layoutParams);
+        setPadding(0, bm.M(32.0f), 0, 0);
+        setLayoutParams(new rg9(-1, -2));
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface ly7 {
-    void b(int i);
+    String c(int i);
 }

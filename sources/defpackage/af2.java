@@ -15,7 +15,7 @@ public final class af2 {
         float f = i / i2;
         if (this.c != f) {
             this.c = f;
-            if (!uf5.q5 && ze2Var.f.size() % 2 == 1) {
+            if (!vf5.q5 && ze2Var.f.size() % 2 == 1) {
                 ze2Var.D();
             }
         }
@@ -27,7 +27,7 @@ public final class af2 {
         }
         if (obj != null && af2.class == obj.getClass()) {
             af2 af2Var = (af2) obj;
-            if (this.b == af2Var.b && ab7.C1(this.a.peer) == ab7.C1(af2Var.a.peer)) {
+            if (this.b == af2Var.b && bb7.C1(this.a.peer) == bb7.C1(af2Var.a.peer)) {
                 return true;
             }
         }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class g9 extends hb6 {
+public final class g9 extends ib6 {
     public boolean a;
     public int b;
     public int c;

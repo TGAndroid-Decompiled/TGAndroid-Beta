@@ -1,90 +1,118 @@
 package defpackage;
 
 import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-public final class xkf implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final nif e;
-    public ComponentName f;
-    public final zof h;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Message;
+import android.util.Log;
+import android.util.SparseArray;
+public final class xkf implements Handler.Callback {
+    public final byte a;
+    public final Object b;
 
-    public xkf(zof zofVar, nif nifVar) {
-        this.h = zofVar;
-        this.e = nifVar;
+    public xkf(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final mv2 a(String str) {
-        try {
-            Intent a = smd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(ywd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
+    private final boolean a(Message message) {
+        int i = message.arg1;
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 30);
+            sb.append("Received response to request: ");
+            sb.append(i);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        dnf dnfVar = (dnf) this.b;
+        synchronized (dnfVar) {
+            SparseArray sparseArray = dnfVar.e;
+            wqf wqfVar = (wqf) sparseArray.get(i);
+            if (wqfVar == 0) {
+                StringBuilder sb2 = new StringBuilder(String.valueOf(i).length() + 39);
+                sb2.append("Received response for unknown request: ");
+                sb2.append(i);
+                Log.w("MessengerIpcClient", sb2.toString());
+                return true;
             }
-            try {
-                zof zofVar = this.h;
-                pv2 pv2Var = zofVar.d;
-                Context context = zofVar.b;
-                nif nifVar = this.e;
-                boolean Y = pv2Var.Y(context, str, a, this, 4225);
-                this.c = Y;
-                if (Y) {
-                    zofVar.c.sendMessageDelayed(zofVar.c.obtainMessage(1, nifVar), zofVar.f);
-                    return mv2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    zofVar.d.X(zofVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new mv2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
+            sparseArray.remove(i);
+            dnfVar.d();
+            Bundle data = message.getData();
+            if (data.getBoolean("unsupported", false)) {
+                wqfVar.c(new Exception("Not supported by GmsCore", null));
+                return true;
             }
-        } catch (hmd e) {
-            return e.a;
+            switch (wqfVar.e) {
+                case 0:
+                    if (data.getBoolean("ack", false)) {
+                        wqfVar.b(null);
+                        return true;
+                    }
+                    wqfVar.c(new Exception("Invalid response to one way request", null));
+                    return true;
+                default:
+                    Bundle bundle = data.getBundle("data");
+                    if (bundle == null) {
+                        bundle = Bundle.EMPTY;
+                    }
+                    wqfVar.b(bundle);
+                    return true;
+            }
         }
     }
 
     @Override
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        zof zofVar = this.h;
-        synchronized (zofVar.a) {
-            zofVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
-        }
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        zof zofVar = this.h;
-        synchronized (zofVar.a) {
-            zofVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+    public final boolean handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                return a(message);
+            default:
+                int i = message.what;
+                if (i != 0) {
+                    if (i != 1) {
+                        return false;
+                    }
+                    bpf bpfVar = (bpf) this.b;
+                    synchronized (bpfVar.a) {
+                        pif pifVar = (pif) message.obj;
+                        zkf zkfVar = (zkf) bpfVar.a.get(pifVar);
+                        if (zkfVar != null && zkfVar.b == 3) {
+                            String valueOf = String.valueOf(pifVar);
+                            StringBuilder sb = new StringBuilder(valueOf.length() + 47);
+                            sb.append("Timeout waiting for ServiceConnection callback ");
+                            sb.append(valueOf);
+                            Log.e("GmsClientSupervisor", sb.toString(), new Exception());
+                            ComponentName componentName = zkfVar.f;
+                            if (componentName == null) {
+                                pifVar.getClass();
+                                componentName = null;
+                            }
+                            if (componentName == null) {
+                                String str = pifVar.b;
+                                l7f.h(str);
+                                componentName = new ComponentName(str, "unknown");
+                            }
+                            zkfVar.onServiceDisconnected(componentName);
+                        }
+                    }
+                } else {
+                    bpf bpfVar2 = (bpf) this.b;
+                    synchronized (bpfVar2.a) {
+                        pif pifVar2 = (pif) message.obj;
+                        zkf zkfVar2 = (zkf) bpfVar2.a.get(pifVar2);
+                        if (zkfVar2 != null && zkfVar2.a.isEmpty()) {
+                            if (zkfVar2.c) {
+                                pif pifVar3 = zkfVar2.e;
+                                bpf bpfVar3 = zkfVar2.h;
+                                bpfVar3.c.removeMessages(1, pifVar3);
+                                bpfVar3.d.X(bpfVar3.b, zkfVar2);
+                                zkfVar2.c = false;
+                                zkfVar2.b = (byte) 2;
+                            }
+                            bpfVar2.a.remove(pifVar2);
+                        }
+                    }
+                }
+                return true;
         }
     }
 }

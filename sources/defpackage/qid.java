@@ -1,3 +1,3 @@
 package defpackage;
-public final class qid extends ued {
+public final class qid extends wed {
 }

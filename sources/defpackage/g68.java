@@ -1,7 +1,7 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class g68 {
+import java.io.Serializable;
+public final class g68 implements Serializable {
     public final Object a;
     public final Object b;
 
@@ -11,14 +11,17 @@ public final class g68 {
     }
 
     public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
         if (!(obj instanceof g68)) {
             return false;
         }
         g68 g68Var = (g68) obj;
-        if (!Objects.equals(g68Var.a, this.a) || !Objects.equals(g68Var.b, this.b)) {
-            return false;
+        if (ey5.a(this.a, g68Var.a) && ey5.a(this.b, g68Var.b)) {
+            return true;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
@@ -30,14 +33,15 @@ public final class g68 {
         } else {
             hashCode = obj.hashCode();
         }
+        int i2 = hashCode * 31;
         Object obj2 = this.b;
         if (obj2 != null) {
             i = obj2.hashCode();
         }
-        return hashCode ^ i;
+        return i2 + i;
     }
 
     public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
+        return "(" + this.a + ", " + this.b + ')';
     }
 }

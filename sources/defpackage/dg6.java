@@ -1,29 +1,53 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-public final class dg6 extends fic {
-    public static final int b = 0;
+import android.widget.TextView;
+public final class dg6 extends TextView {
+    public int a;
+    public final lp3 b;
 
-    static {
-        fic.h(new fic());
+    public dg6(Context context) {
+        super(context);
+        this.a = -1;
+        this.b = new lp3((byte) 8);
     }
 
     @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        ((eg6) view).set((gg6) gicVar.H);
-    }
-
-    @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new eg6(context);
-    }
-
-    @Override
-    public final boolean e(gic gicVar, gic gicVar2) {
-        if (gicVar.H == gicVar2.H) {
-            return true;
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            if (getLayout() == null) {
+                i = 0;
+            } else {
+                i = (int) getLayout().getLineWidth(0);
+            }
+            this.a = i;
         }
-        return false;
+        if (i > bm.M(100.0f)) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            super.onDraw(canvas);
+            canvas.save();
+            RectF rectF = bm.P;
+            rectF.set(getWidth() - bm.M(15.0f), 0.0f, getWidth(), getHeight());
+            this.b.q(canvas, rectF, 2, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return;
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), Integer.MIN_VALUE), i2);
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
     }
 }

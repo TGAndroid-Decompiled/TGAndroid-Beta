@@ -1,29 +1,21 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class lxc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final nxc b;
-
-    public lxc(nxc nxcVar, byte b) {
-        this.a = b;
-        this.b = nxcVar;
-    }
+import android.graphics.Canvas;
+import android.view.View;
+public final class lxc extends View {
+    public nxa a;
+    public boolean b;
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nxc nxcVar = this.b;
-        switch (b) {
-            case 0:
-                nxcVar.r = 0;
-                nxcVar.invalidate();
-                return;
-            default:
-                nxcVar.s = 0;
-                nxcVar.invalidate();
-                return;
+    public final void onDraw(Canvas canvas) {
+        nxa nxaVar;
+        if (!this.b && (nxaVar = this.a) != null) {
+            nxaVar.b(canvas, this);
         }
+    }
+
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

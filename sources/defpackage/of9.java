@@ -1,4 +1,3 @@
 package defpackage;
-public interface of9 {
-    int run();
+public final class of9 extends fh9 {
 }

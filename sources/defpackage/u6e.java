@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class u6e {
-    public static final Object a(d03 d03Var, Object obj, Object obj2, gw4 gw4Var, qz2 qz2Var) {
-        Object c = etd.c(d03Var, obj2);
-        try {
-            yza yzaVar = new yza(qz2Var, d03Var);
-            vhc.a(2, gw4Var);
-            Object invoke = gw4Var.invoke(obj, yzaVar);
-            etd.a(d03Var, c);
-            if (invoke == m03.a) {
-                qz2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            etd.a(d03Var, c);
-            throw th;
+public final class u6e implements gz7 {
+    public static final u6e a = new Object();
+
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

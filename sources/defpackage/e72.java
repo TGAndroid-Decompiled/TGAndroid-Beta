@@ -4,14 +4,14 @@ import android.animation.ObjectAnimator;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class e72 extends ug9 {
+public final class e72 extends vg9 {
     public final byte a;
     public boolean b;
     public final Object c;
 
-    public e72(e1d e1dVar) {
+    public e72(g1d g1dVar) {
         this.a = (byte) 1;
-        this.c = e1dVar;
+        this.c = g1dVar;
         this.b = false;
     }
 
@@ -25,8 +25,8 @@ public final class e72 extends ug9 {
             case 0:
                 if (i == 0) {
                     ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                    fc5 fc5Var = chatAttachAlertPhotoLayout.a1;
-                    if (fc5Var == null || (fc5Var.e == 0 && (b = fc5Var.d.e) != 1 && b != 2)) {
+                    gc5 gc5Var = chatAttachAlertPhotoLayout.a1;
+                    if (gc5Var == null || (gc5Var.e == 0 && (b = gc5Var.d.e) != 1 && b != 2)) {
                         chatAttachAlertPhotoLayout.U0();
                         return;
                     }
@@ -36,27 +36,27 @@ public final class e72 extends ug9 {
             case 1:
                 if (i == 0 && this.b) {
                     this.b = false;
-                    ((e1d) obj).g();
+                    ((g1d) obj).g();
                     return;
                 }
                 return;
             default:
-                sjb sjbVar = (sjb) obj;
-                dg9 dg9Var = sjbVar.f;
+                vjb vjbVar = (vjb) obj;
+                eg9 eg9Var = vjbVar.f;
                 if (i == 1) {
-                    yjb yjbVar = sjbVar.a0;
-                    int i2 = yjb.T1;
-                    if (yjbVar.d && sjbVar.y != null) {
-                        yjbVar.A0();
+                    bkb bkbVar = vjbVar.a0;
+                    int i2 = bkb.T1;
+                    if (bkbVar.d && vjbVar.y != null) {
+                        bkbVar.A0();
                     }
                 }
                 if (i == 0) {
-                    sjbVar.T = !dg9Var.canScrollVertically(-1);
-                    dg9Var.canScrollVertically(1);
+                    vjbVar.T = !eg9Var.canScrollVertically(-1);
+                    eg9Var.canScrollVertically(1);
                 } else {
                     z = true;
                 }
-                sjbVar.N = z;
+                vjbVar.N = z;
                 return;
         }
     }
@@ -104,19 +104,19 @@ public final class e72 extends ug9 {
                 }
                 return;
             default:
-                sjb sjbVar = (sjb) obj;
-                yjb yjbVar = sjbVar.a0;
-                dg9 dg9Var = sjbVar.f;
-                boolean canScrollVertically = dg9Var.canScrollVertically(1);
+                vjb vjbVar = (vjb) obj;
+                bkb bkbVar = vjbVar.a0;
+                eg9 eg9Var = vjbVar.f;
+                boolean canScrollVertically = eg9Var.canScrollVertically(1);
                 if (canScrollVertically != this.b) {
-                    sjbVar.r.invalidate();
+                    vjbVar.r.invalidate();
                     this.b = canScrollVertically;
                 }
-                sjbVar.e.invalidate();
-                int i3 = yjb.T1;
-                yjbVar.b.invalidate();
-                if (sjbVar.a == 6 && dg9Var.getChildCount() > 0 && RecyclerView.T(dg9Var.getChildAt(0)) >= lj7.s1(yjbVar.a).O1().L.size()) {
-                    lj7.s1(yjbVar.a).O1().R();
+                vjbVar.e.invalidate();
+                int i3 = bkb.T1;
+                bkbVar.b.invalidate();
+                if (vjbVar.a == 6 && eg9Var.getChildCount() > 0 && RecyclerView.T(eg9Var.getChildAt(0)) >= mj7.s1(bkbVar.a).O1().L.size()) {
+                    mj7.s1(bkbVar.a).O1().R();
                     return;
                 }
                 return;

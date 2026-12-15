@@ -1,24 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class sca extends fc9 {
-    public final tca M;
+import android.view.View;
+public final class sca extends View {
+    public final byte a;
+    public final uca b;
 
-    public sca(int i, s83 s83Var, tca tcaVar, Context context) {
-        super(1, i, s83Var, context, false, true);
-        this.M = tcaVar;
+    public sca(uca ucaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = ucaVar;
     }
 
     @Override
-    public final void b(long j) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        uca ucaVar = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(ucaVar.d.e), 1073741824));
+                return;
+            default:
+                yca ycaVar = ucaVar.d;
+                int i3 = ycaVar.y.J;
+                if (i3 >= ycaVar.r.getPaddingTop() && !ycaVar.S) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+                return;
         }
-        nmb createOverlayStoryViewer = Q.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, jgb.a(this.M.d.r));
     }
 }

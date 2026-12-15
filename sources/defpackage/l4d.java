@@ -1,98 +1,80 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_wallet;
 public final class l4d implements smc {
     public final byte a;
-    public final t4d b;
-    public final c c;
-    public final long d;
+    public final v4d b;
 
-    public l4d(t4d t4dVar, c cVar, long j, byte b) {
+    public l4d(v4d v4dVar, byte b) {
         this.a = b;
-        this.b = t4dVar;
-        this.c = cVar;
-        this.d = j;
+        this.b = v4dVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        byte[] bArr = null;
-        final t4d t4dVar = this.b;
+        int i = 8;
+        v4d v4dVar = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                final xmc xmcVar = (xmc) obj3;
-                TLRPC.User user = t4dVar.f;
-                String str2 = t4dVar.h;
-                if (((Boolean) obj2).booleanValue()) {
-                    bArr = t4dVar.o0();
+                String str = (String) obj2;
+                v4dVar.r0((TL_wallet.walletUserAddress) obj);
+                return;
+            case 1:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (wallettransaction != null) {
+                    v4dVar.f0 = wallettransaction.fee;
+                    v4dVar.E0();
+                    return;
                 }
-                this.c.r0(user, str2, this.d, str, bArr, null, t4dVar.n, new xmc() {
-                    @Override
-                    public final void a(Object obj4) {
-                        byte b2 = r3;
-                        xmc xmcVar2 = xmcVar;
-                        t4d t4dVar2 = t4dVar;
-                        String str3 = (String) obj4;
-                        t4dVar2.getClass();
-                        switch (b2) {
-                            case 0:
-                                xmcVar2.a(str3);
-                                if (!c.N(str3) && str3 == null) {
-                                    t4dVar2.fragmentView.postDelayed(new h4d(t4dVar2, (byte) 4), 220L);
-                                    return;
-                                }
-                                return;
-                            default:
-                                xmcVar2.a(str3);
-                                if (!c.N(str3) && str3 == null) {
-                                    t4dVar2.fragmentView.postDelayed(new h4d(t4dVar2, (byte) 4), 220L);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                }, new k4d(t4dVar, (byte) 2));
+                return;
+            case 2:
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                v4dVar.r = false;
+                if (TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
+                    v4dVar.finishFragment();
+                    return;
+                }
+                v4dVar.e = walletuseraddress;
+                if (walletuseraddress != null) {
+                    v4dVar.h = walletuseraddress.address;
+                }
+                za zaVar = v4dVar.a;
+                if (zaVar != null) {
+                    zaVar.h3.O(true);
+                }
+                v4dVar.D0();
+                v4dVar.t0();
+                d4d d4dVar = v4dVar.w;
+                if (d4dVar != null) {
+                    d4dVar.a(v4dVar.h, v4dVar.f);
+                    return;
+                }
+                return;
+            case 3:
+                v4dVar.h0 = (String) obj;
+                v4dVar.i0 = ((Boolean) obj2).booleanValue();
+                v4dVar.Q.setText(v4dVar.h0);
+                TextView textView = v4dVar.Q;
+                if (!TextUtils.isEmpty(v4dVar.h0)) {
+                    i = 0;
+                }
+                textView.setVisibility(i);
+                v4dVar.F0();
                 return;
             default:
-                String str3 = (String) obj;
-                final xmc xmcVar2 = (xmc) obj3;
-                TLRPC.User user2 = t4dVar.f;
-                String str4 = t4dVar.h;
-                if (((Boolean) obj2).booleanValue()) {
-                    bArr = t4dVar.o0();
+                v4dVar.h0 = (String) obj;
+                v4dVar.i0 = ((Boolean) obj2).booleanValue();
+                v4dVar.Q.setText(v4dVar.h0);
+                TextView textView2 = v4dVar.Q;
+                if (!TextUtils.isEmpty(v4dVar.h0)) {
+                    i = 0;
                 }
-                String str5 = t4dVar.n;
-                xmc xmcVar3 = new xmc() {
-                    @Override
-                    public final void a(Object obj4) {
-                        byte b2 = r3;
-                        xmc xmcVar22 = xmcVar2;
-                        t4d t4dVar2 = t4dVar;
-                        String str32 = (String) obj4;
-                        t4dVar2.getClass();
-                        switch (b2) {
-                            case 0:
-                                xmcVar22.a(str32);
-                                if (!c.N(str32) && str32 == null) {
-                                    t4dVar2.fragmentView.postDelayed(new h4d(t4dVar2, (byte) 4), 220L);
-                                    return;
-                                }
-                                return;
-                            default:
-                                xmcVar22.a(str32);
-                                if (!c.N(str32) && str32 == null) {
-                                    t4dVar2.fragmentView.postDelayed(new h4d(t4dVar2, (byte) 4), 220L);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                };
-                k4d k4dVar = new k4d(t4dVar, (byte) 3);
-                this.c.r0(user2, str4, this.d, str3, bArr, null, str5, xmcVar3, k4dVar);
+                textView2.setVisibility(i);
+                v4dVar.F0();
                 return;
         }
     }

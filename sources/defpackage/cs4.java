@@ -1,84 +1,16 @@
 package defpackage;
+public final class cs4 implements zr4 {
+    public final sr4 a;
+    public final sr4 b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class cs4 {
-    public final byte a;
-    public final List b;
-    public final boolean c;
-
-    public cs4(ArrayList arrayList, boolean z) {
-        this.a = (byte) 1;
-        if (arrayList.isEmpty()) {
-            this.b = Collections.EMPTY_LIST;
-        } else {
-            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
-        }
-        this.c = z;
-    }
-
-    public static cs4 a(Bundle bundle) {
-        i17 i17Var;
-        if (bundle == null) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
-        if (parcelableArrayList != null) {
-            for (int i = 0; i < parcelableArrayList.size(); i++) {
-                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
-                if (bundle2 != null) {
-                    i17Var = new i17(bundle2);
-                } else {
-                    i17Var = null;
-                }
-                arrayList.add(i17Var);
-            }
-        }
-        return new cs4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
-                List list = this.b;
-                sb.append(Arrays.toString(list.toArray()));
-                sb.append(", isValid=");
-                int size = list.size();
-                boolean z = false;
-                int i = 0;
-                while (true) {
-                    if (i < size) {
-                        i17 i17Var = (i17) list.get(i);
-                        if (i17Var != null && i17Var.e()) {
-                            i++;
-                        }
-                    } else {
-                        z = true;
-                    }
-                }
-                sb.append(z);
-                sb.append(" }");
-                return sb.toString();
-            default:
-                return super.toString();
-        }
-    }
-
-    public cs4() {
-        this.a = (byte) 0;
-        this.c = true;
-        this.b = Collections.singletonList(null);
-    }
-
-    public cs4(ArrayList arrayList) {
-        this.a = (byte) 0;
-        this.c = false;
-        this.b = arrayList;
+    public cs4(sr4 sr4Var, sr4 sr4Var2, int i, int i2, String str) {
+        this.a = sr4Var;
+        this.b = sr4Var2;
+        this.d = i;
+        this.c = i2;
+        this.e = str;
     }
 }

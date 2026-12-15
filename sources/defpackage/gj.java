@@ -1,7 +1,7 @@
 package defpackage;
-public final class gj extends oy7 {
+public final class gj extends py7 {
     @Override
     public final CharSequence d(int i) {
-        return hi6.G(i, "Minutes", new Object[0]);
+        return ii6.G(i, "Minutes", new Object[0]);
     }
 }

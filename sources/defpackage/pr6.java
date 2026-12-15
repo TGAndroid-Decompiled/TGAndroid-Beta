@@ -1,13 +1,12 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 public final class pr6 {
-    public final qo5 a;
+    public final TL_iv.PageBlock a;
     public final int b;
-    public final ArrayList c = new ArrayList();
 
-    public pr6(qo5 qo5Var, int i) {
-        this.a = qo5Var;
+    public pr6(int i, TL_iv.PageBlock pageBlock) {
+        this.a = pageBlock;
         this.b = i;
     }
 }

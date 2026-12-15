@@ -1,17 +1,19 @@
 package defpackage;
-public final class joe implements fz7 {
-    public static final joe a = new Object();
+
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class joe {
+    public static final Comparator a;
 
     static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(joe.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = eoe.a;
         }
-        throw new ClassCastException();
+        a = comparator;
     }
 }

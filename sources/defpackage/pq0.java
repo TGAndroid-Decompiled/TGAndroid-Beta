@@ -44,7 +44,7 @@ public final class pq0 extends AsyncTask {
             httpURLConnection.getInputStream().close();
             return null;
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             return null;
         }
     }

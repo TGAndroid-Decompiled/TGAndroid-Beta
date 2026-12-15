@@ -1,4 +1,12 @@
 package defpackage;
-public interface un4 {
-    void h(float f);
+public final class un4 extends ir {
+    public static final un4 e;
+
+    static {
+        int[] iArr = new int[32];
+        for (int i = 0; i < 32; i++) {
+            iArr[i] = 5;
+        }
+        e = new ir(iArr);
+    }
 }

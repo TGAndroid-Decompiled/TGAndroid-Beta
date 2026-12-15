@@ -1,12 +1,20 @@
 package defpackage;
-public final class gcf {
-    public final b7f a;
-    public final adf b;
-    public final j6f c;
 
-    public gcf(zxd zxdVar) {
-        this.a = (b7f) zxdVar.b;
-        this.b = (adf) zxdVar.c;
-        this.c = (j6f) zxdVar.d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gcf extends c4 {
+    public static final Parcelable.Creator<gcf> CREATOR = new uff((byte) 3);
+    public final int a;
+
+    public gcf(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        o9f.s(parcel, r);
     }
 }

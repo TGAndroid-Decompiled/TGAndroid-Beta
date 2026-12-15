@@ -1,5 +1,10 @@
 package defpackage;
-public final class crd {
-    public final Object a = new Object();
-    public long b = Long.MIN_VALUE;
+
+import java.io.Closeable;
+public final class crd implements Closeable {
+    public static final crd a = new Object();
+
+    @Override
+    public final void close() {
+    }
 }

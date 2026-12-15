@@ -1,6 +1,4 @@
 package defpackage;
-public interface uw4 {
-    void l(Throwable th);
-
-    void onSuccess(Object obj);
+public interface uw4 extends kq4 {
+    kq4 m(int i, g21 g21Var);
 }

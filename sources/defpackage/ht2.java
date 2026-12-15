@@ -6,7 +6,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
-public final class ht2 implements a69 {
+public final class ht2 implements b69 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -29,12 +29,12 @@ public final class ht2 implements a69 {
                 qs2 qs2Var = (qs2) obj;
                 return qs2Var.f.H(new mo2(qs2Var, (it2) obj2));
             case 1:
-                return new dm5((Context) obj2, (String) obj);
+                return new em5((Context) obj2, (String) obj);
             default:
-                im4 im4Var = (im4) obj2;
+                jm4 jm4Var = (jm4) obj2;
                 Context context = (Context) obj;
-                String d = im4Var.d();
-                h79 h79Var = (h79) im4Var.d.a(h79.class);
+                String d = jm4Var.d();
+                i79 i79Var = (i79) jm4Var.d.a(i79.class);
                 ?? obj3 = new Object();
                 int i = Build.VERSION.SDK_INT;
                 if (i >= 24) {

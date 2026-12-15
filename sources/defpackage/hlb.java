@@ -1,108 +1,58 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import java.util.Arrays;
-public final class hlb extends FrameLayout {
-    public final Rect a;
-    public final Rect b;
-    public RenderNode c;
-    public final ulb d;
+import android.graphics.Paint;
+import android.view.View;
+public final class hlb extends View {
+    public final boolean a;
+    public final Canvas b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final Paint f;
+    public final Bitmap h;
+    public final Paint n;
+    public final float r;
+    public final float s;
+    public final xlb w;
 
-    public hlb(ulb ulbVar, Activity activity) {
-        super(activity);
-        this.d = ulbVar;
-        this.a = new Rect();
-        this.b = new Rect();
+    public hlb(xlb xlbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
+        super(context);
+        this.w = xlbVar;
+        this.a = z;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        RecordingCanvas recordingCanvas;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 31 && canvas.isHardwareAccelerated() && !bm.n0) {
-            RenderNode renderNode = this.c;
-            if (renderNode == null) {
-                renderNode = new RenderNode("StoryRecorder.PreviewView");
-                this.c = renderNode;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        xlb xlbVar = this.w;
+        float f = xlbVar.F2;
+        Paint paint = this.n;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        if (this.a) {
+            if (f > 0.0f) {
+                this.b.drawCircle(f4, f3, f2 * f, this.f);
             }
-            renderNode.setPosition(0, 0, getWidth(), getHeight());
-            recordingCanvas = this.c.beginRecording();
-            z = true;
+            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
         } else {
-            z = false;
-            recordingCanvas = canvas;
+            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
         }
-        super.dispatchDraw(recordingCanvas);
-        if (z && i >= 31) {
-            this.c.endRecording();
-            cn0 cn0Var = this.d.s0;
-            if (cn0Var != null) {
-                cn0Var.g(this, this.c);
-            }
-            canvas.drawRenderNode(this.c);
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        ValueAnimator valueAnimator = this.d.F;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i5 = i3 - i;
-            int i6 = i4 - i2;
-            int M = bm.M(40.0f);
-            Rect rect = this.a;
-            rect.set(0, i6 - bm.M(120.0f), M, i6);
-            Rect rect2 = this.b;
-            rect2.set(i5 - bm.M(40.0f), i6 - bm.M(120.0f), i5, i6);
-            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ulb ulbVar = this.d;
-        jh8 jh8Var = ulbVar.G1;
-        if (jh8Var != null) {
-            af9 af9Var = jh8Var.e;
-            af9Var.a = 0.0f;
-            af9Var.b = 0.0f;
-            af9Var.c = jh8Var.getMeasuredWidth();
-            af9Var.d = ulbVar.G1.getMeasuredHeight();
-        }
-        hh8 hh8Var = ulbVar.F1;
-        if (hh8Var != null) {
-            hwa hwaVar = hh8Var.d;
-            hwaVar.a = hh8Var.getMeasuredWidth();
-            hwaVar.b = ulbVar.F1.getMeasuredHeight();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        qlb qlbVar = this.d.w2;
-        if (qlbVar != null) {
-            qlbVar.h(motionEvent);
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
+        canvas.save();
+        canvas.translate(this.r, this.s);
+        xlbVar.j1.draw(canvas);
+        canvas.restore();
     }
 }

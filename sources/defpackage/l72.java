@@ -6,7 +6,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.Arrays;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class l72 extends og9 {
+public final class l72 extends pg9 {
     public int d;
     public int n;
     public final ChatAttachAlertPhotoLayout r;
@@ -50,8 +50,8 @@ public final class l72 extends og9 {
             int childCount = recyclerView.getChildCount();
             for (int i2 = 0; i2 < childCount; i2++) {
                 View childAt = recyclerView.getChildAt(i2);
-                if (childAt instanceof tg8) {
-                    ((tg8) childAt).setSquareFilledByGrid(false);
+                if (childAt instanceof ug8) {
+                    ((ug8) childAt).setSquareFilledByGrid(false);
                 }
             }
             if (!Float.isNaN(f5) && f5 < height) {
@@ -65,18 +65,18 @@ public final class l72 extends og9 {
             int i3 = 0;
             while (i3 < childCount2) {
                 View childAt2 = recyclerView.getChildAt(i3);
-                if (!(childAt2 instanceof tg8)) {
+                if (!(childAt2 instanceof ug8)) {
                     i = childCount2;
                 } else {
-                    tg8 tg8Var = (tg8) childAt2;
+                    ug8 ug8Var = (ug8) childAt2;
                     float x = childAt2.getX();
                     float y = childAt2.getY();
                     float width2 = x + childAt2.getWidth();
                     float width3 = childAt2.getWidth() + y;
-                    pg8 pg8Var = tg8Var.a;
-                    s86 s86Var = tg8Var.b;
+                    qg8 qg8Var = ug8Var.a;
+                    t86 t86Var = ug8Var.b;
                     i = childCount2;
-                    if (tg8Var.E && tg8Var.getVisibility() == 0 && tg8Var.getAlpha() == 1.0f && tg8Var.getScaleX() == 1.0f && tg8Var.getScaleY() == 1.0f && s86Var.getVisibility() == 0 && s86Var.getAlpha() == 1.0f && s86Var.getScaleX() == 1.0f && s86Var.getScaleY() == 1.0f && s86Var.getTranslationX() == 0.0f && s86Var.getTranslationY() == 0.0f && pg8Var.getVisibility() == 0 && pg8Var.getAlpha() == 1.0f && pg8Var.getLeft() == 0 && pg8Var.getTop() == 0 && pg8Var.getWidth() >= tg8Var.getWidth() && pg8Var.getHeight() >= tg8Var.getWidth()) {
+                    if (ug8Var.E && ug8Var.getVisibility() == 0 && ug8Var.getAlpha() == 1.0f && ug8Var.getScaleX() == 1.0f && ug8Var.getScaleY() == 1.0f && t86Var.getVisibility() == 0 && t86Var.getAlpha() == 1.0f && t86Var.getScaleX() == 1.0f && t86Var.getScaleY() == 1.0f && t86Var.getTranslationX() == 0.0f && t86Var.getTranslationY() == 0.0f && qg8Var.getVisibility() == 0 && qg8Var.getAlpha() == 1.0f && qg8Var.getLeft() == 0 && qg8Var.getTop() == 0 && qg8Var.getWidth() >= ug8Var.getWidth() && qg8Var.getHeight() >= ug8Var.getWidth()) {
                         z = true;
                     } else {
                         z = false;
@@ -84,14 +84,14 @@ public final class l72 extends og9 {
                     if (z) {
                         gridSquareColor = 0;
                     } else {
-                        gridSquareColor = tg8Var.getGridSquareColor();
+                        gridSquareColor = ug8Var.getGridSquareColor();
                     }
                     if (gridSquareColor != 0) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    tg8Var.setSquareFilledByGrid(z2);
+                    ug8Var.setSquareFilledByGrid(z2);
                     if (z || gridSquareColor != 0) {
                         if (childAt2.getClipToOutline()) {
                             y += bm.M(16.0f);
@@ -275,8 +275,8 @@ public final class l72 extends og9 {
             int childCount3 = recyclerView.getChildCount();
             for (int i32 = 0; i32 < childCount3; i32++) {
                 View childAt3 = recyclerView.getChildAt(i32);
-                if (childAt3 instanceof tg8) {
-                    ((tg8) childAt3).setSquareFilledByGrid(false);
+                if (childAt3 instanceof ug8) {
+                    ((ug8) childAt3).setSquareFilledByGrid(false);
                 }
             }
         }

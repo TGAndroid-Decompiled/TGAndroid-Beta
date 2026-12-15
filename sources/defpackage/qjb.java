@@ -1,89 +1,50 @@
 package defpackage;
+public final class qjb extends ve3 {
+    public final vjb F;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.LinearLayout;
-public final class qjb extends LinearLayout {
-    public float a;
-    public float b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final Paint e;
-    public final gn f;
-    public final sjb h;
-
-    public qjb(sjb sjbVar, Context context) {
-        super(context);
-        this.h = sjbVar;
-        this.e = new Paint(1);
-        this.f = new gn(this);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        int i = 0;
-        if (z2) {
-            setVisibility(0);
-            float f2 = this.b;
-            if (z) {
-                f = getMeasuredHeight();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.c = ofFloat;
-            ofFloat.addUpdateListener(new pjb(this, (byte) 0));
-            this.c.addListener(new haa((byte) 4, this, z));
-            this.c.setDuration(320L);
-            this.c.setInterpolator(f73.h);
-            this.c.start();
-            return;
-        }
-        if (z) {
-            i = 8;
-        }
-        setVisibility(i);
-        if (z) {
-            f = getMeasuredHeight();
-        }
-        this.b = f;
-        super.setTranslationY(f + this.a);
-    }
-
-    public final void b(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        this.b = floatValue;
-        super.setTranslationY(floatValue + this.a);
+    public qjb(vjb vjbVar) {
+        this.F = vjbVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        int i = cyb.U6;
-        sjb sjbVar = this.h;
-        yjb yjbVar = sjbVar.a0;
-        int i2 = yjb.T1;
-        int u0 = cyb.u0(i, yjbVar.H0);
-        Paint paint = this.e;
-        paint.setColor(u0);
-        if (sjbVar.f.canScrollVertically(1)) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        paint.setAlpha((int) (this.f.e(false, f) * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
+    public final void M() {
+        vjb vjbVar = this.F;
+        bkb bkbVar = vjbVar.a0;
+        int i = bkb.T1;
+        bkbVar.b.invalidate();
+        vjbVar.e.invalidate();
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        float f2 = this.b;
-        this.a = f;
-        super.setTranslationY(f2 + f);
+    public final void O() {
+        vjb vjbVar = this.F;
+        bkb bkbVar = vjbVar.a0;
+        int i = bkb.T1;
+        bkbVar.b.invalidate();
+        vjbVar.e.invalidate();
+    }
+
+    @Override
+    public final void P(fh9 fh9Var) {
+        vjb vjbVar = this.F;
+        bkb bkbVar = vjbVar.a0;
+        int i = bkb.T1;
+        bkbVar.b.invalidate();
+        vjbVar.e.invalidate();
+        vjbVar.f.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        vjb vjbVar = this.F;
+        bkb bkbVar = vjbVar.a0;
+        int i = bkb.T1;
+        bkbVar.b.invalidate();
+        vjbVar.e.invalidate();
+    }
+
+    @Override
+    public final boolean t(fh9 fh9Var) {
+        return true;
     }
 }

@@ -6,12 +6,12 @@ import java.util.Random;
 public final class jf3 {
     public static final u50 h = new u50((byte) 2);
     public static final Random i = new Random();
-    public a07 d;
+    public b07 d;
     public String f;
-    public final g2c a = new g2c();
-    public final e2c b = new e2c();
+    public final i2c a = new i2c();
+    public final g2c b = new g2c();
     public final HashMap c = new HashMap();
-    public h2c e = h2c.a;
+    public j2c e = j2c.a;
     public long g = -1;
 
     public final void a(if3 if3Var) {
@@ -23,7 +23,7 @@ public final class jf3 {
     }
 
     public final synchronized void b(ok okVar) {
-        a07 a07Var;
+        b07 b07Var;
         String str = this.f;
         if (str != null) {
             if3 if3Var = (if3) this.c.get(str);
@@ -34,26 +34,26 @@ public final class jf3 {
         while (it.hasNext()) {
             if3 if3Var2 = (if3) it.next();
             it.remove();
-            if (if3Var2.e && (a07Var = this.d) != null) {
-                a07Var.p(okVar, if3Var2.a);
+            if (if3Var2.e && (b07Var = this.d) != null) {
+                b07Var.p(okVar, if3Var2.a);
             }
         }
     }
 
-    public final defpackage.if3 c(int r19, defpackage.z57 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jf3.c(int, z57):if3");
+    public final defpackage.if3 c(int r19, defpackage.a67 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jf3.c(int, a67):if3");
     }
 
-    public final synchronized String d(h2c h2cVar, z57 z57Var) {
-        return c(h2cVar.g(z57Var.a, this.b).c, z57Var).a;
+    public final synchronized String d(j2c j2cVar, a67 a67Var) {
+        return c(j2cVar.g(a67Var.a, this.b).c, a67Var).a;
     }
 
     public final void e(ok okVar) {
-        z57 z57Var;
-        h2c h2cVar = okVar.b;
+        a67 a67Var;
+        j2c j2cVar = okVar.b;
         int i2 = okVar.c;
-        z57 z57Var2 = okVar.d;
-        boolean p = h2cVar.p();
+        a67 a67Var2 = okVar.d;
+        boolean p = j2cVar.p();
         String str = this.f;
         HashMap hashMap = this.c;
         if (p) {
@@ -66,13 +66,13 @@ public final class jf3 {
             return;
         }
         if3 if3Var2 = (if3) hashMap.get(str);
-        this.f = c(i2, z57Var2).a;
+        this.f = c(i2, a67Var2).a;
         f(okVar);
-        if (z57Var2 != null) {
-            long j = z57Var2.d;
-            if (z57Var2.c()) {
-                if (if3Var2 == null || if3Var2.c != j || (z57Var = if3Var2.d) == null || z57Var.b != z57Var2.b || z57Var.c != z57Var2.c) {
-                    c(i2, new z57(j, z57Var2.a));
+        if (a67Var2 != null) {
+            long j = a67Var2.d;
+            if (a67Var2.c()) {
+                if (if3Var2 == null || if3Var2.c != j || (a67Var = if3Var2.d) == null || a67Var.b != a67Var2.b || a67Var.c != a67Var2.c) {
+                    c(i2, new a67(j, a67Var2.a));
                     this.d.getClass();
                 }
             }

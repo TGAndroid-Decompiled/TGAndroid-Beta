@@ -1,45 +1,134 @@
 package defpackage;
 
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
-public final class jh9 extends FrameLayout {
-    public View a;
+public final class jh9 implements ug9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final ih9 k;
+    public int b = -1;
+    public final int j = bm.M(80.0f);
+    public final hd7 l = new hd7(this, (byte) 15);
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        View view = this.a;
-        if (view == null) {
-            ViewParent parent = getParent();
-            while (true) {
-                if (parent instanceof View) {
-                    if (parent instanceof RecyclerView) {
-                        view = (RecyclerView) parent;
-                        break;
-                    }
-                    parent = parent.getParent();
-                } else {
-                    view = null;
-                    break;
-                }
-            }
-        }
-        int i3 = 0;
-        if (view != null) {
-            i3 = Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom());
-        }
-        if (i3 > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public jh9(ih9 ih9Var) {
+        this.k = ih9Var;
     }
 
-    public void setViewportView(View view) {
-        if (this.a == view) {
+    @Override
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        int i;
+        int i2;
+        View G = recyclerView.G(motionEvent.getX(), motionEvent.getY());
+        if (G != null) {
+            i = RecyclerView.T(G);
+        } else {
+            i = -1;
+        }
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        ih9 ih9Var = this.k;
+        hd7 hd7Var = this.l;
+        if (action != 1) {
+            if (action == 2) {
+                if (this.j > -1) {
+                    if (y >= 0.0f && y <= this.d) {
+                        this.h = false;
+                        if (!this.g) {
+                            this.g = true;
+                            bm.r(hd7Var);
+                            bm.f3(hd7Var);
+                        }
+                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                    } else if (y >= this.e && y <= this.f) {
+                        this.g = false;
+                        if (!this.h) {
+                            this.h = true;
+                            bm.r(hd7Var);
+                            bm.f3(hd7Var);
+                        }
+                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
+                    } else if (this.g || this.h) {
+                        bm.r(hd7Var);
+                        this.g = false;
+                        this.h = false;
+                    }
+                }
+                if (i != -1 && this.b != i) {
+                    this.b = i;
+                    ih9Var.S(G, !ih9Var.c0(i));
+                    return;
+                }
+                return;
+            }
             return;
         }
-        this.a = view;
-        requestLayout();
+        this.c = false;
+        this.g = false;
+        this.h = false;
+        bm.r(hd7Var);
+        ih9Var.m(false);
+    }
+
+    @Override
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (this.c && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
+            }
+        }
+        if (z2 && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            bm.r(this.l);
+            this.k.m(false);
+        }
+        return z2;
+    }
+
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        bm.r(this.l);
+        this.g = false;
+        this.h = false;
+        ih9 ih9Var = this.k;
+        if (!ih9Var.t(i)) {
+            this.c = false;
+            return;
+        }
+        ih9Var.m(true);
+        ih9Var.S(view, z);
+        this.c = true;
+        this.b = i;
+    }
+
+    @Override
+    public final void c(boolean z) {
     }
 }

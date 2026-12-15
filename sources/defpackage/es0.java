@@ -14,7 +14,7 @@ public final class es0 implements Runnable {
 
     @Override
     public final void run() {
-        lx3 lx3Var;
+        mx3 mx3Var;
         long j;
         p22 p22Var;
         v72 v72Var;
@@ -28,11 +28,11 @@ public final class es0 implements Runnable {
                 return;
             case 1:
                 if (b32Var.h1) {
-                    lx3Var = b32Var.Y1;
+                    mx3Var = b32Var.Y1;
                 } else {
-                    lx3Var = b32Var.N1;
+                    mx3Var = b32Var.N1;
                 }
-                if (lx3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(lx3Var.getText().toString().trim())) {
+                if (mx3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(mx3Var.getText().toString().trim())) {
                     z = false;
                 }
                 b32Var.Z0(z);

@@ -3,12 +3,12 @@ package defpackage;
 import java.util.Comparator;
 public final class ex2 implements Comparator {
     public final byte a;
-    public final lj7 b;
+    public final mj7 b;
     public final int c;
 
-    public ex2(lj7 lj7Var, int i, byte b) {
+    public ex2(mj7 mj7Var, int i, byte b) {
         this.a = b;
-        this.b = lj7Var;
+        this.b = mj7Var;
         this.c = i;
     }
 

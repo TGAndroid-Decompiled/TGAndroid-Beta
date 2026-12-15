@@ -5,12 +5,12 @@ import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 public final class ma1 extends FragmentContextView {
-    public final byte X0 = 0;
+    public final byte X0 = 1;
     public final e Y0;
 
-    public ma1(z9c z9cVar, Context context, z9c z9cVar2) {
-        super(context, z9cVar2, null, false, null);
-        this.Y0 = z9cVar;
+    public ma1(bac bacVar, Context context, bac bacVar2) {
+        super(context, bacVar2, null, false, null);
+        this.Y0 = bacVar;
     }
 
     @Override
@@ -29,9 +29,9 @@ public final class ma1 extends FragmentContextView {
                 rm3Var.j(frameLayout, z, true);
                 return;
             default:
-                z9c z9cVar = (z9c) eVar;
-                rm3 rm3Var2 = z9cVar.V0;
-                FrameLayout frameLayout2 = z9cVar.G0;
+                bac bacVar = (bac) eVar;
+                rm3 rm3Var2 = bacVar.V0;
+                FrameLayout frameLayout2 = bacVar.G0;
                 if (i == 0) {
                     z = true;
                 }
@@ -40,8 +40,8 @@ public final class ma1 extends FragmentContextView {
         }
     }
 
-    public ma1(wa1 wa1Var, Context context, wa1 wa1Var2, ka1 ka1Var, yxb yxbVar) {
-        super(context, wa1Var2, ka1Var, false, yxbVar);
+    public ma1(wa1 wa1Var, Context context, wa1 wa1Var2, ka1 ka1Var, ayb aybVar) {
+        super(context, wa1Var2, ka1Var, false, aybVar);
         this.Y0 = wa1Var;
     }
 }

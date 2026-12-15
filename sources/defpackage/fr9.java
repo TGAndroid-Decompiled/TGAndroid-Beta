@@ -1,8 +1,8 @@
 package defpackage;
-public final class fr9 implements yr9 {
-    public final jr9 a;
+public final class fr9 {
+    public final kr9 a;
 
-    public fr9(jr9 jr9Var) {
-        this.a = jr9Var;
+    public fr9(kr9 kr9Var) {
+        this.a = kr9Var;
     }
 }

@@ -1,11 +1,19 @@
 package defpackage;
-public final class ww5 {
-    public static final suf c = new suf((byte) 20);
-    public final String a;
-    public final String b;
+public final class ww5 extends rz2 {
+    public Object a;
+    public Object b;
+    public final uuf c;
+    public int d;
 
-    public ww5(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public ww5(uuf uufVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.c = uufVar;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.B(null, this);
     }
 }

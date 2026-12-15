@@ -1,34 +1,36 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Set;
-public final class r55 {
-    public static volatile r55 b;
-    public final HashSet a;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public abstract class r55 extends FrameLayout {
+    public final LinearLayout a;
+    public float b;
+    public final Rect c;
+    public final Rect d;
+    public final Paint e;
 
-    public r55(byte b2) {
-        switch (b2) {
-            case 1:
-                this.a = new HashSet();
-                return;
-            default:
-                this.a = new HashSet();
-                return;
-        }
+    public r55(Context context) {
+        super(context);
+        this.c = new Rect();
+        this.d = new Rect();
+        this.e = new Paint(1);
+        setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setOrientation(0);
+        addView(linearLayout, j3f.c(-1.0f, -1));
     }
 
-    public final void a(ii9 ii9Var) {
-        for (int i = 0; i < ii9Var.d; i++) {
-            this.a.add(new mia(((Integer) ii9Var.get(i)).intValue()));
-        }
-    }
-
-    public final Set b() {
-        Set unmodifiableSet;
-        synchronized (this.a) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet(this.a);
-        }
-        return unmodifiableSet;
+    public void setLensVisibility(float f) {
+        this.b = f;
+        int M = bm.M(f * 7.0f);
+        Rect rect = this.c;
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
     }
 }

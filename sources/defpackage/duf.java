@@ -1,26 +1,46 @@
 package defpackage;
+public final class duf extends bvf {
+    public final transient int h;
+    public final transient int n;
+    public final bvf r;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class duf implements cuf {
-    public final ArrayList a;
-
-    public duf(Context context, wtf wtfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        wtfVar.getClass();
-        arrayList.add(new nuf(context, wtfVar));
+    public duf(bvf bvfVar, int i, int i2) {
+        super((byte) 3);
+        this.r = bvfVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
-    public final void a(oy oyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((cuf) obj).a(oyVar);
-        }
+    public final Object get(int i) {
+        ljf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final bvf subList(int i, int i2) {
+        ljf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

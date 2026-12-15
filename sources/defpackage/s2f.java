@@ -1,14 +1,22 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class s2f {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+import android.os.Parcel;
+public abstract class s2f extends ved implements y7f {
+    public s2f() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+    }
 
-    public static boolean a(defpackage.b46 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s2f.a(b46, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    @Override
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
+        }
+        kwd.b(parcel);
+        t((ple) kwd.a(parcel, ple.CREATOR));
+        return true;
     }
 }

@@ -1,63 +1,19 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
-public final class bl6 {
-    public final String a;
-    public final boolean b;
-    public final String c;
-
-    public bl6(String str, String str2) {
-        boolean z;
-        String x;
-        j7f.g(str, "The log tag cannot be null or empty.");
-        this.a = str;
-        if (str.length() <= 23) {
-            z = true;
-        } else {
-            z = false;
+import java.util.logging.Logger;
+public abstract class bl6 {
+    public static bl6 a(Class cls) {
+        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
+            String simpleName = cls.getSimpleName();
+            zk zkVar = new zk((byte) 0);
+            zkVar.b = simpleName;
+            return zkVar;
         }
-        this.b = z;
-        if (TextUtils.isEmpty(str2)) {
-            x = null;
-        } else {
-            x = io4.x("[", str2, "] ");
-        }
-        this.c = x;
+        String simpleName2 = cls.getSimpleName();
+        zk zkVar2 = new zk((byte) 1);
+        zkVar2.b = Logger.getLogger(simpleName2);
+        return zkVar2;
     }
 
-    public final void a(Exception exc, String str, Object... objArr) {
-        if (!Build.TYPE.equals("user") && this.b) {
-            String str2 = this.a;
-            if (Log.isLoggable(str2, 3)) {
-                Log.d(str2, d(str, objArr), exc);
-            }
-        }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (!Build.TYPE.equals("user") && this.b) {
-            String str2 = this.a;
-            if (Log.isLoggable(str2, 3)) {
-                Log.d(str2, d(str, objArr));
-            }
-        }
-    }
-
-    public final void c(Object... objArr) {
-        Log.e(this.a, d("Bundle is null", objArr));
-    }
-
-    public final String d(String str, Object... objArr) {
-        if (objArr.length != 0) {
-            str = String.format(Locale.ROOT, str, objArr);
-        }
-        String str2 = this.c;
-        if (!TextUtils.isEmpty(str2)) {
-            return String.valueOf(str2).concat(str);
-        }
-        return str;
-    }
+    public abstract void b(String str);
 }

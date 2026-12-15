@@ -1,25 +1,40 @@
 package defpackage;
 
-import android.widget.AbsListView;
-public final class he6 implements AbsListView.OnScrollListener {
-    public final ie6 a;
+import java.util.WeakHashMap;
+public final class he6 implements Runnable {
+    public final byte a;
+    public final je6 b;
 
-    public he6(ie6 ie6Var) {
-        this.a = ie6Var;
+    public he6(je6 je6Var, byte b) {
+        this.a = b;
+        this.b = je6Var;
     }
 
     @Override
-    public final void onScrollStateChanged(AbsListView absListView, int i) {
-        ie6 ie6Var = this.a;
-        ge6 ge6Var = ie6Var.H;
-        nq nqVar = ie6Var.P;
-        if (i == 1 && nqVar.getInputMethodMode() != 2 && nqVar.getContentView() != null) {
-            ie6Var.L.removeCallbacks(ge6Var);
-            ge6Var.run();
+    public final void run() {
+        byte b = this.a;
+        je6 je6Var = this.b;
+        switch (b) {
+            case 0:
+                vu3 vu3Var = je6Var.c;
+                if (vu3Var != null) {
+                    vu3Var.setListSelectionHidden(true);
+                    vu3Var.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                vu3 vu3Var2 = je6Var.c;
+                if (vu3Var2 != null) {
+                    WeakHashMap weakHashMap = trc.a;
+                    if (vu3Var2.isAttachedToWindow() && je6Var.c.getCount() > je6Var.c.getChildCount() && je6Var.c.getChildCount() <= je6Var.y) {
+                        je6Var.P.setInputMethodMode(2);
+                        je6Var.f();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

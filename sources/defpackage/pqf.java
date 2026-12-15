@@ -1,10 +1,10 @@
 package defpackage;
+public final class pqf {
+    public final elf a;
+    public final gsf b;
 
-import java.util.logging.Logger;
-public abstract class pqf {
-    public static final int a = 0;
-
-    static {
-        Logger.getLogger(pqf.class.getName());
+    public pqf(fza fzaVar) {
+        this.a = (elf) fzaVar.b;
+        this.b = (gsf) fzaVar.c;
     }
 }

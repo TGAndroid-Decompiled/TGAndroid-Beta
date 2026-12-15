@@ -1,17 +1,30 @@
 package defpackage;
-public final class rve implements fz7 {
-    public static final rve a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import android.content.Context;
+import android.util.Log;
+public abstract class rve {
+    public static String a(Context context, int i) {
+        if (context == null) {
+            return "";
         }
-        throw new ClassCastException();
+        if (i != 1) {
+            if (i != 7) {
+                switch (i) {
+                    case 9:
+                        break;
+                    case 10:
+                        return context.getString(2131689613);
+                    case 11:
+                        return context.getString(2131689612);
+                    case 12:
+                        return context.getString(2131689610);
+                    default:
+                        Log.e("BiometricUtils", "Unknown error code: " + i);
+                        return context.getString(2131689578);
+                }
+            }
+            return context.getString(2131689611);
+        }
+        return context.getString(2131689609);
     }
 }

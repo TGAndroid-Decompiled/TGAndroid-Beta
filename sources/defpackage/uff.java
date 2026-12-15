@@ -1,92 +1,115 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import java.math.BigInteger;
-import java.util.Map;
-public final class uff {
-    public static final bl6 d = new bl6("ApplicationAnalyticsUtils", null);
-    public static final String e = "21.4.0";
-    public final String a;
-    public final Map b;
-    public final Map c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.wallet.MaskedWallet;
+public final class uff implements Parcelable.Creator {
+    public final byte a;
 
-    public uff(String str, Bundle bundle) {
-        this.a = str;
-        this.b = hff.a("com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_ERROR", bundle);
-        this.c = hff.a("com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_CHANGE_REASON", bundle);
+    public uff(byte b) {
+        this.a = b;
     }
 
-    public final defpackage.pjf a(defpackage.dcf r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uff.a(dcf, int):pjf");
+    public static void a(xz4 xz4Var, Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        int i2 = xz4Var.a;
+        o9f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        int i3 = xz4Var.b;
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(i3);
+        int i4 = xz4Var.c;
+        o9f.q(parcel, 3, 4);
+        parcel.writeInt(i4);
+        o9f.l(parcel, 4, xz4Var.d);
+        o9f.f(parcel, 5, xz4Var.e);
+        o9f.o(parcel, 6, xz4Var.f, i);
+        o9f.b(parcel, 7, xz4Var.h);
+        o9f.k(parcel, 8, xz4Var.n, i);
+        o9f.o(parcel, 10, xz4Var.r, i);
+        o9f.o(parcel, 11, xz4Var.s, i);
+        boolean z = xz4Var.w;
+        o9f.q(parcel, 12, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i5 = xz4Var.x;
+        o9f.q(parcel, 13, 4);
+        parcel.writeInt(i5);
+        boolean z2 = xz4Var.y;
+        o9f.q(parcel, 14, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        o9f.l(parcel, 15, xz4Var.E);
+        o9f.s(parcel, r);
     }
 
-    public final njf b(dcf dcfVar) {
-        long j;
-        njf m = pjf.m();
-        long j2 = dcfVar.d;
-        m.c();
-        pjf.t((pjf) m.b, j2);
-        int i = dcfVar.e;
-        dcfVar.e = i + 1;
-        m.c();
-        pjf.o((pjf) m.b, i);
-        String str = dcfVar.c;
-        if (str != null) {
-            m.c();
-            pjf.y((pjf) m.b, str);
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uff.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new ecf[i];
+            case 1:
+                return new xz4[i];
+            case 2:
+                return new n60[i];
+            case 3:
+                return new gcf[i];
+            case 4:
+                return new sff[i];
+            case 5:
+                return new gg0[i];
+            case 6:
+                return new off[i];
+            case 7:
+                return new ze1[i];
+            case 8:
+                return new nx5[i];
+            case 9:
+                return new a4d[i];
+            case 10:
+                return new vlf[i];
+            case 11:
+                return new amf[i];
+            case 12:
+                return new okf[i];
+            case 13:
+                return new skf[i];
+            case 14:
+                return new tkf[i];
+            case 15:
+                return new f71[i];
+            case 16:
+                return new b06[i];
+            case 17:
+                return new xof[i];
+            case 18:
+                return new yof[i];
+            case 19:
+                return new dpf[i];
+            case 20:
+                return new dp6[i];
+            case 21:
+                return new CastDevice[i];
+            case 22:
+                return new xqf[i];
+            case 23:
+                return new MaskedWallet[i];
+            case 24:
+                return new psf[i];
+            case 25:
+                return new qsf[i];
+            case 26:
+                return new jsf[i];
+            case 27:
+                return new xuf[i];
+            case 28:
+                return new jvf[i];
+            default:
+                return new lvf[i];
         }
-        String str2 = dcfVar.h;
-        if (str2 != null) {
-            m.c();
-            pjf.u((pjf) m.b, str2);
-        }
-        wif l = zif.l();
-        l.c();
-        zif.n((zif) l.b, e);
-        l.c();
-        zif.m((zif) l.b, this.a);
-        m.c();
-        pjf.r((pjf) m.b, (zif) l.a());
-        bjf l2 = cjf.l();
-        if (dcfVar.b != null) {
-            vlf l3 = xlf.l();
-            String str3 = dcfVar.b;
-            l3.c();
-            xlf.m((xlf) l3.b, str3);
-            l2.c();
-            cjf.o((cjf) l2.b, (xlf) l3.a());
-        }
-        l2.c();
-        boolean z = false;
-        cjf.p((cjf) l2.b, false);
-        String str4 = dcfVar.f;
-        if (str4 != null) {
-            try {
-                String replace = str4.replace("-", "");
-                j = new BigInteger(replace.substring(0, Math.min(16, replace.length())), 16).longValue();
-            } catch (NumberFormatException e2) {
-                Object[] objArr = {str4};
-                bl6 bl6Var = d;
-                Log.w(bl6Var.a, bl6Var.d("receiverSessionId %s is not valid for hash", objArr), e2);
-                j = 0;
-            }
-            l2.c();
-            cjf.q((cjf) l2.b, j);
-        }
-        int i2 = dcfVar.g;
-        l2.c();
-        cjf.t((cjf) l2.b, i2);
-        if (dcfVar.a.c == 2) {
-            z = true;
-        }
-        l2.c();
-        cjf.u((cjf) l2.b, z);
-        boolean z2 = dcfVar.i;
-        l2.c();
-        cjf.x((cjf) l2.b, z2);
-        m.c();
-        pjf.p((pjf) m.b, (cjf) l2.a());
-        return m;
     }
 }

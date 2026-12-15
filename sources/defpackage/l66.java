@@ -1,81 +1,147 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class l66 implements RequestDelegate {
+import org.telegram.ui.ProxyListActivity;
+public final class l66 implements Runnable {
     public final byte a;
     public final LaunchActivity b;
-    public final int c;
-    public final z76 d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
-    public final Object i;
 
-    public l66(LaunchActivity launchActivity, z76 z76Var, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
-        this.a = (byte) 0;
+    public l66(LaunchActivity launchActivity, byte b) {
+        this.a = b;
         this.b = launchActivity;
-        this.d = z76Var;
-        this.c = i;
-        this.i = authorizationform;
-        this.e = getauthorizationform;
-        this.f = str;
-        this.g = str2;
-        this.h = str3;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
+        WeakReference weakReference;
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.i;
+        e eVar = null;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
                 String str = LaunchActivity.D1;
-                bm.f3(new gz1(this.b, this.d, tLObject, this.c, (TL_account.authorizationForm) obj5, (TL_account.getAuthorizationForm) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 2));
+                launchActivity.w1 = null;
                 return;
             case 1:
-                int[] iArr = (int[]) obj5;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.D1;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                LaunchActivity launchActivity = this.b;
-                z76 z76Var = this.d;
-                if (authorizationform != null) {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i = this.c;
-                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(getpassword, new l66(launchActivity, z76Var, i, authorizationform, getauthorizationform, str2, str3, str4));
+                String str2 = LaunchActivity.D1;
+                if (launchActivity.T0 != null) {
+                    File file = new File(a.h(), e37.p(new StringBuilder("remote"), launchActivity.T0.id, ".attheme"));
+                    TLRPC.TL_theme tL_theme = launchActivity.T0;
+                    dyb r = eyb.r(file, tL_theme.title, tL_theme, true);
+                    if (r != null) {
+                        launchActivity.t0(new y0c(r, true, 0, false, false));
+                    }
+                    launchActivity.i0();
                     return;
                 }
-                bm.f3(new rz5(launchActivity, z76Var, tL_error, (byte) 3));
+                return;
+            case 2:
+                String str3 = LaunchActivity.D1;
+                if (!launchActivity.x1) {
+                    try {
+                        de z = dk.z(launchActivity);
+                        z.setOnDismissListener(new y66(launchActivity, (byte) 0));
+                        launchActivity.x1 = true;
+                        z.show();
+                        return;
+                    } catch (Throwable unused) {
+                        return;
+                    }
+                }
+                return;
+            case 3:
+                String str4 = LaunchActivity.D1;
+                launchActivity.v1 = null;
+                return;
+            case 4:
+                String str5 = LaunchActivity.D1;
+                launchActivity.getClass();
+                l31 l31Var = new l31(launchActivity, null);
+                l31Var.h(2131624009, new String[0]);
+                l31Var.b.setText(ii6.M0(2131742268, null));
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    e41.g(Q, l31Var, 1500).j();
+                    try {
+                        Q.fragmentView.performHapticFeedback(3, 2);
+                        return;
+                    } catch (Exception unused2) {
+                        return;
+                    }
+                }
+                return;
+            case 5:
+                String str6 = LaunchActivity.D1;
+                if (!launchActivity.p0.getFragmentStack().isEmpty()) {
+                    launchActivity.p0.getFragmentStack().get(0).showDialog(new qeb(launchActivity, launchActivity.k0, launchActivity.i0, launchActivity.j0));
+                    return;
+                }
+                return;
+            case 6:
+                String str7 = LaunchActivity.D1;
+                dh5.g0 = false;
+                dh5.k(launchActivity);
+                return;
+            case 7:
+                String str8 = LaunchActivity.D1;
+                if (bm.g != -10 && bm.f == -10 && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (weakReference = bm.i) != null && weakReference.get() == launchActivity) {
+                    int i = bm.h;
+                    int i2 = bm.g;
+                    bm.g = -10;
+                    bm.h = -10;
+                    bm.i = null;
+                    try {
+                        launchActivity.setRequestedOrientation(i);
+                        launchActivity.setRequestedOrientation(i2);
+                        return;
+                    } catch (Exception e) {
+                        cg4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            case 8:
+                String str9 = LaunchActivity.D1;
+                if (launchActivity.W0) {
+                    launchActivity.W0 = false;
+                    launchActivity.H(false, false, true);
+                    return;
+                }
+                return;
+            case 9:
+                String str10 = LaunchActivity.D1;
+                launchActivity.H(false, true, false);
+                if (LaunchActivity.Q() != null && LaunchActivity.Q().getLastStoryViewer() != null) {
+                    LaunchActivity.Q().getLastStoryViewer().U();
+                    return;
+                }
+                return;
+            case 10:
+                String str11 = LaunchActivity.D1;
+                ArrayList arrayList = launchActivity.e0;
+                ArrayList arrayList2 = launchActivity.f0;
+                if (bm.R1()) {
+                    if (!arrayList2.isEmpty()) {
+                        eVar = (e) o40.h(1, arrayList2);
+                    }
+                } else if (!arrayList.isEmpty()) {
+                    eVar = (e) o40.h(1, arrayList);
+                }
+                if (!(eVar instanceof ProxyListActivity) && !(eVar instanceof u69)) {
+                    launchActivity.t0(new ProxyListActivity());
+                    return;
+                }
                 return;
             default:
-                String str6 = LaunchActivity.D1;
-                bm.f3(new gz1(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 3));
+                String str12 = LaunchActivity.D1;
+                launchActivity.t0(new hf6());
                 return;
         }
-    }
-
-    public l66(LaunchActivity launchActivity, int[] iArr, int i, z76 z76Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.i = iArr;
-        this.c = i;
-        this.d = z76Var;
-        this.e = obj;
-        this.f = obj2;
-        this.g = obj3;
-        this.h = obj4;
     }
 }

@@ -1,75 +1,121 @@
 package defpackage;
-public abstract class ied extends st2 {
-    public final bi0 k;
 
-    public ied(bi0 bi0Var) {
-        this.k = bi0Var;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+import android.os.WorkSource;
+import android.util.Log;
+import java.lang.reflect.Method;
+public abstract class ied {
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final Method d;
+    public static Boolean e;
+
+    static {
+        Method method;
+        Method method2;
+        Method method3;
+        Method method4;
+        Class<?> cls = Integer.TYPE;
+        Process.myUid();
+        try {
+            method = WorkSource.class.getMethod("add", cls);
+        } catch (Exception unused) {
+            method = null;
+        }
+        a = method;
+        try {
+            method2 = WorkSource.class.getMethod("add", cls, String.class);
+        } catch (Exception unused2) {
+            method2 = null;
+        }
+        b = method2;
+        try {
+            method3 = WorkSource.class.getMethod("size", null);
+        } catch (Exception unused3) {
+            method3 = null;
+        }
+        c = method3;
+        try {
+            WorkSource.class.getMethod("get", cls);
+        } catch (Exception unused4) {
+        }
+        try {
+            WorkSource.class.getMethod("getName", cls);
+        } catch (Exception unused5) {
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                WorkSource.class.getMethod("createWorkChain", null);
+            } catch (Exception e2) {
+                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
+            } catch (Exception e3) {
+                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                method4 = WorkSource.class.getMethod("isEmpty", null);
+                try {
+                    method4.setAccessible(true);
+                } catch (Exception unused6) {
+                }
+            } catch (Exception unused7) {
+            }
+            d = method4;
+            e = null;
+        }
+        method4 = null;
+        d = method4;
+        e = null;
     }
 
-    public void A(h2c h2cVar) {
-        n(new wo6(h2cVar, (byte) 0));
+    public static void a(WorkSource workSource, int i, String str) {
+        Method method = b;
+        if (method != null) {
+            if (str == null) {
+                str = "";
+            }
+            try {
+                method.invoke(workSource, Integer.valueOf(i), str);
+                return;
+            } catch (Exception e2) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
+                return;
+            }
+        }
+        Method method2 = a;
+        if (method2 != null) {
+            try {
+                method2.invoke(workSource, Integer.valueOf(i));
+            } catch (Exception e3) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
+            }
+        }
     }
 
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override
-    public boolean a(kz6 kz6Var) {
-        return this.k.a(kz6Var);
-    }
-
-    @Override
-    public h2c h() {
-        return this.k.h();
-    }
-
-    @Override
-    public final kz6 i() {
-        return this.k.i();
-    }
-
-    @Override
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override
-    public final void m(bdc bdcVar) {
-        this.j = nmc.q(null);
-        B();
-    }
-
-    @Override
-    public void t(kz6 kz6Var) {
-        this.k.t(kz6Var);
-    }
-
-    @Override
-    public final z57 u(Integer num, z57 z57Var) {
-        Void r1 = (Void) num;
-        return z(z57Var);
-    }
-
-    @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
-    }
-
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
-    }
-
-    @Override
-    public final void x(Integer num, bi0 bi0Var, h2c h2cVar) {
-        Void r1 = (Void) num;
-        A(h2cVar);
-    }
-
-    public z57 z(z57 z57Var) {
-        return z57Var;
+    public static synchronized boolean b(Context context) {
+        synchronized (ied.class) {
+            Boolean bool = e;
+            if (bool != null) {
+                return bool.booleanValue();
+            }
+            boolean z = false;
+            if (context == null) {
+                return false;
+            }
+            if (td.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0) {
+                z = true;
+            }
+            e = Boolean.valueOf(z);
+            return z;
+        }
     }
 }

@@ -1,19 +1,13 @@
 package defpackage;
+public final class w36 {
+    public static final w36[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
+    w36 EF5;
 
-import android.os.Bundle;
-public final class w36 extends p71 {
-    public final om3 f;
-
-    public w36(Bundle bundle, om3 om3Var) {
-        super(bundle);
-        this.f = om3Var;
+    public static w36 valueOf(String str) {
+        return (w36) Enum.valueOf(w36.class, str);
     }
 
-    @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (z && !z2) {
-            this.f.removeSelfFromStack();
-        }
+    public static w36[] values() {
+        return (w36[]) a.clone();
     }
 }

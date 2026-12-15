@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class nb2 implements yb6 {
+public final class nb2 implements zb6 {
     public final Context a;
     public final ub2 b;
 
@@ -18,9 +18,9 @@ public final class nb2 implements yb6 {
     @Override
     public final void g() {
         ub2 ub2Var = this.b;
-        lz5 lz5Var = new lz5(this.a, ub2Var.m0, ub2Var.Z, ub2Var.p0, ub2Var, ub2Var.a0, true, bf2.T(ub2Var.Y));
-        ub2Var.q0 = lz5Var;
-        lz5Var.show();
+        mz5 mz5Var = new mz5(this.a, ub2Var.m0, ub2Var.Z, ub2Var.p0, ub2Var, ub2Var.a0, true, bf2.T(ub2Var.Y));
+        ub2Var.q0 = mz5Var;
+        mz5Var.show();
     }
 
     @Override

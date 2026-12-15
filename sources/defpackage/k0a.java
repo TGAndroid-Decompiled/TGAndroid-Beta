@@ -1,11 +1,11 @@
 package defpackage;
-public final class k0a extends ct6 {
+public final class k0a extends ws4 {
     @Override
-    public final rc3 M(ft6 ft6Var, hs4 hs4Var, hs4 hs4Var2, boolean z) {
-        rc3 M = super.M(ft6Var, hs4Var, hs4Var2, z);
-        if (M.d == 1) {
-            return new rc3(ft6Var.a, hs4Var, hs4Var2, 3, 0);
-        }
-        return M;
+    public final void g(is4 is4Var) {
+        hs4 a = is4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = 8192;
+        super.g(new is4(a));
     }
 }

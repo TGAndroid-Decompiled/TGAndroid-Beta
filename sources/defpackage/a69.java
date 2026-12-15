@@ -1,4 +1,4 @@
 package defpackage;
 public interface a69 {
-    Object get();
+    Object mo22get();
 }

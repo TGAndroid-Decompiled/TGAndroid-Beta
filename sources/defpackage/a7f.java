@@ -1,34 +1,17 @@
 package defpackage;
+public final class a7f implements gz7 {
+    public static final a7f a = new Object();
 
-import j$.util.Objects;
-public abstract class a7f {
-    public static boolean a(rf8 rf8Var, rf8 rf8Var2) {
-        if (rf8Var == null) {
-            if (rf8Var2 == null) {
-                return true;
-            }
-        } else if (rf8Var2 != null) {
-            String str = rf8Var.d;
-            String str2 = rf8Var2.d;
-            if (str == null && str2 == null) {
-                if (!Objects.equals(Objects.toString(rf8Var.a), Objects.toString(rf8Var2.a)) || !Objects.equals(rf8Var.c, rf8Var2.c) || !Boolean.valueOf(rf8Var.e).equals(Boolean.valueOf(rf8Var2.e)) || !Boolean.valueOf(rf8Var.f).equals(Boolean.valueOf(rf8Var2.f))) {
-                    return false;
-                }
-                return true;
-            }
-            return Objects.equals(str, str2);
-        }
-        return false;
+    static {
+        l4c.y(l4c.p(zxd.class, new uvd(1)));
     }
 
-    public static int b(rf8 rf8Var) {
-        if (rf8Var == null) {
-            return 0;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        String str = rf8Var.d;
-        if (str != null) {
-            return str.hashCode();
-        }
-        return Objects.hash(rf8Var.a, rf8Var.c, Boolean.valueOf(rf8Var.e), Boolean.valueOf(rf8Var.f));
+        throw new ClassCastException();
     }
 }

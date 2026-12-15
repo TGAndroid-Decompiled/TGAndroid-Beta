@@ -1,37 +1,12 @@
 package defpackage;
+public abstract class ytd {
+    public static final yb4 a;
+    public static final yb4[] b;
 
-import java.util.Iterator;
-public final class ytd extends pqd {
-    public final transient eud h;
-    public final transient bud n;
-
-    public ytd(eud eudVar, bud budVar) {
-        super((byte) 0);
-        this.h = eudVar;
-        this.n = budVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    static {
+        yb4 yb4Var = new yb4("auth_api_credentials_begin_sign_in", 9L);
+        yb4 yb4Var2 = new yb4("auth_api_credentials_sign_out", 2L);
+        a = yb4Var2;
+        b = new yb4[]{yb4Var, yb4Var2, new yb4("auth_api_credentials_authorize", 1L), new yb4("auth_api_credentials_revoke_access", 1L), new yb4("auth_api_credentials_save_password", 4L), new yb4("auth_api_credentials_get_sign_in_intent", 6L), new yb4("auth_api_credentials_save_account_linking_token", 3L), new yb4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

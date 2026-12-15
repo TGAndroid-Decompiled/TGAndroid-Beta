@@ -12,7 +12,7 @@ import android.widget.ListAdapter;
 import android.widget.PopupWindow;
 import java.util.ArrayList;
 import java.util.WeakHashMap;
-public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.OnDismissListener {
+public final class te1 extends v87 implements View.OnKeyListener, PopupWindow.OnDismissListener {
     public View E;
     public View F;
     public int G;
@@ -21,9 +21,9 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
     public int J;
     public int K;
     public boolean M;
-    public d97 N;
+    public e97 N;
     public ViewTreeObserver O;
-    public v87 P;
+    public w87 P;
     public boolean Q;
     public final Context b;
     public final int c;
@@ -34,7 +34,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
     public final ArrayList n = new ArrayList();
     public final uq r = new uq(this, (byte) 2);
     public final id s = new id(this, (byte) 5);
-    public final yv9 w = new yv9(this, (byte) 16);
+    public final zv9 w = new zv9(this, (byte) 16);
     public int x = 0;
     public int y = 0;
     public boolean L = false;
@@ -44,7 +44,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         this.E = view;
         this.d = i;
         this.e = z;
-        WeakHashMap weakHashMap = rrc.a;
+        WeakHashMap weakHashMap = trc.a;
         this.G = view.getLayoutDirection() != 1 ? 1 : 0;
         Resources resources = context.getResources();
         this.c = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(2131165207));
@@ -61,7 +61,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
     }
 
     @Override
-    public final boolean b(bob bobVar) {
+    public final boolean b(eob eobVar) {
         ArrayList arrayList = this.n;
         int size = arrayList.size();
         int i = 0;
@@ -69,18 +69,18 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
             Object obj = arrayList.get(i);
             i++;
             se1 se1Var = (se1) obj;
-            if (bobVar == se1Var.b) {
+            if (eobVar == se1Var.b) {
                 se1Var.a.c.requestFocus();
                 return true;
             }
         }
-        if (!bobVar.hasVisibleItems()) {
+        if (!eobVar.hasVisibleItems()) {
             return false;
         }
-        l(bobVar);
-        d97 d97Var = this.N;
-        if (d97Var != null) {
-            d97Var.I(bobVar);
+        l(eobVar);
+        e97 e97Var = this.N;
+        if (e97Var != null) {
+            e97Var.I(eobVar);
         }
         return true;
     }
@@ -91,7 +91,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
     }
 
     @Override
-    public final uu3 d() {
+    public final vu3 d() {
         ArrayList arrayList = this.n;
         if (arrayList.isEmpty()) {
             return null;
@@ -115,14 +115,14 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
     }
 
     @Override
-    public final void e(k87 k87Var, boolean z) {
+    public final void e(l87 l87Var, boolean z) {
         int i;
         ArrayList arrayList = this.n;
         int size = arrayList.size();
         int i2 = 0;
         while (true) {
             if (i2 < size) {
-                if (k87Var == ((se1) arrayList.get(i2)).b) {
+                if (l87Var == ((se1) arrayList.get(i2)).b) {
                     break;
                 }
                 i2++;
@@ -137,21 +137,21 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
                 ((se1) arrayList.get(i3)).b.c(false);
             }
             se1 se1Var = (se1) arrayList.remove(i2);
-            k87 k87Var2 = se1Var.b;
-            c97 c97Var = se1Var.a;
-            nq nqVar = c97Var.P;
-            k87Var2.r(this);
+            l87 l87Var2 = se1Var.b;
+            d97 d97Var = se1Var.a;
+            nq nqVar = d97Var.P;
+            l87Var2.r(this);
             if (this.Q) {
-                y87.b(nqVar, null);
+                z87.b(nqVar, null);
                 nqVar.setAnimationStyle(0);
             }
-            c97Var.dismiss();
+            d97Var.dismiss();
             int size2 = arrayList.size();
             if (size2 > 0) {
                 this.G = ((se1) arrayList.get(size2 - 1)).c;
             } else {
                 View view = this.E;
-                WeakHashMap weakHashMap = rrc.a;
+                WeakHashMap weakHashMap = trc.a;
                 if (view.getLayoutDirection() == 1) {
                     i = 0;
                 } else {
@@ -161,9 +161,9 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
             }
             if (size2 == 0) {
                 dismiss();
-                d97 d97Var = this.N;
-                if (d97Var != null) {
-                    d97Var.e(k87Var, true);
+                e97 e97Var = this.N;
+                if (e97Var != null) {
+                    e97Var.e(l87Var, true);
                 }
                 ViewTreeObserver viewTreeObserver = this.O;
                 if (viewTreeObserver != null) {
@@ -190,7 +190,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                u((k87) obj);
+                u((l87) obj);
             }
             arrayList.clear();
             View view = this.E;
@@ -210,8 +210,8 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
     }
 
     @Override
-    public final void h(d97 d97Var) {
-        this.N = d97Var;
+    public final void h(e97 e97Var) {
+        this.N = e97Var;
     }
 
     @Override
@@ -226,17 +226,17 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
             if (adapter instanceof HeaderViewListAdapter) {
                 adapter = ((HeaderViewListAdapter) adapter).getWrappedAdapter();
             }
-            ((h87) adapter).notifyDataSetChanged();
+            ((i87) adapter).notifyDataSetChanged();
         }
     }
 
     @Override
-    public final void l(k87 k87Var) {
-        k87Var.b(this, this.b);
+    public final void l(l87 l87Var) {
+        l87Var.b(this, this.b);
         if (a()) {
-            u(k87Var);
+            u(l87Var);
         } else {
-            this.h.add(k87Var);
+            this.h.add(l87Var);
         }
     }
 
@@ -245,7 +245,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         if (this.E != view) {
             this.E = view;
             int i = this.x;
-            WeakHashMap weakHashMap = rrc.a;
+            WeakHashMap weakHashMap = trc.a;
             this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
         }
     }
@@ -292,7 +292,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         if (this.x != i) {
             this.x = i;
             View view = this.E;
-            WeakHashMap weakHashMap = rrc.a;
+            WeakHashMap weakHashMap = trc.a;
             this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
         }
     }
@@ -305,7 +305,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
 
     @Override
     public final void r(PopupWindow.OnDismissListener onDismissListener) {
-        this.P = (v87) onDismissListener;
+        this.P = (w87) onDismissListener;
     }
 
     @Override
@@ -319,7 +319,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         this.K = i;
     }
 
-    public final void u(defpackage.k87 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.te1.u(k87):void");
+    public final void u(defpackage.l87 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.te1.u(l87):void");
     }
 }

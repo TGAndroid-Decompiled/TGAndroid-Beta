@@ -1,31 +1,68 @@
 package defpackage;
-public final class j94 implements re6, s57 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public j94(int i, wo8 wo8Var, wo8 wo8Var2) {
-        this.a = i;
-        this.b = wo8Var;
-        this.c = wo8Var2;
+import android.os.Bundle;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+public final class j94 implements se6, ez4, ew2, NativeLifecycleLock.NativePointerCallable, qw4 {
+    public final byte a;
+    public final boolean b;
+
+    public j94(byte b, boolean z) {
+        this.a = b;
+        this.b = z;
     }
 
     @Override
-    public final void a(a37 a37Var, int i) {
-        ((w57) this.b).S(a37Var, i, this.a, (t57) this.c);
+    public final e41 a(m41 m41Var) {
+        return m41Var.k(this.b);
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        byte b = this.a;
+        boolean z = this.b;
+        jp8 jp8Var = (jp8) obj;
+        switch (b) {
+            case 3:
+                jp8Var.V(z);
+                return;
+            case 4:
+                jp8Var.o0(z);
+                return;
+            default:
+                jp8Var.v(z);
+                return;
+        }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$setEnabled$3;
+        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
+        return lambda$setEnabled$3;
     }
 
     @Override
     public final void invoke(Object obj) {
-        vo8 vo8Var = (vo8) obj;
         byte b = this.a;
-        vo8Var.h(b);
-        vo8Var.A(b, (wo8) this.b, (wo8) this.c);
+        boolean z = this.b;
+        wo8 wo8Var = (wo8) obj;
+        switch (b) {
+            case 0:
+                wo8Var.v(z);
+                return;
+            default:
+                wo8Var.j(z);
+                return;
+        }
     }
 
-    public j94(w57 w57Var, int i, t57 t57Var) {
-        this.b = w57Var;
-        this.a = i;
-        this.c = t57Var;
+    @Override
+    public final Object n(Object obj) {
+        Void r1 = (Void) obj;
+        Bundle j = zu2.j("afterSignup", this.b);
+        zp6 zp6Var = new zp6();
+        zp6Var.u0(j);
+        return zp6Var;
     }
 }

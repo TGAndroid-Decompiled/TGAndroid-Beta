@@ -1,42 +1,17 @@
 package defpackage;
+public final class ine implements gz7 {
+    public static final ine a = new Object();
 
-import java.util.Iterator;
-public final class ine extends hke {
-    public final transient Object s;
-
-    public ine(Object obj) {
-        super((byte) 5);
-        this.s = obj;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new mke(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return io4.x("[", this.s.toString(), "]");
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

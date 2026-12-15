@@ -1,28 +1,39 @@
 package defpackage;
 
-import android.view.View;
-public final class is7 implements gf9, vz7 {
-    public final mt7 a;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class is7 extends gw5 {
+    public static final Pattern e = Pattern.compile(" *$");
 
-    public is7(mt7 mt7Var) {
-        this.a = mt7Var;
+    @Override
+    public final sp6 b() {
+        int i;
+        this.d++;
+        sp6 sp6Var = (sp6) this.b.d;
+        if (sp6Var instanceof wub) {
+            wub wubVar = (wub) sp6Var;
+            if (wubVar.g.endsWith(" ")) {
+                String str = wubVar.g;
+                Matcher matcher = e.matcher(str);
+                if (matcher.find()) {
+                    i = matcher.end() - matcher.start();
+                } else {
+                    i = 0;
+                }
+                if (i > 0) {
+                    wubVar.g = zu2.l(i, 0, str);
+                }
+                if (i >= 2) {
+                    return new q54((byte) 1);
+                }
+                return new q54((byte) 2);
+            }
+        }
+        return new q54((byte) 2);
     }
 
     @Override
-    public final void e() {
-        this.a.f2();
-    }
-
-    @Override
-    public final ndd r1(View view, ndd nddVar) {
-        uw5 I0 = bm.I0(nddVar, false);
-        int i = I0.d;
-        mt7 mt7Var = this.a;
-        mt7Var.H = i;
-        mt7Var.Q = nddVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        mt7Var.a2(false);
-        view.post(new ls7(mt7Var, (byte) 2));
-        return ndd.b;
+    public final char c() {
+        return '\n';
     }
 }

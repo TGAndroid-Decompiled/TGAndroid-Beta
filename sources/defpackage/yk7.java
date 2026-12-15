@@ -1,43 +1,19 @@
 package defpackage;
 public final class yk7 implements Runnable {
     public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Object f;
+    public final am7 b;
+    public final long c;
+    public final boolean d;
 
-    public yk7(Object obj, int i, int i2, int i3, int i4, byte b) {
+    public yk7(am7 am7Var, long j, boolean z, byte b) {
         this.a = b;
-        this.f = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+        this.b = am7Var;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                ((zl7) obj).F1(i4, i3, i2, i);
-                return;
-            default:
-                fxb fxbVar = (fxb) obj;
-                fxbVar.J = null;
-                fxbVar.h = i4;
-                fxbVar.n = i3;
-                fxbVar.e = i2;
-                fxbVar.f = i;
-                fxbVar.g();
-                fxbVar.requestLayout();
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yk7.run():void");
     }
 }

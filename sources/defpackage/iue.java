@@ -1,17 +1,41 @@
 package defpackage;
-public final class iue implements fz7 {
-    public static final iue a = new Object();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+public abstract class iue {
+    public static final void a(jc1 jc1Var, qz2 qz2Var, boolean z) {
+        Object g;
+        fjc fjcVar;
+        Object r = jc1Var.r();
+        Throwable f = jc1Var.f(r);
+        if (f != null) {
+            g = new bn9(f);
+        } else {
+            g = jc1Var.g(r);
         }
-        throw new ClassCastException();
+        if (z) {
+            qz2Var.getClass();
+            yr3 yr3Var = (yr3) qz2Var;
+            rz2 rz2Var = yr3Var.e;
+            Object obj = yr3Var.h;
+            d03 context = rz2Var.getContext();
+            Object c = gtd.c(context, obj);
+            if (c != gtd.a) {
+                fjcVar = fpe.c(rz2Var, context, c);
+            } else {
+                fjcVar = null;
+            }
+            try {
+                rz2Var.resumeWith(g);
+                if (fjcVar != null && !fjcVar.S()) {
+                    return;
+                }
+                gtd.a(context, c);
+                return;
+            } catch (Throwable th) {
+                if (fjcVar == null || fjcVar.S()) {
+                    gtd.a(context, c);
+                }
+                throw th;
+            }
+        }
+        qz2Var.resumeWith(g);
     }
 }

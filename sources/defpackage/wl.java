@@ -5,12 +5,12 @@ import android.text.style.CharacterStyle;
 public final class wl extends CharacterStyle {
     public final boolean a;
     public final int b;
-    public final yxb c;
+    public final ayb c;
 
-    public wl(boolean z, int i, yxb yxbVar) {
+    public wl(boolean z, int i, ayb aybVar) {
         this.a = z;
         this.b = i;
-        this.c = yxbVar;
+        this.c = aybVar;
     }
 
     @Override
@@ -19,6 +19,6 @@ public final class wl extends CharacterStyle {
         if (this.a) {
             textPaint.setTypeface(bm.o());
         }
-        textPaint.setColor(cyb.u0(this.b, this.c));
+        textPaint.setColor(eyb.u0(this.b, this.c));
     }
 }

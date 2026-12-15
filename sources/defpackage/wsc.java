@@ -1,45 +1,30 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class wsc implements sf9, tf9 {
-    public final ctc a;
+public final class wsc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final View b;
+    public final float c;
+    public final ftc d;
 
-    public wsc(ctc ctcVar) {
-        this.a = ctcVar;
+    public wsc(ftc ftcVar, View view, float f) {
+        this.d = ftcVar;
+        this.b = view;
+        this.c = f;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        rmc rmcVar = this.a.b;
-        if (rmcVar == null) {
-            return false;
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            this.d.F(this.b, this.c);
         }
-        return ((Boolean) rmcVar.f(Integer.valueOf(((atc) view).a.a), view)).booleanValue();
-    }
-
-    @Override
-    public final void g(float f, float f2, int i, View view) {
-        ctc ctcVar = this.a;
-        btc btcVar = ctcVar.E;
-        if (btcVar == null || btcVar.b()) {
-            atc atcVar = (atc) view;
-            if (i == ctcVar.G && ctcVar.E != null) {
-                return;
-            }
-            rmc rmcVar = ctcVar.m0;
-            if (rmcVar != null && ((Boolean) rmcVar.f(Integer.valueOf(atcVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                return;
-            }
-            ctcVar.f(atcVar.a.a, i);
-        }
-    }
-
-    @Override
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override
-    public final void l(View view, float f, float f2) {
     }
 }

@@ -1,37 +1,44 @@
 package defpackage;
-public final class ex4 implements Runnable {
-    public final byte a;
-    public final fx4 b;
 
-    public ex4(fx4 fx4Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ex4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final hx4 b;
+
+    public ex4(hx4 hx4Var, byte b) {
         this.a = b;
-        this.b = fx4Var;
+        this.b = hx4Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        fx4 fx4Var = this.b;
+        hx4 hx4Var = this.b;
         switch (b) {
             case 0:
-                if (fx4Var.d.K == fx4Var) {
-                    fx4Var.d.a0 = false;
-                    fx4Var.d.b0 = null;
-                    fx4Var.d.h();
-                    return;
-                }
+                super.onAnimationEnd(animator);
+                hx4Var.b.d = 0.0f;
+                hx4Var.e0 = null;
+                hx4Var.j(hx4Var.M);
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                hx4Var.b.d = 0.0f;
+                hx4Var.e0 = null;
+                hx4Var.j(hx4Var.M);
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                hx4Var.b.d = 0.0f;
+                hx4Var.e0 = null;
+                hx4Var.j(hx4Var.M);
                 return;
             default:
-                if (fx4Var.d.K == fx4Var && !fx4Var.b) {
-                    fx4Var.d.a0 = true;
-                    Runnable runnable = fx4Var.d.b0;
-                    fx4Var.d.b0 = null;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
+                super.onAnimationEnd(animator);
+                hx4Var.b.d = 0.0f;
+                hx4Var.e0 = null;
+                hx4Var.j(hx4Var.M);
                 return;
         }
     }

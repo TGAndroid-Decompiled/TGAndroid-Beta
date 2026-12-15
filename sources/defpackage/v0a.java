@@ -1,29 +1,20 @@
 package defpackage;
+public final class v0a extends rz2 {
+    public aia a;
+    public kq7 b;
+    public Object c;
+    public final aia d;
+    public int e;
 
-import java.nio.ByteBuffer;
-public final class v0a extends bh0 {
-    public int d;
+    public v0a(aia aiaVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = aiaVar;
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = g1f.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && v0a.class == obj.getClass() && this.d == ((v0a) obj).d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.a0(this);
     }
 }

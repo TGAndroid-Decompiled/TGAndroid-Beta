@@ -1,26 +1,17 @@
 package defpackage;
-public final class rvd extends hsd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class rvd implements gz7 {
+    public static final rvd a = new Object();
 
-    public rvd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        mlf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

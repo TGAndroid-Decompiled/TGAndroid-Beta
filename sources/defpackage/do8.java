@@ -2,11 +2,12 @@ package defpackage;
 
 import android.media.MediaRouter;
 public final class do8 {
-    public final m27 a;
-    public final MediaRouter.UserRouteInfo b;
+    public final MediaRouter.RouteInfo a;
+    public final String b;
+    public j17 c;
 
-    public do8(m27 m27Var, MediaRouter.UserRouteInfo userRouteInfo) {
-        this.a = m27Var;
-        this.b = userRouteInfo;
+    public do8(MediaRouter.RouteInfo routeInfo, String str) {
+        this.a = routeInfo;
+        this.b = str;
     }
 }

@@ -1,3 +1,7 @@
 package defpackage;
-public interface jx5 {
+
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+public abstract class jx5 extends FrameLayout {
+    public abstract void setImageReceiver(ImageReceiver imageReceiver);
 }

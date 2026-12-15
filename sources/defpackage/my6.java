@@ -1,6 +1,5 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface my6 {
-    void i(String str, ArrayList arrayList);
+public final class my6 {
+    public String a;
+    public String b;
 }

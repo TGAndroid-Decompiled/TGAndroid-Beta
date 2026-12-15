@@ -1,34 +1,22 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-public final class ct7 extends View implements q06 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final mt7 d;
+import android.view.MotionEvent;
+public final class ct7 extends wd4 {
+    public final int F;
+    public final ko0 G;
 
-    public ct7(mt7 mt7Var, Context context) {
-        super(context);
-        this.d = mt7Var;
-        this.a = new Paint();
+    public ct7(ko0 ko0Var, Context context, it7 it7Var, ayb aybVar, ki7 ki7Var, int i) {
+        super(context, it7Var, aybVar, ki7Var);
+        this.G = ko0Var;
+        this.F = i;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(cyb.X5);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, o40.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{hp2.o(themedColor, (alpha * 232) / 285), hp2.o(themedColor, (alpha * 176) / 285), hp2.o(themedColor, (alpha * 96) / 285), hp2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!((nt7) this.G.c).X0(this.F) && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        return false;
     }
 }

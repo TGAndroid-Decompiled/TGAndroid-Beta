@@ -1,198 +1,64 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import java.util.ArrayList;
+import android.view.animation.LinearInterpolator;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
-public final class n38 extends View {
-    public final int a;
-    public final RectF b;
-    public final io c;
-    public final l38 d;
-    public final ArrayList e;
-    public final int[] f;
-    public final ArrayList h;
-    public float n;
-    public ValueAnimator r;
-    public boolean s;
+import org.telegram.tgnet.TLObject;
+public final class n38 {
+    public final long a;
+    public final float b;
+    public final float c;
+    public final eb9 d;
+    public final Paint e;
+    public final ImageReceiver f;
+    public final vub g;
+    public boolean h;
+    public final gn i;
+    public final gn j;
 
-    public n38(Context context, int i) {
-        super(context);
-        this.b = new RectF();
-        f73 f73Var = f73.f;
-        io ioVar = new io(false, false, false);
-        this.c = ioVar;
-        this.e = new ArrayList();
-        this.f = new int[]{2131624217, 2131624218, 2131624219, 2131624220, 2131624221};
-        this.h = new ArrayList();
-        this.s = true;
-        this.a = i;
-        ioVar.setCallback(this);
-        ioVar.r(false, true);
-        ioVar.w(bm.M(40.0f));
-        ioVar.x(bm.q1("fonts/num.otf"));
-        ioVar.s(bm.M(12.0f), bm.M(3.5f), 0);
-        ioVar.N = bm.q.x;
-        ioVar.u(-1);
-        ioVar.b = 17;
-        this.d = new l38(this, (byte) 0);
-    }
-
-    public final void a(float f, l38 l38Var) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            this.r = null;
-            valueAnimator.cancel();
+    public n38(o38 o38Var, View view, int i, long j, int i2, boolean z) {
+        Paint paint = new Paint(1);
+        this.e = paint;
+        this.a = j;
+        qed qedVar = Utilities.c;
+        this.b = Utilities.l(qedVar.nextFloat());
+        this.c = Utilities.l(qedVar.nextFloat());
+        if (z) {
+            int[] iArr = o38Var.f;
+            eb9 eb9Var = new eb9(iArr[qedVar.nextInt(iArr.length)], bm.M(70.0f), bm.M(70.0f));
+            this.d = eb9Var;
+            eb9Var.N(view);
+            eb9Var.F(true);
+            eb9Var.G(0);
+            eb9Var.start();
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, f);
-        this.r = ofFloat;
-        ofFloat.addUpdateListener(new sf6(this, (byte) 8));
-        this.r.addListener(new lo4(this, f, l38Var, (byte) 2));
-        this.r.setInterpolator(f73.h);
-        this.r.setDuration(320L);
-        this.r.start();
-    }
-
-    public final void b() {
-        this.s = true;
-        bm.r(this.d);
-        this.c.t("", true, true);
-        invalidate();
-        a(0.0f, new l38(this, (byte) 1));
-    }
-
-    public final void c(o38 o38Var) {
-        this.b.set(o38Var.getX() - getX(), o38Var.getY() - getY(), (o38Var.getX() - getX()) + o38Var.getWidth(), (o38Var.getY() - getY()) + o38Var.getHeight());
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        RectF rectF;
-        int i;
-        n38 n38Var = this;
-        Canvas canvas2 = canvas;
-        float f3 = 1.0f;
-        float U1 = bm.U1(1.0f, 1.8f, n38Var.n);
-        float f4 = 90.0f;
-        int M = (int) (bm.M(90.0f) * U1);
-        boolean z = false;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = n38Var.e;
-            int size = arrayList.size();
-            f = 255.0f;
-            f2 = 2.0f;
-            rectF = n38Var.b;
-            if (i2 >= size) {
-                break;
-            }
-            db9 db9Var = (db9) arrayList.get(i2);
-            if (db9Var.b0 >= db9Var.e[0]) {
-                arrayList.remove(i2);
-                i2--;
-            } else {
-                float f5 = M / 2.0f;
-                db9Var.setBounds((int) (((bm.M(15.0f) * U1) + rectF.left) - f5), (int) (rectF.centerY() - f5), (int) zu2.f(bm.M(15.0f), U1, rectF.left, f5), (int) (rectF.centerY() + f5));
-                db9Var.setAlpha((int) (n38Var.n * 255.0f));
-                db9Var.draw(canvas2);
-            }
-            i2++;
+        TLObject b2 = mj7.s1(i).b2(j);
+        ad0 ad0Var = new ad0((ayb) null);
+        ad0Var.k(b2);
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.f = imageReceiver;
+        imageReceiver.i0(bm.M(2.0f), bm.M(2.0f), bm.M(14.0f), bm.M(14.0f));
+        imageReceiver.q0(bm.M(7.0f));
+        imageReceiver.U(b2, ad0Var, null);
+        view.addOnAttachStateChangeListener(new id(this, (byte) 12));
+        if (view.isAttachedToWindow()) {
+            imageReceiver.I();
         }
-        canvas2.save();
-        canvas2.translate(rectF.centerX(), rectF.top - bm.M(1.0f));
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList2 = n38Var.h;
-            if (i3 < arrayList2.size()) {
-                m38 m38Var = (m38) arrayList2.get(i3);
-                float f6 = m38Var.c;
-                float f7 = m38Var.b;
-                ImageReceiver imageReceiver = m38Var.f;
-                float e = m38Var.i.e(z, f3);
-                float d = m38Var.j.d(m38Var.h);
-                float f8 = f4;
-                float M2 = bm.M(23.0f) + m38Var.g.c;
-                float M3 = bm.M(18.0f);
-                float f9 = f;
-                float f10 = f2;
-                float f11 = f3;
-                float U12 = bm.U1(0.0f, bm.U1(f3, 0.0f, d), Utilities.l(Math.min(bm.A1(e, f3, 0.85f), bm.A1(e, 0.0f, 0.12f))));
-                Paint paint = m38Var.e;
-                int i4 = (int) (U12 * f9);
-                paint.setAlpha(i4);
-                db9 db9Var2 = m38Var.d;
-                if (db9Var2 != null) {
-                    db9Var2.setAlpha(i4);
-                }
-                imageReceiver.setAlpha(U12);
-                canvas2.save();
-                double d2 = e;
-                float sin = (float) Math.sin(Math.pow(d2, 0.44999998807907104d) * 3.141592653589793d * 3.0d);
-                float f12 = (f7 * f10) - f11;
-                canvas2.translate(bm.M(4.0f) * f12, 0.0f);
-                float f13 = 1.5f * ((f6 * f10) - f11);
-                canvas2.rotate(f13);
-                int i5 = i3;
-                canvas2.translate(0.0f, ((float) Math.pow(d2, 0.800000011920929d)) * (-bm.M(200.0f)));
-                canvas2.translate(bm.M(5.0f) * sin * ((float) Math.pow(d2, 0.5d)), 0.0f);
-                canvas2.rotate(((float) (Math.sin((Math.pow(d2, 0.44999998807907104d) - 0.15000000596046448d) * 3.141592653589793d * 3.0d) * Utilities.l((float) Math.pow(d2, 0.20000000298023224d)))) * (-6.0f));
-                float U13 = bm.U1(0.4f, f11, U12);
-                canvas2.scale(U13, U13);
-                canvas2.translate((-M2) / f10, (-M3) / f10);
-                float f14 = M3 / f10;
-                canvas2.drawRoundRect(0.0f, 0.0f, M2, M3, f14, f14, paint);
-                imageReceiver.h(canvas2, null);
-                Canvas canvas3 = canvas2;
-                m38Var.g.c(bm.M(18.0f), f14, U12, -1, canvas3);
-                canvas2 = canvas3;
-                canvas2.restore();
-                if (db9Var2 != null) {
-                    canvas2.save();
-                    canvas2.translate(bm.M(4.0f) * f12, 0.0f);
-                    canvas2.rotate(f13);
-                    canvas2.translate(0.0f, (-bm.M(200.0f)) * ((float) Math.pow(d2, 0.800000011920929d)));
-                    canvas2.translate(sin * bm.M(5.0f) * ((float) Math.pow(d2, 0.5d)), 0.0f);
-                    int M4 = bm.M(f8);
-                    int i6 = (-M4) / 2;
-                    int i7 = M4 / 2;
-                    db9Var2.setBounds(i6, bm.M(8.0f) + i6, i7, bm.M(8.0f) + i7);
-                    db9Var2.draw(canvas2);
-                    canvas2.restore();
-                }
-                if (e < 1.0f && d < 1.0f) {
-                    i = i5;
-                } else {
-                    ((m38) arrayList2.get(i5)).f.K();
-                    arrayList2.remove(i5);
-                    i = i5 - 1;
-                }
-                i3 = i + 1;
-                n38Var = this;
-                f4 = f8;
-                f = f9;
-                f2 = f10;
-                f3 = 1.0f;
-                z = false;
-            } else {
-                canvas2.restore();
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.c && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+        paint.setColor(-1135603);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
+        ip2 ip2Var = new ip2(2131232782, 0);
+        ip2Var.H = 0.875f;
+        spannableStringBuilder.setSpan(ip2Var, 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append((CharSequence) " ");
+        spannableStringBuilder.append((CharSequence) ii6.E(i2, ','));
+        this.g = new vub(spannableStringBuilder, 10.0f, bm.q1("fonts/num.otf"));
+        gn gnVar = new gn(2000L, view, new LinearInterpolator());
+        this.i = gnVar;
+        gnVar.e(true, 0.0f);
+        gnVar.e(false, 1.0f);
+        this.j = new gn(view, 350L, 240L, f73.h);
     }
 }

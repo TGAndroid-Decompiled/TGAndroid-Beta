@@ -1,39 +1,20 @@
 package defpackage;
+public enum r74 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final r74[] e;
+    public final byte a;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
-public class r74 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
-
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    static {
+        r74 r74Var;
+        r74 r74Var2 = L;
+        e = new r74[]{M, r74Var2, H, r74Var};
     }
 
-    @Override
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog == null) {
-            setShowsDialog(false);
-            AlertDialog alertDialog2 = this.c;
-            if (alertDialog2 == null) {
-                Activity activity = getActivity();
-                j7f.h(activity);
-                AlertDialog create = new AlertDialog.Builder(activity).create();
-                this.c = create;
-                return create;
-            }
-            return alertDialog2;
-        }
-        return alertDialog;
+    r74(int i) {
+        this.a = i;
     }
 }

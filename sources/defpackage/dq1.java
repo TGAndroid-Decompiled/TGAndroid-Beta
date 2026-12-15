@@ -5,7 +5,7 @@ import android.net.Uri;
 import android.view.View;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class dq1 implements vm8, vz7, vd, yb2 {
+public final class dq1 implements wm8, wz7, vd, yb2 {
     public final byte a;
     public final gw1 b;
 
@@ -47,20 +47,20 @@ public final class dq1 implements vm8, vz7, vd, yb2 {
                     gw1Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             default:
-                gw1Var.presentFragment(new thc(6, null));
+                gw1Var.presentFragment(new vhc(6, null));
                 return;
         }
     }
 
     @Override
-    public final ndd r1(View view, ndd nddVar) {
+    public final pdd r1(View view, pdd pddVar) {
         gw1 gw1Var = this.b;
-        ndd P6 = gw1Var.P6(nddVar);
-        uw5 I0 = bm.I0(P6, false);
+        pdd P6 = gw1Var.P6(pddVar);
+        vw5 I0 = bm.I0(P6, false);
         int i = I0.a;
         int i2 = I0.c;
         if (gw1Var.Ob != i || gw1Var.Pb != i2) {
@@ -83,8 +83,8 @@ public final class dq1 implements vm8, vz7, vd, yb2 {
         }
         rs1 rs1Var = gw1Var.F1;
         if (rs1Var != null) {
-            rrc.b(rs1Var, P6);
+            trc.b(rs1Var, P6);
         }
-        return ndd.b;
+        return pdd.b;
     }
 }

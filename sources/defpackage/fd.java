@@ -40,7 +40,7 @@ public final class fd implements Runnable {
                     deVar.dismiss();
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 4:
@@ -55,14 +55,14 @@ public final class fd implements Runnable {
                     deVar.dismiss();
                     return;
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                     return;
                 }
             default:
                 deVar.dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    e41 Q = m41.b0(S).Q(2131624012, 36, hi6.M0(2131748270, null));
+                    e41 Q = m41.b0(S).Q(2131624012, 36, ii6.M0(2131748270, null));
                     Q.u = true;
                     Q.j();
                     return;

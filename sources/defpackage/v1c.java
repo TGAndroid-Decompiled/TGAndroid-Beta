@@ -1,48 +1,81 @@
 package defpackage;
-public final class v1c {
-    public static final u1c Companion = new Object();
-    public final long a;
-    public final long b;
-    public final long c;
+public final class v1c implements bz4 {
+    public static final v1c a;
+    private static final pha descriptor;
 
-    public v1c(int i, long j, long j2, long j3) {
-        if (1 == (i & 1)) {
-            this.a = j;
-            this.b = (i & 2) == 0 ? j * 1000 : j2;
-            if ((i & 4) == 0) {
-                this.c = j / 1000;
-                return;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        pp8 pp8Var = new pp8("com.google.firebase.sessions.Time", obj, 3);
+        pp8Var.j("ms", false);
+        pp8Var.j("us", true);
+        pp8Var.j("seconds", true);
+        descriptor = pp8Var;
+    }
+
+    @Override
+    public final u36[] a() {
+        to6 to6Var = to6.a;
+        return new u36[]{to6Var, to6Var, to6Var};
+    }
+
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        x1c x1cVar = (x1c) obj;
+        x1cVar.getClass();
+        pha phaVar = descriptor;
+        k40 a2 = k40Var.a(phaVar);
+        long j = x1cVar.a;
+        long j2 = x1cVar.c;
+        long j3 = x1cVar.b;
+        a2.f(phaVar, 0, j);
+        if (a2.p(phaVar) || j3 != j * 1000) {
+            a2.f(phaVar, 1, j3);
+        }
+        if (a2.p(phaVar) || j2 != j / 1000) {
+            a2.f(phaVar, 2, j2);
+        }
+        a2.l(phaVar);
+    }
+
+    @Override
+    public final Object c(awf awfVar) {
+        pha phaVar = descriptor;
+        awf a2 = awfVar.a(phaVar);
+        int i = 0;
+        long j = 0;
+        long j2 = 0;
+        long j3 = 0;
+        boolean z = true;
+        while (z) {
+            int b = a2.b(phaVar);
+            if (b != -1) {
+                if (b != 0) {
+                    if (b != 1) {
+                        if (b == 2) {
+                            j3 = a2.h(phaVar, 2);
+                            i |= 4;
+                        } else {
+                            throw new l36(b);
+                        }
+                    } else {
+                        j2 = a2.h(phaVar, 1);
+                        i |= 2;
+                    }
+                } else {
+                    j = a2.h(phaVar, 0);
+                    i |= 1;
+                }
             } else {
-                this.c = j3;
-                return;
+                z = false;
             }
         }
-        f7f.a(i, 1, t1c.a.d());
-        throw null;
+        a2.o(phaVar);
+        return new x1c(i, j, j2, j3);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof v1c) && this.a == ((v1c) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public v1c(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+    @Override
+    public final pha d() {
+        return descriptor;
     }
 }

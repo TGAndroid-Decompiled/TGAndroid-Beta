@@ -7,16 +7,16 @@ public final class a10 {
     public static final a10 d;
     public final int a;
     public final int b;
-    public final kv5 c;
+    public final lv5 c;
 
     static {
         a10 a10Var;
         if (Build.VERSION.SDK_INT >= 33) {
-            ?? qu5Var = new qu5(4);
+            ?? ru5Var = new ru5(4);
             for (int i = 1; i <= 10; i++) {
-                qu5Var.c(Integer.valueOf(nmc.t(i)));
+                ru5Var.c(Integer.valueOf(pmc.t(i)));
             }
-            a10Var = new a10(2, qu5Var.g());
+            a10Var = new a10(2, ru5Var.g());
         } else {
             a10Var = new a10(2, 10);
         }
@@ -25,9 +25,9 @@ public final class a10 {
 
     public a10(int i, Set set) {
         this.a = i;
-        kv5 q = kv5.q(set);
+        lv5 q = lv5.q(set);
         this.c = q;
-        bkc n = q.n();
+        dkc n = q.n();
         int i2 = 0;
         while (n.hasNext()) {
             i2 = Math.max(i2, Integer.bitCount(((Integer) n.next()).intValue()));
@@ -52,11 +52,11 @@ public final class a10 {
     public final int hashCode() {
         int hashCode;
         int i = ((this.a * 31) + this.b) * 31;
-        kv5 kv5Var = this.c;
-        if (kv5Var == null) {
+        lv5 lv5Var = this.c;
+        if (lv5Var == null) {
             hashCode = 0;
         } else {
-            hashCode = kv5Var.hashCode();
+            hashCode = lv5Var.hashCode();
         }
         return i + hashCode;
     }

@@ -1,89 +1,53 @@
 package defpackage;
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
-public final class irf extends jkf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class irf extends lkf {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 6));
-            }
-            try {
-                c = unsafe.objectFieldOffset(lrf.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(lrf.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(lrf.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(jrf.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(jrf.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                prb.c(e2);
-            } catch (RuntimeException e3) {
-                throw e3;
-            }
-        } catch (PrivilegedActionException e4) {
-            nfc.h("Could not initialize intrinsics", e4.getCause());
-        }
+    public irf(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
     @Override
-    public final frf a(lrf lrfVar) {
-        frf frfVar;
-        frf frfVar2 = frf.d;
-        do {
-            frfVar = lrfVar.b;
-            if (frfVar2 == frfVar) {
-                break;
-            }
-        } while (!e(lrfVar, frfVar, frfVar2));
-        return frfVar;
+    public final hrf a(nrf nrfVar) {
+        return (hrf) this.d.getAndSet(nrfVar, hrf.d);
     }
 
     @Override
-    public final jrf b(lrf lrfVar) {
-        jrf jrfVar;
-        jrf jrfVar2 = jrf.c;
-        do {
-            jrfVar = lrfVar.c;
-            if (jrfVar2 == jrfVar) {
-                break;
-            }
-        } while (!g(lrfVar, jrfVar, jrfVar2));
-        return jrfVar;
+    public final lrf b(nrf nrfVar) {
+        return (lrf) this.c.getAndSet(nrfVar, lrf.c);
     }
 
     @Override
-    public final void c(jrf jrfVar, jrf jrfVar2) {
-        a.putObject(jrfVar, f, jrfVar2);
+    public final void c(lrf lrfVar, lrf lrfVar2) {
+        this.b.lazySet(lrfVar, lrfVar2);
     }
 
     @Override
-    public final void d(jrf jrfVar, Thread thread) {
-        a.putObject(jrfVar, e, thread);
+    public final void d(lrf lrfVar, Thread thread) {
+        this.a.lazySet(lrfVar, thread);
     }
 
     @Override
-    public final boolean e(lrf lrfVar, frf frfVar, frf frfVar2) {
-        return klf.a(a, lrfVar, b, frfVar, frfVar2);
+    public final boolean e(nrf nrfVar, hrf hrfVar, hrf hrfVar2) {
+        return dlf.b(this.d, nrfVar, hrfVar, hrfVar2);
     }
 
     @Override
-    public final boolean f(lrf lrfVar, Object obj, Object obj2) {
-        return klf.a(a, lrfVar, d, obj, obj2);
+    public final boolean f(nrf nrfVar, Object obj, Object obj2) {
+        return dlf.b(this.e, nrfVar, obj, obj2);
     }
 
     @Override
-    public final boolean g(lrf lrfVar, jrf jrfVar, jrf jrfVar2) {
-        return klf.a(a, lrfVar, c, jrfVar, jrfVar2);
+    public final boolean g(nrf nrfVar, lrf lrfVar, lrf lrfVar2) {
+        return dlf.b(this.c, nrfVar, lrfVar, lrfVar2);
     }
 }

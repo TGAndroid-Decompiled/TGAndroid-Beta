@@ -1,35 +1,26 @@
 package defpackage;
 
-import java.util.Map;
-public final class ki9 extends kv5 {
-    public final transient cv5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class ki9 extends zu5 {
+    public final li9 c;
 
-    public ki9(cv5 cv5Var, Object[] objArr, int i, int i2) {
-        this.d = cv5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public ki9(li9 li9Var) {
+        this.c = li9Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+    public final Object get(int i) {
+        li9 li9Var = this.c;
+        m7f.j(i, li9Var.h);
+        Object[] objArr = li9Var.e;
+        int i2 = i << 1;
+        boolean z = li9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
@@ -38,17 +29,7 @@ public final class ki9 extends kv5 {
     }
 
     @Override
-    public final bkc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override
-    public final yu5 r() {
-        return new ji9(this);
-    }
-
-    @Override
     public final int size() {
-        return this.h;
+        return this.c.h;
     }
 }

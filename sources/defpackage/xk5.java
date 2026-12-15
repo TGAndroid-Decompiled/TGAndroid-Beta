@@ -1,26 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xk5 extends c4 {
-    public static final Parcelable.Creator<xk5> CREATOR = new zvd((byte) 3);
-    public final String a;
-    public final byte[] b;
-    public final int c;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class xk5 implements Executor {
+    public final byte a;
+    public final Object b;
 
-    public xk5(int i, String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
+    public xk5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new bi9(looper, (byte) 4);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 2, this.a);
-        m9f.c(parcel, 3, this.b);
-        m9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        m9f.s(parcel, r);
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((bi9) obj).post(runnable);
+                return;
+            case 1:
+                ((ExecutorService) obj).execute(new n1a(runnable, (byte) 0));
+                return;
+            default:
+                ((bi9) obj).post(runnable);
+                return;
+        }
+    }
+
+    public xk5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

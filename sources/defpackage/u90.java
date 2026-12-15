@@ -23,6 +23,6 @@ public final class u90 extends w13 {
     }
 
     public final String toString() {
-        return ps9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return qs9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

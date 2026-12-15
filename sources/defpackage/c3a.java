@@ -1,20 +1,25 @@
 package defpackage;
-public interface c3a {
-    zy4 a();
+public final class c3a {
+    public static final c3a a;
+    public static final c3a b;
+    public static final c3a c;
+    public static final c3a[] d;
 
-    void b(Object obj, Object obj2);
+    static {
+        ?? r0 = new Enum("NETWORK_UNMETERED", 0);
+        a = r0;
+        ?? r1 = new Enum("DEVICE_IDLE", 1);
+        b = r1;
+        ?? r3 = new Enum("DEVICE_CHARGING", 2);
+        c = r3;
+        d = new c3a[]{r0, r1, r3};
+    }
 
-    void c(Object obj);
+    public static c3a valueOf(String str) {
+        return (c3a) Enum.valueOf(c3a.class, str);
+    }
 
-    boolean d(Object obj);
-
-    boolean e(zy4 zy4Var, zy4 zy4Var2);
-
-    int f(zy4 zy4Var);
-
-    int g(zy4 zy4Var);
-
-    void h(Object obj, lg0 lg0Var, ta4 ta4Var);
-
-    void i(Object obj, xi9 xi9Var);
+    public static c3a[] values() {
+        return (c3a[]) d.clone();
+    }
 }

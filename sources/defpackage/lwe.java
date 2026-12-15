@@ -1,18 +1,12 @@
 package defpackage;
-public enum lwe implements qnd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
-
-    lwe(int i) {
-        this.a = i;
+public final class lwe extends xfe {
+    public final void c(eye eyeVar) {
+        b();
+        xwe.q((xwe) this.b, (xye) eyeVar.a());
     }
 
-    @Override
-    public final int zza() {
-        return this.a;
+    public final void d(n6f n6fVar) {
+        b();
+        xwe.s((xwe) this.b, (v6f) n6fVar.a());
     }
 }

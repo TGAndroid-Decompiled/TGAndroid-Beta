@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.Activity;
-public final class zj3 implements xmc {
+public final class zj3 implements zmc {
     public final byte a;
     public final Activity b;
 
@@ -18,8 +18,8 @@ public final class zj3 implements xmc {
         switch (b) {
             case 0:
                 if (bool.booleanValue()) {
-                    if (!x6f.a()) {
-                        x6f.f();
+                    if (!z6f.a()) {
+                        z6f.f();
                         return;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -29,8 +29,8 @@ public final class zj3 implements xmc {
                 return;
             default:
                 if (bool.booleanValue()) {
-                    if (!x6f.a()) {
-                        x6f.f();
+                    if (!z6f.a()) {
+                        z6f.f();
                         return;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);

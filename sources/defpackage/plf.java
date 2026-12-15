@@ -1,54 +1,35 @@
 package defpackage;
-public abstract class plf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                gi6.j(ps9.j(i2, "negative size: "));
-                return;
+public final class plf extends nuf {
+    private static final plf zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
+
+    static {
+        plf plfVar = new plf();
+        zzb = plfVar;
+        nuf.e(plf.class, plfVar);
+    }
+
+    @Override
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new muf(zzb);
+                }
+                return new plf();
             }
-            a = wlf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = wlf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            return new kwf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        vu3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = wlf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return wlf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return wlf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        gi6.j(ps9.j(i2, "negative size: "));
-        return null;
+        return (byte) 1;
     }
 }

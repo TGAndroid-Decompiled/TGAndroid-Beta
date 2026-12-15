@@ -1,43 +1,36 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.HashMap;
 import java.util.Set;
-public abstract class ou5 extends cv5 {
-    public static ou5 g(HashMap hashMap) {
-        int i;
-        Set entrySet = hashMap.entrySet();
-        if (entrySet != null) {
-            i = entrySet.size();
-        } else {
-            i = 4;
+public final class ou5 extends kq {
+    public final ii9 C() {
+        if (this.b == 0) {
+            return ii9.r;
         }
-        ?? kqVar = new kq(i);
-        kqVar.E(entrySet);
-        return kqVar.C();
+        return new ii9(this.b, (Object[]) this.c);
+    }
+
+    public final void D(bcc bccVar, String str) {
+        super.w(bccVar, str);
+    }
+
+    public final void E(Set set) {
+        super.x(set);
     }
 
     @Override
-    public final su5 f() {
-        hi9 hi9Var = ((hi9) this).n;
-        kv5 kv5Var = hi9Var.b;
-        if (kv5Var == null) {
-            li9 d = hi9Var.d();
-            hi9Var.b = d;
-            return d;
-        }
-        return kv5Var;
+    public final dv5 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
     }
 
     @Override
-    public final Collection values() {
-        hi9 hi9Var = ((hi9) this).n;
-        kv5 kv5Var = hi9Var.b;
-        if (kv5Var == null) {
-            li9 d = hi9Var.d();
-            hi9Var.b = d;
-            return d;
-        }
-        return kv5Var;
+    public final kq w(Object obj, Object obj2) {
+        super.w(obj, obj2);
+        return this;
+    }
+
+    @Override
+    public final kq x(Set set) {
+        super.x(set);
+        return this;
     }
 }

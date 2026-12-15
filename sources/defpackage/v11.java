@@ -21,9 +21,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 public abstract class v11 {
-    public static u37 a;
+    public static v37 a;
     public static vj2 b;
-    public static wha c;
+    public static xha c;
     public static String d;
     public static WeakReference e;
     public static Pattern f;
@@ -174,28 +174,28 @@ public abstract class v11 {
             }
             return sb.toString();
         } catch (Exception e2) {
-            bg4.g(e2, false);
+            cg4.g(e2, false);
             return str;
         }
     }
 
-    public static u37 e() {
+    public static v37 e() {
         vj2 vj2Var = b;
-        u37 u37Var = null;
+        v37 v37Var = null;
         if (vj2Var == null) {
             a = null;
         } else if (a == null) {
-            yef yefVar = new yef((byte) 14);
-            kp5 kp5Var = (kp5) vj2Var.b;
-            k83 k83Var = new k83(yefVar);
+            aff affVar = new aff((byte) 14);
+            lp5 lp5Var = (lp5) vj2Var.b;
+            k83 k83Var = new k83(affVar);
             try {
-                if (((ip5) kp5Var).a(k83Var)) {
-                    u37Var = new u37(k83Var, (ComponentName) vj2Var.c, false, (byte) 18);
+                if (((jp5) lp5Var).a(k83Var)) {
+                    v37Var = new v37(k83Var, (ComponentName) vj2Var.c, false, (byte) 18);
                 }
             } catch (RemoteException unused) {
             }
-            a = u37Var;
-            new WeakReference(u37Var);
+            a = v37Var;
+            new WeakReference(v37Var);
         }
         return a;
     }
@@ -221,7 +221,7 @@ public abstract class v11 {
         } else {
             str = K0.toLowerCase();
         }
-        if (lj7.s1(dlc.t0).n4.K3.f.contains(str)) {
+        if (mj7.s1(glc.t0).n4.K3.f.contains(str)) {
             if (zArr != null) {
                 zArr[0] = true;
                 return false;
@@ -303,9 +303,9 @@ public abstract class v11 {
 
     public static boolean i(String str) {
         try {
-            return TextUtils.equals(bm.K0(str, false), lj7.s1(dlc.t0).P2);
+            return TextUtils.equals(bm.K0(str, false), mj7.s1(glc.t0).P2);
         } catch (Exception e2) {
-            bg4.g(e2, true);
+            cg4.g(e2, true);
             return false;
         }
     }
@@ -393,7 +393,7 @@ public abstract class v11 {
     public static boolean o(Context context, String str, boolean z, String str2) {
         Intent intent;
         if (str != null) {
-            de4.g.K(str);
+            ee4.g.K(str);
             try {
                 Uri parse = Uri.parse(str);
                 if (parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("intent")) {
@@ -418,7 +418,7 @@ public abstract class v11 {
                 context.startActivity(intent);
                 return true;
             } catch (Exception e2) {
-                bg4.g(e2, true);
+                cg4.g(e2, true);
                 return false;
             }
         }
@@ -431,7 +431,7 @@ public abstract class v11 {
         String openURL;
         m[] mVarArr;
         m mVar;
-        de4.g.K(str);
+        ee4.g.K(str);
         LaunchActivity launchActivity = LaunchActivity.I1;
         if (launchActivity != null && (O = launchActivity.O()) != null) {
             if (!TextUtils.isEmpty(str)) {

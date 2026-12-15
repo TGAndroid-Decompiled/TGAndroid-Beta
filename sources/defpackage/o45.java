@@ -1,65 +1,141 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-public final class o45 extends gze {
-    public final RenderNode a = iw1.o();
-    public final Paint b = new Paint(1);
-    public final r45 c;
+public final class o45 extends ize {
+    public final boolean a;
+    public final Paint b = new Paint();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public final s45 g;
 
-    public o45(r45 r45Var) {
-        this.c = r45Var;
-    }
-
-    @Override
-    public final void a(Rect rect, RectF rectF) {
-        float f;
-        r45 r45Var = this.c;
-        if (!r45Var.x && this.a.hasDisplayList()) {
-            return;
-        }
-        int width = rect.width();
-        int height = rect.height();
-        int i = r45Var.y;
-        if (i != 1 && i != 4) {
-            f = width;
-        } else {
-            f = height;
-        }
-        float f2 = f;
-        s45 s45Var = r45Var.G;
-        s45Var.getClass();
-        LinearGradient l = r45Var.l(s45Var, f2, 0.0f, r45Var.K, 1);
-        Paint paint = this.b;
-        paint.setShader(l);
-        this.a.setPosition(0, 0, width, height);
-        this.a.beginRecording().drawRect(0.0f, 0.0f, width, height, paint);
-        this.a.endRecording();
-        paint.setShader(null);
-        r45Var.x = false;
+    public o45(s45 s45Var, boolean z) {
+        this.g = s45Var;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = -1;
+        this.f = -1;
+        this.a = z;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
     @Override
     public final void b() {
-        this.a.discardDisplayList();
+        this.e = -1;
     }
 
     @Override
     public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
-    }
-
-    @Override
-    public final boolean d() {
-        return this.a.hasDisplayList();
+        boolean z;
+        Paint paint;
+        float f;
+        Paint paint2;
+        float f2;
+        Paint paint3;
+        s45 s45Var;
+        float f3;
+        float f4;
+        s45 s45Var2 = this.g;
+        Rect bounds = s45Var2.getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        float f5 = width;
+        int ceil = (int) Math.ceil(f5 / 5.0f);
+        float f6 = height;
+        int ceil2 = (int) Math.ceil(f6 / 5.0f);
+        boolean z2 = this.a;
+        if (z2) {
+            z = s45Var2.w;
+        } else {
+            z = s45Var2.x;
+        }
+        Paint paint4 = this.c;
+        Paint paint5 = this.d;
+        if (!z && this.e == width && this.f == height) {
+            s45Var = s45Var2;
+            paint2 = paint4;
+            f2 = f5;
+            paint3 = paint5;
+        } else {
+            int i = s45Var2.y;
+            if (i != 1 && i != 4) {
+                paint = paint4;
+                f = f5;
+            } else {
+                paint = paint4;
+                f = f6;
+            }
+            if (z2) {
+                t45 t45Var = s45Var2.E;
+                t45Var.getClass();
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                paint2.setShader(s45Var2.l(t45Var, f, 0.0f, -1, 5));
+                t45 t45Var2 = s45Var2.F;
+                t45Var2.getClass();
+                paint3.setShader(s45Var2.l(t45Var2, f, 0.0f, s45Var2.I, 5));
+                s45Var = s45Var2;
+            } else {
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                t45 t45Var3 = s45Var2.G;
+                t45Var3.getClass();
+                s45Var = s45Var2;
+                paint3.setShader(s45Var2.l(t45Var3, f, 0.0f, s45Var2.K, 1));
+            }
+            this.e = width;
+            this.f = height;
+            if (z2) {
+                s45Var.w = false;
+            } else {
+                s45Var.x = false;
+            }
+        }
+        Paint paint6 = this.b;
+        if (!z2) {
+            paint3.setAlpha(paint6.getAlpha());
+            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
+            return;
+        }
+        Paint paint7 = paint3;
+        canvas.save();
+        canvas.scale(5.0f, 5.0f);
+        float f7 = ceil;
+        float f8 = ceil2;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
+        if (z2) {
+            canvas.drawColor((s45Var.I & 16777215) | (-16777216));
+            canvas.save();
+            canvas.scale(0.2f, 0.2f);
+            float f9 = s45Var.d;
+            float f10 = bounds.left + f9;
+            float f11 = s45Var.e;
+            float f12 = bounds.top + f11;
+            canvas.translate(-f10, -f12);
+            s45Var.f.J(f10, f12, bounds.right + f9, f11 + bounds.bottom, canvas);
+            canvas.restore();
+            f3 = f7;
+            f4 = f8;
+            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
+        } else {
+            f3 = f7;
+            f4 = f8;
+        }
+        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
+        canvas.restoreToCount(saveLayer);
+        canvas.restore();
     }
 
     @Override
     public final void e(float f) {
-        this.a.setAlpha(f);
+        this.b.setAlpha(Math.round(f * 255.0f));
     }
 }

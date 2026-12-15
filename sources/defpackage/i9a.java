@@ -1,104 +1,102 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.ColorFilter;
 import android.util.SparseIntArray;
-import java.util.ArrayList;
-public final class i9a extends n9a {
-    public final int o3;
-    public final maa p3;
+public final class i9a extends y14 {
+    public final int g0;
+    public final naa h0;
 
-    public i9a(maa maaVar, Context context, int i) {
-        super(maaVar, context);
-        this.p3 = maaVar;
-        this.o3 = i;
+    public i9a(naa naaVar, Context context, ayb aybVar, boolean z, boolean z2, int i, uy9 uy9Var, int i2, int i3) {
+        super(context, aybVar, z, z2, false, true, i, uy9Var, i2, false);
+        this.h0 = naaVar;
+        this.g0 = i3;
     }
 
     @Override
-    public final void o0(int i) {
-        int i2;
-        maa maaVar = this.p3;
-        c9a c9aVar = maaVar.g0;
-        if (i == 0) {
-            maaVar.y1 = false;
-            if (maaVar.a != -1 && c9aVar.getVisibility() == 0 && c9aVar.getTranslationY() > (-bm.M(51.0f))) {
-                if (c9aVar.getTranslationY() > (-bm.M(16.0f))) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                maaVar.u(i2, 0);
-            }
-        }
+    public final ColorFilter getEmojiColorFilter() {
+        return this.h0.l1;
     }
 
     @Override
-    public final void p0(int i) {
+    public final boolean h(int i) {
         int i2;
-        c44 c44Var;
-        int min;
         int i3;
+        aaa aaaVar;
         int i4;
-        maa maaVar = this.p3;
-        maaVar.f();
-        boolean z = false;
-        if (!maaVar.y1) {
-            int H0 = maaVar.s0.H0();
-            ArrayList arrayList = maaVar.E0;
-            SparseIntArray sparseIntArray = maaVar.x0;
-            if (H0 != -1) {
-                int i5 = 40;
-                if (arrayList.size() <= 40 || maaVar.D0) {
-                    i5 = arrayList.size() + (maaVar.O0 ? 1 : 0);
-                }
-                if (H0 > i5 && H0 > maaVar.J0.size()) {
-                    int i6 = 0;
-                    while (true) {
-                        if (i6 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i6);
-                        int valueAt = sparseIntArray.valueAt(i6);
-                        if (valueAt >= 0) {
-                            c44Var = (c44) maaVar.N0.get(valueAt);
-                        } else {
-                            c44Var = null;
-                        }
-                        if (c44Var != null) {
-                            boolean z2 = c44Var.h;
-                            ArrayList arrayList2 = c44Var.c;
-                            if (z2) {
-                                min = arrayList2.size();
-                            } else {
-                                min = Math.min(24, arrayList2.size());
-                            }
-                            if (H0 > keyAt && H0 <= keyAt + 1 + min) {
-                                x14 x14Var = maaVar.e0;
-                                if (x14Var.y != null) {
-                                    i3 = 1;
-                                } else {
-                                    i3 = 0;
-                                }
-                                if (x14Var.E != null && x14Var.b0) {
-                                    i4 = 1;
-                                } else {
-                                    i4 = 0;
-                                }
-                                x14Var.j(i4 + i3 + valueAt, true);
-                            }
-                        }
-                        i6++;
-                    }
-                } else {
-                    maaVar.e0.j(0, true);
+        int i5;
+        naa naaVar = this.h0;
+        SparseIntArray sparseIntArray = naaVar.y0;
+        int i6 = 0;
+        if (naaVar.y1) {
+            return false;
+        }
+        int i7 = this.g0;
+        if (i7 == 4 && i == 0) {
+            naaVar.R = !naaVar.R;
+            naaVar.e0.setVisibility(8);
+            y14 y14Var = naaVar.d0[naaVar.R ? 1 : 0];
+            naaVar.e0 = y14Var;
+            y14Var.setVisibility(0);
+            v14 v14Var = naaVar.e0.x;
+            Context context = getContext();
+            if (naaVar.R) {
+                i4 = 2131232137;
+            } else {
+                i4 = 2131232136;
+            }
+            v14Var.setDrawable(context.getDrawable(i4));
+            v14 v14Var2 = naaVar.e0.x;
+            if (naaVar.R) {
+                i5 = 2131754751;
+            } else {
+                i5 = 2131751155;
+            }
+            v14Var2.setContentDescription(ii6.M0(i5, null));
+            naaVar.B(true, false, false);
+            naaVar.s0.g1(0, 0);
+            return true;
+        }
+        v14 v14Var3 = this.E;
+        if (v14Var3 != null && this.b0) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        int i8 = i2 + 1;
+        if (v14Var3 != null && this.b0 && i == 1) {
+            i3 = naaVar.n;
+        } else {
+            if ((i7 != 4 || i != 0) && i > 0) {
+                int i9 = i - i8;
+                if (sparseIntArray.indexOfKey(i9) >= 0) {
+                    i3 = sparseIntArray.get(i9);
                 }
             }
+            i3 = 0;
         }
-        maaVar.C();
-        d9a d9aVar = maaVar.f0;
-        if (maaVar.i0.computeVerticalScrollOffset() != 0 || (i2 = this.o3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6) {
-            z = true;
+        if (i7 == 6) {
+            i6 = 7;
         }
-        bm.W3(d9aVar, z, 1.0f, true, true);
-        maaVar.l();
+        naaVar.u(i3, bm.M(i6 - 2));
+        naaVar.e0.j(i, true);
+        naaVar.i0.K1 = true;
+        naaVar.v(null, true, true);
+        d9a d9aVar = naaVar.g0;
+        if (d9aVar != null && (aaaVar = d9aVar.n) != null) {
+            aaaVar.P1(null);
+        }
+        return true;
+    }
+
+    @Override
+    public final void i(v14 v14Var) {
+        ValueAnimator valueAnimator = this.h0.W1;
+        if (valueAnimator != null && !valueAnimator.isRunning()) {
+            return;
+        }
+        v14Var.setScaleX(0.0f);
+        v14Var.setScaleY(0.0f);
     }
 }

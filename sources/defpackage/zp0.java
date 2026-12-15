@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
-public final class zp0 implements smc {
+public final class zp0 implements umc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -36,7 +36,7 @@ public final class zp0 implements smc {
         String str;
         long j;
         long j2;
-        ykb ykbVar;
+        blb blbVar;
         long j3 = 0;
         String str2 = "NULL_ERROR";
         boolean z2 = true;
@@ -44,7 +44,7 @@ public final class zp0 implements smc {
         switch (this.a) {
             case 0:
                 dq0 dq0Var = (dq0) this.b;
-                qmc qmcVar = (qmc) this.c;
+                smc smcVar = (smc) this.c;
                 Boolean bool = (Boolean) obj;
                 qk0 qk0Var = (qk0) obj2;
                 rk0 rk0Var = (rk0) obj3;
@@ -61,11 +61,11 @@ public final class zp0 implements smc {
                             throw new RuntimeException("No cryptoObject found");
                         }
                     } catch (Exception e) {
-                        bg4.g(e, true);
+                        cg4.g(e, true);
                         bool = Boolean.FALSE;
                     }
                 }
-                qmcVar.a(bool, str3);
+                smcVar.a(bool, str3);
                 return;
             case 1:
                 fb2 fb2Var = (fb2) this.b;
@@ -92,7 +92,7 @@ public final class zp0 implements smc {
                     vc0Var.y.setDuration(200L);
                     vc0Var.y.start();
                 }
-                ((wub) view).setChecked(fb2Var.F0);
+                ((yub) view).setChecked(fb2Var.F0);
                 fb2Var.v0(false, true);
                 if (!fb2Var.O0) {
                     TLRPC.Chat chat = fb2Var.x0;
@@ -139,7 +139,7 @@ public final class zp0 implements smc {
                 return;
             case 2:
                 final c cVar = (c) this.b;
-                qmc qmcVar2 = (qmc) this.c;
+                smc smcVar2 = (smc) this.c;
                 TL_wallet.secretPhraseParts secretphraseparts = (TL_wallet.secretPhraseParts) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
@@ -148,14 +148,14 @@ public final class zp0 implements smc {
                     if (tL_error != null && (str = tL_error.text) != null) {
                         str2 = str;
                     }
-                    qmcVar2.a(null, str2);
+                    smcVar2.a(null, str2);
                     return;
                 }
-                final e85 e85Var = new e85(qmcVar2, (byte) 0);
+                final f85 f85Var = new f85(smcVar2, (byte) 0);
                 ArrayList<Integer> arrayList = secretphraseparts.dcs;
                 if (arrayList.size() <= 0) {
                     c.m("getSecretPhrase: no secret parts, zero dcs");
-                    e85Var.a(null, "WALLET_SECRET_PARTS_EMPTY");
+                    f85Var.a(null, "WALLET_SECRET_PARTS_EMPTY");
                     return;
                 }
                 final de deVar2 = new de(3, null, c.C());
@@ -171,7 +171,7 @@ public final class zp0 implements smc {
                     TL_wallet.fetchEncryptedSecretPhrasePart fetchencryptedsecretphrasepart = new TL_wallet.fetchEncryptedSecretPhrasePart();
                     fetchencryptedsecretphrasepart.token = secretphraseparts.token;
                     fetchencryptedsecretphrasepart.public_key = key_to_public_key;
-                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(fetchencryptedsecretphrasepart, new tc((byte) 0), new qmc() {
+                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(fetchencryptedsecretphrasepart, new tc((byte) 0), new smc() {
                         @Override
                         public final void a(Object obj4, Object obj5) {
                             c cVar2 = c.this;
@@ -181,7 +181,7 @@ public final class zp0 implements smc {
                             TLRPC.TL_error[] tL_errorArr2 = tL_errorArr;
                             int i3 = intValue;
                             long j4 = key_generate_temporary_private_key;
-                            e85 e85Var2 = e85Var;
+                            f85 f85Var2 = f85Var;
                             de deVar3 = deVar2;
                             boolean z3 = true;
                             zArr2[i2] = true;
@@ -197,12 +197,12 @@ public final class zp0 implements smc {
                                 return;
                             }
                             c.S("getSecretPhrase: received all parts");
-                            p pVar = new p(cVar2, deVar3, e85Var2, (byte) 19);
+                            p pVar = new p(cVar2, deVar3, f85Var2, (byte) 19);
                             for (int i5 = 0; i5 < encryptedsecretphrasepartArr2.length; i5++) {
                                 TL_wallet.encryptedSecretPhrasePart encryptedsecretphrasepart = encryptedsecretphrasepartArr2[i5];
                                 if (encryptedsecretphrasepart == null) {
                                     TLRPC.TL_error tL_error2 = tL_errorArr2[i5];
-                                    StringBuilder l = ps9.l(i5, "getSecretPhrase: part ", ": ");
+                                    StringBuilder l = qs9.l(i5, "getSecretPhrase: part ", ": ");
                                     String str5 = tL_error2.text;
                                     String str6 = "NULL_ERROR";
                                     if (str5 == null) {
@@ -217,7 +217,7 @@ public final class zp0 implements smc {
                                     pVar.a(null, str6);
                                     return;
                                 } else if (encryptedsecretphrasepart.data.length < 33) {
-                                    StringBuilder l2 = ps9.l(i5, "getSecretPhrase: part ", " length < 33 (len=");
+                                    StringBuilder l2 = qs9.l(i5, "getSecretPhrase: part ", " length < 33 (len=");
                                     l2.append(encryptedsecretphrasepartArr2[i5].data.length);
                                     l2.append(")");
                                     c.m(l2.toString());
@@ -225,14 +225,14 @@ public final class zp0 implements smc {
                                     return;
                                 }
                             }
-                            Utilities.d.b(new rg7(cVar2, encryptedsecretphrasepartArr2, j4, pVar, (byte) 8));
+                            Utilities.d.b(new sg7(cVar2, encryptedsecretphrasepartArr2, j4, pVar, (byte) 8));
                         }
                     }, intValue, 0);
                 }
                 return;
             case 3:
                 c cVar2 = (c) this.b;
-                u3d u3dVar = (u3d) this.c;
+                w3d w3dVar = (w3d) this.c;
                 TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP2 = (TLRPC.InputCheckPasswordSRP) obj3;
@@ -246,15 +246,15 @@ public final class zp0 implements smc {
                     if (str6 != null) {
                         str2 = str6;
                     }
-                    u3dVar.a(str2);
+                    w3dVar.a(str2);
                     return;
                 }
                 cVar2.D0(walletState);
-                u3dVar.a(null);
+                w3dVar.a(null);
                 return;
             case 4:
                 c cVar3 = (c) this.b;
-                to9 to9Var = (to9) this.c;
+                uo9 uo9Var = (uo9) this.c;
                 TL_wallet.WalletState walletState2 = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP3 = (TLRPC.InputCheckPasswordSRP) obj3;
@@ -263,44 +263,44 @@ public final class zp0 implements smc {
                     if (str7 != null) {
                         str2 = str7;
                     }
-                    to9Var.a(str2);
+                    uo9Var.a(str2);
                     return;
                 }
                 cVar3.D0(walletState2);
                 cVar3.c0();
-                to9Var.a(null);
+                uo9Var.a(null);
                 return;
             case 5:
-                sd8 sd8Var = (sd8) this.b;
-                fg6 fg6Var = (fg6) this.c;
+                td8 td8Var = (td8) this.b;
+                gg6 gg6Var = (gg6) this.c;
                 Boolean bool2 = (Boolean) obj;
                 Boolean bool3 = (Boolean) obj3;
-                int i2 = sd8Var.O;
+                int i2 = td8Var.O;
                 if (((Boolean) obj2).booleanValue()) {
                     TL_phone.deleteGroupCallParticipantMessages deletegroupcallparticipantmessages = new TL_phone.deleteGroupCallParticipantMessages();
-                    deletegroupcallparticipantmessages.call = sd8Var.P;
-                    deletegroupcallparticipantmessages.participant = lj7.s1(i2).j1(fg6Var.c);
+                    deletegroupcallparticipantmessages.call = td8Var.P;
+                    deletegroupcallparticipantmessages.participant = mj7.s1(i2).j1(gg6Var.c);
                     deletegroupcallparticipantmessages.report_spam = bool2.booleanValue();
                     ConnectionsManager.getInstance(i2).sendRequest(deletegroupcallparticipantmessages, null);
-                    long j4 = fg6Var.c;
-                    ArrayList arrayList2 = sd8Var.r;
-                    ArrayList arrayList3 = sd8Var.s;
+                    long j4 = gg6Var.c;
+                    ArrayList arrayList2 = td8Var.r;
+                    ArrayList arrayList3 = td8Var.s;
                     int i3 = 0;
                     boolean z3 = false;
                     while (i3 < arrayList2.size()) {
-                        if (((fg6) arrayList2.get(i3)).c == j4) {
-                            fg6 fg6Var2 = (fg6) arrayList2.get(i3);
+                        if (((gg6) arrayList2.get(i3)).c == j4) {
+                            gg6 gg6Var2 = (gg6) arrayList2.get(i3);
                             j2 = j3;
                             int i4 = 0;
                             while (true) {
                                 if (i4 < arrayList3.size()) {
-                                    if (((gg6) arrayList3.get(i4)).f.contains(fg6Var2)) {
-                                        ((gg6) arrayList3.get(i4)).f.remove(fg6Var2);
-                                        if (((gg6) arrayList3.get(i4)).f.isEmpty()) {
+                                    if (((hg6) arrayList3.get(i4)).f.contains(gg6Var2)) {
+                                        ((hg6) arrayList3.get(i4)).f.remove(gg6Var2);
+                                        if (((hg6) arrayList3.get(i4)).f.isEmpty()) {
                                             arrayList3.remove(i4);
                                             z3 = true;
                                         } else {
-                                            sd8Var.l();
+                                            td8Var.l();
                                         }
                                     } else {
                                         i4++;
@@ -308,7 +308,7 @@ public final class zp0 implements smc {
                                 }
                             }
                             arrayList2.remove(i3);
-                            sd8Var.e.O(true);
+                            td8Var.e.O(true);
                             i3--;
                         } else {
                             j2 = j3;
@@ -319,65 +319,65 @@ public final class zp0 implements smc {
                     j = j3;
                     if (z3) {
                         ConnectionsManager.getInstance(i2).getCurrentTime();
-                        Collections.sort(arrayList3, new v23(sd8Var));
-                        sd8Var.n.O(true);
-                        sd8Var.s();
+                        Collections.sort(arrayList3, new v23(td8Var));
+                        td8Var.n.O(true);
+                        td8Var.s();
                     }
                 } else {
                     j = 0;
                     TL_phone.deleteGroupCallMessages deletegroupcallmessages = new TL_phone.deleteGroupCallMessages();
-                    deletegroupcallmessages.call = sd8Var.P;
-                    deletegroupcallmessages.messages.add(Integer.valueOf(fg6Var.a));
+                    deletegroupcallmessages.call = td8Var.P;
+                    deletegroupcallmessages.messages.add(Integer.valueOf(gg6Var.a));
                     ConnectionsManager.getInstance(i2).sendRequest(deletegroupcallmessages, null);
-                    sd8Var.b(fg6Var.a);
+                    td8Var.b(gg6Var.a);
                 }
                 if (bool3.booleanValue()) {
-                    if (sd8Var.N >= j) {
-                        lj7.s1(i2).u(sd8Var.N);
+                    if (td8Var.N >= j) {
+                        mj7.s1(i2).u(td8Var.N);
                         return;
                     } else {
-                        lj7.s1(i2).c0(-sd8Var.N, lj7.s1(i2).j1(fg6Var.c), true, null);
+                        mj7.s1(i2).c0(-td8Var.N, mj7.s1(i2).j1(gg6Var.c), true, null);
                         return;
                     }
                 }
                 return;
             default:
-                klb klbVar = (klb) this.b;
+                nlb nlbVar = (nlb) this.b;
                 kd1 kd1Var = (kd1) this.c;
                 File file = (File) obj;
                 String str8 = (String) obj2;
                 Long l = (Long) obj3;
-                ulb ulbVar = klbVar.S1;
-                jlb jlbVar = ulbVar.Y0;
-                if (jlbVar != null) {
-                    jlbVar.P = false;
-                    jlbVar.b();
-                    jlb jlbVar2 = ulbVar.Y0;
-                    jlbVar2.m(0L);
-                    s2c s2cVar = jlbVar2.G;
-                    if (s2cVar != null) {
-                        s2cVar.setProgress(0L);
+                xlb xlbVar = nlbVar.S1;
+                mlb mlbVar = xlbVar.Y0;
+                if (mlbVar != null) {
+                    mlbVar.P = false;
+                    mlbVar.b();
+                    mlb mlbVar2 = xlbVar.Y0;
+                    mlbVar2.m(0L);
+                    u2c u2cVar = mlbVar2.G;
+                    if (u2cVar != null) {
+                        u2cVar.setProgress(0L);
                     }
                 }
-                dib dibVar = ulbVar.L1;
-                if (dibVar != null) {
-                    dibVar.o0 = file;
-                    dibVar.p0 = str8;
-                    dibVar.q0 = l.longValue();
-                    dib dibVar2 = ulbVar.L1;
-                    dibVar2.s0 = 0.0f;
-                    dibVar2.t0 = 1.0f;
-                    dibVar2.r0 = 0L;
-                    dibVar2.u0 = 1.0f;
-                    ulbVar.t();
-                    if (ulbVar.Y0 != null && (ykbVar = ulbVar.w1) != null) {
-                        ny9 d0 = ykbVar.d0(ulbVar.L1.p0, true);
-                        klbVar.setHasRoundVideo(true);
-                        ulbVar.Y0.s(ulbVar.L1, d0, true);
+                gib gibVar = xlbVar.L1;
+                if (gibVar != null) {
+                    gibVar.o0 = file;
+                    gibVar.p0 = str8;
+                    gibVar.q0 = l.longValue();
+                    gib gibVar2 = xlbVar.L1;
+                    gibVar2.s0 = 0.0f;
+                    gibVar2.t0 = 1.0f;
+                    gibVar2.r0 = 0L;
+                    gibVar2.u0 = 1.0f;
+                    xlbVar.t();
+                    if (xlbVar.Y0 != null && (blbVar = xlbVar.w1) != null) {
+                        oy9 d0 = blbVar.d0(xlbVar.L1.p0, true);
+                        nlbVar.setHasRoundVideo(true);
+                        xlbVar.Y0.s(xlbVar.L1, d0, true);
                         bm.r(kd1Var.h);
                         kd1Var.a.destroy(true, null);
                         d0.setDraw(false);
-                        kd1Var.post(new dk9(kd1Var, d0, (byte) 28));
+                        kd1Var.post(new ek9(kd1Var, d0, (byte) 28));
                         return;
                     }
                     kd1Var.a(false);

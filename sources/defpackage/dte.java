@@ -1,20 +1,17 @@
 package defpackage;
+public final class dte implements gz7 {
+    public static final dte a = new Object();
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.KeyEvent;
-public abstract class dte {
-    public static KeyEvent a(Intent intent) {
-        Bundle extras = intent.getExtras();
-        if (extras != null) {
-            try {
-                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
-                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
-                }
-            } catch (RuntimeException e) {
-                jqd.g("DefaultActionFactory", "Failed to get parcelable key event", e);
-            }
+    static {
+        l4c.y(l4c.p(zxd.class, new uvd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

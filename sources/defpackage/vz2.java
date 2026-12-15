@@ -14,11 +14,11 @@ public final class vz2 implements Iterable {
     public Set c = Collections.EMPTY_SET;
     public List d = Collections.EMPTY_LIST;
 
-    public final int h(lu3 lu3Var) {
+    public final int h(mu3 mu3Var) {
         int i;
         synchronized (this.a) {
-            if (this.b.containsKey(lu3Var)) {
-                i = ((Integer) this.b.get(lu3Var)).intValue();
+            if (this.b.containsKey(mu3Var)) {
+                i = ((Integer) this.b.get(mu3Var)).intValue();
             } else {
                 i = 0;
             }
@@ -26,24 +26,24 @@ public final class vz2 implements Iterable {
         return i;
     }
 
-    public final void i(lu3 lu3Var) {
+    public final void i(mu3 mu3Var) {
         synchronized (this.a) {
-            Integer num = (Integer) this.b.get(lu3Var);
+            Integer num = (Integer) this.b.get(mu3Var);
             if (num == null) {
                 return;
             }
             ArrayList arrayList = new ArrayList(this.d);
-            arrayList.remove(lu3Var);
+            arrayList.remove(mu3Var);
             this.d = DesugarCollections.unmodifiableList(arrayList);
             int intValue = num.intValue();
             HashMap hashMap = this.b;
             if (intValue == 1) {
-                hashMap.remove(lu3Var);
+                hashMap.remove(mu3Var);
                 HashSet hashSet = new HashSet(this.c);
-                hashSet.remove(lu3Var);
+                hashSet.remove(mu3Var);
                 this.c = DesugarCollections.unmodifiableSet(hashSet);
             } else {
-                hashMap.put(lu3Var, Integer.valueOf(num.intValue() - 1));
+                hashMap.put(mu3Var, Integer.valueOf(num.intValue() - 1));
             }
         }
     }

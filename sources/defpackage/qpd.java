@@ -1,52 +1,116 @@
 package defpackage;
 
-import java.util.Arrays;
-public abstract class qpd {
-    public static kx4[] a(kx4[] kx4VarArr, kx4[] kx4VarArr2, long[] jArr) {
-        kx4[] kx4VarArr3 = (kx4[]) kx4VarArr2.clone();
-        Arrays.sort(kx4VarArr3, new v23((byte) 22));
-        long[] jArr2 = new long[kx4VarArr3.length];
-        for (int i = 0; i < kx4VarArr3.length; i++) {
-            jArr2[i] = kx4VarArr3[i].b();
+import android.os.Looper;
+import java.util.Locale;
+public final class qpd {
+    public static final Object i = new Object();
+    public final cl6 a;
+    public final int b;
+    public final String c;
+    public bpd g;
+    public bua h;
+    public long e = -1;
+    public long f = 0;
+    public final bi9 d = new bi9(Looper.getMainLooper(), (byte) 3);
+
+    public qpd(long j, String str) {
+        this.b = (int) j;
+        this.c = str;
+        this.a = new cl6("RequestTracker", str);
+    }
+
+    public final void a(long j, bpd bpdVar) {
+        bpd bpdVar2;
+        long j2;
+        long j3;
+        long currentTimeMillis = System.currentTimeMillis();
+        Object obj = i;
+        synchronized (obj) {
+            bpdVar2 = this.g;
+            j2 = this.e;
+            j3 = this.f;
+            this.e = j;
+            this.g = bpdVar;
+            this.f = currentTimeMillis;
         }
-        kx4[] kx4VarArr4 = new kx4[kx4VarArr.length];
-        int i2 = 0;
-        boolean z = false;
-        for (kx4 kx4Var : kx4VarArr) {
-            long b = kx4Var.b();
-            int binarySearch = Arrays.binarySearch(jArr2, b);
-            if (binarySearch >= 0) {
-                if (kx4Var.c(kx4VarArr3[binarySearch])) {
-                    kx4VarArr3[binarySearch] = kx4Var;
-                }
+        if (bpdVar2 != null) {
+            bpdVar2.i(this.c, j2, j3, currentTimeMillis);
+        }
+        synchronized (obj) {
+            bua buaVar = this.h;
+            if (buaVar != null) {
+                this.d.removeCallbacks(buaVar);
+            }
+            bua buaVar2 = new bua(this, (byte) 28);
+            this.h = buaVar2;
+            this.d.postDelayed(buaVar2, this.b);
+        }
+    }
+
+    public final void b(long j, int i2, mod modVar) {
+        synchronized (i) {
+            if (c(j)) {
+                Locale locale = Locale.ROOT;
+                e(i2, modVar, "request " + j + " completed");
+            }
+        }
+    }
+
+    public final boolean c(long j) {
+        boolean z;
+        synchronized (i) {
+            long j2 = this.e;
+            z = false;
+            if (j2 != -1 && j2 == j) {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    public final boolean d() {
+        boolean z;
+        synchronized (i) {
+            if (this.e != -1) {
                 z = true;
             } else {
-                if (Arrays.binarySearch(jArr, b) >= 0) {
-                    kx4VarArr4[i2] = kx4Var;
-                    i2++;
+                z = false;
+            }
+        }
+        return z;
+    }
+
+    public final void e(int i2, mod modVar, String str) {
+        this.a.b(str, new Object[0]);
+        Object obj = i;
+        synchronized (obj) {
+            if (this.g != null) {
+                long currentTimeMillis = System.currentTimeMillis();
+                bpd bpdVar = this.g;
+                l7f.h(bpdVar);
+                bpdVar.g(this.c, this.e, i2, modVar, this.f, currentTimeMillis);
+            }
+            this.e = -1L;
+            this.g = null;
+            synchronized (obj) {
+                bua buaVar = this.h;
+                if (buaVar != null) {
+                    this.d.removeCallbacks(buaVar);
+                    this.h = null;
                 }
-                z = true;
             }
         }
-        kx4[] kx4VarArr5 = new kx4[kx4VarArr3.length];
-        int i3 = 0;
-        for (kx4 kx4Var2 : kx4VarArr3) {
-            if (Arrays.binarySearch(jArr, kx4Var2.b()) >= 0) {
-                kx4VarArr5[i3] = kx4Var2;
-                i3++;
+    }
+
+    public final boolean f(int i2) {
+        synchronized (i) {
+            if (d()) {
+                Locale locale = Locale.ROOT;
+                long j = this.e;
+                e(i2, null, "clearing request " + j);
+                return true;
             }
+            return false;
         }
-        v23 v23Var = kx4.k;
-        Arrays.sort(kx4VarArr5, 0, i3, v23Var);
-        if (!z) {
-            for (int i4 = 0; i4 < i3; i4++) {
-                kx4 kx4Var3 = kx4VarArr5[i4];
-                int binarySearch2 = Arrays.binarySearch(kx4VarArr, kx4Var3, v23Var);
-                if (binarySearch2 >= 0 && kx4VarArr[binarySearch2] == kx4Var3) {
-                }
-            }
-            return kx4VarArr;
-        }
-        return ly4.e(kx4VarArr4, i2, kx4VarArr5, 0, i3);
     }
 }

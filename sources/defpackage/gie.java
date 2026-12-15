@@ -1,15 +1,15 @@
 package defpackage;
-public final class gie implements fz7 {
+public final class gie implements gz7 {
     public static final gie a = new Object();
 
     static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)));
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
+            hz7 hz7Var = (hz7) obj2;
             throw null;
         }
         throw new ClassCastException();

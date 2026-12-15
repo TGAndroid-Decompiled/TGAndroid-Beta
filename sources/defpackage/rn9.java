@@ -1,28 +1,227 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
 import android.view.View;
-public final class rn9 extends fic {
-    public static final int b = 0;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_iv;
+public final class rn9 extends wz0 {
+    public final int O1;
+    public final zmc P1;
+    public tjc Q1;
+    public final FrameLayout R1;
+    public final FrameLayout S1;
+    public final vs9 T1;
+    public final FrameLayout U1;
+    public final ax3 V1;
+    public final o61 W1;
+    public boolean X1;
+    public int Y1;
+    public TL_iv.RichMessage Z1;
 
-    static {
-        fic.h(new fic());
+    public rn9(int i, ayb aybVar, zmc zmcVar, Context context) {
+        super(context, null, true, false, aybVar);
+        this.O1 = i;
+        this.P1 = zmcVar;
+        int i2 = eyb.U6;
+        p0(i2);
+        I(i2);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.R1 = frameLayout;
+        TextView textView = new TextView(context);
+        textView.setText(ii6.M0(2131754045, null));
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(bm.o());
+        int i3 = eyb.A6;
+        gzb.X(textView, i3, aybVar);
+        textView.setGravity(19);
+        frameLayout.addView(textView, j3f.d(-1, 56.0f, 51, 22.0f, 6.0f, 56.0f, 0.0f));
+        this.y1 = bm.M(-8.0f);
+        ImageView k = jo4.k(context, 2131231275);
+        k.setScaleType(ImageView.ScaleType.CENTER);
+        gzb.s(k, i3, aybVar, PorterDuff.Mode.SRC_IN);
+        t9f.a(k);
+        k.setOnClickListener(new View.OnClickListener(this) {
+            public final rn9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                rn9 rn9Var = this.b;
+                switch (b) {
+                    case 0:
+                        rn9Var.dismiss();
+                        return;
+                    default:
+                        ax3 ax3Var = rn9Var.V1;
+                        if (!rn9Var.X1) {
+                            TL_iv.RichMessage richMessage = rn9Var.Z1;
+                            if (richMessage != null) {
+                                zmc zmcVar2 = rn9Var.P1;
+                                if (zmcVar2 != null) {
+                                    zmcVar2.a(richMessage);
+                                }
+                                rn9Var.dismiss();
+                                return;
+                            }
+                            String trim = ax3Var.d.getText().toString().trim();
+                            if (!TextUtils.isEmpty(trim)) {
+                                rn9Var.X1 = true;
+                                rn9Var.W1.setLoading(true);
+                                TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI = new TLRPC.TL_messages_composeRichMessageWithAI();
+                                TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
+                                inputaicomposetonesingleuse.custom_prompt = trim;
+                                tL_messages_composeRichMessageWithAI.tone = inputaicomposetonesingleuse;
+                                rn9Var.Y1 = ConnectionsManager.getInstance(rn9Var.O1).sendRequest(tL_messages_composeRichMessageWithAI, new s75(rn9Var, (byte) 27));
+                                bm.w1(ax3Var.d);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        frameLayout.addView(k, j3f.d(48, 48.0f, 53, 0.0f, 10.0f, 12.0f, 0.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.S1 = frameLayout2;
+        vs9 vs9Var = new vs9(i, aybVar, context);
+        this.T1 = vs9Var;
+        vs9Var.setPadding(bm.M(14.0f), bm.M(12.0f), bm.M(14.0f), bm.M(12.0f));
+        int M = bm.M(12.0f);
+        int i4 = eyb.X5;
+        ShapeDrawable Y = eyb.Y(M, eyb.u0(i4, aybVar));
+        czb M2 = gzb.M(i4);
+        vs9Var.setBackground(Y);
+        gzb.j(vs9Var, Y, M2, null, aybVar);
+        frameLayout2.addView(vs9Var, j3f.c(-2.0f, -1));
+        frameLayout2.setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), 0);
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.U1 = frameLayout3;
+        ax3 ax3Var = new ax3(context, ii6.M0(2131754043, null), true, false, mj7.s1(i).n4.e0.f(), aybVar);
+        this.V1 = ax3Var;
+        zw3 zw3Var = ax3Var.d;
+        zw3Var.setImeOptions(6);
+        zw3Var.setMaxLines(5);
+        ShapeDrawable Y2 = eyb.Y(bm.M(20.0f), eyb.u0(i4, aybVar));
+        czb M3 = gzb.M(i4);
+        ax3Var.setBackground(Y2);
+        gzb.j(ax3Var, Y2, M3, null, aybVar);
+        zw3Var.addTextChangedListener(new qn9(this));
+        frameLayout3.addView(ax3Var, j3f.c(-2.0f, -1));
+        frameLayout3.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
+        o61 i5 = l4c.i(24, aybVar, context, true);
+        this.W1 = i5;
+        i5.i(ii6.M0(2131754044, null), false, true);
+        i5.setOnClickListener(new View.OnClickListener(this) {
+            public final rn9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                rn9 rn9Var = this.b;
+                switch (b) {
+                    case 0:
+                        rn9Var.dismiss();
+                        return;
+                    default:
+                        ax3 ax3Var2 = rn9Var.V1;
+                        if (!rn9Var.X1) {
+                            TL_iv.RichMessage richMessage = rn9Var.Z1;
+                            if (richMessage != null) {
+                                zmc zmcVar2 = rn9Var.P1;
+                                if (zmcVar2 != null) {
+                                    zmcVar2.a(richMessage);
+                                }
+                                rn9Var.dismiss();
+                                return;
+                            }
+                            String trim = ax3Var2.d.getText().toString().trim();
+                            if (!TextUtils.isEmpty(trim)) {
+                                rn9Var.X1 = true;
+                                rn9Var.W1.setLoading(true);
+                                TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI = new TLRPC.TL_messages_composeRichMessageWithAI();
+                                TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
+                                inputaicomposetonesingleuse.custom_prompt = trim;
+                                tL_messages_composeRichMessageWithAI.tone = inputaicomposetonesingleuse;
+                                rn9Var.Y1 = ConnectionsManager.getInstance(rn9Var.O1).sendRequest(tL_messages_composeRichMessageWithAI, new s75(rn9Var, (byte) 27));
+                                bm.w1(ax3Var2.d);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        this.b.addView(i5, j3f.d(-1, 48.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
+        ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).leftMargin += this.s0;
+        ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).rightMargin += this.s0;
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.j1.setItemAnimator(ve3Var);
+        eg9 eg9Var = this.j1;
+        int i6 = this.s0;
+        eg9Var.setPadding(i6, 0, i6, bm.M(72.0f));
+        this.j1.setClipToPadding(false);
+        this.Q1.O(false);
+        T0();
     }
 
     @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        ((sn9) view).h((wl0) gicVar.H, (dr9) gicVar.I);
+    public final dg9 B0(eg9 eg9Var) {
+        tjc tjcVar = new tjc(eg9Var, getContext(), this.O1, 0, true, new gr8(this, (byte) 13), this.H0);
+        this.Q1 = tjcVar;
+        return tjcVar;
     }
 
     @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        sn9 sn9Var = new sn9(i, yxbVar, context);
-        sn9Var.setBackground(new qp9(cyb.u0(cyb.X5, yxbVar)));
-        return sn9Var;
+    public final CharSequence E0() {
+        return ii6.M0(2131754045, null);
+    }
+
+    public final void T0() {
+        TL_iv.RichMessage richMessage = this.Z1;
+        o61 o61Var = this.W1;
+        if (richMessage != null) {
+            o61Var.setEnabled(true);
+        } else {
+            o61Var.setEnabled(!TextUtils.isEmpty(this.V1.d.getText().toString().trim()));
+        }
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final void dismiss() {
+        if (this.Y1 != 0) {
+            ConnectionsManager.getInstance(this.O1).cancelRequest(this.Y1, true);
+            this.Y1 = 0;
+        }
+        bm.w1(this.V1.d);
+        super.dismiss();
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        bm.g3(new j49(this, (byte) 20), 200L);
     }
 }

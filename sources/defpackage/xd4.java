@@ -1,61 +1,43 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class xd4 implements Continuation, NativeLifecycleLock.NativePointerCallable, bib {
+public final class xd4 implements Runnable {
     public final byte a;
     public final String b;
+    public final he4 c;
 
-    public xd4(mo2 mo2Var, String str) {
-        this.a = (byte) 2;
-        this.b = str;
-    }
-
-    @Override
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override
-    public final Bitmap g(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 1:
-                if (task.isSuccessful()) {
-                    String str2 = (String) task.getResult();
-                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
-                        return str;
-                    }
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                throw new ExecutionException(task.getException());
-            default:
-                if (!task.isSuccessful()) {
-                    return Tasks.forException(mo2.q(task));
-                }
-                return Tasks.forResult(new Pair((String) task.getResult(), str));
-        }
-    }
-
-    public xd4(String str, byte b) {
+    public xd4(String str, he4 he4Var, byte b) {
         this.a = b;
         this.b = str;
+        this.c = he4Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        he4 he4Var = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                je4 h = ee4.h(str);
+                h.b();
+                he4 he4Var2 = h.l;
+                if (he4Var2 != null && he4Var2.c == he4Var.c) {
+                    h.l = null;
+                }
+                h.b.add(he4Var);
+                h.c();
+                if (h.h) {
+                    ee4.e.cancelRunnable(h.d);
+                    h.g = false;
+                    h.h = false;
+                }
+                h.d(1000L);
+                return;
+            default:
+                je4 h2 = ee4.h(str);
+                h2.b();
+                h2.l = he4Var;
+                h2.c();
+                return;
+        }
     }
 }

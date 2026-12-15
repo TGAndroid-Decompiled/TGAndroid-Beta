@@ -1,6 +1,4 @@
 package defpackage;
-public final class mqd {
-    public int a;
-    public long b;
-    public Object c;
+public abstract class mqd {
+    public static final Object a = new Object();
 }

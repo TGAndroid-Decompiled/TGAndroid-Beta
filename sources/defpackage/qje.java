@@ -1,23 +1,17 @@
 package defpackage;
-public enum qje {
-    VOID(Void.class),
-    INT(Integer.class),
-    LONG(Long.class),
-    FLOAT(Float.class),
-    DOUBLE(Double.class),
-    BOOLEAN(Boolean.class),
-    STRING(String.class),
-    BYTE_STRING(qae.class),
-    ENUM(Integer.class),
-    MESSAGE(Object.class);
-    
-    public final Class a;
+public final class qje implements gz7 {
+    public static final qje a = new Object();
 
     static {
-        qae qaeVar = qae.c;
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)), 4)), 5)));
     }
 
-    qje(Class cls) {
-        this.a = cls;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

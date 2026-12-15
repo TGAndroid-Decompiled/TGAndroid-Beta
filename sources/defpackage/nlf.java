@@ -1,35 +1,29 @@
 package defpackage;
-public final class nlf extends luf {
-    private static final nlf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
 
-    static {
-        nlf nlfVar = new nlf();
-        zzb = nlfVar;
-        luf.e(nlf.class, nlfVar);
-    }
-
-    @Override
-    public final Object h(int i, luf lufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new kuf(zzb);
-                }
-                return new nlf();
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class nlf extends wed implements slf {
+    public final llf Z(iz7 iz7Var, amf amfVar) {
+        llf wedVar;
+        Parcel R = R();
+        int i = owd.a;
+        R.writeStrongBinder(iz7Var);
+        R.writeInt(1);
+        amfVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            wedVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
+            if (queryLocalInterface instanceof llf) {
+                wedVar = (llf) queryLocalInterface;
+            } else {
+                wedVar = new wed(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
             }
-            return new iwf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
         }
-        return (byte) 1;
+        T.recycle();
+        return wedVar;
     }
 }

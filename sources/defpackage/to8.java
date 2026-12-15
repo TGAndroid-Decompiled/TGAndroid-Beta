@@ -1,52 +1,47 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.util.SparseBooleanArray;
 public final class to8 {
-    public static final to8 b = new so8().b();
-    public static final String c;
-    public final ho4 a;
+    public static final io4 b;
+    public static final io4 c;
+    public final w41 a;
 
     static {
-        String str = nmc.a;
-        c = "0";
+        int[] iArr;
+        int[] iArr2;
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            m7f.p(!false);
+            sparseBooleanArray.append(i, true);
+        }
+        m7f.p(!false);
+        b = new io4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            m7f.p(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        m7f.p(!false);
+        c = new io4(sparseBooleanArray2);
     }
 
-    public to8(ho4 ho4Var) {
-        this.a = ho4Var;
+    public to8(uo8 uo8Var) {
+        w41 w41Var = new w41();
+        this.a = w41Var;
+        w41Var.c(uo8Var.a);
     }
 
-    public final boolean a(int i) {
-        return this.a.a.get(i);
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            ho4 ho4Var = this.a;
-            if (i < ho4Var.a.size()) {
-                arrayList.add(Integer.valueOf(ho4Var.a(i)));
-                i++;
-            } else {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
-            }
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.b(i);
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof to8)) {
-            return false;
-        }
-        return this.a.equals(((to8) obj).a);
+    public final uo8 b() {
+        return new uo8(this.a.f());
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public to8() {
+        this.a = new w41();
     }
 }

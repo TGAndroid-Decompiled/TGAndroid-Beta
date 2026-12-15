@@ -2,37 +2,30 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 public final class awc implements Runnable {
     public final byte a;
-    public final VoIPService b;
+    public final TLObject b;
     public final ArrayList c;
     public final ArrayList d;
-    public final ArrayList e;
-    public final String f;
+    public final Runnable e;
 
-    public awc(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
+    public awc(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = tLObject;
         this.c = arrayList;
         this.d = arrayList2;
-        this.e = arrayList3;
-        this.f = str;
+        this.e = runnable;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        String str = this.f;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        ArrayList arrayList3 = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                VoIPService.x1(voIPService, arrayList3, arrayList2, arrayList, str);
+                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
                 return;
             default:
-                VoIPService.D0(voIPService, arrayList3, arrayList2, arrayList, str);
+                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
                 return;
         }
     }

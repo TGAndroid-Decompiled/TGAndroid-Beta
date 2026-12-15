@@ -1,68 +1,55 @@
 package defpackage;
-public enum clf implements kxd {
-    NO_ERROR(0),
-    NATIVE_LIBRARY_LOAD_ERROR(1),
-    INCOMPATIBLE_OUTPUT(2),
-    INCOMPATIBLE_TFLITE_VERSION(3),
-    MISSING_OP(4),
-    DATA_TYPE_ERROR(6),
-    TFLITE_INTERNAL_ERROR(7),
-    TFLITE_UNKNOWN_ERROR(8),
-    REMOTE_MODEL_INVALID(9),
-    TIME_OUT_FETCHING_MODEL_METADATA(5),
-    MODEL_NOT_DOWNLOADED(100),
-    URI_EXPIRED(101),
-    NO_NETWORK_CONNECTION(102),
-    METERED_NETWORK(103),
-    DOWNLOAD_FAILED(104),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(105),
-    NATIVE_LIBRARY_LOAD_ERROR(106),
-    REMOTE_MODEL_INVALID(107),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(108),
-    NATIVE_LIBRARY_LOAD_ERROR(109),
-    REMOTE_MODEL_INVALID(110),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(111),
-    NATIVE_LIBRARY_LOAD_ERROR(112),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(113),
-    NATIVE_LIBRARY_LOAD_ERROR(114),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(115),
-    NATIVE_LIBRARY_LOAD_ERROR(116),
-    OPTIONAL_MODULE_NOT_AVAILABLE(201),
-    OPTIONAL_MODULE_INIT_ERROR(202),
-    OPTIONAL_MODULE_INFERENCE_ERROR(203),
-    NATIVE_LIBRARY_LOAD_ERROR(204),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(205),
-    NATIVE_LIBRARY_LOAD_ERROR(206),
-    OPTIONAL_MODULE_CREATE_ERROR(207),
-    CAMERAX_SOURCE_ERROR(301),
-    CAMERA1_SOURCE_CANT_START_ERROR(302),
-    CAMERA1_SOURCE_NO_SUITABLE_SIZE_ERROR(303),
-    CAMERA1_SOURCE_NO_SUITABLE_FPS_ERROR(304),
-    CAMERA1_SOURCE_NO_BYTE_SOURCE_FOUND_ERROR(305),
-    CODE_SCANNER_UNAVAILABLE(400),
-    CODE_SCANNER_CANCELLED(401),
-    CODE_SCANNER_CAMERA_PERMISSION_NOT_GRANTED(402),
-    CODE_SCANNER_APP_NAME_UNAVAILABLE(403),
-    CODE_SCANNER_TASK_IN_PROGRESS(404),
-    CODE_SCANNER_PIPELINE_INITIALIZATION_ERROR(405),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(406),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(407),
-    LOW_LIGHT_AUTO_EXPOSURE_COMPUTATION_FAILURE(500),
-    LOW_LIGHT_IMAGE_CAPTURE_PROCESSING_FAILURE(501),
-    PERMISSION_DENIED(600),
-    CANCELLED(601),
-    GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(602),
-    LOW_MEMORY(603),
-    UNKNOWN_ERROR(9999);
-    
-    public final short a;
 
-    clf(int i) {
-        this.a = i;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+public final class clf {
+    public final byte a;
+    public final h07 b;
+
+    public clf(h07 h07Var, byte b) {
+        this.a = b;
+        this.b = h07Var;
     }
 
-    @Override
-    public final int zza() {
-        return this.a;
+    public final void a(en9 en9Var) {
+        byte b = this.a;
+        h07 h07Var = this.b;
+        rsd rsdVar = (rsd) en9Var;
+        switch (b) {
+            case 0:
+                Status a = rsdVar.a();
+                int i = a.a;
+                if (i != 0) {
+                    cl6 cl6Var = h07Var.a;
+                    String str = a.b;
+                    Log.w(cl6Var.a, cl6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + str, new Object[0]));
+                }
+                h07Var.l = null;
+                if (!h07Var.h.isEmpty()) {
+                    bi9 bi9Var = h07Var.i;
+                    xz3 xz3Var = h07Var.j;
+                    bi9Var.removeCallbacks(xz3Var);
+                    bi9Var.postDelayed(xz3Var, 500L);
+                    return;
+                }
+                return;
+            default:
+                Status a2 = rsdVar.a();
+                int i2 = a2.a;
+                if (i2 != 0) {
+                    cl6 cl6Var2 = h07Var.a;
+                    String str2 = a2.b;
+                    Log.w(cl6Var2.a, cl6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + str2, new Object[0]));
+                }
+                h07Var.k = null;
+                if (!h07Var.h.isEmpty()) {
+                    bi9 bi9Var2 = h07Var.i;
+                    xz3 xz3Var2 = h07Var.j;
+                    bi9Var2.removeCallbacks(xz3Var2);
+                    bi9Var2.postDelayed(xz3Var2, 500L);
+                    return;
+                }
+                return;
+        }
     }
 }

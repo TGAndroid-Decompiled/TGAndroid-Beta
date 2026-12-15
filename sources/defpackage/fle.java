@@ -1,29 +1,17 @@
 package defpackage;
+public final class fle implements gz7 {
+    public static final fle a = new Object();
 
-import java.util.AbstractMap;
-public final class fle extends lje {
-    public final lle r;
-
-    public fle(lle lleVar) {
-        super((byte) 5);
-        this.r = lleVar;
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final Object get(int i) {
-        lle lleVar = this.r;
-        ohf.a(i, lleVar.x);
-        Object[] objArr = lleVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.x;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

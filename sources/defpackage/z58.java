@@ -1,26 +1,28 @@
 package defpackage;
 public final class z58 implements Runnable {
     public final byte a;
-    public final b68 b;
-    public final oy c;
+    public final c68 b;
 
-    public z58(b68 b68Var, oy oyVar, byte b) {
+    public z58(c68 c68Var, byte b) {
         this.a = b;
-        this.b = b68Var;
-        this.c = oyVar;
+        this.b = c68Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        oy oyVar = this.c;
-        b68 b68Var = this.b;
+        c68 c68Var = this.b;
         switch (b) {
             case 0:
-                b68Var.p(oyVar, true);
+                c68Var.c = null;
+                jv8 jv8Var = c68Var.a;
+                if (jv8Var != null) {
+                    jv8Var.o2();
+                    return;
+                }
                 return;
             default:
-                b68Var.f.f(new z58(b68Var, oyVar, (byte) 0));
+                c68Var.b();
                 return;
         }
     }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface p2 extends ne6 {
+public interface p2 extends oe6 {
 }

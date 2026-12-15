@@ -1,85 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class ey7 extends d6 {
-    public final Context a;
-    public final hy7 b;
+import android.content.SharedPreferences;
+public final class ey7 {
+    public final int a;
 
-    public ey7(hy7 hy7Var, Context context) {
-        this.b = hy7Var;
-        this.a = context;
+    public ey7(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void b(int i) {
-        int i2;
-        int i3;
-        bva bvaVar;
-        hy7 hy7Var = this.b;
-        yxb yxbVar = hy7Var.f;
-        SparseArray sparseArray = hy7Var.J;
-        if (i == -1) {
-            bvaVar = ((e) hy7Var).simpleActionBar;
-            if (bvaVar.M()) {
-                hy7Var.e0();
-                return;
-            } else {
-                hy7Var.finishFragment();
-                return;
-            }
+    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ey7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
+    }
+
+    public final SharedPreferences b() {
+        return mj7.s1(this.a).Z3;
+    }
+
+    public final int c(int i, long j, long j2, String str) {
+        String p = qx7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains(str + p)) {
+            return e37.g(str, p, b(), i);
         }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yxbVar, hy7Var.getParentActivity());
-            String G = hi6.G(sparseArray.size(), "DeleteTones", new Object[0]);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = G;
-            deVar.U = bm.V2(hi6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
-            alertDialog$Builder.g(hi6.M0(2131752564, null), new ps7((byte) 7));
-            alertDialog$Builder.j(hi6.M0(2131751557, null), new ts6(this, (byte) 22));
-            TextView textView = (TextView) alertDialog$Builder.o().d(-1);
-            if (textView != null) {
-                ezb.X(textView, cyb.k7, yxbVar);
-            }
-        } else if (i == 2) {
-            int size = sparseArray.size();
-            Context context = this.a;
-            if (size == 1) {
-                Intent intent = new Intent(context, LaunchActivity.class);
-                intent.setAction("android.intent.action.SEND");
-                i3 = ((e) hy7Var).currentAccount;
-                Uri a = ((fy7) sparseArray.valueAt(0)).a(i3);
-                if (a != null) {
-                    intent.putExtra("android.intent.extra.STREAM", a);
-                    context.startActivity(intent);
-                }
-            } else {
-                Intent intent2 = new Intent(context, LaunchActivity.class);
-                intent2.setAction("android.intent.action.SEND_MULTIPLE");
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
-                    i2 = ((e) hy7Var).currentAccount;
-                    Uri a2 = ((fy7) sparseArray.valueAt(i4)).a(i2);
-                    if (a2 != null) {
-                        arrayList.add(a2);
-                    }
-                }
-                if (!arrayList.isEmpty()) {
-                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
-                    context.startActivity(intent2);
-                }
-            }
-            hy7Var.e0();
-            hy7Var.j0();
-            hy7Var.e.f();
+        return e37.g(str, qx7.p(j, 0L, true), b(), i);
+    }
+
+    public final long d(long j, long j2) {
+        String p = qx7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains("sound_document_id_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getLong("sound_document_id_" + p, 0L);
         }
+        String p2 = qx7.p(j, 0L, true);
+        SharedPreferences b3 = b();
+        return b3.getLong("sound_document_id_" + p2, 0L);
+    }
+
+    public final boolean e(long j, long j2) {
+        String p = qx7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("custom_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getBoolean("custom_" + p, false);
+        }
+        String p2 = qx7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getBoolean("custom_" + p2, false);
+    }
+
+    public final String f(long j, long j2) {
+        String p = qx7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("sound_path_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getString("sound_path_" + p, null);
+        }
+        String p2 = qx7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getString("sound_path_" + p2, null);
     }
 }

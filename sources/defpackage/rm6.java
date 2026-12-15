@@ -1,48 +1,175 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class rm6 implements vd {
-    public final byte a;
-    public final xm6 b;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class rm6 extends twa {
+    public final lo6 E;
+    public final wl6 a;
+    public final TextView b;
+    public final TextView c;
+    public final lza d;
+    public final hb9 e;
+    public Bundle f;
+    public String h;
+    public boolean n;
+    public String r;
+    public String s;
+    public String w;
+    public boolean x;
+    public final om6 y;
 
-    public rm6(xm6 xm6Var, byte b) {
-        this.a = b;
-        this.b = xm6Var;
+    public rm6(defpackage.lo6 r20, android.content.Context r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rm6.<init>(lo6, android.content.Context):void");
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        xm6 xm6Var = this.b;
-        switch (b) {
-            case 0:
-                xm6Var.c(true);
-                xm6Var.Q.L1(0, true, null, true);
-                xm6Var.n();
-                return;
-            case 1:
-                xm6Var.Q.u0.popup = false;
-                xm6Var.h(null);
-                return;
-            case 2:
-                ko6 ko6Var = xm6Var.Q;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ko6Var.getParentActivity());
-                String M0 = hi6.M0(2131743754, "TermsOfService");
-                de deVar2 = alertDialog$Builder.a;
-                deVar2.S = M0;
-                deVar2.U = hi6.M0(2131743535, "TosDecline");
-                alertDialog$Builder.j(hi6.M0(2131744954, "SignUp"), new rm6(xm6Var, (byte) 3));
-                alertDialog$Builder.g(hi6.M0(2131751563, "Decline"), new rm6(xm6Var, (byte) 4));
-                ko6Var.showDialog(deVar2);
-                return;
-            case 3:
-                xm6Var.Q.u0.popup = false;
-                xm6Var.h(null);
-                return;
-            default:
-                xm6Var.c(true);
-                xm6Var.Q.L1(0, true, null, true);
-                return;
+    public final boolean a() {
+        return true;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final boolean c(boolean z) {
+        this.E.z1(true, true);
+        this.f = null;
+        this.n = false;
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        this.n = false;
+    }
+
+    @Override
+    public String getHeaderName() {
+        return ii6.M0(2131748444, "LoginPassword");
+    }
+
+    @Override
+    public final void h(String str) {
+        int i;
+        if (this.n) {
+            return;
         }
+        wl6 wl6Var = this.a;
+        wl6Var.e = true;
+        for (zm2 zm2Var : wl6Var.f) {
+            zm2Var.C(0.0f);
+        }
+        String code = wl6Var.getCode();
+        if (code.length() == 0) {
+            n(false);
+            return;
+        }
+        this.n = true;
+        lo6 lo6Var = this.E;
+        lo6Var.C1(0, true);
+        TLRPC.TL_auth_checkRecoveryPassword tL_auth_checkRecoveryPassword = new TLRPC.TL_auth_checkRecoveryPassword();
+        tL_auth_checkRecoveryPassword.code = code;
+        i = ((e) lo6Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(tL_auth_checkRecoveryPassword, new oz3(this, code, (byte) 20), 10);
+    }
+
+    @Override
+    public final void j() {
+        bm.g3(new om6(this, (byte) 0), lo6.C0);
+    }
+
+    @Override
+    public final void k(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("recoveryview_params");
+        this.f = bundle2;
+        if (bundle2 != null) {
+            m(bundle2, true);
+        }
+        String string = bundle.getString("recoveryview_code");
+        if (string != null) {
+            this.a.setText(string);
+        }
+    }
+
+    @Override
+    public final void l(Bundle bundle) {
+        String code = this.a.getCode();
+        if (code != null && code.length() != 0) {
+            bundle.putString("recoveryview_code", code);
+        }
+        Bundle bundle2 = this.f;
+        if (bundle2 != null) {
+            bundle.putBundle("recoveryview_params", bundle2);
+        }
+    }
+
+    @Override
+    public final void m(Bundle bundle, boolean z) {
+        if (bundle == null) {
+            return;
+        }
+        wl6 wl6Var = this.a;
+        wl6Var.setText("");
+        this.f = bundle;
+        this.h = bundle.getString("password");
+        this.r = this.f.getString("requestPhone");
+        this.s = this.f.getString("phoneHash");
+        this.w = this.f.getString("phoneCode");
+        String string = this.f.getString("email_unconfirmed_pattern");
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(string);
+        int indexOf = string.indexOf(42);
+        int lastIndexOf = string.lastIndexOf(42);
+        if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
+            ?? obj = new Object();
+            obj.a |= 256;
+            obj.b = indexOf;
+            int i = lastIndexOf + 1;
+            obj.c = i;
+            valueOf.setSpan(new ywb(obj, 0), indexOf, i, 0);
+        }
+        this.d.setText(bm.n0(ii6.M0(2131745720, null), valueOf));
+        this.E.O1(wl6Var);
+        wl6Var.requestFocus();
+    }
+
+    public final void n(boolean z) {
+        wl6 wl6Var = this.a;
+        if (this.E.getParentActivity() == null) {
+            return;
+        }
+        try {
+            wl6Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        if (z) {
+            for (zm2 zm2Var : wl6Var.f) {
+                zm2Var.setText("");
+            }
+        }
+        for (zm2 zm2Var2 : wl6Var.f) {
+            zm2Var2.B(1.0f);
+        }
+        wl6Var.f[0].requestFocus();
+        bm.D3(10.0f, wl6Var, new om6(this, (byte) 2));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        removeCallbacks(this.y);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.b.setTextColor(eyb.v0(null, eyb.A6, false));
+        this.c.setTextColor(eyb.v0(null, eyb.x6, false));
+        this.d.setTextColor(eyb.v0(null, eyb.k6, false));
+        this.a.invalidate();
     }
 }

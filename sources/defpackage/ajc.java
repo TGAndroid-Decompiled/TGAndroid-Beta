@@ -1,23 +1,81 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class ajc implements xmc {
-    public final byte a;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.tl.TL_update;
+public final class ajc extends TLObject {
+    public final boolean a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final String f;
+    public final bjc i;
+
+    public ajc(bjc bjcVar, NativeByteBuffer nativeByteBuffer) {
+        this.i = bjcVar;
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 2058772876) {
+            this.b = nativeByteBuffer.readInt64(true);
+            this.d = nativeByteBuffer.readInt32(true);
+            this.e = nativeByteBuffer.readString(true);
+            this.f = nativeByteBuffer.readString(true);
+        } else if (readInt32 == 2058772877) {
+            this.c = nativeByteBuffer.readInt64(true);
+            this.d = nativeByteBuffer.readInt32(true);
+            this.e = nativeByteBuffer.readString(true);
+            this.f = nativeByteBuffer.readString(true);
+        } else {
+            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+        }
+    }
+
+    public final long a() {
+        bjc bjcVar = this.i;
+        return (mj7.s1(bjcVar.a).n4.r3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(bjcVar.a).getCurrentTime()) - this.d;
+    }
 
     @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                return;
-            default:
-                View view = (View) obj;
-                if (view instanceof qac) {
-                    ((qac) view).a(true);
-                    return;
-                }
-                return;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.a;
+        String str = this.f;
+        String str2 = this.e;
+        int i = this.d;
+        if (z) {
+            outputSerializedData.writeInt32(2058772877);
+            outputSerializedData.writeInt64(this.c);
+            outputSerializedData.writeInt32(i);
+            outputSerializedData.writeString(str2);
+            outputSerializedData.writeString(str);
+            return;
         }
+        outputSerializedData.writeInt32(2058772876);
+        outputSerializedData.writeInt64(this.b);
+        outputSerializedData.writeInt32(i);
+        outputSerializedData.writeString(str2);
+        outputSerializedData.writeString(str);
+    }
+
+    public ajc(bjc bjcVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        this.i = bjcVar;
+        this.b = tL_updateNewAuthorization.hash;
+        this.d = tL_updateNewAuthorization.date;
+        this.e = tL_updateNewAuthorization.device;
+        this.f = tL_updateNewAuthorization.location;
+    }
+
+    public ajc(bjc bjcVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        this.i = bjcVar;
+        this.a = true;
+        long j = tL_updateNewBotConnection.bot_id;
+        this.c = j;
+        this.b = j;
+        this.d = tL_updateNewBotConnection.date;
+        this.e = tL_updateNewBotConnection.device;
+        this.f = tL_updateNewBotConnection.location;
     }
 }

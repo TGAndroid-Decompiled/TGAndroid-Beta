@@ -1,184 +1,102 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-public final class if5 {
-    public final tub d;
-    public final tub e;
-    public final tub f;
-    public wb g;
-    public int j;
-    public final Paint a = new Paint(1);
-    public final Paint b = new Paint(1);
-    public final jf5[] c = new jf5[4];
-    public boolean h = true;
-    public final gn i = new gn(new wb5(this, (byte) 3), 320, f73.h, 0);
-    public final RectF k = new RectF();
-    public final RectF l = new RectF();
-    private final Path m = new Path();
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import org.telegram.ui.LaunchActivity;
+public final class if5 extends Dialog {
+    public final ls1 a;
+    public final wb b;
+    public Bitmap c;
+    public Paint d;
+    public BitmapShader e;
+    public final Matrix f;
+    public float h;
+    public ValueAnimator n;
+    public boolean r;
 
-    public if5() {
-        int i = 0;
-        while (true) {
-            jf5[] jf5VarArr = this.c;
-            if (i < jf5VarArr.length) {
-                jf5VarArr[i] = new jf5(i);
-                i++;
-            } else {
-                this.a.setColor(cyb.v0(null, cyb.ch, false));
-                this.d = new tub(hi6.M0(2131751780, null), 12.0f, bm.o());
-                tub tubVar = new tub(hi6.M0(2131751778, null), 11.0f, null);
-                tubVar.l(99);
-                tubVar.o(bm.M(200.0f));
-                tubVar.k(bm.M(2.66f));
-                this.e = tubVar;
-                this.f = new tub(hi6.M0(2131751779, null), 14.0f, bm.o());
-                b(null);
-                return;
-            }
+    public if5(LaunchActivity launchActivity, wb wbVar) {
+        super(launchActivity, 2131755352);
+        this.f = new Matrix();
+        this.b = wbVar;
+        wbVar.setVisibility(4);
+        bm.m2(new m85(this, wbVar, (byte) 7), 14.0f);
+        ls1 ls1Var = new ls1(this, launchActivity, wbVar);
+        this.a = ls1Var;
+        ls1Var.setOnClickListener(new vh3(this, (byte) 29));
+    }
+
+    public final void a(float f, hf5 hf5Var) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new nd4(this, (byte) 15));
+        this.n.addListener(new mo4(this, f, hf5Var, (byte) 1));
+        this.n.setDuration(420L);
+        this.n.setInterpolator(f73.h);
+        this.n.start();
+    }
+
+    public final void b() {
+        super.dismiss();
+    }
+
+    @Override
+    public final void dismiss() {
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        a(0.0f, new hf5(this, (byte) 0));
+        try {
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
     }
 
-    public final boolean a(Canvas canvas, float f, float f2) {
-        int M;
-        canvas.save();
-        tub tubVar = this.d;
-        tubVar.p = f - bm.M(132.0f);
-        int f3 = hp2.f(f2, this.j, cyb.v0(null, cyb.ch, false));
-        Paint paint = this.a;
-        paint.setColor(f3);
-        float d = this.i.d(this.h);
-        float j = tubVar.j() + bm.M(86.0f) + bm.M(14.0f);
-        float M2 = bm.M(28.0f);
-        float M3 = bm.M(232.0f);
-        float h = this.e.h() + bm.M(54.0f) + bm.M(50.0f);
-        float U1 = bm.U1(j, M3, f2);
-        float U12 = bm.U1(M2, h, f2);
-        float X1 = bm.X1(f2, bm.M(14.0f), bm.M(16.0f));
-        RectF rectF = bm.P;
-        rectF.set((f - U1) / 2.0f, 0.0f, (f + U1) / 2.0f, U12);
-        canvas.drawRoundRect(rectF, X1, X1, paint);
-        this.m.rewind();
-        this.m.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.m);
-        int M4 = bm.M(18.0f);
-        int M5 = bm.M(30.0f);
-        int i = M4 / 2;
-        int centerY = ((int) rectF.centerY()) - i;
-        int centerY2 = ((int) rectF.centerY()) + i;
-        int M6 = bm.M(7.0f);
-        int M7 = bm.M(10.0f);
-        float f4 = M4 / 2.0f;
-        float f5 = centerY;
-        int M8 = bm.M(7.0f) + ((int) rectF.left);
-        float f6 = centerY2;
-        RectF rectF2 = this.k;
-        rectF2.set((M7 + (M6 + ((int) rectF.left))) - f4, f5, bm.M(10.0f) + M8 + f4, f6);
-        float f7 = f / 2.0f;
-        float f8 = f7 - (M << 1);
-        float M9 = (int) ((M3 - bm.M(32.0f)) / 4.0f);
-        float f9 = (int) ((0.5f * M9) + f8);
-        float f10 = M5 / 2.0f;
-        RectF rectF3 = this.l;
-        rectF3.set(f9 - f10, (int) ((rectF.top + bm.M(27.33f)) - f10), f9 + f10, (int) (rectF.top + bm.M(27.33f) + f10));
-        bm.d2(f2, rectF2, rectF3, rectF3);
-        jf5[] jf5VarArr = this.c;
-        boolean b = jf5VarArr[0].b(canvas, rectF3, f2);
-        rectF2.set((bm.M(10.0f) + (bm.M(27.0f) + ((int) rectF.left))) - f4, f5, bm.M(10.0f) + bm.M(27.0f) + ((int) rectF.left) + f4, f6);
-        float f11 = (int) ((1.5f * M9) + f8);
-        boolean z = b;
-        rectF3.set(f11 - f10, (int) ((rectF.top + bm.M(27.33f)) - f10), f11 + f10, (int) (rectF.top + bm.M(27.33f) + f10));
-        bm.d2(f2, rectF2, rectF3, rectF3);
-        boolean z2 = true;
-        if (jf5VarArr[1].b(canvas, rectF3, f2)) {
-            z = true;
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = o21.a;
+        attributes.flags = i | (-2013060864);
+        bm.i2();
+        attributes.flags |= 1152;
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
         }
-        tubVar.c(f7 - (tubVar.j() / 2.0f), M2 / 2.0f, bm.U1(1.0f, 0.75f, d) * (1.0f - f2), -1, canvas);
-        rectF2.set((bm.M(10.0f) + (((int) rectF.right) - bm.M(47.0f))) - f4, f5, bm.M(10.0f) + (((int) rectF.right) - bm.M(47.0f)) + f4, f6);
-        float f12 = (int) ((M9 * 2.5f) + f8);
-        rectF3.set(f12 - f10, (int) ((rectF.top + bm.M(27.33f)) - f10), f12 + f10, (int) (rectF.top + bm.M(27.33f) + f10));
-        bm.d2(f2, rectF2, rectF3, rectF3);
-        if (jf5VarArr[2].b(canvas, rectF3, f2)) {
-            z = true;
-        }
-        rectF2.set((bm.M(10.0f) + (((int) rectF.right) - bm.M(27.0f))) - f4, f5, bm.M(10.0f) + (((int) rectF.right) - bm.M(27.0f)) + f4, f6);
-        float f13 = (int) ((M9 * 3.5f) + f8);
-        rectF3.set(f13 - f10, (int) ((rectF.top + bm.M(27.33f)) - f10), f13 + f10, (int) (rectF.top + bm.M(27.33f) + f10));
-        bm.d2(f2, rectF2, rectF3, rectF3);
-        if (!jf5VarArr[3].b(canvas, rectF3, f2)) {
-            z2 = z;
-        }
-        if (f2 > 0.0f) {
-            this.e.c(bm.M(16.0f) + (rectF.centerX() - (M3 / 2.0f)), bm.M(54.0f), f2, -1, canvas);
-            Paint paint2 = this.b;
-            paint2.setColor(-16777216);
-            paint2.setAlpha((int) (255.0f * f2));
-            canvas.drawRect(rectF.left, h - bm.M(40.0f), rectF.right, bm.M(0.66f) + (h - bm.M(40.0f)), paint2);
-            this.f.c(rectF.centerX() - (this.f.j() / 2.0f), h - bm.M(20.0f), f2, -1, canvas);
-        }
-        canvas.restore();
-        return z2;
+        window.setAttributes(attributes);
     }
 
-    public final void b(String[] strArr) {
-        boolean z;
-        String str;
-        boolean z2;
-        if (strArr == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        for (int i = 0; i < 4; i++) {
-            jf5 jf5Var = this.c[i];
-            if (strArr == null) {
-                str = null;
-            } else {
-                str = strArr[i];
-            }
-            jd2 jd2Var = jf5Var.k;
-            boolean z3 = jf5Var.f;
-            if (str != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            jf5Var.f = z2;
-            if (str != null && (jf5Var.d == null || !TextUtils.equals(jf5Var.l, str))) {
-                qm qmVar = jf5Var.d;
-                if (qmVar != null) {
-                    qmVar.n(jd2Var);
-                }
-                jf5Var.c = qy3.g(str);
-                int k = dlc.k();
-                ?? drawable = new Drawable();
-                drawable.l = 1.0f;
-                drawable.n = null;
-                drawable.o = null;
-                drawable.g = 21;
-                drawable.h = k;
-                drawable.x();
-                qm.w();
-                jf5Var.d = drawable;
-                jf5Var.l = str;
-                drawable.q(str);
-                jf5Var.c();
-                if (jf5Var.j) {
-                    jf5Var.d.a(jd2Var);
-                }
-            }
-            if (jf5Var.f && !z3) {
-                jf5Var.e = false;
-            }
-        }
-        wb wbVar = this.g;
-        if (wbVar != null) {
-            wbVar.invalidate();
-        }
+    @Override
+    public final void show() {
+        super.show();
+        a(1.0f, null);
+        bm.g3(new hf5(this, (byte) 1), 16L);
     }
 }

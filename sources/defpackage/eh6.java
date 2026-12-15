@@ -1,18 +1,12 @@
 package defpackage;
-public final class eh6 {
-    public final byte a;
-    public final long b;
 
-    public eh6(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
+import java.io.IOException;
+public interface eh6 {
+    void i(hh6 hh6Var, long j, long j2, boolean z);
 
-    public final boolean a() {
-        byte b = this.a;
-        if (b == 0 || b == 1) {
-            return true;
-        }
-        return false;
-    }
+    void l(hh6 hh6Var, long j, long j2);
+
+    void r(hh6 hh6Var, long j, long j2, int i);
+
+    fh6 z(hh6 hh6Var, long j, long j2, IOException iOException, int i);
 }

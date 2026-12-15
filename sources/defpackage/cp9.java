@@ -1,35 +1,57 @@
 package defpackage;
-
-import android.view.View;
-public final class cp9 implements View.OnClickListener {
+public final class cp9 implements Runnable {
     public final byte a;
-    public final vy0 b;
-    public final Runnable c;
+    public final up9 b;
 
-    public cp9(vy0 vy0Var, Runnable runnable, byte b) {
+    public cp9(up9 up9Var, byte b) {
         this.a = b;
-        this.b = vy0Var;
-        this.c = runnable;
+        this.b = up9Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        vy0 vy0Var = this.b;
+        up9 up9Var = this.b;
         switch (b) {
             case 0:
-                vy0Var.dismiss();
-                runnable.run();
+                up9Var.H0();
                 return;
             case 1:
-                vy0Var.dismiss();
-                runnable.run();
+                if (up9Var.L0 != 0) {
+                    up9Var.b0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 2:
+                if (up9Var.L0 != 1) {
+                    up9Var.i0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 3:
+                if (up9Var.L0 != 2) {
+                    up9Var.w0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 4:
+                up9Var.o0();
+                return;
+            case 5:
+                up9Var.x0(2147483646, 0, true);
+                cd7 cd7Var = up9Var.P0;
+                if (cd7Var != null) {
+                    cd7Var.f(false);
+                    up9Var.P0 = null;
+                    return;
+                }
                 return;
             default:
-                vy0Var.dismiss();
-                if (runnable != null) {
-                    runnable.run();
+                up9Var.x0(0, 0, false);
+                cd7 cd7Var2 = up9Var.P0;
+                if (cd7Var2 != null) {
+                    cd7Var2.f(true);
+                    up9Var.P0 = null;
                     return;
                 }
                 return;

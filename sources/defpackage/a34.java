@@ -1,19 +1,17 @@
 package defpackage;
+public final class a34 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.content.Context;
-public final class a34 extends c54 {
-    public final o54 I;
-
-    public a34(o54 o54Var, Context context) {
-        super(o54Var, context, 0);
-        this.I = o54Var;
+    public a34(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.y0.invalidate();
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a34.run():void");
     }
 }

@@ -1,58 +1,45 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import android.view.View;
 import org.telegram.ui.ProfileActivity;
-public final class az8 extends nb6 {
-    public final ProfileActivity I;
+public final class az8 extends ve3 {
+    public int F = -1;
+    public final ProfileActivity G;
 
     public az8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
+        this.G = profileActivity;
     }
 
     @Override
-    public final int n0(int i, yj2 yj2Var, bh9 bh9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.o2();
-            boolean z = true;
-            if (!profileActivity.p2) {
-                if (top > i) {
-                    if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !bm.D1() && ((!profileActivity.o2 && !bm.R1()) || profileActivity.J0)) {
-                        if (profileActivity.K2 != null) {
-                            z = false;
-                        }
-                        profileActivity.p2 = z;
-                    }
-                    i = top;
-                }
-            } else if (i >= top) {
-                profileActivity.p2 = false;
-                i = top;
-            } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                i /= 2;
-            }
-        }
-        if (profileActivity.O1 && !profileActivity.a.Q0) {
-            return 0;
-        }
-        return super.n0(i, yj2Var, bh9Var);
+    public final long K(long j, long j2, long j3) {
+        return 0L;
     }
 
     @Override
-    public final boolean x0() {
-        if (this.I.r0 != null) {
-            return true;
-        }
-        return false;
+    public final void N() {
+        bm.f3(new hl8(this, (byte) 21));
     }
 
     @Override
-    public final void y0(bh9 bh9Var, int[] iArr) {
-        super.y0(bh9Var, iArr);
-        int i = iArr[0];
+    public final void P(fh9 fh9Var) {
         RectF rectF = ProfileActivity.s7;
-        iArr[0] = Math.max(i, this.I.m2());
+        this.G.U3();
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat.addUpdateListener(new tf6(this, (byte) 27));
+            ofFloat.setDuration(this.e);
+            ofFloat.start();
+            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+        }
+        super.m();
     }
 }

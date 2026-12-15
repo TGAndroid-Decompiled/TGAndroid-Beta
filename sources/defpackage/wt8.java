@@ -1,212 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-public class wt8 extends ImageView {
-    public static final int M = 0;
-    public Paint E;
-    public ImageReceiver F;
-    public qm G;
-    public float H;
-    public boolean I;
-    public boolean J;
-    public tf1 K;
-    public Integer L;
-    public final byte a;
-    public final float[] b;
-    public final y4b c;
-    public final yxb d;
-    public boolean e;
-    public final float f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public LinearGradient w;
-    Path x;
-    public Paint y;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+public final class wt8 {
+    public static wt8 j;
+    public final vt8 a;
+    public final Paint b;
+    public Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public ut8 f;
+    public ut8 g;
+    public final ut8 h;
+    public int i;
 
-    public wt8(int i, yxb yxbVar, Context context) {
-        super(context);
-        int i2;
-        this.b = new float[3];
-        this.f = 1.0f;
-        this.h = false;
-        this.n = -1;
-        this.w = null;
-        this.x = new Path();
-        this.y = new Paint(1);
-        this.H = 1.0f;
-        this.a = i;
-        this.d = yxbVar;
-        if (i == 0) {
-            i2 = 2131232318;
-        } else {
-            i2 = 2131232255;
-        }
-        setImageResource(i2);
-        if (i == 0) {
-            y4b y4bVar = new y4b(5);
-            this.c = y4bVar;
-            y4bVar.g();
-            y4bVar.L = false;
-            y4bVar.s = (byte) 4;
-            y4bVar.t = (byte) 4;
-            y4bVar.r = (byte) 2;
-            y4bVar.o = 0.1f;
-            y4bVar.c();
-        } else if (i == 2) {
-            this.f = 0.8f;
-            this.y.setColor(cyb.v0(null, cyb.U6, false));
-        } else if (i == 3) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(2131232063);
-        } else if (i == 4) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(2131232211);
-        }
+    public wt8() {
+        vt8 vt8Var = new vt8(eyb.uk, eyb.vk, eyb.wk, eyb.xk, null);
+        this.a = vt8Var;
+        vt8 vt8Var2 = new vt8(eyb.Ok, eyb.Pk, -1, -1, null);
+        this.b = vt8Var.f;
+        this.e = a.b.getDrawable(2131232317).mutate();
+        this.f = c(a.b.getDrawable(2131232372), vt8Var);
+        this.h = c(a.b.getDrawable(2131232372), vt8Var2);
+        this.g = c(a.b.getDrawable(2131232319), vt8Var);
+        this.d = a.b.getDrawable(2131232317).mutate();
+        vt8Var.a();
+        b();
     }
 
-    public final void a() {
-        if (this.e && getMeasuredHeight() != 0 && getMeasuredWidth() != 0) {
-            int i = this.n;
-            float[] fArr = this.b;
-            Color.colorToHSV(i, fArr);
-            fArr[1] = fArr[1] * 1.0f;
-            if (fArr[2] > 0.7f) {
-                fArr[2] = 0.7f;
+    public static ut8 c(Drawable drawable, vt8 vt8Var) {
+        if (drawable == null) {
+            return null;
+        }
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int minimumHeight = drawable.getMinimumHeight();
+        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
+        drawable.draw(canvas);
+        vt8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        vt8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
+        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, vt8Var.f);
+        vt8Var.f.setXfermode(null);
+        int[] iArr = vt8Var.l;
+        ?? bitmapDrawable = new BitmapDrawable(a.b.getResources(), createBitmap);
+        bitmapDrawable.b = drawable;
+        int[] iArr2 = new int[iArr.length];
+        bitmapDrawable.a = iArr2;
+        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+        return bitmapDrawable;
+    }
+
+    public static wt8 d() {
+        wt8 wt8Var = j;
+        if (wt8Var == null) {
+            wt8 wt8Var2 = new wt8();
+            j = wt8Var2;
+            return wt8Var2;
+        }
+        return wt8Var;
+    }
+
+    public final ut8 a(ut8 ut8Var) {
+        vt8 vt8Var = this.a;
+        int[] iArr = vt8Var.l;
+        int i = iArr[0];
+        int[] iArr2 = ut8Var.a;
+        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
+            return ut8Var;
+        }
+        return c(ut8Var.b, vt8Var);
+    }
+
+    public final void b() {
+        int i = eyb.t9;
+        if (eyb.v0(null, i, false) != this.i) {
+            this.i = eyb.v0(null, i, false);
+            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+        }
+        this.f = a(this.f);
+        this.g = a(this.g);
+    }
+
+    public final Paint e() {
+        if (mj7.s1(glc.t0).N3()) {
+            Paint paint = this.c;
+            if (paint == null) {
+                paint = new Paint(1);
+                this.c = paint;
             }
-            int HSVToColor = Color.HSVToColor(fArr);
-            int i2 = cyb.X5;
-            yxb yxbVar = this.d;
-            int f = hp2.f(0.5f, HSVToColor, cyb.u0(i2, yxbVar));
-            int f2 = hp2.f(0.4f, HSVToColor, cyb.u0(i2, yxbVar));
-            if (this.w == null || this.r != f2 || this.s != f) {
-                if (this.J) {
-                    Paint paint = this.y;
-                    this.E = paint;
-                    paint.setAlpha(255);
-                    this.H = 0.0f;
-                }
-                this.y = new Paint(1);
-                this.r = f2;
-                this.s = f;
-                LinearGradient linearGradient = new LinearGradient(0.0f, getMeasuredHeight(), 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
-                this.w = linearGradient;
-                this.y.setShader(linearGradient);
-                invalidate();
-            }
+            paint.setColor(eyb.v0(null, eyb.xi, false));
+            return this.c;
         }
+        return this.b;
     }
 
-    public ImageReceiver getImageReceiver() {
-        return this.F;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        if (this.a != 0) {
-            a();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        Paint paint = this.y;
-        if (paint != null && this.a != 2) {
-            paint.setShader(null);
-            this.y = null;
-        }
-        this.w = null;
-        this.J = false;
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wt8.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.a == 0) {
-            this.x.rewind();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            Path.Direction direction = Path.Direction.CW;
-            this.x.addCircle(rectF.width() / 2.0f, rectF.centerY(), rectF.width() / 2.0f, direction);
-            rectF.set((getMeasuredWidth() / 2.0f) + bm.M(2.5f), bm.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - bm.O(0.2f), getMeasuredHeight());
-            this.x.addRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), direction);
-            this.x.close();
-            y4b y4bVar = this.c;
-            y4bVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            y4bVar.a.inset(bm.M(6.0f), bm.M(6.0f));
-            return;
-        }
-        a();
-    }
-
-    public void setAnimatedEmojiDrawable(qm qmVar) {
-        this.G = qmVar;
-        if (qmVar != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setBlendWithColor(Integer num) {
-        this.L = num;
-    }
-
-    public void setColor(int i) {
-        this.h = true;
-        Integer num = this.L;
-        if (num != null) {
-            i = cyb.s(i, num.intValue());
-        }
-        if (this.n != i) {
-            this.n = i;
-            byte b = this.a;
-            if (b != 0 && b != 2) {
-                a();
-            } else {
-                Paint paint = this.y;
-                if (paint != null) {
-                    paint.setColor(i);
-                }
-            }
-            invalidate();
-        }
-    }
-
-    public void setImageReceiver(ImageReceiver imageReceiver) {
-        this.F = imageReceiver;
-        if (imageReceiver != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setLocked(boolean z) {
-        int i;
-        if (this.a != 0) {
-            if (z) {
-                i = 2131232255;
-            } else {
-                i = 2131232259;
-            }
-            setImageResource(i);
-        }
+    public final void f(float f, float f2, int i, int i2) {
+        this.a.d(0, f, 0, i, f2, i2);
     }
 }

@@ -2,13 +2,13 @@ package defpackage;
 public final class cw2 {
     public String a;
 
-    public static cw2 a(s68 s68Var) {
+    public static cw2 a(t68 t68Var) {
         String str;
         String str2;
-        s68Var.O(2);
-        int A = s68Var.A();
+        t68Var.O(2);
+        int A = t68Var.A();
         int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((s68Var.A() >> 3) & 31);
+        int A2 = ((A & 1) << 5) | ((t68Var.A() >> 3) & 31);
         if (i != 4 && i != 5 && i != 7 && i != 8) {
             if (i == 9) {
                 str = "dvav";

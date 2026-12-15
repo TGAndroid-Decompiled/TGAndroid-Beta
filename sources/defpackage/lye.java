@@ -1,17 +1,15 @@
 package defpackage;
-public final class lye implements fz7 {
-    public static final lye a = new Object();
+public abstract class lye {
+    public final byte a = 1;
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)));
-    }
+    public abstract Object d();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
         }
-        throw new ClassCastException();
     }
 }

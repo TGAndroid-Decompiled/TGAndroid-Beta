@@ -1,4 +1,5 @@
 package defpackage;
-public interface znd {
-    Object zzp();
+
+import android.os.IInterface;
+public interface znd extends IInterface {
 }

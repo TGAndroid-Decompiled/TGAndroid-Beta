@@ -1,61 +1,33 @@
 package defpackage;
-public final class hp8 extends h2c {
-    public static final Object j = new Object();
-    public final kz6 e;
-    public final boolean f;
-    public final boolean g;
-    public final ez6 h;
-    public final long i;
 
-    public hp8(ip8 ip8Var) {
-        ez6 ez6Var;
-        this.e = ip8Var.u();
-        this.f = ip8Var.c0();
-        this.g = ip8Var.u0();
-        if (ip8Var.P0()) {
-            ez6Var = ez6.f;
-        } else {
-            ez6Var = null;
+import android.os.Looper;
+public final class hp8 {
+    public final gp8 a;
+    public final ba4 b;
+    public byte c;
+    public Object d;
+    public final Looper e;
+    public boolean f;
+
+    public hp8(ba4 ba4Var, gp8 gp8Var, j2c j2cVar, int i, Looper looper) {
+        this.b = ba4Var;
+        this.a = gp8Var;
+        this.e = looper;
+    }
+
+    public final synchronized void a(boolean z) {
+        notifyAll();
+    }
+
+    public final void b() {
+        m7f.p(!this.f);
+        this.f = true;
+        ba4 ba4Var = this.b;
+        if (!ba4Var.a0 && ba4Var.r.getThread().isAlive()) {
+            ba4Var.h.c(14, this).b();
+            return;
         }
-        this.h = ez6Var;
-        this.i = nmc.T(ip8Var.z());
-    }
-
-    @Override
-    public final int b(Object obj) {
-        if (j != obj) {
-            return -1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final e2c f(int i, e2c e2cVar, boolean z) {
-        ha haVar = ha.c;
-        Object obj = j;
-        e2cVar.h(obj, obj, 0, this.i, 0L, false);
-        return e2cVar;
-    }
-
-    @Override
-    public final int h() {
-        return 1;
-    }
-
-    @Override
-    public final Object l(int i) {
-        return j;
-    }
-
-    @Override
-    public final g2c m(int i, g2c g2cVar, long j2) {
-        g2cVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
-        g2cVar.j = false;
-        return g2cVar;
-    }
-
-    @Override
-    public final int o() {
-        return 1;
+        lqd.f("ExoPlayerImplInternal", "Ignoring messages sent after release.");
+        a(false);
     }
 }

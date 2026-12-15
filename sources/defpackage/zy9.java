@@ -1,25 +1,19 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-public final class zy9 implements Instance.OnStateUpdatedListener {
-    public final bz9 a;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.VideoFrame;
+public final class zy9 extends VoIPService.ProxyVideoSink {
+    public final cz9 a;
 
-    public zy9(bz9 bz9Var) {
-        this.a = bz9Var;
+    public zy9(cz9 cz9Var) {
+        this.a = cz9Var;
     }
 
     @Override
-    public final void onStateUpdated(int i, boolean z) {
-        bg4.b("[LivePlayer] connectionState = " + i);
-        bz9 bz9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    public final synchronized void onFrame(VideoFrame videoFrame) {
+        super.onFrame(videoFrame);
+        if (this.a.r) {
+            bm.f3(new jv9(this, (byte) 4));
         }
-        if (bz9Var.G == z2) {
-            return;
-        }
-        bz9Var.G = z2;
-        bm.f3(new ng6(bz9Var, (byte) 3));
     }
 }

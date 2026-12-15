@@ -1,9 +1,9 @@
 package defpackage;
-public enum cm7 implements q59 {
-    UNKNOWN_OS(0),
-    ANDROID(1),
-    IOS(2),
-    WEB(3);
+public enum cm7 implements r59 {
+    UNKNOWN(0),
+    DATA_MESSAGE(1),
+    TOPIC(2),
+    DISPLAY_NOTIFICATION(3);
     
     public final byte a;
 

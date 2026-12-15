@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
-public final class gb implements nv7 {
+public final class gb implements ov7 {
     public final int b;
     public final Runnable c;
     public final String d;
@@ -23,8 +23,8 @@ public final class gb implements nv7 {
         if (!this.h) {
             this.h = true;
             int i = this.b;
-            rv7.f(i).b(this, rv7.X);
-            rv7.f(i).b(this, rv7.J1);
+            sv7.f(i).b(this, sv7.X);
+            sv7.f(i).b(this, sv7.J1);
             if (TextUtils.isEmpty(this.d)) {
                 d();
             }
@@ -36,7 +36,7 @@ public final class gb implements nv7 {
         while (true) {
             ArrayList arrayList2 = this.a;
             if (i < arrayList2.size()) {
-                if (arrayList.contains(Integer.valueOf(((ab7) arrayList2.get(i)).f1()))) {
+                if (arrayList.contains(Integer.valueOf(((bb7) arrayList2.get(i)).f1()))) {
                     arrayList2.remove(i);
                     i--;
                 }
@@ -53,8 +53,8 @@ public final class gb implements nv7 {
         }
         this.h = false;
         int i = this.b;
-        rv7.f(i).n(this, rv7.X);
-        rv7.f(i).n(this, rv7.J1);
+        sv7.f(i).n(this, sv7.X);
+        sv7.f(i).n(this, sv7.J1);
         ConnectionsManager.getInstance(i).cancelRequestsForGuid(this.e);
         this.n = false;
     }
@@ -65,7 +65,7 @@ public final class gb implements nv7 {
         if (!this.n && !this.f) {
             this.n = true;
             int i2 = this.b;
-            long e = dlc.h(i2).e();
+            long e = glc.h(i2).e();
             int i3 = 0;
             int i4 = Integer.MAX_VALUE;
             while (true) {
@@ -73,10 +73,10 @@ public final class gb implements nv7 {
                 if (i3 >= arrayList.size()) {
                     break;
                 }
-                i4 = Math.min(i4, ((ab7) arrayList.get(i3)).f1());
+                i4 = Math.min(i4, ((bb7) arrayList.get(i3)).f1());
                 i3++;
             }
-            py6 d0 = py6.d0(i2);
+            qy6 d0 = qy6.d0(i2);
             if (arrayList.isEmpty()) {
                 i = 30;
             } else {
@@ -91,7 +91,7 @@ public final class gb implements nv7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = rv7.X;
+        int i3 = sv7.X;
         ArrayList arrayList = this.a;
         if (i == i3) {
             if (((Integer) objArr[3]).intValue() == this.e) {
@@ -100,8 +100,8 @@ public final class gb implements nv7 {
                 arrayList.addAll((ArrayList) objArr[2]);
                 this.c.run();
             }
-        } else if (i == rv7.J1) {
-            arrayList.add(0, (ab7) objArr[0]);
+        } else if (i == sv7.J1) {
+            arrayList.add(0, (bb7) objArr[0]);
         }
     }
 }

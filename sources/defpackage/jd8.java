@@ -1,177 +1,183 @@
 package defpackage;
 
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class jd8 implements vd, i61 {
+import org.telegram.messenger.PushListenerController;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class jd8 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerRunnable, vd, oy4, tmc, pwa, OnCompleteListener, mg3, ymc, ez4, Vector.TLDeserializer, iy9 {
     public final byte a;
-    public final ef8 b;
 
-    public jd8(ef8 ef8Var, byte b) {
+    public jd8(byte b) {
         this.a = b;
-        this.b = ef8Var;
+    }
+
+    public static void h() {
+        throw new IllegalArgumentException();
+    }
+
+    public static void j(Object obj, Object obj2, String str) {
+        throw new RuntimeException(str + obj + obj2);
     }
 
     @Override
-    public final void g(int i) {
+    public final void a(int i) {
+        ey9 ey9Var;
         if (i == 0) {
-            this.b.D0();
+            ey9Var = ey9.P480;
+        } else {
+            ey9Var = ey9.P360;
         }
+        usd.b.b(ey9Var);
+    }
+
+    @Override
+    public final void c(Object obj, my4 my4Var, int[] iArr) {
+        ArrayList arrayList;
+        ng8 ng8Var = (ng8) obj;
+        eq eqVar = ng8Var.e;
+        if (!eqVar.q(my4Var, new jg8(ng8Var, (byte) 1)) && ng8Var.d != null) {
+            return;
+        }
+        byte b = ng8Var.E;
+        if (b != 1 && b != 2 && b != 10 && ng8Var.F) {
+            arrayList = (ArrayList) eqVar.d;
+        } else {
+            arrayList = (ArrayList) eqVar.e;
+        }
+        ng8Var.d = arrayList;
+        FrameLayout frameLayout = ng8Var.w;
+        if (frameLayout != null) {
+            frameLayout.setVisibility(8);
+        }
+        eg9 eg9Var = ng8Var.r;
+        if (eg9Var != null && eg9Var.getEmptyView() == null) {
+            ng8Var.r.setEmptyView(ng8Var.x);
+        }
+        t82 t82Var = ng8Var.s;
+        if (t82Var != null) {
+            t82Var.f();
+        }
+        ng8Var.h = false;
+    }
+
+    @Override
+    public final void d(b69 b69Var) {
+        b69Var.get().getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void dispose(long j) {
+        PeerConnectionFactory.lambda$dispose$12(j);
+    }
+
+    @Override
+    public final Object f(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        if (num.intValue() == 0) {
+            return k9b.c1(false, ii6.H(',', "Stars", num2.intValue()), 0.66f, null);
+        }
+        return ii6.E(num2.intValue(), ',');
+    }
+
+    @Override
+    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final void k(int i) {
+        hoa.X0 = i;
+        hoa.x();
+    }
+
+    @Override
+    public final Object n(Object obj) {
+        Integer num = (Integer) obj;
+        int i = hm9.f2;
+        return 0;
     }
 
     @Override
     public final void o(de deVar, int i) {
-        TLRPC.ChatFull chatFull;
-        TL_stories.PeerStories peerStories;
-        TLRPC.UserFull userFull;
-        TL_stories.StoryItem storyItem;
-        byte b = this.a;
-        ef8 ef8Var = this.b;
-        switch (b) {
-            case 0:
-                df8 df8Var = ef8Var.p1;
-                TLRPC.ChatFull chatFull2 = null;
-                if (df8Var.f && (storyItem = df8Var.a) != null) {
-                    TLRPC.MessageMedia messageMedia = storyItem.media;
-                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-                        TLRPC.InputGroupCall inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
-                        pg6 pg6Var = pg6.N;
-                        if (pg6Var != null && pg6Var.i(inputGroupCall)) {
-                            pg6.N.h();
-                            if (pg6.N != null) {
-                                pg6.N = null;
-                                rv7.f(ef8Var.d2).k(178, Long.valueOf(pg6.N.j()));
-                            }
-                        }
-                    }
-                }
-                TL_stories.StoryItem storyItem2 = df8Var.a;
-                if (storyItem2 instanceof nfb) {
-                    ofb ofbVar = ((nfb) storyItem2).a;
-                    TLRPC.MessageMedia messageMedia2 = storyItem2.media;
-                    ofbVar.getClass();
-                    ofbVar.F(new ArrayList(Arrays.asList(messageMedia2)));
-                } else if (storyItem2 != null) {
-                    ef8 ef8Var2 = df8Var.k;
-                    bgb bgbVar = ef8Var2.t1;
-                    long j = ef8Var2.c1;
-                    to6 to6Var = bgbVar.i;
-                    int i2 = bgbVar.a;
-                    if (!(storyItem2 instanceof TL_stories.TL_storyItemDeleted)) {
-                        int i3 = 0;
-                        while (i3 < 2) {
-                            if (i3 == 0) {
-                                TLRPC.ChatFull chatFull3 = chatFull2;
-                                chatFull = chatFull3;
-                                peerStories = (TL_stories.PeerStories) to6Var.f(j);
-                                userFull = chatFull3;
-                            } else if (j >= 0) {
-                                TLRPC.UserFull Y1 = lj7.s1(i2).Y1(j);
-                                if (Y1 != null) {
-                                    userFull = Y1;
-                                    peerStories = Y1.stories;
-                                    chatFull = chatFull2;
-                                } else {
-                                    chatFull = chatFull2;
-                                    userFull = Y1;
-                                    peerStories = chatFull;
-                                }
-                            } else {
-                                TLRPC.ChatFull N0 = lj7.s1(i2).N0(-j);
-                                if (N0 != null) {
-                                    chatFull = N0;
-                                    peerStories = N0.stories;
-                                    userFull = chatFull2;
-                                } else {
-                                    TLRPC.ChatFull chatFull4 = chatFull2;
-                                    chatFull = N0;
-                                    peerStories = chatFull4;
-                                    userFull = chatFull4;
-                                }
-                            }
-                            if (peerStories != null) {
-                                int i4 = 0;
-                                while (true) {
-                                    if (i4 < peerStories.stories.size()) {
-                                        if (peerStories.stories.get(i4).id == storyItem2.id) {
-                                            peerStories.stories.remove(i4);
-                                            if (peerStories.stories.size() == 0) {
-                                                if (!bgbVar.L(j)) {
-                                                    to6Var.l(j);
-                                                    bgbVar.g.remove(peerStories);
-                                                    bgbVar.h.remove(peerStories);
-                                                }
-                                                if (j > 0) {
-                                                    TLRPC.User X1 = lj7.s1(i2).X1(Long.valueOf(j));
-                                                    if (X1 != null) {
-                                                        X1.stories_unavailable = true;
-                                                    }
-                                                } else {
-                                                    TLRPC.Chat M0 = lj7.s1(i2).M0(Long.valueOf(-j));
-                                                    if (M0 != null) {
-                                                        M0.stories_unavailable = true;
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            i4++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (chatFull != null) {
-                                zl7.a0(i2).S1(chatFull, false);
-                            }
-                            if (userFull != 0) {
-                                zl7.a0(i2).p2(userFull, false);
-                            }
-                            i3++;
-                            chatFull2 = null;
-                        }
-                        TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
-                        tL_stories_deleteStories.peer = lj7.s1(i2).j1(j);
-                        tL_stories_deleteStories.id.add(Integer.valueOf(storyItem2.id));
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_stories_deleteStories, new ffb(bgbVar, (byte) 3));
-                        mgb mgbVar = bgbVar.k;
-                        mgbVar.b.a.b(new kgb(mgbVar, j, storyItem2.id, (byte) 0));
-                        rv7.f(i2).k(330, new Object[0]);
-                        lj7.s1(i2).B();
-                        bgbVar.n0(j, Arrays.asList(storyItem2));
-                    }
-                } else {
-                    agb agbVar = df8Var.b;
-                    if (agbVar != null) {
-                        agbVar.a();
-                    }
-                }
-                ef8Var.b1();
-                if (ef8Var.l1 && ef8Var.b1 == 0) {
-                    ((emb) ef8Var.r1).j();
-                    return;
-                }
-                int i5 = ef8Var.k1;
-                int i6 = ef8Var.b1;
-                if (i5 >= i6) {
-                    ef8Var.k1 = i6 - 1;
-                } else if (i5 < 0) {
-                    ef8Var.k1 = 0;
-                }
-                ef8Var.W0(false);
-                nmb nmbVar = ef8Var.k0;
-                if (nmbVar != null) {
-                    nmbVar.m();
-                    return;
-                }
+        switch (this.a) {
+            case 2:
+                deVar.dismiss();
                 return;
+            case 3:
+                deVar.dismiss();
+                return;
+            case 4:
+            case 8:
+            case 9:
             default:
-                xd8 xd8Var = ef8Var.C1;
-                if (xd8Var != null) {
-                    xd8Var.H();
-                    return;
-                }
+                deVar.dismiss();
+                return;
+            case 5:
+                Drawable[] drawableArr = PhotoViewer.f9;
+                return;
+            case 6:
+                deVar.dismiss();
+                return;
+            case 7:
+                deVar.dismiss();
+                return;
+            case 10:
+                RectF rectF = ProfileActivity.s7;
+                deVar.dismiss();
+                return;
+            case 11:
+                deVar.dismiss();
                 return;
         }
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        hoa.i = SystemClock.elapsedRealtime();
+        if (!task.isSuccessful()) {
+            if (o21.a) {
+                cg4.b("Failed to get regid");
+            }
+            hoa.g = "__FIREBASE_FAILED__";
+            PushListenerController.sendRegistrationToServer(2, null);
+            return;
+        }
+        String str = (String) task.getResult();
+        if (!TextUtils.isEmpty(str)) {
+            PushListenerController.sendRegistrationToServer(2, str);
+        }
+    }
+
+    @Override
+    public final void run(long j) {
+        PeerConnectionFactory.lambda$stopAecDump$11(j);
+    }
+
+    public jd8(Object obj, byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void p() {
     }
 }

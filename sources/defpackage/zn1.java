@@ -35,17 +35,17 @@ public final class zn1 implements Runnable {
                 ((yd2) obj).invalidate();
                 return;
             default:
-                l1d l1dVar = (l1d) obj;
-                bm.f3(new b0d((o1d) obj3, new k1d(((Context) obj2).getApplicationContext(), i, b2, l1dVar), l1dVar, (byte) 3));
+                n1d n1dVar = (n1d) obj;
+                bm.f3(new d0d((q1d) obj3, new m1d(((Context) obj2).getApplicationContext(), i, b2, n1dVar), n1dVar, (byte) 3));
                 return;
         }
     }
 
-    public zn1(o1d o1dVar, Context context, int i, int i2, l1d l1dVar) {
-        this.d = o1dVar;
+    public zn1(q1d q1dVar, Context context, int i, int i2, n1d n1dVar) {
+        this.d = q1dVar;
         this.e = context;
         this.b = i;
         this.c = i2;
-        this.f = l1dVar;
+        this.f = n1dVar;
     }
 }

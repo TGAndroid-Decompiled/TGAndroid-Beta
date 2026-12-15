@@ -1,15 +1,23 @@
 package defpackage;
-public final class ak8 extends owb {
-    public final byte q0;
 
-    public ak8(dhb dhbVar, s83 s83Var, byte b) {
-        super(dhbVar, s83Var);
-        this.q0 = b;
+import org.telegram.ui.PhotoViewer;
+public final class ak8 implements fk5 {
+    public final PhotoViewer a;
+
+    public ak8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override
-    public final int n() {
-        byte b = this.q0;
-        return 0;
+    public final void a(int i) {
+        PhotoViewer photoViewer = this.a;
+        photoViewer.O4 = -1;
+        wt5 wt5Var = photoViewer.i5;
+        if (wt5Var != null) {
+            wt5Var.a();
+            photoViewer.i5 = null;
+        }
+        photoViewer.k5 = true;
+        photoViewer.K1(i);
+        photoViewer.k5 = false;
     }
 }

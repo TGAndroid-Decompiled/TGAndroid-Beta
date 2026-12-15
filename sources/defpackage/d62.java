@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class d62 extends ob6 {
+public final class d62 extends pb6 {
     public final d42 r;
 
     public d62(d42 d42Var, Context context) {

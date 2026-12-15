@@ -1,18 +1,51 @@
 package defpackage;
-public final class gka extends rz2 {
-    public Object a;
-    public final hka b;
-    public int c;
 
-    public gka(hka hkaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.b = hkaVar;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public final class gka implements Application.ActivityLifecycleCallbacks {
+    public final jta a;
+
+    public gka(jta jtaVar) {
+        jtaVar.getClass();
+        this.a = jtaVar;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.b(this);
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

@@ -65,6 +65,6 @@ public final class oa0 extends j23 {
         sb.append(", ramUsed=");
         sb.append(this.e);
         sb.append(", diskUsed=");
-        return d37.p(sb, this.f, "}");
+        return e37.p(sb, this.f, "}");
     }
 }

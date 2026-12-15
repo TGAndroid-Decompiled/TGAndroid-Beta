@@ -46,13 +46,13 @@ public final class fa1 implements RequestDelegate {
                 }
                 return;
             case 1:
-                bm.f3(new pg7((qv1) obj, tLObject, z, (byte) 10));
+                bm.f3(new qg7((qv1) obj, tLObject, z, (byte) 10));
                 return;
             case 2:
                 fb2 fb2Var = (fb2) obj;
                 if (tLObject instanceof TLRPC.Updates) {
                     fb2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    bm.f3(new clc((byte) 11, fb2Var, z));
+                    bm.f3(new elc((byte) 11, fb2Var, z));
                     return;
                 }
                 bm.f3(new za2(fb2Var, (byte) 3));
@@ -61,55 +61,55 @@ public final class fa1 implements RequestDelegate {
                 bm.f3(new fh((ub2) obj, tL_error, tLObject, this.b, (byte) 9));
                 return;
             case 4:
-                bm.f3(new pg7((zx4) obj, tLObject, z, (byte) 21));
+                bm.f3(new qg7((ay4) obj, tLObject, z, (byte) 21));
                 return;
             case 5:
-                bm.f3(new fh((lj5) obj, tL_error, tLObject, this.b, (byte) 21));
+                bm.f3(new fh((mj5) obj, tL_error, tLObject, this.b, (byte) 21));
                 return;
             case 6:
-                lj7 lj7Var = (lj7) obj;
+                mj7 mj7Var = (mj7) obj;
                 if (tL_error == null) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     if (z) {
                         for (int i = 0; i < updates.updates.size(); i++) {
                             TLRPC.Update update = updates.updates.get(i);
                             if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                lj7Var.F0 = System.currentTimeMillis() - 4000;
+                                mj7Var.F0 = System.currentTimeMillis() - 4000;
                             }
                         }
                     }
-                    lj7Var.Z3(updates, false);
+                    mj7Var.Z3(updates, false);
                     return;
                 }
                 return;
             case 7:
-                bm.f3(new ni7((Object) ((h98) obj), (Object) tL_error, (Object) tLObject, this.b, (byte) 8));
+                bm.f3(new oi7((Object) ((i98) obj), (Object) tL_error, (Object) tLObject, this.b, (byte) 8));
                 return;
             case 8:
                 p pVar = (p) obj;
                 pVar.getClass();
-                bm.f3(new ni7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 10));
+                bm.f3(new oi7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 10));
                 return;
             case 9:
-                bm.f3(new ua8((mf8) obj, tL_error, tLObject, z));
+                bm.f3(new va8((nf8) obj, tL_error, tLObject, z));
                 return;
             case 10:
-                zh8 zh8Var = (zh8) obj;
+                ai8 ai8Var = (ai8) obj;
                 if (tLObject != null) {
-                    bm.f3(new hy6(zh8Var, tLObject, z, (byte) 11));
+                    bm.f3(new iy6(ai8Var, tLObject, z, (byte) 11));
                     return;
                 }
                 return;
             case 11:
-                thc thcVar = (thc) obj;
-                thcVar.getClass();
-                bm.f3(new ni7((Object) thcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
+                vhc vhcVar = (vhc) obj;
+                vhcVar.getClass();
+                bm.f3(new oi7((Object) vhcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
                 return;
             case 12:
                 ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 return;
             default:
-                bm.f3(new wtc((WallpapersListActivity) obj, tLObject, z, (byte) 2));
+                bm.f3(new ytc((WallpapersListActivity) obj, tLObject, z, (byte) 2));
                 return;
         }
     }

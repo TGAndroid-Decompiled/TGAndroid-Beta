@@ -13,17 +13,17 @@ public final class vk2 {
     public vk2(HashMap hashMap) {
         this.b = hashMap;
         for (Map.Entry entry : hashMap.entrySet()) {
-            n96 n96Var = (n96) entry.getValue();
-            List list = (List) this.a.get(n96Var);
+            o96 o96Var = (o96) entry.getValue();
+            List list = (List) this.a.get(o96Var);
             if (list == null) {
                 list = new ArrayList();
-                this.a.put(n96Var, list);
+                this.a.put(o96Var, list);
             }
             list.add((wk2) entry.getKey());
         }
     }
 
-    public static void a(List list, x96 x96Var, n96 n96Var, Object obj) {
+    public static void a(List list, y96 y96Var, o96 o96Var, Object obj) {
         if (list != null) {
             for (int size = list.size() - 1; size >= 0; size--) {
                 wk2 wk2Var = (wk2) list.get(size);
@@ -33,19 +33,19 @@ public final class vk2 {
                     if (b != 0) {
                         if (b != 1) {
                             if (b == 2) {
-                                method.invoke(obj, x96Var, n96Var);
+                                method.invoke(obj, y96Var, o96Var);
                             }
                         } else {
-                            method.invoke(obj, x96Var);
+                            method.invoke(obj, y96Var);
                         }
                     } else {
                         method.invoke(obj, null);
                     }
                 } catch (IllegalAccessException e) {
-                    prb.c(e);
+                    trb.c(e);
                     return;
                 } catch (InvocationTargetException e2) {
-                    nfc.h("Failed to call observer method", e2.getCause());
+                    pfc.h("Failed to call observer method", e2.getCause());
                     return;
                 }
             }

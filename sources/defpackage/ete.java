@@ -1,17 +1,15 @@
 package defpackage;
-public final class ete implements fz7 {
-    public static final ete a = new Object();
 
-    static {
-        j4c.y(j4c.q(c0e.class, new uyd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import java.util.Calendar;
+import java.util.Locale;
+public abstract class ete {
+    public static int a(int i) {
+        if (i < 100 && i >= 0) {
+            if (aff.G == null) {
+                aff.G = new aff((byte) 15);
+            }
+            return Integer.parseInt(String.format(Locale.US, "%s%02d", zu2.l(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
         }
-        throw new ClassCastException();
+        return i;
     }
 }

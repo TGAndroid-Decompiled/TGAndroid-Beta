@@ -1,23 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
+import java.util.List;
 public final class c37 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final d47 a;
-    public y27 b;
+    public final zu5 a;
+    public final int b;
+    public final long c;
 
-    public c37(Context context, String str, xo8 xo8Var, ii9 ii9Var, ii9 ii9Var2, ii9 ii9Var3, suf sufVar, Bundle bundle, Bundle bundle2, il0 il0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (!hashMap.containsKey(str)) {
-                hashMap.put(str, this);
-            } else {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
-            }
+    public c37(List list, int i, long j) {
+        this.a = zu5.q(list);
+        this.b = i;
+        this.c = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.a = new d47(this, context, str, xo8Var, ii9Var, ii9Var2, ii9Var3, sufVar, bundle, bundle2, il0Var);
+        if (!(obj instanceof c37)) {
+            return false;
+        }
+        c37 c37Var = (c37) obj;
+        if (this.a.equals(c37Var.a) && this.b == c37Var.b && this.c == c37Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return f4f.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

@@ -1,22 +1,35 @@
 package defpackage;
-public enum u6c extends a7c {
+public enum u6c extends c7c {
     public u6c() {
-        super("BogusDoctype", 65);
+        super("DoctypeSystemIdentifier_singleQuoted", 63);
     }
 
     @Override
-    public final void c(k4c k4cVar, ul1 ul1Var) {
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        c4c c4cVar = m4cVar.m;
         char d = ul1Var.d();
-        v4c v4cVar = a7c.a;
-        if (d != '>') {
-            if (d != 65535) {
+        if (d != 0) {
+            if (d != '\'') {
+                x4c x4cVar = c7c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        c4cVar.g.append(d);
+                        return;
+                    }
+                    m4cVar.l(this);
+                    m4cVar.j();
+                    m4cVar.c = x4cVar;
+                    return;
+                }
+                m4cVar.m(this);
+                m4cVar.j();
+                m4cVar.c = x4cVar;
                 return;
             }
-            k4cVar.j();
-            k4cVar.c = v4cVar;
+            m4cVar.c = c7c.C0;
             return;
         }
-        k4cVar.j();
-        k4cVar.c = v4cVar;
+        m4cVar.m(this);
+        c4cVar.g.append((char) 65533);
     }
 }

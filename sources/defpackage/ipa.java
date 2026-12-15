@@ -1,67 +1,29 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class ipa implements Runnable {
+public final class ipa implements zmc {
     public final byte a;
-    public final de[] b;
-    public final int c;
-    public final int d;
+    public final rsa b;
 
-    public ipa(de[] deVarArr, int i, int i2, byte b) {
+    public ipa(rsa rsaVar, byte b) {
         this.a = b;
-        this.b = deVarArr;
-        this.c = i;
-        this.d = i2;
+        this.b = rsaVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        uy9 uy9Var;
         byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        de[] deVarArr = this.b;
+        rsa rsaVar = this.b;
+        wfb wfbVar = (wfb) obj;
         switch (b) {
             case 0:
-                de deVar = deVarArr[0];
-                if (deVar != null) {
-                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    return;
-                }
-                return;
+                rsaVar.getClass();
+                uy9Var = new uy9(rsaVar, wfbVar, (byte) 29);
+                break;
             default:
-                de deVar2 = deVarArr[0];
-                if (deVar2 != null) {
-                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    return;
-                }
-                return;
+                int[] iArr = rsa.y2;
+                uy9Var = new uy9(rsaVar, wfbVar, (byte) 29);
+                break;
         }
+        bm.g3(uy9Var, 100L);
     }
 }

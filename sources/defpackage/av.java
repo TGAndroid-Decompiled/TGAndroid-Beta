@@ -9,8 +9,8 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class av extends View implements ewb, ax {
-    public final gp5 a;
+public final class av extends View implements gwb, ax {
+    public final hp5 a;
     public final ay b;
     public yw c;
     public yw d;
@@ -19,17 +19,17 @@ public final class av extends View implements ewb, ax {
     public int h;
     public TL_iv.pageBlockBlockquote n;
 
-    public av(Activity activity, gp5 gp5Var, ay ayVar) {
+    public av(Activity activity, hp5 hp5Var, ay ayVar) {
         super(activity);
-        this.a = gp5Var;
+        this.a = hp5Var;
         this.b = ayVar;
     }
 
     @Override
     public int getBoundLeft() {
         int i;
-        gp5 gp5Var = this.a;
-        gp5Var.getClass();
+        hp5 hp5Var = this.a;
+        hp5Var.getClass();
         int M = bm.M(18.0f);
         yw ywVar = this.c;
         if (ywVar != null) {
@@ -44,14 +44,14 @@ public final class av extends View implements ewb, ax {
         if (i == Integer.MAX_VALUE) {
             return -1;
         }
-        return ct8.h(gp5Var, 18.0f, i);
+        return dt8.h(hp5Var, 18.0f, i);
     }
 
     @Override
     public int getBoundRight() {
         int i;
-        gp5 gp5Var = this.a;
-        gp5Var.getClass();
+        hp5 hp5Var = this.a;
+        hp5Var.getClass();
         int M = bm.M(18.0f);
         yw ywVar = this.c;
         if (ywVar != null) {
@@ -66,29 +66,29 @@ public final class av extends View implements ewb, ax {
         if (i == Integer.MIN_VALUE) {
             return -1;
         }
-        return ct8.D(gp5Var, 18.0f, i);
+        return dt8.D(hp5Var, 18.0f, i);
     }
 
     @Override
     public int getLastLineBoundRight() {
         yw ywVar = this.d;
-        gp5 gp5Var = this.a;
+        hp5 hp5Var = this.a;
         if (ywVar != null) {
             int o = ywVar.o() + ywVar.s;
-            gp5Var.getClass();
+            hp5Var.getClass();
             return bm.M(18.0f) + o;
         }
         yw ywVar2 = this.c;
         if (ywVar2 != null) {
             int o2 = ywVar2.o() + ywVar2.s;
-            gp5Var.getClass();
+            hp5Var.getClass();
             return bm.M(18.0f) + o2;
         }
         return -1;
     }
 
     public int getMinWidth() {
-        return ct8.a(this);
+        return dt8.a(this);
     }
 
     @Override
@@ -135,12 +135,12 @@ public final class av extends View implements ewb, ax {
             return;
         }
         yw ywVar = this.c;
-        gp5 gp5Var = this.a;
+        hp5 hp5Var = this.a;
         int i = 0;
         if (ywVar != null) {
             canvas.save();
             canvas.translate(this.f, this.h);
-            o.s(gp5Var, canvas, this, 0);
+            o.s(hp5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
             i = 1;
@@ -148,7 +148,7 @@ public final class av extends View implements ewb, ax {
         if (this.d != null) {
             canvas.save();
             canvas.translate(this.f, this.e);
-            o.s(gp5Var, canvas, this, i);
+            o.s(hp5Var, canvas, this, i);
             this.d.d(canvas, this);
             canvas.restore();
         }
@@ -157,11 +157,11 @@ public final class av extends View implements ewb, ax {
             int measuredWidth = getMeasuredWidth() - bm.M(20.0f);
             canvas.drawRect(measuredWidth, bm.M(6.0f), bm.M(2.0f) + measuredWidth, getMeasuredHeight() - bm.M(6.0f), o.s1);
         } else {
-            gp5Var.getClass();
-            gp5Var.getClass();
+            hp5Var.getClass();
+            hp5Var.getClass();
             canvas.drawRect(bm.M((this.n.level * 14) + 18), bm.M(6.0f), bm.M((this.n.level * 14) + 20), getMeasuredHeight() - bm.M(6.0f), o.s1);
         }
-        o.r(canvas, gp5Var, this.n, getMeasuredHeight());
+        o.r(canvas, hp5Var, this.n, getMeasuredHeight());
     }
 
     @Override
@@ -176,12 +176,12 @@ public final class av extends View implements ewb, ax {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         yw ywVar = this.c;
         ay ayVar = this.b;
-        gp5 gp5Var = this.a;
-        if (ywVar != null && (g2 = o.g(gp5Var, ayVar, ywVar)) != null) {
+        hp5 hp5Var = this.a;
+        if (ywVar != null && (g2 = o.g(hp5Var, ayVar, ywVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         yw ywVar2 = this.d;
-        if (ywVar2 != null && (g = o.g(gp5Var, ayVar, ywVar2)) != null) {
+        if (ywVar2 != null && (g = o.g(hp5Var, ayVar, ywVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -190,7 +190,7 @@ public final class av extends View implements ewb, ax {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) hi6.M0(2131754868, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ii6.M0(2131754868, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -199,11 +199,11 @@ public final class av extends View implements ewb, ax {
         av avVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        gp5 gp5Var = this.a;
-        gp5Var.getClass();
+        hp5 hp5Var = this.a;
+        hp5Var.getClass();
         this.h = bm.M(8.0f);
         if (this.n != null) {
-            int h = ct8.h(gp5Var, 50.0f, size);
+            int h = dt8.h(hp5Var, 50.0f, size);
             int i4 = this.n.level;
             if (i4 > 0) {
                 h -= bm.M(i4 * 14);
@@ -214,7 +214,7 @@ public final class av extends View implements ewb, ax {
             yw m = o.m(this.a, avVar, null, pageblockblockquote.text, i5, this.h, pageblockblockquote, this.b);
             avVar.c = m;
             if (m != null) {
-                gp5Var.getClass();
+                hp5Var.getClass();
                 i3 = avVar.c.d.getHeight() + bm.M(8.0f);
             } else {
                 i3 = 0;
@@ -225,25 +225,25 @@ public final class av extends View implements ewb, ax {
                 if (ayVar != null && ayVar.H) {
                     avVar.f = bm.M((i6 * 14) + 14);
                 } else {
-                    avVar.f = ct8.D(gp5Var, 32.0f, bm.M(i6 * 14));
+                    avVar.f = dt8.D(hp5Var, 32.0f, bm.M(i6 * 14));
                 }
             } else if (ayVar != null && ayVar.H) {
                 avVar.f = bm.M(14.0f);
             } else {
-                gp5Var.getClass();
+                hp5Var.getClass();
                 avVar.f = bm.M(32.0f);
             }
-            int D = ct8.D(gp5Var, 8.0f, i3);
+            int D = dt8.D(hp5Var, 8.0f, i3);
             avVar.e = D;
             TL_iv.pageBlockBlockquote pageblockblockquote2 = avVar.n;
             yw m2 = o.m(avVar.a, avVar, null, pageblockblockquote2.caption, i5, D, pageblockblockquote2, avVar.b);
             avVar.d = m2;
             if (m2 != null) {
-                gp5Var.getClass();
+                hp5Var.getClass();
                 i3 += avVar.d.d.getHeight() + bm.M(8.0f);
             }
             if (i3 != 0) {
-                i3 = ct8.D(gp5Var, 8.0f, i3);
+                i3 = dt8.D(hp5Var, 8.0f, i3);
             }
             yw ywVar = avVar.c;
             if (ywVar != null) {

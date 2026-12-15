@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class sfc {
+public interface sfc {
+    void d(Exception exc);
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
-public final class sl3 implements bk, nu4 {
+public final class sl3 implements bk, ou4 {
     public final om3 a;
 
     public sl3(om3 om3Var) {
@@ -20,20 +20,20 @@ public final class sl3 implements bk, nu4 {
         if (om3Var.E2 != null && !arrayList.isEmpty()) {
             ArrayList arrayList2 = new ArrayList();
             for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                arrayList2.add(yl7.a(((Long) om3Var.K2.get(i3)).longValue(), 0L));
+                arrayList2.add(zl7.a(((Long) om3Var.K2.get(i3)).longValue(), 0L));
             }
             om3Var.E2.r(om3Var, arrayList2, om3Var.D1.getFieldText(), false, z, i, i2, null);
         }
     }
 
-    public final void a(pl4 pl4Var) {
+    public final void a(ql4 ql4Var) {
         om3 om3Var = this.a;
         if (!om3Var.s3) {
             return;
         }
         vl3 vl3Var = om3Var.D0;
         if (vl3Var != null) {
-            vl3Var.D0.remove(pl4Var);
+            vl3Var.D0.remove(ql4Var);
             vl3 vl3Var2 = om3Var.D0;
             String obj = om3Var.k0.getSearchField().getText().toString();
             View currentView = vl3Var2.getCurrentView();

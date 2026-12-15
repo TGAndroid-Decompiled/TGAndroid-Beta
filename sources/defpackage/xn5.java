@@ -1,8 +1,6 @@
 package defpackage;
-
-import android.net.Uri;
 public interface xn5 {
-    void a();
+    x68 a(tn5 tn5Var, pn5 pn5Var);
 
-    boolean b(Uri uri, qd qdVar, boolean z);
+    x68 c();
 }

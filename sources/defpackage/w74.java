@@ -1,13 +1,26 @@
 package defpackage;
-public final class w74 {
-    public final a69 a;
 
-    public w74(a69 a69Var) {
-        a69Var.getClass();
-        this.a = a69Var;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+public final class w74 implements kob, i79 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
+
+    public w74(Executor executor) {
+        this.c = executor;
     }
 
-    public final void a(zia ziaVar) {
-        ((mfc) ((lfc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new n64("json"), new vu3(this, (byte) 11)).a(ya0.a(ziaVar), new nfc((byte) 0));
+    public final void a(lm4 lm4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(m93.class)) {
+                this.a.put(m93.class, new ConcurrentHashMap());
+            }
+            ((ConcurrentHashMap) this.a.get(m93.class)).put(lm4Var, executor);
+        }
     }
 }

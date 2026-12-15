@@ -1,40 +1,41 @@
 package defpackage;
 
 import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 public final class gk9 implements Runnable {
     public final byte a;
-    public final Runnable b;
-    public final m41 c;
-    public final Context d;
-    public final yxb e;
+    public final e b;
+    public final Context c;
+    public final ayb d;
+    public final uy9 e;
 
-    public gk9(Runnable runnable, m41 m41Var, Context context, yxb yxbVar, byte b) {
+    public gk9(e eVar, Context context, ayb aybVar, uy9 uy9Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = m41Var;
-        this.d = context;
-        this.e = yxbVar;
+        this.b = eVar;
+        this.c = context;
+        this.d = aybVar;
+        this.e = uy9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        yxb yxbVar = this.e;
-        Context context = this.d;
-        m41 m41Var = this.c;
-        Runnable runnable = this.b;
+        uy9 uy9Var = this.e;
+        ayb aybVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                m41Var.c(bm.Q2(hi6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 10), yxbVar)).j();
+                m41.b0(eVar).c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 11), aybVar)).j();
+                bm.f3(uy9Var);
                 return;
             case 1:
-                runnable.run();
-                m41Var.c(bm.Q2(hi6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 12), yxbVar)).j();
+                m41.b0(eVar).c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 9), aybVar)).j();
+                bm.f3(uy9Var);
                 return;
             default:
-                runnable.run();
-                m41Var.c(bm.Q2(hi6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 13), yxbVar)).j();
+                m41.b0(eVar).c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 14), aybVar)).j();
+                bm.f3(uy9Var);
                 return;
         }
     }

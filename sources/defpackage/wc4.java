@@ -1,171 +1,77 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-public final class wc4 extends TextView {
-    public String a;
-    public boolean b;
-    public float c;
-    public ValueAnimator d;
-    public final TextPaint e;
-    public final Paint f;
-    public final RectF h;
-    public Drawable n;
+import android.widget.HorizontalScrollView;
+public final class wc4 extends HorizontalScrollView {
+    public final byte a;
 
-    public wc4(Context context) {
+    public wc4(Context context, byte b) {
         super(context);
-        this.e = new TextPaint(1);
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new RectF();
-        paint.setColor(Integer.MIN_VALUE);
-    }
-
-    public final void a(wc4 wc4Var) {
-        boolean z;
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.d = null;
-        String str = wc4Var.a;
-        if (str != null && !TextUtils.equals(this.a, str)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a = wc4Var.a;
-        this.b = wc4Var.b;
-        this.c = wc4Var.c;
-        if (z) {
-            super.requestLayout();
-        }
-        invalidate();
-    }
-
-    public final float b(String str) {
-        if (str == null) {
-            return 0.0f;
-        }
-        TextPaint paint = getPaint();
-        TextPaint textPaint = this.e;
-        textPaint.set(paint);
-        textPaint.setColor(getCurrentTextColor());
-        return textPaint.measureText(str) + bm.M(24.0f);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        float f;
-        if (this.b == z && (z2 || this.d == null)) {
-            return;
-        }
-        this.b = z;
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.d = null;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z2 && this.a != null && isAttachedToWindow()) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.c, f);
-            this.d = ofFloat;
-            ofFloat.addUpdateListener(new h02(this, (byte) 29));
-            this.d.setDuration(220L);
-            this.d.setInterpolator(f73.f);
-            this.d.start();
-            return;
-        }
-        this.c = f;
-        invalidate();
-    }
-
-    public final void d(String str) {
-        boolean z;
-        if (!TextUtils.equals(this.a, str)) {
-            if (this.a != null && b(str) <= getMeasuredWidth()) {
-                z = false;
-            } else {
-                z = true;
-            }
-            this.a = str;
-            if (z) {
-                super.requestLayout();
-            } else {
-                invalidate();
-            }
-        }
-        c(true, true);
+        this.a = b;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        TextPaint paint = getPaint();
-        TextPaint textPaint = this.e;
-        textPaint.set(paint);
-        textPaint.setColor(getCurrentTextColor());
-        if (this.a == null) {
-            f = 0.0f;
-        } else {
-            f = this.c;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
         }
-        textPaint.set(getPaint());
-        textPaint.setColor(getCurrentTextColor());
-        float U1 = bm.U1(textPaint.measureText(getText().toString()) + bm.M(8.0f), b(this.a), f);
-        float height = getHeight();
-        RectF rectF = this.h;
-        rectF.set(getWidth() - U1, 0.0f, getWidth(), height);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), this.f);
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        float f2 = height / 2.0f;
-        float A = zu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2);
-        float centerX = rectF.centerX();
-        int alpha = textPaint.getAlpha();
-        if (f < 1.0f) {
-            String charSequence = getText().toString();
-            textPaint.setAlpha((int) ((1.0f - f) * alpha));
-            canvas.drawText(charSequence, centerX - (textPaint.measureText(charSequence) / 2.0f), A, textPaint);
-        }
-        if (f > 0.0f) {
-            if (this.n == null) {
-                this.n = getContext().getResources().getDrawable(2131232831).mutate();
-            }
-            float measureText = centerX - ((textPaint.measureText(this.a) + bm.M(16.0f)) / 2.0f);
-            int i = (int) measureText;
-            this.n.setBounds(i, (int) (f2 - bm.M(7.0f)), bm.M(14.0f) + i, (int) (f2 + bm.M(7.0f)));
-            this.n.setAlpha((int) (255.0f * f));
-            this.n.draw(canvas);
-            textPaint.setAlpha((int) (alpha * f));
-            canvas.drawText(this.a, measureText + bm.M(16.0f), A, textPaint);
-        }
-        textPaint.setAlpha(alpha);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int M;
-        TextPaint paint = getPaint();
-        TextPaint textPaint = this.e;
-        textPaint.set(paint);
-        textPaint.setColor(getCurrentTextColor());
-        int ceil = (int) Math.ceil(Math.max(textPaint.measureText(getText().toString()) + bm.M(8.0f), b(this.a)));
-        if (View.MeasureSpec.getMode(i2) == 1073741824) {
-            M = View.MeasureSpec.getSize(i2);
-        } else {
-            M = bm.M(16.0f);
+        switch (this.a) {
+            case 1:
+                int mode = View.MeasureSpec.getMode(i);
+                int size = View.MeasureSpec.getSize(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                if (mode == Integer.MIN_VALUE) {
+                    measuredWidth = Math.min(measuredWidth, size);
+                }
+                setMeasuredDimension(measuredWidth, getMeasuredHeight());
+                return;
+            case 2:
+                int mode2 = View.MeasureSpec.getMode(i);
+                int size2 = View.MeasureSpec.getSize(i);
+                if (mode2 == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
+                int measuredWidth2 = getMeasuredWidth();
+                if (mode2 == Integer.MIN_VALUE) {
+                    measuredWidth2 = Math.min(measuredWidth2, size2);
+                }
+                setMeasuredDimension(measuredWidth2, getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        setMeasuredDimension(ceil, M);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

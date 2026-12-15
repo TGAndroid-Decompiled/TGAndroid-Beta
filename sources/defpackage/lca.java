@@ -1,31 +1,37 @@
 package defpackage;
 
+import android.content.Context;
 import android.text.TextUtils;
-import j$.util.Objects;
-public final class lca {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+public final class lca extends a5a {
+    public uy9 f;
+    public final yca h;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this != obj) {
-            if (obj != null && lca.class == obj.getClass()) {
-                lca lcaVar = (lca) obj;
-                if ((TextUtils.isEmpty(this.c) && TextUtils.isEmpty(lcaVar.c)) || Objects.equals(this.c, lcaVar.c)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (this.a != lcaVar.a || this.b != lcaVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    public lca(yca ycaVar, Context context, s83 s83Var) {
+        super(context, 13.0f, s83Var);
+        this.h = ycaVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override
+    public final void a(String str) {
+        uy9 uy9Var = this.f;
+        if (uy9Var != null) {
+            bm.r(uy9Var);
+        }
+        this.f = new uy9(this, str, (byte) 17);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        uy9 uy9Var2 = this.f;
+        if (!isEmpty) {
+            bm.g3(uy9Var2, 300L);
+        } else {
+            uy9Var2.run();
+        }
+        if (this.f != null) {
+            yca ycaVar = this.h;
+            if (!ycaVar.R) {
+                ycaVar.R = true;
+                ycaVar.x.E();
+                ycaVar.y.g1(0, -ycaVar.r.getPaddingTop());
+            }
+        }
     }
 }

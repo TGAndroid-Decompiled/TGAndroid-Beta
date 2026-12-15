@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class yj1 implements dua, vd, vmc {
+public final class yj1 implements eua, vd, xmc {
     public final vk1 a;
 
     public yj1(vk1 vk1Var) {
@@ -24,15 +24,15 @@ public final class yj1 implements dua, vd, vmc {
         zj1 zj1Var = vk1Var.s1;
         int i = vk1Var.o0;
         long j = vk1Var.p0;
-        int i2 = ((gic) obj).d;
+        int i2 = ((iic) obj).d;
         if (i2 == 1) {
-            if (vk1Var.r0 < lj7.s1(i).n4.c2.f()) {
+            if (vk1Var.r0 < mj7.s1(i).n4.c2.f()) {
                 if (vk1Var.q0 != null) {
-                    sbb sbbVar = vk1Var.m0;
-                    bb6 bb6Var = new bb6(30, vk1Var.o0, vk1Var.n0, vk1Var.getContext(), sbbVar);
-                    bb6Var.n1(j);
-                    bb6Var.l1(vk1Var.q0, true);
-                    lj7.s1(i).G0().b(j, vk1Var.q0, new y0(vk1Var, bb6Var, (byte) 17));
+                    tbb tbbVar = vk1Var.m0;
+                    cb6 cb6Var = new cb6(30, vk1Var.o0, vk1Var.n0, vk1Var.getContext(), tbbVar);
+                    cb6Var.n1(j);
+                    cb6Var.l1(vk1Var.q0, true);
+                    mj7.s1(i).G0().b(j, vk1Var.q0, new y0(vk1Var, cb6Var, (byte) 17));
                     return;
                 }
                 return;
@@ -48,6 +48,6 @@ public final class yj1 implements dua, vd, vmc {
 
     @Override
     public final void o(de deVar, int i) {
-        this.a.m0.presentFragment(new thc(6, null));
+        this.a.m0.presentFragment(new vhc(6, null));
     }
 }

@@ -1,17 +1,50 @@
 package defpackage;
-public final class zyd implements fz7 {
-    public static final zyd a = new Object();
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
+import java.util.Iterator;
+import java.util.Map;
+public final class zyd extends gyd {
+    public final hzd s;
+
+    public zyd(hzd hzdVar) {
+        super((byte) 4);
+        this.s = hzdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public final qxd B() {
+        return new tyd(this);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object obj2 = this.s.get(entry.getKey());
+            if (obj2 != null && obj2.equals(entry.getValue())) {
+                return true;
+            }
+            return false;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        return ehf.a(this.s.entrySet());
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.d.size();
+    }
+
+    @Override
+    public final dkc u() {
+        return A().listIterator(0);
     }
 }

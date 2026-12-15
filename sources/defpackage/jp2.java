@@ -1,5 +1,5 @@
 package defpackage;
-public final class jp2 implements gw4 {
+public final class jp2 implements hw4 {
     public final byte a;
 
     public jp2(byte b) {
@@ -25,15 +25,15 @@ public final class jp2 implements gw4 {
                 d03Var.getClass();
                 b03Var2.getClass();
                 d03 minusKey = d03Var.minusKey(b03Var2.getKey());
-                u54 u54Var = u54.a;
-                if (minusKey != u54Var) {
+                v54 v54Var = v54.a;
+                if (minusKey != v54Var) {
                     bm2 bm2Var = bm2.b;
                     g03 g03Var = (g03) minusKey.get(bm2Var);
                     if (g03Var == null) {
                         kp2Var = new kp2(b03Var2, minusKey);
                     } else {
                         d03 minusKey2 = minusKey.minusKey(bm2Var);
-                        if (minusKey2 == u54Var) {
+                        if (minusKey2 == v54Var) {
                             return new kp2(g03Var, b03Var2);
                         }
                         kp2Var = new kp2(g03Var, new kp2(b03Var2, minusKey2));
@@ -59,11 +59,11 @@ public final class jp2 implements gw4 {
                     b03 b03Var6 = (b03) obj2;
                     return null;
                 }
-                nfc.e();
+                pfc.e();
                 return null;
             default:
                 b03 b03Var7 = (b03) obj2;
-                return (m1c) obj;
+                return (o1c) obj;
         }
     }
 }

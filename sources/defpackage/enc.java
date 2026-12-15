@@ -1,74 +1,48 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
-public final class enc extends c4 {
-    public static final Parcelable.Creator<enc> CREATOR = new dpd((byte) 22);
-    public final ArrayList a;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
+public abstract class enc {
+    public static final ExecutorService a;
 
-    public enc(ArrayList arrayList) {
-        this.a = arrayList;
+    static {
+        rf3 rf3Var = new rf3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), rf3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new q84(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    public final JSONArray b() {
-        try {
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = this.a;
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    fnc fncVar = (fnc) arrayList.get(i);
-                    JSONArray jSONArray2 = new JSONArray();
-                    jSONArray2.put((int) fncVar.c);
-                    jSONArray2.put((int) fncVar.b);
-                    jSONArray2.put((int) fncVar.c);
-                    jSONArray.put(i, jSONArray2);
-                }
-            }
-            return jSONArray;
-        } catch (JSONException e) {
-            nfc.h("Error encoding UvmEntries to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof enc) {
-            ArrayList arrayList = ((enc) obj).a;
-            ArrayList arrayList2 = this.a;
-            if (arrayList2 == null) {
-                if (arrayList == null) {
-                    return true;
-                }
-                return false;
-            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                return true;
-            } else {
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        HashSet hashSet;
-        ArrayList arrayList = this.a;
-        if (arrayList == null) {
-            hashSet = null;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new f3c(countDownLatch, (byte) 9));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
         } else {
-            hashSet = new HashSet(arrayList);
+            countDownLatch.await(4000L, timeUnit);
         }
-        return Arrays.hashCode(new Object[]{hashSet});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.p(parcel, 1, this.a);
-        m9f.s(parcel, r);
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else if (!task.isCanceled()) {
+            if (task.isComplete()) {
+                kja.l(task.getException());
+                return;
+            }
+            throw new TimeoutException();
+        } else {
+            throw new CancellationException("Task is already canceled");
+        }
     }
 }

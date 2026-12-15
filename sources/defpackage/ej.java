@@ -8,21 +8,21 @@ import android.widget.LinearLayout;
 public final class ej extends LinearLayout {
     public final byte a = 1;
     public boolean b;
-    public final oy7 c;
+    public final py7 c;
     public final Object d;
-    public final oy7 e;
-    public final oy7 f;
+    public final py7 e;
+    public final py7 f;
 
-    public ej(Context context, ak akVar, oy7 oy7Var, fo0 fo0Var, go0 go0Var) {
+    public ej(Context context, ak akVar, py7 py7Var, fo0 fo0Var, go0 go0Var) {
         super(context);
-        this.c = oy7Var;
+        this.c = py7Var;
         this.e = fo0Var;
         this.f = go0Var;
         this.b = false;
         TextPaint textPaint = new TextPaint(1);
         this.d = textPaint;
         setWillNotDraw(false);
-        ps9.o(textPaint, bm.M(20.0f));
+        qs9.o(textPaint, bm.M(20.0f));
         textPaint.setColor(akVar.a);
     }
 
@@ -43,40 +43,40 @@ public final class ej extends LinearLayout {
     public final void onMeasure(int i, int i2) {
         byte b = this.a;
         int i3 = 5;
-        oy7 oy7Var = this.c;
-        oy7 oy7Var2 = this.e;
-        oy7 oy7Var3 = this.f;
+        py7 py7Var = this.c;
+        py7 py7Var2 = this.e;
+        py7 py7Var3 = this.f;
         switch (b) {
             case 0:
-                oy7 oy7Var4 = (oy7) this.d;
+                py7 py7Var4 = (py7) this.d;
                 this.b = true;
                 Point point = bm.q;
                 if (point.x > point.y) {
                     i3 = 3;
                 }
-                oy7Var.setItemCount(i3);
-                oy7Var4.setItemCount(i3);
-                oy7Var2.setItemCount(i3);
-                oy7Var3.setItemCount(i3);
-                oy7Var.getLayoutParams().height = bm.M(42.0f) * i3;
-                oy7Var4.getLayoutParams().height = bm.M(42.0f) * i3;
-                oy7Var2.getLayoutParams().height = bm.M(42.0f) * i3;
-                oy7Var3.getLayoutParams().height = bm.M(42.0f) * i3;
+                py7Var.setItemCount(i3);
+                py7Var4.setItemCount(i3);
+                py7Var2.setItemCount(i3);
+                py7Var3.setItemCount(i3);
+                py7Var.getLayoutParams().height = bm.M(42.0f) * i3;
+                py7Var4.getLayoutParams().height = bm.M(42.0f) * i3;
+                py7Var2.getLayoutParams().height = bm.M(42.0f) * i3;
+                py7Var3.getLayoutParams().height = bm.M(42.0f) * i3;
                 this.b = false;
                 super.onMeasure(i, i2);
                 return;
             default:
-                go0 go0Var = (go0) oy7Var3;
-                fo0 fo0Var = (fo0) oy7Var2;
+                go0 go0Var = (go0) py7Var3;
+                fo0 fo0Var = (fo0) py7Var2;
                 this.b = true;
                 Point point2 = bm.q;
                 if (point2.x > point2.y) {
                     i3 = 3;
                 }
-                oy7Var.setItemCount(i3);
+                py7Var.setItemCount(i3);
                 fo0Var.setItemCount(i3);
                 go0Var.setItemCount(i3);
-                oy7Var.getLayoutParams().height = bm.M(42.0f) * i3;
+                py7Var.getLayoutParams().height = bm.M(42.0f) * i3;
                 fo0Var.getLayoutParams().height = bm.M(42.0f) * i3;
                 go0Var.getLayoutParams().height = bm.M(42.0f) * i3;
                 this.b = false;
@@ -103,12 +103,12 @@ public final class ej extends LinearLayout {
         }
     }
 
-    public ej(Context context, oy7 oy7Var, oy7 oy7Var2, oy7 oy7Var3, oy7 oy7Var4) {
+    public ej(Context context, py7 py7Var, py7 py7Var2, py7 py7Var3, py7 py7Var4) {
         super(context);
-        this.c = oy7Var;
-        this.d = oy7Var2;
-        this.e = oy7Var3;
-        this.f = oy7Var4;
+        this.c = py7Var;
+        this.d = py7Var2;
+        this.e = py7Var3;
+        this.f = py7Var4;
         this.b = false;
     }
 }

@@ -1,37 +1,36 @@
 package defpackage;
 
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 public final class v2d implements Runnable {
-    public final byte a = 0;
+    public final byte a;
     public final WalletEngine2 b;
-    public final xmc c;
-    public final String d;
+    public final smc c;
+    public final TL_wallet.walletTransaction d;
+    public final String e;
 
-    public v2d(WalletEngine2 walletEngine2, xmc xmcVar, String str) {
+    public v2d(WalletEngine2 walletEngine2, smc smcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
+        this.a = b;
         this.b = walletEngine2;
-        this.c = xmcVar;
-        this.d = str;
+        this.c = smcVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = this.d;
-        xmc xmcVar = this.c;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        smc smcVar = this.c;
         WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, xmcVar);
+                walletEngine2.lambda$emulateRotateKey$32(smcVar, wallettransaction, str);
                 return;
             default:
-                walletEngine2.lambda$previewSignMessage$10(xmcVar, str);
+                walletEngine2.lambda$previewTonConnect$1(smcVar, wallettransaction, str);
                 return;
         }
-    }
-
-    public v2d(WalletEngine2 walletEngine2, String str, xmc xmcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = xmcVar;
     }
 }

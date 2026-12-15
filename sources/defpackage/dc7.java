@@ -1,17 +1,114 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-public final class dc7 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class dc7 extends FrameLayout {
+    public final ex3 E;
+    public final ArrayList F;
+    public final zb7 G;
+    public final tm0 H;
+    public TLRPC.Peer a;
+    public final boolean b;
+    public final gw1 c;
+    public final fb7 d;
+    public final bc7 e;
+    public final hb7 f;
+    public ValueAnimator h;
+    public final TLRPC.User n;
+    public final TLRPC.Chat r;
+    public boolean s;
+    public boolean w;
+    public final int x;
+    public boolean y;
 
-    public dc7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dc7(Context context, gw1 gw1Var, tm0 tm0Var, fb7 fb7Var, TLRPC.User user, TLRPC.Chat chat, int i, zb7 zb7Var, int i2, final boolean z) {
+        super(context);
+        this.E = new ex3(this, (byte) 29);
+        this.F = new ArrayList(10);
+        this.b = z;
+        this.c = gw1Var;
+        this.x = i;
+        this.H = tm0Var;
+        this.n = user;
+        this.r = chat;
+        this.d = fb7Var;
+        this.G = zb7Var;
+        this.f = new hb7(this, context, zb7Var);
+        bc7 bc7Var = new bc7(context, zb7Var);
+        this.e = bc7Var;
+        rm0 c = tm0Var.c(bc7Var, null, false);
+        c.q(s4e.k(zb7Var));
+        c.T.e = true;
+        c.r(bm.M(8.0f));
+        c.s(bm.M(16.0f));
+        bc7Var.setBackground(c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < 3; i4++) {
+            if (i4 == 0 && fb7Var.a != null) {
+                this.e.a(0, ii6.M0(2131748265, null));
+            } else if (i4 == 1 && fb7Var.b != null && !z) {
+                this.e.a(1, ii6.M0(2131748269, null));
+            } else {
+                if (i4 == 2 && fb7Var.c != null && !z) {
+                    this.e.a(2, ii6.M0(2131748268, null));
+                }
+            }
+            if (i4 == i2) {
+                i3 = this.e.a.size() - 1;
+            }
+        }
+        this.f.setAdapter(new ib7(this, context));
+        this.f.setPosition(i3);
+        this.e.setSelectedTab(i3);
+        addView(this.e, j3f.e(-1, 66, 87));
+        addView(this.f, j3f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 66.0f));
+        this.e.setOnTabClick(new bi3(this, (byte) 29));
+        setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                if (motionEvent.getAction() == 1 && !z) {
+                    dc7.this.a(true);
+                }
+                return true;
+            }
+        });
+        this.s = true;
+        setAlpha(0.0f);
+        setScaleX(0.95f);
+        setScaleY(0.95f);
+        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(cd2.V).scaleY(1.0f);
     }
 
-    @Override
-    public final void onClick(android.view.View r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dc7.onClick(android.view.View):void");
+    public final void a(boolean r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dc7.a(boolean):void");
+    }
+
+    public abstract void b();
+
+    public abstract void c(boolean z);
+
+    public void setSendAsPeer(TLRPC.Peer peer) {
+        this.a = peer;
+        int i = 0;
+        while (true) {
+            View[] viewArr = this.f.e;
+            if (i < viewArr.length) {
+                View view = viewArr[i];
+                if (view != null) {
+                    xb7 xb7Var = (xb7) view;
+                    if (xb7Var.a == 1) {
+                        xb7Var.i();
+                    }
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

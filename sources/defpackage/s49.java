@@ -1,28 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class s49 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+public final class s49 implements Runnable {
     public final byte a;
-    public final x49 b;
+    public final e b;
+    public final TL_wallet.card c;
 
-    public s49(x49 x49Var, byte b) {
+    public s49(e eVar, TL_wallet.card cardVar, byte b) {
         this.a = b;
-        this.b = x49Var;
+        this.b = eVar;
+        this.c = cardVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        x49 x49Var = this.b;
+        TL_wallet.card cardVar = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x49Var.R = floatValue;
-                x49Var.r.setUseGyroscope(floatValue);
+                eVar.presentFragment(new v4d(eVar.getCurrentAccount(), cardVar.address));
                 return;
             default:
-                x49Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x49Var.e();
+                eVar.presentFragment(new v4d(eVar.getCurrentAccount(), cardVar.address));
                 return;
         }
     }

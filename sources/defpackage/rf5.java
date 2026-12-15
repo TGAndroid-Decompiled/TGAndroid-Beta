@@ -5,57 +5,66 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-import android.view.View;
+import android.widget.ImageView;
 public final class rf5 extends Drawable {
-    public long b;
-    public boolean d;
-    public final View e;
-    public final Paint a = new Paint(1);
-    public float c = 1.0f;
+    public final Paint a;
+    public final Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public ImageView g;
 
-    public rf5(View view) {
-        this.e = view;
+    public rf5() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.d = 1.0f;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(1.5f));
     }
 
     @Override
     public final void draw(Canvas canvas) {
-        int M;
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        View view = this.e;
-        if (view instanceof vva) {
-            M = bm.M(1.0f) + centerY;
-            centerX -= bm.M(3.0f);
+        int i;
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        canvas.drawCircle(centerX, centerY, bm.M(10.0f), this.a);
+        if (this.f) {
+            i = -1147527;
         } else {
-            M = bm.M(2.0f) + centerY;
+            i = -1;
         }
-        Paint paint = this.a;
-        paint.setColor(-1147527);
-        paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, M, bm.M(4.0f), paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.b;
-        if (j > 17) {
-            j = 17;
-        }
-        this.b = elapsedRealtime;
-        boolean z = this.d;
-        if (!z) {
-            float f = (((float) j) / 2000.0f) + this.c;
-            this.c = f;
-            if (f >= 1.0f) {
-                this.c = 1.0f;
-                this.d = true;
+        Paint paint = this.b;
+        paint.setColor(i);
+        paint.setAlpha((int) (this.d * 255.0f));
+        canvas.drawCircle(centerX, centerY, bm.M(5.0f), paint);
+        if (this.f) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.c;
+            if (j > 17) {
+                j = 17;
             }
-        } else if (z) {
-            float f2 = this.c - (((float) j) / 2000.0f);
-            this.c = f2;
-            if (f2 < 0.5f) {
-                this.c = 0.5f;
-                this.d = false;
+            this.c = elapsedRealtime;
+            boolean z = this.e;
+            if (!z) {
+                float f = (((float) j) / 2000.0f) + this.d;
+                this.d = f;
+                if (f >= 1.0f) {
+                    this.d = 1.0f;
+                    this.e = true;
+                }
+            } else if (z) {
+                float f2 = this.d - (((float) j) / 2000.0f);
+                this.d = f2;
+                if (f2 < 0.5f) {
+                    this.d = 0.5f;
+                    this.e = false;
+                }
             }
+            this.g.invalidate();
         }
-        view.invalidate();
     }
 
     @Override

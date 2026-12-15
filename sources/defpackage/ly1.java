@@ -36,14 +36,14 @@ public final class ly1 implements Runnable {
                 }
                 return;
             case 1:
-                pq3 pq3Var = chatActivityEnterView.y6;
-                if (pq3Var != null && pq3Var.d) {
-                    long j4 = pq3Var.e;
+                qq3 qq3Var = chatActivityEnterView.y6;
+                if (qq3Var != null && qq3Var.d) {
+                    long j4 = qq3Var.e;
                     if (j4 == 0) {
                         j3 = 0;
                     } else {
-                        long j5 = j4 + pq3Var.a;
-                        if (pq3Var.C) {
+                        long j5 = j4 + qq3Var.a;
+                        if (qq3Var.C) {
                             j2 = 180;
                         } else {
                             j2 = 0;
@@ -62,9 +62,9 @@ public final class ly1 implements Runnable {
                 chatActivityEnterView.A6 = false;
                 chatActivityEnterView.B6 = true;
                 chatActivityEnterView.D6 = SystemClock.uptimeMillis();
-                pq3 pq3Var2 = chatActivityEnterView.y6;
-                if (pq3Var2 != null) {
-                    pq3Var2.c();
+                qq3 qq3Var2 = chatActivityEnterView.y6;
+                if (qq3Var2 != null) {
+                    qq3Var2.c();
                 }
                 try {
                     chatActivityEnterView.D1();

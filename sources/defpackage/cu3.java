@@ -1,151 +1,45 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class cu3 extends FrameLayout {
-    public fr5 a;
-    public ActionBarLayout b;
-    public boolean c;
-    public final Paint d;
-    public ndd e;
-    public uw5 f;
-    public uw5 h;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+public abstract class cu3 {
+    public static final int[] a = {16842912};
+    public static final int[] b = new int[0];
 
-    public cu3(Activity activity) {
-        super(activity);
-        this.d = new Paint(1);
-        uw5 uw5Var = uw5.e;
-        this.f = uw5Var;
-        this.h = uw5Var;
-        ow2 ow2Var = new ow2(this, (byte) 28);
-        WeakHashMap weakHashMap = rrc.a;
-        jrc.i(this, ow2Var);
-        setSystemUiVisibility(1280);
-    }
-
-    @Override
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        super.addView(view, i, layoutParams);
-        ndd nddVar = this.e;
-        if (nddVar != null) {
-            if ((view instanceof ActionBarLayout) || view.getTag() == null) {
-                rrc.b(view, nddVar);
+    public static void a(Drawable drawable) {
+        String name = drawable.getClass().getName();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29 && i < 31 && "android.graphics.drawable.ColorStateListDrawable".equals(name)) {
+            int[] state = drawable.getState();
+            if (state != null && state.length != 0) {
+                drawable.setState(b);
+            } else {
+                drawable.setState(a);
             }
+            drawable.setState(state);
         }
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ActionBarLayout actionBarLayout = this.b;
-        if (actionBarLayout != null && actionBarLayout.getParent() == this) {
-            this.b.O(canvas, this);
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public Paint getInternalNavbarPaint() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return ((ActionBarLayout) this.a).h();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.c = true;
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                try {
-                    childAt.layout(layoutParams.leftMargin, layoutParams.topMargin + getPaddingTop(), layoutParams.leftMargin + childAt.getMeasuredWidth(), layoutParams.topMargin + childAt.getMeasuredHeight() + getPaddingTop());
-                } catch (Exception e) {
-                    bg4.g(e, true);
-                    boolean z2 = o21.a;
-                    throw e;
+    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
+        if (i != 3) {
+            if (i != 5) {
+                if (i != 9) {
+                    switch (i) {
+                        case 14:
+                            return PorterDuff.Mode.MULTIPLY;
+                        case 15:
+                            return PorterDuff.Mode.SCREEN;
+                        case 16:
+                            return PorterDuff.Mode.ADD;
+                        default:
+                            return mode;
+                    }
                 }
+                return PorterDuff.Mode.SRC_ATOP;
             }
+            return PorterDuff.Mode.SRC_IN;
         }
-        this.c = false;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        uw5 uw5Var = this.f;
-        int i3 = (size - uw5Var.a) - uw5Var.c;
-        int i4 = (size2 - uw5Var.b) - uw5Var.d;
-        Point point = bm.q;
-        point.x = i3;
-        point.y = i4;
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec((size - layoutParams.leftMargin) - layoutParams.rightMargin, 1073741824);
-                int i6 = layoutParams.height;
-                if (i6 > 0) {
-                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i6, 1073741824);
-                } else {
-                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size2 - layoutParams.topMargin) - layoutParams.bottomMargin, 1073741824);
-                }
-                if ((childAt instanceof ActionBarLayout) && ((ActionBarLayout) childAt).g0()) {
-                    childAt.forceLayout();
-                }
-                childAt.measure(makeMeasureSpec2, makeMeasureSpec);
-            }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (!this.c) {
-            super.requestLayout();
-        }
-    }
-
-    public void setActionBarLayout(ActionBarLayout actionBarLayout) {
-        this.b = actionBarLayout;
-    }
-
-    public void setInternalNavigationBarColor(int i) {
-        Paint paint = this.d;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidate();
-            int childCount = getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                getChildAt(i2).invalidate();
-            }
-        }
-    }
-
-    public void setParentActionBarLayout(fr5 fr5Var) {
-        this.a = fr5Var;
+        return PorterDuff.Mode.SRC_OVER;
     }
 }

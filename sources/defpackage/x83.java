@@ -8,9 +8,9 @@ public final class x83 {
     public final int f;
     public final int g;
     public final int h;
-    public final hs4 i;
+    public final is4 i;
 
-    public x83(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, hs4 hs4Var) {
+    public x83(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, is4 is4Var) {
         this.b = i;
         this.a = iArr;
         this.c = i2;
@@ -19,6 +19,6 @@ public final class x83 {
         this.g = i5;
         this.h = i6;
         this.d = i7;
-        this.i = hs4Var;
+        this.i = is4Var;
     }
 }

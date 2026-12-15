@@ -1,50 +1,16 @@
 package defpackage;
 
-import android.view.View;
-import java.lang.ref.WeakReference;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 public final class htc {
-    public final WeakReference a;
+    public final ViewGroup a;
+    public final gtc b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    public htc(View view) {
-        this.a = new WeakReference(view);
-    }
-
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
-    }
-
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(ktc ktcVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (ktcVar != null) {
-                view.animate().setListener(new z88((Object) ktcVar, view, (byte) 23));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
-        }
+    public htc(ViewGroup viewGroup, gtc gtcVar) {
+        this.a = viewGroup;
+        this.b = gtcVar;
     }
 }

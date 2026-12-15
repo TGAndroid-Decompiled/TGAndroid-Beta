@@ -4,7 +4,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 import sun.misc.Unsafe;
-public final class wd3 extends c84 implements Runnable {
+public final class wd3 extends d84 implements Runnable {
     private static volatile Thread _thread;
     private static volatile int debugStatus;
     public static final wd3 w;
@@ -12,9 +12,9 @@ public final class wd3 extends c84 implements Runnable {
 
     static {
         Long l;
-        ?? c84Var = new c84();
-        w = c84Var;
-        c84Var.g(false);
+        ?? d84Var = new d84();
+        w = d84Var;
+        d84Var.g(false);
         try {
             l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
         } catch (SecurityException unused) {
@@ -24,7 +24,7 @@ public final class wd3 extends c84 implements Runnable {
     }
 
     @Override
-    public final ds3 a(long j, v2c v2cVar, d03 d03Var) {
+    public final es3 a(long j, x2c x2cVar, d03 d03Var) {
         long j2 = 0;
         if (j > 0) {
             if (j >= 9223372036854L) {
@@ -35,11 +35,11 @@ public final class wd3 extends c84 implements Runnable {
         }
         if (j2 < 4611686018427387903L) {
             long nanoTime = System.nanoTime();
-            z74 z74Var = new z74(j2 + nanoTime, v2cVar);
-            p(nanoTime, z74Var);
-            return z74Var;
+            a84 a84Var = new a84(j2 + nanoTime, x2cVar);
+            p(nanoTime, a84Var);
+            return a84Var;
         }
-        return yu7.a;
+        return zu7.a;
     }
 
     @Override
@@ -72,7 +72,7 @@ public final class wd3 extends c84 implements Runnable {
     }
 
     @Override
-    public final void o(long j, a84 a84Var) {
+    public final void o(long j, b84 b84Var) {
         throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
     }
 
@@ -89,8 +89,8 @@ public final class wd3 extends c84 implements Runnable {
         }
         debugStatus = 3;
         Unsafe unsafe = cy.a;
-        unsafe.putObjectVolatile(this, c84.r, (Object) null);
-        unsafe.putObjectVolatile(this, c84.h, (Object) null);
+        unsafe.putObjectVolatile(this, d84.r, (Object) null);
+        unsafe.putObjectVolatile(this, d84.h, (Object) null);
         notifyAll();
     }
 
@@ -99,7 +99,7 @@ public final class wd3 extends c84 implements Runnable {
         boolean z;
         boolean z2;
         boolean n;
-        k1c.a.set(this);
+        m1c.a.set(this);
         try {
             synchronized (this) {
                 int i = debugStatus;

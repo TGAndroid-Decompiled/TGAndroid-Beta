@@ -1,12 +1,17 @@
 package defpackage;
+public final class uze implements gz7 {
+    public static final uze a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class uze {
-    public static void a() {
-        SharedPreferences.Editor edit = lj7.e1().edit();
-        for (wm5 wm5Var : wm5.values()) {
-            edit.remove(wm5Var.a);
+    static {
+        l4c.y(l4c.p(zxd.class, new uvd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        edit.apply();
+        throw new ClassCastException();
     }
 }

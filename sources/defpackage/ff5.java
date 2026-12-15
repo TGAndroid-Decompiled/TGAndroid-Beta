@@ -1,78 +1,53 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class ff5 implements hu5 {
-    public float a;
-    public TLRPC.FileLocation b;
-    public TLRPC.FileLocation c;
-    public st5 d;
-    public final long e;
-    public final uf5 f;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+public final class ff5 extends vg9 {
+    public final vf5 a;
 
-    public ff5(uf5 uf5Var, long j) {
-        this.f = uf5Var;
-        this.e = j;
+    public ff5(vf5 vf5Var) {
+        this.a = vf5Var;
     }
 
     @Override
-    public final void J(float f) {
-        this.f.h1.O(this.d, f);
-        a(f);
-    }
-
-    @Override
-    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        bm.f3(new nj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
-    }
-
-    public final void a(float f) {
-        this.a = f;
-        df5 df5Var = this.f.F1;
-        if (df5Var != null) {
-            for (int i = 0; i < df5Var.getChildCount(); i++) {
-                View childAt = df5Var.getChildAt(i);
-                if (childAt instanceof ji5) {
-                    ji5 ji5Var = (ji5) childAt;
-                    if (ji5Var.c()) {
-                        fi5 fi5Var = ji5Var.y;
-                        fi5Var.setProgress(f);
-                        if (f < 1.0f) {
-                            bm.W3(fi5Var, true, 1.0f, true, true);
-                        } else {
-                            bm.W3(fi5Var, false, 1.0f, true, true);
-                        }
-                    }
+    public final void a(RecyclerView recyclerView, int i) {
+        of9 of9Var;
+        vf5 vf5Var = this.a;
+        ef5 ef5Var = vf5Var.F1;
+        if (i == 0) {
+            int M = bm.M(74.0f);
+            ef5Var.getChildAt(0);
+            if ((vf5Var.o2 - M) + vf5Var.r0 < a.getCurrentActionBarHeight() && ef5Var.canScrollVertically(1) && (of9Var = (of9) ef5Var.M(0)) != null) {
+                View view = of9Var.a;
+                if (view.getTop() > 0) {
+                    ef5Var.B0(0, view.getTop(), null);
+                    return;
                 }
+                return;
             }
+            return;
+        }
+        wm5 wm5Var = vf5Var.b2;
+        if (wm5Var != null) {
+            wm5Var.a();
+        }
+        wm5 wm5Var2 = vf5Var.c2;
+        if (wm5Var2 != null) {
+            wm5Var2.a();
         }
     }
 
     @Override
-    public final boolean e() {
-        return true;
-    }
-
-    @Override
-    public final yl8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
-    }
-
-    @Override
-    public final void U() {
-    }
-
-    @Override
-    public final void P(boolean z, boolean z2) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ze2 ze2Var;
+        vf5 vf5Var = this.a;
+        if (vf5Var.F1.getChildCount() > 0 && (ze2Var = vf5Var.P2) != null) {
+            if (!ze2Var.u && !ze2Var.t && vf5Var.N1.M0() > vf5Var.E1.G - 5) {
+                vf5Var.P2.l(false);
+            }
+            vf5Var.A1();
+            vf5Var.b.invalidate();
+        }
     }
 }

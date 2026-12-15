@@ -25,27 +25,27 @@ public final class gp3 implements Runnable {
 
     @Override
     public final void run() {
-        jp3[] Z;
+        jp3[] a0;
         CountDownLatch e;
         byte b = this.a;
         KeyPairGenerator keyPairGenerator = null;
         boolean z = this.b;
         switch (b) {
             case 0:
-                if (DictationAsr.M()) {
-                    if (nq3.d() && (e = nq3.e()) != null) {
+                if (DictationAsr.N()) {
+                    if (oq3.d() && (e = oq3.e()) != null) {
                         try {
                             e.await(20000L, TimeUnit.MILLISECONDS);
                         } catch (InterruptedException unused) {
                         }
                     }
-                    TLRPC.TL_transcriptionModel f = nq3.f(nq3.a(), "tinypar");
+                    TLRPC.TL_transcriptionModel f = oq3.f(oq3.a(), "tinypar");
                     if (f != null) {
                         DictationAsr.u().mkdirs();
-                        if (nq3.c(f, new File(DictationAsr.u(), "tinypar.tpar"), z, null) > 0) {
-                            for (jp3 jp3Var : DictationAsr.Z()) {
+                        if (oq3.c(f, new File(DictationAsr.u(), "tinypar.tpar"), z, null) > 0) {
+                            for (jp3 jp3Var : DictationAsr.a0()) {
                                 synchronized (jp3Var) {
-                                    DictationAsr.i0(jp3Var);
+                                    DictationAsr.j0(jp3Var);
                                 }
                             }
                             return;
@@ -56,13 +56,13 @@ public final class gp3 implements Runnable {
                 }
                 return;
             case 1:
-                KeyPairGenerator keyPairGenerator2 = swe.b;
+                KeyPairGenerator keyPairGenerator2 = uwe.b;
                 if (keyPairGenerator2 == null) {
                     try {
                         keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-                        swe.b = keyPairGenerator2;
+                        uwe.b = keyPairGenerator2;
                     } catch (Exception e2) {
-                        bg4.g(e2, true);
+                        cg4.g(e2, true);
                     }
                 }
                 keyPairGenerator = keyPairGenerator2;
@@ -85,11 +85,11 @@ public final class gp3 implements Runnable {
                         bm.f3(new gp3((byte) 2, z));
                         return;
                     } catch (InvalidAlgorithmParameterException e3) {
-                        bg4.g(e3, true);
+                        cg4.g(e3, true);
                         return;
                     } catch (Exception e4) {
                         if (!e4.getClass().getName().equals("android.security.KeyStoreException")) {
-                            bg4.g(e4, true);
+                            cg4.g(e4, true);
                             return;
                         }
                         return;
@@ -97,14 +97,14 @@ public final class gp3 implements Runnable {
                 }
                 return;
             case 2:
-                rv7.e().k(135, Boolean.valueOf(z));
+                sv7.e().k(135, Boolean.valueOf(z));
                 return;
             case 3:
-                Iterator it = ye6.n.iterator();
+                Iterator it = ze6.n.iterator();
                 while (it.hasNext()) {
-                    xmc xmcVar = (xmc) it.next();
-                    if (xmcVar != null) {
-                        xmcVar.a(Boolean.valueOf(z));
+                    zmc zmcVar = (zmc) it.next();
+                    if (zmcVar != null) {
+                        zmcVar.a(Boolean.valueOf(z));
                     }
                 }
                 return;
@@ -112,7 +112,7 @@ public final class gp3 implements Runnable {
                 OpusDred.lambda$loadDocument$9(z);
                 return;
             default:
-                rv7.e().k(270, Boolean.FALSE, Boolean.valueOf(z));
+                sv7.e().k(270, Boolean.FALSE, Boolean.valueOf(z));
                 return;
         }
     }

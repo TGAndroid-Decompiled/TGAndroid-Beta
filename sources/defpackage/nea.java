@@ -1,35 +1,52 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
 public final class nea implements Runnable {
-    public final byte a;
-    public final qga b;
+    public final TL_stories.StoryItem E;
+    public final bea F;
+    public final long G;
+    public final boolean H;
+    public final long I;
+    public final qea J;
+    public final fr8 a;
+    public final ArrayList b;
     public final long c;
-    public final ArrayList d;
+    public final k5 d;
+    public final CharSequence e;
+    public final boolean f;
+    public final ArrayList h;
+    public final bb7 n;
+    public final bb7 r;
+    public final bb7 s;
+    public final boolean w;
+    public final int x;
+    public final int y;
 
-    public nea(qga qgaVar, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = qgaVar;
+    public nea(fr8 fr8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, bb7 bb7Var, bb7 bb7Var2, bb7 bb7Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, bea beaVar, long j2, boolean z3, long j3, qea qeaVar) {
+        this.a = fr8Var;
+        this.b = arrayList;
         this.c = j;
-        this.d = arrayList;
+        this.d = k5Var;
+        this.e = charSequence;
+        this.f = z;
+        this.h = arrayList2;
+        this.n = bb7Var;
+        this.r = bb7Var2;
+        this.s = bb7Var3;
+        this.w = z2;
+        this.x = i;
+        this.y = i2;
+        this.E = storyItem;
+        this.F = beaVar;
+        this.G = j2;
+        this.H = z3;
+        this.I = j3;
+        this.J = qeaVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        qga qgaVar = this.b;
-        switch (b) {
-            case 0:
-                qgaVar.getMessagesController().t3(arrayList, j);
-                return;
-            case 1:
-                qgaVar.getMessagesController().t3(arrayList, j);
-                return;
-            default:
-                qgaVar.getMessagesController().t3(arrayList, j);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nea.run():void");
     }
 }

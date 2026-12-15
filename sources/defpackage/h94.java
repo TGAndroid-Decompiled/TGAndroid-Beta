@@ -1,25 +1,30 @@
 package defpackage;
-public final class h94 implements re6 {
+public final class h94 implements se6, ew2 {
     public final byte a;
-    public final q94 b;
+    public final float b;
 
-    public h94(q94 q94Var, byte b) {
+    public h94(float f, byte b) {
         this.a = b;
-        this.b = q94Var;
+        this.b = f;
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        jp8 jp8Var = (jp8) obj;
+        switch (b) {
+            case 1:
+                jp8Var.c(f);
+                return;
+            default:
+                jp8Var.R(f);
+                return;
+        }
     }
 
     @Override
     public final void invoke(Object obj) {
-        byte b = this.a;
-        q94 q94Var = this.b;
-        vo8 vo8Var = (vo8) obj;
-        switch (b) {
-            case 2:
-                vo8Var.K(q94Var.P);
-                return;
-            default:
-                vo8Var.C(q94Var.R);
-                return;
-        }
+        ((wo8) obj).q(this.b);
     }
 }

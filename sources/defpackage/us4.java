@@ -1,58 +1,28 @@
 package defpackage;
-public abstract class us4 extends h2c {
-    public final h2c e;
+public abstract class us4 implements y7a {
+    public final y7a a;
 
-    public us4(h2c h2cVar) {
-        this.e = h2cVar;
+    public us4(y7a y7aVar) {
+        this.a = y7aVar;
     }
 
     @Override
-    public final int a(boolean z) {
-        return this.e.a(z);
+    public final boolean d() {
+        return this.a.d();
     }
 
     @Override
-    public int b(Object obj) {
-        return this.e.b(obj);
+    public final boolean e() {
+        return this.a.e();
     }
 
     @Override
-    public final int c(boolean z) {
-        return this.e.c(z);
+    public x7a f(long j) {
+        return this.a.f(j);
     }
 
     @Override
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override
-    public e2c f(int i, e2c e2cVar, boolean z) {
-        return this.e.f(i, e2cVar, z);
-    }
-
-    @Override
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override
-    public g2c m(int i, g2c g2cVar, long j) {
-        return this.e.m(i, g2cVar, j);
-    }
-
-    @Override
-    public final int o() {
-        return this.e.o();
+    public long h() {
+        return this.a.h();
     }
 }

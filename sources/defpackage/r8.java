@@ -24,13 +24,13 @@ public final class r8 implements vd {
                     x8Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             default:
-                ko6 ko6Var = new ko6();
-                ko6Var.G = (byte) 2;
-                x8Var.presentFragment(ko6Var, true);
+                lo6 lo6Var = new lo6();
+                lo6Var.G = (byte) 2;
+                x8Var.presentFragment(lo6Var, true);
                 return;
         }
     }

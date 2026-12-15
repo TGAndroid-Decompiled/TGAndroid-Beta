@@ -1,40 +1,107 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xgb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ehb b;
-    public final float c;
-    public final float d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.media.AudioManager;
+import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
+public final class xgb extends View {
+    public Paint a;
+    public boolean b;
+    public bua c;
+    public gn d;
+    public gn e;
+    public float f;
 
-    public xgb(ehb ehbVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = ehbVar;
-        this.c = f;
-        this.d = f2;
+    public final void a(boolean z) {
+        bua buaVar = this.c;
+        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
+        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
+        int streamVolume = audioManager.getStreamVolume(3);
+        float f = streamMaxVolume;
+        int max = (int) Math.max(1.0f, f / 15.0f);
+        if (z) {
+            int i = streamVolume + max;
+            if (i <= streamMaxVolume) {
+                streamMaxVolume = i;
+            }
+        } else {
+            streamMaxVolume = streamVolume - max;
+            if (streamMaxVolume < 0) {
+                streamMaxVolume = 0;
+            }
+        }
+        audioManager.setStreamVolume(3, streamMaxVolume, 0);
+        float f2 = streamMaxVolume / f;
+        this.f = f2;
+        if (!this.b) {
+            this.e.e(true, f2);
+        }
+        invalidate();
+        this.b = true;
+        bm.r(buaVar);
+        bm.g3(buaVar, 2000L);
+    }
+
+    public final void b() {
+        int i;
+        bua buaVar = this.c;
+        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
+        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
+        if (Build.VERSION.SDK_INT >= 28) {
+            i = audioManager.getStreamMinVolume(3);
+        } else {
+            i = 0;
+        }
+        int streamVolume = audioManager.getStreamVolume(3);
+        if (streamVolume <= i) {
+            a(true);
+        } else if (!this.b) {
+            float f = streamVolume / streamMaxVolume;
+            this.f = f;
+            this.e.e(true, f);
+            this.b = true;
+            invalidate();
+            bm.r(buaVar);
+            bm.g3(buaVar, 2000L);
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        ehb ehbVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ehbVar.setScrollY((int) bm.U1(f2, 0.0f, floatValue));
-                dhb dhbVar = ehbVar.b0;
-                dhbVar.x = bm.U1(f, 0.0f, floatValue);
-                dhbVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ehbVar.setScrollY((int) bm.U1(f2, Math.min((ehbVar.getMeasuredHeight() - ehbVar.u0) - bm.M(64.0f), ehbVar.r0.getBottom() - ehbVar.getMeasuredHeight()), floatValue2));
-                dhb dhbVar2 = ehbVar.b0;
-                dhbVar2.x = bm.U1(f, 1.0f, floatValue2);
-                dhbVar2.invalidate();
-                return;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.a;
+        super.onDraw(canvas);
+        gn gnVar = this.e;
+        gnVar.e(false, this.f);
+        gn gnVar2 = this.d;
+        if (this.b) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        gnVar2.e(false, f);
+        if (gnVar2.c != 0.0f) {
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            paint.setAlpha((int) (gnVar2.c * 255.0f));
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth() * gnVar.c, getMeasuredHeight());
+            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
+        }
+    }
+
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        if (keyEvent.getAction() == 0 && i == 24) {
+            a(true);
+            return true;
+        } else if (keyEvent.getAction() == 0 && i == 25) {
+            a(false);
+            return true;
+        } else {
+            return super.onKeyDown(i, keyEvent);
         }
     }
 }

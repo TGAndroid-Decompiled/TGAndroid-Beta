@@ -1,17 +1,21 @@
 package defpackage;
-public final class sze implements fz7 {
-    public static final sze a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, new svd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class sze {
+    public static int a(ByteBuffer byteBuffer, int i, int i2) {
+        int i3 = 0;
+        while (i < i2) {
+            int i4 = byteBuffer.get(i) & 255;
+            if (i3 >= 2 && i4 == 1) {
+                return i - 2;
+            }
+            if (i4 == 0) {
+                i3++;
+            } else {
+                i3 = 0;
+            }
+            i++;
         }
-        throw new ClassCastException();
+        return i2;
     }
 }

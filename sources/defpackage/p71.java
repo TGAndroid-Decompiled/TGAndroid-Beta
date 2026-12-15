@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public class p71 extends e {
     public n71 a;
-    public dg9 b;
+    public eg9 b;
     public final ArrayList c;
     public ArrayList d;
     public int e;
@@ -63,20 +63,20 @@ public class p71 extends e {
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new pe0(false));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 14));
-        this.simpleActionBar.setTitle(hi6.M0(2131747554, null));
-        dg9 dg9Var = new dg9(context, null);
-        this.b = dg9Var;
-        dg9Var.y1();
+        this.simpleActionBar.setTitle(ii6.M0(2131747554, null));
+        eg9 eg9Var = new eg9(context, null);
+        this.b = eg9Var;
+        eg9Var.y1();
         this.b.setSectionsDrawBackground(true);
         ve3 ve3Var = new ve3();
         ve3Var.C = false;
         ve3Var.m = false;
         this.b.setItemAnimator(ve3Var);
-        this.b.setLayoutManager(new nb6());
-        dg9 dg9Var2 = this.b;
+        this.b.setLayoutManager(new ob6());
+        eg9 eg9Var2 = this.b;
         n71 n71Var = new n71(this);
         this.a = n71Var;
-        dg9Var2.setAdapter(n71Var);
+        eg9Var2.setAdapter(n71Var);
         this.b.setOnItemClickListener(new mh0(this, (byte) 20));
         frameLayout.addView(this.b);
         a0();
@@ -84,7 +84,7 @@ public class p71 extends e {
     }
 
     @Override
-    public final dg9 getListViewForSimpleGlass() {
+    public final eg9 getListViewForSimpleGlass() {
         return this.b;
     }
 

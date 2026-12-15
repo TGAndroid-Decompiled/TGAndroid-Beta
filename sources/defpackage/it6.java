@@ -1,20 +1,19 @@
 package defpackage;
-public final class it6 {
-    public static final it6 i = new it6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
-    public final long a;
-    public final long b;
-    public final long c;
-    public long e;
-    public int f;
-    public boolean g;
-    public final ir d = new ir();
-    public long h = -9223372036854775807L;
+public final class it6 extends Exception {
+    public final String a;
+    public final boolean b;
+    public final gt6 c;
+    public final String d;
 
-    public it6(long j, long j2, long j3, long j4, int i2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.e = j4;
-        this.f = i2;
+    public it6(defpackage.is4 r10, defpackage.mt6 r11, boolean r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.it6.<init>(is4, mt6, boolean, int):void");
+    }
+
+    public it6(String str, Throwable th, String str2, boolean z, gt6 gt6Var, String str3) {
+        super(str, th);
+        this.a = str2;
+        this.b = z;
+        this.c = gt6Var;
+        this.d = str3;
     }
 }

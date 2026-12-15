@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class fo4 {
+public final class fo4 extends go4 {
 }

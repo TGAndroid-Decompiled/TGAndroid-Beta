@@ -1,16 +1,17 @@
 package defpackage;
+public final class f8f implements gz7 {
+    public static final f8f a = new Object();
 
-import java.util.AbstractCollection;
-public final class f8f {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public Boolean f;
-    public Boolean g;
-    public Boolean h;
-    public Integer i;
-    public Integer j;
-    public AbstractCollection k;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

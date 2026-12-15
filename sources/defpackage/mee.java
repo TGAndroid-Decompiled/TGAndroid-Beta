@@ -1,41 +1,20 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class mee extends Binder implements IInterface {
-    public final byte a;
-    public final TaskCompletionSource b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mee extends c4 {
+    public static final Parcelable.Creator<mee> CREATOR = new jee((byte) 11);
+    public final int a;
 
-    public mee(TaskCompletionSource taskCompletionSource, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
-                return;
-            default:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
-                return;
-        }
+    public mee(int i) {
+        this.a = i;
     }
 
     @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mee.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
-    }
-
-    public mee(pe4 pe4Var, TaskCompletionSource taskCompletionSource) {
-        this.a = (byte) 1;
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        o9f.s(parcel, r);
     }
 }

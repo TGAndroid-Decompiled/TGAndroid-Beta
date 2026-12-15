@@ -1,26 +1,41 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-public final class kn4 extends rz2 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public oja c;
-    public LinkedHashMap d;
-    public Object e;
-    public Object f;
-    public final ln4 h;
-    public int n;
+import java.util.concurrent.CountDownLatch;
+public final class kn4 {
+    public final CountDownLatch a;
+    public k13 b = null;
 
-    public kn4(ln4 ln4Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.h = ln4Var;
+    public kn4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        return this.h.b(this);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof kn4) {
+                kn4 kn4Var = (kn4) obj;
+                if (!this.a.equals(kn4Var.a) || !ey5.a(this.b, kn4Var.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 31;
+        k13 k13Var = this.b;
+        if (k13Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = k13Var.hashCode();
+        }
+        return hashCode2 + hashCode;
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

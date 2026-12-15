@@ -1,60 +1,102 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-public final class n8a implements ValueAnimator.AnimatorUpdateListener {
+import java.util.List;
+public final class n8a {
     public final byte a;
-    public final maa b;
+    public final List b;
+    public final fcc[] c;
+    public final ry4 d;
 
-    public n8a(maa maaVar, byte b) {
+    public n8a(List list, byte b) {
         this.a = b;
-        this.b = maaVar;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        maa maaVar = this.b;
         switch (b) {
-            case 0:
-                maaVar.getClass();
-                maaVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
             case 1:
-                f9a f9aVar = maaVar.b0;
-                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                maaVar.setTranslationY((1.0f - floatValue) * bm.M(8.0f));
-                View view = maaVar.n0;
-                if (view != null) {
-                    view.setAlpha(floatValue);
-                }
-                n82 n82Var = maaVar.o0;
-                if (n82Var != null) {
-                    n82Var.setAlpha(floatValue * floatValue);
-                }
-                f9aVar.setAlpha(floatValue);
-                f9aVar.invalidate();
-                maaVar.invalidate();
-                return;
-            case 2:
-                maaVar.l();
+                this.b = list;
+                this.c = new fcc[list.size()];
+                ry4 ry4Var = new ry4(new f3c(this, (byte) 7));
+                this.d = ry4Var;
+                ry4Var.o(3);
                 return;
             default:
-                View view2 = maaVar.u0;
-                if (view2 != null) {
-                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                this.b = list;
+                this.c = new fcc[list.size()];
+                this.d = new ry4(new un9(this, (byte) 24));
+                return;
+        }
+    }
+
+    public final void a(long j, t68 t68Var) {
+        if (t68Var.a() >= 9) {
+            int m = t68Var.m();
+            int m2 = t68Var.m();
+            int A = t68Var.A();
+            if (m == 434 && m2 == 1195456820 && A == 3) {
+                this.d.a(j, t68Var);
+            }
+        }
+    }
+
+    public final void b(eb4 eb4Var, vgc vgcVar) {
+        boolean z;
+        boolean z2;
+        byte b = this.a;
+        List list = this.b;
+        fcc[] fccVarArr = this.c;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < fccVarArr.length; i++) {
+                    vgcVar.a();
+                    vgcVar.b();
+                    fcc m0 = eb4Var.m0(vgcVar.d, 3);
+                    is4 is4Var = (is4) list.get(i);
+                    String str = is4Var.t;
+                    if (!"application/cea-608".equals(str) && !"application/cea-708".equals(str)) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    m7f.h(z, "Invalid closed caption MIME type provided: %s", str);
+                    String str2 = is4Var.a;
+                    if (str2 == null) {
+                        vgcVar.b();
+                        str2 = vgcVar.e;
+                    }
+                    hs4 hs4Var = new hs4();
+                    hs4Var.a = str2;
+                    hs4Var.r = um7.n("video/mp2t");
+                    hs4Var.s = um7.n(str);
+                    hs4Var.e = is4Var.e;
+                    hs4Var.d = is4Var.d;
+                    hs4Var.S = is4Var.T;
+                    hs4Var.v = is4Var.w;
+                    l4c.v(hs4Var, m0);
+                    fccVarArr[i] = m0;
                 }
-                int s = cyb.s(cyb.u0(cyb.A8, maaVar.a1), hp2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
-                View view3 = maaVar.n0;
-                if (view3 != null) {
-                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
-                }
-                n82 n82Var2 = maaVar.o0;
-                if (n82Var2 != null) {
-                    n82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
-                    return;
+                return;
+            default:
+                for (int i2 = 0; i2 < fccVarArr.length; i2++) {
+                    vgcVar.a();
+                    vgcVar.b();
+                    fcc m02 = eb4Var.m0(vgcVar.d, 3);
+                    is4 is4Var2 = (is4) list.get(i2);
+                    String str3 = is4Var2.t;
+                    if (!"application/cea-608".equals(str3) && !"application/cea-708".equals(str3)) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    m7f.h(z2, "Invalid closed caption MIME type provided: %s", str3);
+                    hs4 hs4Var2 = new hs4();
+                    vgcVar.b();
+                    hs4Var2.a = vgcVar.e;
+                    hs4Var2.r = um7.n("video/mp2t");
+                    hs4Var2.s = um7.n(str3);
+                    hs4Var2.e = is4Var2.e;
+                    hs4Var2.d = is4Var2.d;
+                    hs4Var2.S = is4Var2.T;
+                    hs4Var2.v = is4Var2.w;
+                    l4c.v(hs4Var2, m02);
+                    fccVarArr[i2] = m02;
                 }
                 return;
         }

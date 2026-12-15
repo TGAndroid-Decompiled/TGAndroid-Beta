@@ -1,28 +1,32 @@
 package defpackage;
-
-import org.telegram.ui.TwoStepVerificationActivity;
 public final class jza implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final lza b;
+    public final int c;
 
-    public jza(s4b s4bVar, Runnable runnable, u11 u11Var, TwoStepVerificationActivity twoStepVerificationActivity) {
-        this.a = (byte) 5;
-        this.b = runnable;
-        this.c = u11Var;
-        this.d = twoStepVerificationActivity;
+    public jza(lza lzaVar, int i, byte b) {
+        this.a = b;
+        this.b = lzaVar;
+        this.c = i;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jza.run():void");
-    }
-
-    public jza(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        byte b = this.a;
+        int i = this.c;
+        lza lzaVar = this.b;
+        switch (b) {
+            case 0:
+                lzaVar.post(new jza(lzaVar, i, (byte) 1));
+                return;
+            default:
+                if (i == lzaVar.h) {
+                    lzaVar.f = false;
+                    lzaVar.d = true;
+                    lzaVar.b();
+                    return;
+                }
+                return;
+        }
     }
 }

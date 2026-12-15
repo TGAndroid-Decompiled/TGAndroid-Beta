@@ -1,20 +1,16 @@
 package defpackage;
 
-import android.view.View;
-public final class m86 implements View.OnLayoutChangeListener {
-    public boolean a;
-
+import j$.util.function.Consumer$CC;
+import java.util.function.Consumer;
+import org.telegram.ui.LaunchActivity;
+public final class m86 implements Consumer {
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z;
-        if (i4 - i2 > i3 - i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z != this.a) {
-            bm.f3(new fp3(this, (byte) 22));
-            this.a = z;
-        }
+    public final void accept(Object obj) {
+        ((Boolean) obj).getClass();
+        String str = LaunchActivity.D1;
+    }
+
+    public final Consumer andThen(Consumer consumer) {
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

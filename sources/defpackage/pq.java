@@ -10,7 +10,7 @@ public final class pq extends RatingBar {
 
     public pq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968908);
-        j1c.a(getContext(), this);
+        l1c.a(getContext(), this);
         vj2 vj2Var = new vj2(this, (byte) 1);
         this.a = vj2Var;
         vj2Var.z(attributeSet, 2130968908);

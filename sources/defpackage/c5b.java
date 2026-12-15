@@ -1,39 +1,36 @@
 package defpackage;
-public final class c5b {
-    public aj7 a;
-    public yxb b;
-    public int c;
-    public int d;
-    public float e;
 
-    public final void a(aj7 aj7Var) {
-        int a;
-        int i;
-        this.a = aj7Var;
-        if (aj7Var == null) {
-            this.c = cyb.u0(cyb.u8, this.b);
-            this.d = cyb.u0(cyb.m8, this.b);
-            this.c = hp2.f(this.e, this.c, 603979776);
-            this.d = hp2.f(this.e, this.d, -1);
-            return;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class c5b implements Runnable {
+    public final byte a;
+    public final f5b b;
+
+    public c5b(f5b f5bVar, byte b) {
+        this.a = b;
+        this.b = f5bVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        f5b f5bVar = this.b;
+        switch (b) {
+            case 0:
+                f5bVar.invalidate();
+                bm.f3(new c5b(f5bVar, (byte) 1));
+                return;
+            default:
+                e5b e5bVar = f5bVar.e;
+                if (e5bVar != null) {
+                    f5bVar.getVisibilityFactor();
+                    ProfileActivity profileActivity = ((xx8) e5bVar).b;
+                    RectF rectF = ProfileActivity.s7;
+                    profileActivity.r.setTranslationX(profileActivity.q2(profileActivity.U6, profileActivity.W6));
+                    profileActivity.r.setTranslationY(profileActivity.r2(profileActivity.X6));
+                    return;
+                }
+                return;
         }
-        int c = aj7Var.c(cyb.I.o());
-        int d = aj7Var.d(cyb.I.o());
-        yxb yxbVar = this.b;
-        int f = hp2.f(0.75f, d, c);
-        if (bm.B(f) > 0.721f) {
-            a = cyb.u0(cyb.p6, yxbVar);
-        } else {
-            a = cyb.a(0.08f, -0.08f, f);
-        }
-        this.c = a;
-        if (bm.B(a) > 0.721f) {
-            i = -16777216;
-        } else {
-            i = -1;
-        }
-        this.d = i;
-        this.c = hp2.f(this.e, this.c, 603979776);
-        this.d = hp2.f(this.e, this.d, -1);
     }
 }

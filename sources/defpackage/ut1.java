@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ProfileActivity;
-public final class ut1 extends vva {
+public final class ut1 extends wva {
     public final byte O0;
     public final Object P0;
 
@@ -17,12 +17,12 @@ public final class ut1 extends vva {
 
     @Override
     public final boolean k(CharSequence charSequence) {
-        vva vvaVar;
+        wva wvaVar;
         switch (this.O0) {
             case 1:
                 AtomicReference atomicReference = (AtomicReference) this.P0;
-                if (atomicReference != null && (vvaVar = (vva) atomicReference.get()) != null) {
-                    vvaVar.k(charSequence);
+                if (atomicReference != null && (wvaVar = (wva) atomicReference.get()) != null) {
+                    wvaVar.k(charSequence);
                 }
                 return l(charSequence, false);
             default:
@@ -35,7 +35,7 @@ public final class ut1 extends vva {
         switch (this.O0) {
             case 2:
                 super.onAttachedToWindow();
-                ((vc8) this.P0).s.a();
+                ((wc8) this.P0).s.a();
                 return;
             default:
                 super.onAttachedToWindow();
@@ -48,7 +48,7 @@ public final class ut1 extends vva {
         switch (this.O0) {
             case 2:
                 super.onDetachedFromWindow();
-                ((vc8) this.P0).s.b();
+                ((wc8) this.P0).s.b();
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -112,7 +112,7 @@ public final class ut1 extends vva {
             case 3:
                 ProfileActivity profileActivity = (ProfileActivity) this.P0;
                 profileActivity.X5 = i;
-                super.setTextColor(hp2.f(profileActivity.U5, i, profileActivity.j2(cyb.A6)));
+                super.setTextColor(hp2.f(profileActivity.U5, i, profileActivity.j2(eyb.A6)));
                 return;
             default:
                 super.setTextColor(i);
@@ -122,7 +122,7 @@ public final class ut1 extends vva {
 
     @Override
     public final void setTranslationY(float f) {
-        vva vvaVar;
+        wva wvaVar;
         byte b = this.O0;
         Object obj = this.P0;
         switch (b) {
@@ -141,8 +141,8 @@ public final class ut1 extends vva {
                 return;
             case 1:
                 AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (vvaVar = (vva) atomicReference.get()) != null) {
-                    vvaVar.setTranslationY(f);
+                if (atomicReference != null && (wvaVar = (wva) atomicReference.get()) != null) {
+                    wvaVar.setTranslationY(f);
                 }
                 super.setTranslationY(f);
                 return;

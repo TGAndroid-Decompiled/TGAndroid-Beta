@@ -1,59 +1,74 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class zxb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class zxb {
+    public String a = "";
+    public String b = "";
+    public String c = "";
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public float k;
+    public long l;
+    public long m;
+    public long n;
+    public boolean o;
+    public dyb p;
+    public cyb q;
+    public float r;
+    public ArrayList s;
+    public TLRPC.WallPaper t;
 
-    public zxb(float f, float f2, float f3, float f4) {
-        this.b = r0;
-        float M = bm.M(f);
-        float M2 = bm.M(f2);
-        float M3 = bm.M(f3);
-        float M4 = bm.M(f4);
-        float[] fArr = {M, M, M2, M2, M3, M3, M4, M4};
+    public final void a() {
+        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
+        f6d.e(this.a).delete();
+        f6d.e(this.b).delete();
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = bm.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    public final String b() {
+        cyb cybVar = this.q;
+        dyb dybVar = this.p;
+        if (cybVar != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(dybVar.a);
+            sb.append("_");
+            return qs9.k(sb, this.q.a, "_owp");
         }
-        canvas.drawPath(this.a, cyb.z);
+        return o40.l(new StringBuilder(), dybVar.a, "_owp");
     }
 
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public zxb(float f, float f2) {
-        this.b = r0;
-        float M = bm.M(f);
-        float M2 = bm.M(f2);
-        float[] fArr = {M, M, M, M, M2, M2, M2, M2};
+    public final void c() {
+        try {
+            String b = b();
+            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("wall", this.a);
+            jSONObject.put("owall", this.b);
+            jSONObject.put("pColor", this.d);
+            jSONObject.put("pGrColor", this.e);
+            jSONObject.put("pGrColor2", this.f);
+            jSONObject.put("pGrColor3", this.g);
+            jSONObject.put("pGrAngle", this.h);
+            String str = this.c;
+            if (str == null) {
+                str = "";
+            }
+            jSONObject.put("wallSlug", str);
+            jSONObject.put("wBlur", this.i);
+            jSONObject.put("wMotion", this.j);
+            jSONObject.put("pIntensity", this.k);
+            edit.putString(b, jSONObject.toString());
+            edit.commit();
+        } catch (Throwable th) {
+            cg4.g(th, true);
+        }
     }
 }

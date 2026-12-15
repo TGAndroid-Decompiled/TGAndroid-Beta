@@ -1,22 +1,18 @@
 package defpackage;
 
 import org.telegram.messenger.voip.NativeInstance;
-public final class vy9 implements o11, NativeInstance.BroadcastStateCallback {
-    public final bz9 a;
+public final class vy9 implements Runnable {
+    public final byte a;
     public final NativeInstance b;
 
-    public vy9(bz9 bz9Var, NativeInstance nativeInstance) {
-        this.a = bz9Var;
+    public vy9(NativeInstance nativeInstance, byte b) {
+        this.a = b;
         this.b = nativeInstance;
     }
 
     @Override
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        bm.f3(new pb1(this.a, this.b, z2, z, (byte) 5));
-    }
-
-    @Override
-    public final void onRejoinRequested() {
-        bm.f3(new ty9(this.a, this.b, (byte) 0));
+    public final void run() {
+        byte b = this.a;
+        this.b.stopGroup();
     }
 }

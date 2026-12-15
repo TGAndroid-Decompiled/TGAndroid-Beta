@@ -1,10 +1,11 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.ContextThemeWrapper;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.z;
@@ -12,8 +13,8 @@ public final class gk8 extends hd1 {
     private final Path t1;
     public final PhotoViewer u1;
 
-    public gk8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, z zVar, mwa mwaVar, FrameLayout frameLayout, yxb yxbVar, cn0 cn0Var, oi8 oi8Var) {
-        super(contextThemeWrapper, zVar, mwaVar, frameLayout, yxbVar, cn0Var, oi8Var);
+    public gk8(PhotoViewer photoViewer, Context context, z zVar, nwa nwaVar, FrameLayout frameLayout, ayb aybVar, cn0 cn0Var, pi8 pi8Var) {
+        super(context, zVar, nwaVar, frameLayout, aybVar, cn0Var, pi8Var);
         this.u1 = photoViewer;
         this.t1 = new Path();
     }
@@ -27,19 +28,31 @@ public final class gk8 extends hd1 {
     @Override
     public final void B() {
         z();
-        fk8 fk8Var = this.u1.V1;
-        if (fk8Var != null) {
-            fk8Var.z();
+        hk8 hk8Var = this.u1.W1;
+        if (hk8Var != null) {
+            hk8Var.z();
         }
     }
 
     @Override
     public final boolean G() {
-        xl8 xl8Var = this.u1.d;
-        if (xl8Var != null && xl8Var.l()) {
+        yl8 yl8Var = this.u1.d;
+        if (yl8Var != null && yl8Var.l()) {
             return true;
         }
         return false;
+    }
+
+    public final void I() {
+        boolean z;
+        PhotoViewer photoViewer = this.u1;
+        yl8 yl8Var = photoViewer.d;
+        if (yl8Var != null && yl8Var.l() && (photoViewer.V1.M.c() || (!photoViewer.s1 && !TextUtils.isEmpty(photoViewer.d0().getText())))) {
+            z = true;
+        } else {
+            z = false;
+        }
+        D(z, true);
     }
 
     @Override
@@ -53,11 +66,6 @@ public final class gk8 extends hd1 {
     }
 
     @Override
-    public final boolean g() {
-        return true;
-    }
-
-    @Override
     public final void h(gn0 gn0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
         int i;
         int i2;
@@ -67,7 +75,7 @@ public final class gk8 extends hd1 {
         canvas.clipPath(this.t1);
         PhotoViewer photoViewer = this.u1;
         if (z2) {
-            canvas.translate(((-getX()) - photoViewer.Z1.getX()) + f2, ((-getY()) - photoViewer.Z1.getY()) + f3);
+            canvas.translate(((-getX()) - photoViewer.Y1.getX()) + f2, ((-getY()) - photoViewer.Y1.getY()) + f3);
         } else {
             canvas.translate(f2, f3);
         }
@@ -76,7 +84,7 @@ public final class gk8 extends hd1 {
         } else {
             i = -14277082;
         }
-        int p1 = cyb.p1(1.0f, i);
+        int p1 = eyb.p1(1.0f, i);
         boolean z3 = false;
         if (z2) {
             if (z) {
@@ -87,7 +95,7 @@ public final class gk8 extends hd1 {
         } else {
             i2 = 1140850688;
         }
-        int p12 = cyb.p1(1.0f, i2);
+        int p12 = eyb.p1(1.0f, i2);
         boolean z4 = !z;
         if (!z && z2) {
             z3 = true;
@@ -99,7 +107,7 @@ public final class gk8 extends hd1 {
     @Override
     public final void invalidate() {
         byte b;
-        if (goa.Y && ((b = this.u1.m4) == 1 || b == 2 || b == 3)) {
+        if (hoa.Y && ((b = this.u1.m4) == 1 || b == 2 || b == 3)) {
             return;
         }
         super.invalidate();
@@ -114,19 +122,53 @@ public final class gk8 extends hd1 {
     }
 
     @Override
+    public final void setText(CharSequence charSequence) {
+        super.setText(charSequence);
+        I();
+    }
+
+    @Override
+    public final void u(float f) {
+        int i;
+        int i2;
+        super.u(f);
+        PhotoViewer photoViewer = this.u1;
+        e7 e7Var = photoViewer.f1;
+        float f2 = 1.0f - f;
+        int i3 = 0;
+        if (e7Var.getTag() != null) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        e7Var.setAlpha(i * f2);
+        mg6 mg6Var = photoViewer.g1;
+        if (mg6Var.getTag() != null) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        mg6Var.setAlpha(i2 * f2);
+        FrameLayout frameLayout = photoViewer.Y7;
+        if (frameLayout.getTag() != null) {
+            i3 = 1;
+        }
+        frameLayout.setAlpha(f2 * i3);
+    }
+
+    @Override
     public final void w() {
-        boolean z = true;
-        this.N.setReversed(true);
         this.N.getAdapter().c = false;
         this.N.getAdapter().d = false;
         this.N.getAdapter().e = false;
         PhotoViewer photoViewer = this.u1;
         gw1 gw1Var = photoViewer.k4;
         zc1 zc1Var = this.N;
+        boolean z = true;
         if (gw1Var != null) {
             zc1Var.getAdapter().n0 = false;
             this.N.getAdapter().V(photoViewer.k4.s8);
-            w77 adapter = this.N.getAdapter();
+            x77 adapter = this.N.getAdapter();
             if (photoViewer.k4.e == null) {
                 z = false;
             }
@@ -137,11 +179,10 @@ public final class gk8 extends hd1 {
             this.N.getAdapter().f0 = false;
         }
         this.N.getAdapter().g0 = false;
-        this.N.setLayoutParams(h3f.e(-1, -1, 51));
     }
 
     @Override
-    public final void x(int r3) {
+    public final void x(int r6) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.gk8.x(int):void");
     }
 
@@ -149,7 +190,7 @@ public final class gk8 extends hd1 {
     public final void y() {
         zc1 zc1Var = this.N;
         if (zc1Var != null) {
-            zc1Var.setTranslationY(getEditTextHeight());
+            zc1Var.setTranslationY(((-getEditTextHeight()) - bm.M(14.0f)) - this.M.l);
         }
     }
 }

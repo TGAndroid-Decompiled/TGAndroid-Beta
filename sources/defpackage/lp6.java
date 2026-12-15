@@ -1,3 +1,4 @@
 package defpackage;
-public final class lp6 extends Exception {
+public abstract class lp6 extends kt2 {
+    public abstract Object h(tw5 tw5Var);
 }

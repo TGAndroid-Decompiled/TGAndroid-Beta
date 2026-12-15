@@ -1,106 +1,153 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.view.KeyEvent;
 import android.view.View;
-import java.nio.charset.StandardCharsets;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.video.VideoAds;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class mc5 implements View.OnClickListener {
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class mc5 implements uf9, wz7, NativeInstance.AudioLevelsCallback, m8, o7 {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final vf5 b;
 
-    public mc5(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {
+    public mc5(vf5 vf5Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.h = obj6;
-        this.n = obj7;
+        this.b = vf5Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final boolean c(int i, View view) {
         byte b = this.a;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
+        vf5 vf5Var = this.b;
         switch (b) {
             case 0:
-                uf5 uf5Var = (uf5) obj7;
-                oy7 oy7Var = (oy7) obj6;
-                fe5 fe5Var = (fe5) obj5;
-                ge5 ge5Var = (ge5) obj4;
-                TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                k5 k5Var = (k5) obj2;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                uf5Var.M2 = ofFloat;
-                ofFloat.setDuration(600L);
-                uf5Var.M2.addUpdateListener(new md4(uf5Var, (byte) 14));
-                uf5Var.M2.addListener(new ie5(uf5Var));
-                uf5Var.M2.start();
-                boolean W = bf2.W(uf5Var.O2);
-                hd5 hd5Var = uf5Var.T2;
-                if (W) {
-                    hd5Var.b(hi6.M0(2131743001, null), true);
-                } else {
-                    hd5Var.b(hi6.M0(2131742860, null), true);
-                }
-                Calendar calendar = Calendar.getInstance();
-                boolean g = dk.g(null, null, 0L, 604800L, 3, oy7Var, fe5Var, ge5Var);
-                calendar.setTimeInMillis((oy7Var.getValue() * 86400000) + System.currentTimeMillis());
-                calendar.set(11, fe5Var.getValue());
-                calendar.set(12, ge5Var.getValue());
-                if (g) {
-                    calendar.set(13, 0);
-                }
-                uf5Var.Y3 = (int) (calendar.getTimeInMillis() / 1000);
-                uf5Var.E1(false);
-                TL_phone.createGroupCall creategroupcall = new TL_phone.createGroupCall();
-                creategroupcall.peer = lj7.l1(chat);
-                creategroupcall.random_id = Utilities.b.nextInt();
-                creategroupcall.schedule_date = uf5Var.Y3;
-                creategroupcall.flags |= 2;
-                ConnectionsManager.getInstance(k5Var.a).sendRequest(creategroupcall, new oo0(uf5Var, chat, inputPeer, (byte) 28), 2);
-                return;
-            case 1:
-                ((VideoAds) obj7).lambda$show$17((e41) obj6, (TLRPC.TL_sponsoredMessage) obj5, (Context) obj4, (yxb) obj3, (VideoAds.AdLayout) obj2, (moc) obj, view);
-                return;
-            default:
-                o61 o61Var = (o61) obj7;
-                m0d m0dVar = (m0d) obj6;
-                smc smcVar = (smc) obj5;
-                String[] strArr = (String[]) obj4;
-                boolean[] zArr = (boolean[]) obj3;
-                xr7[] xr7VarArr = (xr7[]) obj2;
-                yxb yxbVar = (yxb) obj;
-                if (!o61Var.R) {
-                    if (m0dVar != null && m0dVar.getText().toString().getBytes(StandardCharsets.UTF_8).length > 960) {
-                        bm.E3(m0dVar);
-                        return;
+                if (vf5Var.v1(view)) {
+                    try {
+                        vf5Var.F1.performHapticFeedback(0);
+                    } catch (Exception unused) {
                     }
-                    o61Var.setLoading(true);
-                    smcVar.a(strArr[0], Boolean.valueOf(zArr[0]), new xt7(o61Var, xr7VarArr, yxbVar, (byte) 15));
-                    return;
                 }
-                return;
+                return false;
+            default:
+                if (view instanceof cg5) {
+                    return vf5Var.v1(view);
+                }
+                if (!(view instanceof ki5)) {
+                    return false;
+                }
+                vf5Var.z1();
+                hb9 hb9Var = ((ki5) view).f;
+                if (!hb9Var.isEnabled()) {
+                    return false;
+                }
+                hb9Var.callOnClick();
+                return true;
+        }
+    }
+
+    @Override
+    public final void l(int i) {
+        this.b.D1.getActionBarMenuOnItemClick().b(i);
+    }
+
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        vf5 vf5Var;
+        ze5 ze5Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (ze5Var = (vf5Var = this.b).Q4) != null && ze5Var.isShowing()) {
+            vf5Var.Q4.dismiss();
+        }
+    }
+
+    @Override
+    public final pdd r1(View view, pdd pddVar) {
+        int keyboardHeight;
+        mdd mddVar = pddVar.a;
+        vw5 f = mddVar.f(647);
+        vw5 f2 = mddVar.f(8);
+        vf5 vf5Var = this.b;
+        be5 be5Var = vf5Var.w1;
+        if (!be5Var.N && !be5Var.e) {
+            keyboardHeight = 0;
+        } else {
+            keyboardHeight = be5Var.getKeyboardHeight();
+        }
+        int max = Math.max(f2.d, keyboardHeight);
+        ViewGroup.LayoutParams layoutParams = vf5Var.Q3.getLayoutParams();
+        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+            ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin = -f.d;
+        }
+        if (be5Var.getEmojiView() != null) {
+            be5Var.getEmojiView().setBottomInset(f.d);
+        }
+        ViewGroup viewGroup = vf5Var.b;
+        int i = vf5Var.s0;
+        viewGroup.setPadding(f.a + i, f.b, i + f.c, f.d);
+        vf5Var.b.requestLayout();
+        if (max == 0 && !be5Var.N && !be5Var.e && !be5Var.O) {
+            be5Var.k();
+        }
+        if (max > 0) {
+            kd9 kd9Var = vf5Var.z1;
+            if (kd9Var == null) {
+                e Q = LaunchActivity.Q();
+                kd9Var = null;
+                if (Q != null) {
+                    kd9 kd9Var2 = new kd9(1, vf5Var.a, vf5Var.H0, vf5Var.getContext(), Q);
+                    vf5Var.z1 = kd9Var2;
+                    kd9Var2.setDelegate(new bf5(vf5Var));
+                    vf5Var.b.addView(vf5Var.z1, j3f.e(-2, 52, 81));
+                    vf5Var.z1.m(null, null, false);
+                    vf5Var.v1.bringToFront();
+                    vf5Var.u1.bringToFront();
+                    kd9Var = vf5Var.z1;
+                }
+            }
+            vf5Var.z1 = kd9Var;
+        }
+        be5Var.M(f2.d, false);
+        vf5Var.s3.j(pddVar);
+        return pdd.b;
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        ArrayList arrayList;
+        fh9 M;
+        vf5 vf5Var = this.b;
+        nd5 nd5Var = vf5Var.a4;
+        rd5 rd5Var = vf5Var.P3;
+        for (int i = 0; i < iArr.length; i++) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) vf5Var.P2.p.get(iArr[i]);
+            if (groupCallParticipant != null) {
+                if (!rd5Var.b) {
+                    if (vf5Var.h2) {
+                        arrayList = vf5Var.t2;
+                    } else {
+                        arrayList = vf5Var.P2.g;
+                    }
+                    int indexOf = arrayList.indexOf(groupCallParticipant);
+                    if (indexOf >= 0 && (M = vf5Var.F1.M(indexOf + vf5Var.E1.d)) != null) {
+                        View view = M.a;
+                        if (view instanceof ki5) {
+                            ((ki5) view).setAmplitude(fArr[i] * 15.0f);
+                            if (view == vf5Var.I4 && !vf5Var.Z3) {
+                                vf5Var.b.invalidate();
+                            }
+                        }
+                    }
+                } else {
+                    for (int i2 = 0; i2 < nd5Var.getChildCount(); i2++) {
+                        ag5 ag5Var = (ag5) nd5Var.getChildAt(i2);
+                        if (bb7.C1(ag5Var.getParticipant().peer) == bb7.C1(groupCallParticipant.peer)) {
+                            ag5Var.setAmplitude(fArr[i] * 15.0f);
+                        }
+                    }
+                }
+                rd5Var.i(groupCallParticipant, fArr[i] * 15.0f);
+            }
         }
     }
 }

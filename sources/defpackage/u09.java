@@ -1,17 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class u09 extends View {
-    public final int a;
-
-    public u09(Context context, int i) {
-        super(context);
-        this.a = i;
-    }
-
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class u09 extends dx7 {
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final int a(int i) {
+        RectF rectF = ProfileActivity.s7;
+        return i;
     }
 }

@@ -24,9 +24,9 @@ public final class d83 extends ImageView {
             case 1:
                 FrameLayout frameLayout = (FrameLayout) this.b;
                 int min = Math.min(View.MeasureSpec.getSize(i), bm.M(360.0f));
-                js5 js5Var = (js5) this.c;
-                if (js5Var.a.getHeight() > 0) {
-                    min = Math.min(min, Math.max(bm.M(120.0f), ((((js5Var.a.getHeight() - js5Var.a.getPaddingTop()) - js5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - bm.M(16.0f)));
+                ks5 ks5Var = (ks5) this.c;
+                if (ks5Var.a.getHeight() > 0) {
+                    min = Math.min(min, Math.max(bm.M(120.0f), ((((ks5Var.a.getHeight() - ks5Var.a.getPaddingTop()) - ks5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - bm.M(16.0f)));
                 }
                 super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
                 return;
@@ -48,15 +48,15 @@ public final class d83 extends ImageView {
                     removeCallbacks(f83Var.h);
                 }
                 super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((wl4) this.b).b).onTouchEvent(motionEvent);
+                return ((GestureDetector) ((xl4) this.b).b).onTouchEvent(motionEvent);
             default:
                 return super.onTouchEvent(motionEvent);
         }
     }
 
-    public d83(jd9 jd9Var, Context context) {
+    public d83(kd9 kd9Var, Context context) {
         super(context);
         this.a = (byte) 2;
-        this.c = jd9Var;
+        this.c = kd9Var;
     }
 }

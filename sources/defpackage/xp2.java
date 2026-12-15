@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
-public final class xp2 implements qmc {
+public final class xp2 implements smc {
     public final byte a;
     public final bq2 b;
 
@@ -21,15 +21,15 @@ public final class xp2 implements qmc {
         switch (b) {
             case 0:
                 ArrayList arrayList = (ArrayList) obj;
-                rjc rjcVar = (rjc) obj2;
-                arrayList.add(gic.l(0, bq2Var.h));
-                gic c = gic.c(1, 2131232186, hi6.M0(2131751898, null));
+                tjc tjcVar = (tjc) obj2;
+                arrayList.add(iic.l(0, bq2Var.h));
+                iic c = iic.c(1, 2131232186, ii6.M0(2131751898, null));
                 c.r = true;
                 arrayList.add(c);
-                arrayList.add(gic.G(2, bm.M(14.0f)));
+                arrayList.add(iic.G(2, bm.M(14.0f)));
                 ArrayList arrayList2 = bq2Var.n;
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(gic.u(3, hi6.M0(2131751928, null)));
+                    arrayList.add(iic.u(3, ii6.M0(2131751928, null)));
                     ArrayList arrayList3 = bq2Var.n;
                     int size = arrayList3.size();
                     int i2 = 0;
@@ -38,7 +38,7 @@ public final class xp2 implements qmc {
                         i2++;
                         TLRPC.Chat chat = (TLRPC.Chat) obj3;
                         TLRPC.ChatFull N0 = bq2Var.getMessagesController().N0(chat.id);
-                        gic x = gic.x(chat);
+                        iic x = iic.x(chat);
                         long j = chat.id;
                         x.d = (int) (j ^ (j >>> 32));
                         if (N0 != null) {
@@ -48,9 +48,9 @@ public final class xp2 implements qmc {
                             } else {
                                 i = 0;
                             }
-                            M0 = hi6.G(i, "Chats", new Object[0]);
+                            M0 = ii6.G(i, "Chats", new Object[0]);
                         } else {
-                            M0 = hi6.M0(2131748497, null);
+                            M0 = ii6.M0(2131748497, null);
                         }
                         x.n = M0;
                         arrayList.add(x);

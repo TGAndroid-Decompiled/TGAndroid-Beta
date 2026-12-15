@@ -1,46 +1,152 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.e;
-public final class fx3 extends o54 {
-    public int V2;
-    public boolean W2;
-    public boolean X2;
-    public final lx3 Y2;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+public final class fx3 extends yw3 {
+    public Drawable f2;
+    public final int g2;
+    public final mx3 h2;
 
-    public fx3(lx3 lx3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, yxb yxbVar, boolean z4) {
-        super(eVar, z, false, false, context, z2, null, null, z3, yxbVar, false, z4);
-        this.Y2 = lx3Var;
+    public fx3(mx3 mx3Var, Context context, ayb aybVar, int i) {
+        super(context, aybVar);
+        this.h2 = mx3Var;
+        this.g2 = i;
+        this.f2 = null;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        lx3 lx3Var = this.Y2;
-        int i = lx3Var.L;
+    public final void H(int i, int i2) {
+        this.h2.t(i, i2);
+    }
+
+    @Override
+    public final int e() {
+        return this.h2.i();
+    }
+
+    @Override
+    public final int getActionModeStyle() {
+        int i = this.g2;
         if (i == 2 || i == 3) {
-            lx3Var.h(canvas, this);
+            return 2;
         }
-        super.dispatchDraw(canvas);
+        return super.getActionModeStyle();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        lx3 lx3Var = this.Y2;
-        if (lx3Var.b()) {
-            int i6 = i4 - i2;
-            if (!this.W2 && lx3Var.y) {
-                this.X2 = true;
+    public final void o(ActionMode actionMode, Menu menu) {
+        boolean z;
+        mx3 mx3Var = this.h2;
+        if (mx3Var.a()) {
+            if (mx3Var.L == 3) {
+                z = true;
+            } else {
+                z = false;
             }
-            if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
-                setTranslationY(i6 - i5);
-                ct8.u(animate().translationY(0.0f), kb.w, 250L);
-                this.X2 = false;
+            gw1.D6(menu, null, z, true, true, true);
+            return;
+        }
+        mx3Var.j(actionMode, menu);
+    }
+
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        boolean z2;
+        super.onFocusChanged(z, i, rect);
+        mx3 mx3Var = this.h2;
+        lx3 lx3Var = mx3Var.Q;
+        if (lx3Var != null) {
+            if (z && ((b32) ((ckd) lx3Var).a).G) {
+                z2 = true;
+            } else {
+                z2 = false;
             }
-            this.W2 = lx3Var.y;
-            this.V2 = i6;
+            mx3Var.w = z2;
+            if (!z) {
+                mx3Var.e();
+            }
+        }
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        boolean z;
+        super.onSelectionChanged(i, i2);
+        mx3 mx3Var = this.h2;
+        yj9 yj9Var = mx3Var.c;
+        if (yj9Var != null) {
+            boolean z2 = false;
+            if (i2 != i) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (mx3Var.a() && z) {
+                tef.b();
+                z2 = true;
+            }
+            if (mx3Var.n != z2) {
+                mx3Var.n = z2;
+                if (z2) {
+                    this.f2 = yj9Var.d;
+                    yj9Var.a(2131232126, true);
+                    return;
+                }
+                yj9Var.b(this.f2, true);
+                this.f2 = null;
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i;
+        gx3 gx3Var;
+        mx3 mx3Var = this.h2;
+        if (mx3Var.e && motionEvent.getAction() == 0) {
+            mx3Var.x();
+            if (mx3Var.y && (gx3Var = mx3Var.d) != null) {
+                gx3Var.r(false);
+                mx3Var.y = false;
+                mx3Var.m(true);
+                bm.H3(this);
+            } else {
+                if (bm.D) {
+                    i = 0;
+                } else {
+                    i = 2;
+                }
+                mx3Var.B(i);
+            }
+            mx3Var.z();
+        }
+        if (motionEvent.getAction() == 0) {
+            boolean isFocused = isFocused();
+            requestFocus();
+            if (!bm.H3(this)) {
+                clearFocus();
+                requestFocus();
+            }
+            if (!isFocused) {
+                setSelection(getText().length());
+            }
+        }
+        try {
+            return super.onTouchEvent(motionEvent);
+        } catch (Exception e) {
+            cg4.g(e, true);
+            return false;
+        }
+    }
+
+    @Override
+    public final void scrollTo(int i, int i2) {
+        if (this.h2.w(i2)) {
+            super.scrollTo(i, i2);
         }
     }
 }

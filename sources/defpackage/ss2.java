@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
-public final class ss2 implements r2a {
+public final class ss2 implements s2a {
     public final byte a;
     public final Object b;
 
@@ -28,15 +28,15 @@ public final class ss2 implements r2a {
                 bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) us2Var.g.clone());
                 return bundle;
             case 1:
-                gt4 gt4Var = (gt4) obj;
+                ht4 ht4Var = (ht4) obj;
                 do {
-                } while (gt4.u(gt4Var.t()));
-                gt4Var.L.e(n96.ON_STOP);
+                } while (ht4.u(ht4Var.t()));
+                ht4Var.L.e(o96.ON_STOP);
                 return new Bundle();
             case 2:
-                return ((hu4) obj).Y();
+                return ((iu4) obj).Y();
             default:
-                return l2a.a((l2a) obj);
+                return m2a.a((m2a) obj);
         }
     }
 }

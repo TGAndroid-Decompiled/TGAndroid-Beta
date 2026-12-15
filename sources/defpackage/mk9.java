@@ -1,28 +1,31 @@
 package defpackage;
+public final class mk9 implements Runnable {
+    public final byte a;
+    public final ok9 b;
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
-public final class mk9 extends zw3 {
-    public final nk9 F;
-
-    public mk9(nk9 nk9Var, Context context, yxb yxbVar) {
-        super(context, "", true, false, 1024, yxbVar);
-        this.F = nk9Var;
+    public mk9(ok9 ok9Var, byte b) {
+        this.a = b;
+        this.b = ok9Var;
     }
 
     @Override
-    public final void b(Editable editable) {
-        boolean z;
-        nk9 nk9Var = this.F;
-        o61 o61Var = nk9Var.s;
-        if (o61Var != null) {
-            if (!nk9Var.d.optional && TextUtils.isEmpty(nk9Var.n.getText())) {
-                z = false;
-            } else {
-                z = true;
-            }
-            o61Var.setEnabled(z);
+    public final void run() {
+        byte b = this.a;
+        ok9 ok9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ok9Var.a;
+                pk9 pk9Var = ok9Var.w;
+                if (i == 0) {
+                    pk9Var.dismiss();
+                    return;
+                } else {
+                    pk9Var.onBackPressed();
+                    return;
+                }
+            default:
+                bm.H3(ok9Var.n.d);
+                return;
         }
     }
 }

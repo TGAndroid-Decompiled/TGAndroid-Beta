@@ -1,135 +1,197 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Path;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class da7 extends FrameLayout {
-    public final Matrix a;
-    public final float[] b;
-    private final Path c;
-    public final i58 d;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.Locale;
+import org.telegram.messenger.MusicPlayerService;
+import org.telegram.messenger.a;
+import org.telegram.messenger.video.OldVideoPlayerRewinder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.NotificationsSettingsActivity;
+public final class da7 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public da7(i58 i58Var, Context context) {
-        super(context);
-        this.d = i58Var;
-        this.a = new Matrix();
-        this.b = new float[8];
-        this.c = new Path();
+    public da7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        yd2 cell;
-        ImageReceiver photoImage;
-        i58 i58Var = this.d;
-        ea7 ea7Var = i58Var.t0;
-        if (view == i58Var.y0) {
-            cell = i58Var.getCell();
-            int i = 0;
-            if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
-                return false;
-            }
-            Matrix matrix = this.a;
-            matrix.reset();
-            float max = Math.max(photoImage.N0 / i58Var.A0, photoImage.O0 / i58Var.B0);
-            matrix.postScale((i58Var.A0 / i58Var.y0.getWidth()) * max, (i58Var.B0 / i58Var.y0.getHeight()) * max);
-            matrix.postTranslate((photoImage.r() + (cell.getX() + ea7Var.getX())) - ((i58Var.A0 * max) / 2.0f), (photoImage.s() + (cell.getY() + ea7Var.getY())) - ((i58Var.B0 * max) / 2.0f));
-            i58Var.y0.setTransform(matrix);
-            canvas.save();
-            this.c.rewind();
-            bm.P.set(cell.getX() + ea7Var.getX() + photoImage.L0, cell.getY() + ea7Var.getY() + photoImage.M0, photoImage.w() + cell.getX() + ea7Var.getX(), photoImage.x() + cell.getY() + ea7Var.getY());
-            while (true) {
-                int[] iArr = photoImage.X0;
-                int length = iArr.length;
-                float[] fArr = this.b;
-                if (i < length) {
-                    int i2 = i << 1;
-                    float f = iArr[i];
-                    fArr[i2] = f;
-                    fArr[i2 + 1] = f;
-                    i++;
-                } else {
-                    this.c.addRoundRect(bm.P, fArr, Path.Direction.CW);
-                    canvas.clipPath(this.c);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
+    public final void run() {
+        int i;
+        String d;
+        TelephonyManager telephonyManager;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                j58 j58Var = (j58) obj;
+                j58Var.z0 = true;
+                j58Var.s();
+                return;
+            case 1:
+                ((xb7) ((ia7) obj).T).n.f();
+                return;
+            case 2:
+                ((gc7) obj).a();
+                return;
+            case 3:
+                bm.H3(((pd7) obj).l1);
+                return;
+            case 4:
+                ((oo1) obj).run();
+                return;
+            case 5:
+                qfb qfbVar = ((qj7) obj).E;
+                if (qfbVar != null) {
+                    qfbVar.p(3, true);
+                    return;
                 }
-            }
-        } else {
-            return super.drawChild(canvas, view, j);
+                return;
+            case 6:
+                ((ah2) obj).a(null);
+                return;
+            case 7:
+                ((ao7) obj).invalidateSelf();
+                return;
+            case 8:
+                tkb tkbVar = (tkb) obj;
+                if (tkbVar.J) {
+                    tkbVar.J = false;
+                    tkbVar.invalidate();
+                    return;
+                }
+                return;
+            case 9:
+                ((MusicPlayerService) obj).stopSelf();
+                return;
+            case 10:
+                ((hq7) obj).invalidateSelf();
+                return;
+            case 11:
+                xr7 xr7Var = (xr7) obj;
+                fd3 fd3Var = (fd3) xr7Var.a.get();
+                if (fd3Var != null) {
+                    int h = xr7Var.c.h();
+                    gd3 gd3Var = fd3Var.a;
+                    synchronized (gd3Var) {
+                        int i2 = gd3Var.n;
+                        if (i2 == 0 || gd3Var.e) {
+                            if (i2 != h || gd3Var.o == null) {
+                                gd3Var.n = h;
+                                if (h != 1 && h != 0 && h != 8) {
+                                    if (gd3Var.o == null) {
+                                        Context context = gd3Var.a;
+                                        String str = pmc.a;
+                                        if (context != null && (telephonyManager = (TelephonyManager) context.getSystemService("phone")) != null) {
+                                            String networkCountryIso = telephonyManager.getNetworkCountryIso();
+                                            if (!TextUtils.isEmpty(networkCountryIso)) {
+                                                d = r2e.d(networkCountryIso);
+                                                gd3Var.o = d;
+                                            }
+                                        }
+                                        d = r2e.d(Locale.getDefault().getCountry());
+                                        gd3Var.o = d;
+                                    }
+                                    gd3Var.l = gd3Var.c(h);
+                                    gd3Var.d.getClass();
+                                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                                    if (gd3Var.g > 0) {
+                                        i = (int) (elapsedRealtime - gd3Var.h);
+                                    } else {
+                                        i = 0;
+                                    }
+                                    gd3Var.e(gd3Var.i, i, gd3Var.l);
+                                    gd3Var.h = elapsedRealtime;
+                                    gd3Var.i = 0L;
+                                    gd3Var.k = 0L;
+                                    gd3Var.j = 0L;
+                                    xwa xwaVar = gd3Var.f;
+                                    xwaVar.a.clear();
+                                    xwaVar.c = -1;
+                                    xwaVar.d = 0;
+                                    xwaVar.e = 0;
+                                    return;
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                }
+                return;
+            case 12:
+                bm.H3(((fs7) ((pd3) obj).b).F1);
+                return;
+            case 13:
+                ((lt7) obj).requestLayout();
+                return;
+            case 14:
+                ((ViewGroup) obj).setVisibility(8);
+                return;
+            case 15:
+                ((jt7) obj).k.setVisibility(4);
+                return;
+            case 16:
+                ((bm3) obj).jumpDrawablesToCurrentState();
+                return;
+            case 17:
+                tt7 tt7Var = (tt7) obj;
+                tt7Var.y = null;
+                tt7Var.g0(true);
+                return;
+            case 18:
+                ((yt7) obj).a(Boolean.FALSE);
+                return;
+            case 19:
+                ((gd6) obj).setLoading(null);
+                return;
+            case 20:
+                ((tu7) obj).c();
+                return;
+            case 21:
+                ((tv0) obj).a("");
+                return;
+            case 22:
+                try {
+                    a.b.getContentResolver().call(Uri.parse("content://com.huawei.android.launcher.settings/badge/"), "change_badge", (String) null, (Bundle) obj);
+                    return;
+                } catch (Exception e) {
+                    cg4.g(e, true);
+                    return;
+                }
+            case 23:
+                ((NotificationsSettingsActivity) obj).B0();
+                return;
+            case 24:
+                sv7.f(((ey7) obj).a).k(45, new Object[0]);
+                return;
+            case 25:
+                ((ea2) obj).Y();
+                return;
+            case 26:
+                OldVideoPlayerRewinder.a((OldVideoPlayerRewinder) obj);
+                return;
+            case 27:
+                ((z18) obj).run();
+                return;
+            case 28:
+                EditTextBoldCursor editTextBoldCursor = ((c28) obj).j1;
+                editTextBoldCursor.requestFocus();
+                bm.H3(editTextBoldCursor);
+                return;
+            default:
+                j28 j28Var = (j28) obj;
+                j28Var.a.h3.O(true);
+                j28Var.b0(true);
+                return;
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        i58 i58Var = this.d;
-        ea7 ea7Var = i58Var.t0;
-        int measuredWidth = ea7Var.getMeasuredWidth();
-        for (int i5 = 0; i5 < ea7Var.getChildCount(); i5++) {
-            View childAt = ea7Var.getChildAt(i5);
-            int left = childAt.getLeft();
-            childAt.getRight();
-            if (childAt instanceof yd2) {
-                yd2 yd2Var = (yd2) childAt;
-                left = childAt.getLeft() + yd2Var.getBoundsLeft();
-                childAt.getLeft();
-                yd2Var.getBoundsRight();
-            } else if (childAt instanceof lm1) {
-                lm1 lm1Var = (lm1) childAt;
-                left = childAt.getLeft() + lm1Var.getBoundsLeft();
-                childAt.getLeft();
-                lm1Var.getBoundsRight();
-            }
-            measuredWidth = Math.min(left, measuredWidth);
-        }
-        ea7Var.layout(-measuredWidth, 0, ea7Var.getMeasuredWidth() - measuredWidth, ea7Var.getMeasuredHeight());
-        TextureView textureView = i58Var.y0;
-        if (textureView != null) {
-            textureView.layout(0, 0, getMeasuredWidth(), ea7Var.getMeasuredHeight());
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int left;
-        int boundsRight;
-        i58 i58Var = this.d;
-        ea7 ea7Var = i58Var.t0;
-        ea7Var.measure(i, 0);
-        TextureView textureView = i58Var.y0;
-        if (textureView != null) {
-            textureView.measure(View.MeasureSpec.makeMeasureSpec(ea7Var.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(ea7Var.getMeasuredHeight(), 1073741824));
-        }
-        int measuredWidth = ea7Var.getMeasuredWidth();
-        int i3 = 0;
-        for (int i4 = 0; i4 < ea7Var.getChildCount(); i4++) {
-            View childAt = ea7Var.getChildAt(i4);
-            int left2 = childAt.getLeft();
-            int right = childAt.getRight();
-            if (childAt instanceof yd2) {
-                yd2 yd2Var = (yd2) childAt;
-                left2 = childAt.getLeft() + yd2Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = yd2Var.getBoundsRight();
-            } else if (childAt instanceof lm1) {
-                lm1 lm1Var = (lm1) childAt;
-                left2 = childAt.getLeft() + lm1Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = lm1Var.getBoundsRight();
-            } else {
-                measuredWidth = Math.min(left2, measuredWidth);
-                i3 = Math.max(right, i3);
-            }
-            right = boundsRight + left;
-            measuredWidth = Math.min(left2, measuredWidth);
-            i3 = Math.max(right, i3);
-        }
-        setMeasuredDimension(i3 - measuredWidth, ea7Var.getMeasuredHeight());
     }
 }

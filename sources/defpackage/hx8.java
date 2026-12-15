@@ -1,108 +1,43 @@
 package defpackage;
-
-import android.app.ActivityManager;
-import android.app.Application;
-import android.content.Context;
-import android.os.Build;
-import android.os.Process;
-import java.util.ArrayList;
-import java.util.List;
 public final class hx8 {
-    public static final hx8 a = new Object();
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public static ArrayList a(Context context) {
-        ActivityManager activityManager;
-        List<ActivityManager.RunningAppProcessInfo> list;
-        context.getClass();
-        int i = context.getApplicationInfo().uid;
-        String str = context.getApplicationInfo().processName;
-        Object systemService = context.getSystemService("activity");
-        if (systemService instanceof ActivityManager) {
-            activityManager = (ActivityManager) systemService;
-        } else {
-            activityManager = null;
-        }
-        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
-            list = x54.a;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : list) {
-            if (obj != null) {
-                arrayList.add(obj);
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
-                arrayList2.add(obj2);
-            }
-        }
-        ArrayList arrayList3 = new ArrayList(go2.c(arrayList2, 10));
-        int size2 = arrayList2.size();
-        while (i2 < size2) {
-            Object obj3 = arrayList2.get(i2);
-            i2++;
-            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
-            ?? obj4 = new Object();
-            String str2 = runningAppProcessInfo.processName;
-            if (str2 != null) {
-                obj4.e = str2;
-                obj4.a = runningAppProcessInfo.pid;
-                obj4.b = runningAppProcessInfo.importance;
-                obj4.d = (byte) (((byte) (obj4.d | 1)) | 2);
-                obj4.c = dy5.a(str2, str);
-                obj4.d = (byte) (obj4.d | 4);
-                arrayList3.add(obj4.a());
-            } else {
-                xad.f("Null processName");
-                return null;
-            }
-        }
-        return arrayList3;
+    public hx8(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    public final h23 b(Context context) {
-        Object obj;
-        String str;
-        context.getClass();
-        int myPid = Process.myPid();
-        ArrayList a2 = a(context);
-        int size = a2.size();
-        int i = 0;
-        while (true) {
-            if (i < size) {
-                obj = a2.get(i);
-                i++;
-                if (((ma0) ((h23) obj)).b == myPid) {
-                    break;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof hx8) {
+                hx8 hx8Var = (hx8) obj;
+                if (!this.a.equals(hx8Var.a) || this.b != hx8Var.b || this.c != hx8Var.c || this.d != hx8Var.d) {
+                    return false;
                 }
-            } else {
-                obj = null;
-                break;
+                return true;
             }
+            return false;
         }
-        h23 h23Var = (h23) obj;
-        if (h23Var == null) {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 > 33) {
-                str = Process.myProcessName();
-                str.getClass();
-            } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
-                str = "";
-            }
-            ?? obj2 = new Object();
-            obj2.e = str;
-            obj2.a = myPid;
-            obj2.b = 0;
-            obj2.c = false;
-            obj2.d = (byte) (((byte) (((byte) (obj2.d | 1)) | 2)) | 4);
-            return obj2.a();
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
         }
-        return h23Var;
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

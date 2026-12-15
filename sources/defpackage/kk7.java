@@ -1,17 +1,22 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class kk7 implements Runnable {
-    public final byte a;
-    public final zl7 b;
-    public final int c;
-    public final ArrayList d;
+    public final byte a = 1;
+    public final am7 b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final long f;
+    public final Object h;
 
-    public kk7(zl7 zl7Var, ArrayList arrayList, int i) {
-        this.a = (byte) 2;
-        this.b = zl7Var;
-        this.d = arrayList;
-        this.c = i;
+    public kk7(am7 am7Var, long j, int i, TLRPC.InputChannel inputChannel, int i2, long j2) {
+        this.b = am7Var;
+        this.c = j;
+        this.d = i;
+        this.h = inputChannel;
+        this.e = i2;
+        this.f = j2;
     }
 
     @Override
@@ -19,10 +24,21 @@ public final class kk7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kk7.run():void");
     }
 
-    public kk7(zl7 zl7Var, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = zl7Var;
-        this.c = i;
-        this.d = arrayList;
+    public kk7(am7 am7Var, long j, long j2, Integer num, int i, int i2) {
+        this.b = am7Var;
+        this.c = j;
+        this.f = j2;
+        this.h = num;
+        this.d = i;
+        this.e = i2;
+    }
+
+    public kk7(z19 z19Var, int i, am7 am7Var, long j, long j2, int i2) {
+        this.h = z19Var;
+        this.d = i;
+        this.b = am7Var;
+        this.c = j;
+        this.f = j2;
+        this.e = i2;
     }
 }

@@ -1,78 +1,111 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class gra implements o4a, dq6 {
-    public final ira a;
+public final class gra extends dg9 {
+    public final Context c;
+    public final rsa d;
 
-    public gra(ira iraVar) {
-        this.a = iraVar;
+    public gra(rsa rsaVar, Context context) {
+        this.d = rsaVar;
+        this.c = context;
     }
 
     @Override
-    public final to6 S0() {
-        return null;
-    }
-
-    @Override
-    public final boolean T1(int i) {
+    public final boolean D(fh9 fh9Var) {
+        gsa[] gsaVarArr = this.d.w1;
+        if (gsaVarArr[5].a.size() == 0 && !gsaVarArr[5].g) {
+            return false;
+        }
         return true;
     }
 
     @Override
-    public final boolean d(eq6 eq6Var, boolean z) {
-        int intValue = ((Integer) eq6Var.getTag()).intValue();
-        ira iraVar = this.a;
-        TLObject E = iraVar.E(intValue);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-            TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-            tL_chatChannelParticipant.channelParticipant = channelParticipant;
-            tL_chatChannelParticipant.user_id = ab7.C1(channelParticipant.peer);
-            tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-            tL_chatChannelParticipant.date = channelParticipant.date;
-            return iraVar.s.G1.g(tL_chatChannelParticipant, true, !z, eq6Var);
+    public final int b() {
+        gsa[] gsaVarArr = this.d.w1;
+        if (gsaVarArr[5].a.size() == 0 && !gsaVarArr[5].g) {
+            return 1;
         }
-        return false;
+        return gsaVarArr[5].a.size();
     }
 
     @Override
-    public final void s(int i) {
-        ira iraVar = this.a;
-        iraVar.f();
-        if (i == 1) {
-            int i2 = iraVar.r - 1;
-            iraVar.r = i2;
-            if (i2 == 0) {
-                int i3 = 0;
-                while (true) {
-                    qsa qsaVar = iraVar.s;
-                    kra[] kraVarArr = qsaVar.n0;
-                    if (i3 < kraVarArr.length) {
-                        kra kraVar = kraVarArr[i3];
-                        if (kraVar.F == 7) {
-                            if (iraVar.h == 0) {
-                                kraVar.w.e(false, true);
-                            } else {
-                                qsaVar.j(kraVar.h, 0, null);
-                            }
+    public final long c(int i) {
+        return i;
+    }
+
+    @Override
+    public final int d(int i) {
+        gsa[] gsaVarArr = this.d.w1;
+        if (gsaVarArr[5].a.size() == 0 && !gsaVarArr[5].g) {
+            return 11;
+        }
+        return 12;
+    }
+
+    @Override
+    public final void t(fh9 fh9Var, int i) {
+        char c;
+        if (fh9Var.f == 12) {
+            rsa rsaVar = this.d;
+            bb7 bb7Var = (bb7) rsaVar.w1[5].a.get(i);
+            TLRPC.Document F0 = bb7Var.F0();
+            if (F0 != null) {
+                View view = fh9Var.a;
+                if (view instanceof mz2) {
+                    mz2 mz2Var = (mz2) view;
+                    mz2Var.d(bb7Var.k.date, bb7Var, F0);
+                    boolean z = false;
+                    if (rsaVar.F1) {
+                        SparseArray[] sparseArrayArr = rsaVar.c1;
+                        if (bb7.B0(bb7Var.k) == rsaVar.m1) {
+                            c = 0;
+                        } else {
+                            c = 1;
                         }
-                        i3++;
-                    } else {
+                        if (sparseArrayArr[c].indexOfKey(bb7Var.f1()) >= 0) {
+                            z = true;
+                        }
+                        mz2Var.c(z, !rsaVar.e1);
                         return;
                     }
+                    mz2Var.c(false, !rsaVar.e1);
                 }
             }
         }
     }
 
     @Override
-    public final to6 u1() {
-        return null;
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        rsa rsaVar = this.d;
+        ayb aybVar = rsaVar.I1;
+        Context context = this.c;
+        if (i == 11) {
+            wi H = rsa.H(5, rsaVar.m1, aybVar, context);
+            H.setLayoutParams(new rg9(-1, -1));
+            return new fh9(H);
+        }
+        mz2 mz2Var = new mz2(aybVar, context, true);
+        mz2Var.setCanPreviewGif(true);
+        return new fh9(mz2Var);
     }
 
     @Override
-    public final void l2(ArrayList arrayList) {
+    public final void y(fh9 fh9Var) {
+        View view = fh9Var.a;
+        if (view instanceof mz2) {
+            ImageReceiver photoImage = ((mz2) view).getPhotoImage();
+            if (this.d.n0[0].F == 5) {
+                photoImage.u0 = true;
+                photoImage.w0(false);
+                return;
+            }
+            photoImage.u0 = false;
+            photoImage.x0();
+        }
     }
 }

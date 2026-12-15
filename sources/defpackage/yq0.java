@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class yq0 implements qmc {
+public final class yq0 implements smc {
     public final byte a;
 
     public yq0(byte b) {
@@ -22,16 +22,16 @@ public final class yq0 implements qmc {
                 return;
             case 1:
                 ArrayList arrayList = (ArrayList) obj;
-                rjc rjcVar = (rjc) obj2;
-                ArrayList n = hfc.n();
+                tjc tjcVar = (tjc) obj2;
+                ArrayList n = jfc.n();
                 int size = n.size();
                 int i = 0;
                 while (i < size) {
                     Object obj3 = n.get(i);
                     i++;
                     int i2 = qs0.b;
-                    gic M = gic.M(qs0.class);
-                    M.H = (zec) obj3;
+                    iic M = iic.M(qs0.class);
+                    M.H = (bfc) obj3;
                     arrayList.add(M);
                 }
                 return;

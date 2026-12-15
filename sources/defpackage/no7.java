@@ -1,17 +1,22 @@
 package defpackage;
-public final class no7 implements im7 {
-    public final long a;
-    public final long b;
-    public final long c;
+public final class no7 implements jm7 {
+    public final float a;
+    public final float b;
 
-    public no7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public no7(float f, float f2) {
+        boolean z;
+        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m7f.e("Invalid latitude or longitude", z);
+        this.a = f;
+        this.b = f2;
     }
 
     @Override
-    public final hs4 a() {
+    public final is4 a() {
         return null;
     }
 
@@ -24,26 +29,24 @@ public final class no7 implements im7 {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof no7)) {
-            return false;
-        }
-        no7 no7Var = (no7) obj;
-        if (this.a == no7Var.a && this.b == no7Var.b && this.c == no7Var.c) {
-            return true;
+        if (obj != null && no7.class == obj.getClass()) {
+            no7 no7Var = (no7) obj;
+            if (this.a == no7Var.a && this.b == no7Var.b) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        int b = d4f.b(this.b);
-        return d4f.b(this.c) + ((b + ((d4f.b(this.a) + 527) * 31)) * 31);
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
     }
 
     public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
     }
 
     @Override
-    public final void b(qz6 qz6Var) {
+    public final void b(rz6 rz6Var) {
     }
 }

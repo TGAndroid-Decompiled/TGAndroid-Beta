@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_update;
 public final class hh2 extends zg0 {
-    public static volatile sr3 s = new sr3("chatThemeQueue");
+    public static volatile tr3 s = new tr3("chatThemeQueue");
     public static final hh2[] w = new hh2[4];
     public final HashMap a;
     public ArrayList b;
@@ -70,8 +70,8 @@ public final class hh2 extends zg0 {
     }
 
     public static void l(String str) {
-        new ImageReceiver(null).d0(st5.b(py6.d0(dlc.t0).V(str)), "50_50", null, null, null, 0);
-        qy3.k(str);
+        new ImageReceiver(null).d0(tt5.b(qy6.d0(glc.t0).V(str)), "50_50", null, null, null, 0);
+        ry3.k(str);
     }
 
     public static boolean t(TLRPC.WallPaper wallPaper, TLRPC.WallPaper wallPaper2) {
@@ -100,7 +100,7 @@ public final class hh2 extends zg0 {
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         int i2 = this.currentAccount;
         if (i >= 0) {
-            tL_messages_setChatWallPaper.peer = lj7.n1(lj7.s1(i2).X1(Long.valueOf(j)));
+            tL_messages_setChatWallPaper.peer = mj7.n1(mj7.s1(i2).X1(Long.valueOf(j)));
             tL_messages_setChatWallPaper.revert = z2;
             if (!z2) {
                 TLRPC.UserFull Y1 = getMessagesController().Y1(j);
@@ -111,12 +111,12 @@ public final class hh2 extends zg0 {
                 }
                 p(j, null);
                 if (z) {
-                    rv7.f(this.currentAccount).k(rv7.G0, Long.valueOf(j), Y1);
+                    sv7.f(this.currentAccount).k(sv7.G0, Long.valueOf(j), Y1);
                 }
             }
         } else {
             long j2 = -j;
-            tL_messages_setChatWallPaper.peer = lj7.l1(lj7.s1(i2).M0(Long.valueOf(j2)));
+            tL_messages_setChatWallPaper.peer = mj7.l1(mj7.s1(i2).M0(Long.valueOf(j2)));
             TLRPC.ChatFull N0 = getMessagesController().N0(j2);
             if (N0 != null) {
                 N0.wallpaper = null;
@@ -125,9 +125,9 @@ public final class hh2 extends zg0 {
             }
             p(j, null);
             if (z) {
-                rv7 f = rv7.f(this.currentAccount);
+                sv7 f = sv7.f(this.currentAccount);
                 Boolean bool = Boolean.FALSE;
-                f.k(rv7.V, N0, 0, bool, bool);
+                f.k(sv7.V, N0, 0, bool, bool);
             }
         }
         getConnectionsManager().sendRequest(tL_messages_setChatWallPaper, new eh2((byte) 0));
@@ -142,10 +142,10 @@ public final class hh2 extends zg0 {
             try {
                 TLRPC.TL_theme TLdeserialize = TLRPC.Theme.TLdeserialize(serializedData, serializedData.readInt32(true), true);
                 if (TLdeserialize != null) {
-                    arrayList.add(new e24(this.currentAccount, TLdeserialize));
+                    arrayList.add(new f24(this.currentAccount, TLdeserialize));
                 }
             } catch (Throwable th) {
-                bg4.g(th, true);
+                cg4.g(th, true);
             }
         }
         return arrayList;
@@ -170,7 +170,7 @@ public final class hh2 extends zg0 {
             try {
                 return TLRPC.WallPaper.TLdeserialize(serializedData, serializedData.readInt32(true), true);
             } catch (Throwable th) {
-                bg4.g(th, true);
+                cg4.g(th, true);
             }
         }
         return null;
@@ -190,26 +190,26 @@ public final class hh2 extends zg0 {
             arrayList3.addAll(arrayList);
         }
         int i2 = 0;
-        if (hasFlag && (arrayList3.isEmpty() || !((e24) arrayList3.get(0)).a)) {
-            e24 e24Var = new e24(this.currentAccount);
-            e24Var.e = "❌";
-            e24Var.c = jzb.d("❌");
-            e24Var.d = TLRPC.ChatTheme.ofEmoticon("❌");
-            e24Var.a = true;
-            d24 d24Var = new d24();
-            d24Var.a = e24.d(true);
-            ArrayList arrayList4 = e24Var.f;
-            arrayList4.add(d24Var);
-            d24 d24Var2 = new d24();
-            d24Var2.a = e24.d(false);
-            arrayList4.add(d24Var2);
-            arrayList3.add(0, e24Var);
+        if (hasFlag && (arrayList3.isEmpty() || !((f24) arrayList3.get(0)).a)) {
+            f24 f24Var = new f24(this.currentAccount);
+            f24Var.e = "❌";
+            f24Var.c = lzb.d("❌");
+            f24Var.d = TLRPC.ChatTheme.ofEmoticon("❌");
+            f24Var.a = true;
+            e24 e24Var = new e24();
+            e24Var.a = f24.d(true);
+            ArrayList arrayList4 = f24Var.f;
+            arrayList4.add(e24Var);
+            e24 e24Var2 = new e24();
+            e24Var2.a = f24.d(false);
+            arrayList4.add(e24Var2);
+            arrayList3.add(0, f24Var);
         }
         int size = arrayList3.size();
         while (i2 < size) {
             Object obj = arrayList3.get(i2);
             i2++;
-            ((e24) obj).k();
+            ((f24) obj).k();
         }
         return arrayList3;
     }
@@ -218,11 +218,11 @@ public final class hh2 extends zg0 {
         return ds1.o(new StringBuilder("chatthemeconfig_"), this.currentAccount, a.b, 0);
     }
 
-    public final e24 g(jzb jzbVar) {
-        if (jzbVar != null) {
-            String str = jzbVar.b;
+    public final f24 g(lzb lzbVar) {
+        if (lzbVar != null) {
+            String str = lzbVar.b;
             if (!TextUtils.isEmpty(str)) {
-                return (e24) this.e.get(str);
+                return (f24) this.e.get(str);
             }
             ArrayList arrayList = this.b;
             int size = arrayList.size();
@@ -230,9 +230,9 @@ public final class hh2 extends zg0 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                e24 e24Var = (e24) obj;
-                if (jzbVar.equals(e24Var.c)) {
-                    return e24Var;
+                f24 f24Var = (f24) obj;
+                if (lzbVar.equals(f24Var.c)) {
+                    return f24Var;
                 }
             }
             return null;
@@ -252,14 +252,14 @@ public final class hh2 extends zg0 {
             this.c = f.getLong("hash", 0L);
             this.d = f.getLong("lastReload", 0L);
         } catch (Exception e2) {
-            bg4.g(e2, true);
+            cg4.g(e2, true);
         }
         this.b = b();
-        zl7 messagesStorage = getMessagesStorage();
+        am7 messagesStorage = getMessagesStorage();
         int i = 0;
         ah2 ah2Var = new ah2(this, (byte) 0);
         messagesStorage.getClass();
-        messagesStorage.J(new af7(messagesStorage, ah2Var, (byte) 18));
+        messagesStorage.J(new bf7(messagesStorage, ah2Var, (byte) 18));
         l("❌");
         if (!this.b.isEmpty()) {
             ArrayList arrayList = this.b;
@@ -267,7 +267,7 @@ public final class hh2 extends zg0 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                l(((e24) obj).e);
+                l(((f24) obj).e);
             }
         }
     }
@@ -280,20 +280,20 @@ public final class hh2 extends zg0 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            e24 e24Var = (e24) obj;
-            if (e24Var.h(z ? 1 : 0) != 0) {
-                TLRPC.WallPaper j = e24Var.j(z ? 1 : 0);
+            f24 f24Var = (f24) obj;
+            if (f24Var.h(z ? 1 : 0) != 0) {
+                TLRPC.WallPaper j = f24Var.j(z ? 1 : 0);
                 if (j != null && j.document != null) {
                     if (j.pattern) {
-                        z2 = l6d.b(yo5.c(j6d.b(j))).exists();
+                        z2 = n6d.b(zo5.c(l6d.b(j))).exists();
                     } else {
-                        z2 = gef.a(gef.c(j.id)).exists();
+                        z2 = ief.a(ief.c(j.id)).exists();
                     }
                 } else {
                     z2 = true;
                 }
                 if (!z2) {
-                    e24Var.n(z ? 1 : 0, null);
+                    f24Var.n(z ? 1 : 0, null);
                 }
             }
         }
@@ -306,10 +306,10 @@ public final class hh2 extends zg0 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            e24 e24Var = (e24) obj;
-            long h = e24Var.h(z ? 1 : 0);
+            f24 f24Var = (f24) obj;
+            long h = f24Var.h(z ? 1 : 0);
             if (h != 0 && !this.a.containsKey(Long.valueOf(h))) {
-                e24Var.p(z ? 1 : 0, new ff1(this, (byte) 24));
+                f24Var.p(z ? 1 : 0, new ff1(this, (byte) 24));
             }
         }
     }
@@ -357,12 +357,12 @@ public final class hh2 extends zg0 {
             String str = tL_chatThemeUniqueGift.gift.slug;
             HashMap hashMap = this.e;
             if (!hashMap.containsKey(str)) {
-                e24 e24Var = new e24(this.currentAccount, tL_chatThemeUniqueGift);
-                e24Var.k();
-                hashMap.put(tL_chatThemeUniqueGift.gift.slug, e24Var);
-                zl7 messagesStorage = getMessagesStorage();
+                f24 f24Var = new f24(this.currentAccount, tL_chatThemeUniqueGift);
+                f24Var.k();
+                hashMap.put(tL_chatThemeUniqueGift.gift.slug, f24Var);
+                am7 messagesStorage = getMessagesStorage();
                 messagesStorage.getClass();
-                messagesStorage.J(new af7(messagesStorage, Collections.singletonList(chatTheme), (byte) 28));
+                messagesStorage.J(new bf7(messagesStorage, Collections.singletonList(chatTheme), (byte) 28));
             }
         }
     }
@@ -382,9 +382,9 @@ public final class hh2 extends zg0 {
             TL_account.getChatThemes getchatthemes = new TL_account.getChatThemes();
             getchatthemes.hash = this.c;
             ConnectionsManager connectionsManager = getConnectionsManager();
-            sr3 sr3Var = s;
-            Objects.requireNonNull(sr3Var);
-            connectionsManager.sendRequestTyped(getchatthemes, new wg2(sr3Var, (byte) 0), new zg2(this, resultCallback, z, (byte) 0));
+            tr3 tr3Var = s;
+            Objects.requireNonNull(tr3Var);
+            connectionsManager.sendRequestTyped(getchatthemes, new wg2(tr3Var, (byte) 0), new zg2(this, resultCallback, z, (byte) 0));
         }
         ArrayList arrayList2 = this.b;
         if (arrayList2 != null && !arrayList2.isEmpty()) {
@@ -408,8 +408,8 @@ public final class hh2 extends zg0 {
         edit2.remove("chatWallpaper_" + this.currentAccount + "_" + j).apply();
     }
 
-    public final void q(long r6, defpackage.jzb r8, org.telegram.tgnet.TLRPC.ChatTheme r9, boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hh2.q(long, jzb, org.telegram.tgnet.TLRPC$ChatTheme, boolean):void");
+    public final void q(long r6, defpackage.lzb r8, org.telegram.tgnet.TLRPC.ChatTheme r9, boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hh2.q(long, lzb, org.telegram.tgnet.TLRPC$ChatTheme, boolean):void");
     }
 
     public final void r(long j, String str) {
@@ -438,7 +438,7 @@ public final class hh2 extends zg0 {
         }
     }
 
-    public final int s(long j, String str, xxb xxbVar, ab7 ab7Var, vc vcVar) {
+    public final int s(long j, String str, zxb zxbVar, bb7 bb7Var, vc vcVar) {
         boolean z;
         TLRPC.ChatFull N0;
         TLRPC.UserFull userFull;
@@ -447,38 +447,38 @@ public final class hh2 extends zg0 {
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         int i2 = this.currentAccount;
         if (i >= 0) {
-            tL_messages_setChatWallPaper.peer = lj7.n1(lj7.s1(i2).X1(Long.valueOf(j)));
+            tL_messages_setChatWallPaper.peer = mj7.n1(mj7.s1(i2).X1(Long.valueOf(j)));
         } else {
-            tL_messages_setChatWallPaper.peer = lj7.l1(lj7.s1(i2).M0(Long.valueOf(-j)));
+            tL_messages_setChatWallPaper.peer = mj7.l1(mj7.s1(i2).M0(Long.valueOf(-j)));
         }
-        tL_messages_setChatWallPaper.for_both = xxbVar.o;
-        if (ab7Var != null && (ab7Var.k.action instanceof TLRPC.TL_messageActionSetChatWallPaper)) {
+        tL_messages_setChatWallPaper.for_both = zxbVar.o;
+        if (bb7Var != null && (bb7Var.k.action instanceof TLRPC.TL_messageActionSetChatWallPaper)) {
             tL_messages_setChatWallPaper.flags |= 2;
-            tL_messages_setChatWallPaper.id = ab7Var.f1();
+            tL_messages_setChatWallPaper.id = bb7Var.f1();
             int i3 = this.currentAccount;
             TLRPC.WallPaper wallPaper = null;
             if (i >= 0) {
-                userFull = lj7.s1(i3).Y1(j);
+                userFull = mj7.s1(i3).Y1(j);
                 N0 = null;
             } else {
-                N0 = lj7.s1(i3).N0(-j);
+                N0 = mj7.s1(i3).N0(-j);
                 userFull = null;
             }
-            TLRPC.TL_messageActionSetChatWallPaper tL_messageActionSetChatWallPaper = (TLRPC.TL_messageActionSetChatWallPaper) ab7Var.k.action;
+            TLRPC.TL_messageActionSetChatWallPaper tL_messageActionSetChatWallPaper = (TLRPC.TL_messageActionSetChatWallPaper) bb7Var.k.action;
             TLRPC.TL_wallPaper tL_wallPaper = new TLRPC.TL_wallPaper();
             TLRPC.WallPaper wallPaper2 = tL_messageActionSetChatWallPaper.wallpaper;
             tL_wallPaper.id = wallPaper2.id;
             tL_wallPaper.document = wallPaper2.document;
             TLRPC.TL_wallPaperSettings tL_wallPaperSettings = new TLRPC.TL_wallPaperSettings();
             tL_wallPaper.settings = tL_wallPaperSettings;
-            tL_wallPaperSettings.intensity = (int) (xxbVar.k * 100.0f);
-            tL_wallPaperSettings.motion = xxbVar.j;
-            tL_wallPaperSettings.blur = xxbVar.i;
-            tL_wallPaperSettings.background_color = xxbVar.d;
-            tL_wallPaperSettings.second_background_color = xxbVar.e;
-            tL_wallPaperSettings.third_background_color = xxbVar.f;
-            tL_wallPaperSettings.fourth_background_color = xxbVar.g;
-            tL_wallPaperSettings.rotation = xxbVar.h;
+            tL_wallPaperSettings.intensity = (int) (zxbVar.k * 100.0f);
+            tL_wallPaperSettings.motion = zxbVar.j;
+            tL_wallPaperSettings.blur = zxbVar.i;
+            tL_wallPaperSettings.background_color = zxbVar.d;
+            tL_wallPaperSettings.second_background_color = zxbVar.e;
+            tL_wallPaperSettings.third_background_color = zxbVar.f;
+            tL_wallPaperSettings.fourth_background_color = zxbVar.g;
+            tL_wallPaperSettings.rotation = zxbVar.h;
             tL_wallPaper.uploadingImage = str;
             if (userFull != null) {
                 wallPaper = userFull.wallpaper;
@@ -509,22 +509,22 @@ public final class hh2 extends zg0 {
                 userFull.wallpaper = tL_wallPaper2;
                 userFull.flags |= 16777216;
                 getMessagesStorage().p2(userFull, false);
-                rv7.f(this.currentAccount).k(rv7.G0, Long.valueOf(j), userFull);
+                sv7.f(this.currentAccount).k(sv7.G0, Long.valueOf(j), userFull);
             } else if (chatFull != null) {
                 chatFull.wallpaper = tL_wallPaper2;
                 chatFull.flags2 |= 128;
                 getMessagesStorage().S1(chatFull, false);
-                rv7 f = rv7.f(this.currentAccount);
+                sv7 f = sv7.f(this.currentAccount);
                 Boolean bool = Boolean.FALSE;
-                f.k(rv7.V, chatFull, 0, bool, bool);
+                f.k(sv7.V, chatFull, 0, bool, bool);
             }
         } else {
             tL_messages_setChatWallPaper.flags |= 1;
-            tL_messages_setChatWallPaper.wallpaper = lj7.r1(xxbVar);
+            tL_messages_setChatWallPaper.wallpaper = mj7.r1(zxbVar);
             z = true;
         }
         tL_messages_setChatWallPaper.flags |= 4;
-        tL_messages_setChatWallPaper.settings = lj7.d2(xxbVar);
+        tL_messages_setChatWallPaper.settings = mj7.d2(zxbVar);
         return ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_setChatWallPaper, new au0(this, j, z, str, vcVar));
     }
 }

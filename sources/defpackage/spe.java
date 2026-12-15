@@ -1,17 +1,20 @@
 package defpackage;
-public final class spe implements fz7 {
-    public static final spe a = new Object();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+public abstract class spe {
+    public static final void a(d03 d03Var, Throwable th) {
+        try {
+            yk ykVar = (yk) d03Var.get(am5.b);
+            if (ykVar != null) {
+                ykVar.c(th);
+            } else {
+                kpe.a(d03Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                wve.a(runtimeException, th);
+                th = runtimeException;
+            }
+            kpe.a(d03Var, th);
         }
-        throw new ClassCastException();
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class lq5 extends nq5 {
+public interface lq5 {
+    void c(int i);
 }

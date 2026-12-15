@@ -1,8 +1,6 @@
 package defpackage;
-public final class rv5 {
-    public final qv5 a;
+public interface rv5 {
+    yu7 b();
 
-    public rv5(qv5 qv5Var) {
-        this.a = qv5Var;
-    }
+    boolean isActive();
 }

@@ -2,23 +2,23 @@ package defpackage;
 public final class ya0 {
     public final Integer a;
     public final Object b;
-    public final mv8 c;
+    public final nv8 c;
     public final sb0 d;
 
-    public ya0(Integer num, Object obj, mv8 mv8Var, sb0 sb0Var) {
+    public ya0(Integer num, Object obj, nv8 nv8Var, sb0 sb0Var) {
         this.a = num;
         if (obj != null) {
             this.b = obj;
-            this.c = mv8Var;
+            this.c = nv8Var;
             this.d = sb0Var;
             return;
         }
-        xad.f("Null payload");
+        zad.f("Null payload");
         throw null;
     }
 
     public static ya0 a(Object obj) {
-        return new ya0(null, obj, mv8.a, null);
+        return new ya0(null, obj, nv8.a, null);
     }
 
     public final boolean equals(Object obj) {

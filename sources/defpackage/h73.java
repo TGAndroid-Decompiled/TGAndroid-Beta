@@ -51,7 +51,7 @@ public final class h73 {
 
     static {
         new h73("", null, null, null, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
-        String str = nmc.a;
+        String str = pmc.a;
         s = "0";
         t = "h";
         u = "1";
@@ -84,7 +84,7 @@ public final class h73 {
             } else {
                 z3 = false;
             }
-            k7f.f(z3);
+            m7f.f(z3);
         }
         if (charSequence instanceof Spanned) {
             this.a = SpannedString.valueOf(charSequence);
@@ -113,9 +113,9 @@ public final class h73 {
     }
 
     public final Bundle a() {
-        s0a[] s0aVarArr;
-        kvb[] kvbVarArr;
-        nyc[] nycVarArr;
+        t0a[] t0aVarArr;
+        mvb[] mvbVarArr;
+        pyc[] pycVarArr;
         Bundle bundle = new Bundle();
         CharSequence charSequence = this.a;
         if (charSequence != null) {
@@ -124,29 +124,29 @@ public final class h73 {
                 Spanned spanned = (Spanned) charSequence;
                 String str = j83.a;
                 ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (s0a s0aVar : (s0a[]) spanned.getSpans(0, spanned.length(), s0a.class)) {
-                    s0aVar.getClass();
+                for (t0a t0aVar : (t0a[]) spanned.getSpans(0, spanned.length(), t0a.class)) {
+                    t0aVar.getClass();
                     Bundle bundle2 = new Bundle();
-                    bundle2.putString(s0a.c, s0aVar.a);
-                    bundle2.putInt(s0a.d, s0aVar.b);
-                    arrayList.add(j83.a(spanned, s0aVar, 1, bundle2));
+                    bundle2.putString(t0a.c, t0aVar.a);
+                    bundle2.putInt(t0a.d, t0aVar.b);
+                    arrayList.add(j83.a(spanned, t0aVar, 1, bundle2));
                 }
-                for (kvb kvbVar : (kvb[]) spanned.getSpans(0, spanned.length(), kvb.class)) {
-                    kvbVar.getClass();
+                for (mvb mvbVar : (mvb[]) spanned.getSpans(0, spanned.length(), mvb.class)) {
+                    mvbVar.getClass();
                     Bundle bundle3 = new Bundle();
-                    bundle3.putInt(kvb.d, kvbVar.a);
-                    bundle3.putInt(kvb.e, kvbVar.b);
-                    bundle3.putInt(kvb.f, kvbVar.c);
-                    arrayList.add(j83.a(spanned, kvbVar, 2, bundle3));
+                    bundle3.putInt(mvb.d, mvbVar.a);
+                    bundle3.putInt(mvb.e, mvbVar.b);
+                    bundle3.putInt(mvb.f, mvbVar.c);
+                    arrayList.add(j83.a(spanned, mvbVar, 2, bundle3));
                 }
-                for (jo5 jo5Var : (jo5[]) spanned.getSpans(0, spanned.length(), jo5.class)) {
-                    arrayList.add(j83.a(spanned, jo5Var, 3, null));
+                for (ko5 ko5Var : (ko5[]) spanned.getSpans(0, spanned.length(), ko5.class)) {
+                    arrayList.add(j83.a(spanned, ko5Var, 3, null));
                 }
-                for (nyc nycVar : (nyc[]) spanned.getSpans(0, spanned.length(), nyc.class)) {
-                    nycVar.getClass();
+                for (pyc pycVar : (pyc[]) spanned.getSpans(0, spanned.length(), pyc.class)) {
+                    pycVar.getClass();
                     Bundle bundle4 = new Bundle();
-                    bundle4.putString(nyc.b, nycVar.a);
-                    arrayList.add(j83.a(spanned, nycVar, 4, bundle4));
+                    bundle4.putString(pyc.b, pycVar.a);
+                    arrayList.add(j83.a(spanned, pycVar, 4, bundle4));
                 }
                 if (!arrayList.isEmpty()) {
                     bundle.putParcelableArrayList(t, arrayList);

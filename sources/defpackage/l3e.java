@@ -1,45 +1,17 @@
 package defpackage;
+public final class l3e implements gz7 {
+    public static final l3e a = new Object();
 
-import android.os.Build;
-public abstract class l3e {
-    public static int a(sk0 sk0Var, rk0 rk0Var) {
-        byte b = sk0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (rk0Var != null) {
-            return 15;
-        }
-        return 255;
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
     }
 
-    public static boolean b(int i) {
-        if ((i & 32768) != 0) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public static boolean c(int i) {
-        if (i != 15 && i != 255) {
-            if (i != 32768) {
-                if (i != 32783) {
-                    if (i != 33023 && i != 0) {
-                        return false;
-                    }
-                    return true;
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 <= 29) {
-                    return false;
-                }
-                return true;
-            } else if (Build.VERSION.SDK_INT < 30) {
-                return false;
-            } else {
-                return true;
-            }
-        }
-        return true;
+        throw new ClassCastException();
     }
 }

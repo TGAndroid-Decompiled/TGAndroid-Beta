@@ -1,43 +1,60 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
 import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class f8b extends rl8 {
-    public final mf0 a;
-    public final LinearLayout b;
-    public final long c;
+public final class f8b extends LinearLayout {
+    private final Path a;
+    public final Matrix b;
+    public final RadialGradient c;
+    public final Paint d;
+    public final om e;
 
-    public f8b(mf0 mf0Var, LinearLayout linearLayout, long j) {
-        this.a = mf0Var;
-        this.b = linearLayout;
-        this.c = j;
+    public f8b(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, om omVar) {
+        super(context);
+        this.b = matrix;
+        this.c = radialGradient;
+        this.d = paint;
+        this.e = omVar;
+        this.a = new Path();
     }
 
     @Override
-    public final boolean K() {
-        return true;
+    public final void dispatchDraw(Canvas canvas) {
+        float M = bm.M(10.0f);
+        RectF rectF = bm.P;
+        rectF.set(0.0f, bm.M(2.0f) + 1, getWidth(), getHeight() + M);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        Matrix matrix = this.b;
+        matrix.reset();
+        matrix.postTranslate(getWidth() / 2.0f, bm.M(100.0f));
+        this.c.setLocalMatrix(matrix);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, bm.M(100.0f));
+        p0b.a(canvas, 0, this.e, getWidth(), bm.M(180.0f), 1.0f, 1.0f);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final yl8 M(ab7 ab7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        mf0 mf0Var = this.a;
-        ImageReceiver imageReceiver = mf0Var.getImageReceiver();
-        int[] iArr = new int[2];
-        mf0Var.getLocationInWindow(iArr);
-        yl8 yl8Var = new yl8();
-        yl8Var.b = iArr[0];
-        yl8Var.c = iArr[1];
-        yl8Var.d = this.b;
-        yl8Var.m = null;
-        yl8Var.a = imageReceiver;
-        if (z) {
-            yl8Var.e = imageReceiver.p();
-        }
-        yl8Var.h = imageReceiver.z();
-        yl8Var.f = this.c;
-        yl8Var.j = 0;
-        yl8Var.i = 0;
-        return yl8Var;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e.b();
     }
 }

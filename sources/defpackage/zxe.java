@@ -1,6 +1,14 @@
 package defpackage;
-public abstract class zxe {
-    public static final java.io.Serializable a(defpackage.jq4 r4, defpackage.kq4 r5, defpackage.qz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zxe.a(jq4, kq4, qz2):java.io.Serializable");
+public final class zxe {
+    public final t8f a;
+    public final bxe b;
+    public final nwe c;
+    public final z3f d;
+
+    public zxe(q9d q9dVar) {
+        this.a = (t8f) q9dVar.a;
+        this.b = (bxe) q9dVar.b;
+        this.c = (nwe) q9dVar.c;
+        this.d = (z3f) q9dVar.d;
     }
 }

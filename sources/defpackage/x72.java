@@ -1,5 +1,5 @@
 package defpackage;
-public final class x72 implements xmc {
+public final class x72 implements zmc {
     public final byte a;
     public final v82 b;
     public final int c;
@@ -17,10 +17,10 @@ public final class x72 implements xmc {
         v82 v82Var = this.b;
         switch (b) {
             case 0:
-                v82Var.w0(i, (tp8) obj);
+                v82Var.w0(i, (up8) obj);
                 return;
             default:
-                v82Var.w0(i, new yp8((String) obj));
+                v82Var.w0(i, new zp8((String) obj));
                 return;
         }
     }

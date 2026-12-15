@@ -1,123 +1,44 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class sd8 extends hg6 {
-    public final nmb i0;
-    public final ef8 j0;
+import org.telegram.tgnet.tl.TL_stories;
+public final class sd8 implements zmc {
+    public final byte a;
+    public final ff8 b;
 
-    public sd8(ef8 ef8Var, Context context, nmb nmbVar, cmb cmbVar, View view, FrameLayout frameLayout, nmb nmbVar2) {
-        super(context, nmbVar, cmbVar, view, frameLayout);
-        this.j0 = ef8Var;
-        this.i0 = nmbVar2;
+    public sd8(ff8 ff8Var, byte b) {
+        this.a = b;
+        this.b = ff8Var;
     }
 
     @Override
-    public final void g(long j) {
-        n38 n38Var = this.j0.z1;
-        if (n38Var != null) {
-            ArrayList arrayList = n38Var.h;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((m38) arrayList.get(i)).a == j) {
-                    ((m38) arrayList.get(i)).h = true;
+    public final void a(Object obj) {
+        byte b = this.a;
+        ff8 ff8Var = this.b;
+        switch (b) {
+            case 0:
+                ff8Var.getClass();
+                ff8Var.l3 = ((Long) obj).longValue();
+                yd8 yd8Var = ff8Var.C1;
+                if (yd8Var != null) {
+                    yd8Var.Q(true);
+                    ff8Var.C1.H2();
                 }
-            }
-        }
-    }
-
-    @Override
-    public final TLRPC.Peer getDefaultSendAs() {
-        pg6 pg6Var = this.i0.B0;
-        if (pg6Var != null) {
-            return pg6Var.l();
-        }
-        return null;
-    }
-
-    @Override
-    public final void h(int i, int i2, long j) {
-        boolean z;
-        n38 n38Var = this.j0.z1;
-        if (n38Var == null) {
-            return;
-        }
-        int i3 = n38Var.a;
-        ArrayList arrayList = n38Var.h;
-        if (arrayList.size() < 5) {
-            z = true;
-        } else {
-            z = false;
-        }
-        arrayList.add(new m38(n38Var, n38Var, i3, j, i2, z));
-        n38Var.invalidate();
-    }
-
-    @Override
-    public final void i() {
-        boolean z;
-        ef8 ef8Var = this.j0;
-        ef8Var.A1.setCount((int) getStarsCount());
-        o38 o38Var = ef8Var.A1;
-        if (this.a0 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        o38Var.setFilled(z);
-    }
-
-    @Override
-    public final void p(boolean z, boolean z2) {
-        float f;
-        if (!z2 || this.g0 != z) {
-            this.g0 = z;
-            ValueAnimator valueAnimator = this.f0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.f0 = null;
-            }
-            cv cvVar = this.c;
-            cvVar.invalidate();
-            float f2 = 1.0f;
-            if (z2) {
-                float alpha = cvVar.getAlpha();
-                if (z) {
-                    f2 = 0.0f;
+                ff8Var.b0(true);
+                return;
+            default:
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus == null) {
+                    qmb qmbVar = ff8Var.k0;
+                    if (qmbVar != null) {
+                        qmbVar.k1 = false;
+                        qmbVar.U();
+                        return;
+                    }
+                    return;
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f2);
-                this.f0 = ofFloat;
-                ofFloat.addUpdateListener(new md4(this, (byte) 29));
-                this.f0.addListener(new fj4((byte) 11, this, z));
-                this.f0.setDuration(420L);
-                this.f0.setInterpolator(f73.h);
-                this.f0.start();
-            } else {
-                if (z) {
-                    f = 0.0f;
-                } else {
-                    f = 0.5f;
-                }
-                this.a.setAlpha(f);
-                if (z) {
-                    f2 = 0.0f;
-                }
-                cvVar.setAlpha(f2);
-            }
-            invalidate();
+                ff8Var.j3 = tL_premium_boostsStatus;
+                mj7.s1(ff8Var.d2).G0().b(ff8Var.c1, tL_premium_boostsStatus, new m85(ff8Var, tL_premium_boostsStatus, (byte) 21));
+                return;
         }
-        op2 op2Var = this.j0.y1;
-        if (op2Var != null) {
-            op2Var.a(z, z2);
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.j0.n0.setVisibility(i);
     }
 }

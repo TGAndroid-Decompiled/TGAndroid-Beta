@@ -1,59 +1,58 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class lnc extends c4 {
-    public static final Parcelable.Creator<lnc> CREATOR = new i5e((byte) 7);
-    public final String a;
-    public final String b;
+import android.graphics.RectF;
+public final class lnc {
+    public final RectF e = new RectF();
+    public final knc a = new knc(0.0f);
+    public final knc b = new knc(0.0f);
+    public final knc c = new knc(0.0f);
+    public final knc d = new knc(0.0f);
 
-    public lnc(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
-            }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
+    public final boolean a(float f) {
+        boolean z;
+        boolean z2;
+        boolean a = this.a.a(f);
+        if (!this.b.a(f) && !a) {
+            z = false;
+        } else {
+            z = true;
         }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (!this.c.a(f) && !z) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
-        if (!(obj instanceof lnc)) {
-            return false;
-        }
-        lnc lncVar = (lnc) obj;
-        if (ef1.d(this.a, lncVar.a) && ef1.d(this.b, lncVar.b)) {
+        if (this.d.a(f) || z2) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public final boolean b(float f, float f2, float f3, float f4) {
+        if (!this.a.b(f) && !this.b.b(f2) && !this.c.b(f3) && !this.d.b(f4)) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 2, this.a);
-        m9f.l(parcel, 3, this.b);
-        m9f.s(parcel, r);
+    public final void c(boolean z) {
+        this.a.c(z);
+        this.b.c(z);
+        this.c.c(z);
+        this.d.c(z);
+    }
+
+    public final void d(float f, float f2, float f3, float f4) {
+        this.a.d(f);
+        this.b.d(f2);
+        this.c.d(f3);
+        this.d.d(f4);
+    }
+
+    public final void e(float f, float f2, float f3, float f4) {
+        this.a.c = f;
+        this.b.c = f2;
+        this.c.c = f3;
+        this.d.c = f4;
     }
 }

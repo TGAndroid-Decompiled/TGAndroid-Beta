@@ -1,13 +1,39 @@
 package defpackage;
-public final class vmb implements yd0 {
-    public final String a;
 
-    public vmb(String str) {
-        this.a = str;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+public final class vmb extends xt5 {
+    public final ArrayList a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+
+    public vmb(TL_stories.StoryItem storyItem) {
+        for (int i = 0; i < storyItem.media_areas.size(); i++) {
+            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new smb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
+            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new umb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
+            }
+        }
     }
 
     @Override
-    public final int getType() {
-        return 1852994675;
+    public final void a(ImageReceiver imageReceiver) {
+        ArrayList arrayList = this.a;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((rmb) arrayList.get(i)).c(imageReceiver.e);
+                ((rmb) arrayList.get(i)).b(true);
+            }
+        }
     }
 }

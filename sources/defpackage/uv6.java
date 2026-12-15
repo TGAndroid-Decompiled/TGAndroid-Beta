@@ -1,137 +1,36 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class uv6 implements RequestDelegate {
+public final class uv6 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final qy6 b;
     public final long c;
     public final long d;
-    public final Object e;
+    public final int[] e;
 
-    public uv6(py6 py6Var, long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages) {
-        this.a = (byte) 1;
-        this.b = py6Var;
+    public uv6(qy6 qy6Var, long j, long j2, int[] iArr, byte b) {
+        this.a = b;
+        this.b = qy6Var;
         this.c = j;
         this.d = j2;
-        this.e = tL_channels_getMessages;
+        this.e = iArr;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        long j;
-        long j2;
-        int i;
-        int i2;
+    public final void run() {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.b;
+        int[] iArr = this.e;
+        long j = this.d;
+        long j2 = this.c;
+        qy6 qy6Var = this.b;
         switch (b) {
             case 0:
-                py6 py6Var = (py6) obj2;
-                int[] iArr = (int[]) obj;
-                py6Var.getClass();
-                for (int i3 = 0; i3 < 9; i3++) {
-                    if (iArr[i3] < 0) {
-                        iArr[i3] = 0;
-                    }
-                }
-                boolean z = tLObject instanceof Vector;
-                long j3 = this.c;
-                long j4 = this.d;
-                if (z) {
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    int i4 = 0;
-                    while (i4 < size) {
-                        TLRPC.TL_messages_searchCounter tL_messages_searchCounter = (TLRPC.TL_messages_searchCounter) vector.objects.get(i4);
-                        TLRPC.MessagesFilter messagesFilter = tL_messages_searchCounter.filter;
-                        if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotoVideo) {
-                            i2 = 0;
-                        } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterDocument) {
-                            i2 = 1;
-                        } else {
-                            if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterRoundVoice) {
-                                i = 2;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterUrl) {
-                                i = 3;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterMusic) {
-                                i = 4;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterGif) {
-                                i = 5;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotos) {
-                                i = 6;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterVideo) {
-                                i = 7;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
-                                i = 8;
-                            } else {
-                                j = j3;
-                                j2 = j4;
-                                i4++;
-                                j3 = j;
-                                j4 = j2;
-                            }
-                            i2 = i;
-                        }
-                        int i5 = tL_messages_searchCounter.count;
-                        iArr[i2] = i5;
-                        long j5 = j3;
-                        long j6 = j4;
-                        py6Var.L1(i2, i5, j5, j6);
-                        j = j5;
-                        j2 = j6;
-                        i4++;
-                        j3 = j;
-                        j4 = j2;
-                    }
-                }
-                bm.f3(new tv6(py6Var, j3, j4, iArr, (byte) 2));
+                qy6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
                 return;
             case 1:
-                py6 py6Var2 = (py6) obj2;
-                TLRPC.TL_channels_getMessages tL_channels_getMessages = (TLRPC.TL_channels_getMessages) obj;
-                long j7 = this.d;
-                if (tL_error == null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    py6.O1(messages_messages.messages);
-                    if (!messages_messages.messages.isEmpty()) {
-                        py6Var2.getMessagesController().M0(Long.valueOf(this.c));
-                        rt5.T(messages_messages.messages);
-                        py6Var2.m(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
-                        py6Var2.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
-                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
-                        if (!arrayList.isEmpty()) {
-                            py6Var2.getMessagesStorage().a.b(new hw6(py6Var2, arrayList, j7, (byte) 1));
-                            return;
-                        }
-                        return;
-                    }
-                }
-                py6Var2.getMessagesStorage().i2(j7, tL_channels_getMessages.id, false, -1, 0, false, null);
-                return;
-            case 2:
-                s4b s4bVar = (s4b) obj2;
-                xmc xmcVar = (xmc) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    lj7.s1(s4bVar.a).Z3((TLRPC.Updates) tLObject, false);
-                }
-                bm.f3(new m95(s4bVar, xmcVar, tL_error, tLObject, this.c, this.d));
+                qy6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
                 return;
             default:
-                bm.f3(new xz4((z8c) obj2, tLObject, (TLRPC.TL_forumTopic) obj, this.c, this.d, (byte) 1));
+                qy6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
                 return;
         }
-    }
-
-    public uv6(Object obj, Object obj2, long j, long j2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.d = j2;
     }
 }

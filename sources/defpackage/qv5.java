@@ -1,6 +1,18 @@
 package defpackage;
-public interface qv5 {
-    xu7 b();
+public final class qv5 implements rv5 {
+    public final yu7 a;
 
-    boolean isActive();
+    public qv5(yu7 yu7Var) {
+        this.a = yu7Var;
+    }
+
+    @Override
+    public final yu7 b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isActive() {
+        return false;
+    }
 }

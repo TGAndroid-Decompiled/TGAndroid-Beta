@@ -1,350 +1,129 @@
 package defpackage;
+public final class p55 {
+    public static final p55 E;
+    public static final p55 F;
+    public static final p55 G;
+    public static final p55 H;
+    public static final p55 I;
+    public static final p55 J;
+    public static final p55 K;
+    public static final p55 L;
+    public static final p55 M;
+    public static final p55 N;
+    public static final p55 O;
+    public static final p55 P;
+    public static final p55 Q;
+    public static final p55 R;
+    public static final p55 S;
+    public static final p55 T;
+    public static final p55[] U;
+    public static final p55 f;
+    public static final p55 h;
+    public static final p55 n;
+    public static final p55 r;
+    public static final p55 s;
+    public static final p55 w;
+    public static final p55 x;
+    public static final p55 y;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    p55 EF9;
+    p55 EF1;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class p55 extends FrameLayout implements zp6, pb4, vxb {
-    public static final RectF c0 = new RectF();
-    public o55 E;
-    public TLRPC.TL_attachMenuBot F;
-    public final TextPaint G;
-    public boolean H;
-    public float I;
-    public boolean J;
-    public float K;
-    public boolean L;
-    public Drawable M;
-    public boolean N;
-    public boolean O;
-    public int P;
-    public long Q;
-    public boolean R;
-    public boolean S;
-    public boolean T;
-    public boolean U;
-    public int V;
-    public float W;
-    public final TextView a;
-    public TextPaint a0;
-    public final gb9 b;
-    public ad0 b0;
-    public mf0 c;
-    public yxb d;
-    public final Paint e;
-    public final io f;
-    public final on0 h;
-    public final on0 n;
-    public final on0 r;
-    public int s;
-    public int w;
-    public int x;
-    public boolean y;
-
-    public p55(Context context) {
-        super(context);
-        this.e = new Paint(1);
-        this.h = new on0(0, this, vo.a, 320L, false);
-        f73 f73Var = f73.h;
-        this.n = new on0(1, this, f73Var, 380L, false);
-        this.r = new on0(2, this, f73Var, 380L, false);
-        this.W = 1.0f;
-        ?? imageView = new ImageView(context);
-        this.b = imageView;
-        addView((View) imageView, h3f.d(44, 44.0f, 49, 0.0f, -6.0f, 0.0f, 0.0f));
-        imageView.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 12.0f);
-        textView.setSingleLine();
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTypeface(bm.o());
-        textView.setGravity(17);
-        this.G = new TextPaint(textView.getPaint());
-        addView(textView, h3f.d(-1, -2.0f, 49, 0.0f, 28.33f, 0.0f, 0.0f));
-        io ioVar = new io(false, false, false);
-        this.f = ioVar;
-        ioVar.x(bm.o());
-        ioVar.setCallback(this);
-        ioVar.b = 17;
-        ioVar.u(-1);
-        ioVar.w(bm.M(10.0f));
+    static {
+        p55 p55Var = new p55("CONTACTS", 0, 2131624257);
+        f = p55Var;
+        p55 p55Var2 = new p55("NEWS", 1, 2131624272);
+        h = p55Var2;
+        p55 p55Var3 = new p55("CALLS", 2, 2131624251);
+        n = p55Var3;
+        p55 p55Var4 = new p55("CHATS", 3, 2131624252);
+        r = p55Var4;
+        p55 p55Var5 = new p55("SETTINGS", 4, 2131624277);
+        s = p55Var5;
+        p55 p55Var6 = new p55(5, 2131624253, 2131624254, "CHECKLIST");
+        w = p55Var6;
+        p55 p55Var7 = new p55(6, 2131624255, 2131624256, "COLORS");
+        x = p55Var7;
+        p55 p55Var8 = new p55(7, 2131624260, 2131624261, "FILES");
+        y = p55Var8;
+        p55 p55Var9 = new p55(8, 2131624262, 2131624263, "GALLERY");
+        E = p55Var9;
+        p55 p55Var10 = new p55(9, 2131624264, 2131624265, "GIFT");
+        p55 p55Var11 = new p55(10, 2131624266, 2131624267, "LOCATION");
+        F = p55Var11;
+        p55 p55Var12 = new p55(11, 2131624278, 2131624279, "STICKER");
+        G = p55Var12;
+        p55 p55Var13 = new p55(12, 2131624258, 2131624259, "EMOJI");
+        H = p55Var13;
+        p55 p55Var14 = new p55(13, 2131624268, 2131624269, "MODELS");
+        I = p55Var14;
+        p55 p55Var15 = new p55(14, 2131624270, 2131624271, "MUSIC");
+        J = p55Var15;
+        p55 p55Var16 = new p55(15, 2131624273, 2131624274, "POLL");
+        K = p55Var16;
+        p55 p55Var17 = new p55(16, 2131624280, 2131624281, "SYMBOLS");
+        L = p55Var17;
+        p55 p55Var18 = new p55(17, 2131624275, 2131624276, "REPLIES");
+        M = p55Var18;
+        p55 p55Var19 = new p55(18, 2131624282, 2131624283, "WALLET");
+        p55 p55Var20 = new p55();
+        N = p55Var20;
+        p55 p55Var21 = new p55(20, 2131624249, 2131624250, "ARTICLE");
+        O = p55Var21;
+        p55 p55Var22 = new p55(21, 2131624042, 2131624043, "GRAM");
+        P = p55Var22;
+        p55 p55Var23 = new p55(22, 2131623944, 25, 49, "BOOSTS");
+        Q = p55Var23;
+        p55 p55Var24 = new p55(23, 2131624092, 19, 45, "MONETIZATION");
+        R = p55Var24;
+        p55 p55Var25 = new p55(24, 2131624103, 20, 40, "STORIES_SAVED");
+        S = p55Var25;
+        p55 p55Var26 = new p55("STORIES_ARCHIVE", 25, 2131624102);
+        T = p55Var26;
+        U = new p55[]{p55Var, p55Var2, p55Var3, p55Var4, p55Var5, p55Var6, p55Var7, p55Var8, p55Var9, p55Var10, p55Var11, p55Var12, p55Var13, p55Var14, p55Var15, p55Var16, p55Var17, p55Var18, p55Var19, p55Var20, p55Var21, p55Var22, p55Var23, p55Var24, p55Var25, p55Var26};
     }
 
-    public static p55 c(Context context, yxb yxbVar, o55 o55Var, int i) {
-        p55 p55Var = new p55(context);
-        p55Var.d = yxbVar;
-        p55Var.E = o55Var;
-        p55Var.a.setText(hi6.M0(i, null));
-        p55Var.b(false);
-        p55Var.b.setLayoutParams(h3f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        p55Var.x = cyb.u0(cyb.Ll, yxbVar);
-        p55Var.s = cyb.u0(cyb.Jl, yxbVar);
-        p55Var.w = cyb.u0(cyb.Kl, yxbVar);
-        p55Var.a();
-        return p55Var;
+    public p55() {
+        this.c = 2131232806;
+        this.a = -1;
+        this.b = -1;
+        this.d = -1;
+        this.e = -1;
     }
 
-    public final void a() {
-        int i = this.x;
-        int i2 = this.s;
-        on0 on0Var = this.h;
-        int f = hp2.f(on0Var.e, i, i2);
-        int f2 = hp2.f(on0Var.e, this.x, this.w);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN);
-        mf0 mf0Var = this.c;
-        if (mf0Var != null && this.N) {
-            mf0Var.setColorFilter(porterDuffColorFilter);
-            this.c.invalidate();
-        }
-        this.b.setColorFilter(porterDuffColorFilter);
-        this.a.setTextColor(f2);
+    public static p55 valueOf(String str) {
+        return (p55) Enum.valueOf(p55.class, str);
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(cyb.Ll));
-        hashSet.add(Integer.valueOf(cyb.Jl));
-        hashSet.add(Integer.valueOf(cyb.Kl));
+    public static p55[] values() {
+        return (p55[]) U.clone();
     }
 
-    public final void b(boolean r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p55.b(boolean):void");
+    public p55(int i, int i2, int i3, int i4, String str) {
+        this.a = i2;
+        this.b = i2;
+        this.d = i3;
+        this.e = i4;
+        this.c = -1;
     }
 
-    public final float d() {
-        float measureText = this.G.measureText(this.a.getText().toString());
-        return Math.min(bm.M(84.0f), (int) ((bm.U1(bm.O(16.0f), bm.M(8.0f), m4f.a((measureText - bm.M(40.0f)) / bm.M(16.0f), 0.0f, 1.0f)) * 2.0f) + measureText));
+    public p55(String str, int i, int i2) {
+        this.a = i2;
+        this.b = i2;
+        this.d = -1;
+        this.e = -1;
+        this.c = -1;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float width;
-        float f;
-        boolean z;
-        if (this.H) {
-            width = this.I;
-        } else {
-            width = getWidth();
-        }
-        float f2 = width;
-        if (this.J) {
-            f = this.K;
-        } else {
-            f = this.h.e;
-        }
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        RectF rectF = c0;
-        float f3 = 1.0f;
-        Paint paint = this.e;
-        if (i > 0 && !this.L) {
-            paint.setColor(cyb.p1(vo.a.getInterpolation(f) * 0.09f, this.s));
-            rectF.set(0.0f, 0.0f, f2, getHeight());
-            float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
-            float a = m4f.a(this.W, 0.0f, 1.0f) * bm.U1(0.6f, 1.0f, f);
-            canvas.save();
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            canvas.drawRoundRect(rectF, min, min, paint);
-            canvas.restore();
-        }
-        if (!this.y) {
-            f3 = this.n.e;
-        }
-        float f4 = f3 * this.W;
-        int i2 = (f4 > 0.0f ? 1 : (f4 == 0.0f ? 0 : -1));
-        if (i2 > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            canvas.saveLayer(0.0f, 0.0f, f2, getHeight(), null);
-        }
-        super.dispatchDraw(canvas);
-        if (i2 > 0) {
-            canvas.save();
-            float O = bm.O(1.33f);
-            float O2 = bm.O(11.0f) + (f2 / 2.0f);
-            float O3 = bm.O(10.0f);
-            float O4 = bm.O(16.0f);
-            io ioVar = this.f;
-            float max = Math.max(O4, ioVar.c() + bm.M(8.0f));
-            float O5 = bm.O(9.333f);
-            float O6 = bm.O(8.0f);
-            float f5 = max / 2.0f;
-            float f6 = O4 / 2.0f;
-            rectF.set((O2 - f5) - O, (O3 - f6) - O, f5 + O2 + O, f6 + O3 + O);
-            canvas.scale(f4, f4, O2, O3);
-            canvas.drawRoundRect(rectF, O5, O5, cyb.ym);
-            rectF.inset(O, O);
-            if (this.y) {
-                if (this.M == null) {
-                    this.M = getContext().getResources().getDrawable(2131232782).mutate();
-                }
-                vt8.d().f(0.0f, 0.0f, bm.M(96.0f), bm.M(16.0f));
-                canvas.drawRoundRect(rectF, O6, O6, vt8.d().e());
-                int O7 = (int) (O2 - bm.O(7.0f));
-                int O8 = (int) (O3 - bm.O(7.0f));
-                this.M.setBounds(O7, O8, bm.M(14.0f) + O7, bm.M(14.0f) + O8);
-                this.M.draw(canvas);
-            } else {
-                paint.setColor(hp2.f(this.r.e, cyb.v0(null, cyb.Ql, false), cyb.v0(null, cyb.l7, false)));
-                canvas.drawRoundRect(rectF, O6, O6, paint);
-                ioVar.p(rectF);
-                ioVar.draw(canvas);
-            }
-            canvas.restore();
-        }
-        if (z) {
-            canvas.restore();
-        }
-    }
-
-    public final void e(String str, boolean z, boolean z2) {
-        this.f.t(str, z2, true);
-        this.n.a(!TextUtils.isEmpty(str), z2);
-        this.r.a(z, z2);
-    }
-
-    public final void f(boolean z, boolean z2) {
-        Typeface o;
-        this.h.a(z, z2);
-        b(z2);
-        if (z) {
-            o = bm.q1("fonts/rextrabold.ttf");
-        } else {
-            o = bm.o();
-        }
-        this.a.setTypeface(o);
-    }
-
-    public final void g() {
-        this.x = cyb.u0(cyb.Ll, this.d);
-        this.s = cyb.u0(cyb.Jl, this.d);
-        this.w = cyb.u0(cyb.Kl, this.d);
-        a();
-        invalidate();
-    }
-
-    public mf0 getBackupImageView() {
-        return this.c;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.U) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(((int) d()) + this.V, 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (this.H) {
-            float measuredWidth = (this.I - getMeasuredWidth()) / 2.0f;
-            this.b.setTranslationX(measuredWidth);
-            this.a.setTranslationX(measuredWidth);
-        }
-    }
-
-    public void setAdditionalWidth(int i) {
-        this.V = i;
-        this.U = true;
-    }
-
-    public void setAttachScale(float f) {
-        TextView textView = this.a;
-        textView.setScaleX(f);
-        textView.setScaleY(f);
-        gb9 gb9Var = this.b;
-        gb9Var.setScaleX(f);
-        gb9Var.setScaleY(f);
-        mf0 mf0Var = this.c;
-        if (mf0Var != null) {
-            mf0Var.setScaleX(f);
-            this.c.setScaleY(f);
-        }
-        this.W = f;
-        invalidate();
-    }
-
-    public void setPremiumBadge(boolean z) {
-        this.y = z;
-    }
-
-    public void setSkipDrawSelector(boolean z) {
-        if (this.L != z) {
-            this.L = z;
-            invalidate();
-        }
-    }
-
-    public void setTabAnimation(o55 o55Var) {
-        this.E = o55Var;
-        this.F = null;
-        this.P = 0;
-        this.Q = 0L;
-        this.S = false;
-        this.b.a();
-        b(false);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
-    }
-
-    public void setTextSizeDp(float f) {
-        float M = bm.M(f);
-        TextView textView = this.a;
-        if (textView.getTextSize() != M) {
-            textView.setTextSize(1, f);
-            this.G.setTextSize(M);
-        }
-    }
-
-    public void setVisualWidth(float f) {
-        this.H = true;
-        if (this.I != f) {
-            this.I = f;
-            float measuredWidth = (f - getMeasuredWidth()) / 2.0f;
-            this.b.setTranslationX(measuredWidth);
-            this.a.setTranslationX(measuredWidth);
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void u(int i, float f, float f2, qb4 qb4Var) {
-        if (i == 0) {
-            a();
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        if (this.x == cyb.u0(cyb.Ll, this.d) && this.s == cyb.u0(cyb.Jl, this.d) && this.w == cyb.u0(cyb.Kl, this.d)) {
-            return;
-        }
-        g();
-    }
-
-    @Override
-    public final void E(float f, int i) {
+    public p55(int i, int i2, int i3, String str) {
+        this.a = i2;
+        this.b = i3;
+        this.d = -1;
+        this.e = -1;
+        this.c = -1;
     }
 }

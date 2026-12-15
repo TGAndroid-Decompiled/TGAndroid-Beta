@@ -1,10 +1,10 @@
 package defpackage;
 public interface pk {
-    void a(oz6 oz6Var);
+    void a(pz6 pz6Var);
 
     void i(kc3 kc3Var);
 
-    void k(q94 q94Var, u37 u37Var);
+    void k(r94 r94Var, v37 v37Var);
 
     void n(ok okVar, int i, long j);
 
@@ -12,11 +12,11 @@ public interface pk {
 
     void onSeekStarted(ok okVar);
 
-    void s(qqc qqcVar);
+    void s(sqc sqcVar);
 
-    void u(c94 c94Var);
+    void u(d94 d94Var);
 
-    void w(ok okVar, oz6 oz6Var);
+    void w(ok okVar, pz6 pz6Var);
 
     void y(ok okVar, int i);
 }

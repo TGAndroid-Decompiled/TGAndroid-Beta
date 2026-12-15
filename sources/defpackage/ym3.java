@@ -18,7 +18,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public class ym3 extends cg9 implements gi3 {
+public class ym3 extends dg9 implements gi3 {
     public boolean E;
     public boolean F;
     public final int G;
@@ -90,18 +90,18 @@ public class ym3 extends cg9 implements gi3 {
     public static void E(View view, Drawable drawable) {
         if (drawable != null) {
             try {
-                ezb.x(view, drawable, cyb.V6, null, PorterDuff.Mode.MULTIPLY);
+                gzb.x(view, drawable, eyb.V6, null, PorterDuff.Mode.MULTIPLY);
             } catch (Exception e) {
-                bg4.g(e, true);
+                cg4.g(e, true);
                 return;
             }
         }
-        int i = cyb.U6;
+        int i = eyb.U6;
         yc3 yc3Var = new yc3((byte) 19);
         yc3 yc3Var2 = new yc3((byte) 20);
-        int P = ezb.P(i, -1, 0, 0.0f, null);
+        int P = gzb.P(i, -1, 0, 0.0f, null);
         yc3Var2.e(P, view);
-        yyb w = ezb.w(101, view);
+        azb w = gzb.w(101, view);
         w.c(i, -1, 0, 0.0f, null);
         w.n = yc3Var;
         w.o = yc3Var2;
@@ -110,8 +110,8 @@ public class ym3 extends cg9 implements gi3 {
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
-        int i = eh9Var.f;
+    public final boolean D(fh9 fh9Var) {
+        int i = fh9Var.f;
         if (i != 1 && i != 5 && i != 3 && i != 8 && i != 7 && i != 10 && i != 11 && i != 13 && i != 15 && i != 16 && i != 18 && i != 19 && i != 20) {
             return true;
         }
@@ -136,7 +136,7 @@ public class ym3 extends cg9 implements gi3 {
             i--;
         }
         if (this.E) {
-            i = zu2.i(2, i, lj7.s1(this.G).s);
+            i = zu2.i(2, i, mj7.s1(this.G).s);
         }
         if (this.n && this.h == 3) {
             i--;
@@ -151,12 +151,12 @@ public class ym3 extends cg9 implements gi3 {
         return i - 2;
     }
 
-    public final qi7 I() {
+    public final ri7 I() {
         int i = this.h;
         if (i != 7 && i != 8) {
             return null;
         }
-        return lj7.s1(this.G).N[this.h - 7];
+        return mj7.s1(this.G).N[this.h - 7];
     }
 
     public final Object J(int i) {
@@ -180,7 +180,7 @@ public class ym3 extends cg9 implements gi3 {
                 return dialog;
             }
             if (tL_contact != null) {
-                return lj7.s1(this.G).X1(Long.valueOf(tL_contact.user_id));
+                return mj7.s1(this.G).X1(Long.valueOf(tL_contact.user_id));
             }
             TLRPC.RecentMeUrl recentMeUrl = wm3Var.d;
             if (recentMeUrl != null) {
@@ -191,26 +191,26 @@ public class ym3 extends cg9 implements gi3 {
         return null;
     }
 
-    public final void N(dg9 dg9Var, boolean z) {
+    public final void N(eg9 eg9Var, boolean z) {
         this.K = z;
-        for (int i = 0; i < dg9Var.getChildCount(); i++) {
-            if (dg9Var.getChildAt(i) instanceof ki3) {
-                ((ki3) dg9Var.getChildAt(i)).e = z;
+        for (int i = 0; i < eg9Var.getChildCount(); i++) {
+            if (eg9Var.getChildAt(i) instanceof ki3) {
+                ((ki3) eg9Var.getChildAt(i)).e = z;
             }
         }
-        for (int i2 = 0; i2 < dg9Var.getCachedChildCount(); i2++) {
-            if (dg9Var.R(i2) instanceof ki3) {
-                ((ki3) dg9Var.R(i2)).e = z;
+        for (int i2 = 0; i2 < eg9Var.getCachedChildCount(); i2++) {
+            if (eg9Var.R(i2) instanceof ki3) {
+                ((ki3) eg9Var.R(i2)).e = z;
             }
         }
-        for (int i3 = 0; i3 < dg9Var.getHiddenChildCount(); i3++) {
-            if (dg9Var.Y(i3) instanceof ki3) {
-                ((ki3) dg9Var.Y(i3)).e = z;
+        for (int i3 = 0; i3 < eg9Var.getHiddenChildCount(); i3++) {
+            if (eg9Var.Y(i3) instanceof ki3) {
+                ((ki3) eg9Var.Y(i3)).e = z;
             }
         }
-        for (int i4 = 0; i4 < dg9Var.getAttachedScrapChildCount(); i4++) {
-            if (dg9Var.Q(i4) instanceof ki3) {
-                ((ki3) dg9Var.Q(i4)).e = z;
+        for (int i4 = 0; i4 < eg9Var.getAttachedScrapChildCount(); i4++) {
+            if (eg9Var.Q(i4) instanceof ki3) {
+                ((ki3) eg9Var.Q(i4)).e = z;
             }
         }
     }
@@ -226,12 +226,12 @@ public class ym3 extends cg9 implements gi3 {
                 this.J = SystemClock.elapsedRealtime();
                 try {
                     int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-                    Collections.sort(this.d, new ex2(lj7.s1(i), currentTime, (byte) 1));
+                    Collections.sort(this.d, new ex2(mj7.s1(i), currentTime, (byte) 1));
                     if (z) {
                         f();
                     }
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                 }
             }
         }
@@ -239,7 +239,7 @@ public class ym3 extends cg9 implements gi3 {
 
     public final void Q() {
         boolean z;
-        if (this.r == 0 && this.h == 0 && !this.x && !lj7.s1(this.G).s.isEmpty()) {
+        if (this.r == 0 && this.h == 0 && !this.x && !mj7.s1(this.G).s.isEmpty()) {
             z = true;
         } else {
             z = false;
@@ -265,7 +265,7 @@ public class ym3 extends cg9 implements gi3 {
         this.N = arrayList3;
         z62 z62Var = new z62(this, arrayList2, (byte) 1);
         arrayList3.size();
-        mp2 a = q68.a(z62Var, true);
+        mp2 a = r68.a(z62Var, true);
         this.a0 = false;
         if (ok3Var != null) {
             ok3Var.run();
@@ -304,11 +304,11 @@ public class ym3 extends cg9 implements gi3 {
     @Override
     public final void k(ki3 ki3Var) {
         int i = this.G;
-        lj7.s1(i);
-        if (lj7.s1(i).O1().J(ki3Var.getDialogId())) {
+        mj7.s1(i);
+        if (mj7.s1(i).O1().J(ki3Var.getDialogId())) {
             om3 om3Var = this.S;
             om3Var.getOrCreateStoryViewer().getClass();
-            om3Var.getOrCreateStoryViewer().H(om3Var.getParentActivity(), ki3Var.getDialogId(), jgb.a((dg9) ki3Var.getParent()));
+            om3Var.getOrCreateStoryViewer().H(om3Var.getParentActivity(), ki3Var.getDialogId(), kgb.a((eg9) ki3Var.getParent()));
         }
     }
 
@@ -320,7 +320,7 @@ public class ym3 extends cg9 implements gi3 {
     @Override
     public final void r() {
         boolean z;
-        bgb O1 = lj7.s1(this.G).O1();
+        cgb O1 = mj7.s1(this.G).O1();
         ArrayList arrayList = O1.h;
         if (arrayList.isEmpty()) {
             return;
@@ -337,12 +337,12 @@ public class ym3 extends cg9 implements gi3 {
                 arrayList2.add(Long.valueOf(n));
             }
         }
-        this.S.getOrCreateStoryViewer().K(this.c, null, arrayList2, 0, null, null, new jgb(this.L, true), false);
+        this.S.getOrCreateStoryViewer().K(this.c, null, arrayList2, 0, null, null, new kgb(this.L, true), false);
     }
 
     @Override
-    public final void t(defpackage.eh9 r29, int r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ym3.t(eh9, int):void");
+    public final void t(defpackage.fh9 r29, int r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ym3.t(fh9, int):void");
     }
 
     @Override
@@ -351,9 +351,9 @@ public class ym3 extends cg9 implements gi3 {
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    public final fh9 x(ViewGroup viewGroup, int i) {
         int i2;
-        yxb yxbVar;
+        ayb aybVar;
         ?? r2;
         int i3;
         ki3 ki3Var;
@@ -368,7 +368,7 @@ public class ym3 extends cg9 implements gi3 {
                 int i6 = this.h;
                 if (i6 != 2 && i6 != 15) {
                     i2 = 15;
-                    yxbVar = null;
+                    aybVar = null;
                     ki3 ki3Var2 = new ki3(om3Var, this.c, false, this.G, null);
                     if (O()) {
                         bi3 bi3Var = new bi3(this, (byte) 1);
@@ -380,7 +380,7 @@ public class ym3 extends cg9 implements gi3 {
                     ki3Var2.setDialogCellDelegate(this);
                     ki3Var2.setIsTransitionSupport(this.T);
                     if (i == 21) {
-                        ki3Var2.G = new vna(ki3Var2.getContext(), ki3Var2, false, 2131231214, ki3Var2.J4);
+                        ki3Var2.G = new wna(ki3Var2.getContext(), ki3Var2, false, 2131231214, ki3Var2.J4);
                         ki3Var2.F = true;
                     }
                     if (j != 0) {
@@ -389,17 +389,17 @@ public class ym3 extends cg9 implements gi3 {
                     r2 = ki3Var2;
                 } else {
                     i2 = 15;
-                    yxbVar = null;
-                    r2 = new g49(context, null);
+                    aybVar = null;
+                    r2 = new h49(context, null);
                 }
                 if (this.h == i2) {
-                    ezb.h(cyb.X5, yxbVar, r2);
+                    gzb.h(eyb.X5, aybVar, r2);
                     break;
                 }
                 break;
             case 1:
             case 13:
-                r2 = new qo4(context, null);
+                r2 = new ro4(context, null);
                 r2.setIsSingleCell(true);
                 if (i == 13) {
                     i5 = 18;
@@ -414,61 +414,61 @@ public class ym3 extends cg9 implements gi3 {
                 }
                 break;
             case 2:
-                ?? vl5Var = new vl5(context);
-                vl5Var.setText(hi6.M0(2131746002, null));
+                ?? wl5Var = new wl5(context);
+                wl5Var.setText(ii6.M0(2131746002, null));
                 TextView textView = new TextView(context);
                 zu2.r(textView, 1, 15.0f);
-                ct8.y(textView, cyb.F6, null, null, 2131746001);
+                dt8.y(textView, eyb.F6, null, null, 2131746001);
                 int i7 = 3;
-                if (hi6.a0) {
+                if (ii6.a0) {
                     i3 = 3;
                 } else {
                     i3 = 5;
                 }
                 textView.setGravity(i3 | 16);
-                if (!hi6.a0) {
+                if (!ii6.a0) {
                     i7 = 5;
                 }
-                vl5Var.addView(textView, h3f.d(-1, -1.0f, i7 | 48, 17.0f, 15.0f, 17.0f, 0.0f));
+                wl5Var.addView(textView, j3f.d(-1, -1.0f, i7 | 48, 17.0f, 15.0f, 17.0f, 0.0f));
                 textView.setOnClickListener(new vh3(this, (byte) 2));
-                ki3Var = vl5Var;
+                ki3Var = wl5Var;
                 r2 = ki3Var;
                 break;
             case 3:
                 r2 = new b6(context, (byte) 11);
-                ezb.h(cyb.U6, null, r2);
+                gzb.h(eyb.U6, null, r2);
                 View view = new View(context);
-                ezb.Z(view, context, 2131231235, cyb.V6);
-                r2.addView(view, h3f.c(-1.0f, -1));
+                gzb.Z(view, context, 2131231235, eyb.V6);
+                r2.addView(view, j3f.c(-1.0f, -1));
                 break;
             case 4:
                 r2 = new rg0(context);
                 ImageReceiver imageReceiver = new ImageReceiver(r2);
                 r2.f = imageReceiver;
-                r2.h = new ad0((yxb) null);
+                r2.h = new ad0((ayb) null);
                 r2.w = bm.M(40.0f);
                 r2.F = bm.M(10.0f);
-                r2.H = dlc.t0;
-                cyb.P(context);
+                r2.H = glc.t0;
+                eyb.P(context);
                 imageReceiver.q0(bm.M(26.0f));
                 break;
             case 5:
                 r2 = new ln3(context);
                 break;
             case 6:
-                r2 = new alc(context, 8, 0, false);
+                r2 = new clc(context, 8, 0, false);
                 break;
             case 7:
-                r2 = new vl5(context);
+                r2 = new wl5(context);
                 if (!om3Var.O0) {
                     r2.setPadding(0, 0, 0, bm.M(12.0f));
                     break;
                 }
                 break;
             case 8:
-                r2 = new zla(context, (ps9) null);
-                Drawable W0 = cyb.W0(context, 2131231235, cyb.V6);
-                lp2 lp2Var = new lp2(new ColorDrawable(cyb.v0(null, cyb.U6, false)), W0);
+                r2 = new ama(context, (qs9) null);
+                Drawable W0 = eyb.W0(context, 2131231235, eyb.V6);
+                lp2 lp2Var = new lp2(new ColorDrawable(eyb.v0(null, eyb.U6, false)), W0);
                 lp2Var.x = true;
                 r2.setBackgroundDrawable(lp2Var);
                 E(r2, W0);
@@ -476,9 +476,9 @@ public class ym3 extends cg9 implements gi3 {
             case 9:
             case 12:
             default:
-                r2 = new wub(context);
+                r2 = new yub(context);
                 if (this.h == 15) {
-                    ezb.h(cyb.X5, null, r2);
+                    gzb.h(eyb.X5, null, r2);
                     break;
                 }
                 break;
@@ -487,14 +487,14 @@ public class ym3 extends cg9 implements gi3 {
                 break;
             case 11:
                 r2 = new um3(this, context);
-                Drawable W02 = cyb.W0(context, 2131231235, cyb.V6);
-                lp2 lp2Var2 = new lp2(new ColorDrawable(cyb.v0(null, cyb.U6, false)), W02);
+                Drawable W02 = eyb.W0(context, 2131231235, eyb.V6);
+                lp2 lp2Var2 = new lp2(new ColorDrawable(eyb.v0(null, eyb.U6, false)), W02);
                 lp2Var2.x = true;
                 r2.setBackgroundDrawable(lp2Var2);
                 E(r2, W02);
                 break;
             case 14:
-                r2 = new vl5(this.c, cyb.Z6, 16, 0, false, null);
+                r2 = new wl5(this.c, eyb.Z6, 16, 0, false, null);
                 r2.setHeight(32);
                 r2.setClickable(false);
                 break;
@@ -502,7 +502,7 @@ public class ym3 extends cg9 implements gi3 {
                 r2 = new LinearLayout(context);
                 r2.b = new ArrayList();
                 r2.setOrientation(1);
-                ezb.h(cyb.U6, null, r2);
+                gzb.h(eyb.U6, null, r2);
                 break;
             case 16:
                 r2 = new tm3(this, context);
@@ -515,13 +515,13 @@ public class ym3 extends cg9 implements gi3 {
                 break;
             case 19:
                 r2 = new xm3(this, context);
-                r2.addView(new xs(this.c, this.G, null, new sm3(this, (byte) 1), null), h3f.d(-1, -1.0f, 17, 0.0f, -40.0f, 0.0f, 0.0f));
+                r2.addView(new xs(this.c, this.G, null, new sm3(this, (byte) 1), null), j3f.d(-1, -1.0f, 17, 0.0f, -40.0f, 0.0f, 0.0f));
                 break;
             case 20:
-                r2 = new ub5(context, null);
+                r2 = new vb5(context, null);
                 break;
             case 22:
-                r2 = new vl5(context);
+                r2 = new wl5(context);
                 break;
             case 23:
                 ki3 ki3Var3 = new ki3(om3Var, this.c, false, this.G, null);
@@ -539,13 +539,13 @@ public class ym3 extends cg9 implements gi3 {
         } else {
             i4 = -1;
         }
-        r2.setLayoutParams(new qg9(-1, i4));
-        return new eh9(r2);
+        r2.setLayoutParams(new rg9(-1, i4));
+        return new fh9(r2);
     }
 
     @Override
-    public final void y(eh9 eh9Var) {
-        View view = eh9Var.a;
+    public final void y(fh9 fh9Var) {
+        View view = fh9Var.a;
         if (view instanceof ki3) {
             ki3 ki3Var = (ki3) view;
             ki3Var.a0(this.I, false);

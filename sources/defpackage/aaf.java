@@ -1,17 +1,19 @@
 package defpackage;
-public final class aaf implements fz7 {
-    public static final aaf a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import android.os.Parcel;
+import android.os.RemoteException;
+public abstract class aaf {
+    public static void a(qq5 qq5Var) {
+        if (qq5Var != null) {
+            try {
+                pq5 pq5Var = (pq5) qq5Var;
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                obtain.writeInt(0);
+                pq5Var.a.transact(3006, obtain, null, 1);
+                obtain.recycle();
+            } catch (RemoteException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

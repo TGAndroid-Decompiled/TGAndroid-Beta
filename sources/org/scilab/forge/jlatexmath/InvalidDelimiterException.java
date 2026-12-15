@@ -7,6 +7,6 @@ public class InvalidDelimiterException extends JMathTeXException {
     }
 
     public InvalidDelimiterException(String str) {
-        super(io4.x("The symbol with the name '", str, "' is not defined as a delimiter (del='true') in 'TeXSymbols.xml'!"));
+        super(jo4.x("The symbol with the name '", str, "' is not defined as a delimiter (del='true') in 'TeXSymbols.xml'!"));
     }
 }

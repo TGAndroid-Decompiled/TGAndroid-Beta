@@ -1,28 +1,11 @@
 package defpackage;
+public final class tp5 {
+    public int a;
+    public int b;
+    public byte c;
+    public boolean d;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class tp5 implements vp5, IInterface {
-    public final IBinder a;
-
-    public tp5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final String toString() {
+        return String.format("%s[version=%s, totalTagSize=%d]", tp5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

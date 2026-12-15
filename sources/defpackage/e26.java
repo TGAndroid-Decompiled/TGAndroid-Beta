@@ -1,22 +1,14 @@
 package defpackage;
-public final class e26 extends sw4 implements iw4 {
-    public static final e26 a = new sw4(3, f26.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class e26 extends tw4 implements jw4 {
+    public static final e26 a = new tw4(3, g26.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
 
     @Override
     public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        f26 f26Var = (f26) obj;
-        if (obj2 == null) {
-            int i = f26.c;
-            do {
-                v = f26Var.v();
-                if (!(v instanceof qv5)) {
-                    throw null;
-                }
-            } while (f26Var.K(v) < 0);
-            s1f.c(f26Var, true, new ok6());
-            throw null;
+        int i = g26.c;
+        ((g26) obj).getClass();
+        if (!(obj3 instanceof js2)) {
+            return obj3;
         }
-        throw new ClassCastException();
+        throw ((js2) obj3).a;
     }
 }

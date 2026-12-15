@@ -1,22 +1,51 @@
 package defpackage;
 
 import java.util.regex.Pattern;
-public final class po5 extends fw5 {
-    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+public final class po5 extends y1 {
+    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
+    public final Pattern b;
+    public final oo5 a = new sp6();
+    public boolean c = false;
+    public qd d = new qd((byte) 1);
 
-    @Override
-    public final rp6 b() {
-        String a = a(e);
-        if (a != null) {
-            im2 im2Var = new im2((byte) 1);
-            im2Var.h = a;
-            return im2Var;
-        }
-        return null;
+    public po5(Pattern pattern) {
+        this.b = pattern;
     }
 
     @Override
-    public final char c() {
-        return '<';
+    public final void a(CharSequence charSequence) {
+        qd qdVar = this.d;
+        StringBuilder sb = (StringBuilder) qdVar.c;
+        if (qdVar.b != 0) {
+            sb.append('\n');
+        }
+        sb.append(charSequence);
+        qdVar.b++;
+        Pattern pattern = this.b;
+        if (pattern != null && pattern.matcher(charSequence).find()) {
+            this.c = true;
+        }
+    }
+
+    @Override
+    public final void d() {
+        this.a.g = ((StringBuilder) this.d.c).toString();
+        this.d = null;
+    }
+
+    @Override
+    public final rl0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final cn2 h(ms3 ms3Var) {
+        if (!this.c) {
+            if (ms3Var.h && this.b == null) {
+                return null;
+            }
+            return cn2.a(ms3Var.b);
+        }
+        return null;
     }
 }

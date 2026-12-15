@@ -1,63 +1,63 @@
 package defpackage;
 public final class ym0 implements wm0 {
     public final byte a;
-    public final yxb b;
+    public final ayb b;
 
-    public ym0(yxb yxbVar, byte b) {
+    public ym0(ayb aybVar, byte b) {
         this.a = b;
-        this.b = yxbVar;
+        this.b = aybVar;
     }
 
     @Override
-    public final int m(yxb yxbVar, boolean z) {
+    public final int m(ayb aybVar, boolean z) {
         float f;
         float f2;
         int i;
         float f3;
         int i2;
         byte b = this.a;
-        yxb yxbVar2 = this.b;
+        ayb aybVar2 = this.b;
         switch (b) {
             case 0:
-                if (!q4e.d(dlc.t0, yxbVar2)) {
-                    return hp2.o(cyb.u0(cyb.De, yxbVar), 255);
+                if (!s4e.d(glc.t0, aybVar2)) {
+                    return hp2.o(eyb.u0(eyb.De, aybVar), 255);
                 }
-                if (ye6.e(262144)) {
+                if (ze6.e(262144)) {
                     f = 0.85f;
                 } else {
                     f = 0.76f;
                 }
-                return cyb.p1(f, cyb.u0(cyb.De, yxbVar));
+                return eyb.p1(f, eyb.u0(eyb.De, aybVar));
             case 1:
-                if (!q4e.d(dlc.t0, yxbVar2)) {
+                if (!s4e.d(glc.t0, aybVar2)) {
                     if (z) {
-                        i = cyb.m8;
+                        i = eyb.m8;
                     } else {
-                        i = cyb.Ne;
+                        i = eyb.Ne;
                     }
-                    return hp2.o(cyb.u0(i, yxbVar), 255);
+                    return hp2.o(eyb.u0(i, aybVar), 255);
                 }
-                if (ye6.e(262144)) {
+                if (ze6.e(262144)) {
                     f2 = 0.85f;
                 } else {
                     f2 = 0.76f;
                 }
-                return cyb.p1(f2, cyb.u0(cyb.Ne, yxbVar));
+                return eyb.p1(f2, eyb.u0(eyb.Ne, aybVar));
             default:
-                if (!q4e.d(dlc.t0, yxbVar2)) {
+                if (!s4e.d(glc.t0, aybVar2)) {
                     if (z) {
-                        i2 = cyb.m8;
+                        i2 = eyb.m8;
                     } else {
-                        i2 = cyb.Ne;
+                        i2 = eyb.Ne;
                     }
-                    return hp2.o(cyb.u0(i2, yxbVar), 255);
+                    return hp2.o(eyb.u0(i2, aybVar), 255);
                 }
-                if (ye6.e(262144)) {
+                if (ze6.e(262144)) {
                     f3 = 0.85f;
                 } else {
                     f3 = 0.76f;
                 }
-                return cyb.p1(f3, cyb.u0(cyb.Ne, yxbVar));
+                return eyb.p1(f3, eyb.u0(eyb.Ne, aybVar));
         }
     }
 }

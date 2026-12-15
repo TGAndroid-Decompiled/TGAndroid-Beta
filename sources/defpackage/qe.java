@@ -23,13 +23,13 @@ public final class qe implements Runnable {
                 if (deVar != null) {
                     deVar.dismiss();
                 }
-                v11.u(context, hi6.M0(2131752870, null));
+                v11.u(context, ii6.M0(2131752870, null));
                 return;
             case 1:
                 if (deVar != null) {
                     deVar.dismiss();
                 }
-                v11.u(context, hi6.M0(2131752870, null));
+                v11.u(context, ii6.M0(2131752870, null));
                 return;
             default:
                 if (!((Activity) context).isFinishing()) {
@@ -37,7 +37,7 @@ public final class qe implements Runnable {
                         deVar.dismiss();
                         return;
                     } catch (Exception e) {
-                        bg4.g(e, true);
+                        cg4.g(e, true);
                         return;
                     }
                 }

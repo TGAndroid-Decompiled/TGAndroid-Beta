@@ -1,3 +1,8 @@
 package defpackage;
-public final class ifc extends Exception {
+
+import java.util.HashSet;
+public final class ifc {
+    public HashSet a;
+    public HashSet b;
+    public HashSet c;
 }

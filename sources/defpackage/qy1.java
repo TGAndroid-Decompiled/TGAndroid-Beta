@@ -11,10 +11,10 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class qy1 extends aha {
+public final class qy1 extends bha {
     public final ChatActivityEnterView I;
 
-    public qy1(ChatActivityEnterView chatActivityEnterView, final Context context, final gw1 gw1Var, lj7 lj7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final cf cfVar, yxb yxbVar) {
+    public qy1(ChatActivityEnterView chatActivityEnterView, final Context context, final gw1 gw1Var, mj7 mj7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final cf cfVar, ayb aybVar) {
         super(context);
         int width;
         this.I = chatActivityEnterView;
@@ -27,19 +27,19 @@ public final class qy1 extends aha {
         this.H = new ArrayList();
         this.s = peer;
         this.t = tL_channels_sendAsPeers;
-        s86 s86Var = new s86((byte) 22, context, this);
-        this.u = s86Var;
-        s86Var.setLayoutParams(h3f.c(-2.0f, -2));
-        setContentView(s86Var);
+        t86 t86Var = new t86((byte) 22, context, this);
+        this.u = t86Var;
+        t86Var.setLayoutParams(j3f.c(-2.0f, -2));
+        setContentView(t86Var);
         setWidth(-2);
         setHeight(-2);
         setBackgroundDrawable(null);
         Drawable mutate = context.getDrawable(2131232593).mutate();
-        ezb.x(s86Var, mutate, cyb.A8, yxbVar, PorterDuff.Mode.MULTIPLY);
-        s86Var.setBackground(mutate);
+        gzb.x(t86Var, mutate, eyb.A8, aybVar, PorterDuff.Mode.MULTIPLY);
+        t86Var.setBackground(mutate);
         Rect rect = new Rect();
         mutate.getPadding(rect);
-        s86Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        t86Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
         int M = bm.M(450.0f);
         if (gw1Var == null) {
             width = bm.q.x;
@@ -47,28 +47,28 @@ public final class qy1 extends aha {
             width = gw1Var.m1.getWidth();
         }
         int i = (int) (width * 0.75f);
-        uga ugaVar = new uga(context, i, M);
-        this.p = ugaVar;
-        ugaVar.setOrientation(1);
+        vga vgaVar = new vga(context, i, M);
+        this.p = vgaVar;
+        vgaVar.setOrientation(1);
         TextView textView = new TextView(context);
         this.q = textView;
-        ezb.X(textView, cyb.g5, yxbVar);
+        gzb.X(textView, eyb.g5, aybVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(hi6.M0(2131745234, null));
+        textView.setText(ii6.M0(2131745234, null));
         textView.setTypeface(bm.o(), 1);
         int M2 = bm.M(18.0f);
         textView.setPadding(M2, bm.M(12.0f), M2, bm.M(12.0f));
-        ugaVar.addView(textView);
+        vgaVar.addView(textView);
         FrameLayout frameLayout = new FrameLayout(context);
         final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        dg9 dg9Var = new dg9(context, null);
-        this.w = dg9Var;
-        nb6 nb6Var = new nb6();
-        this.x = nb6Var;
-        dg9Var.setLayoutManager(nb6Var);
-        dg9Var.setAdapter(new vga(yxbVar, arrayList, lj7Var, i, peer));
-        dg9Var.k(new wga(this));
-        dg9Var.setOnItemClickListener(new rf9(arrayList, context, gw1Var, z, cfVar) {
+        eg9 eg9Var = new eg9(context, null);
+        this.w = eg9Var;
+        ob6 ob6Var = new ob6();
+        this.x = ob6Var;
+        eg9Var.setLayoutManager(ob6Var);
+        eg9Var.setAdapter(new wga(aybVar, arrayList, mj7Var, i, peer));
+        eg9Var.k(new xga(this));
+        eg9Var.setOnItemClickListener(new sf9(arrayList, context, gw1Var, z, cfVar) {
             public final List b;
             public final Context c;
             public final gw1 d;
@@ -83,17 +83,17 @@ public final class qy1 extends aha {
                 qy1.this.k(this.b, this.c, this.d, this.e, view, i2);
             }
         });
-        dg9Var.setOverScrollMode(2);
-        frameLayout.addView(dg9Var);
+        eg9Var.setOverScrollMode(2);
+        frameLayout.addView(eg9Var);
         View view = new View(context);
         this.v = view;
         Drawable drawable = context.getDrawable(2131231243);
         drawable.setAlpha(153);
         view.setBackground(drawable);
         view.setAlpha(0.0f);
-        frameLayout.addView(view, h3f.c(4.0f, -1));
-        ugaVar.addView(frameLayout, h3f.c(-2.0f, -1));
-        s86Var.addView(ugaVar);
+        frameLayout.addView(view, j3f.c(4.0f, -1));
+        vgaVar.addView(frameLayout, j3f.c(-2.0f, -1));
+        t86Var.addView(vgaVar);
     }
 
     @Override
@@ -107,7 +107,7 @@ public final class qy1 extends aha {
         chatActivityEnterView.r0 = null;
         int i = 0;
         if (!this.r) {
-            l(new mza[0]);
+            l(new nza[0]);
             chatActivityEnterView.q0.a(true, true, 0.0f);
             return;
         }
@@ -115,7 +115,7 @@ public final class qy1 extends aha {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((mza) obj).d();
+            ((nza) obj).d();
         }
         arrayList.clear();
         super.dismiss();

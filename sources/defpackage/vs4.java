@@ -1,43 +1,58 @@
 package defpackage;
-public abstract class vs4 implements dcc {
-    public final dcc a;
+public abstract class vs4 extends j2c {
+    public final j2c e;
 
-    public vs4(dcc dccVar) {
-        this.a = dccVar;
+    public vs4(j2c j2cVar) {
+        this.e = j2cVar;
     }
 
     @Override
-    public void a(long j, int i, int i2, int i3, ccc cccVar) {
-        this.a.a(j, i, i2, i3, cccVar);
+    public final int a(boolean z) {
+        return this.e.a(z);
     }
 
     @Override
-    public void b(s68 s68Var, int i, int i2) {
-        this.a.b(s68Var, i, i2);
+    public int b(Object obj) {
+        return this.e.b(obj);
     }
 
     @Override
-    public int c(u93 u93Var, int i, boolean z) {
-        return this.a.c(u93Var, i, z);
+    public final int c(boolean z) {
+        return this.e.c(z);
     }
 
     @Override
-    public final void d(long j) {
-        this.a.d(j);
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
     }
 
     @Override
-    public void e(int i, s68 s68Var) {
-        this.a.e(i, s68Var);
+    public g2c f(int i, g2c g2cVar, boolean z) {
+        return this.e.f(i, g2cVar, z);
     }
 
     @Override
-    public int f(u93 u93Var, int i, boolean z) {
-        return this.a.f(u93Var, i, z);
+    public final int h() {
+        return this.e.h();
     }
 
     @Override
-    public void g(hs4 hs4Var) {
-        this.a.g(hs4Var);
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override
+    public Object l(int i) {
+        return this.e.l(i);
+    }
+
+    @Override
+    public i2c m(int i, i2c i2cVar, long j) {
+        return this.e.m(i, i2cVar, j);
+    }
+
+    @Override
+    public final int o() {
+        return this.e.o();
     }
 }

@@ -21,7 +21,7 @@ public final class rb0 {
         if ((b & 2) == 0) {
             sb.append(" tokenCreationEpochInSecs");
         }
-        prb.b(zu2.m("Missing required properties:", sb));
+        trb.b(zu2.m("Missing required properties:", sb));
     }
 
     public rb0(String str, int i, String str2, String str3, long j, long j2, String str4) {
@@ -60,7 +60,7 @@ public final class rb0 {
                 } else if (!str2.equals(str)) {
                     return false;
                 }
-                if (ct8.c(this.b, rb0Var.b)) {
+                if (dt8.c(this.b, rb0Var.b)) {
                     String str3 = rb0Var.c;
                     String str4 = this.c;
                     if (str4 == null) {
@@ -113,7 +113,7 @@ public final class rb0 {
         } else {
             hashCode = str.hashCode();
         }
-        int F = (((hashCode ^ 1000003) * 1000003) ^ ct8.F(this.b)) * 1000003;
+        int F = (((hashCode ^ 1000003) * 1000003) ^ dt8.F(this.b)) * 1000003;
         String str2 = this.c;
         if (str2 == null) {
             hashCode2 = 0;

@@ -1,45 +1,16 @@
 package defpackage;
+public interface fcc {
+    void a(long j, int i, int i2, int i3, ecc eccVar);
 
-import java.util.Collections;
-import java.util.List;
-public final class fcc {
-    public static final String c;
-    public static final String d;
-    public final zbc a;
-    public final yu5 b;
+    void b(t68 t68Var, int i, int i2);
 
-    static {
-        String str = nmc.a;
-        c = "0";
-        d = "1";
-    }
+    int c(u93 u93Var, int i, boolean z);
 
-    public fcc(zbc zbcVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= zbcVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = zbcVar;
-        this.b = yu5.q(list);
-    }
+    void d(long j);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && fcc.class == obj.getClass()) {
-            fcc fccVar = (fcc) obj;
-            if (this.a.equals(fccVar.a) && this.b.equals(fccVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void e(int i, t68 t68Var);
 
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
+    int f(u93 u93Var, int i, boolean z);
 
-    public fcc(zbc zbcVar, int i) {
-        this(zbcVar, yu5.u(Integer.valueOf(i)));
-    }
+    void g(is4 is4Var);
 }

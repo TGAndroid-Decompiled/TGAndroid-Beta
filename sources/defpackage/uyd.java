@@ -1,48 +1,17 @@
 package defpackage;
-public final class uyd implements c0e {
-    public final byte a;
+public final class uyd implements gz7 {
+    public static final uyd a = new Object();
 
-    public uyd(int i) {
-        this.a = i;
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final Class annotationType() {
-        return c0e.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof c0e) {
-                c0e c0eVar = (c0e) obj;
-                if (this.a == c0eVar.zza() && wzd.a.equals(c0eVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (wzd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + wzd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final wzd zzb() {
-        return wzd.a;
+        throw new ClassCastException();
     }
 }

@@ -1,22 +1,24 @@
 package defpackage;
-
-import org.telegram.ui.Wallet.c;
-public final class gy4 implements qmc {
+public final class gy4 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final jy4 b;
 
-    public gy4(c cVar, p pVar) {
-        this.a = (byte) 5;
-        this.b = pVar;
+    public gy4(jy4 jy4Var, byte b) {
+        this.a = b;
+        this.b = jy4Var;
     }
 
     @Override
-    public final void a(java.lang.Object r24, java.lang.Object r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy4.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public gy4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void run() {
+        byte b = this.a;
+        jy4 jy4Var = this.b;
+        switch (b) {
+            case 0:
+                jy4Var.dismiss();
+                return;
+            default:
+                jy4Var.z0();
+                return;
+        }
     }
 }

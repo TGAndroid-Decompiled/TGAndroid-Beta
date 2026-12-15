@@ -1,7 +1,6 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.a;
-public abstract class fla {
-    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
+import org.json.JSONObject;
+public interface fla {
+    oka h0(aff affVar, JSONObject jSONObject);
 }

@@ -1,59 +1,45 @@
 package defpackage;
+public final class cz3 extends u8f {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-public final class cz3 extends pb6 {
-    public final byte q;
-    public final Object r;
-
-    public cz3(byte b, Context context, Object obj) {
-        super(context, 2);
-        this.q = b;
-        this.r = obj;
+    public cz3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void e() {
-        byte b = this.q;
-        Object obj = this.r;
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((fz3) obj).k3 = true;
+                ((gz3) obj).k3 = false;
                 return;
             case 1:
-                ((o54) obj).g0 = true;
+                ((nt7) obj).f2();
                 return;
             case 2:
-            case 3:
-            default:
+                ((u89) obj).w = false;
                 return;
-            case 4:
-                ((maa) obj).y1 = true;
+            default:
+                ((naa) obj).y1 = false;
                 return;
         }
     }
 
     @Override
-    public final void i() {
-        byte b = this.q;
-        Object obj = this.r;
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((fz3) obj).k3 = false;
-                return;
-            case 1:
-                ((o54) obj).g0 = false;
-                return;
-            case 2:
-                ((p34) obj).Q.g0 = false;
+                ((gz3) obj).k3 = true;
                 return;
             case 3:
-                ((z8a) obj).R.y1 = false;
-                return;
-            case 4:
-                ((maa) obj).y1 = false;
+                ((naa) obj).y1 = true;
                 return;
             default:
-                ((z8a) obj).R.y1 = false;
                 return;
         }
     }

@@ -1,3 +1,3 @@
 package defpackage;
-public enum ydd extends aed {
+public enum ydd extends ced {
 }

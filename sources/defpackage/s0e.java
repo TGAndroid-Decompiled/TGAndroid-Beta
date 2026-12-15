@@ -1,27 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class s0e implements Executor {
-    public static final s0e a;
-    public static final s0e[] b;
+public final class s0e implements gz7 {
+    public static final s0e a = new Object();
 
     static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new s0e[]{r0};
-    }
-
-    public static s0e[] values() {
-        return (s0e[]) b.clone();
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

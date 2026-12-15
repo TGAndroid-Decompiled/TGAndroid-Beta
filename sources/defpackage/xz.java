@@ -14,8 +14,8 @@ public final class xz implements Runnable {
     @Override
     public final void run() {
         yd2 yd2Var;
-        ab7 messageObject;
-        db9[] db9VarArr;
+        bb7 messageObject;
+        eb9[] eb9VarArr;
         byte b = this.a;
         gw1 gw1Var = this.b;
         switch (b) {
@@ -69,13 +69,13 @@ public final class xz implements Runnable {
                 return;
             case 11:
                 on1 on1Var = new on1(gw1Var, (byte) 9);
-                if (nbd.A()) {
+                if (pbd.A()) {
                     on1Var.run();
                     return;
                 }
-                aua auaVar = new aua(on1Var, (byte) 19);
-                nbd.h.add(auaVar);
-                bm.g3(auaVar, 150L);
+                bua buaVar = new bua(on1Var, (byte) 19);
+                pbd.h.add(buaVar);
+                bm.g3(buaVar, 150L);
                 return;
             case 12:
                 gw1Var.V4();
@@ -122,20 +122,20 @@ public final class xz implements Runnable {
                 return;
             case 21:
                 if (!gw1Var.A3 && gw1Var.A0 != null && gw1Var.getParentActivity() != null && gw1Var.fragmentView != null) {
-                    hxc hxcVar = gw1Var.K2;
-                    if (hxcVar != null) {
-                        if (hxcVar.W) {
+                    kxc kxcVar = gw1Var.K2;
+                    if (kxcVar != null) {
+                        if (kxcVar.W) {
                             return;
                         }
                     } else {
                         uu1 uu1Var = gw1Var.m1;
                         int indexOfChild = uu1Var.indexOfChild(gw1Var.U);
                         if (indexOfChild != -1) {
-                            hxc hxcVar2 = new hxc(gw1Var.getParentActivity());
-                            gw1Var.K2 = hxcVar2;
-                            hxcVar2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+                            kxc kxcVar2 = new kxc(gw1Var.getParentActivity());
+                            gw1Var.K2 = kxcVar2;
+                            kxcVar2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
                             gw1Var.K2.l(gw1Var.L);
-                            uu1Var.addView(gw1Var.K2, indexOfChild + 1, h3f.e(-1, 150, 55));
+                            uu1Var.addView(gw1Var.K2, indexOfChild + 1, j3f.e(-1, 150, 55));
                         } else {
                             return;
                         }
@@ -144,20 +144,20 @@ public final class xz implements Runnable {
                     for (int i2 = 0; i2 < childCount; i2++) {
                         View childAt = gw1Var.A0.getChildAt(i2);
                         if ((childAt instanceof yd2) && (messageObject = (yd2Var = (yd2) childAt).getMessageObject()) != null && messageObject.Q3() && messageObject.r4()) {
-                            hxc hxcVar3 = gw1Var.K2;
-                            int[] iArr = (int[]) hxcVar3.n1;
-                            if (hxcVar3.getParent() instanceof View) {
+                            kxc kxcVar3 = gw1Var.K2;
+                            int[] iArr = (int[]) kxcVar3.n1;
+                            if (kxcVar3.getParent() instanceof View) {
                                 yd2Var.getLocationInWindow(iArr);
                                 int i3 = iArr[0];
                                 int i4 = iArr[1];
-                                ((View) hxcVar3.getParent()).getLocationInWindow(iArr);
+                                ((View) kxcVar3.getParent()).getLocationInWindow(iArr);
                                 float f = i4 - iArr[1];
                                 if (f > bm.M(80.0f)) {
-                                    for (db9 db9Var : (db9[]) hxcVar3.m1) {
-                                        db9Var.J(0, false, false);
-                                        db9Var.start();
+                                    for (eb9 eb9Var : (eb9[]) kxcVar3.m1) {
+                                        eb9Var.J(0, false, false);
+                                        eb9Var.start();
                                     }
-                                    hxcVar3.x(bm.M(5.0f) + yd2Var.getChecksX() + (i3 - iArr[0]), f + yd2Var.getChecksY() + bm.M(6.0f), true);
+                                    kxcVar3.x(bm.M(5.0f) + yd2Var.getChecksX() + (i3 - iArr[0]), f + yd2Var.getChecksY() + bm.M(6.0f), true);
                                     gw1Var.getMessagesController().w4(0L, "NEWCOMER_TICKS");
                                     return;
                                 }
@@ -181,22 +181,22 @@ public final class xz implements Runnable {
                 return;
             case 24:
                 nf2 nf2Var = ((nf2[]) gw1Var.c0.b)[0];
-                vva vvaVar = nf2Var.d;
-                vva vvaVar2 = nf2Var.e;
+                wva wvaVar = nf2Var.d;
+                wva wvaVar2 = nf2Var.e;
                 gw1Var.U1 = !gw1Var.U1;
-                vvaVar.setPivotX(0.0f);
-                vvaVar2.setPivotX(0.0f);
+                wvaVar.setPivotX(0.0f);
+                wvaVar2.setPivotX(0.0f);
                 if (gw1Var.U1) {
-                    vvaVar.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                    vvaVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                    wvaVar.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
+                    wvaVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
                 } else {
-                    vvaVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                    vvaVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
+                    wvaVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                    wvaVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
                 }
                 bm.g3(gw1Var.V1, 6000L);
                 return;
             case 25:
-                m41.b0(gw1Var).I(2131623982, hi6.M0(2131753277, null), hi6.M0(2131753278, null)).j();
+                m41.b0(gw1Var).I(2131623982, ii6.M0(2131753277, null), ii6.M0(2131753278, null)).j();
                 return;
             case 26:
                 gw1Var.l5(false);
@@ -211,11 +211,11 @@ public final class xz implements Runnable {
                 if (gw1Var.getUserConfig().p()) {
                     gw1Var.Nc = null;
                     gw1Var.Ad(true);
-                    m41.b0(gw1Var).c(hi6.M0(2131754481, null)).j();
+                    m41.b0(gw1Var).c(ii6.M0(2131754481, null)).j();
                     gw1Var.getMessagesController().n0(true);
                     return;
                 }
-                gw1Var.showDialog(new rt8((e) gw1Var, 3, true));
+                gw1Var.showDialog(new st8((e) gw1Var, 3, true));
                 return;
         }
     }

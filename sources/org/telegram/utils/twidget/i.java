@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class i implements cbd, pbd {
+public final class i implements ebd, rbd {
     public final byte a;
     public final int b;
     public final int c;

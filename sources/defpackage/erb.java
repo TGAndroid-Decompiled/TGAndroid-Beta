@@ -1,7 +1,9 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-public abstract class erb extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+import android.content.Context;
+import android.media.MediaRouter2;
+public abstract class erb {
+    public static MediaRouter2 a(Context context) {
+        return MediaRouter2.getInstance(context);
+    }
 }

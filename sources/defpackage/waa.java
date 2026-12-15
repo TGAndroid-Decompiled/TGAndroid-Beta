@@ -1,15 +1,13 @@
 package defpackage;
+public final class waa extends ve3 {
+    public final bba F;
 
-import android.view.View;
-public final class waa implements View.OnLayoutChangeListener {
-    public final aba a;
-
-    public waa(aba abaVar) {
-        this.a = abaVar;
+    public waa(bba bbaVar) {
+        this.F = bbaVar;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.V0();
+    public final void P(fh9 fh9Var) {
+        this.F.V0();
     }
 }

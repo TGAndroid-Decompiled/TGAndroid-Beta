@@ -1,24 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.ViewSwitcher;
-public final class wl6 extends ViewSwitcher {
-    public final byte a;
+import org.telegram.ui.PasscodeActivity;
+public final class wl6 extends lm2 {
+    public final byte h;
+    public final Object n;
 
-    public wl6(Context context, byte b) {
+    public wl6(byte b, Context context, Object obj) {
         super(context);
-        this.a = b;
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    public final void a() {
+        byte b = this.h;
+        Object obj = this.n;
+        switch (b) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), Integer.MIN_VALUE));
+                ((yl6) obj).h(null);
                 return;
+            case 1:
+                ((rm6) obj).h(null);
+                return;
+            case 2:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (!passcodeActivity.F) {
+                    postDelayed(new j38(this, (byte) 3), 260L);
+                    return;
+                } else {
+                    passcodeActivity.v0();
+                    return;
+                }
             default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), Integer.MIN_VALUE));
+                ((vhc) obj).D0();
                 return;
         }
     }

@@ -1,50 +1,10 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class svc implements RequestDelegate {
-    public final byte a;
-    public final VoIPService b;
-
-    public svc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
-    }
-
+import android.media.MediaPlayer;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+public final class svc implements MediaPlayer.OnPreparedListener {
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
-                return;
-            case 1:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
-                return;
-            case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
-                return;
-            case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
-                return;
-            case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
-                return;
-            case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
-                return;
-            case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
-                return;
-            case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
-                return;
-            default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
-                return;
-        }
+    public final void onPrepared(MediaPlayer mediaPlayer) {
+        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
     }
 }

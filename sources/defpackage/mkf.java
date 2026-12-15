@@ -1,26 +1,48 @@
 package defpackage;
+public final class mkf extends nuf {
+    private static final mkf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class mkf extends c4 implements dn9 {
-    public static final Parcelable.Creator<mkf> CREATOR = new sff((byte) 12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
+    static {
+        ?? nufVar = new nuf();
+        zzb = nufVar;
+        nuf.e(mkf.class, nufVar);
+    }
 
-    @Override
-    public final Status a() {
-        return this.a;
+    public static kkf l() {
+        return (kkf) zzb.j();
+    }
+
+    public static void m(mkf mkfVar, int i) {
+        mkfVar.zzd |= 2;
+        mkfVar.zzf = i;
+    }
+
+    public static void n(mkf mkfVar, int i) {
+        mkfVar.zze = i - 1;
+        mkfVar.zzd |= 1;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.k(parcel, 1, this.a, i);
-        m9f.p(parcel, 2, this.b);
-        m9f.m(parcel, 3, this.c);
-        m9f.s(parcel, r);
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new muf(zzb);
+                }
+                return new nuf();
+            }
+            return new kwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", glf.y, "zzf"});
+        }
+        return (byte) 1;
     }
 }

@@ -1,24 +1,15 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class use extends c4 {
-    public static final Parcelable.Creator<use> CREATOR = new hee((byte) 27);
-    public final int a;
-    public final int b;
-
-    public use(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+public final class use implements gz7 {
+    public static final use a = new Object();
+    public static final se4 b = new se4("maxLabels", o40.o(l4c.q(e0e.class, new wyd(1))));
+    public static final se4 c = new se4("confidenceThreshold", o40.o(l4c.q(e0e.class, new wyd(2))));
+    public static final se4 d = new se4("customLocalModelOptions", o40.o(l4c.q(e0e.class, new wyd(3))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        m9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, null);
+        hz7Var.a(c, ((cdf) obj).a);
+        hz7Var.a(d, null);
     }
 }

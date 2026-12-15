@@ -60,22 +60,22 @@ public final class kw0 implements fw2 {
                 Path path = (Path) obj3;
                 float[] fArr = (float[]) obj2;
                 Canvas canvas = (Canvas) obj;
-                ju8 ju8Var = ((mu8) obj4).e;
-                View pressedChildView = ju8Var.getPressedChildView();
+                ku8 ku8Var = ((nu8) obj4).e;
+                View pressedChildView = ku8Var.getPressedChildView();
                 if (pressedChildView == null) {
                     b = -1;
                 } else {
-                    b = ju8Var.V(pressedChildView).b();
+                    b = ku8Var.V(pressedChildView).b();
                 }
                 path.rewind();
-                Rect selectorRect = ju8Var.getSelectorRect();
+                Rect selectorRect = ku8Var.getSelectorRect();
                 RectF rectF = bm.P;
                 rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
                 Arrays.fill(fArr, 0.0f);
                 if (b == 0) {
                     Arrays.fill(fArr, 0, 4, bm.M(12.0f));
                 }
-                if (b == ju8Var.getAdapter().b() - 1) {
+                if (b == ku8Var.getAdapter().b() - 1) {
                     Arrays.fill(fArr, 4, 8, bm.M(12.0f));
                 }
                 path.addRoundRect(rectF, fArr, Path.Direction.CW);

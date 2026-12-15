@@ -40,7 +40,7 @@ public final class n90 {
         if ((this.j & 32) == 0) {
             sb.append(" timestamp");
         }
-        prb.b(zu2.m("Missing required properties:", sb));
+        trb.b(zu2.m("Missing required properties:", sb));
         return null;
     }
 }

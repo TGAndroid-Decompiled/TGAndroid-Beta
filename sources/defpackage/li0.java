@@ -1,12 +1,12 @@
 package defpackage;
-public final class li0 implements le6 {
-    public final le6 a;
+public final class li0 implements me6 {
+    public final me6 a;
     public byte b = 0;
     public int c = -1;
     public int d = -1;
 
-    public li0(le6 le6Var) {
-        this.a = le6Var;
+    public li0(me6 me6Var) {
+        this.a = me6Var;
     }
 
     public final void a() {
@@ -14,17 +14,17 @@ public final class li0 implements le6 {
         if (b == 0) {
             return;
         }
-        le6 le6Var = this.a;
+        me6 me6Var = this.a;
         if (b != 1) {
             if (b != 2) {
                 if (b == 3) {
-                    le6Var.e2(this.c, this.d);
+                    me6Var.e2(this.c, this.d);
                 }
             } else {
-                le6Var.l1(this.c, this.d);
+                me6Var.l1(this.c, this.d);
             }
         } else {
-            le6Var.q0(this.c, this.d);
+            me6Var.q0(this.c, this.d);
         }
         this.b = (byte) 0;
     }

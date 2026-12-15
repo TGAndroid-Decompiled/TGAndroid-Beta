@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class zcf {
-    public static long a(s68 s68Var, int i, int i2) {
-        s68Var.N(i);
-        if (s68Var.a() >= 5) {
-            int m = s68Var.m();
-            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && s68Var.A() >= 7 && s68Var.a() >= 7 && (s68Var.A() & 16) == 16) {
-                byte[] bArr = new byte[6];
-                s68Var.k(0, 6, bArr);
-                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
-            }
-            return -9223372036854775807L;
+public final class zcf implements gz7 {
+    public static final zcf a = new Object();
+
+    static {
+        l4c.y(l4c.p(zxd.class, new uvd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return -9223372036854775807L;
+        throw new ClassCastException();
     }
 }

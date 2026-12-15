@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
-public final class la2 implements qmc {
+public final class la2 implements smc {
     public final byte a;
     public final Object b;
 
@@ -33,43 +33,43 @@ public final class la2 implements qmc {
 
     private final void b(Object obj, Object obj2) {
         int i;
-        li7 li7Var;
+        mi7 mi7Var;
         int i2;
-        final e6a e6aVar = (e6a) this.b;
+        final f6a f6aVar = (f6a) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        rjc rjcVar = (rjc) obj2;
-        ArrayList arrayList2 = e6aVar.S;
-        ArrayList arrayList3 = e6aVar.Y;
-        int i3 = e6aVar.Q;
+        tjc tjcVar = (tjc) obj2;
+        ArrayList arrayList2 = f6aVar.S;
+        ArrayList arrayList3 = f6aVar.Y;
+        int i3 = f6aVar.Q;
         int i4 = 0;
-        if (TextUtils.isEmpty(e6aVar.e0)) {
+        if (TextUtils.isEmpty(f6aVar.e0)) {
             if (arrayList3 != null && !arrayList3.isEmpty()) {
                 if (arrayList3.size() > 5) {
-                    String M0 = hi6.M0(2131745379, null);
-                    if (e6aVar.X) {
+                    String M0 = ii6.M0(2131745379, null);
+                    if (f6aVar.X) {
                         i2 = 2131744974;
                     } else {
                         i2 = 2131744973;
                     }
-                    arrayList.add(gic.t(M0, hi6.M0(i2, null), new View.OnClickListener() {
+                    arrayList.add(iic.t(M0, ii6.M0(i2, null), new View.OnClickListener() {
                         @Override
                         public final void onClick(View view) {
                             byte b = r2;
-                            e6a e6aVar2 = e6aVar;
+                            f6a f6aVar2 = f6aVar;
                             switch (b) {
                                 case 0:
-                                    e6aVar2.X = !e6aVar2.X;
-                                    e6aVar2.O(true);
-                                    if (e6aVar2.X) {
-                                        bm.w1(e6aVar2.g0.getParentActivity().getCurrentFocus());
+                                    f6aVar2.X = !f6aVar2.X;
+                                    f6aVar2.O(true);
+                                    if (f6aVar2.X) {
+                                        bm.w1(f6aVar2.g0.getParentActivity().getCurrentFocus());
                                         return;
                                     }
                                     return;
                                 default:
-                                    e6aVar2.W = !e6aVar2.W;
-                                    e6aVar2.O(true);
-                                    if (e6aVar2.W) {
-                                        bm.w1(e6aVar2.g0.getParentActivity().getCurrentFocus());
+                                    f6aVar2.W = !f6aVar2.W;
+                                    f6aVar2.O(true);
+                                    if (f6aVar2.W) {
+                                        bm.w1(f6aVar2.g0.getParentActivity().getCurrentFocus());
                                         return;
                                     }
                                     return;
@@ -77,27 +77,27 @@ public final class la2 implements qmc {
                         }
                     }));
                 } else {
-                    arrayList.add(gic.s(hi6.M0(2131745379, null)));
+                    arrayList.add(iic.s(ii6.M0(2131745379, null)));
                 }
                 int size = arrayList3.size();
-                if (!e6aVar.X) {
+                if (!f6aVar.X) {
                     size = Math.min(5, size);
                 }
                 for (int i5 = 0; i5 < size; i5++) {
-                    gic x = gic.x((TLObject) arrayList3.get(i5));
+                    iic x = iic.x((TLObject) arrayList3.get(i5));
                     x.J = true;
                     arrayList.add(x);
                 }
             }
-            HashMap hashMap = lj7.s1(i3).S4;
+            HashMap hashMap = mj7.s1(i3).S4;
             if (hashMap == null) {
-                li7Var = null;
+                mi7Var = null;
             } else {
-                li7Var = (li7) hashMap.get(0L);
+                mi7Var = (mi7) hashMap.get(0L);
             }
-            if (li7Var != null) {
+            if (mi7Var != null) {
                 ArrayList arrayList4 = new ArrayList();
-                ArrayList arrayList5 = li7Var.b;
+                ArrayList arrayList5 = mi7Var.b;
                 int size2 = arrayList5.size();
                 int i6 = 0;
                 while (i6 < size2) {
@@ -106,94 +106,94 @@ public final class la2 implements qmc {
                     TLObject tLObject = (TLObject) obj3;
                     if (tLObject instanceof TLRPC.Chat) {
                         TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                        TLRPC.Chat M02 = lj7.s1(i3).M0(Long.valueOf(chat.id));
+                        TLRPC.Chat M02 = mj7.s1(i3).M0(Long.valueOf(chat.id));
                         if (bf2.r0(chat) && (M02 == null || bf2.r0(M02))) {
                             arrayList4.add(chat);
                         }
                     }
                 }
                 if (!arrayList4.isEmpty()) {
-                    arrayList.add(gic.s(hi6.M0(2131745351, null)));
+                    arrayList.add(iic.s(ii6.M0(2131745351, null)));
                 }
                 int size3 = arrayList4.size();
                 while (i4 < size3) {
                     Object obj4 = arrayList4.get(i4);
                     i4++;
-                    arrayList.add(gic.x((TLRPC.Chat) obj4));
+                    arrayList.add(iic.x((TLRPC.Chat) obj4));
                 }
                 return;
             }
-            arrayList.add(gic.p(30));
-            arrayList.add(gic.p(29));
-            arrayList.add(gic.p(29));
-            arrayList.add(gic.p(29));
-            arrayList.add(gic.p(29));
+            arrayList.add(iic.p(30));
+            arrayList.add(iic.p(29));
+            arrayList.add(iic.p(29));
+            arrayList.add(iic.p(29));
+            arrayList.add(iic.p(29));
             return;
         }
         ArrayList arrayList6 = new ArrayList();
-        ArrayList arrayList7 = e6aVar.T;
+        ArrayList arrayList7 = f6aVar.T;
         int size4 = arrayList7.size();
         int i7 = 0;
         while (i7 < size4) {
             Object obj5 = arrayList7.get(i7);
             i7++;
             TLRPC.Chat chat2 = (TLRPC.Chat) obj5;
-            TLRPC.Chat M03 = lj7.s1(i3).M0(Long.valueOf(chat2.id));
+            TLRPC.Chat M03 = mj7.s1(i3).M0(Long.valueOf(chat2.id));
             if (bf2.r0(chat2) && (M03 == null || bf2.r0(M03))) {
                 arrayList6.add(chat2);
             }
         }
-        ArrayList arrayList8 = e6aVar.U;
+        ArrayList arrayList8 = f6aVar.U;
         int size5 = arrayList8.size();
         int i8 = 0;
         while (i8 < size5) {
             Object obj6 = arrayList8.get(i8);
             i8++;
             TLRPC.Chat chat3 = (TLRPC.Chat) obj6;
-            TLRPC.Chat M04 = lj7.s1(i3).M0(Long.valueOf(chat3.id));
+            TLRPC.Chat M04 = mj7.s1(i3).M0(Long.valueOf(chat3.id));
             if (bf2.r0(chat3) && (M04 == null || bf2.r0(M04))) {
                 arrayList6.add(chat3);
             }
         }
-        ArrayList arrayList9 = e6aVar.V;
+        ArrayList arrayList9 = f6aVar.V;
         int size6 = arrayList9.size();
         int i9 = 0;
         while (i9 < size6) {
             Object obj7 = arrayList9.get(i9);
             i9++;
             TLRPC.Chat chat4 = (TLRPC.Chat) obj7;
-            TLRPC.Chat M05 = lj7.s1(i3).M0(Long.valueOf(chat4.id));
+            TLRPC.Chat M05 = mj7.s1(i3).M0(Long.valueOf(chat4.id));
             if (bf2.r0(chat4) && (M05 == null || bf2.r0(M05))) {
                 arrayList6.add(chat4);
             }
         }
         if (!arrayList6.isEmpty()) {
             if (arrayList6.size() > 5 && !arrayList2.isEmpty()) {
-                String M06 = hi6.M0(2131745454, null);
-                if (e6aVar.W) {
+                String M06 = ii6.M0(2131745454, null);
+                if (f6aVar.W) {
                     i = 2131744974;
                 } else {
                     i = 2131744973;
                 }
-                arrayList.add(gic.t(M06, hi6.M0(i, null), new View.OnClickListener() {
+                arrayList.add(iic.t(M06, ii6.M0(i, null), new View.OnClickListener() {
                     @Override
                     public final void onClick(View view) {
                         byte b = r2;
-                        e6a e6aVar2 = e6aVar;
+                        f6a f6aVar2 = f6aVar;
                         switch (b) {
                             case 0:
-                                e6aVar2.X = !e6aVar2.X;
-                                e6aVar2.O(true);
-                                if (e6aVar2.X) {
-                                    bm.w1(e6aVar2.g0.getParentActivity().getCurrentFocus());
+                                f6aVar2.X = !f6aVar2.X;
+                                f6aVar2.O(true);
+                                if (f6aVar2.X) {
+                                    bm.w1(f6aVar2.g0.getParentActivity().getCurrentFocus());
                                     return;
                                 }
                                 return;
                             default:
-                                e6aVar2.W = !e6aVar2.W;
-                                e6aVar2.O(true);
-                                if (e6aVar2.W) {
-                                    bm.w1(e6aVar2.g0.getParentActivity().getCurrentFocus());
+                                f6aVar2.W = !f6aVar2.W;
+                                f6aVar2.O(true);
+                                if (f6aVar2.W) {
+                                    bm.w1(f6aVar2.g0.getParentActivity().getCurrentFocus());
                                     return;
                                 }
                                 return;
@@ -201,28 +201,28 @@ public final class la2 implements qmc {
                     }
                 }));
             } else {
-                arrayList.add(gic.s(hi6.M0(2131745454, null)));
+                arrayList.add(iic.s(ii6.M0(2131745454, null)));
             }
             int size7 = arrayList6.size();
-            if (!e6aVar.W && !arrayList2.isEmpty()) {
+            if (!f6aVar.W && !arrayList2.isEmpty()) {
                 size7 = Math.min(5, size7);
             }
             for (int i10 = 0; i10 < size7; i10++) {
-                arrayList.add(gic.x((TLObject) arrayList6.get(i10)));
+                arrayList.add(iic.x((TLObject) arrayList6.get(i10)));
             }
         }
         if (!arrayList2.isEmpty()) {
-            arrayList.add(gic.s(hi6.M0(2131745396, null)));
+            arrayList.add(iic.s(ii6.M0(2131745396, null)));
             int size8 = arrayList2.size();
             while (i4 < size8) {
                 Object obj8 = arrayList2.get(i4);
                 i4++;
-                gic gicVar = new gic(33);
-                gicVar.H = (ab7) obj8;
-                arrayList.add(gicVar);
+                iic iicVar = new iic(33);
+                iicVar.H = (bb7) obj8;
+                arrayList.add(iicVar);
             }
-            if (e6aVar.b0) {
-                arrayList.add(gic.p(1));
+            if (f6aVar.b0) {
+                arrayList.add(iic.p(1));
             }
         }
     }
@@ -230,13 +230,13 @@ public final class la2 implements qmc {
     private final void c(Object obj, Object obj2) {
         int i;
         TLRPC.TL_sponsoredPeer tL_sponsoredPeer = (TLRPC.TL_sponsoredPeer) obj2;
-        c6a c6aVar = (c6a) ((lo3) this.b);
-        om3 om3Var = c6aVar.J0;
+        d6a d6aVar = (d6a) ((lo3) this.b);
+        om3 om3Var = d6aVar.J0;
         bm.w1(om3Var.getParentActivity().getCurrentFocus());
-        s06 L = s06.L(om3Var, (g49) obj);
+        t06 L = t06.L(om3Var, (h49) obj);
         if (!TextUtils.isEmpty(tL_sponsoredPeer.sponsor_info) || !TextUtils.isEmpty(tL_sponsoredPeer.additional_info)) {
-            s06 M = L.M();
-            M.b(2131231246, hi6.M0(2131753742, null), new uo1(L, (byte) 7), false);
+            t06 M = L.M();
+            M.b(2131231246, ii6.M0(2131753742, null), new uo1(L, (byte) 7), false);
             M.k();
             if (!TextUtils.isEmpty(tL_sponsoredPeer.sponsor_info)) {
                 M.p(13, -1, tL_sponsoredPeer.sponsor_info);
@@ -247,13 +247,13 @@ public final class la2 implements qmc {
                 }
                 M.p(13, -1, tL_sponsoredPeer.additional_info);
             }
-            L.b(2131232098, hi6.M0(2131744808, null), new j20(L, M, (byte) 11), false);
+            L.b(2131232098, ii6.M0(2131744808, null), new j20(L, M, (byte) 11), false);
         }
-        L.b(2131232195, hi6.M0(2131754939, null), new fy8(c6aVar, om3Var, c6aVar.K0, L, (byte) 15), false);
-        L.b(2131232078, hi6.M0(2131745874, null), new fy8(c6aVar, om3Var, tL_sponsoredPeer, L, (byte) 16), false);
+        L.b(2131232195, ii6.M0(2131754939, null), new gy8(d6aVar, om3Var, d6aVar.K0, L, (byte) 15), false);
+        L.b(2131232078, ii6.M0(2131745874, null), new gy8(d6aVar, om3Var, tL_sponsoredPeer, L, (byte) 16), false);
         L.k();
-        L.b(2131232097, hi6.M0(2131745962, null), new eq9((Object) c6aVar, (Object) om3Var, L, (byte) 14), false);
-        if (hi6.a0) {
+        L.b(2131232097, ii6.M0(2131745962, null), new fq9((Object) d6aVar, (Object) om3Var, L, (byte) 14), false);
+        if (ii6.a0) {
             i = 3;
         } else {
             i = 5;
@@ -265,22 +265,22 @@ public final class la2 implements qmc {
     }
 
     private final void d(Object obj, Object obj2) {
-        pz3 pz3Var = (pz3) this.b;
+        qz3 qz3Var = (qz3) this.b;
         String str = (String) obj;
-        a04 a04Var = pz3Var.s;
-        a04Var.h1 = str;
-        a04Var.i1 = ((Integer) obj2).intValue();
-        pz3Var.c.D(str);
+        b04 b04Var = qz3Var.s;
+        b04Var.h1 = str;
+        b04Var.i1 = ((Integer) obj2).intValue();
+        qz3Var.c.D(str);
     }
 
     private final void e(Object obj, Object obj2) {
         String str;
-        o54 o54Var = (o54) this.b;
+        p54 p54Var = (p54) this.b;
         Integer num = (Integer) obj;
         Integer num2 = (Integer) obj2;
-        x44 x44Var = o54Var.S1;
-        if (x44Var != null && (x44Var.getDrawable() instanceof xt2)) {
-            xt2 xt2Var = (xt2) o54Var.S1.getDrawable();
+        y44 y44Var = p54Var.S1;
+        if (y44Var != null && (y44Var.getDrawable() instanceof xt2)) {
+            xt2 xt2Var = (xt2) p54Var.S1.getDrawable();
             int intValue = num.intValue();
             int intValue2 = num2.intValue();
             yt2 yt2Var = xt2Var.c;
@@ -316,9 +316,9 @@ public final class la2 implements qmc {
                 }
             }
             xt2Var.invalidateSelf();
-            String str2 = (String) o54Var.S1.getTag();
+            String str2 = (String) p54Var.S1.getTag();
             if (num.intValue() == -1 && num2.intValue() == -1) {
-                qy3.j.remove(str2);
+                ry3.j.remove(str2);
             } else {
                 StringBuilder sb = new StringBuilder();
                 String str3 = "";
@@ -333,31 +333,31 @@ public final class la2 implements qmc {
                     str3 = (String) zt2.a.get(num2.intValue());
                 }
                 sb.append(str3);
-                qy3.j.put(str2, sb.toString());
+                ry3.j.put(str2, sb.toString());
             }
-            qy3.r();
+            ry3.r();
         }
     }
 
     private final void f(Object obj, Object obj2) {
-        o44 o44Var = (o44) this.b;
+        p44 p44Var = (p44) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        rjc rjcVar = (rjc) obj2;
-        ArrayList arrayList2 = o44Var.s;
+        tjc tjcVar = (tjc) obj2;
+        ArrayList arrayList2 = p44Var.s;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {
             Object obj3 = arrayList2.get(i);
             i++;
-            h44 h44Var = (h44) obj3;
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = h44Var.b;
+            i44 i44Var = (i44) obj3;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = i44Var.b;
             boolean z = true;
             if (tL_messages_stickerSet != null) {
-                if (tL_messages_stickerSet.set.id != o44Var.d) {
+                if (tL_messages_stickerSet.set.id != p44Var.d) {
                     z = false;
                 }
-                int i2 = q44.b;
-                gic M = gic.M(q44.class);
+                int i2 = r44.b;
+                iic M = iic.M(r44.class);
                 long j = tL_messages_stickerSet.set.id;
                 M.d = (int) ((j >>> 32) ^ j);
                 M.C = j;
@@ -365,12 +365,12 @@ public final class la2 implements qmc {
                 M.e = z;
                 arrayList.add(M);
             } else {
-                TLRPC.StickerSetCovered stickerSetCovered = h44Var.a;
+                TLRPC.StickerSetCovered stickerSetCovered = i44Var.a;
                 if (stickerSetCovered != null) {
-                    if (stickerSetCovered.set.id != o44Var.d) {
+                    if (stickerSetCovered.set.id != p44Var.d) {
                         z = false;
                     }
-                    arrayList.add(q44.i(stickerSetCovered, h44Var, z));
+                    arrayList.add(r44.i(stickerSetCovered, i44Var, z));
                 }
             }
         }
@@ -378,11 +378,11 @@ public final class la2 implements qmc {
 
     private final void g(Object obj, Object obj2) {
         boolean z;
-        j54 j54Var = (j54) this.b;
+        k54 k54Var = (k54) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        rjc rjcVar = (rjc) obj2;
+        tjc tjcVar = (tjc) obj2;
         LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
-        ArrayList arrayList2 = j54Var.F;
+        ArrayList arrayList2 = k54Var.F;
         int size = arrayList2.size();
         int i = 0;
         while (true) {
@@ -395,11 +395,11 @@ public final class la2 implements qmc {
             TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj3;
             if (longSparseIntArray.indexOfKey(tL_messages_stickerSet.set.id) < 0) {
                 longSparseIntArray.append(tL_messages_stickerSet.set.id, 1);
-                if (tL_messages_stickerSet.set.id != j54Var.d) {
+                if (tL_messages_stickerSet.set.id != k54Var.d) {
                     z2 = false;
                 }
-                int i2 = q44.b;
-                gic M = gic.M(q44.class);
+                int i2 = r44.b;
+                iic M = iic.M(r44.class);
                 long j = tL_messages_stickerSet.set.id;
                 M.d = (int) ((j >>> 32) ^ j);
                 M.C = j;
@@ -408,50 +408,50 @@ public final class la2 implements qmc {
                 arrayList.add(M);
             }
         }
-        ArrayList arrayList3 = j54Var.K;
+        ArrayList arrayList3 = k54Var.K;
         int size2 = arrayList3.size();
         int i3 = 0;
         while (i3 < size2) {
             Object obj4 = arrayList3.get(i3);
             i3++;
-            h44 h44Var = (h44) obj4;
-            TLRPC.StickerSet stickerSet = h44Var.c;
+            i44 i44Var = (i44) obj4;
+            TLRPC.StickerSet stickerSet = i44Var.c;
             if (longSparseIntArray.indexOfKey(stickerSet.id) < 0) {
                 longSparseIntArray.append(stickerSet.id, 1);
-                TLRPC.StickerSetCovered stickerSetCovered = h44Var.a;
-                if (stickerSet.id == j54Var.d) {
+                TLRPC.StickerSetCovered stickerSetCovered = i44Var.a;
+                if (stickerSet.id == k54Var.d) {
                     z = true;
                 } else {
                     z = false;
                 }
-                arrayList.add(q44.i(stickerSetCovered, h44Var, z));
+                arrayList.add(r44.i(stickerSetCovered, i44Var, z));
             }
         }
     }
 
     private final void h(Object obj, Object obj2) {
-        h64 h64Var = (h64) this.b;
+        i64 i64Var = (i64) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        rjc rjcVar = (rjc) obj2;
-        String M0 = hi6.M0(2131743547, null);
+        tjc tjcVar = (tjc) obj2;
+        String M0 = ii6.M0(2131743547, null);
         int i = 2;
-        gic gicVar = new gic(2);
-        gicVar.m = M0;
-        gicVar.k = 2131624297;
-        arrayList.add(gicVar);
-        gic i2 = gic.i(1, hi6.M0(2131743550, null));
-        i2.N(h64Var.c);
+        iic iicVar = new iic(2);
+        iicVar.m = M0;
+        iicVar.k = 2131624297;
+        arrayList.add(iicVar);
+        iic i2 = iic.i(1, ii6.M0(2131743550, null));
+        i2.N(i64Var.c);
         arrayList.add(i2);
-        if (h64Var.c) {
-            arrayList.add(gic.E(null));
-            arrayList.add(gic.v(hi6.M0(2131743546, null)));
-            bi3 bi3Var = new bi3(h64Var, (byte) 8);
-            int i3 = f64.b;
-            gic M = gic.M(f64.class);
+        if (i64Var.c) {
+            arrayList.add(iic.E(null));
+            arrayList.add(iic.v(ii6.M0(2131743546, null)));
+            bi3 bi3Var = new bi3(i64Var, (byte) 8);
+            int i3 = g64.b;
+            iic M = iic.M(g64.class);
             M.d = 2;
             M.H = bi3Var;
-            if (!h64Var.e) {
-                if (h64Var.d) {
+            if (!i64Var.e) {
+                if (i64Var.d) {
                     i = 0;
                 } else {
                     i = 1;
@@ -459,25 +459,25 @@ public final class la2 implements qmc {
             }
             M.A = i;
             arrayList.add(M);
-            arrayList.add(gic.E(hi6.M0(2131743545, null)));
+            arrayList.add(iic.E(ii6.M0(2131743545, null)));
         }
     }
 
     private final void i(Object obj, Object obj2) {
-        gk5 gk5Var = (gk5) this.b;
+        hk5 hk5Var = (hk5) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        rjc rjcVar = (rjc) obj2;
-        arrayList.add(gic.k(gk5Var.P1));
-        arrayList.add(ha4.i(hi6.M0(2131750826, null), hi6.M0(2131750827, null), 2131232182));
-        arrayList.add(ha4.i(hi6.M0(2131750824, null), bm.G2(bm.Q2(hi6.M0(2131750825, null), -1, 0, new vy3(gk5Var, (byte) 13), null), true), 2131232082));
-        arrayList.add(ha4.i(hi6.M0(2131750822, null), hi6.M0(2131750823, null), 2131231915));
-        arrayList.add(ha4.i(hi6.M0(2131750820, null), hi6.M0(2131750821, null), 2131231817));
-        arrayList.add(gic.F(bm.M(68.0f)));
+        tjc tjcVar = (tjc) obj2;
+        arrayList.add(iic.k(hk5Var.P1));
+        arrayList.add(ia4.i(ii6.M0(2131750826, null), ii6.M0(2131750827, null), 2131232182));
+        arrayList.add(ia4.i(ii6.M0(2131750824, null), bm.G2(bm.Q2(ii6.M0(2131750825, null), -1, 0, new wy3(hk5Var, (byte) 13), null), true), 2131232082));
+        arrayList.add(ia4.i(ii6.M0(2131750822, null), ii6.M0(2131750823, null), 2131231915));
+        arrayList.add(ia4.i(ii6.M0(2131750820, null), ii6.M0(2131750821, null), 2131231817));
+        arrayList.add(iic.F(bm.M(68.0f)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        gic j;
+        iic j;
         int i;
         boolean z;
         boolean z2;
@@ -505,20 +505,20 @@ public final class la2 implements qmc {
             case 0:
                 ra2 ra2Var = (ra2) this.b;
                 ArrayList arrayList = (ArrayList) obj;
-                rjc rjcVar = (rjc) obj2;
+                tjc tjcVar = (tjc) obj2;
                 ArrayList arrayList2 = ra2Var.G;
-                avb avbVar = ra2Var.e;
-                if (avbVar != null && ra2Var.f != null) {
-                    arrayList.add(gic.j(1, avbVar));
-                    arrayList.add(gic.l(2, ra2Var.f));
+                cvb cvbVar = ra2Var.e;
+                if (cvbVar != null && ra2Var.f != null) {
+                    arrayList.add(iic.j(1, cvbVar));
+                    arrayList.add(iic.l(2, ra2Var.f));
                     int i10 = ra2Var.Z;
                     if (i10 == 1 || i10 == 0 || ra2Var.a) {
                         for (int i11 = 0; i11 < arrayList2.size(); i11++) {
                             View view = (View) arrayList2.get(i11);
                             if (((Boolean) ra2Var.H.get(i11)).booleanValue()) {
-                                j = gic.l(i11 + 100, view);
+                                j = iic.l(i11 + 100, view);
                             } else {
-                                j = gic.j(i11 + 100, view);
+                                j = iic.j(i11 + 100, view);
                             }
                             arrayList.add(j);
                         }
@@ -555,67 +555,67 @@ public final class la2 implements qmc {
             case 4:
                 ni2 ni2Var = (ni2) this.b;
                 ArrayList arrayList3 = (ArrayList) obj;
-                rjc rjcVar2 = (rjc) obj2;
-                rjcVar2.G = true;
-                arrayList3.add(gic.l(-5, ni2Var.R1));
+                tjc tjcVar2 = (tjc) obj2;
+                tjcVar2.G = true;
+                arrayList3.add(iic.l(-5, ni2Var.R1));
                 TL_account.TL_connectedBot tL_connectedBot = ni2Var.O1;
                 if (tL_connectedBot != null) {
                     if (TLObject.hasFlag(tL_connectedBot.flags, 1) || TLObject.hasFlag(tL_connectedBot.flags, 2) || TLObject.hasFlag(tL_connectedBot.flags, 4)) {
-                        arrayList3.add(gic.v(hi6.M0(2131745193, null)));
+                        arrayList3.add(iic.v(ii6.M0(2131745193, null)));
                         if (TLObject.hasFlag(tL_connectedBot.flags, 1)) {
-                            arrayList3.add(gic.f(hi6.M0(2131745190, null), tL_connectedBot.device, 1));
+                            arrayList3.add(iic.f(ii6.M0(2131745190, null), tL_connectedBot.device, 1));
                         }
                         if (TLObject.hasFlag(tL_connectedBot.flags, 4)) {
                             i = 2;
-                            arrayList3.add(gic.f(hi6.M0(2131745189, null), tL_connectedBot.location, 2));
+                            arrayList3.add(iic.f(ii6.M0(2131745189, null), tL_connectedBot.location, 2));
                         } else {
                             i = 2;
                         }
                         if (TLObject.hasFlag(tL_connectedBot.flags, i)) {
-                            arrayList3.add(gic.f(hi6.M0(2131745191, null), hi6.x(tL_connectedBot.date, false), 3));
+                            arrayList3.add(iic.f(ii6.M0(2131745191, null), ii6.x(tL_connectedBot.date, false), 3));
                         }
-                        arrayList3.add(gic.E(null));
+                        arrayList3.add(iic.E(null));
                     }
-                    rjcVar2.V();
-                    arrayList3.add(gic.v(hi6.M0(2131752794, null)));
-                    gic y = gic.y(-1, hi6.M0(2131752756, null));
+                    tjcVar2.V();
+                    arrayList3.add(iic.v(ii6.M0(2131752794, null)));
+                    iic y = iic.y(-1, ii6.M0(2131752756, null));
                     y.N(ni2Var.W1);
                     arrayList3.add(y);
                     int i12 = ni2.b2;
-                    gic y2 = gic.y(-2, hi6.M0(2131752751, null));
+                    iic y2 = iic.y(-2, ii6.M0(2131752751, null));
                     y2.N(!ni2Var.W1);
                     arrayList3.add(y2);
-                    rjcVar2.U();
-                    arrayList3.add(gic.E(null));
+                    tjcVar2.U();
+                    arrayList3.add(iic.E(null));
                     d61 d61Var = ni2Var.Q1;
                     if (d61Var != null) {
-                        d61Var.a(arrayList3, rjcVar2, true);
+                        d61Var.a(arrayList3, tjcVar2, true);
                     }
-                    arrayList3.add(gic.E(hi6.M0(2131752793, null)));
+                    arrayList3.add(iic.E(ii6.M0(2131752793, null)));
                     return;
                 }
                 return;
             case 5:
                 final wi2 wi2Var = (wi2) this.b;
                 ArrayList arrayList4 = (ArrayList) obj;
-                rjc rjcVar3 = (rjc) obj2;
+                tjc tjcVar3 = (tjc) obj2;
                 LongSparseArray longSparseArray = wi2Var.O;
-                String M0 = hi6.M0(2131752758, null);
-                String M02 = hi6.M0(2131752757, null);
-                gic gicVar = new gic(2);
-                gicVar.m = M0;
-                gicVar.p = M02;
-                gicVar.n = "tg_superplaceholders_android_2";
-                gicVar.o = "🤖🏝️";
-                gicVar.A = 120;
-                arrayList4.add(gicVar);
+                String M0 = ii6.M0(2131752758, null);
+                String M02 = ii6.M0(2131752757, null);
+                iic iicVar = new iic(2);
+                iicVar.m = M0;
+                iicVar.p = M02;
+                iicVar.n = "tg_superplaceholders_android_2";
+                iicVar.o = "🤖🏝️";
+                iicVar.A = 120;
+                arrayList4.add(iicVar);
                 if (wi2Var.N != null) {
-                    rjcVar3.V();
+                    tjcVar3.V();
                     long j2 = wi2Var.N.id;
-                    gic gicVar2 = new gic(13);
-                    gicVar2.y = j2;
-                    gicVar2.N(true);
-                    gicVar2.E = new View.OnClickListener() {
+                    iic iicVar2 = new iic(13);
+                    iicVar2.y = j2;
+                    iicVar2.N(true);
+                    iicVar2.E = new View.OnClickListener() {
                         @Override
                         public final void onClick(View view2) {
                             byte b = r2;
@@ -678,12 +678,12 @@ public final class la2 implements qmc {
                             }
                         }
                     };
-                    arrayList4.add(gicVar2);
-                    rjcVar3.U();
+                    arrayList4.add(iicVar2);
+                    tjcVar3.U();
                     z = true;
                 } else {
-                    rjcVar3.V();
-                    arrayList4.add(gic.k(wi2Var.e));
+                    tjcVar3.V();
+                    arrayList4.add(iic.k(wi2Var.e));
                     longSparseArray.clear();
                     int i13 = 0;
                     boolean z12 = false;
@@ -697,10 +697,10 @@ public final class la2 implements qmc {
                                 long j3 = user.id;
                                 String str2 = wi2Var.E;
                                 z3 = z13;
-                                gic gicVar3 = new gic(13);
-                                gicVar3.y = j3;
-                                gicVar3.o = str2;
-                                arrayList4.add(gicVar3);
+                                iic iicVar3 = new iic(13);
+                                iicVar3.y = j3;
+                                iicVar3.o = str2;
+                                arrayList4.add(iicVar3);
                                 longSparseArray.put(user.id, user);
                                 z12 = z3;
                                 i13 = i3 + 1;
@@ -720,17 +720,17 @@ public final class la2 implements qmc {
                             if (user2.bot) {
                                 long j4 = user2.id;
                                 String str3 = wi2Var.E;
-                                gic gicVar4 = new gic(13);
-                                gicVar4.y = j4;
-                                gicVar4.o = str3;
-                                arrayList4.add(gicVar4);
+                                iic iicVar4 = new iic(13);
+                                iicVar4.y = j4;
+                                iicVar4.o = str3;
+                                arrayList4.add(iicVar4);
                                 longSparseArray.put(user2.id, user2);
                                 z12 = z;
                             }
                         }
                     }
                     if (longSparseArray.size() <= 0 && (!TextUtils.isEmpty(wi2Var.f.getText().toString()) || wi2Var.d.e() || wi2Var.y)) {
-                        arrayList4.add(gic.k(wi2Var.n));
+                        arrayList4.add(iic.k(wi2Var.n));
                         z2 = z;
                     } else {
                         z2 = z12;
@@ -742,11 +742,11 @@ public final class la2 implements qmc {
                         i2 = 8;
                     }
                     view2.setVisibility(i2);
-                    rjcVar3.U();
+                    tjcVar3.U();
                 }
-                arrayList4.add(gic.E(hi6.M0(2131752790, null)));
-                rjcVar3.V();
-                gic v = gic.v(hi6.M0(2131752794, null));
+                arrayList4.add(iic.E(ii6.M0(2131752790, null)));
+                tjcVar3.V();
+                iic v = iic.v(ii6.M0(2131752794, null));
                 if (wi2Var.N != null) {
                     z4 = z;
                 } else {
@@ -754,7 +754,7 @@ public final class la2 implements qmc {
                 }
                 v.g = z4;
                 arrayList4.add(v);
-                gic y3 = gic.y(-1, hi6.M0(2131752756, null));
+                iic y3 = iic.y(-1, ii6.M0(2131752756, null));
                 y3.N(wi2Var.J);
                 if (wi2Var.N != null) {
                     z5 = z;
@@ -763,7 +763,7 @@ public final class la2 implements qmc {
                 }
                 y3.g = z5;
                 arrayList4.add(y3);
-                gic y4 = gic.y(-2, hi6.M0(2131752751, null));
+                iic y4 = iic.y(-2, ii6.M0(2131752751, null));
                 y4.N(!wi2Var.J);
                 if (wi2Var.N != null) {
                     z6 = z;
@@ -772,25 +772,25 @@ public final class la2 implements qmc {
                 }
                 y4.g = z6;
                 arrayList4.add(y4);
-                rjcVar3.U();
-                arrayList4.add(gic.E(null));
+                tjcVar3.U();
+                arrayList4.add(iic.E(null));
                 d61 d61Var2 = wi2Var.w;
                 if (wi2Var.N != null) {
                     z7 = z;
                 } else {
                     z7 = false;
                 }
-                d61Var2.a(arrayList4, rjcVar3, z7);
-                arrayList4.add(gic.E(hi6.M0(2131752793, null)));
+                d61Var2.a(arrayList4, tjcVar3, z7);
+                arrayList4.add(iic.E(ii6.M0(2131752793, null)));
                 if (wi2Var.N != null) {
-                    rjcVar3.V();
-                    arrayList4.add(gic.v(hi6.M0(2131752783, null)));
-                    String M03 = hi6.M0(2131752770, null);
+                    tjcVar3.V();
+                    arrayList4.add(iic.v(ii6.M0(2131752783, null)));
+                    String M03 = ii6.M0(2131752770, null);
                     StringBuilder sb = new StringBuilder();
                     TL_account.TL_businessBotRights tL_businessBotRights = wi2Var.K;
                     sb.append((tL_businessBotRights.reply ? 1 : 0) + 1 + (tL_businessBotRights.read_messages ? 1 : 0) + (tL_businessBotRights.delete_sent_messages ? 1 : 0) + (tL_businessBotRights.delete_received_messages ? 1 : 0));
                     sb.append("/5");
-                    gic o = gic.o(-4, M03, sb.toString());
+                    iic o = iic.o(-4, M03, sb.toString());
                     TL_account.TL_businessBotRights tL_businessBotRights2 = wi2Var.K;
                     if (tL_businessBotRights2.reply && tL_businessBotRights2.read_messages && tL_businessBotRights2.delete_received_messages && tL_businessBotRights2.delete_sent_messages) {
                         z8 = z;
@@ -866,34 +866,34 @@ public final class la2 implements qmc {
                     };
                     arrayList4.add(o);
                     if (wi2Var.Q) {
-                        gic A = gic.A(-5, hi6.M0(2131752772, null));
+                        iic A = iic.A(-5, ii6.M0(2131752772, null));
                         A.N(z14);
                         A.g = false;
                         A.i = z14 ? 1 : 0;
                         arrayList4.add(A);
-                        gic A2 = gic.A(-6, hi6.M0(2131752771, null));
+                        iic A2 = iic.A(-6, ii6.M0(2131752771, null));
                         A2.N(wi2Var.K.reply);
                         A2.i = z14 ? 1 : 0;
                         arrayList4.add(A2);
-                        gic A3 = gic.A(-7, hi6.M0(2131752773, null));
+                        iic A3 = iic.A(-7, ii6.M0(2131752773, null));
                         A3.N(wi2Var.K.read_messages);
                         A3.i = z14 ? 1 : 0;
                         arrayList4.add(A3);
-                        gic A4 = gic.A(-8, hi6.M0(2131752774, null));
+                        iic A4 = iic.A(-8, ii6.M0(2131752774, null));
                         A4.N(wi2Var.K.delete_sent_messages);
                         A4.i = z14 ? 1 : 0;
                         arrayList4.add(A4);
-                        gic A5 = gic.A(-9, hi6.M0(2131752775, null));
+                        iic A5 = iic.A(-9, ii6.M0(2131752775, null));
                         A5.N(wi2Var.K.delete_received_messages);
                         A5.i = z14 ? 1 : 0;
                         arrayList4.add(A5);
                     }
-                    String M04 = hi6.M0(2131752766, null);
+                    String M04 = ii6.M0(2131752766, null);
                     StringBuilder sb2 = new StringBuilder();
                     TL_account.TL_businessBotRights tL_businessBotRights3 = wi2Var.K;
                     sb2.append((tL_businessBotRights3.edit_name ? 1 : 0) + (tL_businessBotRights3.edit_bio ? 1 : 0) + (tL_businessBotRights3.edit_profile_photo ? 1 : 0) + (tL_businessBotRights3.edit_username ? 1 : 0));
                     sb2.append("/4");
-                    gic o2 = gic.o(-10, M04, sb2.toString());
+                    iic o2 = iic.o(-10, M04, sb2.toString());
                     TL_account.TL_businessBotRights tL_businessBotRights4 = wi2Var.K;
                     if (tL_businessBotRights4.edit_name && tL_businessBotRights4.edit_bio && tL_businessBotRights4.edit_profile_photo && tL_businessBotRights4.edit_username) {
                         z9 = true;
@@ -967,29 +967,29 @@ public final class la2 implements qmc {
                     };
                     arrayList4.add(o2);
                     if (wi2Var.R) {
-                        gic A6 = gic.A(-11, hi6.M0(2131752768, null));
+                        iic A6 = iic.A(-11, ii6.M0(2131752768, null));
                         A6.N(wi2Var.K.edit_name);
                         A6.i = 1;
                         arrayList4.add(A6);
-                        gic A7 = gic.A(-12, hi6.M0(2131752769, null));
+                        iic A7 = iic.A(-12, ii6.M0(2131752769, null));
                         A7.N(wi2Var.K.edit_bio);
                         A7.i = 1;
                         arrayList4.add(A7);
-                        gic A8 = gic.A(-13, hi6.M0(2131752767, null));
+                        iic A8 = iic.A(-13, ii6.M0(2131752767, null));
                         A8.N(wi2Var.K.edit_profile_photo);
                         A8.i = 1;
                         arrayList4.add(A8);
-                        gic A9 = gic.A(-14, hi6.M0(2131752765, null));
+                        iic A9 = iic.A(-14, ii6.M0(2131752765, null));
                         A9.N(wi2Var.K.edit_username);
                         A9.i = 1;
                         arrayList4.add(A9);
                     }
-                    String M05 = hi6.M0(2131752782, null);
+                    String M05 = ii6.M0(2131752782, null);
                     StringBuilder sb3 = new StringBuilder();
                     TL_account.TL_businessBotRights tL_businessBotRights5 = wi2Var.K;
                     sb3.append((tL_businessBotRights5.view_gifts ? 1 : 0) + (tL_businessBotRights5.sell_gifts ? 1 : 0) + (tL_businessBotRights5.change_gift_settings ? 1 : 0) + (tL_businessBotRights5.transfer_and_upgrade_gifts ? 1 : 0) + (tL_businessBotRights5.transfer_stars ? 1 : 0));
                     sb3.append("/5");
-                    gic o3 = gic.o(-15, M05, sb3.toString());
+                    iic o3 = iic.o(-15, M05, sb3.toString());
                     TL_account.TL_businessBotRights tL_businessBotRights6 = wi2Var.K;
                     if (tL_businessBotRights6.view_gifts && tL_businessBotRights6.sell_gifts && tL_businessBotRights6.change_gift_settings && tL_businessBotRights6.transfer_and_upgrade_gifts && tL_businessBotRights6.transfer_stars) {
                         z10 = true;
@@ -1063,28 +1063,28 @@ public final class la2 implements qmc {
                     };
                     arrayList4.add(o3);
                     if (wi2Var.S) {
-                        gic A10 = gic.A(-16, hi6.M0(2131752777, null));
+                        iic A10 = iic.A(-16, ii6.M0(2131752777, null));
                         A10.N(wi2Var.K.view_gifts);
                         A10.i = 1;
                         arrayList4.add(A10);
-                        gic A11 = gic.A(-17, hi6.M0(2131752781, null));
+                        iic A11 = iic.A(-17, ii6.M0(2131752781, null));
                         A11.N(wi2Var.K.sell_gifts);
                         A11.i = 1;
                         arrayList4.add(A11);
-                        gic A12 = gic.A(-18, hi6.M0(2131752780, null));
+                        iic A12 = iic.A(-18, ii6.M0(2131752780, null));
                         A12.N(wi2Var.K.change_gift_settings);
                         A12.i = 1;
                         arrayList4.add(A12);
-                        gic A13 = gic.A(-19, hi6.M0(2131752779, null));
+                        iic A13 = iic.A(-19, ii6.M0(2131752779, null));
                         A13.N(wi2Var.K.transfer_and_upgrade_gifts);
                         A13.i = 1;
                         arrayList4.add(A13);
-                        gic A14 = gic.A(-20, hi6.M0(2131752778, null));
+                        iic A14 = iic.A(-20, ii6.M0(2131752778, null));
                         A14.N(wi2Var.K.transfer_stars);
                         A14.i = 1;
                         arrayList4.add(A14);
                     }
-                    gic o4 = gic.o(-21, hi6.M0(2131752764, null), "");
+                    iic o4 = iic.o(-21, ii6.M0(2131752764, null), "");
                     o4.N(wi2Var.K.manage_stories);
                     o4.E = new View.OnClickListener() {
                         @Override
@@ -1150,94 +1150,94 @@ public final class la2 implements qmc {
                         }
                     };
                     arrayList4.add(o4);
-                    rjcVar3.U();
-                    arrayList4.add(gic.D(-4, null));
-                    arrayList4.add(gic.D(-5, null));
-                    arrayList4.add(gic.D(-6, null));
-                    arrayList4.add(gic.D(-7, null));
+                    tjcVar3.U();
+                    arrayList4.add(iic.D(-4, null));
+                    arrayList4.add(iic.D(-5, null));
+                    arrayList4.add(iic.D(-6, null));
+                    arrayList4.add(iic.D(-7, null));
                     return;
                 }
                 return;
             case 6:
-                ((xt4) this.b).T(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.3f) + 0.2f);
+                ((yt4) this.b).T(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.3f) + 0.2f);
                 return;
             case 7:
                 vp2 vp2Var = (vp2) this.b;
                 ArrayList arrayList5 = (ArrayList) obj;
-                rjc rjcVar4 = (rjc) obj2;
-                arrayList5.add(gic.G(0, bm.M(12.0f)));
-                arrayList5.add(gic.j(1, vp2Var.Q1));
-                arrayList5.add(gic.G(2, bm.M(12.0f)));
-                arrayList5.add(gic.u(3, hi6.M0(2131751906, null)));
+                tjc tjcVar4 = (tjc) obj2;
+                arrayList5.add(iic.G(0, bm.M(12.0f)));
+                arrayList5.add(iic.j(1, vp2Var.Q1));
+                arrayList5.add(iic.G(2, bm.M(12.0f)));
+                arrayList5.add(iic.u(3, ii6.M0(2131751906, null)));
                 vp2Var.T1 = arrayList5.size();
-                String M06 = hi6.M0(2131751905, null);
+                String M06 = ii6.M0(2131751905, null);
                 boolean z15 = vp2Var.S1;
                 if (z15) {
                     i4 = 2131751904;
                 } else {
                     i4 = 2131751903;
                 }
-                gic z16 = gic.z(151, M06, hi6.M0(i4, null));
+                iic z16 = iic.z(151, M06, ii6.M0(i4, null));
                 z16.N(!vp2Var.P1);
                 arrayList5.add(z16);
-                String M07 = hi6.M0(2131751909, null);
+                String M07 = ii6.M0(2131751909, null);
                 if (z15) {
                     i5 = 2131751908;
                 } else {
                     i5 = 2131751907;
                 }
-                gic z17 = gic.z(150, M07, hi6.M0(i5, null));
+                iic z17 = iic.z(150, M07, ii6.M0(i5, null));
                 z17.N(vp2Var.P1);
                 arrayList5.add(z17);
-                arrayList5.add(gic.D(6, hi6.M0(2131751910, null)));
+                arrayList5.add(iic.D(6, ii6.M0(2131751910, null)));
                 return;
             case 8:
-                rjc rjcVar5 = (rjc) obj2;
-                ((ArrayList) obj).add(gic.j(0, ((jq2) this.b).O1));
+                tjc tjcVar5 = (tjc) obj2;
+                ((ArrayList) obj).add(iic.j(0, ((jq2) this.b).O1));
                 return;
             case 9:
-                rjc rjcVar6 = (rjc) obj2;
+                tjc tjcVar6 = (tjc) obj2;
                 ((tq2) this.b).w.c((ArrayList) obj);
                 return;
             case 10:
                 tw2 tw2Var = (tw2) this.b;
                 ArrayList arrayList6 = (ArrayList) obj;
-                rjc rjcVar7 = (rjc) obj2;
+                tjc tjcVar7 = (tjc) obj2;
                 TLRPC.User X1 = tw2Var.getMessagesController().X1(Long.valueOf(tw2Var.I));
-                arrayList6.add(gic.k(tw2Var.W));
-                arrayList6.add(gic.k(tw2Var.b));
-                arrayList6.add(gic.k(tw2Var.c));
+                arrayList6.add(iic.k(tw2Var.W));
+                arrayList6.add(iic.k(tw2Var.b));
+                arrayList6.add(iic.k(tw2Var.c));
                 if (TextUtils.isEmpty(tw2Var.c0())) {
-                    arrayList6.add(gic.E(bm.J2(bm.V2(hi6.M0(2131748120, null)), rlc.k(X1, true), "%1$s")));
+                    arrayList6.add(iic.E(bm.J2(bm.V2(ii6.M0(2131748120, null)), tlc.k(X1, true), "%1$s")));
                 } else if (tw2Var.L) {
-                    arrayList6.add(gic.E(bm.V2(hi6.a0("MobileVisibleInfo", null, 2131748119, rlc.k(X1, true)))));
+                    arrayList6.add(iic.E(bm.V2(ii6.a0("MobileVisibleInfo", null, 2131748119, tlc.k(X1, true)))));
                 } else {
-                    arrayList6.add(gic.E(null));
+                    arrayList6.add(iic.E(null));
                 }
                 if (tw2Var.J && tw2Var.L) {
-                    gic i15 = gic.i(2, hi6.M0(2131754440, null));
+                    iic i15 = iic.i(2, ii6.M0(2131754440, null));
                     i15.N(tw2Var.Y);
                     arrayList6.add(i15);
-                    arrayList6.add(gic.E(hi6.a0(null, null, 2131754439, rlc.k(X1, true))));
+                    arrayList6.add(iic.E(ii6.a0(null, null, 2131754439, tlc.k(X1, true))));
                 }
-                arrayList6.add(gic.k(tw2Var.d));
-                arrayList6.add(gic.E(hi6.M0(2131754387, null)));
+                arrayList6.add(iic.k(tw2Var.d));
+                arrayList6.add(iic.E(ii6.M0(2131754387, null)));
                 if (!tw2Var.J) {
                     TLRPC.UserFull Y1 = tw2Var.getMessagesController().Y1(tw2Var.I);
                     if (Y1 != null && Y1.birthday == null) {
-                        arrayList6.add(gic.k(tw2Var.G));
+                        arrayList6.add(iic.k(tw2Var.G));
                     }
-                    arrayList6.add(gic.k(tw2Var.y));
-                    arrayList6.add(gic.k(tw2Var.E));
+                    arrayList6.add(iic.k(tw2Var.y));
+                    arrayList6.add(iic.k(tw2Var.E));
                     if (X1 != null && (userProfilePhoto = X1.photo) != null && userProfilePhoto.personal) {
-                        arrayList6.add(gic.k(tw2Var.F));
+                        arrayList6.add(iic.k(tw2Var.F));
                     }
-                    arrayList6.add(gic.E(null));
-                    gic e = gic.e(1, hi6.M0(2131751511, null));
+                    arrayList6.add(iic.E(null));
+                    iic e = iic.e(1, ii6.M0(2131751511, null));
                     e.s = true;
                     arrayList6.add(e);
                 }
-                arrayList6.add(gic.E(null));
+                arrayList6.add(iic.E(null));
                 if (tw2Var.Z) {
                     bm.f3(new iw2(tw2Var, X1, (byte) 0));
                     tw2Var.Z = false;
@@ -1251,16 +1251,16 @@ public final class la2 implements qmc {
             case 12:
                 ez2 ez2Var = (ez2) this.b;
                 CharSequence charSequence = (CharSequence) obj;
-                xmc xmcVar = (xmc) obj2;
+                zmc zmcVar = (zmc) obj2;
                 iz2 iz2Var = ez2Var.a;
                 gz2 gz2Var = iz2Var.l;
                 if (gz2Var != null) {
                     String join = TextUtils.join("", iz2Var.o);
-                    if (xmcVar != null) {
-                        ux1Var = new ux1(ez2Var, xmcVar, (byte) 13);
+                    if (zmcVar != null) {
+                        ux1Var = new ux1(ez2Var, zmcVar, (byte) 13);
                     }
                     gz2Var.i(charSequence, join, ux1Var);
-                    if (xmcVar == null) {
+                    if (zmcVar == null) {
                         iz2Var.d();
                         return;
                     }
@@ -1270,12 +1270,12 @@ public final class la2 implements qmc {
             case 13:
                 i13 i13Var = (i13) this.b;
                 ArrayList arrayList7 = (ArrayList) obj;
-                rjc rjcVar8 = (rjc) obj2;
+                tjc tjcVar8 = (tjc) obj2;
                 ArrayList arrayList8 = i13Var.R1;
                 if (arrayList8 != null && !arrayList8.isEmpty()) {
                     int M = bm.M(13.0f) + ((bm.q.y - a.getCurrentActionBarHeight()) - bm.M(68.0f));
                     int M2 = bm.M(88.0f) + i13Var.c2;
-                    arrayList7.add(gic.G(0, M2));
+                    arrayList7.add(iic.G(0, M2));
                     int i16 = M - M2;
                     int size = arrayList8.size();
                     int i17 = 0;
@@ -1283,11 +1283,11 @@ public final class la2 implements qmc {
                         Object obj3 = arrayList8.get(i17);
                         i17++;
                         for (TLRPC.TL_help_country tL_help_country : (List) i13Var.Q1.get((String) obj3)) {
-                            if (TextUtils.isEmpty(i13Var.T1) || rba.W0(tL_help_country, bm.L3(i13Var.T1).toLowerCase())) {
+                            if (TextUtils.isEmpty(i13Var.T1) || sba.W0(tL_help_country, bm.L3(i13Var.T1).toLowerCase())) {
                                 i16 -= bm.M(44.0f);
                                 boolean containsKey = i13Var.a2.containsKey(tL_help_country.iso2);
                                 int i18 = h13.b;
-                                gic M3 = gic.M(h13.class);
+                                iic M3 = iic.M(h13.class);
                                 M3.m = tL_help_country.iso2;
                                 M3.H = tL_help_country;
                                 M3.e = containsKey;
@@ -1295,26 +1295,26 @@ public final class la2 implements qmc {
                             }
                         }
                     }
-                    arrayList7.add(gic.G(1, Math.max(0, i16)));
+                    arrayList7.add(iic.G(1, Math.max(0, i16)));
                     return;
                 }
                 return;
             case 14:
                 c43 c43Var = (c43) this.b;
                 ArrayList arrayList9 = (ArrayList) obj;
-                rjc rjcVar9 = (rjc) obj2;
-                arrayList9.add(gic.k(c43Var.O1));
-                arrayList9.add(gic.E(null));
+                tjc tjcVar9 = (tjc) obj2;
+                arrayList9.add(iic.k(c43Var.O1));
+                arrayList9.add(iic.E(null));
                 ArrayList arrayList10 = c43Var.R1;
                 if (arrayList10 != null && !arrayList10.isEmpty()) {
-                    arrayList9.add(gic.v(hi6.M0(2131749210, null)));
+                    arrayList9.add(iic.v(ii6.M0(2131749210, null)));
                     while (i9 < arrayList10.size()) {
                         Long l = (Long) arrayList10.get(i9);
                         l.getClass();
-                        TLRPC.User X12 = lj7.s1(c43Var.a).X1(l);
+                        TLRPC.User X12 = mj7.s1(c43Var.a).X1(l);
                         if (X12 != null) {
-                            int i19 = bca.b;
-                            gic M4 = gic.M(bca.class);
+                            int i19 = cca.b;
+                            iic M4 = iic.M(cca.class);
                             M4.H = X12;
                             M4.N(c43Var.S1.contains(l));
                             arrayList9.add(M4);
@@ -1329,50 +1329,50 @@ public final class la2 implements qmc {
             case 15:
                 r43 r43Var = (r43) this.b;
                 ArrayList arrayList11 = (ArrayList) obj;
-                rjc rjcVar10 = (rjc) obj2;
+                tjc tjcVar10 = (tjc) obj2;
                 u1 u1Var = r43Var.X1;
                 u1 u1Var2 = u1Var;
                 if (u1Var == null) {
                     Context context = r43Var.getContext();
-                    yxb yxbVar = r43Var.H0;
+                    ayb aybVar = r43Var.H0;
                     u1 u1Var3 = new u1((byte) 6, context, false);
                     u1Var3.setOrientation(1);
                     ?? imageView = new ImageView(context);
                     imageView.setAutoRepeat(true);
                     imageView.f(2131624327, 112, 112, null);
                     imageView.d();
-                    u1Var3.addView((View) imageView, h3f.t(112, 112, 49, 0, 24, 0, 0));
+                    u1Var3.addView((View) imageView, j3f.t(112, 112, 49, 0, 24, 0, 0));
                     TextView textView = new TextView(context);
                     textView.setTypeface(bm.o());
-                    textView.setText(hi6.a0(null, null, 2131743994, new Object[0]));
+                    textView.setText(ii6.a0(null, null, 2131743994, new Object[0]));
                     textView.setTextSize(1, 20.0f);
-                    ezb.X(textView, cyb.A6, yxbVar);
-                    u1Var3.addView(textView, h3f.t(-2, -2, 1, 0, 14, 0, 7));
+                    gzb.X(textView, eyb.A6, aybVar);
+                    u1Var3.addView(textView, j3f.t(-2, -2, 1, 0, 14, 0, 7));
                     TextView textView2 = new TextView(context);
                     textView2.setTextSize(1, 14.0f);
                     textView2.setGravity(1);
-                    ezb.X(textView2, cyb.d5, yxbVar);
-                    textView2.setText(hi6.a0(null, null, 2131742790, new Object[0]));
+                    gzb.X(textView2, eyb.d5, aybVar);
+                    textView2.setText(ii6.a0(null, null, 2131742790, new Object[0]));
                     textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-                    u1Var3.addView(textView2, h3f.t(-2, -2, 1, 28, 0, 28, 17));
+                    u1Var3.addView(textView2, j3f.t(-2, -2, 1, 28, 0, 28, 17));
                     r43Var.X1 = u1Var3;
                     u1Var2 = u1Var3;
                 }
-                arrayList11.add(gic.k(u1Var2));
-                arrayList11.add(gic.E(null));
-                arrayList11.add(gic.v(hi6.M0(2131742985, null)));
+                arrayList11.add(iic.k(u1Var2));
+                arrayList11.add(iic.E(null));
+                arrayList11.add(iic.v(ii6.M0(2131742985, null)));
                 String str4 = r43Var.S1;
-                String M08 = hi6.M0(2131742986, null);
+                String M08 = ii6.M0(2131742986, null);
                 int i20 = q43.b;
-                gic M5 = gic.M(q43.class);
+                iic M5 = iic.M(q43.class);
                 M5.m = str4;
                 M5.o = M08;
                 M5.j = false;
                 M5.g = false;
                 arrayList11.add(M5);
                 SpannableStringBuilder spannableStringBuilder = r43Var.U1;
-                String M09 = hi6.M0(2131742987, null);
-                gic M6 = gic.M(q43.class);
+                String M09 = ii6.M0(2131742987, null);
+                iic M6 = iic.M(q43.class);
                 M6.m = spannableStringBuilder;
                 M6.o = M09;
                 M6.j = true;
@@ -1384,16 +1384,16 @@ public final class la2 implements qmc {
                     } else {
                         i6 = 2131742983;
                     }
-                    str = hi6.M0(i6, null);
+                    str = ii6.M0(i6, null);
                 }
-                arrayList11.add(gic.E(str));
+                arrayList11.add(iic.E(str));
                 return;
             case 16:
                 n73 n73Var = (n73) this.b;
                 TL_wallet.currencyRates currencyrates = (TL_wallet.currencyRates) obj;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
                 if (tL_error4 != null) {
-                    ps9.r(tL_error4.text, new StringBuilder("[gram-wallet] failed to load currency rates: "));
+                    qs9.r(tL_error4.text, new StringBuilder("[gram-wallet] failed to load currency rates: "));
                     return;
                 } else {
                     Utilities.d.b(new m73(n73Var, currencyrates, (byte) 0));
@@ -1413,7 +1413,7 @@ public final class la2 implements qmc {
             case 19:
                 final fn3 fn3Var = (fn3) this.b;
                 ArrayList arrayList12 = (ArrayList) obj;
-                rjc rjcVar11 = (rjc) obj2;
+                tjc tjcVar11 = (tjc) obj2;
                 int i21 = fn3Var.Q;
                 bi3 bi3Var = fn3Var.k0;
                 en3 en3Var = fn3Var.T;
@@ -1426,13 +1426,13 @@ public final class la2 implements qmc {
                     arrayList14.addAll(fn3Var.V);
                     if (!arrayList14.isEmpty()) {
                         if (arrayList14.size() > 5 && !arrayList13.isEmpty() && !z18) {
-                            String M010 = hi6.M0(2131745462, null);
+                            String M010 = ii6.M0(2131745462, null);
                             if (fn3Var.Y) {
                                 i8 = 2131744974;
                             } else {
                                 i8 = 2131744973;
                             }
-                            arrayList12.add(gic.t(M010, hi6.M0(i8, null), new View.OnClickListener() {
+                            arrayList12.add(iic.t(M010, ii6.M0(i8, null), new View.OnClickListener() {
                                 @Override
                                 public final void onClick(View view3) {
                                     byte b2 = r2;
@@ -1450,42 +1450,42 @@ public final class la2 implements qmc {
                                 }
                             }));
                         } else {
-                            arrayList12.add(gic.s(hi6.M0(2131745462, null)));
+                            arrayList12.add(iic.s(ii6.M0(2131745462, null)));
                         }
                         int size2 = arrayList14.size();
                         if (!fn3Var.Y && !arrayList13.isEmpty() && !z18) {
                             size2 = Math.min(5, size2);
                         }
                         for (int i22 = 0; i22 < size2; i22++) {
-                            gic x = gic.x((TLObject) arrayList14.get(i22));
+                            iic x = iic.x((TLObject) arrayList14.get(i22));
                             x.u = true;
                             x.I = bi3Var;
                             arrayList12.add(x);
                         }
                     }
                     if (!arrayList13.isEmpty() && !z18) {
-                        arrayList12.add(gic.s(hi6.M0(2131745396, null)));
+                        arrayList12.add(iic.s(ii6.M0(2131745396, null)));
                         int size3 = arrayList13.size();
                         while (i9 < size3) {
                             Object obj4 = arrayList13.get(i9);
                             i9++;
-                            gic gicVar5 = new gic(33);
-                            gicVar5.H = (ab7) obj4;
-                            arrayList12.add(gicVar5);
+                            iic iicVar5 = new iic(33);
+                            iicVar5.H = (bb7) obj4;
+                            arrayList12.add(iicVar5);
                         }
                         if (fn3Var.e0) {
-                            arrayList12.add(gic.p(1));
+                            arrayList12.add(iic.p(1));
                             return;
                         }
                         return;
                     }
                     return;
                 }
-                ArrayList arrayList15 = py6.d0(i21).m1;
+                ArrayList arrayList15 = qy6.d0(i21).m1;
                 ArrayList arrayList16 = new ArrayList();
                 if (arrayList15 != null) {
                     for (int i23 = 0; i23 < arrayList15.size(); i23++) {
-                        TLRPC.User X13 = lj7.s1(i21).X1(Long.valueOf(si3.n(((TLRPC.TL_topPeer) arrayList15.get(i23)).peer)));
+                        TLRPC.User X13 = mj7.s1(i21).X1(Long.valueOf(si3.n(((TLRPC.TL_topPeer) arrayList15.get(i23)).peer)));
                         if (X13 != null && X13.bot) {
                             arrayList16.add(X13);
                         }
@@ -1494,13 +1494,13 @@ public final class la2 implements qmc {
                 fn3Var.a0 = arrayList12.size();
                 if (!arrayList16.isEmpty() && !z18) {
                     if (arrayList16.size() > 5) {
-                        String M011 = hi6.M0(2131745460, null);
+                        String M011 = ii6.M0(2131745460, null);
                         if (fn3Var.X) {
                             i7 = 2131744974;
                         } else {
                             i7 = 2131744973;
                         }
-                        arrayList12.add(gic.t(M011, hi6.M0(i7, null), new View.OnClickListener() {
+                        arrayList12.add(iic.t(M011, ii6.M0(i7, null), new View.OnClickListener() {
                             @Override
                             public final void onClick(View view3) {
                                 byte b2 = r2;
@@ -1518,13 +1518,13 @@ public final class la2 implements qmc {
                             }
                         }));
                     } else {
-                        arrayList12.add(gic.s(hi6.M0(2131745460, null)));
+                        arrayList12.add(iic.s(ii6.M0(2131745460, null)));
                     }
                     for (int i24 = 0; i24 < arrayList16.size() && (i24 < 5 || fn3Var.X); i24++) {
                         TLRPC.User user3 = (TLRPC.User) arrayList16.get(i24);
                         if (!hashSet.contains(Long.valueOf(user3.id))) {
                             hashSet.add(Long.valueOf(user3.id));
-                            gic x2 = gic.x(user3);
+                            iic x2 = iic.x(user3);
                             x2.r = true;
                             x2.u = true;
                             x2.I = bi3Var;
@@ -1537,14 +1537,14 @@ public final class la2 implements qmc {
                 ArrayList arrayList17 = en3Var.h;
                 if (!arrayList17.isEmpty()) {
                     if (!z18) {
-                        arrayList12.add(gic.s(hi6.M0(2131745459, null)));
+                        arrayList12.add(iic.s(ii6.M0(2131745459, null)));
                     }
                     int i25 = 0;
                     while (i9 < arrayList17.size()) {
                         TLRPC.User user4 = (TLRPC.User) arrayList17.get(i9);
                         if (!hashSet.contains(Long.valueOf(user4.id))) {
                             hashSet.add(Long.valueOf(user4.id));
-                            gic x3 = gic.x(user4);
+                            iic x3 = iic.x(user4);
                             x3.r = true;
                             x3.s = true;
                             x3.u = true;
@@ -1555,22 +1555,22 @@ public final class la2 implements qmc {
                         i9++;
                     }
                     if (en3Var.c || !en3Var.e) {
-                        arrayList12.add(gic.p(29));
-                        arrayList12.add(gic.p(29));
-                        arrayList12.add(gic.p(29));
+                        arrayList12.add(iic.p(29));
+                        arrayList12.add(iic.p(29));
+                        arrayList12.add(iic.p(29));
                     }
                     i9 = i25;
                 } else if (en3Var.c || !en3Var.e) {
                     if (!z18) {
-                        arrayList12.add(gic.p(30));
+                        arrayList12.add(iic.p(30));
                     }
-                    arrayList12.add(gic.p(29));
-                    arrayList12.add(gic.p(29));
-                    arrayList12.add(gic.p(29));
-                    arrayList12.add(gic.p(29));
+                    arrayList12.add(iic.p(29));
+                    arrayList12.add(iic.p(29));
+                    arrayList12.add(iic.p(29));
+                    arrayList12.add(iic.p(29));
                 }
                 if (i9 != 0) {
-                    arrayList12.add(gic.E(fn3Var.Z));
+                    arrayList12.add(iic.E(fn3Var.Z));
                     return;
                 }
                 return;
@@ -1581,12 +1581,12 @@ public final class la2 implements qmc {
                 c(obj, obj2);
                 return;
             case 22:
-                jz3 jz3Var = (jz3) this.b;
+                kz3 kz3Var = (kz3) this.b;
                 String str5 = (String) obj;
-                a04 a04Var = jz3Var.r;
-                a04Var.h1 = str5;
-                a04Var.i1 = ((Integer) obj2).intValue();
-                jz3Var.c.G(str5);
+                b04 b04Var = kz3Var.r;
+                b04Var.h1 = str5;
+                b04Var.i1 = ((Integer) obj2).intValue();
+                kz3Var.c.G(str5);
                 return;
             case 23:
                 d(obj, obj2);

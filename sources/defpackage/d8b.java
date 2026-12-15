@@ -1,29 +1,39 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-public final class d8b implements gua {
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class d8b implements View.OnClickListener {
     public final byte a;
-    public final g75 b;
+    public final x8b b;
 
-    public d8b(g75 g75Var, byte b) {
+    public d8b(x8b x8bVar, byte b) {
         this.a = b;
-        this.b = g75Var;
+        this.b = x8bVar;
     }
 
     @Override
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    public final void onClick(View view) {
+        e Q;
+        e Q2;
         byte b = this.a;
-        g75 g75Var = this.b;
+        x8b x8bVar = this.b;
         switch (b) {
             case 0:
-                dg9 dg9Var = (dg9) recyclerView;
-                em0.a(dg9Var, canvas, rectF, dg9Var, g75Var);
+                if (x8bVar.e > 0 && (Q = LaunchActivity.Q()) != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    Q.showAsSheet(new k9b(), obj);
+                    return;
+                }
                 return;
             default:
-                dg9 dg9Var2 = (dg9) recyclerView;
-                em0.a(dg9Var2, canvas, rectF, dg9Var2, g75Var);
+                if (x8bVar.e > 0 && (Q2 = LaunchActivity.Q()) != 0) {
+                    ?? obj2 = new Object();
+                    obj2.a = true;
+                    Q2.showAsSheet(new k9b(), obj2);
+                    return;
+                }
                 return;
         }
     }

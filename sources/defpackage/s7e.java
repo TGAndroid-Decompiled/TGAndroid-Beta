@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class s7e {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            throw new NullPointerException("null value in entry: " + obj + "=null");
-        }
-        throw new NullPointerException("null key in entry: null=" + obj2);
+public final class s7e implements gz7 {
+    public static final s7e a = new Object();
+
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
+        throw new ClassCastException();
     }
 }

@@ -1,182 +1,170 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class ia7 implements yxb {
-    public final TextPaint a = new TextPaint();
-    public final TextPaint b = new TextPaint();
-    public final TextPaint c = new TextPaint();
-    public final vha d = new vha();
-    public final i58 e;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+public final class ia7 extends cc5 {
+    public final byte S;
+    public final KeyEvent.Callback T;
 
-    public ia7(i58 i58Var) {
-        this.e = i58Var;
-        for (int i : ct8.G(3)) {
-            this.d.i(i).c.a(-16777216);
-        }
-        this.a.setTextSize(bm.M(Math.max(16, goa.S0) - 2));
-        this.b.setTextSize(bm.M(Math.max(16, goa.S0) - 2));
-        this.c.setTextSize(bm.M(15.0f));
-        this.c.setTypeface(bm.o());
+    public ia7(KeyEvent.Callback callback, byte b) {
+        super(true);
+        this.S = b;
+        this.T = callback;
     }
 
     @Override
-    public final boolean a() {
-        return this.e.D0;
-    }
-
-    @Override
-    public final ColorFilter b() {
-        return cyb.p3;
-    }
-
-    @Override
-    public final Paint c(String str) {
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1490966183:
-                if (str.equals("paintChatActionText2")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 1712385955:
-                if (str.equals("paintChatBotButton")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 2030114297:
-                if (str.equals("paintChatActionText")) {
-                    c = 2;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
+    public final boolean A1(View view) {
+        switch (this.S) {
             case 0:
-                return this.b;
+                if (!(view instanceof yd2)) {
+                    return false;
+                }
+                return !((yd2) view).getMessageObject().Q3();
             case 1:
-                return this.c;
-            case 2:
-                return this.a;
+                return false;
             default:
-                return cyb.U0(str);
+                if (!(view instanceof yd2)) {
+                    return false;
+                }
+                return !((yd2) view).getMessageObject().Q3();
         }
     }
 
     @Override
-    public final vha d() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean e() {
-        return goa.C0;
-    }
-
-    @Override
-    public final int f(int i) {
-        return i(i);
-    }
-
-    @Override
-    public final boolean g() {
-        return false;
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        i58 i58Var = this.e;
-        ia7 ia7Var = i58Var.F0;
-        if (str.equals("drawableMsgIn")) {
-            z97 z97Var = i58Var.G0;
-            if (z97Var == null) {
-                z97 z97Var2 = new z97(0, false, false, ia7Var);
-                i58Var.G0 = z97Var2;
-                return z97Var2;
-            }
-            return z97Var;
-        } else if (str.equals("drawableMsgInSelected")) {
-            z97 z97Var3 = i58Var.H0;
-            if (z97Var3 == null) {
-                z97 z97Var4 = new z97(0, false, true, ia7Var);
-                i58Var.H0 = z97Var4;
-                return z97Var4;
-            }
-            return z97Var3;
-        } else if (str.equals("drawableMsgOut")) {
-            z97 z97Var5 = i58Var.I0;
-            if (z97Var5 == null) {
-                z97 z97Var6 = new z97(0, true, false, ia7Var);
-                i58Var.I0 = z97Var6;
-                return z97Var6;
-            }
-            return z97Var5;
-        } else if (str.equals("drawableMsgOutSelected")) {
-            z97 z97Var7 = i58Var.J0;
-            if (z97Var7 == null) {
-                z97 z97Var8 = new z97(0, true, true, ia7Var);
-                i58Var.J0 = z97Var8;
-                return z97Var8;
-            }
-            return z97Var7;
-        } else if (str.equals("drawableMsgInMedia")) {
-            z97 z97Var9 = i58Var.K0;
-            if (z97Var9 == null) {
-                z97Var9 = new z97(1, false, false, ia7Var);
-                i58Var.K0 = z97Var9;
-            }
-            z97Var9.invalidateSelf();
-            return i58Var.K0;
-        } else if (str.equals("drawableMsgInMediaSelected")) {
-            z97 z97Var10 = i58Var.L0;
-            if (z97Var10 == null) {
-                z97 z97Var11 = new z97(1, false, true, ia7Var);
-                i58Var.L0 = z97Var11;
-                return z97Var11;
-            }
-            return z97Var10;
-        } else if (str.equals("drawableMsgOutMedia")) {
-            z97 z97Var12 = i58Var.M0;
-            if (z97Var12 == null) {
-                z97 z97Var13 = new z97(1, true, false, ia7Var);
-                i58Var.M0 = z97Var13;
-                return z97Var13;
-            }
-            return z97Var12;
-        } else if (str.equals("drawableMsgOutMediaSelected")) {
-            z97 z97Var14 = i58Var.N0;
-            if (z97Var14 == null) {
-                z97 z97Var15 = new z97(1, true, true, ia7Var);
-                i58Var.N0 = z97Var15;
-                return z97Var15;
-            }
-            return z97Var14;
-        } else {
-            return cyb.P0(str);
+    public final void a0(yj2 yj2Var, ch9 ch9Var) {
+        switch (this.S) {
+            case 1:
+                boolean z = o21.a;
+                try {
+                    super.a0(yj2Var, ch9Var);
+                    return;
+                } catch (Exception e) {
+                    cg4.g(e, true);
+                    bm.f3(new da7(this, (byte) 1));
+                    return;
+                }
+            default:
+                super.a0(yj2Var, ch9Var);
+                return;
         }
     }
 
     @Override
-    public final int i(int i) {
-        return this.e.E0.get(i, cyb.v0(null, i, false));
+    public final int j(ch9 ch9Var) {
+        switch (this.S) {
+            case 2:
+                return A0(ch9Var);
+            default:
+                return super.j(ch9Var);
+        }
     }
 
     @Override
-    public final int k(int i) {
-        return i(i);
+    public final int k(ch9 ch9Var) {
+        switch (this.S) {
+            case 2:
+                return B0(ch9Var);
+            default:
+                return super.k(ch9Var);
+        }
     }
 
     @Override
-    public final yxb h() {
-        return this;
+    public final int l(ch9 ch9Var) {
+        switch (this.S) {
+            case 2:
+                return C0(ch9Var);
+            default:
+                return super.l(ch9Var);
+        }
     }
 
     @Override
-    public final void j(int i, int i2) {
+    public final boolean x0() {
+        switch (this.S) {
+            case 0:
+                return false;
+            case 1:
+            default:
+                return super.x0();
+            case 2:
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean z1(int i) {
+        ta7 d;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = this.S;
+        KeyEvent.Callback callback = this.T;
+        switch (b4) {
+            case 0:
+                j58 j58Var = (j58) callback;
+                ArrayList arrayList = j58Var.u0;
+                int size = (arrayList.size() - 1) - i;
+                wa7 wa7Var = j58Var.v0;
+                if (wa7Var != null && size >= 0 && size < arrayList.size() && (d = wa7Var.d((bb7) arrayList.get(size))) != null && d.a != d.b && (b = d.c) == d.d && b != 0) {
+                    int size2 = wa7Var.e.size();
+                    for (int i2 = 0; i2 < size2; i2++) {
+                        ta7 ta7Var = (ta7) wa7Var.e.get(i2);
+                        if (ta7Var != d) {
+                            byte b5 = ta7Var.c;
+                            byte b6 = d.c;
+                            if (b5 <= b6 && ta7Var.d >= b6) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            case 1:
+                xb7 xb7Var = (xb7) callback;
+                bb7 bb7Var = (bb7) xb7Var.r.f.get(i);
+                wa7 c = xb7Var.c(bb7Var);
+                if (c != null) {
+                    ArrayList arrayList2 = c.e;
+                    ta7 d2 = c.d(bb7Var);
+                    if (d2.a != d2.b && (b2 = d2.c) == d2.d && b2 != 0) {
+                        int size3 = arrayList2.size();
+                        for (int i3 = 0; i3 < size3; i3++) {
+                            ta7 ta7Var2 = (ta7) arrayList2.get(i3);
+                            if (ta7Var2 != d2) {
+                                byte b7 = ta7Var2.c;
+                                byte b8 = d2.c;
+                                if (b7 <= b8 && ta7Var2.d >= b8) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+                return false;
+            default:
+                cd7 cd7Var = (cd7) callback;
+                bb7 bb7Var2 = (bb7) cd7Var.N.get((A() - 1) - i);
+                wa7 j = cd7Var.j(bb7Var2);
+                if (j != null) {
+                    ArrayList arrayList3 = j.e;
+                    ta7 d3 = j.d(bb7Var2);
+                    if (d3.a != d3.b && (b3 = d3.c) == d3.d && b3 != 0) {
+                        int size4 = arrayList3.size();
+                        for (int i4 = 0; i4 < size4; i4++) {
+                            ta7 ta7Var3 = (ta7) arrayList3.get(i4);
+                            if (ta7Var3 != d3) {
+                                byte b9 = ta7Var3.c;
+                                byte b10 = d3.c;
+                                if (b9 <= b10 && ta7Var3.d >= b10) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+                return false;
+        }
     }
 }

@@ -1,61 +1,159 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.LinkedList;
-public final class ih4 extends z1 {
-    public static final xl4 d;
-    public static final xl4 e;
-    public String a;
-    public long b;
-    public LinkedList c;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import j$.util.concurrent.ConcurrentMap$EL;
+import java.io.File;
+import java.io.RandomAccessFile;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class ih4 implements ca3, if4 {
+    public static final ConcurrentHashMap I = new ConcurrentHashMap();
+    public static final ConcurrentHashMap J = new ConcurrentHashMap();
+    public boolean E = true;
+    public final ArrayList F = new ArrayList(1);
+    public int G;
+    public ia3 H;
+    public hf4 a;
+    public Uri b;
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long h;
+    public CountDownLatch n;
+    public RandomAccessFile r;
+    public TLRPC.TL_document s;
+    public Object w;
+    public int x;
+    public File y;
 
-    static {
-        rb4 rb4Var = new rb4(ih4.class, "FileTypeBox.java");
-        d = rb4Var.e(rb4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
-        rb4Var.e(rb4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
-        rb4Var.e(rb4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
-        e = rb4Var.e(rb4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
-        rb4Var.e(rb4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
-        rb4Var.e(rb4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
-    }
-
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = g1f.b(byteBuffer);
-        this.b = g1f.g(byteBuffer);
-        int remaining = byteBuffer.remaining() / 4;
-        this.c = new LinkedList();
-        for (int i = 0; i < remaining; i++) {
-            this.c.add(g1f.b(byteBuffer));
+    public static Uri j(int i, Object obj, TLRPC.Document document) {
+        String s = xf4.s(null, document);
+        xf4.H(i);
+        File K = xf4.K(document);
+        if (K != null && K.exists()) {
+            return Uri.fromFile(K);
+        }
+        try {
+            StringBuilder sb = new StringBuilder("?account=");
+            sb.append(i);
+            sb.append("&id=");
+            sb.append(document.id);
+            sb.append("&hash=");
+            sb.append(document.access_hash);
+            sb.append("&dc=");
+            sb.append(document.dc_id);
+            sb.append("&size=");
+            sb.append(document.size);
+            sb.append("&mime=");
+            sb.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+            sb.append("&rid=");
+            sb.append(xf4.H(i).G(obj));
+            sb.append("&name=");
+            sb.append(URLEncoder.encode(xf4.C(document), "UTF-8"));
+            sb.append("&reference=");
+            byte[] bArr = document.file_reference;
+            if (bArr == null) {
+                bArr = new byte[0];
+            }
+            sb.append(Utilities.f(bArr));
+            String sb2 = sb.toString();
+            return Uri.parse("tg://" + s + sb2);
+        } catch (UnsupportedEncodingException e) {
+            cg4.g(e, true);
+            return null;
         }
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        byteBuffer.put(b06.d(this.a));
-        byteBuffer.putInt((int) this.b);
-        for (String str : this.c) {
-            byteBuffer.put(b06.d(str));
+    public final void a() {
+        CountDownLatch countDownLatch = this.n;
+        this.n = null;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
         }
     }
 
     @Override
-    public final long getContentSize() {
-        return (this.c.size() << 2) + 8;
+    public final void addTransferListener(ddc ddcVar) {
+        ddcVar.getClass();
+        ArrayList arrayList = this.F;
+        if (!arrayList.contains(ddcVar)) {
+            arrayList.add(ddcVar);
+            this.G++;
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
-        ds1.s(rb4.b(d, this, this));
-        sb.append(this.a);
-        sb.append(";minorVersion=");
-        ds1.s(rb4.b(e, this, this));
-        sb.append(this.b);
-        for (String str : this.c) {
-            sb.append(";compatibleBrand=");
-            sb.append(str);
+    public final void c(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih4.c(int):void");
+    }
+
+    @Override
+    public final void close() {
+        cg4.d("FileStreamLoadOperation " + this.s.id + " close me=" + this);
+        hf4 hf4Var = this.a;
+        if (hf4Var != null) {
+            Utilities.d.b(new ye4(hf4Var, this, (byte) 1));
         }
-        sb.append("]");
-        return sb.toString();
+        RandomAccessFile randomAccessFile = this.r;
+        if (randomAccessFile != null) {
+            try {
+                randomAccessFile.close();
+            } catch (Exception e) {
+                cg4.g(e, true);
+            }
+            this.r = null;
+        }
+        this.b = null;
+        I.remove(Long.valueOf(this.s.id));
+        if (this.f) {
+            this.f = false;
+            ia3 ia3Var = this.H;
+            String str = pmc.a;
+            for (int i = 0; i < this.G; i++) {
+                ((gd3) ((ddc) this.F.get(i))).g(ia3Var, this.E);
+            }
+            this.H = null;
+        }
+        CountDownLatch countDownLatch = this.n;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            this.n = null;
+        }
+    }
+
+    public final int e() {
+        Integer num = (Integer) ConcurrentMap$EL.getOrDefault(J, Long.valueOf(this.s.id), null);
+        if (num != null) {
+            return num.intValue();
+        }
+        return 3;
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return Collections.EMPTY_MAP;
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(defpackage.ia3 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih4.open(ia3):long");
+    }
+
+    @Override
+    public final int read(byte[] r27, int r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih4.read(byte[], int, int):int");
     }
 }

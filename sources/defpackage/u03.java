@@ -18,7 +18,7 @@ public final class u03 {
     public final boolean D;
     public boolean E;
     public View F;
-    public final yxb H;
+    public final ayb H;
     public boolean a;
     public Paint d;
     public int g;
@@ -42,14 +42,14 @@ public final class u03 {
     public TextPaint e = new TextPaint(1);
     public final RectF f = new RectF();
     public float k = 1.0f;
-    public int u = cyb.dg;
-    public int v = cyb.eg;
+    public int u = eyb.dg;
+    public int v = eyb.eg;
     public int y = 17;
     public byte G = 0;
 
-    public u03(yxb yxbVar, View view, boolean z) {
+    public u03(ayb aybVar, View view, boolean z) {
         this.F = view;
-        this.H = yxbVar;
+        this.H = aybVar;
         this.D = z;
         if (z) {
             Paint paint = new Paint(1);
@@ -71,9 +71,9 @@ public final class u03 {
         boolean z3 = true;
         if (b != 1 && b != 2) {
             int i = this.u;
-            yxb yxbVar = this.H;
-            int u0 = cyb.u0(i, yxbVar);
-            int u02 = cyb.u0(this.v, yxbVar);
+            ayb aybVar = this.H;
+            int u0 = eyb.u0(i, aybVar);
+            int u02 = eyb.u0(this.v, aybVar);
             if (this.t != u0) {
                 this.t = u0;
                 this.e.setColor(u0);
@@ -98,7 +98,7 @@ public final class u03 {
                 if (i3 == i4) {
                     z = i3;
                 } else {
-                    z = io4.z(1.0f, f3, i4, i3 * f3);
+                    z = jo4.z(1.0f, f3, i4, i3 * f3);
                 }
                 e(z);
                 if (this.i) {
@@ -144,7 +144,7 @@ public final class u03 {
                     if (!z3) {
                         M4 = -M4;
                     }
-                    canvas.translate(f8, io4.z(1.0f, f3, M4, M3));
+                    canvas.translate(f8, jo4.z(1.0f, f3, M4, M3));
                     this.e.setAlpha((int) (f3 * 255.0f));
                     this.p.draw(canvas);
                     canvas.restore();
@@ -156,7 +156,7 @@ public final class u03 {
                     if (!z3) {
                         M6 = -M6;
                     }
-                    canvas.translate(f9, io4.z(1.0f, f3, M6, M5));
+                    canvas.translate(f9, jo4.z(1.0f, f3, M6, M5));
                     this.e.setAlpha((int) (f3 * 255.0f));
                     this.m.draw(canvas);
                     canvas.restore();

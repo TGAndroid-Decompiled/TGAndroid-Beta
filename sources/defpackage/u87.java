@@ -1,93 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MenuItem;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
-public abstract class u87 implements yta, e97, AdapterView.OnItemClickListener {
-    public Rect a;
+public interface u87 {
+    boolean a();
 
-    public static int m(ListAdapter listAdapter, Context context, int i) {
-        int count = listAdapter.getCount();
-        FrameLayout frameLayout = null;
-        View view = null;
-        int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < count; i4++) {
-            int itemViewType = listAdapter.getItemViewType(i4);
-            if (itemViewType != i3) {
-                view = null;
-                i3 = itemViewType;
-            }
-            if (frameLayout == null) {
-                frameLayout = new FrameLayout(context);
-            }
-            view = listAdapter.getView(i4, view, frameLayout);
-            view.measure(0, 0);
-            int measuredWidth = view.getMeasuredWidth();
-            if (measuredWidth >= i) {
-                return i;
-            }
-            if (measuredWidth > i2) {
-                i2 = measuredWidth;
-            }
-        }
-        return i2;
-    }
+    void b(lva lvaVar, t7 t7Var);
 
-    @Override
-    public final boolean g(o87 o87Var) {
-        return false;
-    }
+    boolean c(t7 t7Var, RectF rectF);
 
-    @Override
-    public final boolean i(o87 o87Var) {
-        return false;
-    }
+    boolean e();
 
-    public abstract void n(View view);
+    boolean f(t7 t7Var);
 
-    public abstract void o(boolean z);
+    boolean g();
 
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        h87 h87Var;
-        int i2;
-        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
-        if (listAdapter instanceof HeaderViewListAdapter) {
-            h87Var = (h87) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter();
-        } else {
-            h87Var = (h87) listAdapter;
-        }
-        k87 k87Var = h87Var.a;
-        MenuItem menuItem = (MenuItem) listAdapter.getItem(i);
-        if (!(this instanceof te1)) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        k87Var.q(menuItem, this, i2);
-    }
+    int getButtonsGlassBackgroundColor();
 
-    public abstract void p(int i);
+    jm0 getButtonsGlassColorProvider();
 
-    public abstract void q(int i);
+    int getMenuAnchorTint();
 
-    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
+    int getMenuDimAlpha();
 
-    public abstract void s(boolean z);
+    int getMenuExtraBelow();
 
-    public abstract void t(int i);
+    jm0 getMenuGlassColorProvider();
 
-    public void l(k87 k87Var) {
-    }
+    View getMenuHostView();
 
-    @Override
-    public final void k(Context context, k87 k87Var) {
-    }
+    int getMenuMaxHeight();
+
+    ayb getMenuResourcesProvider();
+
+    int getMenuRise();
+
+    int getMenuShiftX();
+
+    int getMenuShiftY();
+
+    View getMenuView();
+
+    lva getOpenMenuOverlay();
+
+    boolean h();
+
+    boolean i();
+
+    boolean j(t7 t7Var);
+
+    rm0 k(lva lvaVar);
+
+    boolean l();
+
+    void setMenuGlassFrostedProgress(float f);
 }

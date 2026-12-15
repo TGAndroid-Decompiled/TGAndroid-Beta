@@ -1,30 +1,15 @@
 package defpackage;
-public final class yzd extends bkc {
-    public static final Object c = new Object();
-    public Object b;
+public final class yzd {
+    public static final yzd a;
+    public static final yzd[] b;
 
-    public yzd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new yzd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        g95.p();
-        return null;
+    public static yzd[] values() {
+        return (yzd[]) b.clone();
     }
 }

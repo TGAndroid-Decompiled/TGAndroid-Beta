@@ -1,24 +1,17 @@
 package defpackage;
-public enum s4c extends a7c {
+public enum s4c extends c7c {
     public s4c() {
-        super("ScriptDataLessthanSign", 16);
+        super("RawtextEndTagOpen", 14);
     }
 
     @Override
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d != '!') {
-            if (d != '/') {
-                k4cVar.h("<");
-                ul1Var.q();
-                k4cVar.c = a7c.f;
-                return;
-            }
-            k4cVar.e();
-            k4cVar.c = a7c.H;
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            m4cVar.d(false);
+            m4cVar.c = c7c.F;
             return;
         }
-        k4cVar.h("<!");
-        k4cVar.c = a7c.J;
+        m4cVar.h("</");
+        m4cVar.c = c7c.e;
     }
 }

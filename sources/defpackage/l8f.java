@@ -1,32 +1,18 @@
 package defpackage;
-public final class l8f implements u9f {
-    public u9f[] a;
+public enum l8f implements szd {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (u9f u9fVar : this.a) {
-            if (u9fVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    l8f(int i) {
+        this.a = i;
     }
 
     @Override
-    public final icf zzb(Class cls) {
-        u9f[] u9fVarArr;
-        String str;
-        for (u9f u9fVar : this.a) {
-            if (u9fVar.zza(cls)) {
-                return u9fVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+    public final int zza() {
+        return this.a;
     }
 }

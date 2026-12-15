@@ -1,117 +1,94 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Message;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.SystemClock;
 import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class c17 implements IBinder.DeathRecipient {
-    public final bv6 a = new bv6(this);
-    public md3 b;
-    public cv6 c;
-    public final byte d;
-    public final dq e;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+public final class c17 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public long d;
+    public final g17 e;
 
-    public c17(dq dqVar, byte b) {
-        this.d = b;
-        this.e = dqVar;
+    public c17(g17 g17Var) {
+        Bitmap bitmap;
+        this.e = g17Var;
+        MediaDescriptionCompat mediaDescriptionCompat = g17Var.m0;
+        if (mediaDescriptionCompat == null) {
+            bitmap = null;
+        } else {
+            bitmap = mediaDescriptionCompat.e;
+        }
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
+        }
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = g17Var.m0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
     }
 
-    public final void a(MediaMetadataCompat mediaMetadataCompat) {
-        byte b = this.d;
-        MediaDescriptionCompat mediaDescriptionCompat = null;
-        dq dqVar = this.e;
-        switch (b) {
-            case 0:
-                f17 f17Var = (f17) dqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                f17Var.m0 = mediaDescriptionCompat;
-                f17Var.r();
-                f17Var.q(false);
-                return;
-            default:
-                a27 a27Var = (a27) dqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                a27Var.c0 = mediaDescriptionCompat;
-                a27Var.f();
-                a27Var.k();
-                return;
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            short s = g17.G0;
+            openConnection.setConnectTimeout(s);
+            openConnection.setReadTimeout(s);
+            openInputStream = openConnection.getInputStream();
+        } else {
+            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
         }
-    }
-
-    public final void b(PlaybackStateCompat playbackStateCompat) {
-        switch (this.d) {
-            case 0:
-                f17 f17Var = (f17) this.e;
-                f17Var.l0 = playbackStateCompat;
-                f17Var.q(false);
-                return;
-            default:
-                return;
+        if (openInputStream == null) {
+            return null;
         }
+        return new BufferedInputStream(openInputStream);
     }
 
     @Override
-    public final void binderDied() {
-        e(8, null, null);
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c17.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
-    public final void d() {
-        byte b = this.d;
-        dq dqVar = this.e;
-        switch (b) {
-            case 0:
-                f17 f17Var = (f17) dqVar;
-                xt4 xt4Var = f17Var.j0;
-                if (xt4Var != null) {
-                    xt4Var.l0(f17Var.k0);
-                    f17Var.j0 = null;
-                    return;
-                }
-                return;
-            default:
-                a27 a27Var = (a27) dqVar;
-                xt4 xt4Var2 = a27Var.a0;
-                if (xt4Var2 != null) {
-                    xt4Var2.l0(a27Var.b0);
-                    a27Var.a0 = null;
-                    return;
-                }
-                return;
-        }
-    }
-
-    public final void e(int i, Object obj, Bundle bundle) {
-        md3 md3Var = this.b;
-        if (md3Var != null) {
-            Message obtainMessage = md3Var.obtainMessage(i, obj);
-            obtainMessage.setData(bundle);
-            obtainMessage.sendToTarget();
-        }
-    }
-
-    public final void f(Handler handler) {
-        if (handler == null) {
-            md3 md3Var = this.b;
-            if (md3Var != null) {
-                md3Var.b = false;
-                md3Var.removeCallbacksAndMessages(null);
-                this.b = null;
-                return;
-            }
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        g17 g17Var = this.e;
+        g17Var.n0 = null;
+        Bitmap bitmap2 = g17Var.o0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(g17Var.p0, uri)) {
             return;
         }
-        md3 md3Var2 = new md3(this, handler.getLooper());
-        this.b = md3Var2;
-        md3Var2.b = true;
+        g17Var.o0 = bitmap3;
+        g17Var.r0 = bitmap;
+        g17Var.p0 = uri;
+        g17Var.s0 = this.c;
+        boolean z = true;
+        g17Var.q0 = true;
+        if (SystemClock.uptimeMillis() - this.d <= 120) {
+            z = false;
+        }
+        g17Var.q(z);
     }
 
-    public final void c(PlaybackStateCompat playbackStateCompat) {
+    @Override
+    public final void onPreExecute() {
+        this.d = SystemClock.uptimeMillis();
+        g17 g17Var = this.e;
+        g17Var.q0 = false;
+        g17Var.r0 = null;
+        g17Var.s0 = 0;
     }
 }

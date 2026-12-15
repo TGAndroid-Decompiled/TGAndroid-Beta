@@ -49,7 +49,7 @@ public final class f40 implements Runnable {
                     file = (File) ((b40) vj2Var3.c).d.remove(Long.valueOf(j3));
                 }
                 if (file != null) {
-                    ((b40) vj2Var3.c).a.post(new a40(vj2Var3, j3, (cu6) vj2Var3.b, file, (byte) 0));
+                    ((b40) vj2Var3.c).a.post(new a40(vj2Var3, j3, (du6) vj2Var3.b, file, (byte) 0));
                     return;
                 }
                 return;

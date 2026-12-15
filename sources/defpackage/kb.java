@@ -62,7 +62,7 @@ public abstract class kb {
             while (true) {
                 view2 = null;
                 if (view != null) {
-                    if (view.getParent() instanceof cu3) {
+                    if (view.getParent() instanceof du3) {
                         view2 = view;
                         break;
                     } else if (!(view.getParent() instanceof View)) {

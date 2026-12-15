@@ -46,8 +46,8 @@ public final class a61 {
             ArrayList arrayList = this.b;
             int indexOf = arrayList.indexOf(c);
             arrayList.remove(c);
-            rv7.f(this.a).k(rv7.L1, new Object[0]);
-            m41.b0(w51Var).U(hi6.M0(2131752690, null), true, new pl7(this, indexOf, c, (byte) 8), new xw0(this, str, c, (byte) 7)).j();
+            sv7.f(this.a).k(sv7.L1, new Object[0]);
+            m41.b0(w51Var).U(ii6.M0(2131752690, null), true, new ql7(this, indexOf, c, (byte) 8), new xw0(this, str, c, (byte) 7)).j();
         }
     }
 
@@ -103,8 +103,8 @@ public final class a61 {
                 this.c = true;
                 int i = this.a;
                 if (z) {
-                    zl7 a0 = zl7.a0(i);
-                    a0.a.b(new pg7(this, a0, z2, (byte) 6));
+                    am7 a0 = am7.a0(i);
+                    a0.a.b(new qg7(this, a0, z2, (byte) 6));
                     return;
                 }
                 ConnectionsManager.getInstance(i).sendRequest(new TL_account.getBusinessChatLinks(), new y51(this, (byte) 0));
@@ -114,7 +114,7 @@ public final class a61 {
 
     public final void f() {
         ArrayList arrayList = new ArrayList(this.b);
-        zl7 a0 = zl7.a0(this.a);
+        am7 a0 = am7.a0(this.a);
         a0.a.b(new z51(a0, arrayList, (byte) 0));
     }
 }

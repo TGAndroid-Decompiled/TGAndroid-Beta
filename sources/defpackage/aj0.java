@@ -25,11 +25,11 @@ public final class aj0 extends View {
         Paint paint = this.c;
         for (int i2 = 0; i2 < this.d; i2++) {
             if (i2 < this.e) {
-                i = cyb.g5;
+                i = eyb.g5;
             } else {
-                i = cyb.n5;
+                i = eyb.n5;
             }
-            paint.setColor(cyb.v0(null, i, false));
+            paint.setColor(eyb.v0(null, i, false));
             if (i2 < this.e) {
                 bitmap = this.a;
             } else {
@@ -42,7 +42,7 @@ public final class aj0 extends View {
     @Override
     public final void onMeasure(int i, int i2) {
         byte b = this.d;
-        setMeasuredDimension(ps9.x(16.0f, b - 1, bm.M(32.0f) * b), bm.M(32.0f));
+        setMeasuredDimension(qs9.x(16.0f, b - 1, bm.M(32.0f) * b), bm.M(32.0f));
     }
 
     @Override
@@ -67,7 +67,7 @@ public final class aj0 extends View {
                     } else {
                         i2 = 2131745274;
                     }
-                    textView.setText(hi6.M0(i2, null).toUpperCase());
+                    textView.setText(ii6.M0(i2, null).toUpperCase());
                 }
                 invalidate();
                 return true;

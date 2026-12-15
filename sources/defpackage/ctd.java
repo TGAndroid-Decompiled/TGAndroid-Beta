@@ -1,31 +1,84 @@
 package defpackage;
 
-import android.util.Log;
-public final class ctd implements Runnable {
-    public final byte a;
-    public final qtd b;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+public final class ctd {
+    public final iqd a;
+    public boolean b;
+    public long c;
+    public long d;
 
-    public ctd(qtd qtdVar, byte b) {
-        this.a = b;
-        this.b = qtdVar;
+    public ctd(iqd iqdVar) {
+        if (iqdVar != null) {
+            this.a = iqdVar;
+        } else {
+            zad.f("ticker");
+            throw null;
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        qtd qtdVar = this.b;
-        switch (b) {
-            case 0:
-                bl6 bl6Var = qtd.i;
-                Log.i(bl6Var.a, bl6Var.d("transfer with type = %d has timed out", Integer.valueOf(qtdVar.e)));
-                qtdVar.b(101);
-                return;
-            default:
-                zz8 zz8Var = new zz8(qtdVar, (byte) 29);
-                gja gjaVar = qtdVar.f;
-                j7f.h(gjaVar);
-                gjaVar.a(zz8Var);
-                return;
+    public final void a() {
+        if (!this.b) {
+            this.b = true;
+            this.d = this.a.a();
+            return;
         }
+        trb.b("This stopwatch is already running.");
+    }
+
+    public final String toString() {
+        long j;
+        TimeUnit timeUnit;
+        String str;
+        if (this.b) {
+            j = (this.a.a() - this.d) + this.c;
+        } else {
+            j = this.c;
+        }
+        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        if (i > 0) {
+            timeUnit = TimeUnit.DAYS;
+        } else if (j / 3600000000000L > 0) {
+            timeUnit = TimeUnit.HOURS;
+        } else if (j / 60000000000L > 0) {
+            timeUnit = TimeUnit.MINUTES;
+        } else if (j / 1000000000 > 0) {
+            timeUnit = TimeUnit.SECONDS;
+        } else if (j / 1000000 > 0) {
+            timeUnit = TimeUnit.MILLISECONDS;
+        } else if (j / 1000 > 0) {
+            timeUnit = TimeUnit.MICROSECONDS;
+        } else {
+            timeUnit = timeUnit2;
+        }
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
+        switch (xsd.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                h95.i();
+                return null;
+        }
+        return jo4.x(format, " ", str);
     }
 }

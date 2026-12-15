@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_account;
-public final class oj3 implements xmc {
+public final class oj3 implements zmc {
     public final byte a;
     public final om3 b;
 

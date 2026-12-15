@@ -1,42 +1,26 @@
 package defpackage;
-
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class vo7 implements View.OnClickListener {
+public final class vo7 implements Runnable {
     public final byte a;
-    public final bp7 b;
+    public final cp7 b;
 
-    public vo7(bp7 bp7Var, byte b) {
+    public vo7(cp7 cp7Var, byte b) {
         this.a = b;
-        this.b = bp7Var;
+        this.b = cp7Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        bp7 bp7Var = this.b;
+        cp7 cp7Var = this.b;
         switch (b) {
             case 0:
-                ap7 ap7Var = bp7Var.h2;
-                HashSet hashSet = bp7Var.U1;
-                if (hashSet.size() != 0 && ap7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : bp7Var.Z1.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    ap7Var.a(arrayList);
-                    bp7Var.dismiss();
-                    return;
-                }
+                cp7Var.dismiss();
+                return;
+            case 1:
+                cp7Var.W0(true, false);
                 return;
             default:
-                bp7Var.U1.clear();
-                bp7Var.P1.d.b(true);
-                bp7Var.W0(true, false);
+                cp7Var.W0(true, false);
                 return;
         }
     }

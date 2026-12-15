@@ -1,11 +1,13 @@
 package defpackage;
-public final class k3d {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
+public final class k3d implements Runnable {
+    public final p3d a;
+
+    public k3d(p3d p3dVar) {
+        this.a = p3dVar;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k3d.run():void");
+    }
 }

@@ -2,95 +2,173 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.PointF;
+import android.util.DisplayMetrics;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.LinearInterpolator;
-public class pb6 extends ah9 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
+public class pb6 extends bh9 {
+    public static final boolean q;
+    public PointF k;
+    public final DisplayMetrics l;
+    public float n;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator();
+    public boolean m = false;
+    public int o = 0;
+    public int p = 0;
 
-    public pb6(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
+    static {
+        boolean z = o21.a;
+        q = true;
+    }
+
+    public pb6(Context context) {
+        this.l = context.getResources().getDisplayMetrics();
     }
 
     @Override
-    public final PointF a(int i) {
-        pg9 pg9Var = this.c;
-        if (pg9Var instanceof nb6) {
-            return ((nb6) pg9Var).D0(i);
-        }
-        return null;
-    }
-
-    @Override
-    public final void d(int i, int i2, zg9 zg9Var) {
+    public final void d(int i, int i2, ah9 ah9Var) {
+        PointF pointF;
         if (this.b.y.r() == 0) {
             h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        int i5 = 0;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i6 = this.m;
-        int i7 = i6 - i2;
-        if (i6 * i7 > 0) {
-            i5 = i7;
-        }
-        this.m = i5;
-        if (i4 == 0 && i5 == 0) {
-            PointF a = a(this.a);
-            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-                ah9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                zg9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
-                return;
+        } else if (q && (pointF = this.k) != null && (pointF.x * i < 0.0f || pointF.y * i2 < 0.0f)) {
+            trb.b("Scroll happened in the opposite direction of the target. Some calculations are wrong");
+        } else {
+            int i3 = this.o;
+            int i4 = i3 - i;
+            int i5 = 0;
+            if (i3 * i4 <= 0) {
+                i4 = 0;
             }
-            zg9Var.d = this.a;
-            h();
+            this.o = i4;
+            int i6 = this.p;
+            int i7 = i6 - i2;
+            if (i6 * i7 > 0) {
+                i5 = i7;
+            }
+            this.p = i5;
+            if (i4 == 0 && i5 == 0) {
+                q(ah9Var);
+            }
         }
     }
 
     @Override
     public final void f() {
-        this.m = 0;
-        this.l = 0;
+        this.p = 0;
+        this.o = 0;
+        this.k = null;
     }
 
     @Override
-    public final void g(android.view.View r8, defpackage.zg9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pb6.g(android.view.View, zg9):void");
+    public void g(View view, ah9 ah9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            ah9Var.b(-j, -k, m, this.j);
+        }
     }
 
-    @Override
-    public void e() {
+    public int i(int i, int i2, int i3, int i4, int i5) {
+        if (i5 != -1) {
+            if (i5 != 0) {
+                if (i5 == 1) {
+                    return i4 - i2;
+                }
+                hi6.j("snap preference should be one of the constants defined in SmoothScroller, starting with SNAP_");
+                return 0;
+            }
+            int i6 = i3 - i;
+            if (i6 > 0) {
+                return i6;
+            }
+            int i7 = i4 - i2;
+            if (i7 < 0) {
+                return i7;
+            }
+            return 0;
+        }
+        return i3 - i;
     }
 
-    public void i() {
+    public final int j(int i, View view) {
+        qg9 qg9Var = this.c;
+        if (qg9Var != null && qg9Var.d()) {
+            rg9 rg9Var = (rg9) view.getLayoutParams();
+            return i(qg9.w(view) - ((ViewGroup.MarginLayoutParams) rg9Var).leftMargin, qg9.x(view) + ((ViewGroup.MarginLayoutParams) rg9Var).rightMargin, qg9Var.C(), qg9Var.m - qg9Var.D(), i);
+        }
+        return 0;
     }
 
-    public pb6(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
+    public int k(int i, View view) {
+        qg9 qg9Var = this.c;
+        if (qg9Var != null && qg9Var.e()) {
+            rg9 rg9Var = (rg9) view.getLayoutParams();
+            return i(qg9.y(view) - ((ViewGroup.MarginLayoutParams) rg9Var).topMargin, qg9.v(view) + ((ViewGroup.MarginLayoutParams) rg9Var).bottomMargin, qg9Var.E(), qg9Var.n - qg9Var.B(), i);
+        }
+        return 0;
+    }
+
+    public float l(DisplayMetrics displayMetrics) {
+        return 25.0f / displayMetrics.densityDpi;
+    }
+
+    public int m(int i) {
+        return (int) Math.ceil(n(i) / 0.3356d);
+    }
+
+    public int n(int i) {
+        float abs = Math.abs(i);
+        if (!this.m) {
+            this.n = l(this.l);
+            this.m = true;
+        }
+        return (int) Math.ceil(abs * this.n);
+    }
+
+    public final int o() {
+        PointF pointF = this.k;
+        if (pointF != null) {
+            float f = pointF.x;
+            if (f != 0.0f) {
+                if (f > 0.0f) {
+                    return 1;
+                }
+                return -1;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    public int p() {
+        PointF pointF = this.k;
+        if (pointF != null) {
+            float f = pointF.y;
+            if (f != 0.0f) {
+                if (f > 0.0f) {
+                    return 1;
+                }
+                return -1;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    public void q(ah9 ah9Var) {
+        PointF a = a(this.a);
+        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+            bh9.b(a);
+            this.k = a;
+            this.o = (int) (a.x * 10000.0f);
+            this.p = (int) (a.y * 10000.0f);
+            ah9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.i);
+            return;
+        }
+        ah9Var.d = this.a;
+        h();
     }
 }

@@ -5,7 +5,7 @@ import android.util.Log;
 import com.google.android.gms.tasks.TaskCompletionSource;
 public final class k93 {
     public final SharedPreferences a;
-    public final im4 b;
+    public final jm4 b;
     public final Object c;
     public TaskCompletionSource d;
     public boolean e;
@@ -13,8 +13,8 @@ public final class k93 {
     public Boolean g;
     public final TaskCompletionSource h;
 
-    public k93(defpackage.im4 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k93.<init>(im4):void");
+    public k93(defpackage.jm4 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k93.<init>(jm4):void");
     }
 
     public final synchronized boolean a() {

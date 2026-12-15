@@ -1,49 +1,86 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-public final class jbc extends Drawable {
-    public final Drawable a;
-    public final Paint b = new Paint(1);
-    public final RectF c = new RectF();
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class jbc extends yjc {
+    public final lp3 o3;
+    public final gn p3;
+    public Drawable q3;
+    public int r3;
+    public final Paint s3;
 
-    public jbc(Context context) {
-        this.a = o40.e(context, 2131231912);
+    public jbc(Activity activity, int i, gbc gbcVar, abc abcVar, abc abcVar2, ayb aybVar) {
+        super(activity, i, 0, false, gbcVar, abcVar, abcVar2, aybVar);
+        this.o3 = new lp3((byte) 8);
+        this.p3 = new gn(320L, this, f73.h);
+        this.s3 = new Paint(1);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Paint paint = this.b;
-        canvas.drawRoundRect(this.c, bm.M(10.0f), bm.M(10.0f), paint);
-        this.a.draw(canvas);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.c.set(rect);
-        int centerX = rect.centerX() - bm.M(12.0f);
-        int centerY = rect.centerY() - bm.M(12.0f);
-        this.a.setBounds(centerX, centerY, bm.M(24.0f) + centerX, bm.M(24.0f) + centerY);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.p3.d(canScrollVertically(-1));
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float height = getHeight();
+        float f = 0.0f;
+        for (int i2 = 0; i2 < getChildCount(); i2++) {
+            View childAt = getChildAt(i2);
+            if (childAt instanceof sbc) {
+                sbc sbcVar = (sbc) childAt;
+                if (sbcVar.F) {
+                    if (height > sbcVar.getY()) {
+                        height = sbcVar.getY();
+                        RecyclerView.T(sbcVar);
+                    }
+                    if (f < sbcVar.getY() + sbcVar.getHeight()) {
+                        f = sbcVar.getY() + sbcVar.getHeight();
+                        RecyclerView.T(sbcVar);
+                    }
+                }
+            }
+        }
+        if (f > height) {
+            int i3 = eyb.m9;
+            ayb aybVar = this.o2;
+            int u0 = eyb.u0(i3, aybVar);
+            Paint paint = this.s3;
+            paint.setColor(u0);
+            RectF rectF = bm.P;
+            rectF.set((getWidth() - bm.M(56.0f)) / 2.0f, height, (bm.M(56.0f) + getWidth()) / 2.0f, f);
+            canvas2.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
+            if (this.q3 == null) {
+                this.q3 = getContext().getResources().getDrawable(2131232211).mutate();
+            }
+            int u02 = eyb.u0(eyb.V8, aybVar);
+            if (this.r3 != u02) {
+                Drawable drawable = this.q3;
+                this.r3 = u02;
+                drawable.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+            }
+            this.q3.setBounds((int) (rectF.left + bm.M(4.0f)), (int) (rectF.top + bm.M(2.66f)), (int) (rectF.left + bm.M(13.66f)), (int) (rectF.top + bm.M(12.32f)));
+            this.q3.draw(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        if (i > 0) {
+            canvas2.save();
+            RectF rectF2 = bm.P;
+            rectF2.set(0.0f, 0.0f, getWidth(), bm.M(12.0f));
+            this.o3.q(canvas2, rectF2, 1, d);
+            canvas2.restore();
+            canvas2.restore();
+        }
     }
 }

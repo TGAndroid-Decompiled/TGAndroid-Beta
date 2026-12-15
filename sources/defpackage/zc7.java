@@ -1,45 +1,32 @@
 package defpackage;
-public final class zc7 extends cd2 {
-    public Runnable W;
+public final class zc7 implements Runnable {
+    public final byte a;
+    public final ad7 b;
 
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.W = null;
-        }
-        yc7 yc7Var = new yc7(this, (byte) 0);
-        this.W = yc7Var;
-        bm.f3(yc7Var);
+    public zc7(ad7 ad7Var, byte b) {
+        this.a = b;
+        this.b = ad7Var;
     }
 
     @Override
-    public final void V() {
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.W = null;
+    public final void run() {
+        byte b = this.a;
+        ad7 ad7Var = this.b;
+        switch (b) {
+            case 0:
+                ad7Var.W = null;
+                if (o21.a) {
+                    cg4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
+            default:
+                ad7Var.W = null;
+                if (o21.a) {
+                    cg4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
         }
-        if (o21.a) {
-            bg4.b("chatItemAnimator disable notifications");
-        }
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-        }
-        yc7 yc7Var = new yc7(this, (byte) 1);
-        this.W = yc7Var;
-        bm.f3(yc7Var);
-    }
-
-    @Override
-    public final void F() {
     }
 }

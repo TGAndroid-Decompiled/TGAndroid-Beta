@@ -1,35 +1,24 @@
 package defpackage;
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-public final class zz7 implements OnBackAnimationCallback {
-    public final sv4 a;
-    public final sv4 b;
-    public final qv4 c;
-    public final qv4 d;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+public final class zz7 {
+    public static final zz7 a = new Object();
 
-    public zz7(sv4 sv4Var, sv4 sv4Var2, qv4 qv4Var, qv4 qv4Var2) {
-        this.a = sv4Var;
-        this.b = sv4Var2;
-        this.c = qv4Var;
-        this.d = qv4Var2;
+    public final OnBackInvokedCallback a(rv4 rv4Var) {
+        rv4Var.getClass();
+        return new up(rv4Var, (byte) 1);
     }
 
-    public final void onBackCancelled() {
-        this.d.invoke();
+    public final void b(Object obj, int i, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
     }
 
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new qe0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new qe0(backEvent));
+    public final void c(Object obj, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

@@ -1,17 +1,26 @@
 package defpackage;
-public final class kpe implements fz7 {
-    public static final kpe a = new Object();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+public abstract class kpe {
+    public static final void a(d03 d03Var, Throwable th) {
+        Throwable runtimeException;
+        for (yk ykVar : h03.a) {
+            try {
+                ykVar.c(th);
+            } catch (Throwable th2) {
+                if (th == th2) {
+                    runtimeException = th;
+                } else {
+                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                    wve.a(runtimeException, th);
+                }
+                Thread currentThread = Thread.currentThread();
+                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
+            }
         }
-        throw new ClassCastException();
+        try {
+            wve.a(th, new uh3(d03Var));
+        } catch (Throwable unused) {
+        }
+        Thread currentThread2 = Thread.currentThread();
+        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
     }
 }

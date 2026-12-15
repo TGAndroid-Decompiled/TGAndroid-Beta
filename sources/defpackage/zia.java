@@ -1,33 +1,63 @@
 package defpackage;
-public final class zia {
-    public final fja a;
-    public final rs b;
 
-    public zia(fja fjaVar, rs rsVar) {
-        this.a = fjaVar;
-        this.b = rsVar;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class zia {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
+
+    static {
+        String str = pmc.a;
+        d = "0";
+        e = "1";
+        f = "2";
+    }
+
+    public zia(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        m7f.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof zia) {
-                zia ziaVar = (zia) obj;
-                if (!this.a.equals(ziaVar.a) || !this.b.equals(ziaVar.b)) {
-                    return false;
-                }
-                return true;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof zia)) {
             return false;
         }
-        return true;
+        zia ziaVar = (zia) obj;
+        if (this.a == ziaVar.a && Objects.equals(this.b, ziaVar.b)) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = this.a.hashCode();
-        return this.b.hashCode() + ((hashCode + (h84.SESSION_START.hashCode() * 31)) * 31);
+        return Objects.hash(Integer.valueOf(this.a), this.b);
     }
 
-    public final String toString() {
-        return "SessionEvent(eventType=" + h84.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+    public zia(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

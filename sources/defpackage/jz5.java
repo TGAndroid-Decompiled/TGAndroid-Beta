@@ -1,24 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-public final class jz5 extends alc {
-    public final TextView c0;
-    public final TextView d0;
+import java.util.HashSet;
+public final class jz5 extends FrameLayout implements xxb {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
+    public int d;
+    public int e;
+    public final mz5 f;
 
-    public jz5(Context context) {
-        super(context, 6, 0, true);
-        LinearLayout i = ps9.i(context, 1);
+    public jz5(mz5 mz5Var, Context context) {
+        super(context);
+        this.f = mz5Var;
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setBackground(eyb.I(46, eyb.v0(null, eyb.L7, false), eyb.v0(null, eyb.S7, false)));
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        imageView.setImageResource(2131231616);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, j3f.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        this.c0 = textView;
-        zu2.s(textView, cyb.A6, null, 1, 16.0f);
-        i.addView(textView, h3f.r(-2, -2, 5));
+        this.b = textView;
+        zu2.r(textView, 1, 16.0f);
+        gzb.X(textView, eyb.A6, null);
+        addView(textView, j3f.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
-        this.d0 = textView2;
-        ezb.X(textView2, cyb.t6, null);
-        textView2.setTextSize(1, 13.0f);
-        i.addView(textView2, h3f.t(-2, -2, 5, 0, 1, 0, 0));
-        addView(i, h3f.d(-2, -2.0f, (hi6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        this.c = textView2;
+        textView2.setTextSize(1, 14.0f);
+        gzb.X(textView2, eyb.s6, null);
+        addView(textView2, j3f.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        int v0 = eyb.v0(null, eyb.L7, false);
+        int v02 = eyb.v0(null, eyb.S7, false);
+        ImageView imageView = this.a;
+        if (imageView != null) {
+            if (v0 != this.d || v02 != this.e) {
+                this.d = v0;
+                this.e = v02;
+                imageView.setBackground(eyb.I(46, v0, v02));
+                invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

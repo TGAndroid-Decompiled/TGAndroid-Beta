@@ -34,25 +34,25 @@ public final class ak2 {
                         this.a.add(str);
                     }
                 } else {
-                    gi6.j("category must not be null");
+                    hi6.j("category must not be null");
                     return;
                 }
             }
         }
     }
 
-    public final g27 b() {
+    public final h27 b() {
         if (this.a == null) {
-            return g27.c;
+            return h27.c;
         }
         Bundle bundle = new Bundle();
         bundle.putStringArrayList("controlCategories", this.a);
-        return new g27(bundle, this.a);
+        return new h27(bundle, this.a);
     }
 
     public final void c(StringBuilder sb) {
         String str;
-        if (((Boolean) io4.l(1, this.a)).booleanValue()) {
+        if (((Boolean) jo4.l(1, this.a)).booleanValue()) {
             str = "</ol>";
         } else {
             str = "</ul>";

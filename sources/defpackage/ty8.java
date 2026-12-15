@@ -1,44 +1,37 @@
 package defpackage;
 
 import android.graphics.RectF;
-import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class ty8 implements ql7, sw2 {
-    public final ProfileActivity a;
+public final class ty8 implements Runnable {
+    public final byte a;
     public final TLRPC.User b;
 
-    public ty8(ProfileActivity profileActivity, TLRPC.User user) {
-        this.a = profileActivity;
+    public ty8(TLRPC.User user, byte b) {
+        this.a = b;
         this.b = user;
     }
 
     @Override
-    public final void a() {
-        RectF rectF = ProfileActivity.s7;
-        this.a.S2(this.b);
-    }
-
-    @Override
-    public final void n(boolean z) {
-        e eVar;
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.a;
-        if (profileActivity.getParentLayout() != null) {
-            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
-            if (fragmentStack != null && fragmentStack.size() >= 2) {
-                eVar = (e) ds1.p(2, fragmentStack);
-            } else {
-                eVar = null;
-            }
-            if (eVar instanceof gw1) {
-                ((ActionBarLayout) profileActivity.getParentLayout()).Z(fragmentStack.size() - 2);
-            }
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                bm.g("@" + tlc.p(user));
+                return;
+            case 1:
+                wu8.b1(new ArrayList(Arrays.asList(user)));
+                return;
+            case 2:
+                wu8.b1(new ArrayList(Arrays.asList(user)));
+                return;
+            default:
+                wu8.b1(new ArrayList(Arrays.asList(user)));
+                return;
         }
-        profileActivity.N1 = true;
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(rv7.L2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
     }
 }

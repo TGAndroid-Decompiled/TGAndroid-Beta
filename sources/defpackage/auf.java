@@ -1,3 +1,55 @@
 package defpackage;
-public final class auf extends ued implements fp5 {
+
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+public final class auf implements s2e {
+    public final WeakReference a;
+    public final msf b = new msf(this);
+
+    public auf(zmf zmfVar) {
+        this.a = new WeakReference(zmfVar);
+    }
+
+    @Override
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        zmf zmfVar = (zmf) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && zmfVar != null) {
+            zmfVar.a = null;
+            zmfVar.b = null;
+            zmfVar.c.i(null);
+            return true;
+        }
+        return cancel;
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.a instanceof a9e;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
+    }
 }

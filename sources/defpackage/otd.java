@@ -1,14 +1,48 @@
 package defpackage;
-public abstract class otd {
-    public static final xb4 a;
-    public static final xb4[] b;
+public final class otd extends wpd {
+    public static final otd r = new otd(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    static {
-        xb4 xb4Var = new xb4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        xb4 xb4Var2 = new xb4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        xb4 xb4Var3 = new xb4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        xb4 xb4Var4 = new xb4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = xb4Var4;
-        b = new xb4[]{xb4Var, xb4Var2, xb4Var3, xb4Var4, new xb4("fpnv_test_sessions", -1, 1L, true), new xb4("fpnv_verify_phone_number", -1, 1L, true)};
+    public otd(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+    }
+
+    @Override
+    public final Object get(int i) {
+        xif.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

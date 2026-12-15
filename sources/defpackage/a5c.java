@@ -1,38 +1,33 @@
 package defpackage;
-public enum a5c extends a7c {
+public enum a5c extends c7c {
     public a5c() {
-        super("ScriptDataEscapedDashDash", 23);
+        super("ScriptDataEscaped", 21);
     }
 
     @Override
-    public final void c(k4c k4cVar, ul1 ul1Var) {
+    public final void c(m4c m4cVar, ul1 ul1Var) {
         if (ul1Var.j()) {
-            k4cVar.l(this);
-            k4cVar.c = a7c.a;
+            m4cVar.l(this);
+            m4cVar.c = c7c.a;
             return;
         }
-        char d = ul1Var.d();
-        y4c y4cVar = a7c.L;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        k4cVar.f(d);
-                        k4cVar.c = y4cVar;
-                        return;
-                    }
-                    k4cVar.f(d);
-                    k4cVar.c = a7c.f;
+        char i = ul1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    m4cVar.h(ul1Var.g('-', '<', 0));
+                    return;
+                } else {
+                    m4cVar.a(c7c.O);
                     return;
                 }
-                k4cVar.c = a7c.O;
-                return;
             }
-            k4cVar.f(d);
+            m4cVar.f('-');
+            m4cVar.a(c7c.M);
             return;
         }
-        k4cVar.m(this);
-        k4cVar.f((char) 65533);
-        k4cVar.c = y4cVar;
+        m4cVar.m(this);
+        ul1Var.a();
+        m4cVar.f((char) 65533);
     }
 }

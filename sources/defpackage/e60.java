@@ -3,7 +3,7 @@ package defpackage;
 import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
 public final class e60 {
     public BiometricPrompt$AuthenticationCallback a;
-    public akd b;
+    public ckd b;
     public final uk0 c;
 
     public e60(uk0 uk0Var) {

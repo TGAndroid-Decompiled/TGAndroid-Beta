@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface lgd extends IInterface {
+public abstract class lgd extends ved implements ngd {
+    public static final int b = 0;
 }

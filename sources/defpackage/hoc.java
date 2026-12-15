@@ -1,87 +1,59 @@
 package defpackage;
+public final class hoc {
+    public static final int[] e = {31892, 34236, 39577, 42195, 48118, 51042, 55367, 58893, 63784, 68472, 70749, 76311, 79154, 84390, 87683, 92361, 96236, 102084, 102881, 110507, 110734, 117786, 119615, 126325, 127568, 133589, 136944, 141498, 145311, 150283, 152622, 158308, 161089, 167017};
+    public static final hoc[] f = a();
+    public final byte a;
+    public final int[] b;
+    public final oj0[] c;
+    public final int d;
 
-import android.os.Parcel;
-import android.util.SparseIntArray;
-public final class hoc extends goc {
-    public final SparseIntArray d;
-    public final Parcel e;
-    public final int f;
-    public final int g;
-    public final String h;
-    public int i;
-    public int j;
-    public int k;
-
-    public hoc(Parcel parcel) {
-        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new lva(0), new lva(0), new lva(0));
-    }
-
-    @Override
-    public final hoc a() {
-        Parcel parcel = this.e;
-        int dataPosition = parcel.dataPosition();
-        int i = this.j;
-        if (i == this.f) {
-            i = this.g;
+    public hoc(int i, int[] iArr, oj0... oj0VarArr) {
+        goc[] gocVarArr;
+        this.a = i;
+        this.b = iArr;
+        this.c = oj0VarArr;
+        oj0 oj0Var = oj0VarArr[0];
+        byte b = oj0Var.a;
+        int i2 = 0;
+        for (goc gocVar : (goc[]) oj0Var.b) {
+            i2 += (gocVar.b + b) * gocVar.a;
         }
-        return new hoc(parcel, dataPosition, i, o40.l(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
+        this.d = i2;
     }
 
-    @Override
-    public final boolean e(int i) {
-        while (true) {
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i2 < this.g) {
-                if (i3 != i) {
-                    if (String.valueOf(i3).compareTo(String.valueOf(i)) <= 0) {
-                        int i4 = this.j;
-                        Parcel parcel = this.e;
-                        parcel.setDataPosition(i4);
-                        int readInt = parcel.readInt();
-                        this.k = parcel.readInt();
-                        this.j += readInt;
-                    } else {
-                        return false;
-                    }
-                } else {
-                    return true;
-                }
-            } else if (i3 == i) {
-                return true;
-            } else {
-                return false;
+    public static hoc[] a() {
+        return new hoc[]{new hoc(1, new int[0], new oj0(7, new goc[]{new goc(1, 19)}), new oj0(10, new goc[]{new goc(1, 16)}), new oj0(13, new goc[]{new goc(1, 13)}), new oj0(17, new goc[]{new goc(1, 9)})), new hoc(2, new int[]{6, 18}, new oj0(10, new goc[]{new goc(1, 34)}), new oj0(16, new goc[]{new goc(1, 28)}), new oj0(22, new goc[]{new goc(1, 22)}), new oj0(28, new goc[]{new goc(1, 16)})), new hoc(3, new int[]{6, 22}, new oj0(15, new goc[]{new goc(1, 55)}), new oj0(26, new goc[]{new goc(1, 44)}), new oj0(18, new goc[]{new goc(2, 17)}), new oj0(22, new goc[]{new goc(2, 13)})), new hoc(4, new int[]{6, 26}, new oj0(20, new goc[]{new goc(1, 80)}), new oj0(18, new goc[]{new goc(2, 32)}), new oj0(26, new goc[]{new goc(2, 24)}), new oj0(16, new goc[]{new goc(4, 9)})), new hoc(5, new int[]{6, 30}, new oj0(26, new goc[]{new goc(1, 108)}), new oj0(24, new goc[]{new goc(2, 43)}), new oj0(18, new goc[]{new goc(2, 15), new goc(2, 16)}), new oj0(22, new goc[]{new goc(2, 11), new goc(2, 12)})), new hoc(6, new int[]{6, 34}, new oj0(18, new goc[]{new goc(2, 68)}), new oj0(16, new goc[]{new goc(4, 27)}), new oj0(24, new goc[]{new goc(4, 19)}), new oj0(28, new goc[]{new goc(4, 15)})), new hoc(7, new int[]{6, 22, 38}, new oj0(20, new goc[]{new goc(2, 78)}), new oj0(18, new goc[]{new goc(4, 31)}), new oj0(18, new goc[]{new goc(2, 14), new goc(4, 15)}), new oj0(26, new goc[]{new goc(4, 13), new goc(1, 14)})), new hoc(8, new int[]{6, 24, 42}, new oj0(24, new goc[]{new goc(2, 97)}), new oj0(22, new goc[]{new goc(2, 38), new goc(2, 39)}), new oj0(22, new goc[]{new goc(4, 18), new goc(2, 19)}), new oj0(26, new goc[]{new goc(4, 14), new goc(2, 15)})), new hoc(9, new int[]{6, 26, 46}, new oj0(30, new goc[]{new goc(2, 116)}), new oj0(22, new goc[]{new goc(3, 36), new goc(2, 37)}), new oj0(20, new goc[]{new goc(4, 16), new goc(4, 17)}), new oj0(24, new goc[]{new goc(4, 12), new goc(4, 13)})), new hoc(10, new int[]{6, 28, 50}, new oj0(18, new goc[]{new goc(2, 68), new goc(2, 69)}), new oj0(26, new goc[]{new goc(4, 43), new goc(1, 44)}), new oj0(24, new goc[]{new goc(6, 19), new goc(2, 20)}), new oj0(28, new goc[]{new goc(6, 15), new goc(2, 16)})), new hoc(11, new int[]{6, 30, 54}, new oj0(20, new goc[]{new goc(4, 81)}), new oj0(30, new goc[]{new goc(1, 50), new goc(4, 51)}), new oj0(28, new goc[]{new goc(4, 22), new goc(4, 23)}), new oj0(24, new goc[]{new goc(3, 12), new goc(8, 13)})), new hoc(12, new int[]{6, 32, 58}, new oj0(24, new goc[]{new goc(2, 92), new goc(2, 93)}), new oj0(22, new goc[]{new goc(6, 36), new goc(2, 37)}), new oj0(26, new goc[]{new goc(4, 20), new goc(6, 21)}), new oj0(28, new goc[]{new goc(7, 14), new goc(4, 15)})), new hoc(13, new int[]{6, 34, 62}, new oj0(26, new goc[]{new goc(4, 107)}), new oj0(22, new goc[]{new goc(8, 37), new goc(1, 38)}), new oj0(24, new goc[]{new goc(8, 20), new goc(4, 21)}), new oj0(22, new goc[]{new goc(12, 11), new goc(4, 12)})), new hoc(14, new int[]{6, 26, 46, 66}, new oj0(30, new goc[]{new goc(3, 115), new goc(1, 116)}), new oj0(24, new goc[]{new goc(4, 40), new goc(5, 41)}), new oj0(20, new goc[]{new goc(11, 16), new goc(5, 17)}), new oj0(24, new goc[]{new goc(11, 12), new goc(5, 13)})), new hoc(15, new int[]{6, 26, 48, 70}, new oj0(22, new goc[]{new goc(5, 87), new goc(1, 88)}), new oj0(24, new goc[]{new goc(5, 41), new goc(5, 42)}), new oj0(30, new goc[]{new goc(5, 24), new goc(7, 25)}), new oj0(24, new goc[]{new goc(11, 12), new goc(7, 13)})), new hoc(16, new int[]{6, 26, 50, 74}, new oj0(24, new goc[]{new goc(5, 98), new goc(1, 99)}), new oj0(28, new goc[]{new goc(7, 45), new goc(3, 46)}), new oj0(24, new goc[]{new goc(15, 19), new goc(2, 20)}), new oj0(30, new goc[]{new goc(3, 15), new goc(13, 16)})), new hoc(17, new int[]{6, 30, 54, 78}, new oj0(28, new goc[]{new goc(1, 107), new goc(5, 108)}), new oj0(28, new goc[]{new goc(10, 46), new goc(1, 47)}), new oj0(28, new goc[]{new goc(1, 22), new goc(15, 23)}), new oj0(28, new goc[]{new goc(2, 14), new goc(17, 15)})), new hoc(18, new int[]{6, 30, 56, 82}, new oj0(30, new goc[]{new goc(5, 120), new goc(1, 121)}), new oj0(26, new goc[]{new goc(9, 43), new goc(4, 44)}), new oj0(28, new goc[]{new goc(17, 22), new goc(1, 23)}), new oj0(28, new goc[]{new goc(2, 14), new goc(19, 15)})), new hoc(19, new int[]{6, 30, 58, 86}, new oj0(28, new goc[]{new goc(3, 113), new goc(4, 114)}), new oj0(26, new goc[]{new goc(3, 44), new goc(11, 45)}), new oj0(26, new goc[]{new goc(17, 21), new goc(4, 22)}), new oj0(26, new goc[]{new goc(9, 13), new goc(16, 14)})), new hoc(20, new int[]{6, 34, 62, 90}, new oj0(28, new goc[]{new goc(3, 107), new goc(5, 108)}), new oj0(26, new goc[]{new goc(3, 41), new goc(13, 42)}), new oj0(30, new goc[]{new goc(15, 24), new goc(5, 25)}), new oj0(28, new goc[]{new goc(15, 15), new goc(10, 16)})), new hoc(21, new int[]{6, 28, 50, 72, 94}, new oj0(28, new goc[]{new goc(4, 116), new goc(4, 117)}), new oj0(26, new goc[]{new goc(17, 42)}), new oj0(28, new goc[]{new goc(17, 22), new goc(6, 23)}), new oj0(30, new goc[]{new goc(19, 16), new goc(6, 17)})), new hoc(22, new int[]{6, 26, 50, 74, 98}, new oj0(28, new goc[]{new goc(2, 111), new goc(7, 112)}), new oj0(28, new goc[]{new goc(17, 46)}), new oj0(30, new goc[]{new goc(7, 24), new goc(16, 25)}), new oj0(24, new goc[]{new goc(34, 13)})), new hoc(23, new int[]{6, 30, 54, 78, 102}, new oj0(30, new goc[]{new goc(4, 121), new goc(5, 122)}), new oj0(28, new goc[]{new goc(4, 47), new goc(14, 48)}), new oj0(30, new goc[]{new goc(11, 24), new goc(14, 25)}), new oj0(30, new goc[]{new goc(16, 15), new goc(14, 16)})), new hoc(24, new int[]{6, 28, 54, 80, 106}, new oj0(30, new goc[]{new goc(6, 117), new goc(4, 118)}), new oj0(28, new goc[]{new goc(6, 45), new goc(14, 46)}), new oj0(30, new goc[]{new goc(11, 24), new goc(16, 25)}), new oj0(30, new goc[]{new goc(30, 16), new goc(2, 17)})), new hoc(25, new int[]{6, 32, 58, 84, 110}, new oj0(26, new goc[]{new goc(8, 106), new goc(4, 107)}), new oj0(28, new goc[]{new goc(8, 47), new goc(13, 48)}), new oj0(30, new goc[]{new goc(7, 24), new goc(22, 25)}), new oj0(30, new goc[]{new goc(22, 15), new goc(13, 16)})), new hoc(26, new int[]{6, 30, 58, 86, 114}, new oj0(28, new goc[]{new goc(10, 114), new goc(2, 115)}), new oj0(28, new goc[]{new goc(19, 46), new goc(4, 47)}), new oj0(28, new goc[]{new goc(28, 22), new goc(6, 23)}), new oj0(30, new goc[]{new goc(33, 16), new goc(4, 17)})), new hoc(27, new int[]{6, 34, 62, 90, 118}, new oj0(30, new goc[]{new goc(8, 122), new goc(4, 123)}), new oj0(28, new goc[]{new goc(22, 45), new goc(3, 46)}), new oj0(30, new goc[]{new goc(8, 23), new goc(26, 24)}), new oj0(30, new goc[]{new goc(12, 15), new goc(28, 16)})), new hoc(28, new int[]{6, 26, 50, 74, 98, 122}, new oj0(30, new goc[]{new goc(3, 117), new goc(10, 118)}), new oj0(28, new goc[]{new goc(3, 45), new goc(23, 46)}), new oj0(30, new goc[]{new goc(4, 24), new goc(31, 25)}), new oj0(30, new goc[]{new goc(11, 15), new goc(31, 16)})), new hoc(29, new int[]{6, 30, 54, 78, 102, 126}, new oj0(30, new goc[]{new goc(7, 116), new goc(7, 117)}), new oj0(28, new goc[]{new goc(21, 45), new goc(7, 46)}), new oj0(30, new goc[]{new goc(1, 23), new goc(37, 24)}), new oj0(30, new goc[]{new goc(19, 15), new goc(26, 16)})), new hoc(30, new int[]{6, 26, 52, 78, 104, 130}, new oj0(30, new goc[]{new goc(5, 115), new goc(10, 116)}), new oj0(28, new goc[]{new goc(19, 47), new goc(10, 48)}), new oj0(30, new goc[]{new goc(15, 24), new goc(25, 25)}), new oj0(30, new goc[]{new goc(23, 15), new goc(25, 16)})), new hoc(31, new int[]{6, 30, 56, 82, 108, 134}, new oj0(30, new goc[]{new goc(13, 115), new goc(3, 116)}), new oj0(28, new goc[]{new goc(2, 46), new goc(29, 47)}), new oj0(30, new goc[]{new goc(42, 24), new goc(1, 25)}), new oj0(30, new goc[]{new goc(23, 15), new goc(28, 16)})), new hoc(32, new int[]{6, 34, 60, 86, 112, 138}, new oj0(30, new goc[]{new goc(17, 115)}), new oj0(28, new goc[]{new goc(10, 46), new goc(23, 47)}), new oj0(30, new goc[]{new goc(10, 24), new goc(35, 25)}), new oj0(30, new goc[]{new goc(19, 15), new goc(35, 16)})), new hoc(33, new int[]{6, 30, 58, 86, 114, 142}, new oj0(30, new goc[]{new goc(17, 115), new goc(1, 116)}), new oj0(28, new goc[]{new goc(14, 46), new goc(21, 47)}), new oj0(30, new goc[]{new goc(29, 24), new goc(19, 25)}), new oj0(30, new goc[]{new goc(11, 15), new goc(46, 16)})), new hoc(34, new int[]{6, 34, 62, 90, 118, 146}, new oj0(30, new goc[]{new goc(13, 115), new goc(6, 116)}), new oj0(28, new goc[]{new goc(14, 46), new goc(23, 47)}), new oj0(30, new goc[]{new goc(44, 24), new goc(7, 25)}), new oj0(30, new goc[]{new goc(59, 16), new goc(1, 17)})), new hoc(35, new int[]{6, 30, 54, 78, 102, 126, 150}, new oj0(30, new goc[]{new goc(12, 121), new goc(7, 122)}), new oj0(28, new goc[]{new goc(12, 47), new goc(26, 48)}), new oj0(30, new goc[]{new goc(39, 24), new goc(14, 25)}), new oj0(30, new goc[]{new goc(22, 15), new goc(41, 16)})), new hoc(36, new int[]{6, 24, 50, 76, 102, 128, 154}, new oj0(30, new goc[]{new goc(6, 121), new goc(14, 122)}), new oj0(28, new goc[]{new goc(6, 47), new goc(34, 48)}), new oj0(30, new goc[]{new goc(46, 24), new goc(10, 25)}), new oj0(30, new goc[]{new goc(2, 15), new goc(64, 16)})), new hoc(37, new int[]{6, 28, 54, 80, 106, 132, 158}, new oj0(30, new goc[]{new goc(17, 122), new goc(4, 123)}), new oj0(28, new goc[]{new goc(29, 46), new goc(14, 47)}), new oj0(30, new goc[]{new goc(49, 24), new goc(10, 25)}), new oj0(30, new goc[]{new goc(24, 15), new goc(46, 16)})), new hoc(38, new int[]{6, 32, 58, 84, 110, 136, 162}, new oj0(30, new goc[]{new goc(4, 122), new goc(18, 123)}), new oj0(28, new goc[]{new goc(13, 46), new goc(32, 47)}), new oj0(30, new goc[]{new goc(48, 24), new goc(14, 25)}), new oj0(30, new goc[]{new goc(42, 15), new goc(32, 16)})), new hoc(39, new int[]{6, 26, 54, 82, 110, 138, 166}, new oj0(30, new goc[]{new goc(20, 117), new goc(4, 118)}), new oj0(28, new goc[]{new goc(40, 47), new goc(7, 48)}), new oj0(30, new goc[]{new goc(43, 24), new goc(22, 25)}), new oj0(30, new goc[]{new goc(10, 15), new goc(67, 16)})), new hoc(40, new int[]{6, 30, 58, 86, 114, 142, 170}, new oj0(30, new goc[]{new goc(19, 118), new goc(6, 119)}), new oj0(28, new goc[]{new goc(18, 47), new goc(31, 48)}), new oj0(30, new goc[]{new goc(34, 24), new goc(34, 25)}), new oj0(30, new goc[]{new goc(20, 15), new goc(61, 16)}))};
+    }
+
+    public static hoc b(int i) {
+        int i2 = Integer.MAX_VALUE;
+        int i3 = 0;
+        for (int i4 = 0; i4 < 34; i4++) {
+            int i5 = e[i4];
+            if (i5 == i) {
+                return c(i4 + 7);
+            }
+            int bitCount = Integer.bitCount(i5 ^ i);
+            if (bitCount < i2) {
+                i3 = i4 + 7;
+                i2 = bitCount;
             }
         }
-    }
-
-    @Override
-    public final void i(int i) {
-        int i2 = this.i;
-        SparseIntArray sparseIntArray = this.d;
-        Parcel parcel = this.e;
-        if (i2 >= 0) {
-            int i3 = sparseIntArray.get(i2);
-            int dataPosition = parcel.dataPosition();
-            parcel.setDataPosition(i3);
-            parcel.writeInt(dataPosition - i3);
-            parcel.setDataPosition(dataPosition);
+        if (i2 <= 3) {
+            return c(i3);
         }
-        this.i = i;
-        sparseIntArray.put(i, parcel.dataPosition());
-        parcel.writeInt(0);
-        parcel.writeInt(i);
+        return null;
     }
 
-    public hoc(Parcel parcel, int i, int i2, String str, pt ptVar, pt ptVar2, pt ptVar3) {
-        super(ptVar, ptVar2, ptVar3);
-        this.d = new SparseIntArray();
-        this.i = -1;
-        this.k = -1;
-        this.e = parcel;
-        this.f = i;
-        this.g = i2;
-        this.j = i;
-        this.h = str;
+    public static hoc c(int i) {
+        if (i >= 1 && i <= 40) {
+            return f[i - 1];
+        }
+        jd8.h();
+        return null;
+    }
+
+    public final String toString() {
+        return String.valueOf((int) this.a);
     }
 }

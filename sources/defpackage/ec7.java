@@ -1,28 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class ec7 extends vva {
-    public final Paint O0;
-    public final yxb P0;
+import android.view.View;
+public final class ec7 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
 
-    public ec7(Context context, yxb yxbVar) {
-        super(context);
-        this.P0 = yxbVar;
-        this.O0 = new Paint(1);
+    public ec7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int u0 = cyb.u0(cyb.E5, this.P0);
-        Paint paint = this.O0;
-        paint.setColor(u0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - bm.M(8.0f), height, paint);
-        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + bm.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+    public final void onClick(android.view.View r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ec7.onClick(android.view.View):void");
     }
 }

@@ -52,7 +52,7 @@ public final class mt implements Iterator {
             this.c = true;
             return f;
         }
-        g95.p();
+        h95.p();
         return null;
     }
 
@@ -78,7 +78,7 @@ public final class mt implements Iterator {
             this.c = false;
             return;
         }
-        prb.b("Call next() before removing an element.");
+        trb.b("Call next() before removing an element.");
     }
 
     public mt(rt rtVar) {

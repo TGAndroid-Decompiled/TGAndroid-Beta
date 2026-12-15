@@ -1,17 +1,42 @@
 package defpackage;
-public final class zye implements fz7 {
-    public static final zye a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.Locale;
+public abstract class zye {
+    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
+        float f = i;
+        if (motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= linearLayout.getWidth() - i && motionEvent.getY() <= linearLayout.getHeight() - i) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static boolean b(String str, String str2) {
+        String lowerCase;
+        if (!TextUtils.isEmpty(str2)) {
+            if (str != null) {
+                Locale locale = Locale.ROOT;
+                String lowerCase2 = str.toLowerCase(locale);
+                if (str2 == null) {
+                    lowerCase = "";
+                } else {
+                    lowerCase = str2.toLowerCase(locale);
+                }
+                String trim = lowerCase.trim();
+                if (!trim.isEmpty()) {
+                    for (int i = 0; i < lowerCase2.length(); i++) {
+                        if ((i == 0 || Character.isWhitespace(lowerCase2.charAt(i - 1))) && lowerCase2.startsWith(trim, i)) {
+                            return true;
+                        }
+                    }
+                } else {
+                    return true;
+                }
+            }
+            return false;
         }
-        throw new ClassCastException();
+        return true;
     }
 }

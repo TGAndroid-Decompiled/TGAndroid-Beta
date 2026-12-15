@@ -1,19 +1,38 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public abstract class al6 {
-    public static al6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            zk zkVar = new zk((byte) 0);
-            zkVar.b = simpleName;
-            return zkVar;
+import android.util.Log;
+import java.io.Writer;
+public final class al6 extends Writer {
+    public final StringBuilder b = new StringBuilder(128);
+    public final String a = "FragmentManager";
+
+    public final void a() {
+        StringBuilder sb = this.b;
+        if (sb.length() > 0) {
+            Log.d(this.a, sb.toString());
+            sb.delete(0, sb.length());
         }
-        String simpleName2 = cls.getSimpleName();
-        zk zkVar2 = new zk((byte) 1);
-        zkVar2.b = Logger.getLogger(simpleName2);
-        return zkVar2;
     }
 
-    public abstract void b(String str);
+    @Override
+    public final void close() {
+        a();
+    }
+
+    @Override
+    public final void flush() {
+        a();
+    }
+
+    @Override
+    public final void write(char[] cArr, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3++) {
+            char c = cArr[i + i3];
+            if (c == '\n') {
+                a();
+            } else {
+                this.b.append(c);
+            }
+        }
+    }
 }

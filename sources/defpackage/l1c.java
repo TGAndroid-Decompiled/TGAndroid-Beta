@@ -1,71 +1,74 @@
 package defpackage;
 
-import java.util.Arrays;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
+import android.graphics.Color;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.View;
 public abstract class l1c {
-    public static final long b = cy.a.objectFieldOffset(l1c.class.getDeclaredField("_size$volatile"));
-    private volatile int _size$volatile;
-    public a84[] a;
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final int[] b = {-16842910};
+    public static final int[] c = {16842908};
+    public static final int[] d = {16842919};
+    public static final int[] e = {16842912};
+    public static final int[] f = new int[0];
+    public static final int[] g = new int[1];
 
-    public final void a(a84 a84Var) {
-        a84Var.d((b84) this);
-        a84[] a84VarArr = this.a;
-        if (a84VarArr == null) {
-            a84VarArr = new a84[4];
-            this.a = a84VarArr;
-        } else if (b() >= a84VarArr.length) {
-            a84VarArr = (a84[]) Arrays.copyOf(a84VarArr, b() << 1);
-            this.a = a84VarArr;
-        }
-        int b2 = b();
-        cy.a.putIntVolatile(this, b, b2 + 1);
-        a84VarArr[b2] = a84Var;
-        a84Var.b = b2;
-        e(b2);
-    }
-
-    public final int b() {
-        return cy.a.getIntVolatile(this, b);
-    }
-
-    public final void c(a84 a84Var) {
-        synchronized (this) {
-            if (a84Var.b() != null) {
-                d(a84Var.b);
+    public static void a(Context context, View view) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(za9.j);
+        try {
+            if (!obtainStyledAttributes.hasValue(117)) {
+                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
             }
+        } finally {
+            obtainStyledAttributes.recycle();
         }
     }
 
-    public final defpackage.a84 d(int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l1c.d(int):a84");
+    public static int b(Context context, int i) {
+        ColorStateList d2 = d(context, i);
+        if (d2 != null && d2.isStateful()) {
+            return d2.getColorForState(b, d2.getDefaultColor());
+        }
+        ThreadLocal threadLocal = a;
+        TypedValue typedValue = (TypedValue) threadLocal.get();
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            threadLocal.set(typedValue);
+        }
+        context.getTheme().resolveAttribute(16842803, typedValue, true);
+        float f2 = typedValue.getFloat();
+        int c2 = c(context, i);
+        return hp2.o(c2, Math.round(Color.alpha(c2) * f2));
     }
 
-    public final void e(int i) {
-        while (i > 0) {
-            a84[] a84VarArr = this.a;
-            a84VarArr.getClass();
-            int i2 = (i - 1) / 2;
-            a84 a84Var = a84VarArr[i2];
-            a84Var.getClass();
-            a84 a84Var2 = a84VarArr[i];
-            a84Var2.getClass();
-            if (a84Var.compareTo(a84Var2) <= 0) {
-                return;
+    public static int c(Context context, int i) {
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            return obtainStyledAttributes.getColor(0, 0);
+        } finally {
+            obtainStyledAttributes.recycle();
+        }
+    }
+
+    public static ColorStateList d(Context context, int i) {
+        ColorStateList colorStateList;
+        int resourceId;
+        int[] iArr = g;
+        iArr[0] = i;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
+        try {
+            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = td.e(context, resourceId)) == null) {
+                colorStateList = obtainStyledAttributes.getColorStateList(0);
             }
-            f(i, i2);
-            i = i2;
+            return colorStateList;
+        } finally {
+            obtainStyledAttributes.recycle();
         }
-    }
-
-    public final void f(int i, int i2) {
-        a84[] a84VarArr = this.a;
-        a84VarArr.getClass();
-        a84 a84Var = a84VarArr[i2];
-        a84Var.getClass();
-        a84 a84Var2 = a84VarArr[i];
-        a84Var2.getClass();
-        a84VarArr[i] = a84Var;
-        a84VarArr[i2] = a84Var2;
-        a84Var.b = i;
-        a84Var2.b = i2;
     }
 }

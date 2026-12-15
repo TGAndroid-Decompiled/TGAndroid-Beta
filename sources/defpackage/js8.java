@@ -1,4 +1,5 @@
 package defpackage;
-public interface js8 {
-    boolean apply(Object obj);
+
+import android.text.Spannable;
+public abstract class js8 implements Spannable {
 }

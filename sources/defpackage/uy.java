@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.ConnectionsManager;
-public final class uy implements kxa {
+public final class uy implements lxa {
     public final byte a = 2;
     public final long b;
     public final int c;
@@ -40,11 +40,11 @@ public final class uy implements kxa {
         switch (this.a) {
             case 0:
                 StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                sb.append(nmc.f0(this.c));
+                sb.append(pmc.f0(this.c));
                 sb.append(", size=");
                 sb.append(this.b);
                 sb.append(", minHeaderSize=");
-                return ps9.k(sb, this.d, "}");
+                return qs9.k(sb, this.d, "}");
             default:
                 return super.toString();
         }

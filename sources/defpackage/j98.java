@@ -1,26 +1,25 @@
 package defpackage;
-public final class j98 implements vd {
-    public final byte a;
-    public final n98 b;
 
-    public j98(n98 n98Var, byte b) {
-        this.a = b;
-        this.b = n98Var;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class j98 extends ClickableSpan {
+    public final s98 a;
+
+    public j98(s98 s98Var) {
+        this.a = s98Var;
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        n98 n98Var = this.b;
-        switch (b) {
-            case 0:
-                n98Var.c(true);
-                n98Var.R.O1(null, 0, true);
-                return;
-            default:
-                n98Var.c(true);
-                n98Var.R.finishFragment();
-                return;
-        }
+    public final void onClick(View view) {
+        s98 s98Var = this.a;
+        v11.u(s98Var.getParentActivity(), s98Var.E.privacy_policy_url);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
+        textPaint.setTypeface(bm.o());
     }
 }

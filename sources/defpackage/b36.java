@@ -1,105 +1,81 @@
 package defpackage;
 
 import j$.util.Objects;
+import java.io.IOException;
+import java.util.Iterator;
 import java.util.List;
-public final class b36 implements bb4 {
-    public db4 b;
-    public byte c;
-    public int d;
-    public int e;
-    public ao7 g;
-    public yd3 h;
-    public jj2 i;
-    public lo7 j;
-    public final s68 a = new s68(2);
-    public long f = -1;
+public final class b36 implements zv3 {
+    public final byte a = 1;
+    public String b;
 
-    @Override
-    public final int b(defpackage.cb4 r26, defpackage.e31 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b36.b(cb4, e31):int");
+    public b36(String str) {
+        str.getClass();
+        this.b = str;
+    }
+
+    public static CharSequence e(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
+        }
+        return obj.toString();
     }
 
     @Override
-    public final boolean c(cb4 cb4Var) {
-        String v;
-        s68 s68Var = this.a;
-        s68Var.K(2);
-        ((yd3) cb4Var).f(s68Var.a, 0, 2, false);
-        if (s68Var.H() == 65496) {
-            while (true) {
-                yd3 yd3Var = (yd3) cb4Var;
-                s68Var.K(2);
-                yd3Var.f(s68Var.a, 0, 2, false);
-                int H = s68Var.H();
-                this.d = H;
-                if (H == 65498) {
-                    break;
-                }
-                s68Var.K(2);
-                yd3Var.f(s68Var.a, 0, 2, false);
-                int H2 = s68Var.H() - 2;
-                if (H2 < 0) {
-                    break;
-                } else if (this.d != 65505) {
-                    yd3Var.a(H2, false);
-                } else {
-                    s68Var.K(H2);
-                    yd3Var.f(s68Var.a, 0, H2, false);
-                    if (Objects.equals(s68Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = s68Var.v()) != null) {
-                        for (int i = 0; i < 4; i++) {
-                            if (v.contains(ntd.a[i] + "=\"1\"")) {
-                                return true;
-                            }
-                        }
-                        continue;
-                    }
-                }
-            }
-        }
+    public final int a(int i) {
+        return -1;
+    }
+
+    @Override
+    public final boolean b(int i) {
         return false;
     }
 
-    @Override
-    public final void d(long j, long j2) {
-        if (j == 0) {
-            this.c = (byte) 0;
-            this.j = null;
-        } else if (this.c == 5) {
-            lo7 lo7Var = this.j;
-            lo7Var.getClass();
-            lo7Var.d(j, j2);
+    public final void c(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(e(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.b);
+                    sb.append(e(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            j57.a(e);
         }
     }
 
     @Override
-    public final List e() {
-        wu5 wu5Var = yu5.b;
-        return ii9.e;
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    public final String d(List list) {
+        Iterator it = list.iterator();
+        StringBuilder sb = new StringBuilder();
+        c(sb, it);
+        return sb.toString();
     }
 
     @Override
-    public final void f(db4 db4Var) {
-        this.b = db4Var;
-    }
-
-    public final void g() {
-        db4 db4Var = this.b;
-        db4Var.getClass();
-        db4Var.C();
-        this.b.w0(new zd0(-9223372036854775807L));
-        this.c = (byte) 6;
+    public final int length() {
+        return this.b.length();
     }
 
     @Override
-    public final void release() {
-        lo7 lo7Var = this.j;
-        if (lo7Var != null) {
-            lo7Var.getClass();
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b;
+            default:
+                return super.toString();
         }
     }
 
-    @Override
-    public final bb4 a() {
-        return this;
+    public b36() {
     }
 }

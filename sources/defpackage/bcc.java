@@ -1,186 +1,212 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.Date;
-public final class bcc extends h2 {
-    public static final xl4 F;
-    public static final xl4 G;
-    public static final xl4 H;
-    public static final xl4 I;
-    public static final xl4 J;
-    public static final xl4 K;
-    public static final xl4 L;
-    public static final xl4 M;
-    public static final xl4 N;
-    public static final xl4 O;
-    public static final xl4 P;
-    public static final xl4 Q;
-    public static final xl4 R;
-    public static final xl4 S;
-    public static final xl4 T;
-    public static final xl4 U;
-    public static final xl4 V;
-    public static final xl4 W;
-    public static final xl4 X;
-    public static final xl4 Y;
-    public static final xl4 Z;
-    public static final xl4 a0;
-    public static final xl4 b0;
-    public static final xl4 c0;
-    public double E;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public int r;
-    public int s;
-    public float w;
-    public gs6 x;
-    public double y;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class bcc {
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final String b;
+    public final int c;
+    public final is4[] d;
+    public int e;
 
     static {
-        rb4 rb4Var = new rb4(bcc.class, "TrackHeaderBox.java");
-        F = rb4Var.e(rb4Var.d("getCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
-        G = rb4Var.e(rb4Var.d("getModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
-        O = rb4Var.e(rb4Var.d("getContent", "com.coremedia.iso.boxes.TrackHeaderBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
-        P = rb4Var.e(rb4Var.d("toString", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.lang.String"));
-        Q = rb4Var.e(rb4Var.d("setCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "creationTime", "void"));
-        R = rb4Var.e(rb4Var.d("setModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "modificationTime", "void"));
-        S = rb4Var.e(rb4Var.d("setTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "trackId", "void"));
-        T = rb4Var.e(rb4Var.d("setDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "duration", "void"));
-        U = rb4Var.e(rb4Var.d("setLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "layer", "void"));
-        V = rb4Var.e(rb4Var.d("setAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "alternateGroup", "void"));
-        W = rb4Var.e(rb4Var.d("setVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "float", "volume", "void"));
-        X = rb4Var.e(rb4Var.d("setMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
-        H = rb4Var.e(rb4Var.d("getTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
-        Y = rb4Var.e(rb4Var.d("setWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "width", "void"));
-        Z = rb4Var.e(rb4Var.d("setHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "height", "void"));
-        rb4Var.e(rb4Var.d("isEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        rb4Var.e(rb4Var.d("isInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        rb4Var.e(rb4Var.d("isInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        rb4Var.e(rb4Var.d("isInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        a0 = rb4Var.e(rb4Var.d("setEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "enabled", "void"));
-        b0 = rb4Var.e(rb4Var.d("setInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inMovie", "void"));
-        c0 = rb4Var.e(rb4Var.d("setInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPreview", "void"));
-        rb4Var.e(rb4Var.d("setInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPoster", "void"));
-        I = rb4Var.e(rb4Var.d("getDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
-        J = rb4Var.e(rb4Var.d("getLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
-        K = rb4Var.e(rb4Var.d("getAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
-        L = rb4Var.e(rb4Var.d("getVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "float"));
-        rb4Var.e(rb4Var.d("getMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
-        M = rb4Var.e(rb4Var.d("getWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
-        N = rb4Var.e(rb4Var.d("getHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
+        String str = pmc.a;
+        f = "0";
+        g = "1";
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = zse.b(g1f.h(byteBuffer));
-            this.f = zse.b(g1f.h(byteBuffer));
-            this.h = g1f.g(byteBuffer);
-            g1f.g(byteBuffer);
-            long j = byteBuffer.getLong();
-            this.n = j;
-            if (j < -1) {
-                km4.j("The tracks duration is bigger than Long.MAX_VALUE");
+    public bcc(String str, is4... is4VarArr) {
+        boolean z;
+        int h;
+        if (is4VarArr.length > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m7f.f(z);
+        this.b = str;
+        this.d = is4VarArr;
+        this.a = is4VarArr.length;
+        String str2 = is4VarArr[0].t;
+        if (TextUtils.isEmpty(str2)) {
+            h = um7.h(is4VarArr[0].s);
+        } else {
+            h = um7.h(str2);
+        }
+        this.c = h;
+        String str3 = is4VarArr[0].d;
+        str3 = (str3 == null || str3.equals("und")) ? "" : "";
+        int i = is4VarArr[0].f | 16384;
+        for (int i2 = 1; i2 < is4VarArr.length; i2++) {
+            String str4 = is4VarArr[i2].d;
+            if (!str3.equals((str4 == null || str4.equals("und")) ? "" : "")) {
+                b("languages", i2, is4VarArr[0].d, is4VarArr[i2].d);
+                return;
+            } else if (i != (is4VarArr[i2].f | 16384)) {
+                b("role flags", i2, Integer.toBinaryString(is4VarArr[0].f), Integer.toBinaryString(is4VarArr[i2].f));
                 return;
             }
-        } else {
-            this.e = zse.b(g1f.g(byteBuffer));
-            this.f = zse.b(g1f.g(byteBuffer));
-            this.h = g1f.g(byteBuffer);
-            g1f.g(byteBuffer);
-            this.n = g1f.g(byteBuffer);
         }
-        g1f.g(byteBuffer);
-        g1f.g(byteBuffer);
-        this.r = g1f.f(byteBuffer);
-        this.s = g1f.f(byteBuffer);
-        this.w = g1f.e(byteBuffer);
-        g1f.f(byteBuffer);
-        this.x = gs6.a(byteBuffer);
-        this.y = g1f.d(byteBuffer);
-        this.E = g1f.d(byteBuffer);
     }
 
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        zha c = rb4.c(O, this, this, byteBuffer);
-        bl9.a().getClass();
-        bl9.b(c);
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(zse.a(date));
-            byteBuffer.putLong(zse.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt(0);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) zse.a(date));
-            byteBuffer.putInt((int) zse.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt(0);
-            byteBuffer.putInt((int) this.n);
-        }
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(0);
-        h1f.d(this.r, byteBuffer);
-        h1f.d(this.s, byteBuffer);
-        h1f.c(byteBuffer, this.w);
-        h1f.d(0, byteBuffer);
-        this.x.b(byteBuffer);
-        h1f.b(byteBuffer, this.y);
-        h1f.b(byteBuffer, this.E);
+    public static void b(String str, int i, String str2, String str3) {
+        StringBuilder l = l4c.l("Different ", str, " combined in one TrackGroup: '", str2, "' (track 0) and '");
+        l.append(str3);
+        l.append("' (track ");
+        l.append(i);
+        l.append(")");
+        lqd.d("TrackGroup", "", new IllegalStateException(l.toString()));
     }
 
-    @Override
-    public final long getContentSize() {
-        long j;
-        if (e() == 1) {
-            j = 36;
-        } else {
-            j = 24;
+    public final int a(is4 is4Var) {
+        int i = 0;
+        while (true) {
+            is4[] is4VarArr = this.d;
+            if (i < is4VarArr.length) {
+                if (is4Var == is4VarArr[i]) {
+                    return i;
+                }
+                i++;
+            } else {
+                return -1;
+            }
         }
-        return j + 60;
+    }
+
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        is4[] is4VarArr = this.d;
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(is4VarArr.length);
+        int length = is4VarArr.length;
+        int i = 0;
+        while (i < length) {
+            is4 is4Var = is4VarArr[i];
+            List list = is4Var.w;
+            Bundle bundle2 = new Bundle();
+            bundle2.putString(is4.a0, is4Var.a);
+            bundle2.putString(is4.b0, is4Var.b);
+            String str = is4.F0;
+            zu5 zu5Var = is4Var.c;
+            ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(zu5Var.size());
+            int size = zu5Var.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = zu5Var.get(i2);
+                i2++;
+                l56 l56Var = (l56) obj;
+                l56Var.getClass();
+                Bundle bundle3 = new Bundle();
+                is4[] is4VarArr2 = is4VarArr;
+                String str2 = l56Var.a;
+                int i3 = length;
+                if (str2 != null) {
+                    bundle3.putString(l56.c, str2);
+                }
+                bundle3.putString(l56.d, l56Var.b);
+                arrayList2.add(bundle3);
+                is4VarArr = is4VarArr2;
+                length = i3;
+            }
+            is4[] is4VarArr3 = is4VarArr;
+            int i4 = length;
+            bundle2.putParcelableArrayList(str, arrayList2);
+            bundle2.putString(is4.c0, is4Var.d);
+            bundle2.putInt(is4.d0, is4Var.e);
+            bundle2.putInt(is4.e0, is4Var.f);
+            bundle2.putFloat(is4.O0, is4Var.g);
+            int i5 = is4Var.h;
+            if (i5 != is4.Z.h) {
+                bundle2.putInt(is4.G0, i5);
+            }
+            bundle2.putInt(is4.f0, is4Var.i);
+            bundle2.putInt(is4.g0, is4Var.j);
+            bundle2.putString(is4.h0, is4Var.l);
+            String str3 = is4Var.n;
+            if (str3 != null) {
+                bundle2.putString(is4.K0, str3);
+            }
+            bundle2.putString(is4.i0, is4Var.s);
+            bundle2.putString(is4.j0, is4Var.t);
+            bundle2.putInt(is4.k0, is4Var.u);
+            for (int i6 = 0; i6 < list.size(); i6++) {
+                bundle2.putByteArray(is4.l0 + "_" + Integer.toString(i6, 36), (byte[]) list.get(i6));
+            }
+            bundle2.putParcelable(is4.m0, is4Var.x);
+            bundle2.putLong(is4.n0, is4Var.y);
+            bundle2.putInt(is4.o0, is4Var.A);
+            bundle2.putInt(is4.p0, is4Var.B);
+            bundle2.putInt(is4.N0, is4Var.C);
+            bundle2.putInt(is4.I0, is4Var.D);
+            bundle2.putInt(is4.J0, is4Var.E);
+            bundle2.putFloat(is4.q0, is4Var.F);
+            bundle2.putInt(is4.r0, is4Var.G);
+            bundle2.putBoolean(is4.M0, is4Var.H);
+            bundle2.putFloat(is4.s0, is4Var.I);
+            bundle2.putByteArray(is4.t0, is4Var.J);
+            bundle2.putInt(is4.u0, is4Var.K);
+            no2 no2Var = is4Var.L;
+            if (no2Var != null) {
+                String str4 = is4.v0;
+                Bundle bundle4 = new Bundle();
+                bundle4.putInt(no2.i, no2Var.a);
+                bundle4.putInt(no2.j, no2Var.b);
+                bundle4.putInt(no2.k, no2Var.c);
+                bundle4.putByteArray(no2.l, no2Var.d);
+                bundle4.putInt(no2.m, no2Var.e);
+                bundle4.putInt(no2.n, no2Var.f);
+                bundle2.putBundle(str4, bundle4);
+            }
+            bundle2.putInt(is4.H0, is4Var.M);
+            bundle2.putInt(is4.w0, is4Var.N);
+            bundle2.putInt(is4.L0, is4Var.O);
+            bundle2.putInt(is4.x0, is4Var.P);
+            bundle2.putInt(is4.y0, is4Var.Q);
+            bundle2.putInt(is4.z0, is4Var.R);
+            bundle2.putInt(is4.A0, is4Var.S);
+            bundle2.putInt(is4.B0, is4Var.T);
+            bundle2.putInt(is4.D0, is4Var.V);
+            bundle2.putInt(is4.E0, is4Var.W);
+            bundle2.putInt(is4.C0, is4Var.X);
+            arrayList.add(bundle2);
+            i++;
+            is4VarArr = is4VarArr3;
+            length = i4;
+        }
+        bundle.putParcelableArrayList(f, arrayList);
+        bundle.putString(g, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && bcc.class == obj.getClass()) {
+            bcc bccVar = (bcc) obj;
+            if (this.b.equals(bccVar.b) && Arrays.equals(this.d, bccVar.d)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.e;
+        if (i == 0) {
+            int hashCode = Arrays.hashCode(this.d) + zu2.h(527, 31, this.b);
+            this.e = hashCode;
+            return hashCode;
+        }
+        return i;
     }
 
     public final String toString() {
-        zha b = rb4.b(P, this, this);
-        bl9.a().getClass();
-        bl9.b(b);
-        StringBuilder sb = new StringBuilder("TrackHeaderBox[creationTime=");
-        ds1.s(rb4.b(F, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        ds1.s(rb4.b(G, this, this));
-        sb.append(this.f);
-        sb.append(";trackId=");
-        ds1.s(rb4.b(H, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        ds1.s(rb4.b(I, this, this));
-        sb.append(this.n);
-        sb.append(";layer=");
-        ds1.s(rb4.b(J, this, this));
-        sb.append(this.r);
-        sb.append(";alternateGroup=");
-        ds1.s(rb4.b(K, this, this));
-        sb.append(this.s);
-        sb.append(";volume=");
-        ds1.s(rb4.b(L, this, this));
-        sb.append(this.w);
-        sb.append(";matrix=");
-        sb.append(this.x);
-        sb.append(";width=");
-        ds1.s(rb4.b(M, this, this));
-        sb.append(this.y);
-        sb.append(";height=");
-        ds1.s(rb4.b(N, this, this));
-        sb.append(this.E);
-        sb.append("]");
-        return sb.toString();
+        return this.b + ": " + Arrays.toString(this.d);
     }
 }

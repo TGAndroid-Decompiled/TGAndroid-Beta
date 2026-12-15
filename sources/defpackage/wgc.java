@@ -1,12 +1,8 @@
 package defpackage;
-public final class wgc {
-    public final float a;
-    public final int b;
-    public final int c;
+public interface wgc {
+    void a(int i, t68 t68Var);
 
-    public wgc(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-    }
+    void c(e3c e3cVar, eb4 eb4Var, vgc vgcVar);
+
+    void d();
 }

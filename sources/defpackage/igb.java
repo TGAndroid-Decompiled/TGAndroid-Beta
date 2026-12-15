@@ -1,4 +1,4 @@
 package defpackage;
 public interface igb {
-    void i(boolean z);
+    void b(int[] iArr);
 }

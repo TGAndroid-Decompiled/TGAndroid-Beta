@@ -1,18 +1,17 @@
 package defpackage;
+public final class s3e implements gz7 {
+    public static final s3e a = new Object();
 
-import android.util.Base64;
-public abstract class s3e {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        return Base64.decode(str, 11);
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)));
     }
 
-    public static String b(byte[] bArr) {
-        if (bArr == null) {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return Base64.encodeToString(bArr, 11);
+        throw new ClassCastException();
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class f37 extends h37 {
+public final class f37 extends i37 {
 }

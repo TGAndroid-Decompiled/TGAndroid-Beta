@@ -1,47 +1,53 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
-public final class bj6 extends d6 {
-    public final nj6 a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class bj6 extends vg9 {
+    public final byte a;
+    public final oj6 b;
 
-    public bj6(nj6 nj6Var) {
-        this.a = nj6Var;
+    public bj6(oj6 oj6Var, byte b) {
+        this.a = b;
+        this.b = oj6Var;
     }
 
     @Override
-    public final void b(int i) {
-        nj6 nj6Var = this.a;
-        if (i == -1) {
-            nj6Var.finishFragment();
-            return;
-        }
-        int i2 = 1;
-        if (i == 1) {
-            try {
-                TLRPC.GeoPoint geoPoint = nj6Var.J0.k.media.geo;
-                double d = geoPoint.lat;
-                double d2 = geoPoint._long;
-                nj6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-            } catch (Exception e) {
-                bg4.g(e, true);
-            }
-        } else if (i == 5) {
-            nj6Var.D0(false);
-        } else if (i == 6) {
-            nj6Var.C0(null);
-        } else if ((i == 2 || i == 3 || i == 4) && nj6Var.F != null) {
-            nj6Var.E0();
-            s65 s65Var = nj6Var.F;
-            if (i != 3) {
-                if (i == 4) {
-                    i2 = 2;
-                } else {
-                    i2 = 0;
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        boolean z = true;
+        oj6 oj6Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1 && oj6Var.u0 && oj6Var.v0) {
+                    bm.w1(oj6Var.getParentActivity().getCurrentFocus());
+                    return;
                 }
-            }
-            s65Var.j(i2);
+                return;
+            default:
+                if (i == 0) {
+                    z = false;
+                }
+                oj6Var.N = z;
+                if (!z && oj6Var.I != null) {
+                    oj6Var.I = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                oj6 oj6Var = this.b;
+                oj6Var.O0(false);
+                if (oj6Var.I != null) {
+                    oj6Var.K += i2;
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 }

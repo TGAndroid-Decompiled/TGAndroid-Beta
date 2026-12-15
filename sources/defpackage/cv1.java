@@ -19,7 +19,7 @@ public final class cv1 implements Runnable {
         qv1 qv1Var = this.b;
         switch (b) {
             case 0:
-                m41.b0(qv1Var.a).Q(2131623990, 36, hi6.a0(null, null, 2131742293, chat.title)).k(true);
+                m41.b0(qv1Var.a).Q(2131623990, 36, ii6.a0(null, null, 2131742293, chat.title)).k(true);
                 return;
             case 1:
                 qv1Var.i(chat);

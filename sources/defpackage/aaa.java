@@ -1,24 +1,25 @@
 package defpackage;
-public final class aaa implements Runnable {
-    public final byte a;
-    public final baa b;
 
-    public aaa(baa baaVar, byte b) {
-        this.a = b;
-        this.b = baaVar;
+import android.content.Context;
+public final class aaa extends rcb {
+    public final d9a I3;
+
+    public aaa(d9a d9aVar, Context context, int i, ayb aybVar) {
+        super(i, aybVar, context);
+        this.I3 = d9aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        baa baaVar = this.b;
-        switch (b) {
-            case 0:
-                baaVar.dismiss();
-                return;
-            default:
-                baaVar.b();
-                return;
+    public final boolean I1() {
+        if (!ze6.e(16388) && this.I3.G.a0 != 4) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final void O1(int i) {
+        super.O1(i);
+        this.I3.d(false);
     }
 }

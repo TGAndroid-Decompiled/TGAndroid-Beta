@@ -15,17 +15,17 @@ public class e61 {
     public boolean i;
     public float j;
 
-    public e61(q58 q58Var) {
+    public e61(r58 r58Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = q58Var;
+        this.a = r58Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;
     }
 
     public final float a(float f) {
-        return io4.z(1.0f, this.j, f, 1.0f - f) * this.h;
+        return jo4.z(1.0f, this.j, f, 1.0f - f) * this.h;
     }
 
     public void b() {

@@ -1,27 +1,74 @@
 package defpackage;
+public final class kt7 {
+    public float a;
+    public float b;
+    public nza c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public final nt7 g;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.graphics.Path;
-public final class kt7 extends j09 implements p06 {
-    private final Path b;
-    public final Matrix c;
-
-    public kt7(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = new Matrix();
+    public kt7(nt7 nt7Var, float f, float f2) {
+        this.g = nt7Var;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override
-    public final void d(n06 n06Var) {
-        if (getAlpha() > 0.0f && (getBackground() instanceof rm0)) {
-            float scaleX = getScaleX();
-            float scaleY = getScaleY();
-            Matrix matrix = this.c;
-            matrix.setScale(scaleX, scaleY);
-            ((rm0) getBackground()).m().transform(matrix, this.b);
-            n06Var.a(this.b);
+    public final void a(float f) {
+        float f2;
+        boolean z = false;
+        this.f = false;
+        this.b = f;
+        if (this.c == null) {
+            nza nzaVar = new nza(new vo4(this.a));
+            this.c = nzaVar;
+            nzaVar.m = ds1.n(f, 460.0f, 1.0f);
+            this.c.f(0.001f);
+            this.c.b(new p20(this, (byte) 7));
+            this.c.a(new qx0(this, (byte) 6));
         }
+        nza nzaVar2 = this.c;
+        if (!nzaVar2.f) {
+            float f3 = this.a;
+            if (f3 == f) {
+                return;
+            }
+            nzaVar2.b = f3;
+            nzaVar2.c = true;
+        }
+        if (f > this.a) {
+            z = true;
+        }
+        this.d = z;
+        if (z) {
+            f2 = f + 0.004f;
+        } else {
+            f2 = f - 0.004f;
+        }
+        nzaVar2.c(f2);
+    }
+
+    public final boolean b() {
+        if (!this.f) {
+            nza nzaVar = this.c;
+            if (nzaVar == null || !nzaVar.f) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public final void c(float f) {
+        this.f = true;
+        nza nzaVar = this.c;
+        if (nzaVar != null && nzaVar.f) {
+            nzaVar.d();
+        }
+        if (this.a == f) {
+            return;
+        }
+        this.a = f;
+        this.g.y1();
     }
 }

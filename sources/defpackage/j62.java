@@ -20,29 +20,29 @@ public final class j62 implements fw2 {
             case 0:
                 View view = (View) obj;
                 boolean z4 = ChatAttachAlertPhotoLayout.W1;
-                if (view instanceof tg8) {
-                    tg8 tg8Var = (tg8) view;
-                    if (tg8Var.getPhotoEntry() != null && tg8Var.getPhotoEntry().M) {
+                if (view instanceof ug8) {
+                    ug8 ug8Var = (ug8) view;
+                    if (ug8Var.getPhotoEntry() != null && ug8Var.getPhotoEntry().M) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    tg8Var.f(z, Float.valueOf(250.0f));
-                    if (tg8Var.getPhotoEntry() != null && tg8Var.getPhotoEntry().c()) {
+                    ug8Var.f(z, Float.valueOf(250.0f));
+                    if (ug8Var.getPhotoEntry() != null && ug8Var.getPhotoEntry().c()) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    tg8Var.setHighQuality(z2);
-                    if (tg8Var.getPhotoEntry() != null) {
-                        j = tg8Var.getPhotoEntry().N;
+                    ug8Var.setHighQuality(z2);
+                    if (ug8Var.getPhotoEntry() != null) {
+                        j = ug8Var.getPhotoEntry().N;
                     } else {
                         j = 0;
                     }
                     if (ChatAttachAlertPhotoLayout.Y1.size() <= 1) {
                         z3 = false;
                     }
-                    tg8Var.i(j, z3);
+                    ug8Var.i(j, z3);
                     return;
                 }
                 return;
@@ -51,15 +51,15 @@ public final class j62 implements fw2 {
                 return;
             case 2:
                 View view2 = (View) obj;
-                if (view2 instanceof k5a) {
-                    ((k5a) view2).a(false, true);
+                if (view2 instanceof l5a) {
+                    ((l5a) view2).a(false, true);
                     return;
                 }
                 return;
             default:
                 View view3 = (View) obj;
-                if (view3 instanceof k5a) {
-                    ((k5a) view3).a(false, true);
+                if (view3 instanceof l5a) {
+                    ((l5a) view3).a(false, true);
                     return;
                 }
                 return;

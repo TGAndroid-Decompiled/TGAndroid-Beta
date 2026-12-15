@@ -1,17 +1,12 @@
 package defpackage;
-public final class p0e implements fz7 {
-    public static final p0e a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)));
+import java.io.IOException;
+public final class p0e extends IOException {
+    public static p0e a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static p0e b() {
+        return new IOException("Failed to parse the message.");
     }
 }

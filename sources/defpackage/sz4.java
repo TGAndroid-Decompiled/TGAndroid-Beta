@@ -1,8 +1,8 @@
 package defpackage;
-public final class sz4 extends d53 {
-    public final String e;
+public final class sz4 {
+    public final x43 a;
 
-    public sz4(java.lang.String r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sz4.<init>(java.lang.String):void");
+    public sz4(x43 x43Var) {
+        this.a = x43Var;
     }
 }

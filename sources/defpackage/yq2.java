@@ -19,17 +19,17 @@ public final class yq2 implements Runnable {
                 ir2Var.q1.d.g3.g1(1, ir2Var.K1.b);
                 ir2Var.h1.a(false, true);
                 ir2Var.p0 = true;
-                ou4 ou4Var = ir2Var.t1;
-                bm.w1(ou4Var.r);
-                ou4Var.r.clearFocus();
+                pu4 pu4Var = ir2Var.t1;
+                bm.w1(pu4Var.r);
+                pu4Var.r.clearFocus();
                 return;
             case 1:
                 ir2Var.s1.d.g3.g1(1, ir2Var.K1.b);
                 ir2Var.i1.a(false, true);
                 ir2Var.p0 = true;
-                ou4 ou4Var2 = ir2Var.u1;
-                bm.w1(ou4Var2.r);
-                ou4Var2.r.clearFocus();
+                pu4 pu4Var2 = ir2Var.u1;
+                bm.w1(pu4Var2.r);
+                pu4Var2.r.clearFocus();
                 return;
             default:
                 Bundle bundle = new Bundle();

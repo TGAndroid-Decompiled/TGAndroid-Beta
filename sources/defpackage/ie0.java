@@ -10,6 +10,6 @@ public final class ie0 extends rz2 {
     public final Object invokeSuspend(Object obj) {
         this.d = obj;
         this.e |= Integer.MIN_VALUE;
-        return m3e.c(null, this);
+        return o3e.c(null, this);
     }
 }

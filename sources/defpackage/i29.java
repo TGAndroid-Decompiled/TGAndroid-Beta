@@ -1,5 +1,6 @@
 package defpackage;
-
-import android.view.View;
-public final class i29 extends View {
+public final class i29 {
+    public boolean a;
+    public j29 b;
+    public g29 c;
 }

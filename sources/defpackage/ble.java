@@ -1,17 +1,48 @@
 package defpackage;
-public final class ble implements fz7 {
-    public static final ble a = new Object();
+public final class ble extends nje {
+    public static final ble w = new ble(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    public ble(int i, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        qhf.a(i, this.s);
+        Object obj = this.r[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.r;
     }
 }

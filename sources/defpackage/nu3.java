@@ -1,6 +1,12 @@
 package defpackage;
 public interface nu3 {
-    public static final yc3 t = new yc3((byte) 26);
+    void I(int i, a67 a67Var);
 
-    void release();
+    void N(int i, a67 a67Var, bm2 bm2Var);
+
+    void a(int i, a67 a67Var, Exception exc);
+
+    void n(int i, a67 a67Var, int i2);
+
+    void y(int i, a67 a67Var);
 }

@@ -1,285 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.os.Build;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class l39 extends View implements nv7 {
-    public static final boolean p0;
-    public static final double q0;
-    public static final float[] r0;
-    public static final float[] s0;
-    public float E;
-    public float F;
-    public final gn G;
-    public float H;
-    public u6b I;
-    public final ArrayList J;
-    public final ArrayList K;
-    public final HashSet L;
-    public int M;
-    public final DecelerateInterpolator N;
-    public final LinearInterpolator O;
-    public final ArrayList P;
-    public float Q;
-    public float R;
-    public float S;
-    public boolean T;
-    public double U;
-    public long V;
-    public float W;
-    public boolean a;
-    public float a0;
-    public final int b;
-    public float b0;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class l39 {
+    public final long a;
+    public final TLRPC.Document b;
     public final long c;
-    public float c0;
-    public final s86 d;
-    public float d0;
-    public boolean e;
-    public float e0;
-    public pz8 f;
-    public boolean f0;
-    public boolean g0;
-    public float h;
-    public float h0;
-    public float i0;
-    public float j0;
-    public long k0;
-    public float l0;
-    public float m0;
-    public float n;
-    public VelocityTracker n0;
-    public k39 o0;
-    public boolean r;
+    public final int d;
+    public final int e;
+    public final String f;
+    public v9b g;
+    public RadialGradient i;
+    public Paint j;
+    public Paint k;
+    public qm l;
+    public gn m;
+    public final e61 o;
+    public float p;
+    public float q;
+    public float r;
     public float s;
-    public float w;
-    public float x;
-    public float y;
+    public float t;
+    public int h = -1;
+    public final RectF n = new RectF();
 
-    static {
-        boolean z;
-        if (Build.VERSION.SDK_INT >= 33) {
-            z = true;
+    public l39(m39 m39Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        long j;
+        this.o = new e61(m39Var);
+        this.a = tL_starGiftUnique.id;
+        TLRPC.Document document = tL_starGiftUnique.getDocument();
+        this.b = document;
+        if (document == null) {
+            j = 0;
         } else {
-            z = false;
+            j = document.id;
         }
-        p0 = z;
-        q0 = 0.3839724354387525d;
-        r0 = new float[]{-24.0f, 16.0f, -8.0f, 28.0f, -16.0f, 6.0f};
-        s0 = new float[]{1.0f, 0.9f, 1.06f, 0.95f, 1.03f, 0.88f};
-    }
-
-    public l39(Context context, int i, long j, s86 s86Var) {
-        super(context);
-        this.a = p0;
-        this.e = true;
-        this.G = new gn(this, 0L, 350L, f73.h);
-        this.H = 1.0f;
-        this.J = new ArrayList();
-        this.K = new ArrayList();
-        this.L = new HashSet();
-        this.N = new DecelerateInterpolator();
-        this.O = new LinearInterpolator();
-        this.P = new ArrayList();
-        this.a0 = 1.0f;
-        this.m0 = 1.0f;
-        this.b = i;
         this.c = j;
-        this.d = s86Var;
-    }
-
-    public final void a(Canvas canvas, boolean z) {
-        boolean z2;
-        if (this.T) {
-            canvas.save();
-            canvas.clipRect(0.0f, 0.0f, getWidth(), this.E);
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.P;
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                k39 k39Var = (k39) arrayList.get(i);
-                if (k39Var.s >= 0.0f) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z2 == z && k39Var.t > 0.0f) {
-                    float a = k39Var.o.a(0.1f) * k39Var.r;
-                    float M = bm.M(21.0f) * a;
-                    RectF rectF = k39Var.n;
-                    float f = k39Var.p;
-                    float f2 = k39Var.q;
-                    rectF.set(f - M, f2 - M, f + M, f2 + M);
-                    canvas.save();
-                    canvas.translate(k39Var.p, k39Var.q);
-                    canvas.scale(a, a);
-                    if (k39Var.k != null && canvas.isHardwareAccelerated()) {
-                        k39Var.k.setAlpha((int) (k39Var.t * 255.0f));
-                        canvas.drawCircle(0.0f, 0.0f, bm.M(10.0f) + bm.M(21.0f), k39Var.k);
-                    } else {
-                        Paint paint = k39Var.j;
-                        if (paint != null) {
-                            paint.setAlpha((int) (k39Var.t * 255.0f));
-                            canvas.drawCircle(0.0f, 0.0f, bm.M(10.0f) + bm.M(21.0f), k39Var.j);
-                        }
-                    }
-                    k39Var.g.d();
-                    k39Var.g.b(canvas, cyb.p1(0.9f, -1), k39Var.t);
-                    if (k39Var.l != null) {
-                        int M2 = bm.M(26.0f);
-                        int i2 = (-M2) / 2;
-                        int i3 = M2 / 2;
-                        k39Var.l.setBounds(i2, i2, i3, i3);
-                        k39Var.l.setAlpha((int) (k39Var.t * 255.0f));
-                        k39Var.l.draw(canvas);
-                    }
-                    canvas.restore();
-                }
-                i++;
-            }
-            canvas.restore();
-            if (!z) {
-                if (ye6.e(131072) || this.W != 0.0f || this.g0) {
-                    postInvalidateOnAnimation();
-                }
-            }
-        }
-    }
-
-    public final boolean b(float f, float f2) {
-        if (this.a && this.e && this.T && getVisibility() == 0 && getAlpha() >= 1.0f && this.h <= 0.0f && this.n >= 1.0f && f2 <= this.E && Math.abs(f - this.b0) <= this.d0 && Math.abs(f2 - this.c0) <= this.e0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l39.c():void");
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.J3 && ((Long) objArr[0]).longValue() == this.c) {
-            c();
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l39.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    public View getFrontLayer() {
-        if (!this.a) {
-            return null;
-        }
-        pz8 pz8Var = this.f;
-        if (pz8Var == null) {
-            pz8 pz8Var2 = new pz8((byte) 1, getContext(), this);
-            this.f = pz8Var2;
-            return pz8Var2;
-        }
-        return pz8Var;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        pz8 pz8Var = this.f;
-        if (pz8Var != null) {
-            pz8Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        rv7.f(this.b).b(this, rv7.J3);
-        ArrayList arrayList = this.K;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((k39) obj).l.b(this);
-        }
-        c();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rv7.f(this.b).n(this, rv7.J3);
-        ArrayList arrayList = this.K;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((k39) obj).l.o(this);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l39.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setActionBarActionMode(float f) {
-        this.s = f;
-        invalidate();
-    }
-
-    public void setActive(boolean z) {
-        this.e = z;
-    }
-
-    @Override
-    public void setAlpha(float f) {
-        super.setAlpha(f);
-        pz8 pz8Var = this.f;
-        if (pz8Var != null) {
-            pz8Var.invalidate();
-        }
-    }
-
-    public void setBubbles(boolean z) {
-        boolean z2;
-        if (p0 && z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.a = z2;
-    }
-
-    public void setExpandCoords(float f) {
-        this.E = f;
-        invalidate();
-    }
-
-    public void setExpandProgress(float f) {
-        if (this.h != f) {
-            this.h = f;
-            invalidate();
-        }
-    }
-
-    public void setProgressToStoriesInsets(float f) {
-        if (this.H == f) {
-            return;
-        }
-        this.H = f;
-        invalidate();
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) e7b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        this.d = stargiftattributebackdrop.center_color | (-16777216);
+        this.e = stargiftattributebackdrop.edge_color | (-16777216);
+        this.f = tL_starGiftUnique.slug;
+        this.g = new v9b(1, 6);
+        float M = bm.M(36.0f);
+        float f = (-M) / 2.0f;
+        float f2 = M / 2.0f;
+        this.g.c.set(f, f, f2, f2);
     }
 }

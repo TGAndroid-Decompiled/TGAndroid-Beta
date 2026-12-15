@@ -30,18 +30,18 @@ import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public abstract class t1 extends FrameLayout implements vxb {
+public abstract class t1 extends FrameLayout implements xxb {
     public static final PorterDuffXfermode i0 = new PorterDuffXfermode(PorterDuff.Mode.DST_OUT);
     public static final int j0 = bm.M(76.0f);
     public static final int k0 = -2146483649;
     public StaticLayout E;
-    public final cd6 F;
+    public final dd6 F;
     public q1 G;
-    public nh6 H;
+    public oh6 H;
     public final e I;
-    public final k09 J;
+    public final l09 J;
     public final FrameLayout K;
-    public final wv9 L;
+    public final xv9 L;
     public StaticLayout M;
     public StaticLayout[] N;
     public int O;
@@ -72,13 +72,13 @@ public abstract class t1 extends FrameLayout implements vxb {
     public final FrameLayout r;
     public final FrameLayout s;
     public final Drawable w;
-    public gd6 x;
+    public hd6 x;
     public float y;
 
-    public t1(Context context, e eVar, k09 k09Var) {
+    public t1(Context context, e eVar, l09 l09Var) {
         super(context);
         int i;
-        new vc6(true);
+        new wc6(true);
         this.N = null;
         this.O = -1;
         this.Q = false;
@@ -90,20 +90,20 @@ public abstract class t1 extends FrameLayout implements vxb {
         this.e0 = 0.0f;
         this.g0 = 0;
         this.h0 = false;
-        this.J = k09Var;
+        this.J = l09Var;
         this.I = eVar;
         FrameLayout frameLayout = new FrameLayout(context);
         this.K = frameLayout;
         frameLayout.setImportantForAccessibility(2);
-        this.F = new cd6(frameLayout);
-        this.L = cyb.V(cyb.u0(cyb.c6, k09Var), 0, 0);
+        this.F = new dd6(frameLayout);
+        this.L = eyb.V(eyb.u0(eyb.c6, l09Var), 0, 0);
         TextView textView = new TextView(context);
         this.h = textView;
         textView.setVisibility(8);
-        ezb.X(textView, cyb.t6, k09Var);
-        ct8.x(textView, 1, 13.0f, 1, 1);
+        gzb.X(textView, eyb.t6, l09Var);
+        dt8.x(textView, 1, 13.0f, 1, 1);
         textView.setSingleLine(true);
-        if (hi6.a0) {
+        if (ii6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -111,47 +111,47 @@ public abstract class t1 extends FrameLayout implements vxb {
         textView.setGravity(i);
         textView.setImportantForAccessibility(2);
         textView.setFocusable(false);
-        frameLayout.addView(textView, h3f.d(-2, -2.0f, (hi6.a0 ? 5 : 3) | 80, 18.0f, 0.0f, 18.0f, 10.0f));
+        frameLayout.addView(textView, j3f.d(-2, -2.0f, (ii6.a0 ? 5 : 3) | 80, 18.0f, 0.0f, 18.0f, 10.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.s = frameLayout2;
         Drawable e = o40.e(context, 2131231231);
-        int i2 = cyb.X5;
-        ezb.x(this, e, i2, k09Var, PorterDuff.Mode.SRC_ATOP);
+        int i2 = eyb.X5;
+        gzb.x(this, e, i2, l09Var, PorterDuff.Mode.SRC_ATOP);
         frameLayout2.setBackground(e);
-        addView(frameLayout2, h3f.d(-1, 12.0f, 87, 16.0f, 0.0f, 16.0f, 0.0f));
-        addView(frameLayout, h3f.e(-1, -1, 55));
+        addView(frameLayout2, j3f.d(-1, 12.0f, 87, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(frameLayout, j3f.e(-1, -1, 55));
         ?? textView2 = new TextView(context);
         textView2.a = false;
         this.n = textView2;
-        ezb.X(textView2, cyb.h6, k09Var);
+        gzb.X(textView2, eyb.h6, l09Var);
         textView2.setTextSize(1, 16.0f);
         textView2.setLines(1);
         textView2.setMaxLines(1);
         textView2.setSingleLine(true);
-        textView2.setText(hi6.M0(2131751420, null));
+        textView2.setText(ii6.M0(2131751420, null));
         textView2.setOnClickListener(new k1(this, (byte) 0));
         textView2.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.r = frameLayout3;
         Drawable e2 = o40.e(context, 2131231232);
         this.w = e2;
-        ezb.x(this, e2, i2, k09Var, PorterDuff.Mode.MULTIPLY);
+        gzb.x(this, e2, i2, l09Var, PorterDuff.Mode.MULTIPLY);
         frameLayout3.setBackground(e2);
         frameLayout3.setPadding(bm.M(4.0f) + frameLayout3.getPaddingLeft(), bm.M(1.0f), 0, bm.M(3.0f));
-        frameLayout3.addView((View) textView2, h3f.c(-2.0f, -2));
-        addView(frameLayout3, h3f.d(-2, -2.0f, 85, 18.0f - (frameLayout3.getPaddingLeft() / bm.p), 0.0f, 18.0f - (frameLayout3.getPaddingRight() / bm.p), 6.0f));
-        paint.setColor(cyb.u0(i2, k09Var));
+        frameLayout3.addView((View) textView2, j3f.c(-2.0f, -2));
+        addView(frameLayout3, j3f.d(-2, -2.0f, 85, 18.0f - (frameLayout3.getPaddingLeft() / bm.p), 0.0f, 18.0f - (frameLayout3.getPaddingRight() / bm.p), 6.0f));
+        paint.setColor(eyb.u0(i2, l09Var));
         setWillNotDraw(false);
     }
 
     public static StaticLayout c(int i, CharSequence charSequence) {
         Layout.Alignment alignment;
         if (Build.VERSION.SDK_INT >= 24) {
-            StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), cyb.N1, Math.max(1, i)).setBreakStrategy(0).setHyphenationFrequency(0);
-            if (hi6.a0) {
-                alignment = kab.a();
+            StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), eyb.N1, Math.max(1, i)).setBreakStrategy(0).setHyphenationFrequency(0);
+            if (ii6.a0) {
+                alignment = lab.a();
             } else {
-                Layout.Alignment[] alignmentArr = kab.a;
+                Layout.Alignment[] alignmentArr = lab.a;
                 if (alignmentArr.length >= 5) {
                     alignment = alignmentArr[3];
                 } else {
@@ -160,27 +160,27 @@ public abstract class t1 extends FrameLayout implements vxb {
             }
             return hyphenationFrequency.setAlignment(alignment).build();
         }
-        return new StaticLayout(charSequence, cyb.N1, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        return new StaticLayout(charSequence, eyb.N1, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
     }
 
     private void setHeight(int i) {
-        qg9 qg9Var = (qg9) getLayoutParams();
+        rg9 rg9Var = (rg9) getLayoutParams();
         boolean z = true;
-        if (qg9Var == null) {
+        if (rg9Var == null) {
             if (getMinimumHeight() == 0) {
                 getHeight();
             } else {
                 getMinimumHeight();
             }
-            qg9Var = new qg9(-1, i);
+            rg9Var = new rg9(-1, i);
         } else {
-            if (((ViewGroup.MarginLayoutParams) qg9Var).height == i) {
+            if (((ViewGroup.MarginLayoutParams) rg9Var).height == i) {
                 z = false;
             }
-            ((ViewGroup.MarginLayoutParams) qg9Var).height = i;
+            ((ViewGroup.MarginLayoutParams) rg9Var).height = i;
         }
         if (z) {
-            setLayoutParams(qg9Var);
+            setLayoutParams(rg9Var);
         }
     }
 
@@ -299,7 +299,7 @@ public abstract class t1 extends FrameLayout implements vxb {
         }
     }
 
-    public final gd6 b(StaticLayout staticLayout, int i, int i2, int i3, int i4) {
+    public final hd6 b(StaticLayout staticLayout, int i, int i2, int i3, int i4) {
         int i5 = i3 - i;
         int i6 = i4 - i2;
         try {
@@ -311,24 +311,24 @@ public abstract class t1 extends FrameLayout implements vxb {
                 Spannable spannable = (Spannable) staticLayout.getText();
                 ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
                 if (clickableSpanArr.length != 0 && !bm.D1()) {
-                    gd6 gd6Var = new gd6(clickableSpanArr[0], this.J, i3, i4, 0);
-                    int u0 = cyb.u0(cyb.we, this.J);
+                    hd6 hd6Var = new hd6(clickableSpanArr[0], this.J, i3, i4, 0);
+                    int u0 = eyb.u0(eyb.we, this.J);
                     RectF rectF = ProfileActivity.s7;
-                    gd6Var.d(u0);
+                    hd6Var.d(u0);
                     int spanStart = spannable.getSpanStart(clickableSpanArr[0]);
                     int spanEnd = spannable.getSpanEnd(clickableSpanArr[0]);
-                    vc6 b = gd6Var.b();
+                    wc6 b = hd6Var.b();
                     float f2 = i2;
                     this.y = f2;
                     b.d(staticLayout, spanStart, f2);
                     staticLayout.getSelectionPath(spanStart, spanEnd, b);
-                    return gd6Var;
+                    return hd6Var;
                 }
                 return null;
             }
             return null;
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             return null;
         }
     }
@@ -344,13 +344,13 @@ public abstract class t1 extends FrameLayout implements vxb {
             q1Var2 = new q1(this, layout, clickableSpan, f);
         }
         this.G = q1Var2;
-        if (clickableSpan instanceof kic) {
-            String url = ((kic) clickableSpan).getURL();
+        if (clickableSpan instanceof mic) {
+            String url = ((mic) clickableSpan).getURL();
             if (!url.startsWith("@") && !url.startsWith("#") && !url.startsWith("$") && !url.startsWith("/")) {
                 return;
             }
             q1 q1Var3 = this.G;
-            ProfileActivity profileActivity = ((s09) this).l0.f;
+            ProfileActivity profileActivity = ((t09) this).l0.f;
             RectF rectF = ProfileActivity.s7;
             profileActivity.q3(url, q1Var3);
         } else if (clickableSpan instanceof URLSpan) {
@@ -398,8 +398,8 @@ public abstract class t1 extends FrameLayout implements vxb {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.b);
             this.e = spannableStringBuilder;
             this.f = null;
-            ab7.e(false, spannableStringBuilder, false, false, !z);
-            qy3.l(this.e, cyb.N1.getFontMetricsInt(), false);
+            bb7.e(false, spannableStringBuilder, false, false, !z);
+            ry3.l(this.e, eyb.N1.getFontMetricsInt(), false);
             int i = this.g0;
             if (i <= 0) {
                 i = bm.q.x - bm.M(36.0f);
@@ -528,22 +528,22 @@ public abstract class t1 extends FrameLayout implements vxb {
 
     @Override
     public final void updateColors() {
-        TextPaint textPaint = cyb.N1;
-        int i = cyb.Rc;
-        k09 k09Var = this.J;
-        int u0 = cyb.u0(i, k09Var);
+        TextPaint textPaint = eyb.N1;
+        int i = eyb.Rc;
+        l09 l09Var = this.J;
+        int u0 = eyb.u0(i, l09Var);
         RectF rectF = ProfileActivity.s7;
         textPaint.linkColor = u0;
         try {
-            int u02 = cyb.u0(cyb.c6, k09Var);
-            wv9 wv9Var = this.L;
-            if (wv9Var != null && u02 != this.S) {
+            int u02 = eyb.u0(eyb.c6, l09Var);
+            xv9 xv9Var = this.L;
+            if (xv9Var != null && u02 != this.S) {
                 this.S = u02;
-                cyb.F1(wv9Var, u02, true);
+                eyb.F1(xv9Var, u02, true);
             }
-            this.T.setColor(cyb.u0(cyb.X5, k09Var));
+            this.T.setColor(eyb.u0(eyb.X5, l09Var));
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 

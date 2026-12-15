@@ -1,51 +1,37 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.Map;
-public final class n2a implements r2a {
-    public final op a;
-    public boolean b;
-    public Bundle c;
-    public final uqb d;
+import java.io.Closeable;
+public final class n2a implements v96, Closeable {
+    public final String a;
+    public final m2a b;
+    public boolean c;
 
-    public n2a(op opVar, bsc bscVar) {
-        opVar.getClass();
-        this.a = opVar;
-        this.d = new uqb(new ah4(bscVar, (byte) 3));
+    public n2a(String str, m2a m2aVar) {
+        this.a = str;
+        this.b = m2aVar;
     }
 
-    public final void a() {
-        if (!this.b) {
-            Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-            Bundle bundle = new Bundle();
-            Bundle bundle2 = this.c;
-            if (bundle2 != null) {
-                bundle.putAll(bundle2);
-            }
-            if (c != null) {
-                bundle.putAll(c);
-            }
-            this.c = bundle;
-            this.b = true;
-            o2a o2aVar = (o2a) this.d.getValue();
+    public final void a(op opVar, q96 q96Var) {
+        opVar.getClass();
+        q96Var.getClass();
+        if (!this.c) {
+            this.c = true;
+            q96Var.a(this);
+            opVar.f(this.a, this.b.e);
+            return;
+        }
+        trb.b("Already attached to lifecycleOwner");
+    }
+
+    @Override
+    public final void b(y96 y96Var, o96 o96Var) {
+        if (o96Var == o96.ON_DESTROY) {
+            this.c = false;
+            y96Var.m().b(this);
         }
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        for (Map.Entry entry : ((o2a) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((l2a) entry.getValue()).e.c();
-            if (!dy5.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
+    public final void close() {
     }
 }

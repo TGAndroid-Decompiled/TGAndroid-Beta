@@ -7,12 +7,12 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
-public final class ge3 implements dh6 {
+public final class ge3 implements eh6 {
     public final Uri a;
     public final HashSet b;
-    public final v37 c;
+    public final w37 c;
     public final ca3 d;
-    public on5 e;
+    public pn5 e;
     public long f;
     public long h;
     public long n;
@@ -28,34 +28,34 @@ public final class ge3 implements dh6 {
         HashSet hashSet = new HashSet();
         this.b = hashSet;
         hashSet.add(str);
-        this.c = new v37("DefaultHlsPlaylistTracker:MediaPlaylist");
+        this.c = new w37("DefaultHlsPlaylistTracker:MediaPlaylist");
         this.d = ((aa3) ie3Var.a.a).createDataSource();
     }
 
     public final Uri a() {
         String str;
-        on5 on5Var = this.e;
+        pn5 pn5Var = this.e;
         Uri uri = this.a;
-        if (on5Var != null) {
-            nn5 nn5Var = on5Var.v;
-            if (nn5Var.a != -9223372036854775807L || nn5Var.e) {
+        if (pn5Var != null) {
+            on5 on5Var = pn5Var.v;
+            if (on5Var.a != -9223372036854775807L || on5Var.e) {
                 Uri.Builder buildUpon = uri.buildUpon();
-                on5 on5Var2 = this.e;
-                if (on5Var2.v.e) {
-                    buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(on5Var2.k + on5Var2.r.size()));
-                    on5 on5Var3 = this.e;
-                    if (on5Var3.n != -9223372036854775807L) {
-                        yu5 yu5Var = on5Var3.s;
-                        int size = yu5Var.size();
-                        if (!yu5Var.isEmpty() && ((jn5) l1f.b(yu5Var)).y) {
+                pn5 pn5Var2 = this.e;
+                if (pn5Var2.v.e) {
+                    buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(pn5Var2.k + pn5Var2.r.size()));
+                    pn5 pn5Var3 = this.e;
+                    if (pn5Var3.n != -9223372036854775807L) {
+                        zu5 zu5Var = pn5Var3.s;
+                        int size = zu5Var.size();
+                        if (!zu5Var.isEmpty() && ((kn5) n1f.b(zu5Var)).y) {
                             size--;
                         }
                         buildUpon.appendQueryParameter("_HLS_part", String.valueOf(size));
                     }
                 }
-                nn5 nn5Var2 = this.e.v;
-                if (nn5Var2.a != -9223372036854775807L) {
-                    if (nn5Var2.b) {
+                on5 on5Var2 = this.e.v;
+                if (on5Var2.a != -9223372036854775807L) {
+                    if (on5Var2.b) {
                         str = "v2";
                     } else {
                         str = "YES";
@@ -70,13 +70,13 @@ public final class ge3 implements dh6 {
 
     public final void b(Uri uri) {
         ie3 ie3Var = this.y;
-        w68 a = ie3Var.b.a(ie3Var.w, this.e);
+        x68 a = ie3Var.b.a(ie3Var.w, this.e);
         Map map = Collections.EMPTY_MAP;
-        k7f.l(uri, "The uri must be set.");
-        zha zhaVar = new zha(this.d, new ia3(uri, 1, null, map, 0L, -1L, null, 1), a);
-        dn5 dn5Var = ie3Var.y;
+        m7f.l(uri, "The uri must be set.");
+        aia aiaVar = new aia(this.d, new ia3(uri, 1, null, map, 0L, -1L, null, 1), a);
+        en5 en5Var = ie3Var.y;
         String str = null;
-        if (dn5Var != null && dn5Var.k) {
+        if (en5Var != null && en5Var.k) {
             he3 he3Var = (he3) ie3Var.d.get(this.a);
             HashSet hashSet = this.b;
             if (he3Var != null) {
@@ -85,18 +85,18 @@ public final class ge3 implements dh6 {
                     str = str2;
                 }
             }
-            str = (String) l1f.a(hashSet, null);
+            str = (String) n1f.a(hashSet, null);
         }
-        zhaVar.b = str;
-        x68 x68Var = new x68(zhaVar);
-        this.c.s0(x68Var, this, ie3Var.c.v3(x68Var.c));
+        aiaVar.b = str;
+        y68 y68Var = new y68(aiaVar);
+        this.c.s0(y68Var, this, ie3Var.c.v3(y68Var.c));
     }
 
     public final void c(Uri uri) {
         this.r = 0L;
         if (!this.s) {
-            v37 v37Var = this.c;
-            if (!v37Var.Y() && !v37Var.T()) {
+            w37 w37Var = this.c;
+            if (!w37Var.Y() && !w37Var.T()) {
                 long elapsedRealtime = SystemClock.elapsedRealtime();
                 long j = this.n;
                 if (elapsedRealtime < j) {
@@ -109,88 +109,88 @@ public final class ge3 implements dh6 {
         }
     }
 
-    public final void d(defpackage.on5 r74, defpackage.bh6 r75) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge3.d(on5, bh6):void");
+    public final void d(defpackage.pn5 r74, defpackage.ch6 r75) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge3.d(pn5, ch6):void");
     }
 
     @Override
-    public final void i(gh6 gh6Var, long j, long j2, boolean z) {
-        x68 x68Var = (x68) gh6Var;
-        ah6 ah6Var = new ah6(x68Var.a, x68Var.b, j);
-        xbb xbbVar = x68Var.d;
-        ah6Var.d = xbbVar.c;
-        ah6Var.e = xbbVar.d;
-        ah6Var.f = j2;
-        ah6Var.g = xbbVar.b;
-        bh6 bh6Var = new bh6(ah6Var);
+    public final void i(hh6 hh6Var, long j, long j2, boolean z) {
+        y68 y68Var = (y68) hh6Var;
+        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
+        ybb ybbVar = y68Var.d;
+        bh6Var.d = ybbVar.c;
+        bh6Var.e = ybbVar.d;
+        bh6Var.f = j2;
+        bh6Var.g = ybbVar.b;
+        ch6 ch6Var = new ch6(bh6Var);
         ie3 ie3Var = this.y;
         ie3Var.c.getClass();
-        ie3Var.f.o(bh6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+        ie3Var.f.o(ch6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
     }
 
     @Override
-    public final void l(gh6 gh6Var, long j, long j2) {
-        x68 x68Var = (x68) gh6Var;
-        tn5 tn5Var = (tn5) x68Var.f;
-        ah6 ah6Var = new ah6(x68Var.a, x68Var.b, j);
-        xbb xbbVar = x68Var.d;
-        ah6Var.d = xbbVar.c;
-        ah6Var.e = xbbVar.d;
-        ah6Var.f = j2;
-        ah6Var.g = xbbVar.b;
-        bh6 bh6Var = new bh6(ah6Var);
-        if (tn5Var instanceof on5) {
-            d((on5) tn5Var, bh6Var);
-            this.y.f.p(bh6Var, 4);
+    public final void l(hh6 hh6Var, long j, long j2) {
+        y68 y68Var = (y68) hh6Var;
+        un5 un5Var = (un5) y68Var.f;
+        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
+        ybb ybbVar = y68Var.d;
+        bh6Var.d = ybbVar.c;
+        bh6Var.e = ybbVar.d;
+        bh6Var.f = j2;
+        bh6Var.g = ybbVar.b;
+        ch6 ch6Var = new ch6(bh6Var);
+        if (un5Var instanceof pn5) {
+            d((pn5) un5Var, ch6Var);
+            this.y.f.p(ch6Var, 4);
         } else {
-            v68 b = v68.b("Loaded playlist has unexpected type.", null);
+            w68 b = w68.b("Loaded playlist has unexpected type.", null);
             this.w = b;
-            this.y.f.s(bh6Var, 4, b, true);
+            this.y.f.s(ch6Var, 4, b, true);
         }
         this.y.c.getClass();
     }
 
     @Override
-    public final void r(gh6 gh6Var, long j, long j2, int i) {
-        x68 x68Var = (x68) gh6Var;
-        ah6 ah6Var = new ah6(x68Var.a, x68Var.b, j);
+    public final void r(hh6 hh6Var, long j, long j2, int i) {
+        y68 y68Var = (y68) hh6Var;
+        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
         if (i != 0) {
-            xbb xbbVar = x68Var.d;
-            ah6Var.d = xbbVar.c;
-            ah6Var.e = xbbVar.d;
-            ah6Var.f = j2;
-            ah6Var.g = xbbVar.b;
+            ybb ybbVar = y68Var.d;
+            bh6Var.d = ybbVar.c;
+            bh6Var.e = ybbVar.d;
+            bh6Var.f = j2;
+            bh6Var.g = ybbVar.b;
         }
-        this.y.f.u(new bh6(ah6Var), x68Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
+        this.y.f.u(new ch6(bh6Var), y68Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
     }
 
     @Override
-    public final eh6 z(gh6 gh6Var, long j, long j2, IOException iOException, int i) {
+    public final fh6 z(hh6 hh6Var, long j, long j2, IOException iOException, int i) {
         boolean z;
         int i2;
-        eh6 eh6Var;
-        x68 x68Var = (x68) gh6Var;
-        eh6 eh6Var2 = v37.y;
-        long j3 = x68Var.a;
-        byte b = x68Var.c;
-        ah6 ah6Var = new ah6(j3, x68Var.b, j);
-        xbb xbbVar = x68Var.d;
-        ah6Var.d = xbbVar.c;
-        ah6Var.e = xbbVar.d;
-        ah6Var.f = j2;
-        ah6Var.g = xbbVar.b;
-        bh6 bh6Var = new bh6(ah6Var);
-        if (xbbVar.c.getQueryParameter("_HLS_msn") != null) {
+        fh6 fh6Var;
+        y68 y68Var = (y68) hh6Var;
+        fh6 fh6Var2 = w37.y;
+        long j3 = y68Var.a;
+        byte b = y68Var.c;
+        bh6 bh6Var = new bh6(j3, y68Var.b, j);
+        ybb ybbVar = y68Var.d;
+        bh6Var.d = ybbVar.c;
+        bh6Var.e = ybbVar.d;
+        bh6Var.f = j2;
+        bh6Var.g = ybbVar.b;
+        ch6 ch6Var = new ch6(bh6Var);
+        if (ybbVar.c.getQueryParameter("_HLS_msn") != null) {
             z = true;
         } else {
             z = false;
         }
-        boolean z2 = iOException instanceof un5;
+        boolean z2 = iOException instanceof vn5;
         Uri uri = this.a;
         ie3 ie3Var = this.y;
         if (z || z2) {
-            if (iOException instanceof wo5) {
-                i2 = ((wo5) iOException).c;
+            if (iOException instanceof xo5) {
+                i2 = ((xo5) iOException).c;
             } else {
                 i2 = Integer.MAX_VALUE;
             }
@@ -198,33 +198,33 @@ public final class ge3 implements dh6 {
                 this.n = SystemClock.elapsedRealtime();
                 c(uri);
                 kq kqVar = ie3Var.f;
-                String str = nmc.a;
-                kqVar.s(bh6Var, b, iOException, true);
-                return eh6Var2;
+                String str = pmc.a;
+                kqVar.s(ch6Var, b, iOException, true);
+                return fh6Var2;
             }
         }
         qd qdVar = new qd(iOException, i, (byte) 8);
         Iterator it = ie3Var.e.iterator();
         boolean z3 = false;
         while (it.hasNext()) {
-            z3 |= !((xn5) it.next()).b(uri, qdVar, false);
+            z3 |= !((yn5) it.next()).b(uri, qdVar, false);
         }
-        yhf yhfVar = ie3Var.c;
+        aif aifVar = ie3Var.c;
         if (z3) {
-            yhfVar.getClass();
-            long w3 = yhf.w3(qdVar);
+            aifVar.getClass();
+            long w3 = aif.w3(qdVar);
             if (w3 != -9223372036854775807L) {
-                eh6Var = new eh6(0, w3);
+                fh6Var = new fh6(0, w3);
             } else {
-                eh6Var = v37.E;
+                fh6Var = w37.E;
             }
-            eh6Var2 = eh6Var;
+            fh6Var2 = fh6Var;
         }
-        boolean a = eh6Var2.a();
-        ie3Var.f.s(bh6Var, b, iOException, !a);
+        boolean a = fh6Var2.a();
+        ie3Var.f.s(ch6Var, b, iOException, !a);
         if (!a) {
-            yhfVar.getClass();
+            aifVar.getClass();
         }
-        return eh6Var2;
+        return fh6Var2;
     }
 }

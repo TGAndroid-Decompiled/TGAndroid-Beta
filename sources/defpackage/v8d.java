@@ -1,30 +1,11 @@
 package defpackage;
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
-public final class v8d implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
-
-    public v8d(byte[] bArr) {
-        this.a = bArr;
-    }
-
-    @Override
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
-    }
-
-    @Override
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override
-    public final int getType() {
-        return 1;
-    }
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class v8d extends TLRPC.Photo {
+    public w8d a;
+    public String b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public int e;
 }

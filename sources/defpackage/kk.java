@@ -4,13 +4,13 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
-public final class kk implements bb4 {
+public final class kk implements cb4 {
     public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
     public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
     public static final byte[] u;
     public static final byte[] v;
     public final int b;
-    public final or3 c;
+    public final pr3 c;
     public boolean d;
     public long e;
     public int f;
@@ -18,10 +18,10 @@ public final class kk implements bb4 {
     public long h;
     public int j;
     public long k;
-    public db4 l;
-    public dcc m;
-    public dcc n;
-    public x7a o;
+    public eb4 l;
+    public fcc m;
+    public fcc n;
+    public y7a o;
     public boolean p;
     public long q;
     public boolean r;
@@ -29,7 +29,7 @@ public final class kk implements bb4 {
     public int i = -1;
 
     static {
-        String str = nmc.a;
+        String str = pmc.a;
         Charset charset = StandardCharsets.UTF_8;
         u = "#!AMR\n".getBytes(charset);
         v = "#!AMR-WB\n".getBytes(charset);
@@ -37,19 +37,19 @@ public final class kk implements bb4 {
 
     public kk(int i) {
         this.b = i;
-        or3 or3Var = new or3();
-        this.c = or3Var;
-        this.n = or3Var;
+        pr3 pr3Var = new pr3();
+        this.c = pr3Var;
+        this.n = pr3Var;
     }
 
     @Override
-    public final int b(defpackage.cb4 r28, defpackage.e31 r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kk.b(cb4, e31):int");
+    public final int b(defpackage.db4 r28, defpackage.e31 r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kk.b(db4, e31):int");
     }
 
     @Override
-    public final boolean c(cb4 cb4Var) {
-        return h((yd3) cb4Var);
+    public final boolean c(db4 db4Var) {
+        return h((yd3) db4Var);
     }
 
     @Override
@@ -59,14 +59,14 @@ public final class kk implements bb4 {
         this.f = 0;
         this.g = 0;
         this.q = j2;
-        x7a x7aVar = this.o;
-        if (x7aVar instanceof uv5) {
-            uv5 uv5Var = (uv5) x7aVar;
-            qd qdVar = uv5Var.b;
+        y7a y7aVar = this.o;
+        if (y7aVar instanceof vv5) {
+            vv5 vv5Var = (vv5) y7aVar;
+            qd qdVar = vv5Var.b;
             if (qdVar.b == 0) {
                 g0 = -9223372036854775807L;
             } else {
-                g0 = qdVar.g0(nmc.c(uv5Var.a, j));
+                g0 = qdVar.g0(pmc.c(vv5Var.a, j));
             }
             this.k = g0;
             if (Math.abs(this.q - g0) < 20000) {
@@ -74,8 +74,8 @@ public final class kk implements bb4 {
             }
             this.p = true;
             this.n = this.c;
-        } else if (j != 0 && (x7aVar instanceof zv2)) {
-            zv2 zv2Var = (zv2) x7aVar;
+        } else if (j != 0 && (y7aVar instanceof zv2)) {
+            zv2 zv2Var = (zv2) y7aVar;
             this.k = ((Math.max(0L, j - zv2Var.b) << 3) * 1000000) / zv2Var.e;
         } else {
             this.k = 0L;
@@ -84,17 +84,17 @@ public final class kk implements bb4 {
 
     @Override
     public final List e() {
-        wu5 wu5Var = yu5.b;
-        return ii9.e;
+        xu5 xu5Var = zu5.b;
+        return ji9.e;
     }
 
     @Override
-    public final void f(db4 db4Var) {
-        this.l = db4Var;
-        dcc m0 = db4Var.m0(0, 1);
+    public final void f(eb4 eb4Var) {
+        this.l = eb4Var;
+        fcc m0 = eb4Var.m0(0, 1);
         this.m = m0;
         this.n = m0;
-        db4Var.C();
+        eb4Var.C();
     }
 
     public final int g(yd3 yd3Var) {
@@ -121,9 +121,9 @@ public final class kk implements bb4 {
             sb.append(str);
             sb.append(" frame type ");
             sb.append(i);
-            throw v68.a(sb.toString(), null);
+            throw w68.a(sb.toString(), null);
         }
-        throw v68.a("Invalid padding bits for frame header " + ((int) b), null);
+        throw w68.a("Invalid padding bits for frame header " + ((int) b), null);
     }
 
     public final boolean h(yd3 yd3Var) {
@@ -149,7 +149,7 @@ public final class kk implements bb4 {
     }
 
     @Override
-    public final bb4 a() {
+    public final cb4 a() {
         return this;
     }
 

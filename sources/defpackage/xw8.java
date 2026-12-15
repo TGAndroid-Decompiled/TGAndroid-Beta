@@ -1,39 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class xw8 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a;
-    public boolean b;
-    public final quc c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+public final class xw8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final bx8 b;
 
-    public xw8(quc qucVar) {
-        this.c = qucVar;
+    public xw8(bx8 bx8Var, byte b) {
+        this.a = b;
+        this.b = bx8Var;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        this.a = true;
-        return super.onDown(motionEvent);
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float x = motionEvent.getX() - motionEvent2.getX();
-        float y = motionEvent.getY() - motionEvent2.getY();
-        if (Math.abs(x) > bm.c1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
-            this.a = false;
-            gu guVar = new gu(this, x, (byte) 3);
-            quc qucVar = this.c;
-            ValueAnimator valueAnimator = qucVar.V;
-            if (valueAnimator != null) {
-                this.b = true;
-                bm.g3(guVar, (valueAnimator.getDuration() - qucVar.V.getCurrentPlayTime()) + 50);
-            } else {
-                guVar.run();
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bx8 bx8Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (bx8Var.getParent() != null) {
+                    ((ViewGroup) bx8Var.getParent()).removeView(bx8Var);
+                    return;
+                }
+                return;
+            case 1:
+                if (bx8Var.getParent() != null) {
+                    ((ViewGroup) bx8Var.getParent()).removeView(bx8Var);
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                if (bx8Var.getParent() != null) {
+                    ((ViewGroup) bx8Var.getParent()).removeView(bx8Var);
+                    return;
+                }
+                return;
         }
-        return super.onScroll(motionEvent, motionEvent2, f, f2);
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class bve implements fz7 {
-    public static final bve a = new Object();
+public final class bve {
+    public final Long a;
+    public final twe b;
+    public final Boolean c;
 
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public bve(byd bydVar) {
+        this.a = (Long) bydVar.b;
+        this.b = (twe) bydVar.c;
+        this.c = (Boolean) bydVar.d;
     }
 }

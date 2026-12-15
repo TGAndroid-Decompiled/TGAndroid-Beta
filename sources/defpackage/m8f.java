@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class m8f {
-    public static boolean a(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            float f = fArr[0];
-            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
-                return true;
-            }
+public final class m8f implements gz7 {
+    public static final m8f a = new Object();
+
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

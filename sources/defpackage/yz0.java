@@ -17,15 +17,15 @@ public abstract class yz0 {
 
     public static void b(ByteBuffer byteBuffer, boolean z) {
         boolean z2;
-        ArrayList b = i6f.b(byteBuffer.asReadOnlyBuffer());
+        ArrayList b = k6f.b(byteBuffer.asReadOnlyBuffer());
         int size = b.size();
         int i = 0;
         while (i < size) {
             Object obj = b.get(i);
             i++;
-            kz7 kz7Var = (kz7) obj;
-            byte b2 = kz7Var.a;
-            ByteBuffer byteBuffer2 = kz7Var.b;
+            lz7 lz7Var = (lz7) obj;
+            byte b2 = lz7Var.a;
+            ByteBuffer byteBuffer2 = lz7Var.b;
             if (b2 == 5) {
                 if (b2 == 5) {
                     z2 = true;
@@ -33,9 +33,9 @@ public abstract class yz0 {
                     z2 = false;
                 }
                 try {
-                    k7f.f(z2);
+                    m7f.f(z2);
                     ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
-                    if (i6f.a(asReadOnlyBuffer) == 4) {
+                    if (k6f.a(asReadOnlyBuffer) == 4) {
                         if (z && asReadOnlyBuffer.remaining() >= 6) {
                             int position = asReadOnlyBuffer.position();
                             for (int i2 = 0; i2 < 6; i2++) {

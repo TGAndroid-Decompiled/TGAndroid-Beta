@@ -13,7 +13,7 @@ public final class f0b implements kh3 {
     }
 
     @Override
-    public final void a(uub uubVar, uub uubVar2, int i) {
+    public final void a(wub wubVar, wub wubVar2, int i) {
         kh3 kh3Var;
         LinkedList linkedList = this.c;
         Iterator it = linkedList.iterator();
@@ -28,7 +28,7 @@ public final class f0b implements kh3 {
                 break;
             }
         }
-        kh3Var.a(uubVar, uubVar2, i);
+        kh3Var.a(wubVar, wubVar2, i);
     }
 
     @Override

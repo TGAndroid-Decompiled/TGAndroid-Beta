@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class h0f {
-    public static volatile h0f a;
-    public static volatile h0f b;
-    public static final h0f c;
+public final class h0f implements gz7 {
+    public static final h0f a = new Object();
 
     static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (h0f.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

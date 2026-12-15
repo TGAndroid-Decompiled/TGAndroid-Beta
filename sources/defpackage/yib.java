@@ -1,193 +1,385 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-public abstract class yib extends FrameLayout implements no4 {
-    public final xib a;
-    public final FrameLayout b;
-    public final TextView c;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class yib extends FrameLayout implements View.OnClickListener {
+    public final gn E;
+    private final Path F;
+    public Bitmap G;
+    public boolean H;
+    public wib a;
+    public wib b;
+    public vm5 c;
     public final FrameLayout d;
-    public final TextView e;
-    public final FrameLayout f;
-    public final TextView h;
-    public float n;
-    public float r;
-    public int s;
-    public ValueAnimator w;
-    public xmc x;
-    public xmc y;
+    public final Matrix e;
+    public final float[] f;
+    public final le8 h;
+    public final s83 n;
+    public ArrayList r;
+    public final Rect s;
+    public final RectF w;
+    public final Paint x;
+    public final gn y;
 
-    public yib(Activity activity) {
-        super(activity);
-        xib xibVar = new xib(this, activity);
-        this.a = xibVar;
-        xibVar.setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.b = frameLayout;
-        TextView textView = new TextView(activity);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.o());
-        textView.setTextColor(-1);
-        textView.setText(hi6.M0(2131744188, null));
-        frameLayout.addView(textView, h3f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        xibVar.addView(frameLayout, h3f.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) {
-            public final yib b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                yib yibVar = this.b;
-                switch (b) {
-                    case 0:
-                        yibVar.b(-1);
-                        return;
-                    case 1:
-                        yibVar.b(0);
-                        return;
-                    default:
-                        yibVar.b(1);
-                        return;
-                }
-            }
-        });
-        r9f.a(frameLayout);
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        this.d = frameLayout2;
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(bm.o());
-        textView2.setTextColor(-1);
-        textView2.setText(hi6.M0(2131744142, null));
-        frameLayout2.addView(textView2, h3f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        xibVar.addView(frameLayout2, h3f.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout2.setOnClickListener(new View.OnClickListener(this) {
-            public final yib b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                yib yibVar = this.b;
-                switch (b) {
-                    case 0:
-                        yibVar.b(-1);
-                        return;
-                    case 1:
-                        yibVar.b(0);
-                        return;
-                    default:
-                        yibVar.b(1);
-                        return;
-                }
-            }
-        });
-        r9f.a(frameLayout2);
-        FrameLayout frameLayout3 = new FrameLayout(activity);
-        this.f = frameLayout3;
-        TextView textView3 = new TextView(activity);
-        this.h = textView3;
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(bm.o());
-        textView3.setTextColor(-1);
-        textView3.setText(hi6.M0(2131744007, null));
-        frameLayout3.addView(textView3, h3f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        xibVar.addView(frameLayout3, h3f.t(-2, -1, 112, 0, 0, 0, 0));
-        frameLayout3.setOnClickListener(new View.OnClickListener(this) {
-            public final yib b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                yib yibVar = this.b;
-                switch (b) {
-                    case 0:
-                        yibVar.b(-1);
-                        return;
-                    case 1:
-                        yibVar.b(0);
-                        return;
-                    default:
-                        yibVar.b(1);
-                        return;
-                }
-            }
-        });
-        r9f.a(frameLayout3);
-        addView(xibVar, h3f.e(-2, -1, 113));
+    public yib(Context context, le8 le8Var, s83 s83Var) {
+        super(context);
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.e = new Matrix();
+        this.f = new float[2];
+        this.s = new Rect();
+        this.w = new RectF();
+        Paint paint = new Paint(1);
+        this.x = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint.setColor(-1);
+        this.F = new Path();
+        this.H = false;
+        this.h = le8Var;
+        this.n = s83Var;
+        this.y = new gn(le8Var, 0L, 120L, new LinearInterpolator());
+        this.E = new gn(le8Var, 0L, 360L, f73.h);
+        setClipChildren(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        addView(frameLayout);
+        setLayerType(2, null);
     }
 
-    public final void a(int i) {
-        if (this.s == i) {
-            return;
+    public static ArrayList a(gib gibVar) {
+        if (gibVar != null && gibVar.T0 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < gibVar.T0.size(); i++) {
+                if (((xoc) gibVar.T0.get(i)).N instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                    arrayList.add(((xoc) gibVar.T0.get(i)).N);
+                }
+            }
+            return arrayList;
         }
-        this.s = i;
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
-        this.w = ofFloat;
-        ofFloat.addUpdateListener(new daa(this, (byte) 28));
-        this.w.setDuration(320L);
-        this.w.setInterpolator(f73.h);
-        this.w.start();
+        return null;
     }
 
-    public final void b(int i) {
-        if (this.s != i) {
-            a(i);
-            xmc xmcVar = this.x;
-            if (xmcVar != null) {
-                xmcVar.a(Integer.valueOf(i));
+    public abstract void b(boolean z);
+
+    public final void c(TL_stories.StoryItem storyItem, vy3 vy3Var) {
+        ArrayList<TL_stories.MediaArea> arrayList;
+        if (storyItem != null) {
+            arrayList = storyItem.media_areas;
+        } else {
+            arrayList = null;
+        }
+        d(storyItem, arrayList, vy3Var);
+    }
+
+    public final void d(TL_stories.StoryItem storyItem, ArrayList arrayList, vy3 vy3Var) {
+        FrameLayout frameLayout;
+        fkb fkbVar;
+        ArrayList arrayList2 = this.r;
+        if (arrayList != arrayList2 || (arrayList != null && arrayList2 != null && arrayList.size() != this.r.size())) {
+            vm5 vm5Var = this.c;
+            if (vm5Var != null) {
+                vm5Var.f(true);
+                this.c = null;
+            }
+            int i = 0;
+            while (true) {
+                int childCount = getChildCount();
+                frameLayout = this.d;
+                if (i >= childCount) {
+                    break;
+                }
+                View childAt = getChildAt(i);
+                if (childAt != frameLayout) {
+                    removeView(childAt);
+                    i--;
+                }
+                i++;
+            }
+            this.b = null;
+            this.E.e(true, 0.0f);
+            invalidate();
+            b(false);
+            this.r = arrayList;
+            if (arrayList == null) {
+                return;
+            }
+            this.H = false;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                TL_stories.MediaArea mediaArea = (TL_stories.MediaArea) arrayList.get(i2);
+                if (mediaArea != null && mediaArea.coordinates != null) {
+                    if (mediaArea instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                        fkb fkbVar2 = new fkb(getContext(), this, (TL_stories.TL_mediaAreaSuggestedReaction) mediaArea, vy3Var);
+                        if (storyItem != null) {
+                            fkbVar2.c(storyItem.views, false);
+                        }
+                        t9f.a(fkbVar2);
+                        fkbVar = fkbVar2;
+                    } else if (mediaArea instanceof TL_stories.TL_mediaAreaWeather) {
+                        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = (TL_stories.TL_mediaAreaWeather) mediaArea;
+                        ?? tLObject = new TLObject();
+                        tLObject.c = tL_mediaAreaWeather.emoji;
+                        tLObject.d = (float) tL_mediaAreaWeather.temperature_c;
+                        fk6 fk6Var = new fk6(getContext(), bm.p);
+                        fk6Var.setMaxWidth(bm.q.x);
+                        fk6Var.setIsVideo(true);
+                        fk6Var.d(glc.t0, tLObject.c);
+                        fk6Var.setText(tLObject.a());
+                        fk6Var.e(3, tL_mediaAreaWeather.color);
+                        fkbVar = new xib(getContext(), fk6Var, mediaArea);
+                    } else {
+                        fkbVar = new wib(getContext(), this.h, mediaArea);
+                    }
+                    fkbVar.setOnClickListener(this);
+                    addView(fkbVar);
+                    double d = mediaArea.coordinates.w;
+                }
+            }
+            frameLayout.bringToFront();
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z;
+        boolean z2;
+        Canvas canvas2;
+        RectF rectF;
+        float f;
+        float f2;
+        wib wibVar;
+        float measuredHeight;
+        boolean z3;
+        if (view == this.d) {
+            wib wibVar2 = this.b;
+            if (wibVar2 != null && wibVar2.s && !wibVar2.x) {
+                z = true;
+            } else {
+                z = false;
+            }
+            float d = this.y.d(z);
+            wib wibVar3 = this.b;
+            if (wibVar3 != null && wibVar3.x) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            float d2 = this.E.d(z2);
+            int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+            RectF rectF2 = this.w;
+            if (i > 0) {
+                rectF = rectF2;
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+                canvas2.drawColor(eyb.p1(d, 402653184));
+                for (int i2 = 0; i2 < getChildCount(); i2++) {
+                    View childAt = getChildAt(i2);
+                    if (childAt instanceof wib) {
+                        gn gnVar = ((wib) childAt).a;
+                        wib wibVar4 = this.b;
+                        if (childAt == wibVar4 && wibVar4.s) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        float d3 = gnVar.d(z3);
+                        if (d3 > 0.0f) {
+                            canvas2.save();
+                            rectF.set(childAt.getX(), childAt.getY(), childAt.getX() + childAt.getMeasuredWidth(), childAt.getY() + childAt.getMeasuredHeight());
+                            canvas2.rotate(childAt.getRotation(), rectF.centerX(), rectF.centerY());
+                            int i3 = (int) (d3 * 255.0f);
+                            Paint paint = this.x;
+                            paint.setAlpha(i3);
+                            canvas2.drawRoundRect(rectF, rectF.height() * 0.2f, rectF.height() * 0.2f, paint);
+                            canvas2.restore();
+                        }
+                    }
+                }
+                f = 0.2f;
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
+                rectF = rectF2;
+                f = 0.2f;
+            }
+            if ((z2 || d2 > 0.0f) && this.a != null) {
+                Bitmap bitmap = this.G;
+                if (bitmap == null) {
+                    bitmap = ((je8) this).J.getPlayingBitmap();
+                    this.G = bitmap;
+                }
+                if (bitmap != null) {
+                    canvas2.drawColor(eyb.p1(d2, 805306368));
+                    canvas2.save();
+                    this.F.rewind();
+                    rectF.set(this.a.getX(), this.a.getY(), this.a.getX() + this.a.getMeasuredWidth(), this.a.getY() + this.a.getMeasuredHeight());
+                    wib wibVar5 = this.a;
+                    if (wibVar5.y) {
+                        f2 = wibVar5.r.a(0.05f);
+                    } else {
+                        f2 = 1.0f;
+                    }
+                    float U1 = bm.U1(1.0f, f2 * 1.05f, d2);
+                    canvas2.scale(U1, U1, rectF.centerX(), rectF.centerY());
+                    canvas2.rotate(this.a.getRotation(), rectF.centerX(), rectF.centerY());
+                    TL_stories.MediaAreaCoordinates mediaAreaCoordinates = this.a.b.coordinates;
+                    if ((mediaAreaCoordinates.flags & 1) != 0) {
+                        measuredHeight = (float) ((mediaAreaCoordinates.radius / 100.0d) * wibVar.getMeasuredWidth());
+                    } else {
+                        measuredHeight = wibVar.getMeasuredHeight() * f;
+                    }
+                    this.F.addRoundRect(rectF, measuredHeight, measuredHeight, Path.Direction.CW);
+                    canvas2.clipPath(this.F);
+                    RectF rectF3 = bm.P;
+                    rectF3.set(0.0f, 0.0f, getWidth(), getHeight());
+                    int width = this.G.getWidth();
+                    int height = this.G.getHeight();
+                    Rect rect = this.s;
+                    rect.set(0, 0, width, height);
+                    canvas2.rotate(-this.a.getRotation(), rectF.centerX(), rectF.centerY());
+                    canvas2.drawBitmap(this.G, rect, rectF3, (Paint) null);
+                    canvas2.restore();
+                    canvas2.save();
+                    canvas2.translate(this.a.getX(), this.a.getY());
+                    canvas2.rotate(this.a.getRotation(), this.a.getPivotX(), this.a.getPivotY());
+                    canvas2.scale(this.a.getScaleX() * U1, this.a.getScaleY() * U1, this.a.getPivotX(), this.a.getPivotY());
+                    this.a.b(canvas2);
+                    canvas2.restore();
+                }
+            } else {
+                Bitmap bitmap2 = this.G;
+                if (bitmap2 != null) {
+                    bitmap2.recycle();
+                    this.G = null;
+                }
+            }
+            invalidate();
+        } else if (view instanceof wib) {
+            canvas.save();
+            canvas.translate(view.getLeft(), view.getTop());
+            canvas.concat(view.getMatrix());
+            ((wib) view).a(canvas);
+            canvas.restore();
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public final void e() {
+        if (!this.H) {
+            this.H = true;
+            for (int i = 0; i < getChildCount(); i++) {
+                View childAt = getChildAt(i);
+                if (childAt instanceof wib) {
+                    wib wibVar = (wib) childAt;
+                    y8b y8bVar = wibVar.I;
+                    if (wibVar.w) {
+                        bm.r(y8bVar);
+                        bm.g3(y8bVar, 400L);
+                    }
+                }
+            }
+        }
+    }
+
+    public Bitmap getPlayingBitmap() {
+        return null;
+    }
+
+    @Override
+    public final void onClick(android.view.View r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yib.onClick(android.view.View):void");
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.G;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.G = null;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt == this.d) {
+                childAt.layout(0, 0, i3 - i, i4 - i2);
+            } else if (childAt instanceof wib) {
+                wib wibVar = (wib) childAt;
+                TL_stories.MediaArea mediaArea = wibVar.b;
+                int measuredWidth = wibVar.getMeasuredWidth();
+                int measuredHeight = wibVar.getMeasuredHeight();
+                wibVar.layout((-measuredWidth) / 2, (-measuredHeight) / 2, measuredWidth / 2, measuredHeight / 2);
+                wibVar.setTranslationX((float) ((mediaArea.coordinates.x / 100.0d) * getMeasuredWidth()));
+                wibVar.setTranslationY((float) ((mediaArea.coordinates.y / 100.0d) * getMeasuredHeight()));
+                wibVar.setRotation((float) mediaArea.coordinates.rotation);
+            } else if (childAt instanceof xib) {
+                xib xibVar = (xib) childAt;
+                TL_stories.MediaArea mediaArea2 = xibVar.a;
+                int measuredWidth2 = xibVar.getMeasuredWidth();
+                int measuredHeight2 = xibVar.getMeasuredHeight();
+                xibVar.layout((-measuredWidth2) / 2, (-measuredHeight2) / 2, measuredWidth2 / 2, measuredHeight2 / 2);
+                xibVar.setTranslationX((float) ((mediaArea2.coordinates.x / 100.0d) * getMeasuredWidth()));
+                xibVar.setTranslationY((float) ((mediaArea2.coordinates.y / 100.0d) * getMeasuredHeight()));
+                xibVar.setRotation((float) mediaArea2.coordinates.rotation);
             }
         }
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (((rkb) this).E.H()) {
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            FrameLayout frameLayout = this.d;
+            if (childAt == frameLayout) {
+                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+            } else if (childAt instanceof wib) {
+                wib wibVar = (wib) getChildAt(i3);
+                wibVar.measure(View.MeasureSpec.makeMeasureSpec((int) Math.ceil((wibVar.b.coordinates.w / 100.0d) * size), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.ceil((wibVar.b.coordinates.h / 100.0d) * size2), 1073741824));
+            } else if (childAt instanceof xib) {
+                xib xibVar = (xib) getChildAt(i3);
+                xibVar.measure(View.MeasureSpec.makeMeasureSpec((int) Math.ceil((xibVar.a.coordinates.w / 100.0d) * size), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.ceil((xibVar.a.coordinates.h / 100.0d) * size2), 1073741824));
+            }
+        }
+        setMeasuredDimension(size, size2);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        vm5 vm5Var;
+        if (getChildCount() == 0 || (vm5Var = this.c) == null || !vm5Var.W) {
             return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override
-    public void setInvert(float f) {
-        this.n = f;
-        this.c.setTextColor(hp2.f(f, -1, -16777216));
-        this.e.setTextColor(hp2.f(f, -1, -16777216));
-        this.h.setTextColor(hp2.f(f, -1, -16777216));
-    }
-
-    public void setOnSwitchModeListener(xmc xmcVar) {
-        this.x = xmcVar;
-    }
-
-    public void setOnSwitchingModeListener(xmc xmcVar) {
-        this.y = xmcVar;
+        if (motionEvent.getAction() == 1) {
+            vm5 vm5Var2 = this.c;
+            if (vm5Var2 != null) {
+                vm5Var2.f(true);
+                this.c = null;
+            }
+            this.b = null;
+            invalidate();
+            b(false);
+        }
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

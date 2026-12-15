@@ -1,5 +1,5 @@
 package defpackage;
-public final class uj0 implements x7a {
+public final class uj0 implements y7a {
     public final wj0 a;
     public final long b;
     public final long c;
@@ -27,9 +27,9 @@ public final class uj0 implements x7a {
     }
 
     @Override
-    public final w7a f(long j) {
-        z7a z7aVar = new z7a(j, vj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
-        return new w7a(z7aVar, z7aVar);
+    public final x7a f(long j) {
+        a8a a8aVar = new a8a(j, vj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
+        return new x7a(a8aVar, a8aVar);
     }
 
     @Override

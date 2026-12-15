@@ -1,30 +1,37 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class dp9 implements ValueAnimator.AnimatorUpdateListener {
+import android.view.View;
+public final class dp9 implements View.OnClickListener {
     public final byte a;
-    public final tp9 b;
+    public final vy0 b;
+    public final Runnable c;
 
-    public dp9(tp9 tp9Var, byte b) {
+    public dp9(vy0 vy0Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = tp9Var;
+        this.b = vy0Var;
+        this.c = runnable;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onClick(View view) {
         byte b = this.a;
-        tp9 tp9Var = this.b;
+        Runnable runnable = this.c;
+        vy0 vy0Var = this.b;
         switch (b) {
             case 0:
-                tp9Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tp9Var.B0();
-                tp9Var.Q.setTranslationX(bm.X1(tp9Var.J, tp9Var.H[0] - tp9Var.I[0], 0));
-                tp9Var.Q.setTranslationY(bm.X1(tp9Var.J, tp9Var.H[1] - tp9Var.I[1], 0));
-                tp9Var.P.invalidate();
+                vy0Var.dismiss();
+                runnable.run();
+                return;
+            case 1:
+                vy0Var.dismiss();
+                runnable.run();
                 return;
             default:
-                tp9Var.R0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tp9Var.d0();
+                vy0Var.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
                 return;
         }
     }

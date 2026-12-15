@@ -7,34 +7,34 @@ import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
 import java.util.HashSet;
-public final class ge2 extends View implements vxb {
-    public final lkc a;
-    public final xha b;
+public final class ge2 extends View implements xxb {
+    public final nkc a;
+    public final yha b;
     public int c;
     public int d;
     public sd2 e;
     public float f;
     public int h;
 
-    public ge2(Context context, yxb yxbVar) {
+    public ge2(Context context, ayb aybVar) {
         super(context);
-        this.b = new xha(yxbVar);
-        lkc lkcVar = new lkc();
-        this.a = lkcVar;
-        lkcVar.setCallback(this);
-        lkcVar.n = hi6.M0(2131743385, null);
-        lkcVar.o = hi6.M0(2131743386, null);
-        lkcVar.p = hi6.M0(2131743384, null);
-        lkcVar.j = new hp1(this, (byte) 29);
+        this.b = new yha(aybVar);
+        nkc nkcVar = new nkc();
+        this.a = nkcVar;
+        nkcVar.setCallback(this);
+        nkcVar.n = ii6.M0(2131743385, null);
+        nkcVar.o = ii6.M0(2131743386, null);
+        nkcVar.p = ii6.M0(2131743384, null);
+        nkcVar.j = new hp1(this, (byte) 29);
     }
 
     public final void a(Canvas canvas) {
         float f = this.f;
-        xha xhaVar = this.b;
-        xhaVar.c(getMeasuredWidth(), this.h, 0.0f, f);
+        yha yhaVar = this.b;
+        yhaVar.c(getMeasuredWidth(), this.h, 0.0f, f);
         RectF rectF = bm.P;
         rectF.set(bm.M(18.0f), bm.M(6.0f), bm.M(18.0f) + this.c, bm.M(6.0f) + this.d);
-        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), xhaVar.b(1.0f, 1));
+        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), yhaVar.b(1.0f, 1));
     }
 
     public final void b(float f, int i) {
@@ -44,9 +44,9 @@ public final class ge2 extends View implements vxb {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        lkc lkcVar = this.a;
-        lkcVar.setBounds(bm.M(18.0f), bm.M(6.0f), bm.M(18.0f) + this.c, bm.M(6.0f) + this.d);
-        lkcVar.draw(canvas);
+        nkc nkcVar = this.a;
+        nkcVar.setBounds(bm.M(18.0f), bm.M(6.0f), bm.M(18.0f) + this.c, bm.M(6.0f) + this.d);
+        nkcVar.draw(canvas);
     }
 
     @Override

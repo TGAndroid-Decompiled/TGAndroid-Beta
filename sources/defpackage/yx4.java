@@ -2,43 +2,46 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class yx4 extends mf0 {
-    public final byte H;
+import java.util.ArrayList;
+import java.util.List;
+public final class yx4 extends View {
+    public int a;
+    public final by4 b;
 
-    public yx4(Context context, byte b) {
+    public yx4(by4 by4Var, Context context) {
         super(context);
-        this.H = b;
+        this.b = by4Var;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        switch (this.H) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                setMeasuredDimension(size, size);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        int i;
-        switch (this.H) {
-            case 1:
-                super.setAlpha(f);
-                if (f > 0.0f) {
-                    i = 0;
+        int i3;
+        int i4;
+        by4 by4Var = this.b;
+        js0 js0Var = by4Var.e;
+        ArrayList arrayList = by4Var.c0;
+        int size = View.MeasureSpec.getSize(i);
+        int i5 = this.a;
+        if (i5 == -1) {
+            if (by4Var.f0 == by4.m0) {
+                i3 = arrayList.size();
+            } else {
+                List list = by4Var.g0;
+                if (list != null) {
+                    int size2 = list.size() + (by4Var.d0 ? 1 : 0);
+                    if (by4Var.e0) {
+                        i4 = arrayList.size();
+                    } else {
+                        i4 = 0;
+                    }
+                    i3 = i4 + size2;
                 } else {
-                    i = 4;
+                    i3 = 0;
                 }
-                setVisibility(i);
-                return;
-            default:
-                super.setAlpha(f);
-                return;
+            }
+            setMeasuredDimension(size, Math.max(0, (bm.q.y - bm.M(62.0f)) - (((int) (((int) (size / js0Var.J)) * by4Var.P)) * ((int) Math.ceil(i3 / js0Var.J)))));
+            return;
         }
+        setMeasuredDimension(size, i5);
     }
 }

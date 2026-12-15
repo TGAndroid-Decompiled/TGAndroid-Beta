@@ -18,12 +18,12 @@ public final class ad3 {
         this.a = applicationContext;
     }
 
-    public final s10 a(y00 y00Var, hs4 hs4Var) {
+    public final s10 a(y00 y00Var, is4 is4Var) {
         Boolean bool;
         boolean booleanValue;
         boolean z;
-        hs4Var.getClass();
-        int i = hs4Var.P;
+        is4Var.getClass();
+        int i = is4Var.P;
         y00Var.getClass();
         int i2 = Build.VERSION.SDK_INT;
         if (i2 >= 29 && i != -1) {
@@ -48,13 +48,13 @@ public final class ad3 {
                 }
                 booleanValue = bool.booleanValue();
             }
-            String str = hs4Var.t;
+            String str = is4Var.t;
             str.getClass();
-            int c = tm7.c(str, hs4Var.l);
-            if (c != 0 && i2 >= nmc.s(c)) {
-                int i3 = hs4Var.O;
+            int c = um7.c(str, is4Var.l);
+            if (c != 0 && i2 >= pmc.s(c)) {
+                int i3 = is4Var.O;
                 if (i3 == -1) {
-                    i3 = nmc.t(hs4Var.N);
+                    i3 = pmc.t(is4Var.N);
                 }
                 if (i3 == 0) {
                     return s10.d;

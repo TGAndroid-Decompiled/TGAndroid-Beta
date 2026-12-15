@@ -1,14 +1,3 @@
 package defpackage;
-
-import android.media.MediaCodecInfo;
-public interface mt6 {
-    boolean U();
-
-    MediaCodecInfo d(int i);
-
-    boolean i(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities);
-
-    boolean k(String str, MediaCodecInfo.CodecCapabilities codecCapabilities);
-
-    int l();
+public final class mt6 extends Exception {
 }

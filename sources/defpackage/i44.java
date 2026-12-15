@@ -1,50 +1,31 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class i44 extends g38 {
-    public final o54 c;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class i44 {
+    public final TLRPC.StickerSetCovered a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final TLRPC.StickerSet c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
 
-    public i44(o54 o54Var) {
-        this.c = o54Var;
-    }
-
-    @Override
-    public final void a(nsc nscVar, Object obj) {
-        nscVar.removeView((View) obj);
-    }
-
-    @Override
-    public final int b() {
-        return this.c.e.size();
-    }
-
-    @Override
-    public final CharSequence d(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return hi6.M0(2131754751, null);
-            }
-            return hi6.M0(2131754875, null);
+    public i44(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = tL_messages_stickerSet;
+        this.c = tL_messages_stickerSet.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
         }
-        return hi6.M0(2131751155, null);
+        this.e = document;
     }
 
-    @Override
-    public final Object e(nsc nscVar, int i) {
-        FrameLayout frameLayout = ((k54) this.c.e.get(i)).b;
-        nscVar.addView(frameLayout);
-        return frameLayout;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
-        }
-        return false;
+    public i44(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
+        this.a = stickerSetCovered;
+        this.b = null;
+        this.c = stickerSetCovered.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

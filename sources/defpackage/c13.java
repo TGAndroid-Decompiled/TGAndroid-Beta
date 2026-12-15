@@ -18,10 +18,10 @@ public final class c13 implements View.OnClickListener {
         i13 i13Var = this.b;
         switch (b) {
             case 0:
-                yv9 yv9Var = i13Var.b2;
-                if (yv9Var != null) {
+                zv9 zv9Var = i13Var.b2;
+                if (zv9Var != null) {
                     ArrayList arrayList = new ArrayList(i13Var.a2.keySet());
-                    v82 v82Var = (v82) yv9Var.b;
+                    v82 v82Var = (v82) zv9Var.b;
                     ArrayList arrayList2 = v82Var.b1;
                     arrayList2.clear();
                     arrayList2.addAll(arrayList);
@@ -33,10 +33,10 @@ public final class c13 implements View.OnClickListener {
                 i13Var.dismiss();
                 return;
             case 1:
-                yv9 yv9Var2 = i13Var.b2;
-                if (yv9Var2 != null) {
+                zv9 zv9Var2 = i13Var.b2;
+                if (zv9Var2 != null) {
                     ArrayList arrayList3 = new ArrayList(i13Var.a2.keySet());
-                    v82 v82Var2 = (v82) yv9Var2.b;
+                    v82 v82Var2 = (v82) zv9Var2.b;
                     ArrayList arrayList4 = v82Var2.b1;
                     arrayList4.clear();
                     arrayList4.addAll(arrayList3);

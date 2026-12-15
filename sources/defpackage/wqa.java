@@ -1,20 +1,21 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-public final class wqa extends pw1 {
-    public final qsa f;
+public final class wqa extends lsa {
+    public final rsa h;
 
-    public wqa(qsa qsaVar, Context context, fr5 fr5Var, Bundle bundle) {
-        super(context, fr5Var, bundle);
-        this.f = qsaVar;
+    public wqa(rsa rsaVar, Context context) {
+        super(rsaVar, context);
+        this.h = rsaVar;
     }
 
     @Override
-    public final void b(boolean z) {
-        t7 t7Var = this.f.q0;
-        if (t7Var != null) {
-            t7Var.setShowSearchProgress(z);
+    public final void f() {
+        super.f();
+        rsa rsaVar = this.h;
+        lra R = rsaVar.R(0);
+        if (R != null && R.n.getVisibility() == 0) {
+            rsaVar.L.f();
         }
     }
 }

@@ -1,55 +1,64 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
-public final class ox3 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ox3 extends FrameLayout {
+    public final EditTextBoldCursor a;
 
-    public ox3(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public ox3(Context context) {
+        super(context);
+        int i;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        gzb.X(editTextBoldCursor, eyb.A6, null);
+        gzb.D(editTextBoldCursor, eyb.B6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        if (ii6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        editTextBoldCursor.setGravity(i | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | 16384);
+        addView(editTextBoldCursor, j3f.d(-1, -1.0f, (ii6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
+    }
+
+    public String getText() {
+        return this.a.getText().toString();
+    }
+
+    public EditTextBoldCursor getTextView() {
+        return this.a;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                tx3 tx3Var = (tx3) ((vj2) obj).c;
-                if (i == 0) {
-                    tx3Var.e.remove(i2 - tx3Var.n);
-                    tx3Var.f0();
-                    sx3 sx3Var = tx3Var.f;
-                    if (sx3Var != null) {
-                        sx3Var.a();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                ((NotificationsSettingsActivity) obj).D0(i2, i);
-                return;
-            default:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                themeActivity.getClass();
-                SharedPreferences.Editor edit = lj7.e1().edit();
-                edit.putInt("sortContactsBy", i);
-                edit.commit();
-                f0 f0Var = themeActivity.a;
-                if (f0Var != null) {
-                    f0Var.g(i2);
-                    return;
-                }
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - bm.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class mq5 extends nq5 {
+public final class mq5 extends oq5 {
 }

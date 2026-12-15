@@ -1,28 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class hqa extends FragmentContextView {
-    public final qsa X0;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+public final class hqa extends foa {
+    public final rsa m0;
 
-    public hqa(qsa qsaVar, Context context, e eVar, qsa qsaVar2, yxb yxbVar) {
-        super(context, eVar, qsaVar2, false, yxbVar);
-        this.X0 = qsaVar;
+    public hqa(rsa rsaVar, Context context, ayb aybVar) {
+        super(0, aybVar, context);
+        this.m0 = rsaVar;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        qsa qsaVar = this.X0;
-        rm3 rm3Var = qsaVar.S0;
-        FrameLayout frameLayout = qsaVar.T0;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean d(bb7 bb7Var) {
+        ArrayList arrayList;
+        long playlistTopicId;
+        rsa rsaVar = this.m0;
+        gsa[] gsaVarArr = rsaVar.w1;
+        if (!bb7.T4(bb7Var.k) && !bb7Var.i4()) {
+            if (!bb7Var.K3()) {
+                return false;
+            }
+            MediaController y = MediaController.y();
+            ArrayList arrayList2 = gsaVarArr[4].a;
+            long j = rsaVar.f1;
+            playlistTopicId = rsaVar.getPlaylistTopicId();
+            return y.m0(arrayList2, bb7Var, j, true, null, playlistTopicId);
         }
-        rm3Var.j(frameLayout, z, true);
+        boolean Q = MediaController.y().Q(bb7Var);
+        MediaController y2 = MediaController.y();
+        if (Q) {
+            arrayList = gsaVarArr[4].a;
+        } else {
+            arrayList = null;
+        }
+        y2.q0(arrayList, false);
+        return Q;
     }
 }

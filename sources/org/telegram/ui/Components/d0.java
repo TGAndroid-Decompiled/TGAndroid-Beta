@@ -8,12 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class d0 extends cg9 {
+public final class d0 extends dg9 {
     public final Context c;
     public int d;
     public ArrayList e = new ArrayList();
     public ArrayList f = new ArrayList();
-    public iy8 h;
+    public jy8 h;
     public String n;
     public final ThemeEditorView.EditorAlert r;
 
@@ -60,7 +60,7 @@ public final class d0 extends cg9 {
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
+    public final boolean D(fh9 fh9Var) {
         return true;
     }
 
@@ -81,39 +81,39 @@ public final class d0 extends cg9 {
     }
 
     @Override
-    public final void t(eh9 eh9Var, int i) {
+    public final void t(fh9 fh9Var, int i) {
         int c;
-        if (eh9Var.f == 0) {
+        if (fh9Var.f == 0) {
             boolean z = true;
             int i2 = i - 1;
-            gzb gzbVar = (gzb) ((ArrayList) this.e.get(i2)).get(0);
-            if (gzbVar.e == cyb.ye) {
+            izb izbVar = (izb) ((ArrayList) this.e.get(i2)).get(0);
+            if (izbVar.e == eyb.ye) {
                 c = 0;
             } else {
-                c = gzbVar.c();
+                c = izbVar.c();
             }
-            dvb dvbVar = (dvb) eh9Var.a;
-            dvbVar.a.setText((CharSequence) this.f.get(i2));
-            dvbVar.b = c;
+            fvb fvbVar = (fvb) fh9Var.a;
+            fvbVar.a.setText((CharSequence) this.f.get(i2));
+            fvbVar.b = c;
             if (c != 0) {
                 z = false;
             }
-            dvbVar.setWillNotDraw(z);
-            dvbVar.invalidate();
+            fvbVar.setWillNotDraw(z);
+            fvbVar.invalidate();
         }
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        View dvbVar;
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        View fvbVar;
         Context context = this.c;
         if (i != 0) {
-            dvbVar = new View(context);
-            dvbVar.setLayoutParams(new qg9(-1, bm.M(56.0f)));
+            fvbVar = new View(context);
+            fvbVar.setLayoutParams(new rg9(-1, bm.M(56.0f)));
         } else {
-            dvbVar = new dvb(context);
-            dvbVar.setLayoutParams(new qg9(-1, -2));
+            fvbVar = new fvb(context);
+            fvbVar.setLayoutParams(new rg9(-1, -2));
         }
-        return new eh9(dvbVar);
+        return new fh9(fvbVar);
     }
 }

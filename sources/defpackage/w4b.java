@@ -2,102 +2,167 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.RadioButton;
-public final class w4b extends FrameLayout {
-    public final RadioButton a;
-    public final Drawable b;
-    public final Drawable c;
-    public final jo d;
-    public final jo e;
-    public final TextView f;
-    public final SpannableString h;
-    public final SpannableString n;
-    public TL_stars.TL_starsGiveawayOption r;
-    public int s;
-    public final gn w;
+import org.telegram.ui.ActionBar.a;
+public final class w4b extends View {
+    public final v4b a;
+    public float b;
+    public float c;
+    public Drawable d;
 
-    public w4b(Context context, yxb yxbVar) {
+    public w4b(int i, ayb aybVar, Context context) {
         super(context);
-        this.w = new gn(this, 0L, 500L, f73.h);
-        Drawable e = o40.e(context, 2131232787);
-        this.b = e;
-        ezb.x(this, e, cyb.b5, yxbVar, PorterDuff.Mode.SRC_IN);
-        this.c = o40.e(context, 2131232786);
-        setWillNotDraw(false);
-        jo joVar = new jo(context, false, false, false);
-        this.d = joVar;
-        ezb.U(joVar, cyb.A6, yxbVar);
-        joVar.setTypeface(bm.o());
-        joVar.setTextSize(bm.M(16.0f));
-        addView(joVar, h3f.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        spannableString.setSpan(new qh6(bm.M(90.0f), joVar), 0, 1, 33);
-        jo joVar2 = new jo(context, false, true, true);
-        this.e = joVar2;
-        int i = cyb.t6;
-        ezb.U(joVar2, i, yxbVar);
-        joVar2.setTextSize(bm.M(13.0f));
-        addView(joVar2, h3f.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        spannableString2.setSpan(new qh6(bm.M(70.0f), joVar2), 0, 1, 33);
-        TextView textView = new TextView(context);
-        this.f = textView;
-        ezb.X(textView, i, yxbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        addView(textView, h3f.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(bm.M(20.0f));
-        ezb.O(radioButton, cyb.d7, cyb.y5, yxbVar);
-        addView(radioButton, h3f.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
+        v4b v4bVar = new v4b(i, aybVar, this);
+        this.a = v4bVar;
+        v4bVar.y.setCallback(this);
+        sv7.i(this);
     }
 
-    public TL_stars.TL_starsGiveawayOption getOption() {
-        return this.r;
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
+        float M;
+        float f;
+        v4b v4bVar = this.a;
+        om omVar = v4bVar.e;
+        n35 n35Var = v4bVar.j;
+        ImageReceiver imageReceiver = v4bVar.d;
+        v4bVar.N = false;
+        v4bVar.Q = null;
+        v4bVar.R = null;
+        v4bVar.p = false;
+        v4bVar.k = (TL_stars.starGiftAttributeBackdrop) e7b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        v4bVar.l = (TL_stars.starGiftAttributePattern) e7b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeModel stargiftattributemodel = v4bVar.m;
+        v4bVar.m = (TL_stars.starGiftAttributeModel) e7b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
+        Paint paint = v4bVar.f;
+        v4bVar.h = null;
+        paint.setShader(null);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = v4bVar.l;
+        if (stargiftattributepattern != null) {
+            omVar.i(stargiftattributepattern.document, false);
+        } else {
+            omVar.g(null, false);
+        }
+        TL_stars.starGiftAttributeModel stargiftattributemodel2 = v4bVar.m;
+        if (stargiftattributemodel2 != null && (stargiftattributemodel == null || stargiftattributemodel.document.id != stargiftattributemodel2.document.id)) {
+            imageReceiver.N(0);
+            imageReceiver.e();
+            imageReceiver.M(0);
+            k9b.f1(imageReceiver, v4bVar.m.document, 110);
+        }
+        boolean z2 = tL_starGiftUnique.burned;
+        v4bVar.L = z2;
+        if (z2) {
+            n35Var.f(eyb.u0(eyb.k7, v4bVar.c));
+            v4bVar.M = gzb.b;
+            n35Var.h(11, ii6.M0(2131749830, null), true);
+        } else {
+            n35Var.e(v4bVar.k, true, false);
+            n35Var.h(11, ii6.M0(2131749831, null), true);
+        }
+        if (v4bVar.S) {
+            imageReceiver.I();
+            omVar.a();
+            v4bVar.y.d.I();
+        }
+        if (bm.R1()) {
+            M = bm.R0() * 0.6f;
+        } else {
+            M = (bm.q.x * 0.62f) - bm.M(34.0f);
+        }
+        v4bVar.O = o40.z(64.0f, (bm.q.y - a.getCurrentActionBarHeight()) - bm.m, (int) M);
+        if (!bm.R1()) {
+            v4bVar.O = (int) (v4bVar.O * 1.2f);
+        }
+        v4bVar.O -= bm.M(8.0f);
+        v4bVar.m(tL_starGiftUnique, j, tL_textWithEntities, str);
+        rb4 rb4Var = v4bVar.T;
+        if (z) {
+            if (rb4Var.h) {
+                f = rb4Var.g;
+            } else {
+                f = rb4Var.f;
+            }
+            int round = Math.round(f);
+            int i = v4bVar.O;
+            if (round != i) {
+                rb4Var.a(i);
+            }
+        } else {
+            rb4Var.c(v4bVar.O);
+        }
+        requestLayout();
+        invalidate();
+    }
+
+    public v4b getLayout() {
+        return this.a;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.h();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.c();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.w.e(false, this.s);
-        float M = bm.M(24.0f);
-        float M2 = bm.M(24.0f);
-        float M3 = bm.M(2.5f);
-        float M4 = bm.M(64.0f);
-        float M5 = bm.M(8.0f);
-        for (int ceil = ((int) Math.ceil(e)) - 1; ceil >= 0; ceil--) {
-            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
-            float f = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
-            int i2 = (int) f;
-            int i3 = (int) M5;
-            int i4 = (int) (f + M);
-            int i5 = (int) (M5 + M2);
-            Drawable drawable = this.b;
-            drawable.setBounds(i2, i3, i4, i5);
-            int i6 = (int) (i * 255.0f);
-            drawable.setAlpha(i6);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i2, i3, i4, i5);
-            drawable2.setAlpha(i6);
-            drawable2.draw(canvas);
-        }
-        this.d.setTranslationX((M3 * e) + bm.M(22.0f));
+        v4b v4bVar = this.a;
+        this.b = (getWidth() - ((int) v4bVar.T.f)) / 2.0f;
+        float M = v4bVar.T.f + bm.M(8.0f);
+        float width = (getWidth() - M) / 2.0f;
+        float M2 = this.c - bm.M(4.0f);
+        RectF rectF = bm.P;
+        rectF.set(width, M2, M + width, v4bVar.P + M2 + bm.M(8.0f));
+        Rect rect = bm.Q;
+        rectF.round(rect);
+        this.d.setBounds(rect);
+        this.d.draw(canvas);
+        canvas.save();
+        canvas.translate(this.b, this.c);
+        v4bVar.b(canvas);
+        v4bVar.e(canvas);
+        canvas.restore();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
+        int size = View.MeasureSpec.getSize(i);
+        v4b v4bVar = this.a;
+        this.b = (size - ((int) v4bVar.T.f)) / 2.0f;
+        float paddingTop = getPaddingTop();
+        this.c = paddingTop;
+        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + v4bVar.P);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.g(this.b, this.c, motionEvent);
+    }
+
+    public void setLayoutBackground(Drawable drawable) {
+        this.d = drawable;
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && drawable != this.a.y) {
+            return false;
+        }
+        return true;
     }
 }

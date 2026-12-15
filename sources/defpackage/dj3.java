@@ -24,17 +24,17 @@ public final class dj3 extends lp2 {
         dl3 dl3Var = this.H;
         int i3 = dl3Var.b;
         if (i3 == 0) {
-            i = cyb.m8;
+            i = eyb.m8;
         } else {
-            i = cyb.G8;
+            i = eyb.G8;
         }
         int f = dl3Var.f(i);
         if (this.E != f) {
             this.E = f;
             if (i3 == 0) {
-                i2 = cyb.u8;
+                i2 = eyb.u8;
             } else {
-                i2 = cyb.J8;
+                i2 = eyb.J8;
             }
             int f2 = hp2.f(0.1f, dl3Var.f(i2), f);
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;

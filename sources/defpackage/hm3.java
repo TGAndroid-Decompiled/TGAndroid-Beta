@@ -11,7 +11,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class hm3 extends mwa {
+public final class hm3 extends nwa {
     public final Paint U;
     public int V;
     public int W;
@@ -27,7 +27,7 @@ public final class hm3 extends mwa {
         this.f0 = om3Var;
         this.U = new Paint(1);
         this.c0 = new Rect();
-        this.e0 = new nl2(new xi9(this));
+        this.e0 = new nl2(new yi9(this));
     }
 
     public final boolean R() {
@@ -51,9 +51,9 @@ public final class hm3 extends mwa {
             f = 0.0f;
         }
         if (om3Var.L) {
-            height = io4.z(1.0f, om3Var.w3, (1.0f - f) * (1.0f - om3Var.z1) * bm.M(81.0f), height);
+            height = jo4.z(1.0f, om3Var.w3, (1.0f - f) * (1.0f - om3Var.z1) * bm.M(81.0f), height);
         }
-        return (int) io4.z(1.0f, f, (1.0f - om3Var.z1) * (1.0f - om3Var.w3) * bm.M(48.0f), height + om3Var.U);
+        return (int) jo4.z(1.0f, f, (1.0f - om3Var.z1) * (1.0f - om3Var.w3) * bm.M(48.0f), height + om3Var.U);
     }
 
     public final int U() {
@@ -66,7 +66,7 @@ public final class hm3 extends mwa {
         } else {
             f = 0.0f;
         }
-        return (int) io4.z(1.0f, om3Var.z1, io4.y(1.0f, f, 1.0f - om3Var.w3, f2), -getY());
+        return (int) jo4.z(1.0f, om3Var.z1, jo4.y(1.0f, f, 1.0f - om3Var.w3, f2), -getY());
     }
 
     public final boolean V(MotionEvent motionEvent, boolean z) {
@@ -137,7 +137,7 @@ public final class hm3 extends mwa {
                 if (om3Var.e4) {
                     canvas.translate((1.0f - om3Var.d4) * bm.M(40.0f) * (-1), 0.0f);
                 } else {
-                    float z = d37.z(1.0f, om3Var.d4, 0.05f, 1.0f);
+                    float z = e37.z(1.0f, om3Var.d4, 0.05f, 1.0f);
                     canvas.translate((1.0f - om3Var.d4) * (-bm.M(4.0f)), 0.0f);
                     aVar2 = ((e) om3Var).actionBar;
                     if (aVar2.getOccupyStatusBar()) {
@@ -160,7 +160,7 @@ public final class hm3 extends mwa {
             if (om3Var.e4) {
                 canvas.translate((1.0f - om3Var.d4) * bm.M(40.0f) * (-1), 0.0f);
             } else {
-                float z2 = d37.z(1.0f, f, 0.05f, 1.0f);
+                float z2 = e37.z(1.0f, f, 0.05f, 1.0f);
                 canvas.translate((1.0f - om3Var.d4) * (-bm.M(4.0f)), 0.0f);
                 canvas.scale(z2, z2, 0.0f, (-getY()) + om3Var.O + T());
             }

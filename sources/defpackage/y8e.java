@@ -1,22 +1,10 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class y8e {
-    public static final y8e b;
-    public static final y8e c;
-    public final CancellationException a;
+import java.util.logging.Logger;
+public abstract class y8e {
+    public static final int a = 0;
 
     static {
-        if (okf.d) {
-            c = null;
-            b = null;
-            return;
-        }
-        c = new y8e(null);
-        b = new y8e(null);
-    }
-
-    public y8e(CancellationException cancellationException) {
-        this.a = cancellationException;
+        Logger.getLogger(y8e.class.getName());
     }
 }

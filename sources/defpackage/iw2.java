@@ -22,21 +22,21 @@ public final class iw2 implements Runnable {
             case 0:
                 if (user != null && tw2Var.N == null && tw2Var.O == null) {
                     if (user.phone == null && (str = tw2Var.M) != null) {
-                        user.phone = vf8.i(str, false);
+                        user.phone = wf8.i(str, false);
                     }
                     tw2Var.b.setText(user.first_name);
-                    yw3 yw3Var = tw2Var.b.d;
-                    yw3Var.setSelection(yw3Var.length());
+                    zw3 zw3Var = tw2Var.b.d;
+                    zw3Var.setSelection(zw3Var.length());
                     tw2Var.c.setText(user.last_name);
                 }
                 TLRPC.UserFull Y1 = tw2Var.getMessagesController().Y1(tw2Var.I);
                 if (Y1 != null) {
                     TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
-                    zw3 zw3Var = tw2Var.d;
+                    ax3 ax3Var = tw2Var.d;
                     if (tL_textWithEntities != null) {
-                        zw3Var.setText(tL_textWithEntities);
+                        ax3Var.setText(tL_textWithEntities);
                     } else {
-                        zw3Var.setText("");
+                        ax3Var.setText("");
                     }
                 }
                 if (tw2Var.K) {

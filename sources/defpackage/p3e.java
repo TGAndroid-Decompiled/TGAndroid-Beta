@@ -1,17 +1,47 @@
 package defpackage;
-public final class p3e implements fz7 {
-    public static final p3e a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
-    }
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class p3e extends n2e {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public final void b(pyd pydVar, pyd pydVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) nfe.l(j, pydVar2);
+        int size = list.size();
+        List list2 = (List) nfe.l(j, pydVar);
+        if (list2.isEmpty()) {
+            if (list2 instanceof i2e) {
+                list2 = new x1e(size);
+            } else {
+                list2 = new ArrayList(size);
+            }
+            nfe.d(j, pydVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof xee) {
+                xee xeeVar = (xee) list2;
+                List x1eVar = new x1e(xeeVar.a.size() + size);
+                x1eVar.addAll(xeeVar);
+                arrayList = x1eVar;
+            }
+            nfe.d(j, pydVar, arrayList);
+            list2 = arrayList;
         }
-        throw new ClassCastException();
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        nfe.d(j, pydVar, list);
     }
 }

@@ -15,7 +15,7 @@ public abstract class nr0 extends View {
     public boolean H;
     public final int I;
     public boolean J;
-    public final wv9 K;
+    public final xv9 K;
     public int L;
     public StaticLayout a;
     public String b;
@@ -25,27 +25,27 @@ public abstract class nr0 extends View {
     public int f;
     public int h;
     public int n;
-    public gd6 r;
-    public final cd6 s;
+    public hd6 r;
+    public final dd6 s;
     public lr0 w;
     public final int x;
-    public final yxb y;
+    public final ayb y;
 
-    public nr0(int i, yxb yxbVar, Context context) {
+    public nr0(int i, ayb aybVar, Context context) {
         super(context);
-        this.s = new cd6(this);
+        this.s = new dd6(this);
         this.I = bm.M(4.0f);
         this.x = i;
-        this.y = yxbVar;
+        this.y = aybVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.F = imageReceiver;
         imageReceiver.K0 = true;
         imageReceiver.B0 = true;
         imageReceiver.t1 = (short) 300;
-        int u0 = cyb.u0(cyb.c6, yxbVar);
-        int i2 = goa.U0;
+        int u0 = eyb.u0(eyb.c6, aybVar);
+        int i2 = hoa.U0;
         this.L = i2;
-        wv9 V = cyb.V(u0, i2, i2);
+        xv9 V = eyb.V(u0, i2, i2);
         this.K = V;
         V.setCallback(this);
     }
@@ -94,7 +94,7 @@ public abstract class nr0 extends View {
         canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
         int width = (getWidth() - this.e) / 2;
         int M = bm.M(2.0f) + this.E;
-        Drawable l = cyb.k3.l();
+        Drawable l = eyb.k3.l();
         if (l != null) {
             l.setBounds(width, M, this.e + width, this.f + M);
             l.draw(canvas);
@@ -107,37 +107,37 @@ public abstract class nr0 extends View {
             i = view.getMeasuredWidth();
             i2 = view.getMeasuredHeight();
         }
-        yxb yxbVar = this.y;
-        if (yxbVar != null) {
-            drawable = yxbVar.getDrawable("drawableMsgInMedia");
+        ayb aybVar = this.y;
+        if (aybVar != null) {
+            drawable = aybVar.getDrawable("drawableMsgInMedia");
         } else {
             drawable = null;
         }
         if (drawable == null) {
-            drawable = cyb.P0("drawableMsgInMedia");
+            drawable = eyb.P0("drawableMsgInMedia");
         }
-        z97 z97Var = (z97) drawable;
-        z97Var.p((int) getY(), i, i2);
-        z97Var.setBounds(width, 0, this.e + width, this.f);
-        z97Var.draw(canvas);
-        wv9 wv9Var = this.K;
-        if (wv9Var != null) {
+        aa7 aa7Var = (aa7) drawable;
+        aa7Var.p((int) getY(), i, i2);
+        aa7Var.setBounds(width, 0, this.e + width, this.f);
+        aa7Var.draw(canvas);
+        xv9 xv9Var = this.K;
+        if (xv9Var != null) {
             int i3 = this.L;
-            int i4 = goa.U0;
+            int i4 = hoa.U0;
             if (i3 != i4) {
                 this.L = i4;
-                cyb.E1(wv9Var, i4, i4);
+                eyb.E1(xv9Var, i4, i4);
             }
-            wv9Var.setBounds(bm.M(2.0f) + width, bm.M(2.0f), (this.e + width) - bm.M(2.0f), this.f - bm.M(2.0f));
-            wv9Var.draw(canvas);
+            xv9Var.setBounds(bm.M(2.0f) + width, bm.M(2.0f), (this.e + width) - bm.M(2.0f), this.f - bm.M(2.0f));
+            xv9Var.draw(canvas);
         }
         int i5 = this.I;
         float f2 = this.E - i5;
         ImageReceiver imageReceiver = this.F;
         imageReceiver.i0(width + i5, i5, this.e - (i5 << 1), f2);
         imageReceiver.h(canvas, null);
-        cyb.i2.setColor(cyb.u0(cyb.Pc, yxbVar));
-        cyb.i2.linkColor = cyb.u0(cyb.Rc, yxbVar);
+        eyb.i2.setColor(eyb.u0(eyb.Pc, aybVar));
+        eyb.i2.linkColor = eyb.u0(eyb.Rc, aybVar);
         canvas.save();
         if (this.G) {
             f = 14.0f;

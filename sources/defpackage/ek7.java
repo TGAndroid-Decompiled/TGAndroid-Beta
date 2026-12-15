@@ -1,15 +1,17 @@
 package defpackage;
 public final class ek7 implements Runnable {
     public final byte a;
-    public final zl7 b;
+    public final am7 b;
     public final long c;
     public final long d;
+    public final String e;
 
-    public ek7(zl7 zl7Var, long j, long j2, byte b) {
+    public ek7(am7 am7Var, long j, long j2, String str, byte b) {
         this.a = b;
-        this.b = zl7Var;
+        this.b = am7Var;
         this.c = j;
         this.d = j2;
+        this.e = str;
     }
 
     @Override

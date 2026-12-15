@@ -1,50 +1,54 @@
 package defpackage;
-public final class lhe extends d3f {
-    private static final lhe zzf;
-    private static volatile tbf zzg;
+public final class lhe extends f3f {
+    private static final lhe zzj;
+    private static volatile vbf zzk;
     private int zzc;
-    private int zzd;
-    private int zze;
+    private long zze;
+    private rge zzf;
+    private ehe zzh;
+    private tge zzi;
+    private String zzd = "";
+    private String zzg = "";
 
     static {
-        ?? d3fVar = new d3f();
-        zzf = d3fVar;
-        d3f.g(lhe.class, d3fVar);
+        lhe lheVar = new lhe();
+        zzj = lheVar;
+        f3f.g(lhe.class, lheVar);
     }
 
     @Override
     public final Object d(int i) {
-        tbf tbfVar;
-        switch (cie.a[i - 1]) {
+        vbf vbfVar;
+        switch (eie.a[i - 1]) {
             case 1:
-                return new d3f();
+                return new lhe();
             case 2:
-                return new z2f(zzf);
+                return new b3f(zzj);
             case 3:
-                return new icf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
+                return new kcf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
             case 4:
-                return zzf;
+                return zzj;
             case 5:
-                tbf tbfVar2 = zzg;
-                if (tbfVar2 == null) {
+                vbf vbfVar2 = zzk;
+                if (vbfVar2 == null) {
                     synchronized (lhe.class) {
-                        tbf tbfVar3 = zzg;
-                        tbfVar = tbfVar3;
-                        if (tbfVar3 == null) {
+                        vbf vbfVar3 = zzk;
+                        vbfVar = vbfVar3;
+                        if (vbfVar3 == null) {
                             ?? obj = new Object();
-                            zzg = obj;
-                            tbfVar = obj;
+                            zzk = obj;
+                            vbfVar = obj;
                         }
                     }
-                    return tbfVar;
+                    return vbfVar;
                 }
-                return tbfVar2;
+                return vbfVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                xad.b();
+                zad.b();
                 break;
         }
         return null;

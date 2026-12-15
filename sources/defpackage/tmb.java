@@ -1,13 +1,20 @@
 package defpackage;
-public final class tmb implements yd0 {
-    public final hs4 a;
 
-    public tmb(hs4 hs4Var) {
-        this.a = hs4Var;
+import android.content.Context;
+import android.view.View;
+public final class tmb extends fk6 {
+    public final umb S;
+
+    public tmb(umb umbVar, Context context, float f) {
+        super(context, f);
+        this.S = umbVar;
     }
 
     @Override
-    public final int getType() {
-        return 1718776947;
+    public final void invalidate() {
+        View view = this.S.c;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 }

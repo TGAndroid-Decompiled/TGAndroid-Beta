@@ -1,47 +1,73 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class be5 implements TextWatcher {
-    public final uf5 a;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class be5 extends mx3 {
+    public final vf5 d0;
 
-    public be5(uf5 uf5Var) {
-        this.a = uf5Var;
+    public be5(vf5 vf5Var, LaunchActivity launchActivity, cf5 cf5Var, e eVar, ayb aybVar) {
+        super(launchActivity, cf5Var, eVar, 5, true, aybVar);
+        this.d0 = vf5Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String str;
+    public final void C() {
+        this.d0.b.requestApplyInsets();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == getEditText()) {
+            canvas.save();
+            vf5 vf5Var = this.d0;
+            vf5Var.w1.getEditText().setTranslationY(view.getMeasuredHeight() - vf5Var.m5.f);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        p54 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.d0.b.getPaddingBottom());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        rb4 rb4Var = this.d0.m5;
+        if (rb4Var.f == 0.0f) {
+            rb4Var.c(getMeasuredHeight());
+        } else {
+            rb4Var.a(getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void r() {
         int i;
-        uf5 uf5Var = this.a;
-        jo joVar = uf5Var.B1;
-        uf5Var.l5.a(TextUtils.isEmpty(editable), true);
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        int i2 = uf5Var.S1;
-        if (codePointCount + 25 > i2) {
-            str = String.valueOf(i2 - codePointCount);
+        if (this.e) {
+            i = Math.max(0, getEmojiPadding());
+        } else if (this.N) {
+            i = Math.max(0, getKeyboardHeight());
         } else {
-            str = null;
+            i = 0;
         }
-        joVar.a();
-        joVar.setText(str);
-        if (codePointCount >= i2) {
-            i = -1280137;
+        xdd xddVar = this.d0.s3;
+        if (i > 0) {
+            xddVar.g(i);
         } else {
-            i = -1;
+            xddVar.i(false);
         }
-        joVar.setTextColor(i);
-        if (codePointCount > i2) {
-            gy0.APP_ERROR.a();
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

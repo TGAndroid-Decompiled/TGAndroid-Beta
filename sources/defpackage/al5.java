@@ -1,48 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-public final class al5 extends qsa {
-    public final dl5 C2;
-
-    public al5(dl5 dl5Var, Context context, isa isaVar, dl5 dl5Var2, zk5 zk5Var, yxb yxbVar) {
-        super(context, 0L, isaVar, 0, null, null, null, 8, 0, dl5Var2, zk5Var, 0, yxbVar, null);
-        this.C2 = dl5Var;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class al5 implements fra {
+    @Override
+    public final boolean Y() {
+        return false;
     }
 
     @Override
-    public final int getInitialTab() {
-        return 8;
+    public final eg9 d() {
+        return null;
     }
 
     @Override
-    public final String getStoriesHashtag() {
-        return this.C2.b;
+    public final TLRPC.Chat f() {
+        return null;
     }
 
     @Override
-    public final String getStoriesHashtagUsername() {
-        return this.C2.c;
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
     }
 
     @Override
-    public final boolean u0() {
+    public final boolean t() {
         return true;
     }
 
     @Override
-    public final void N0(SparseArray sparseArray) {
+    public final void K() {
     }
 
     @Override
-    public final void V0(boolean z) {
-    }
-
-    @Override
-    public final void X0(float f) {
-    }
-
-    @Override
-    public final void p1(boolean z) {
+    public final void W() {
     }
 }

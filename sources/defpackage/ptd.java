@@ -1,29 +1,47 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class ptd extends upd {
-    public final utd h;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class ptd {
+    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
+    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
+    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
 
-    public ptd(utd utdVar) {
-        super((byte) 0);
-        this.h = utdVar;
+    public static defpackage.jj2 a(java.lang.String r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ptd.a(java.lang.String):jj2");
     }
 
-    @Override
-    public final Object get(int i) {
-        utd utdVar = this.h;
-        vif.a(i, utdVar.r ? 1 : 0);
-        Object[] objArr = utdVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public static ji9 b(XmlPullParser xmlPullParser, String str, String str2) {
+        long j;
+        wu5 p = zu5.p();
+        String concat = str.concat(":Item");
+        String concat2 = str.concat(":Directory");
+        do {
+            xmlPullParser.next();
+            if (uef.c(xmlPullParser, concat)) {
+                String concat3 = str2.concat(":Mime");
+                String concat4 = str2.concat(":Semantic");
+                String concat5 = str2.concat(":Length");
+                String concat6 = str2.concat(":Padding");
+                String a2 = uef.a(xmlPullParser, concat3);
+                String a3 = uef.a(xmlPullParser, concat4);
+                String a4 = uef.a(xmlPullParser, concat5);
+                String a5 = uef.a(xmlPullParser, concat6);
+                if (a2 != null && a3 != null) {
+                    long j2 = 0;
+                    if (a4 != null) {
+                        j = Long.parseLong(a4);
+                    } else {
+                        j = 0;
+                    }
+                    if (a5 != null) {
+                        j2 = Long.parseLong(a5);
+                    }
+                    p.c(new zn7(a2, a3, j, j2));
+                } else {
+                    return ji9.e;
+                }
+            }
+        } while (!uef.b(xmlPullParser, concat2));
+        return p.f();
     }
 }

@@ -1,12 +1,11 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class ilb extends wn2 {
-    public final ulb y0;
+import android.content.Context;
+public final class ilb extends g63 {
+    public final xlb F;
 
-    public ilb(ulb ulbVar, Activity activity, cn0 cn0Var, FrameLayout frameLayout, s83 s83Var) {
-        super(activity, cn0Var, frameLayout, s83Var);
-        this.y0 = ulbVar;
+    public ilb(xlb xlbVar, Context context, mlb mlbVar) {
+        super(context, mlbVar);
+        this.F = xlbVar;
     }
 }

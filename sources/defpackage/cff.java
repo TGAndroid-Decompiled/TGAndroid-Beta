@@ -1,3 +1,6 @@
 package defpackage;
-public final class cff {
+public abstract class cff {
+    public void a() {
+        throw null;
+    }
 }

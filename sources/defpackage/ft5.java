@@ -1,187 +1,41 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import j$.util.Objects;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-public final class ft5 {
-    public final rt5 A;
-    public Runnable b;
-    public boolean c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public k7a h;
-    public st5 i;
-    public Object j;
-    public long k;
-    public byte l;
-    public int m;
-    public int n;
-    public int o;
-    public File p;
-    public File q;
-    public File r;
-    public et5 s;
-    public mt5 t;
-    public gt5 u;
-    public boolean a = true;
-    public final ArrayList v = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public final ArrayList x = new ArrayList();
-    public final ArrayList y = new ArrayList();
-    public final ArrayList z = new ArrayList();
+import android.net.Uri;
+import android.os.AsyncTask;
+import java.net.HttpURLConnection;
+public final class ft5 extends AsyncTask {
+    public final gt5 a;
+    public boolean b = true;
+    public HttpURLConnection c;
+    public final boolean d;
+    public final st5 e;
 
-    public ft5(rt5 rt5Var) {
-        this.A = rt5Var;
+    public ft5(st5 st5Var, gt5 gt5Var) {
+        this.e = st5Var;
+        this.a = gt5Var;
+        this.d = Uri.parse(gt5Var.i.g).getQueryParameter("s") != null;
     }
 
-    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
-        ArrayList arrayList = this.v;
-        int indexOf = arrayList.indexOf(imageReceiver);
-        ArrayList arrayList2 = this.w;
-        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).R, str)) {
-            arrayList2.set(indexOf, Integer.valueOf(i2));
-            return;
-        }
-        arrayList.add(imageReceiver);
-        arrayList2.add(Integer.valueOf(i2));
-        this.x.add(str);
-        this.y.add(str2);
-        this.z.add(Integer.valueOf(i));
-        this.A.k.put(imageReceiver.A(i), this);
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ft5.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
-    public final void b(ImageReceiver imageReceiver) {
-        ArrayList arrayList;
-        int i = this.m;
-        int i2 = 0;
-        while (true) {
-            int size = this.v.size();
-            arrayList = this.v;
-            if (i2 >= size) {
-                break;
-            }
-            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
-            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
-                this.v.remove(i2);
-                this.w.remove(i2);
-                this.x.remove(i2);
-                this.y.remove(i2);
-                i = ((Integer) this.z.remove(i2)).intValue();
-                if (imageReceiver2 != null) {
-                    this.A.k.remove(imageReceiver2.A(i));
-                }
-                i2--;
-            }
-            i2++;
-        }
-        if (arrayList.isEmpty()) {
-            if (this.i != null && !this.A.w.containsKey(this.d)) {
-                st5 st5Var = this.i;
-                if (st5Var.f != null) {
-                    wf4.H(this.o).e(null, null, null, this.i.f, this.g, null);
-                } else if (st5Var.i != null) {
-                    wf4.H(this.o).g(this.i.i);
-                } else if (st5Var.h != null) {
-                    wf4.H(this.o).e(null, this.i.h, null, null, null, null);
-                } else if (st5Var.v != null) {
-                    wf4.H(this.o).e(null, null, this.i.v, null, null, null);
-                }
-            }
-            gt5 gt5Var = this.u;
-            if (gt5Var != null) {
-                rt5 rt5Var = this.A;
-                if (i == 1) {
-                    rt5Var.q.a(gt5Var);
-                } else {
-                    ((vr3) rt5Var.p.b).remove(gt5Var);
-                    jz2 jz2Var = this.A.p;
-                    Runnable runnable = this.b;
-                    if (runnable == null) {
-                        jz2Var.getClass();
-                    } else {
-                        ((vr3) jz2Var.b).remove(runnable);
-                    }
-                }
-                gt5 gt5Var2 = this.u;
-                synchronized (gt5Var2.b) {
-                    try {
-                        gt5Var2.d = true;
-                        Thread thread = gt5Var2.a;
-                        if (thread != null) {
-                            thread.interrupt();
-                        }
-                    } catch (Exception unused) {
-                    }
-                }
-                this.u = null;
-            }
-            mt5 mt5Var = this.t;
-            if (mt5Var != null) {
-                this.A.n.remove(mt5Var);
-                this.t.cancel(true);
-                this.t = null;
-            }
-            et5 et5Var = this.s;
-            if (et5Var != null) {
-                this.A.o.remove(et5Var);
-                this.s.cancel(true);
-                this.s = null;
-            }
-            String str = this.e;
-            if (str != null) {
-                this.A.g.remove(str);
-            }
-            String str2 = this.e;
-            if (str2 != null) {
-                this.A.h.remove(str2);
-            }
-            String str3 = this.d;
-            if (str3 != null) {
-                this.A.i.remove(str3);
-                this.A.j.remove(rt5.j(this.d));
-            }
-        }
+    @Override
+    public final void onCancelled() {
+        this.e.s.b(new et5(this, (byte) 0));
     }
 
-    public final void c(Drawable drawable, String str) {
-        ft5 ft5Var;
-        rt5 rt5Var;
-        ArrayList arrayList = this.w;
-        ArrayList arrayList2 = this.v;
-        if (drawable != null) {
-            ft5Var = this;
-            bm.f3(new l25(ft5Var, drawable, new ArrayList(arrayList2), new ArrayList(arrayList), str, (byte) 8));
-        } else {
-            ft5Var = this;
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        st5 st5Var = this.e;
+        tr3 tr3Var = st5Var.s;
+        if (str != null) {
+            tr3Var.b(new sj5(this, str, (byte) 10));
+        } else if (this.b) {
+            tr3Var.b(new ws5(st5Var, this.a.e, (byte) 1));
         }
-        int i = 0;
-        while (true) {
-            int size = arrayList2.size();
-            rt5Var = ft5Var.A;
-            if (i >= size) {
-                break;
-            }
-            rt5Var.k.remove(((ImageReceiver) arrayList2.get(i)).A(ft5Var.m));
-            i++;
-        }
-        arrayList2.clear();
-        arrayList.clear();
-        String str2 = ft5Var.e;
-        if (str2 != null) {
-            rt5Var.g.remove(str2);
-        }
-        String str3 = ft5Var.e;
-        if (str3 != null) {
-            rt5Var.h.remove(str3);
-        }
-        String str4 = ft5Var.d;
-        if (str4 != null) {
-            rt5Var.i.remove(str4);
-            rt5Var.j.remove(rt5.j(ft5Var.d));
-        }
+        tr3Var.b(new et5(this, (byte) 1));
     }
 }

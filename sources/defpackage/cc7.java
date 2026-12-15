@@ -1,114 +1,175 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class cc7 extends FrameLayout {
-    public final dx3 E;
-    public final ArrayList F;
-    public final yb7 G;
-    public final tm0 H;
-    public TLRPC.Peer a;
-    public final boolean b;
-    public final gw1 c;
-    public final eb7 d;
-    public final ac7 e;
-    public final gb7 f;
-    public ValueAnimator h;
-    public final TLRPC.User n;
-    public final TLRPC.Chat r;
-    public boolean s;
-    public boolean w;
-    public final int x;
-    public boolean y;
+import java.util.HashSet;
+public final class cc7 extends View implements xxb {
+    public final io a;
+    public final ayb b;
+    public final yb7 c;
+    public boolean d;
+    public boolean e;
+    public final String f;
+    public final String h;
+    public final int n;
 
-    public cc7(Context context, gw1 gw1Var, tm0 tm0Var, eb7 eb7Var, TLRPC.User user, TLRPC.Chat chat, int i, yb7 yb7Var, int i2, final boolean z) {
+    public cc7(Context context, int i, String str, int i2, String str2, ayb aybVar) {
         super(context);
-        this.E = new dx3(this, (byte) 29);
-        this.F = new ArrayList(10);
-        this.b = z;
-        this.c = gw1Var;
-        this.x = i;
-        this.H = tm0Var;
-        this.n = user;
-        this.r = chat;
-        this.d = eb7Var;
-        this.G = yb7Var;
-        this.f = new gb7(this, context, yb7Var);
-        ac7 ac7Var = new ac7(context, yb7Var);
-        this.e = ac7Var;
-        rm0 c = tm0Var.c(ac7Var, null, false);
-        c.q(q4e.k(yb7Var));
-        c.T.e = true;
-        c.r(bm.M(8.0f));
-        c.s(bm.M(16.0f));
-        ac7Var.setBackground(c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < 3; i4++) {
-            if (i4 == 0 && eb7Var.a != null) {
-                this.e.a(0, hi6.M0(2131748265, null));
-            } else if (i4 == 1 && eb7Var.b != null && !z) {
-                this.e.a(1, hi6.M0(2131748269, null));
-            } else {
-                if (i4 == 2 && eb7Var.c != null && !z) {
-                    this.e.a(2, hi6.M0(2131748268, null));
-                }
-            }
-            if (i4 == i2) {
-                i3 = this.e.a.size() - 1;
-            }
+        this.d = true;
+        this.f = str;
+        this.h = str2;
+        this.b = aybVar;
+        int i3 = eyb.c6;
+        xv9 c0 = eyb.c0(eyb.u0(i3, aybVar), 2, -1);
+        czb M = gzb.M(i3);
+        setBackground(c0);
+        gzb.j(this, c0, null, M, aybVar);
+        io ioVar = new io(true, true, true);
+        this.a = ioVar;
+        ioVar.n(0.35f, 300L, f73.h);
+        ioVar.w(bm.M(16.0f));
+        ioVar.u(eyb.u0(eyb.y8, aybVar));
+        ioVar.setCallback(this);
+        ioVar.q(!ii6.a0);
+        if (ii6.a0) {
+            ioVar.b = 5;
         }
-        this.f.setAdapter(new hb7(this, context));
-        this.f.setPosition(i3);
-        this.e.setSelectedTab(i3);
-        addView(this.e, h3f.e(-1, 66, 87));
-        addView(this.f, h3f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 66.0f));
-        this.e.setOnTabClick(new bi3(this, (byte) 29));
-        setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
-                if (motionEvent.getAction() == 1 && !z) {
-                    cc7.this.a(true);
-                }
-                return true;
-            }
-        });
-        this.s = true;
-        setAlpha(0.0f);
-        setScaleX(0.95f);
-        setScaleY(0.95f);
-        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(cd2.V).scaleY(1.0f);
+        TextPaint textPaint = ioVar.a;
+        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + bm.M(77.0f));
+        this.n = max;
+        ioVar.N = max;
+        yb7 yb7Var = new yb7((byte) 0);
+        eb9 eb9Var = new eb9(i, bm.M(24.0f), bm.M(24.0f));
+        yb7Var.c = eb9Var;
+        eb9Var.N(this);
+        eb9Var.F(true);
+        eb9Var.h = true;
+        eb9Var.G(0);
+        eb9 eb9Var2 = new eb9(i2, bm.M(24.0f), bm.M(24.0f));
+        yb7Var.d = eb9Var2;
+        eb9Var2.N(this);
+        eb9Var2.F(true);
+        eb9Var2.h = true;
+        eb9Var2.G(0);
+        yb7Var.e = eb9Var;
+        this.c = yb7Var;
+        gzb.x(this, yb7Var, eyb.z8, aybVar, PorterDuff.Mode.SRC_IN);
     }
 
-    public final void a(boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cc7.a(boolean):void");
+    public final void a(boolean z, boolean z2) {
+        String str;
+        boolean z3;
+        eb9 eb9Var;
+        if (!this.d && z == this.e) {
+            return;
+        }
+        this.e = z;
+        if (z) {
+            str = this.f;
+        } else {
+            str = this.h;
+        }
+        if (z2 && !ii6.a0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        io ioVar = this.a;
+        ioVar.t(str, z3, true);
+        yb7 yb7Var = this.c;
+        eb9 eb9Var2 = (eb9) yb7Var.d;
+        eb9 eb9Var3 = (eb9) yb7Var.c;
+        yb7Var.b = z;
+        if (z2) {
+            if (z) {
+                eb9Var = eb9Var3;
+            } else {
+                eb9Var = eb9Var2;
+            }
+            yb7Var.e = eb9Var;
+            eb9Var3.I(0);
+            eb9Var2.I(0);
+            ((eb9) yb7Var.e).start();
+        } else {
+            if (z) {
+                eb9Var2 = eb9Var3;
+            }
+            yb7Var.e = eb9Var2;
+            eb9Var2.I(eb9Var2.e[0] - 1);
+        }
+        this.d = false;
+        setContentDescription(ioVar.i);
     }
 
-    public abstract void b();
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eyb.y8));
+    }
 
-    public abstract void c(boolean z);
-
-    public void setSendAsPeer(TLRPC.Peer peer) {
-        this.a = peer;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.f.e;
-            if (i < viewArr.length) {
-                View view = viewArr[i];
-                if (view != null) {
-                    wb7 wb7Var = (wb7) view;
-                    if (wb7Var.a == 1) {
-                        wb7Var.i();
-                    }
-                }
-                i++;
-            } else {
-                return;
-            }
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = ii6.a0;
+        io ioVar = this.a;
+        yb7 yb7Var = this.c;
+        if (z) {
+            yb7Var.setBounds(getMeasuredWidth() - bm.M(41.0f), dt8.E(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - bm.M(17.0f), (bm.M(24.0f) + getMeasuredHeight()) / 2);
+            ioVar.setBounds(0, 0, getMeasuredWidth() - bm.M(59.0f), getMeasuredHeight());
+        } else {
+            yb7Var.setBounds(bm.M(17.0f), dt8.E(24.0f, getMeasuredHeight(), 2), bm.M(41.0f), (bm.M(24.0f) + getMeasuredHeight()) / 2);
+            ioVar.setBounds(bm.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
         }
+        ioVar.draw(canvas);
+        yb7Var.draw(canvas);
+    }
+
+    public boolean getState() {
+        return this.e;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int min;
+        int mode = View.MeasureSpec.getMode(i);
+        int i3 = this.n;
+        if (mode == 1073741824) {
+            min = Math.max(View.MeasureSpec.getSize(i), i3);
+        } else {
+            min = Math.min(View.MeasureSpec.getSize(i), i3);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, mode), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            io ioVar = this.a;
+            if (ioVar != null) {
+                ioVar.u(eyb.u0(eyb.y8, this.b));
+                invalidate();
+            }
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

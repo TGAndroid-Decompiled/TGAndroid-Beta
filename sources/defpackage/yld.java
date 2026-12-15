@@ -1,53 +1,48 @@
 package defpackage;
-
-import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
-public final class yld implements Continuation, pe6, et2, exe {
-    public static final yld b = new yld((byte) 0);
+public final class yld implements bnd {
     public final byte a;
 
-    public yld(byte b2) {
-        this.a = b2;
+    public yld(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object H(mo2 mo2Var) {
-        switch (this.a) {
-            case 2:
-                zm7 zm7Var = (zm7) mo2Var.a(zm7.class);
-                synchronized (ptf.class) {
-                    ptf.a(new Object());
+    public final Class annotationType() {
+        return bnd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof bnd) {
+                bnd bndVar = (bnd) obj;
+                if (this.a == bndVar.zza() && tmd.a.equals(bndVar.zzb())) {
+                    return true;
                 }
-                return new Object();
-            default:
-                return new vsa((Context) mo2Var.a(Context.class));
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (tmd.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final void b(Object obj) {
-        ((m65) obj).getClass();
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + tmd.a + ')';
     }
 
     @Override
-    public final Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
-        }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
-        }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final tmd zzb() {
+        return tmd.a;
     }
 }

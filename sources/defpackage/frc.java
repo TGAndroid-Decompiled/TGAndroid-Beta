@@ -1,20 +1,14 @@
 package defpackage;
-public final class frc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final byte e;
 
-    public frc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
-    }
+import android.view.View;
+public interface frc {
+    View C1(int i);
 
-    public final void a(android.view.View r7, java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.frc.a(android.view.View, java.lang.Object):void");
-    }
+    int L(View view);
+
+    int O0();
+
+    int U1(View view);
+
+    int h0();
 }

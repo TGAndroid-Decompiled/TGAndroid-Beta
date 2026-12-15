@@ -1,22 +1,24 @@
 package defpackage;
 
-import android.view.MenuItem;
-public final class r87 implements MenuItem.OnActionExpandListener {
-    public final MenuItem.OnActionExpandListener a;
-    public final s87 b;
+import android.view.CollapsibleActionView;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class r87 extends FrameLayout implements yn2 {
+    public final CollapsibleActionView a;
 
-    public r87(s87 s87Var, MenuItem.OnActionExpandListener onActionExpandListener) {
-        this.b = s87Var;
-        this.a = onActionExpandListener;
+    public r87(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
     }
 
     @Override
-    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
-        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
     }
 
     @Override
-    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
-        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
     }
 }

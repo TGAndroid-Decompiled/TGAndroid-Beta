@@ -35,9 +35,9 @@ public abstract class yh0 extends oa {
             return;
         }
         this.w = true;
-        sr3 sr3Var = Utilities.g;
-        wh0 wh0Var = new wh0((pj6) this, str, (byte) 0);
+        tr3 tr3Var = Utilities.g;
+        wh0 wh0Var = new wh0((qj6) this, str, (byte) 0);
         this.r = wh0Var;
-        sr3Var.c(wh0Var, 400L);
+        tr3Var.c(wh0Var, 400L);
     }
 }

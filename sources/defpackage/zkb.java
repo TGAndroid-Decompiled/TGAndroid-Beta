@@ -1,43 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-public final class zkb extends av3 {
-    public final ulb c0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+public final class zkb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xlb b;
 
-    public zkb(ulb ulbVar, Context context, boolean z) {
-        super(context, z);
-        this.c0 = ulbVar;
+    public zkb(xlb xlbVar, byte b) {
+        this.a = b;
+        this.b = xlbVar;
     }
 
     @Override
-    public final void k0(boolean z) {
-        ulb ulbVar = this.c0;
-        ulbVar.p1.b(ulbVar.d1.getText());
-        ulbVar.p1.a(false, z, ulbVar.l0);
-    }
-
-    @Override
-    public final void receivedAmplitude(double d) {
-        ve9 ve9Var = this.c0.P0;
-        if (ve9Var != null) {
-            ve9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xlb xlbVar = this.b;
+        switch (b) {
+            case 0:
+                xlbVar.k2 = null;
+                xlbVar.r.setTranslationY(0.0f);
+                xlbVar.r.b(0.0f);
+                return;
+            case 1:
+                xlbVar.n.removeView(xlbVar.N0);
+                xlbVar.N0 = null;
+                xlbVar.o2 = null;
+                xlbVar.q2 = null;
+                e46 e46Var = xlbVar.d1.M;
+                boolean z = true;
+                if (xlbVar.g0 == 1) {
+                    z = false;
+                }
+                e46Var.b(z);
+                return;
+            default:
+                hlb hlbVar = xlbVar.E2;
+                if (hlbVar != null) {
+                    if (hlbVar.getParent() != null) {
+                        ((ViewGroup) xlbVar.E2.getParent()).removeView(xlbVar.E2);
+                    }
+                    xlbVar.E2 = null;
+                }
+                xlbVar.G2 = null;
+                super.onAnimationEnd(animator);
+                return;
         }
-    }
-
-    @Override
-    public final void toggleDual() {
-        int i;
-        super.toggleDual();
-        ulb ulbVar = this.c0;
-        ulbVar.G0.setValue(isDual());
-        w3c w3cVar = ulbVar.G0;
-        if (isDual()) {
-            i = 2131754882;
-        } else {
-            i = 2131754883;
-        }
-        w3cVar.setContentDescription(hi6.M0(i, null));
-        ulbVar.e0(ulbVar.B());
     }
 }

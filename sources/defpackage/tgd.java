@@ -1,77 +1,88 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import java.util.Set;
-public final class tgd implements fhd {
-    public final hhd a;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.SignInAccount;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.common.data.DataHolder;
+import com.google.android.gms.fido.common.Transport;
+import com.google.android.gms.maps.model.CameraPosition;
+public final class tgd implements Parcelable.Creator {
+    public final byte a;
 
-    public tgd(hhd hhdVar) {
-        this.a = hhdVar;
+    public tgd(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void J0(int i) {
-        hhd hhdVar = this.a;
-        hhdVar.h();
-        hhdVar.p.c(i);
+    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tgd.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
     @Override
-    public final boolean c1() {
-        hhd hhdVar = this.a;
-        hhdVar.o.getClass();
-        hhdVar.h();
-        return true;
-    }
-
-    @Override
-    public final th0 g(th0 th0Var) {
-        hhd hhdVar = this.a;
-        try {
-            chd chdVar = hhdVar.o;
-            u37 u37Var = chdVar.N;
-            ((Set) u37Var.b).add(th0Var);
-            th0Var.g.set((aid) u37Var.c);
-            yo yoVar = th0Var.o;
-            y55 y55Var = (y55) chdVar.F.get(yoVar);
-            j7f.i(y55Var, "Appropriate Api was not requested.");
-            if (!y55Var.q() && hhdVar.i.containsKey(yoVar)) {
-                th0Var.o(new Status(17, null, null, null));
-                return th0Var;
-            }
-            try {
-                th0Var.n(y55Var);
-            } catch (DeadObjectException e) {
-                th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                throw e;
-            } catch (RemoteException e2) {
-                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
-            return th0Var;
-        } catch (DeadObjectException unused) {
-            sgd sgdVar = new sgd(this, this);
-            ahd ahdVar = hhdVar.e;
-            ahdVar.sendMessage(ahdVar.obtainMessage(1, sgdVar));
-            return th0Var;
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new oub[i];
+            case 1:
+                return new mn7[i];
+            case 2:
+                return new sgd[i];
+            case 3:
+                return new GoogleSignInAccount[i];
+            case 4:
+                return new fhd[i];
+            case 5:
+                return new nn7[i];
+            case 6:
+                return new fp[i];
+            case 7:
+                return new DataHolder[i];
+            case 8:
+                return new GoogleSignInOptions[i];
+            case 9:
+                return new o8d[i];
+            case 10:
+                return new mid[i];
+            case 11:
+                return new oid[i];
+            case 12:
+                return new uid[i];
+            case 13:
+                return new sm7[i];
+            case 14:
+                return new djd[i];
+            case 15:
+                return new fjd[i];
+            case 16:
+                return new SignInAccount[i];
+            case 17:
+                return new ri0[i];
+            case 18:
+                return new si0[i];
+            case 19:
+                return new ni0[i];
+            case 20:
+                return new oi0[i];
+            case 21:
+                return new pi0[i];
+            case 22:
+                return new qi0[i];
+            case 23:
+                return new SignInConfiguration[i];
+            case 24:
+                return new kua[i];
+            case 25:
+                return new Transport[i];
+            case 26:
+                return new lz[i];
+            case 27:
+                return new ca[i];
+            case 28:
+                return new xe1[i];
+            default:
+                return new CameraPosition[i];
         }
-    }
-
-    @Override
-    public final void a() {
-    }
-
-    @Override
-    public final void x1() {
-    }
-
-    @Override
-    public final void O(Bundle bundle) {
-    }
-
-    @Override
-    public final void h1(mv2 mv2Var, ap apVar, boolean z) {
     }
 }

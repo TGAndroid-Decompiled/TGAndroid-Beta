@@ -1,18 +1,17 @@
 package defpackage;
+public final class i7e implements gz7 {
+    public static final i7e a = new Object();
 
-import java.io.Closeable;
-public abstract class i7e {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
-            }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                uve.a(th, th2);
-            }
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

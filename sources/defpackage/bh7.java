@@ -1,17 +1,74 @@
 package defpackage;
-public final class bh7 implements qmc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public bh7(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bh7 implements RequestDelegate {
+    public final byte a = 2;
+    public final int b;
+    public final boolean c;
+    public final ov7 d;
+    public final Object e;
+    public final Object f;
+
+    public bh7(mj7 mj7Var, int i, TLRPC.Chat chat, TLRPC.User user, boolean z) {
+        this.d = mj7Var;
+        this.b = i;
+        this.e = chat;
+        this.f = user;
+        this.c = z;
     }
 
     @Override
-    public final void a(java.lang.Object r31, java.lang.Object r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bh7.a(java.lang.Object, java.lang.Object):void");
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        long j;
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        ov7 ov7Var = this.d;
+        switch (b) {
+            case 0:
+                mj7 mj7Var = (mj7) ov7Var;
+                TLRPC.Chat chat = (TLRPC.Chat) obj2;
+                TLRPC.User user = (TLRPC.User) obj;
+                mj7Var.getClass();
+                if (tL_error == null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Integer.valueOf(this.b));
+                    am7 messagesStorage = mj7Var.getMessagesStorage();
+                    if (chat != null) {
+                        j = -chat.id;
+                    } else {
+                        j = user.id;
+                    }
+                    messagesStorage.i2(j, arrayList, !this.c, -1, 0, false, null);
+                    mj7Var.Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            case 1:
+                bm.f3(new n85((nt7) ov7Var, tLObject, (jt7) obj2, this.b, (String) obj, this.c));
+                return;
+            default:
+                bm.f3(new n85((ai8) ov7Var, (String) obj2, this.b, tLObject, this.c, (TLRPC.User) obj));
+                return;
+        }
+    }
+
+    public bh7(nt7 nt7Var, jt7 jt7Var, int i, String str, boolean z) {
+        this.d = nt7Var;
+        this.e = jt7Var;
+        this.b = i;
+        this.f = str;
+        this.c = z;
+    }
+
+    public bh7(ai8 ai8Var, String str, int i, boolean z, TLRPC.User user) {
+        this.d = ai8Var;
+        this.e = str;
+        this.b = i;
+        this.c = z;
+        this.f = user;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public @interface e96 {
+public final class e96 implements r2a {
 }

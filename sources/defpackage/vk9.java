@@ -1,35 +1,37 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
+import android.net.Uri;
 import java.util.ArrayList;
-import java.util.List;
-public abstract class vk9 {
-    public final hs4 a;
-    public final yu5 b;
-    public final long c;
-    public final List d;
-    public final pb9 e;
+public final class vk9 extends wk9 {
+    public final qb9 f;
+    public final jv8 h;
 
-    public vk9(hs4 hs4Var, yu5 yu5Var, l8a l8aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        k7f.f(!yu5Var.isEmpty());
-        this.a = hs4Var;
-        this.b = yu5.q(yu5Var);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = l8aVar.b(this);
-        long j = l8aVar.c;
-        long j2 = l8aVar.b;
-        String str = nmc.a;
-        this.c = nmc.b0(j, 1000000L, j2, RoundingMode.DOWN);
+    public vk9(is4 is4Var, zu5 zu5Var, l8a l8aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(is4Var, zu5Var, l8aVar, arrayList, arrayList2, arrayList3);
+        qb9 qb9Var;
+        Uri.parse(((gi0) zu5Var.get(0)).a);
+        long j = l8aVar.e;
+        if (j <= 0) {
+            qb9Var = null;
+        } else {
+            qb9Var = new qb9(l8aVar.d, j, null);
+        }
+        this.f = qb9Var;
+        this.h = qb9Var == null ? new jv8(new qb9(0L, -1L, null), (byte) 16) : null;
     }
 
-    public String a() {
+    @Override
+    public final String a() {
         return null;
     }
 
-    public abstract e93 b();
+    @Override
+    public final e93 b() {
+        return this.h;
+    }
 
-    public pb9 d() {
-        return null;
+    @Override
+    public final qb9 d() {
+        return this.f;
     }
 }

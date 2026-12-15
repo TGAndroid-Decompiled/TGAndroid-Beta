@@ -1,21 +1,23 @@
 package defpackage;
+public final class xz8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class xz8 extends tna {
-    public final ProfileActivity Q2;
-
-    public xz8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.Q2 = profileActivity;
+    public xz8(yz8 yz8Var, uo6 uo6Var, int i) {
+        this.a = (byte) 0;
+        this.b = yz8Var;
+        this.c = uo6Var;
     }
 
     @Override
-    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        bm.g3(new wz8(this, to6Var, i), 250L);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xz8.run():void");
+    }
+
+    public xz8(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

@@ -1,12 +1,8 @@
 package defpackage;
-public interface mwb {
-    int getBottom();
+public final class mwb {
+    public final String a;
 
-    int getTop();
-
-    float getX();
-
-    float getY();
-
-    void invalidate();
+    public mwb(String str) {
+        this.a = str;
+    }
 }

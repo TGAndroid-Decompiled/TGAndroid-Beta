@@ -1,39 +1,33 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class yt8 implements ed6 {
+import android.content.Context;
+public final class yt8 implements Runnable {
     public final byte a;
-    public final wz0 b;
+    public final fu8 b;
 
-    public yt8(wz0 wz0Var, byte b) {
+    public yt8(fu8 fu8Var, byte b) {
         this.a = b;
-        this.b = wz0Var;
+        this.b = fu8Var;
     }
 
     @Override
-    public final void a(ClickableSpan clickableSpan) {
+    public final void run() {
         byte b = this.a;
-        wz0 wz0Var = this.b;
+        fu8 fu8Var = this.b;
         switch (b) {
             case 0:
-                eu8 eu8Var = (eu8) wz0Var;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(eu8Var.t2);
-                zv0 zv0Var = new zv0(eu8Var, (byte) 10);
-                e eVar = eu8Var.k2;
-                if (eVar != null) {
-                    zv0Var.setParentFragment(eVar);
+                Context context = fu8Var.getContext();
+                v11.u(context, "https://" + mj7.s1(fu8Var.P1).P2 + "/nft/" + fu8Var.u2.slug);
+                return;
+            case 1:
+                try {
+                    fu8Var.c.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-                new bu8(eu8Var, zv0Var, eu8Var.getContext(), eu8Var.H0, arrayList).show();
+                fu8Var.f2.c(fu8Var.B2);
                 return;
             default:
-                hec hecVar = (hec) wz0Var;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(hecVar.b);
-                    return;
-                }
+                fu8Var.F2[0].setVisibility(8);
                 return;
         }
     }

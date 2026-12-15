@@ -1,5 +1,5 @@
 package defpackage;
-public final class fx0 implements u32, dz4, vd {
+public final class fx0 implements u32, ez4, vd {
     public final fy0 a;
 
     public fx0(fy0 fy0Var) {

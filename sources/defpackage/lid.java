@@ -1,93 +1,56 @@
 package defpackage;
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
-public final class lid extends shd {
-    public final ytb b;
-    public final TaskCompletionSource c;
-    public final utf d;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
+public final class lid implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Intent b;
+    public final Object c;
 
-    public lid(int i, ytb ytbVar, TaskCompletionSource taskCompletionSource, utf utfVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = ytbVar;
-        this.d = utfVar;
-        if (i == 2 && ytbVar.b) {
-            gi6.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
-        }
+    public lid(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
     }
 
-    @Override
-    public final void a(Status status) {
-        Exception a;
-        switch (this.d.a) {
-            case 13:
-                a = z1e.a(status);
-                break;
-            default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
-                if (i == 8) {
-                    if (str == null) {
-                        str = i9e.a(i2);
-                    }
-                    a = new e50(str);
-                    break;
-                } else {
-                    if (str == null) {
-                        str = i9e.a(i2);
-                    }
-                    a = new e50(str);
-                    break;
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    return;
                 }
+                return;
+            default:
+                if (intent != null) {
+                    ((w96) obj).startActivityForResult(intent, 2);
+                    return;
+                }
+                return;
         }
-        this.c.trySetException(a);
     }
 
     @Override
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
-    }
-
-    @Override
-    public final void c(qgc qgcVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        TaskCompletionSource taskCompletionSource = this.c;
-        ((Map) qgcVar.c).put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new eza(qgcVar, taskCompletionSource));
-    }
-
-    @Override
-    public final void d(khd khdVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
+    public final void onClick(DialogInterface dialogInterface, int i) {
         try {
-            this.b.c(khdVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(nid.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                String str = "Failed to start resolution intent.";
+                if (true == Build.FINGERPRINT.contains("generic")) {
+                    str = "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.";
+                }
+                Log.e("DialogRedirect", str, e);
+            }
+        } finally {
+            dialogInterface.dismiss();
         }
-    }
-
-    @Override
-    public final xb4[] f(khd khdVar) {
-        return this.b.a;
-    }
-
-    @Override
-    public final boolean g(khd khdVar) {
-        return this.b.b;
-    }
-
-    @Override
-    public final int h(khd khdVar) {
-        return this.b.c;
     }
 }

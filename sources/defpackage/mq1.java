@@ -6,17 +6,17 @@ import org.telegram.ui.Components.NumberTextView;
 public final class mq1 extends AnimatorListenerAdapter {
     public final fw1 a;
     public final boolean b;
-    public final vva c;
+    public final wva c;
     public final boolean d;
     public final uv1 e;
     public final boolean f;
     public final gw1 h;
 
-    public mq1(gw1 gw1Var, fw1 fw1Var, boolean z, vva vvaVar, boolean z2, uv1 uv1Var, boolean z3) {
+    public mq1(gw1 gw1Var, fw1 fw1Var, boolean z, wva wvaVar, boolean z2, uv1 uv1Var, boolean z3) {
         this.h = gw1Var;
         this.a = fw1Var;
         this.b = z;
-        this.c = vvaVar;
+        this.c = wvaVar;
         this.d = z2;
         this.e = uv1Var;
         this.f = z3;
@@ -26,7 +26,7 @@ public final class mq1 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         gw1 gw1Var = this.h;
         fw1[] fw1VarArr = gw1Var.R2;
-        vva[] vvaVarArr = gw1Var.S2;
+        wva[] wvaVarArr = gw1Var.S2;
         mf0[] mf0VarArr = gw1Var.Q2;
         Object tag = gw1Var.U2.getTag();
         NumberTextView numberTextView = gw1Var.U2;
@@ -38,15 +38,15 @@ public final class mq1 extends AnimatorListenerAdapter {
             numberTextView.setAlpha(1.0f);
         }
         gw1Var.U2.setTranslationY(0.0f);
-        vvaVarArr[0].setTranslationX(0.0f);
-        vvaVarArr[1].setTranslationX(0.0f);
+        wvaVarArr[0].setTranslationX(0.0f);
+        wvaVarArr[1].setTranslationX(0.0f);
         gw1Var.U2.setTranslationX(gw1Var.V2 + 0.0f);
         fw1 fw1Var = this.a;
         fw1Var.setTranslationY(0.0f);
-        vva vvaVar = this.c;
+        wva wvaVar = this.c;
         if (!this.b) {
             fw1Var.setTranslationY(0.0f);
-            vvaVar.setTranslationY(0.0f);
+            wvaVar.setTranslationY(0.0f);
         }
         boolean z = this.d;
         uv1 uv1Var = this.e;
@@ -61,10 +61,10 @@ public final class mq1 extends AnimatorListenerAdapter {
         mf0VarArr[0].setAlpha(1.0f);
         mf0VarArr[0].setScaleX(1.0f);
         mf0VarArr[0].setScaleY(1.0f);
-        vva vvaVar2 = vvaVarArr[0];
-        vvaVarArr[1] = vvaVar2;
-        vvaVarArr[0] = vvaVar;
-        vvaVar2.setVisibility(4);
+        wva wvaVar2 = wvaVarArr[0];
+        wvaVarArr[1] = wvaVar2;
+        wvaVarArr[0] = wvaVar;
+        wvaVar2.setVisibility(4);
         uv1[] uv1VarArr = gw1Var.T2;
         uv1 uv1Var2 = uv1VarArr[0];
         uv1VarArr[1] = uv1Var2;

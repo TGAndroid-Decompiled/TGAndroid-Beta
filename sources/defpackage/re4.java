@@ -1,48 +1,36 @@
 package defpackage;
 
-import java.lang.annotation.Annotation;
-import java.util.Collections;
-import java.util.Map;
-public final class re4 {
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class re4 extends c4 {
+    public static final Parcelable.Creator<re4> CREATOR = new pvf((byte) 11);
     public final String a;
-    public final Map b;
 
-    public re4(String str, Map map) {
+    public re4(String str) {
+        l7f.h(str);
         this.a = str;
-        this.b = map;
-    }
-
-    public static u37 a(String str) {
-        return new u37(str);
-    }
-
-    public static re4 c(String str) {
-        return new re4(str, Collections.EMPTY_MAP);
-    }
-
-    public final Annotation b(Class cls) {
-        return (Annotation) this.b.get(cls);
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof re4) {
-                re4 re4Var = (re4) obj;
-                if (this.a.equals(re4Var.a) && this.b.equals(re4Var.b)) {
-                    return true;
-                }
-                return false;
-            }
+        if (!(obj instanceof re4)) {
             return false;
         }
-        return true;
+        return this.a.equals(((re4) obj).a);
     }
 
     public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     public final String toString() {
-        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
+        return o40.l(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 2, this.a);
+        o9f.s(parcel, r);
     }
 }

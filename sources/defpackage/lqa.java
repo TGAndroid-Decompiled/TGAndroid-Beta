@@ -1,17 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class lqa extends ScrollSlidingTextTabStrip {
-    public final qsa r0;
+import android.animation.ValueAnimator;
+public final class lqa implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final lra b;
+    public final rsa c;
 
-    public lqa(qsa qsaVar, Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        this.r0 = qsaVar;
+    public lqa(rsa rsaVar, lra lraVar, byte b) {
+        this.a = b;
+        this.c = rsaVar;
+        this.b = lraVar;
     }
 
     @Override
-    public final int f(int i) {
-        return this.r0.g1(i);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        lra lraVar = this.b;
+        rsa rsaVar = this.c;
+        switch (b) {
+            case 0:
+                rsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lraVar.h.invalidate();
+                return;
+            default:
+                rsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lraVar.h.invalidate();
+                return;
+        }
     }
 }

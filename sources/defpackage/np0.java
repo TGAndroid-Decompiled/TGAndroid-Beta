@@ -19,8 +19,8 @@ public final class np0 extends oa {
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
-        return ((tp0) this.d.d0.get(eh9Var.b())).b;
+    public final boolean D(fh9 fh9Var) {
+        return ((tp0) this.d.d0.get(fh9Var.b())).b;
     }
 
     @Override
@@ -34,17 +34,17 @@ public final class np0 extends oa {
     }
 
     @Override
-    public final void t(eh9 eh9Var, int i) {
+    public final void t(fh9 fh9Var, int i) {
         up0 up0Var;
         int i2;
         tp0 tp0Var;
         String a0;
-        int i3 = eh9Var.f;
+        int i3 = fh9Var.f;
         if (i3 != 4 && i3 != 14 && i3 != 15) {
             if (i3 != 1 && i3 != 12 && i3 != 16) {
                 if (i3 == 0) {
-                    mbb mbbVar = (mbb) eh9Var.a;
-                    mbbVar.a(Integer.toString(this.d.U.level), 0, null, hi6.M0(2131753146, null));
+                    nbb nbbVar = (nbb) fh9Var.a;
+                    nbbVar.a(Integer.toString(this.d.U.level), 0, null, ii6.M0(2131753146, null));
                     up0 up0Var2 = this.d;
                     TL_stats.TL_statsPercentValue tL_statsPercentValue = up0Var2.U.premium_audience;
                     int i4 = 2131746683;
@@ -56,67 +56,67 @@ public final class np0 extends oa {
                             if (bf2.V(this.d.j0)) {
                                 i4 = 2131746573;
                             }
-                            mbbVar.a(str, 1, concat, hi6.M0(i4, null));
-                            mbbVar.a(String.valueOf(this.d.U.boosts), 2, null, hi6.M0(2131753149, null));
+                            nbbVar.a(str, 1, concat, ii6.M0(i4, null));
+                            nbbVar.a(String.valueOf(this.d.U.boosts), 2, null, ii6.M0(2131753149, null));
                             TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.d.U;
-                            mbbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.boosts)), 3, null, hi6.M0(2131753144, null));
-                            mbbVar.setPadding(bm.M(23.0f), mbbVar.getPaddingTop(), bm.M(23.0f), mbbVar.getPaddingBottom());
+                            nbbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.boosts)), 3, null, ii6.M0(2131753144, null));
+                            nbbVar.setPadding(bm.M(23.0f), nbbVar.getPaddingTop(), bm.M(23.0f), nbbVar.getPaddingBottom());
                             return;
                         }
                     }
                     if (bf2.V(up0Var2.j0)) {
                         i4 = 2131746573;
                     }
-                    mbbVar.a("~0", 1, "0%", hi6.M0(i4, null));
-                    mbbVar.a(String.valueOf(this.d.U.boosts), 2, null, hi6.M0(2131753149, null));
+                    nbbVar.a("~0", 1, "0%", ii6.M0(i4, null));
+                    nbbVar.a(String.valueOf(this.d.U.boosts), 2, null, ii6.M0(2131753149, null));
                     TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = this.d.U;
-                    mbbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus2.next_level_boosts - tL_premium_boostsStatus2.boosts)), 3, null, hi6.M0(2131753144, null));
-                    mbbVar.setPadding(bm.M(23.0f), mbbVar.getPaddingTop(), bm.M(23.0f), mbbVar.getPaddingBottom());
+                    nbbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus2.next_level_boosts - tL_premium_boostsStatus2.boosts)), 3, null, ii6.M0(2131753144, null));
+                    nbbVar.setPadding(bm.M(23.0f), nbbVar.getPaddingTop(), bm.M(23.0f), nbbVar.getPaddingBottom());
                     return;
                 } else if (i3 == 5) {
                     TL_stories.Boost boost = ((tp0) this.d.d0.get(i)).d;
-                    TLRPC.User X1 = lj7.s1(this.d.T).X1(Long.valueOf(boost.user_id));
-                    q35 q35Var = (q35) eh9Var.a;
+                    TLRPC.User X1 = mj7.s1(this.d.T).X1(Long.valueOf(boost.user_id));
+                    r35 r35Var = (r35) fh9Var.a;
                     int i5 = boost.multiplier;
                     long j = boost.expires;
                     if (i5 > 1) {
-                        a0 = hi6.a0("BoostsExpireOn", null, 2131753148, hi6.r(j, false));
+                        a0 = ii6.a0("BoostsExpireOn", null, 2131753148, ii6.r(j, false));
                     } else {
-                        a0 = hi6.a0("BoostExpireOn", null, 2131753648, hi6.r(j, false));
+                        a0 = ii6.a0("BoostExpireOn", null, 2131753648, ii6.r(j, false));
                     }
-                    q35Var.d(X1, by2.p(X1), a0, !((tp0) this.d.d0.get(i)).f);
-                    q35Var.setStatus(boost);
-                    q35Var.setAvatarPadding(5);
+                    r35Var.d(X1, by2.p(X1), a0, !((tp0) this.d.d0.get(i)).f);
+                    r35Var.setStatus(boost);
+                    r35Var.setAvatarPadding(5);
                     return;
                 } else if (i3 == 6) {
-                    mvb mvbVar = (mvb) eh9Var.a;
-                    mvbVar.setText(((tp0) this.d.d0.get(i)).c);
-                    mvbVar.setTextColor(cyb.p1(0.875f, -1));
+                    ovb ovbVar = (ovb) fh9Var.a;
+                    ovbVar.setText(((tp0) this.d.d0.get(i)).c);
+                    ovbVar.setTextColor(eyb.p1(0.875f, -1));
                     return;
                 } else if (i3 == 9) {
-                    bq6 bq6Var = (bq6) eh9Var.a;
+                    cq6 cq6Var = (cq6) fh9Var.a;
                     up0 up0Var3 = this.d;
                     if (up0Var3.e0 == 0) {
-                        bq6Var.b(2131230874, 5, hi6.G(up0Var3.a0, "BoostingShowMoreBoosts", new Object[0]), false);
+                        cq6Var.b(2131230874, 5, ii6.G(up0Var3.a0, "BoostingShowMoreBoosts", new Object[0]), false);
                         return;
                     } else {
-                        bq6Var.b(2131230874, 5, hi6.G(up0Var3.c0, "BoostingShowMoreGifts", new Object[0]), false);
+                        cq6Var.b(2131230874, 5, ii6.G(up0Var3.c0, "BoostingShowMoreGifts", new Object[0]), false);
                         return;
                     }
                 } else if (i3 == 3) {
-                    ((zb6) eh9Var.a).setLink(((tp0) this.d.d0.get(i)).c);
+                    ((ac6) fh9Var.a).setLink(((tp0) this.d.d0.get(i)).c);
                     return;
                 } else if (i3 == 11) {
                     TL_stories.PrepaidGiveaway prepaidGiveaway = ((tp0) this.d.d0.get(i)).e;
-                    t35 t35Var = (t35) eh9Var.a;
+                    u35 u35Var = (u35) fh9Var.a;
                     if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-                        t35Var.d(prepaidGiveaway, hi6.G(prepaidGiveaway.quantity, "BoostingTelegramPremiumCountPlural", new Object[0]), hi6.G(prepaidGiveaway.quantity, "BoostingSubscriptionsCountPlural", hi6.G(((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months, "PrepaidGiveawayMonths", new Object[0])), !tp0Var.f);
+                        u35Var.d(prepaidGiveaway, ii6.G(prepaidGiveaway.quantity, "BoostingTelegramPremiumCountPlural", new Object[0]), ii6.G(prepaidGiveaway.quantity, "BoostingSubscriptionsCountPlural", ii6.G(((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months, "PrepaidGiveawayMonths", new Object[0])), !tp0Var.f);
                     } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
                         TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
-                        t35Var.d(prepaidGiveaway, hi6.H(',', "BoostingStarsCountPlural", (int) tL_prepaidStarsGiveaway.stars), hi6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]), !tp0Var.f);
+                        u35Var.d(prepaidGiveaway, ii6.H(',', "BoostingStarsCountPlural", (int) tL_prepaidStarsGiveaway.stars), ii6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]), !tp0Var.f);
                     }
-                    t35Var.setImage(prepaidGiveaway);
-                    t35Var.setAvatarPadding(5);
+                    u35Var.setImage(prepaidGiveaway);
+                    u35Var.setAvatarPadding(5);
                     return;
                 } else if (i3 == 13) {
                     if (this.d.W.getTag() == null || ((Integer) this.d.W.getTag()).intValue() != Objects.hash(Integer.valueOf(this.d.p0), Integer.valueOf(this.d.o0))) {
@@ -124,9 +124,9 @@ public final class np0 extends oa {
                         up0Var4.W.setTag(Integer.valueOf(Objects.hash(Integer.valueOf(up0Var4.p0), Integer.valueOf(this.d.o0))));
                         this.d.W.g();
                         up0 up0Var5 = this.d;
-                        up0Var5.W.a(0, hi6.G(up0Var5.p0, "BoostingBoostsCount", new Object[0]), null);
-                        if (lj7.s1(this.d.T).n4.X1.f && (i2 = (up0Var = this.d).o0) > 0 && i2 != up0Var.p0) {
-                            up0Var.W.a(1, hi6.G(i2, "BoostingGiftsCount", new Object[0]), null);
+                        up0Var5.W.a(0, ii6.G(up0Var5.p0, "BoostingBoostsCount", new Object[0]), null);
+                        if (mj7.s1(this.d.T).n4.X1.f && (i2 = (up0Var = this.d).o0) > 0 && i2 != up0Var.p0) {
+                            up0Var.W.a(1, ii6.G(i2, "BoostingGiftsCount", new Object[0]), null);
                         }
                         up0 up0Var6 = this.d;
                         up0Var6.W.setInitialTabId(up0Var6.e0);
@@ -138,27 +138,27 @@ public final class np0 extends oa {
                     return;
                 }
             }
-            cm1 cm1Var = (cm1) eh9Var.a;
+            cm1 cm1Var = (cm1) fh9Var.a;
             cm1Var.setTitle(((tp0) this.d.d0.get(i)).c);
             cm1Var.c(false);
-            if (eh9Var.f == 12) {
+            if (fh9Var.f == 12) {
                 cm1Var.setPadding(bm.M(3.0f), cm1Var.getPaddingTop(), cm1Var.getPaddingRight(), cm1Var.getPaddingBottom());
             }
         }
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        ViewGroup mbbVar;
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        ViewGroup nbbVar;
         ViewGroup viewGroup2;
-        yxb yxbVar;
+        ayb aybVar;
         int i2;
-        yxb yxbVar2;
+        ayb aybVar2;
         up0 up0Var = this.d;
         switch (i) {
             case 0:
-                mbbVar = new mbb(up0Var.getParentActivity(), 2);
-                viewGroup2 = mbbVar;
+                nbbVar = new nbb(up0Var.getParentActivity(), 2);
+                viewGroup2 = nbbVar;
                 break;
             case 1:
             case 16:
@@ -167,61 +167,61 @@ public final class np0 extends oa {
                 viewGroup2 = cm1Var;
                 break;
             case 2:
-                viewGroup2 = new zla(viewGroup.getContext(), 0, 0);
+                viewGroup2 = new ama(viewGroup.getContext(), 0, 0);
                 break;
             case 3:
-                zb6 zb6Var = new zb6(up0Var.getParentActivity(), up0Var, null, false, false);
-                zb6Var.d.setVisibility(8);
-                zb6Var.a.setGravity(17);
-                zb6Var.h.setVisibility(8);
-                zb6Var.w.setVisibility(8);
-                zb6Var.setPadding(bm.M(11.0f), 0, bm.M(11.0f), bm.M(24.0f));
-                viewGroup2 = zb6Var;
+                ac6 ac6Var = new ac6(up0Var.getParentActivity(), up0Var, null, false, false);
+                ac6Var.d.setVisibility(8);
+                ac6Var.a.setGravity(17);
+                ac6Var.h.setVisibility(8);
+                ac6Var.w.setVisibility(8);
+                ac6Var.setPadding(bm.M(11.0f), 0, bm.M(11.0f), bm.M(24.0f));
+                viewGroup2 = ac6Var;
                 break;
             case 4:
             default:
-                xad.b();
+                zad.b();
                 return null;
             case 5:
-                viewGroup2 = new q35(up0Var.getParentActivity());
+                viewGroup2 = new r35(up0Var.getParentActivity());
                 break;
             case 6:
                 Context context = viewGroup.getContext();
-                yxbVar = ((e) up0Var).resourceProvider;
-                viewGroup2 = new mvb(20, yxbVar, context);
+                aybVar = ((e) up0Var).resourceProvider;
+                viewGroup2 = new ovb(20, aybVar, context);
                 break;
             case 7:
-                viewGroup2 = new xn4(up0Var.getParentActivity(), 8, (byte) 0);
+                viewGroup2 = new yn4(up0Var.getParentActivity(), 8, (byte) 0);
                 break;
             case 8:
-                mbbVar = new b6(up0Var.getParentActivity(), (byte) 2);
+                nbbVar = new b6(up0Var.getParentActivity(), (byte) 2);
                 TextView textView = new TextView(up0Var.getParentActivity());
                 if (bf2.V(up0Var.j0)) {
                     i2 = 2131747880;
                 } else {
                     i2 = 2131747881;
                 }
-                io4.u(14.0f, i2, 1, textView, null);
-                ezb.X(textView, cyb.s6, null);
+                jo4.u(14.0f, i2, 1, textView, null);
+                gzb.X(textView, eyb.s6, null);
                 textView.setGravity(17);
-                mbbVar.addView(textView, h3f.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
-                viewGroup2 = mbbVar;
+                nbbVar.addView(textView, j3f.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
+                viewGroup2 = nbbVar;
                 break;
             case 9:
                 mp0 mp0Var = new mp0(up0Var.getParentActivity(), null, (byte) 0);
-                mp0Var.a(cyb.p6, cyb.o6);
+                mp0Var.a(eyb.p6, eyb.o6);
                 viewGroup2 = mp0Var;
                 break;
             case 10:
-                wub wubVar = new wub(up0Var.getParentActivity());
-                wubVar.o(2131232182, hi6.a0(null, null, 2131753499, new Object[0]), false);
-                wubVar.s = 64;
-                int i3 = cyb.k6;
-                wubVar.g(i3, i3);
-                viewGroup2 = wubVar;
+                yub yubVar = new yub(up0Var.getParentActivity());
+                yubVar.o(2131232182, ii6.a0(null, null, 2131753499, new Object[0]), false);
+                yubVar.s = 64;
+                int i3 = eyb.k6;
+                yubVar.g(i3, i3);
+                viewGroup2 = yubVar;
                 break;
             case 11:
-                viewGroup2 = new t35(up0Var.getParentActivity());
+                viewGroup2 = new u35(up0Var.getParentActivity());
                 break;
             case 12:
                 cm1 cm1Var2 = new cm1(up0Var.getParentActivity(), null);
@@ -230,19 +230,19 @@ public final class np0 extends oa {
                 break;
             case 13:
                 Activity parentActivity = up0Var.getParentActivity();
-                yxbVar2 = ((e) up0Var).resourceProvider;
-                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(parentActivity, yxbVar2);
+                aybVar2 = ((e) up0Var).resourceProvider;
+                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(parentActivity, aybVar2);
                 up0Var.W = scrollSlidingTextTabStrip;
-                int i4 = cyb.oi;
-                int i5 = cyb.ni;
+                int i4 = eyb.oi;
+                int i5 = eyb.ni;
                 scrollSlidingTextTabStrip.M = i4;
                 scrollSlidingTextTabStrip.N = i5;
                 scrollSlidingTextTabStrip.updateColors();
                 up0Var.W.setCompactPills(true);
-                m7a m7aVar = new m7a(this, up0Var.getParentActivity());
-                up0Var.W.setDelegate(new akd(this));
-                m7aVar.addView(up0Var.W, h3f.c(48.0f, -2));
-                viewGroup2 = m7aVar;
+                n7a n7aVar = new n7a(this, up0Var.getParentActivity());
+                up0Var.W.setDelegate(new ckd(this));
+                n7aVar.addView(up0Var.W, j3f.c(48.0f, -2));
+                viewGroup2 = n7aVar;
                 break;
             case 14:
                 viewGroup2 = up0Var.p0(up0Var.getParentActivity());
@@ -253,6 +253,6 @@ public final class np0 extends oa {
                 viewGroup2 = wbVar;
                 break;
         }
-        return d37.h(viewGroup2, viewGroup2, -1, -2);
+        return e37.h(viewGroup2, viewGroup2, -1, -2);
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class vc3 implements re6 {
+public final class vc3 implements se6 {
     public final byte a;
 
     @Override

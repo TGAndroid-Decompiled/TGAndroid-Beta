@@ -1,7 +1,5 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
 public abstract class jwd {
@@ -11,12 +9,11 @@ public abstract class jwd {
         jwd.class.getClassLoader();
     }
 
-    public static void a(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        throw new BadParcelableException(ps9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
     public static void b(Parcel parcel, Parcelable parcelable) {
@@ -26,13 +23,5 @@ public abstract class jwd {
         }
         parcel.writeInt(1);
         parcelable.writeToParcel(parcel, 0);
-    }
-
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
     }
 }

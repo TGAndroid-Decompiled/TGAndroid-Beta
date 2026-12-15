@@ -1,174 +1,1011 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.PointF;
-import android.util.DisplayMetrics;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public class ob6 extends ah9 {
-    public static final boolean q;
-    public PointF k;
-    public final DisplayMetrics l;
-    public float n;
-    public final LinearInterpolator i = new LinearInterpolator();
-    public final DecelerateInterpolator j = new DecelerateInterpolator();
-    public boolean m = false;
-    public int o = 0;
-    public int p = 0;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.List;
+import java.util.WeakHashMap;
+public class ob6 extends qg9 {
+    public int A;
+    public nb6 B;
+    public final kb6 C;
+    public final lb6 D;
+    public byte E;
+    public final int[] F;
+    public boolean G;
+    public boolean H;
+    public boolean o;
+    public mb6 p;
+    public lu2 q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public final boolean x;
+    public int y;
+    public boolean z;
 
-    static {
-        boolean z = o21.a;
-        q = true;
+    public ob6(int i, boolean z) {
+        this.o = true;
+        this.r = false;
+        this.t = false;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = true;
+        this.y = -1;
+        this.z = true;
+        this.A = Integer.MIN_VALUE;
+        this.B = null;
+        ?? obj = new Object();
+        obj.c();
+        this.C = obj;
+        this.D = new Object();
+        this.E = (byte) 2;
+        this.F = new int[2];
+        this.G = true;
+        this.H = true;
+        i1(i);
+        j1(z);
     }
 
-    public ob6(Context context) {
-        this.l = context.getResources().getDisplayMetrics();
+    public final int A0(ch9 ch9Var) {
+        if (r() != 0) {
+            F0();
+            lu2 lu2Var = this.q;
+            boolean z = this.x;
+            boolean z2 = !z;
+            View J0 = J0(z2);
+            View I0 = I0(z2);
+            if (r() != 0 && ch9Var.b() != 0 && J0 != null && I0 != null) {
+                if (!z) {
+                    return Math.abs(((rg9) J0.getLayoutParams()).b() - ((rg9) I0.getLayoutParams()).b()) + 1;
+                }
+                return Math.min(lu2Var.k(), lu2Var.a(I0) - lu2Var.d(J0));
+            }
+            return 0;
+        }
+        return 0;
     }
 
-    @Override
-    public final void d(int i, int i2, zg9 zg9Var) {
-        PointF pointF;
-        if (this.b.y.r() == 0) {
-            h();
-        } else if (q && (pointF = this.k) != null && (pointF.x * i < 0.0f || pointF.y * i2 < 0.0f)) {
-            prb.b("Scroll happened in the opposite direction of the target. Some calculations are wrong");
+    public final int B0(ch9 ch9Var) {
+        int max;
+        if (r() != 0) {
+            F0();
+            lu2 lu2Var = this.q;
+            boolean z = this.x;
+            boolean z2 = !z;
+            View J0 = J0(z2);
+            View I0 = I0(z2);
+            boolean z3 = this.v;
+            if (r() != 0 && ch9Var.b() != 0 && J0 != null && I0 != null) {
+                int min = Math.min(((rg9) J0.getLayoutParams()).b(), ((rg9) I0.getLayoutParams()).b());
+                int max2 = Math.max(((rg9) J0.getLayoutParams()).b(), ((rg9) I0.getLayoutParams()).b());
+                if (z3) {
+                    max = Math.max(0, (ch9Var.b() - max2) - 1);
+                } else {
+                    max = Math.max(0, min);
+                }
+                if (!z) {
+                    return max;
+                }
+                return Math.round((max * (Math.abs(lu2Var.a(I0) - lu2Var.d(J0)) / (Math.abs(((rg9) J0.getLayoutParams()).b() - ((rg9) I0.getLayoutParams()).b()) + 1))) + (lu2Var.j() - lu2Var.d(J0)));
+            }
+        }
+        return 0;
+    }
+
+    public final int C0(ch9 ch9Var) {
+        if (r() != 0) {
+            F0();
+            lu2 lu2Var = this.q;
+            boolean z = this.x;
+            boolean z2 = !z;
+            View J0 = J0(z2);
+            View I0 = I0(z2);
+            if (r() != 0 && ch9Var.b() != 0 && J0 != null && I0 != null) {
+                if (!z) {
+                    return ch9Var.b();
+                }
+                return (int) (((lu2Var.a(I0) - lu2Var.d(J0)) / (Math.abs(((rg9) J0.getLayoutParams()).b() - ((rg9) I0.getLayoutParams()).b()) + 1)) * ch9Var.b());
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    public final PointF D0(int i) {
+        if (r() == 0) {
+            return null;
+        }
+        boolean z = false;
+        int i2 = 1;
+        if (i < qg9.G(q(0))) {
+            z = true;
+        }
+        if (z != this.v) {
+            i2 = -1;
+        }
+        if (!this.o) {
+            return new PointF(i2, 0.0f);
+        }
+        return new PointF(0.0f, i2);
+    }
+
+    public final int E0(int i) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 17) {
+                    if (i != 33) {
+                        if (i != 66) {
+                            if (i != 130 || !this.o) {
+                                return Integer.MIN_VALUE;
+                            }
+                        } else if (this.o) {
+                            return Integer.MIN_VALUE;
+                        }
+                    } else if (!this.o) {
+                        return Integer.MIN_VALUE;
+                    } else {
+                        return -1;
+                    }
+                } else if (this.o) {
+                    return Integer.MIN_VALUE;
+                } else {
+                    return -1;
+                }
+            } else if (!this.o && X0()) {
+                return -1;
+            }
+        } else if (this.o || !X0()) {
+            return -1;
+        }
+        return 1;
+    }
+
+    public final void F0() {
+        if (this.p == null) {
+            ?? obj = new Object();
+            obj.a = true;
+            obj.h = 0;
+            obj.i = 0;
+            obj.k = null;
+            this.p = obj;
+        }
+    }
+
+    public final int G0(yj2 yj2Var, mb6 mb6Var, ch9 ch9Var, boolean z) {
+        int i = mb6Var.c;
+        int i2 = mb6Var.g;
+        if (i2 != Integer.MIN_VALUE) {
+            if (i < 0) {
+                mb6Var.g = i2 + i;
+            }
+            b1(yj2Var, mb6Var);
+        }
+        int i3 = mb6Var.c + mb6Var.h;
+        while (true) {
+            if ((!mb6Var.l && i3 <= 0) || !mb6Var.b(ch9Var)) {
+                break;
+            }
+            lb6 lb6Var = this.D;
+            lb6Var.a = 0;
+            lb6Var.b = false;
+            lb6Var.c = false;
+            lb6Var.d = false;
+            Y0(yj2Var, ch9Var, mb6Var, lb6Var);
+            if (!lb6Var.b) {
+                int i4 = mb6Var.b;
+                int i5 = lb6Var.a;
+                mb6Var.b = (mb6Var.f * i5) + i4;
+                if (!lb6Var.c || mb6Var.k != null || !ch9Var.g) {
+                    mb6Var.c -= i5;
+                    i3 -= i5;
+                }
+                int i6 = mb6Var.g;
+                if (i6 != Integer.MIN_VALUE) {
+                    int i7 = i6 + i5;
+                    mb6Var.g = i7;
+                    int i8 = mb6Var.c;
+                    if (i8 < 0) {
+                        mb6Var.g = i7 + i8;
+                    }
+                    b1(yj2Var, mb6Var);
+                }
+                if (z && lb6Var.d) {
+                    break;
+                }
+            } else {
+                break;
+            }
+        }
+        return i - mb6Var.c;
+    }
+
+    public final int H0() {
+        View O0 = O0(0, r(), true, false);
+        if (O0 == null) {
+            return -1;
+        }
+        return ((rg9) O0.getLayoutParams()).b();
+    }
+
+    public final View I0(boolean z) {
+        if (this.v) {
+            return O0(0, r(), z, true);
+        }
+        return O0(r() - 1, -1, z, true);
+    }
+
+    public final View J0(boolean z) {
+        if (this.v) {
+            return O0(r() - 1, -1, z, true);
+        }
+        return O0(0, r(), z, true);
+    }
+
+    public final int K0() {
+        View O0 = O0(0, r(), false, true);
+        if (O0 == null) {
+            return -1;
+        }
+        return ((rg9) O0.getLayoutParams()).b();
+    }
+
+    public final int L0() {
+        View O0 = O0(r() - 1, -1, true, false);
+        if (O0 == null) {
+            return -1;
+        }
+        return ((rg9) O0.getLayoutParams()).b();
+    }
+
+    public final int M0() {
+        View O0 = O0(r() - 1, -1, false, true);
+        if (O0 == null) {
+            return -1;
+        }
+        return ((rg9) O0.getLayoutParams()).b();
+    }
+
+    public final View N0(int i, int i2) {
+        int i3;
+        int i4;
+        F0();
+        if (i2 > i || i2 < i) {
+            if (this.q.d(q(i)) < this.q.j()) {
+                i3 = 16644;
+                i4 = 16388;
+            } else {
+                i3 = 4161;
+                i4 = 4097;
+            }
+            if (!this.o) {
+                return this.c.d(i, i2, i3, i4);
+            }
+            return this.d.d(i, i2, i3, i4);
+        }
+        return q(i);
+    }
+
+    public final View O0(int i, int i2, boolean z, boolean z2) {
+        int i3;
+        F0();
+        int i4 = 320;
+        if (z) {
+            i3 = 24579;
         } else {
-            int i3 = this.o;
-            int i4 = i3 - i;
-            int i5 = 0;
-            if (i3 * i4 <= 0) {
-                i4 = 0;
-            }
-            this.o = i4;
-            int i6 = this.p;
-            int i7 = i6 - i2;
-            if (i6 * i7 > 0) {
-                i5 = i7;
-            }
-            this.p = i5;
-            if (i4 == 0 && i5 == 0) {
-                q(zg9Var);
-            }
+            i3 = 320;
         }
+        if (!z2) {
+            i4 = 0;
+        }
+        if (!this.o) {
+            return this.c.d(i, i2, i3, i4);
+        }
+        return this.d.d(i, i2, i3, i4);
+    }
+
+    public View P0(yj2 yj2Var, ch9 ch9Var, int i, int i2, int i3) {
+        int j;
+        int i4;
+        F0();
+        if (this.r) {
+            j = 0;
+        } else {
+            j = this.q.j();
+        }
+        int f = this.q.f();
+        if (i2 > i) {
+            i4 = 1;
+        } else {
+            i4 = -1;
+        }
+        View view = null;
+        View view2 = null;
+        while (i != i2) {
+            View q = q(i);
+            int G = qg9.G(q);
+            if (G >= 0 && G < i3) {
+                if (((rg9) q.getLayoutParams()).a.j()) {
+                    if (view2 == null) {
+                        view2 = q;
+                    }
+                } else if (this.q.d(q) < f && this.q.a(q) >= j) {
+                    return q;
+                } else {
+                    if (view == null) {
+                        view = q;
+                    }
+                }
+            }
+            i += i4;
+        }
+        if (view != null) {
+            return view;
+        }
+        return view2;
     }
 
     @Override
-    public final void f() {
-        this.p = 0;
-        this.o = 0;
-        this.k = null;
-    }
-
-    @Override
-    public void g(View view, zg9 zg9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            zg9Var.b(-j, -k, m, this.j);
-        }
-    }
-
-    public int i(int i, int i2, int i3, int i4, int i5) {
-        if (i5 != -1) {
-            if (i5 != 0) {
-                if (i5 == 1) {
-                    return i4 - i2;
+    public View Q(View view, int i, yj2 yj2Var, ch9 ch9Var) {
+        int E0;
+        View N0;
+        View T0;
+        e1();
+        if (r() != 0 && (E0 = E0(i)) != Integer.MIN_VALUE) {
+            F0();
+            l1(E0, (int) (this.q.k() * 0.33333334f), false, ch9Var);
+            mb6 mb6Var = this.p;
+            mb6Var.g = Integer.MIN_VALUE;
+            mb6Var.a = false;
+            G0(yj2Var, mb6Var, ch9Var, true);
+            boolean z = this.v;
+            if (E0 == -1) {
+                if (z) {
+                    N0 = N0(r() - 1, -1);
+                } else {
+                    N0 = N0(0, r());
                 }
-                gi6.j("snap preference should be one of the constants defined in SmoothScroller, starting with SNAP_");
-                return 0;
+            } else if (z) {
+                N0 = N0(0, r());
+            } else {
+                N0 = N0(r() - 1, -1);
             }
-            int i6 = i3 - i;
-            if (i6 > 0) {
-                return i6;
+            if (E0 == -1) {
+                T0 = U0();
+            } else {
+                T0 = T0();
             }
-            int i7 = i4 - i2;
-            if (i7 < 0) {
-                return i7;
-            }
-            return 0;
-        }
-        return i3 - i;
-    }
-
-    public final int j(int i, View view) {
-        pg9 pg9Var = this.c;
-        if (pg9Var != null && pg9Var.d()) {
-            qg9 qg9Var = (qg9) view.getLayoutParams();
-            return i(pg9.w(view) - ((ViewGroup.MarginLayoutParams) qg9Var).leftMargin, pg9.x(view) + ((ViewGroup.MarginLayoutParams) qg9Var).rightMargin, pg9Var.C(), pg9Var.m - pg9Var.D(), i);
-        }
-        return 0;
-    }
-
-    public int k(int i, View view) {
-        pg9 pg9Var = this.c;
-        if (pg9Var != null && pg9Var.e()) {
-            qg9 qg9Var = (qg9) view.getLayoutParams();
-            return i(pg9.y(view) - ((ViewGroup.MarginLayoutParams) qg9Var).topMargin, pg9.v(view) + ((ViewGroup.MarginLayoutParams) qg9Var).bottomMargin, pg9Var.E(), pg9Var.n - pg9Var.B(), i);
-        }
-        return 0;
-    }
-
-    public float l(DisplayMetrics displayMetrics) {
-        return 25.0f / displayMetrics.densityDpi;
-    }
-
-    public int m(int i) {
-        return (int) Math.ceil(n(i) / 0.3356d);
-    }
-
-    public int n(int i) {
-        float abs = Math.abs(i);
-        if (!this.m) {
-            this.n = l(this.l);
-            this.m = true;
-        }
-        return (int) Math.ceil(abs * this.n);
-    }
-
-    public final int o() {
-        PointF pointF = this.k;
-        if (pointF != null) {
-            float f = pointF.x;
-            if (f != 0.0f) {
-                if (f > 0.0f) {
-                    return 1;
+            if (T0.hasFocusable()) {
+                if (N0 != null) {
+                    return T0;
                 }
-                return -1;
+            } else {
+                return N0;
             }
-            return 0;
+        }
+        return null;
+    }
+
+    public int Q0() {
+        return 0;
+    }
+
+    public final int R0(int i, yj2 yj2Var, ch9 ch9Var, boolean z) {
+        int f;
+        int f2;
+        if (this.G && this.H && (f = this.q.f() - i) > 0) {
+            int i2 = -f1(-f, yj2Var, ch9Var);
+            int i3 = i + i2;
+            if (z && (f2 = this.q.f() - i3) > 0) {
+                this.q.p(f2);
+                return f2 + i2;
+            }
+            return i2;
         }
         return 0;
     }
 
-    public int p() {
-        PointF pointF = this.k;
-        if (pointF != null) {
-            float f = pointF.y;
-            if (f != 0.0f) {
-                if (f > 0.0f) {
-                    return 1;
-                }
-                return -1;
+    public final int S0(int i, yj2 yj2Var, ch9 ch9Var, boolean z) {
+        int W0;
+        int j;
+        if (this.G && (W0 = i - W0()) > 0) {
+            int i2 = -f1(W0, yj2Var, ch9Var);
+            int i3 = i + i2;
+            if (z && (j = i3 - this.q.j()) > 0) {
+                this.q.p(-j);
+                return i2 - j;
             }
-            return 0;
+            return i2;
         }
         return 0;
     }
 
-    public void q(zg9 zg9Var) {
-        PointF a = a(this.a);
-        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-            ah9.b(a);
-            this.k = a;
-            this.o = (int) (a.x * 10000.0f);
-            this.p = (int) (a.y * 10000.0f);
-            zg9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.i);
+    public final View T0() {
+        int r;
+        if (this.v) {
+            r = 0;
+        } else {
+            r = r() - 1;
+        }
+        return q(r);
+    }
+
+    public final View U0() {
+        int i;
+        if (this.v) {
+            i = r() - 1;
+        } else {
+            i = 0;
+        }
+        return q(i);
+    }
+
+    public int V0(ch9 ch9Var) {
+        if (ch9Var.a != -1) {
+            return this.q.k();
+        }
+        return 0;
+    }
+
+    public int W0() {
+        return this.q.j();
+    }
+
+    public boolean X0() {
+        RecyclerView recyclerView = this.b;
+        WeakHashMap weakHashMap = trc.a;
+        if (recyclerView.getLayoutDirection() == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public void Y0(yj2 yj2Var, ch9 ch9Var, mb6 mb6Var, lb6 lb6Var) {
+        boolean z;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        boolean z2;
+        View c = mb6Var.c(yj2Var);
+        if (c == null) {
+            lb6Var.b = true;
             return;
         }
-        zg9Var.d = this.a;
-        h();
+        rg9 rg9Var = (rg9) c.getLayoutParams();
+        List list = mb6Var.k;
+        boolean z3 = this.v;
+        int i5 = mb6Var.f;
+        if (list == null) {
+            if (i5 == -1) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z3 == z2) {
+                a(-1, c, false);
+            } else {
+                a(0, c, false);
+            }
+        } else {
+            if (i5 == -1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z3 == z) {
+                a(-1, c, true);
+            } else {
+                a(0, c, true);
+            }
+        }
+        O(c);
+        lb6Var.a = this.q.b(c);
+        if (this.o) {
+            if (X0()) {
+                i4 = this.m - D();
+                i2 = i4 - this.q.c(c);
+            } else {
+                int C = C();
+                i4 = this.q.c(c) + C;
+                i2 = C;
+            }
+            int i6 = mb6Var.f;
+            i3 = mb6Var.b;
+            int i7 = lb6Var.a;
+            if (i6 == -1) {
+                int i8 = i3 - i7;
+                i = i3;
+                i3 = i8;
+            } else {
+                i = i7 + i3;
+            }
+        } else {
+            int E = E();
+            int c2 = this.q.c(c) + E;
+            int i9 = mb6Var.f;
+            int i10 = mb6Var.b;
+            int i11 = lb6Var.a;
+            if (i9 == -1) {
+                int i12 = i10 - i11;
+                i4 = i10;
+                i3 = E;
+                i = c2;
+                i2 = i12;
+            } else {
+                int i13 = i10 + i11;
+                i = c2;
+                i2 = i10;
+                i3 = E;
+                i4 = i13;
+            }
+        }
+        qg9.N(c, i2, i3, i4, i);
+        if (rg9Var.a.j() || rg9Var.a.m()) {
+            lb6Var.c = true;
+        }
+        lb6Var.d = c.hasFocusable();
+    }
+
+    @Override
+    public void a0(defpackage.yj2 r18, defpackage.ch9 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob6.a0(yj2, ch9):void");
+    }
+
+    public void a1(View view, View view2, int i, int i2) {
+        boolean z;
+        b("Cannot drop a view during a scroll or layout calculation");
+        F0();
+        e1();
+        int G = qg9.G(view);
+        int G2 = qg9.G(view2);
+        if (G < G2) {
+            z = true;
+        } else {
+            z = true;
+        }
+        boolean z2 = this.v;
+        lu2 lu2Var = this.q;
+        if (z2) {
+            if (z) {
+                g1(G2, lu2Var.f() - (this.q.b(view) + this.q.d(view2)));
+                return;
+            }
+            g1(G2, lu2Var.f() - this.q.a(view2));
+        } else if (z) {
+            g1(G2, lu2Var.d(view2));
+        } else {
+            g1(G2, lu2Var.a(view2) - this.q.b(view));
+        }
+    }
+
+    @Override
+    public final void b(String str) {
+        RecyclerView recyclerView;
+        if (this.B == null && (recyclerView = this.b) != null) {
+            recyclerView.m(str);
+        }
+    }
+
+    @Override
+    public void b0(ch9 ch9Var) {
+        this.B = null;
+        this.y = -1;
+        this.A = Integer.MIN_VALUE;
+        this.C.c();
+    }
+
+    public final void b1(yj2 yj2Var, mb6 mb6Var) {
+        fh9 V;
+        fh9 V2;
+        if (mb6Var.a && !mb6Var.l) {
+            int i = mb6Var.g;
+            int i2 = mb6Var.i;
+            if (mb6Var.f == -1) {
+                int r = r();
+                if (i >= 0) {
+                    int e = (this.q.e() - i) + i2;
+                    if (this.v) {
+                        for (int i3 = 0; i3 < r; i3++) {
+                            View q = q(i3);
+                            if (q != null && (V2 = this.b.V(q)) != null && !V2.r() && (this.q.d(q) < e || this.q.m(q) < e)) {
+                                c1(yj2Var, 0, i3);
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    int i4 = r - 1;
+                    for (int i5 = i4; i5 >= 0; i5--) {
+                        View q2 = q(i5);
+                        if (q2 != null && (V = this.b.V(q2)) != null && !V.r() && (this.q.d(q2) < e || this.q.m(q2) < e)) {
+                            c1(yj2Var, i4, i5);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            }
+            d1(yj2Var, i, i2);
+        }
+    }
+
+    public final void c1(yj2 yj2Var, int i, int i2) {
+        if (i != i2) {
+            if (i2 > i) {
+                for (int i3 = i2 - 1; i3 >= i; i3--) {
+                    h0(i3, yj2Var);
+                }
+                return;
+            }
+            while (i > i2) {
+                h0(i, yj2Var);
+                i--;
+            }
+        }
+    }
+
+    @Override
+    public final boolean d() {
+        if (!this.u && !this.o) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final nb6 d0() {
+        nb6 nb6Var = this.B;
+        if (nb6Var != null) {
+            ?? obj = new Object();
+            obj.a = nb6Var.a;
+            obj.b = nb6Var.b;
+            obj.c = nb6Var.c;
+            return obj;
+        }
+        ?? obj2 = new Object();
+        if (r() > 0) {
+            F0();
+            boolean z = this.s ^ this.v;
+            obj2.c = z;
+            if (z) {
+                View T0 = T0();
+                obj2.b = this.q.f() - this.q.a(T0);
+                obj2.a = ((rg9) T0.getLayoutParams()).b();
+                return obj2;
+            }
+            View U0 = U0();
+            obj2.a = qg9.G(U0);
+            obj2.b = this.q.d(U0) - this.q.j();
+            return obj2;
+        }
+        obj2.a = -1;
+        return obj2;
+    }
+
+    public void d1(yj2 yj2Var, int i, int i2) {
+        fh9 V;
+        fh9 V2;
+        if (i >= 0) {
+            int i3 = i - i2;
+            int r = r();
+            if (this.v) {
+                int i4 = r - 1;
+                for (int i5 = i4; i5 >= 0; i5--) {
+                    View q = q(i5);
+                    if (q != null && (V2 = this.b.V(q)) != null && !V2.r() && (this.q.a(q) > i3 || this.q.l(q) > i3)) {
+                        c1(yj2Var, i4, i5);
+                        return;
+                    }
+                }
+                return;
+            }
+            for (int i6 = 0; i6 < r; i6++) {
+                View q2 = q(i6);
+                if (q2 != null && (V = this.b.V(q2)) != null && !V.r() && (this.q.a(q2) > i3 || this.q.l(q2) > i3)) {
+                    c1(yj2Var, 0, i6);
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override
+    public boolean e() {
+        if (!this.u && this.o) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void e1() {
+        if (!this.o && X0()) {
+            this.v = !this.t;
+        } else {
+            this.v = this.t;
+        }
+    }
+
+    public final int f1(int i, yj2 yj2Var, ch9 ch9Var) {
+        int i2;
+        if (r() == 0 || i == 0) {
+            return 0;
+        }
+        F0();
+        this.p.a = true;
+        if (i > 0) {
+            i2 = 1;
+        } else {
+            i2 = -1;
+        }
+        int abs = Math.abs(i);
+        l1(i2, abs, true, ch9Var);
+        mb6 mb6Var = this.p;
+        int G0 = G0(yj2Var, mb6Var, ch9Var, false) + mb6Var.g;
+        if (G0 < 0) {
+            return 0;
+        }
+        if (abs > G0) {
+            i = i2 * G0;
+        }
+        this.q.p(-i);
+        this.p.j = i;
+        return i;
+    }
+
+    public void g1(int i, int i2) {
+        h1(i, i2, this.v);
+    }
+
+    @Override
+    public int h(ch9 ch9Var) {
+        return B0(ch9Var);
+    }
+
+    public void h1(int i, int i2, boolean z) {
+        if (this.y == i && this.A == i2 && this.z == z) {
+            return;
+        }
+        this.y = i;
+        this.A = i2;
+        this.z = z;
+        nb6 nb6Var = this.B;
+        if (nb6Var != null) {
+            nb6Var.a = -1;
+        }
+        k0();
+    }
+
+    @Override
+    public int i(ch9 ch9Var) {
+        return C0(ch9Var);
+    }
+
+    public final void i1(int i) {
+        u28 u28Var;
+        if (i != 0 && i != 1) {
+            hi6.j(qs9.j(i, "invalid orientation:"));
+            return;
+        }
+        b(null);
+        if (i == this.o && this.q != null) {
+            return;
+        }
+        if (i != 0) {
+            if (i == 1) {
+                u28Var = new u28(this, (byte) 1);
+            } else {
+                hi6.j("invalid orientation");
+                return;
+            }
+        } else {
+            u28Var = new u28(this, (byte) 0);
+        }
+        this.q = u28Var;
+        this.C.a = u28Var;
+        this.o = i;
+        k0();
+    }
+
+    @Override
+    public int j(ch9 ch9Var) {
+        return A0(ch9Var);
+    }
+
+    public void j1(boolean z) {
+        b(null);
+        if (z == this.t) {
+            return;
+        }
+        this.t = z;
+        k0();
+    }
+
+    @Override
+    public int k(ch9 ch9Var) {
+        return B0(ch9Var);
+    }
+
+    public void k1(boolean z) {
+        b(null);
+        if (this.w == z) {
+            return;
+        }
+        this.w = z;
+        k0();
+    }
+
+    @Override
+    public int l(ch9 ch9Var) {
+        return C0(ch9Var);
+    }
+
+    @Override
+    public int l0(int i, yj2 yj2Var, ch9 ch9Var) {
+        if (this.o) {
+            return 0;
+        }
+        return f1(i, yj2Var, ch9Var);
+    }
+
+    public final void l1(int i, int i2, boolean z, ch9 ch9Var) {
+        boolean z2;
+        int i3;
+        int j;
+        mb6 mb6Var = this.p;
+        boolean z3 = false;
+        int i4 = 1;
+        if (this.q.h() == 0 && this.q.e() == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        mb6Var.l = z2;
+        this.p.f = i;
+        int[] iArr = this.F;
+        iArr[0] = 0;
+        iArr[1] = 0;
+        y0(ch9Var, iArr);
+        int max = Math.max(0, iArr[0]);
+        int max2 = Math.max(0, iArr[1]);
+        if (i == 1) {
+            z3 = true;
+        }
+        mb6 mb6Var2 = this.p;
+        if (z3) {
+            i3 = max2;
+        } else {
+            i3 = max;
+        }
+        mb6Var2.h = i3;
+        if (!z3) {
+            max = max2;
+        }
+        mb6Var2.i = max;
+        if (z3) {
+            mb6Var2.h = this.q.g() + i3;
+            View T0 = T0();
+            mb6 mb6Var3 = this.p;
+            if (this.v) {
+                i4 = -1;
+            }
+            mb6Var3.e = i4;
+            int G = qg9.G(T0);
+            mb6 mb6Var4 = this.p;
+            mb6Var3.d = G + mb6Var4.e;
+            mb6Var4.b = this.q.a(T0);
+            j = this.q.a(T0) - this.q.f();
+        } else {
+            View U0 = U0();
+            mb6 mb6Var5 = this.p;
+            mb6Var5.h = this.q.j() + mb6Var5.h;
+            mb6 mb6Var6 = this.p;
+            if (!this.v) {
+                i4 = -1;
+            }
+            mb6Var6.e = i4;
+            int G2 = qg9.G(U0);
+            mb6 mb6Var7 = this.p;
+            mb6Var6.d = G2 + mb6Var7.e;
+            mb6Var7.b = this.q.d(U0);
+            j = (-this.q.d(U0)) + this.q.j();
+        }
+        mb6 mb6Var8 = this.p;
+        mb6Var8.c = i2;
+        if (z) {
+            mb6Var8.c = i2 - j;
+        }
+        mb6Var8.g = j;
+    }
+
+    @Override
+    public final void m0(int i) {
+        this.y = i;
+        this.A = Integer.MIN_VALUE;
+        nb6 nb6Var = this.B;
+        if (nb6Var != null) {
+            nb6Var.a = -1;
+        }
+        k0();
+    }
+
+    public final void m1(int i, int i2) {
+        int i3;
+        this.p.c = this.q.f() - i2;
+        mb6 mb6Var = this.p;
+        if (this.v) {
+            i3 = -1;
+        } else {
+            i3 = 1;
+        }
+        mb6Var.e = i3;
+        mb6Var.d = i;
+        mb6Var.f = 1;
+        mb6Var.b = i2;
+        mb6Var.g = Integer.MIN_VALUE;
+    }
+
+    @Override
+    public int n0(int i, yj2 yj2Var, ch9 ch9Var) {
+        if (!this.o) {
+            return 0;
+        }
+        return f1(i, yj2Var, ch9Var);
+    }
+
+    public final void n1(int i, int i2) {
+        int i3;
+        this.p.c = i2 - this.q.j();
+        mb6 mb6Var = this.p;
+        mb6Var.d = i;
+        if (this.v) {
+            i3 = 1;
+        } else {
+            i3 = -1;
+        }
+        mb6Var.e = i3;
+        mb6Var.f = -1;
+        mb6Var.b = i2;
+        mb6Var.g = Integer.MIN_VALUE;
+    }
+
+    @Override
+    public boolean x0() {
+        if (this.B == null && this.s == this.w) {
+            return true;
+        }
+        return false;
+    }
+
+    public void y0(ch9 ch9Var, int[] iArr) {
+        int i;
+        int V0 = V0(ch9Var);
+        if (this.p.f == -1) {
+            i = 0;
+        } else {
+            i = V0;
+            V0 = 0;
+        }
+        iArr[0] = V0;
+        iArr[1] = i;
+    }
+
+    public void z0(ch9 ch9Var, mb6 mb6Var, qo qoVar) {
+        int i = mb6Var.d;
+        if (i >= 0 && i < ch9Var.b()) {
+            qoVar.b(i, Math.max(0, mb6Var.g));
+        }
+    }
+
+    public ob6() {
+        this(1, false);
+    }
+
+    public void Z0(yj2 yj2Var, ch9 ch9Var, kb6 kb6Var, int i) {
     }
 }

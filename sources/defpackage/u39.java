@@ -1,3 +1,9 @@
 package defpackage;
-public abstract class u39 extends bh0 {
+
+import android.os.Handler;
+import android.os.Looper;
+public abstract class u39 {
+    public static Handler a(Looper looper) {
+        return Handler.createAsync(looper);
+    }
 }

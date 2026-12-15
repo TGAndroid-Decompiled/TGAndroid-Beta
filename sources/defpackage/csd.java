@@ -1,23 +1,51 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-public abstract class csd {
-    public static final suf a = new suf((byte) 23);
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+public final class csd implements lsd, ruf, si9 {
+    public static final jne a(Object obj, Object obj2) {
+        jne jneVar = (jne) obj;
+        jne jneVar2 = (jne) obj2;
+        if (!jneVar2.isEmpty()) {
+            if (!jneVar.a) {
+                if (jneVar.isEmpty()) {
+                    jneVar = new jne();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(jneVar);
+                    linkedHashMap.a = true;
+                    jneVar = linkedHashMap;
+                }
+            }
+            jneVar.c();
+            if (!jneVar2.isEmpty()) {
+                jneVar.putAll(jneVar2);
+            }
+        }
+        return jneVar;
+    }
 
-    public static void a(PackageInfo packageInfo, File file) {
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        ese eseVar = (ese) ((swf) obj).k();
+        oee oeeVar = new oee((TaskCompletionSource) obj2, (byte) 2);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        int i = cxd.a;
+        obtain.writeStrongBinder(oeeVar);
+        Parcel obtain2 = Parcel.obtain();
         try {
-            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
-            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
-            dataOutputStream.close();
-        } catch (IOException unused) {
+            eseVar.a.transact(1, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
     }
 
-    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.r39 r20, boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.csd.b(android.content.Context, java.util.concurrent.Executor, r39, boolean):void");
+    @Override
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 }

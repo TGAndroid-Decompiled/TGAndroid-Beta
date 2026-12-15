@@ -1,32 +1,36 @@
 package defpackage;
-public final class wsb {
-    public final int a;
-    public final int b;
+public class wsb {
+    public int a;
+    public int b;
+    public int c;
 
-    public wsb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public wsb() {
+        c();
     }
 
-    public final int a() {
-        return this.b - this.a;
+    public int a(ftb ftbVar, ysb ysbVar, rsb rsbVar, int i, boolean z) {
+        return this.a - rsbVar.a(ysbVar, i);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || wsb.class != obj.getClass()) {
-            return false;
-        }
-        wsb wsbVar = (wsb) obj;
-        if (this.b == wsbVar.b && this.a == wsbVar.a) {
-            return true;
-        }
-        return false;
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    public void c() {
+        this.a = Integer.MIN_VALUE;
+        this.b = Integer.MIN_VALUE;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            rsb rsbVar = ftb.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
+        }
+        return this.a + this.b;
     }
 }

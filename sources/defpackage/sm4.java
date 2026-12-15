@@ -1,3 +1,3 @@
 package defpackage;
-public final class sm4 extends e50 {
+public interface sm4 {
 }

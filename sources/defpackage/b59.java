@@ -1,32 +1,20 @@
 package defpackage;
-public final class b59 implements Runnable {
-    public final byte a;
-    public final h59 b;
 
-    public b59(h59 h59Var, byte b) {
-        this.a = b;
-        this.b = h59Var;
-    }
+import android.graphics.Paint;
+public final class b59 {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        h59 h59Var = this.b;
-        switch (b) {
-            case 0:
-                h59Var.e0 = true;
-                return;
-            case 1:
-                h59Var.x();
-                return;
-            default:
-                if (!h59Var.k0) {
-                    b07 b07Var = h59Var.J;
-                    b07Var.getClass();
-                    b07Var.c(h59Var);
-                    return;
-                }
-                return;
+    public final void a(float f) {
+        this.c = f;
+        if (f < 0.0f) {
+            this.c = 0.0f;
+        } else if (f > 1.0f) {
+            this.c = 1.0f;
         }
     }
 }

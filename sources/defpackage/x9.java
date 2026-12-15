@@ -2,7 +2,7 @@ package defpackage;
 
 import android.os.Bundle;
 import java.util.HashMap;
-public final class x9 implements u96 {
+public final class x9 implements v96 {
     public final String a;
     public final u9 b;
     public final w9 c;
@@ -16,8 +16,8 @@ public final class x9 implements u96 {
     }
 
     @Override
-    public final void b(x96 x96Var, n96 n96Var) {
-        boolean equals = n96.ON_START.equals(n96Var);
+    public final void b(y96 y96Var, o96 o96Var) {
+        boolean equals = o96.ON_START.equals(o96Var);
         String str = this.a;
         us2 us2Var = this.d;
         if (equals) {
@@ -37,9 +37,9 @@ public final class x9 implements u96 {
                 bundle.remove(str);
                 u9Var.g(w9Var.a(t9Var.b, t9Var.a));
             }
-        } else if (n96.ON_STOP.equals(n96Var)) {
+        } else if (o96.ON_STOP.equals(o96Var)) {
             us2Var.e.remove(str);
-        } else if (n96.ON_DESTROY.equals(n96Var)) {
+        } else if (o96.ON_DESTROY.equals(o96Var)) {
             us2Var.e(str);
         }
     }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class q1a extends x43 {
+public abstract class q1a {
+    public static final ap a = new ap("SafetyNet.API", new by5((byte) 21), new Object());
 }

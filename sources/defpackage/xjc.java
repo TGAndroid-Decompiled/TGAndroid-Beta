@@ -1,20 +1,42 @@
 package defpackage;
+public final class xjc extends ve3 {
+    public final yjc F;
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-public final class xjc extends bh0 {
-    public ByteBuffer d;
-
-    static {
-        Logger.getLogger(xjc.class.getName());
+    public xjc(yjc yjcVar) {
+        this.F = yjcVar;
     }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    public final void M() {
+        yjc yjcVar = this.F;
+        if (yjcVar.g1()) {
+            yjcVar.invalidate();
+        }
+        yjcVar.M1();
     }
 
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    @Override
+    public final void O() {
+        yjc yjcVar = this.F;
+        if (yjcVar.g1()) {
+            yjcVar.invalidate();
+        }
+        yjcVar.M1();
+    }
+
+    @Override
+    public final void P(fh9 fh9Var) {
+        yjc yjcVar = this.F;
+        yjcVar.invalidate();
+        yjcVar.M1();
+    }
+
+    @Override
+    public final void Q() {
+        yjc yjcVar = this.F;
+        if (yjcVar.g1()) {
+            yjcVar.invalidate();
+        }
+        yjcVar.M1();
     }
 }

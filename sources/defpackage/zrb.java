@@ -1,3 +1,3 @@
 package defpackage;
-public interface zrb {
+public abstract class zrb {
 }

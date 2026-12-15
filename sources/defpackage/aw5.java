@@ -1,51 +1,23 @@
 package defpackage;
-public final class aw5 extends bk2 {
-    public final x41 s;
-    public vj2 w;
-    public long x;
-    public volatile boolean y;
 
-    public aw5(ca3 ca3Var, ia3 ia3Var, hs4 hs4Var, int i, Object obj, x41 x41Var) {
-        super(ca3Var, ia3Var, 2, hs4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
-        this.s = x41Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class aw5 extends c4 {
+    public static final Parcelable.Creator<aw5> CREATOR = new jee((byte) 7);
+
+    public final boolean equals(Object obj) {
+        if (this == obj || (obj instanceof aw5)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 0;
     }
 
     @Override
-    public final void a() {
-        boolean z;
-        if (this.x == 0) {
-            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
-        }
-        try {
-            ia3 b = this.b.b(this.x);
-            xbb xbbVar = this.r;
-            yd3 yd3Var = new yd3(xbbVar, b.e, xbbVar.open(b));
-            while (!this.y) {
-                int b2 = this.s.a.b(yd3Var, x41.s);
-                boolean z2 = false;
-                if (b2 != 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                k7f.p(z);
-                if (b2 == 0) {
-                    z2 = true;
-                    continue;
-                }
-                if (!z2) {
-                    break;
-                }
-            }
-            this.x = yd3Var.d - this.b.e;
-            this.s.a();
-        } finally {
-            qse.a(this.r);
-        }
-    }
-
-    @Override
-    public final void c() {
-        this.y = true;
+    public final void writeToParcel(Parcel parcel, int i) {
+        o9f.s(parcel, o9f.r(parcel, 20293));
     }
 }

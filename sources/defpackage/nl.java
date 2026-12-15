@@ -2,11 +2,11 @@ package defpackage;
 
 import android.view.View;
 public final class nl implements View.OnLayoutChangeListener {
-    public final dg9 a;
+    public final eg9 a;
     public final Runnable b;
 
-    public nl(dg9 dg9Var, Runnable runnable) {
-        this.a = dg9Var;
+    public nl(eg9 eg9Var, Runnable runnable) {
+        this.a = eg9Var;
         this.b = runnable;
     }
 

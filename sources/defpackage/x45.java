@@ -1,16 +1,16 @@
 package defpackage;
 public final class x45 {
-    public final w45 a;
-    public final w45 b;
-    public float c;
-    public float d;
+    public static final x45 c = new x45(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
 
-    static {
-        w45 w45Var = w45.c;
-    }
-
-    public x45(w45 w45Var, w45 w45Var2) {
-        this.a = w45Var;
-        this.b = w45Var2;
+    public x45(boolean z, float f) {
+        if (!Float.isNaN(f) && f >= 0.0f) {
+            this.a = f;
+            this.b = z;
+            return;
+        }
+        hi6.j("distance must be >= 0");
+        throw null;
     }
 }

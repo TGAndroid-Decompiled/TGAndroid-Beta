@@ -1,12 +1,17 @@
 package defpackage;
+public final class j2e implements gz7 {
+    public static final j2e a = new Object();
 
-import java.io.IOException;
-public abstract class j2e {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            prb.c(e);
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -24,20 +24,20 @@ public final class i10 implements AudioManager.OnAudioFocusChangeListener {
                 if (i != -3 && i != -2) {
                     if (i != -1) {
                         if (i != 1) {
-                            ct8.q(i, "Unknown focus change type: ", "AudioFocusManager");
+                            dt8.q(i, "Unknown focus change type: ", "AudioFocusManager");
                             return;
                         }
                         k10Var.b(2);
-                        aa4 aa4Var = k10Var.c;
-                        if (aa4Var != null) {
-                            aa4Var.h.b(33, 1, 0).b();
+                        ba4 ba4Var = k10Var.c;
+                        if (ba4Var != null) {
+                            ba4Var.h.b(33, 1, 0).b();
                             return;
                         }
                         return;
                     }
-                    aa4 aa4Var2 = k10Var.c;
-                    if (aa4Var2 != null) {
-                        aa4Var2.h.b(33, -1, 0).b();
+                    ba4 ba4Var2 = k10Var.c;
+                    if (ba4Var2 != null) {
+                        ba4Var2.h.b(33, -1, 0).b();
                     }
                     k10Var.a();
                     k10Var.b(1);
@@ -46,9 +46,9 @@ public final class i10 implements AudioManager.OnAudioFocusChangeListener {
                     k10Var.b(4);
                     return;
                 } else {
-                    aa4 aa4Var3 = k10Var.c;
-                    if (aa4Var3 != null) {
-                        aa4Var3.h.b(33, 0, 0).b();
+                    ba4 ba4Var3 = k10Var.c;
+                    if (ba4Var3 != null) {
+                        ba4Var3.h.b(33, 0, 0).b();
                     }
                     k10Var.b(3);
                     return;

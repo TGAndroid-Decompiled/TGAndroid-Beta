@@ -1,18 +1,15 @@
 package defpackage;
+public final class ls9 implements Runnable {
+    public final byte a;
+    public final ns9 b;
 
-import org.telegram.tgnet.TLRPC;
-public interface ls9 {
-    void a();
+    public ls9(ns9 ns9Var, byte b) {
+        this.a = b;
+        this.b = ns9Var;
+    }
 
-    void b(int i, int i2);
-
-    void c(TLRPC.Photo photo);
-
-    void d(TLRPC.Document document);
-
-    void e(TLRPC.Document document);
-
-    void f(TLRPC.Document document);
-
-    void g(float f);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ls9.run():void");
+    }
 }

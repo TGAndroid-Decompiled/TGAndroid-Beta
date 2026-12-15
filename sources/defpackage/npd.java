@@ -1,3 +1,4 @@
 package defpackage;
-public final class npd extends ued implements aqd {
+public abstract class npd {
+    public static final bm2 a = new bm2((byte) 20);
 }

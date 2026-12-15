@@ -1,164 +1,152 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tu4 implements Parcelable {
-    public static final Parcelable.Creator<tu4> CREATOR = new p41((byte) 20);
-    public final int E;
-    public final boolean F;
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final int e;
-    public final int f;
-    public final String h;
-    public final boolean n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
-    public final int x;
-    public final String y;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
+import java.util.ArrayList;
+public class tu4 extends ScrollView {
+    public final int a;
+    public final uo6 b;
+    public final ArrayList c;
+    public final su4 d;
+    public int e;
+    public qu4 f;
+    public boolean h;
+    public int n;
 
-    public tu4(Parcel parcel) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        this.a = parcel.readString();
-        this.b = parcel.readString();
-        if (parcel.readInt() != 0) {
-            z = true;
-        } else {
-            z = false;
+    public tu4(Context context, int i) {
+        super(context);
+        this.b = new uo6();
+        this.c = new ArrayList();
+        this.a = i;
+        su4 su4Var = new su4(this, context);
+        this.d = su4Var;
+        setVerticalScrollBarEnabled(false);
+        addView(su4Var, j3f.c(-2.0f, -1));
+    }
+
+    public void a(jj5 jj5Var) {
+        su4 su4Var = this.d;
+        ArrayList arrayList = su4Var.c;
+        tu4 tu4Var = su4Var.r;
+        tu4Var.c.add(jj5Var);
+        if (!jj5Var.d) {
+            tu4Var.b.k(jj5Var.getUid(), jj5Var);
         }
-        this.c = z;
-        if (parcel.readInt() != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+        AnimatorSet animatorSet = su4Var.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            su4Var.a.setupEndValues();
+            su4Var.a.cancel();
         }
-        this.d = z2;
-        this.e = parcel.readInt();
-        this.f = parcel.readInt();
-        this.h = parcel.readString();
-        if (parcel.readInt() != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
+        su4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        su4Var.a = animatorSet2;
+        animatorSet2.addListener(new ru4(su4Var, (byte) 1));
+        su4Var.a.setDuration(150L);
+        su4Var.d = jj5Var;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(su4Var.d, View.SCALE_X, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(su4Var.d, View.SCALE_Y, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(su4Var.d, View.ALPHA, 0.0f, 1.0f));
+        su4Var.addView(jj5Var);
+    }
+
+    public void b() {
+        su4 su4Var = this.d;
+        ArrayList arrayList = su4Var.c;
+        tu4 tu4Var = su4Var.r;
+        tu4Var.h = true;
+        ArrayList arrayList2 = tu4Var.c;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        arrayList2.clear();
+        ArrayList arrayList4 = su4Var.e;
+        arrayList4.clear();
+        arrayList4.addAll(arrayList3);
+        for (int i = 0; i < arrayList3.size(); i++) {
+            ((jj5) arrayList3.get(i)).setOnClickListener(null);
         }
-        this.n = z3;
-        if (parcel.readInt() != 0) {
-            z4 = true;
-        } else {
-            z4 = false;
+        AnimatorSet animatorSet = su4Var.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            su4Var.a.setupEndValues();
+            su4Var.a.cancel();
         }
-        this.r = z4;
-        if (parcel.readInt() != 0) {
-            z5 = true;
-        } else {
-            z5 = false;
+        su4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        su4Var.a = animatorSet2;
+        animatorSet2.addListener(new v5(su4Var, arrayList3, (byte) 25));
+        arrayList.clear();
+        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+            jj5 jj5Var = (jj5) arrayList3.get(i2);
+            arrayList.add(ObjectAnimator.ofFloat(jj5Var, View.SCALE_X, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(jj5Var, View.SCALE_Y, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(jj5Var, View.ALPHA, 1.0f, 0.0f));
         }
-        this.s = z5;
-        if (parcel.readInt() != 0) {
-            z6 = true;
-        } else {
-            z6 = false;
+        su4Var.requestLayout();
+    }
+
+    public void c(jj5 jj5Var) {
+        su4 su4Var = this.d;
+        ArrayList arrayList = su4Var.e;
+        ArrayList arrayList2 = su4Var.c;
+        tu4 tu4Var = su4Var.r;
+        tu4Var.h = true;
+        if (!jj5Var.d) {
+            tu4Var.b.l(jj5Var.getUid());
         }
-        this.w = z6;
-        this.x = parcel.readInt();
-        this.y = parcel.readString();
-        this.E = parcel.readInt();
-        this.F = parcel.readInt() != 0;
+        tu4Var.c.remove(jj5Var);
+        jj5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = su4Var.a;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            su4Var.a.cancel();
+        }
+        su4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        su4Var.a = animatorSet2;
+        animatorSet2.addListener(new v5(su4Var, jj5Var, (byte) 24));
+        su4Var.a.setDuration(150L);
+        arrayList.clear();
+        arrayList.add(jj5Var);
+        arrayList2.clear();
+        arrayList2.add(ObjectAnimator.ofFloat(jj5Var, View.SCALE_X, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(jj5Var, View.SCALE_Y, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(jj5Var, View.ALPHA, 1.0f, 0.0f));
+        su4Var.requestLayout();
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        float f = this.e;
+        float y = motionEvent.getY();
+        if (action == 0 && y > f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(128);
-        sb.append("FragmentState{");
-        sb.append(this.a);
-        sb.append(" (");
-        sb.append(this.b);
-        sb.append(")}:");
-        if (this.c) {
-            sb.append(" fromLayout");
-        }
-        if (this.d) {
-            sb.append(" dynamicContainer");
-        }
-        int i = this.f;
-        if (i != 0) {
-            sb.append(" id=0x");
-            sb.append(Integer.toHexString(i));
-        }
-        String str = this.h;
-        if (str != null && !str.isEmpty()) {
-            sb.append(" tag=");
-            sb.append(str);
-        }
-        if (this.n) {
-            sb.append(" retainInstance");
-        }
-        if (this.r) {
-            sb.append(" removing");
-        }
-        if (this.s) {
-            sb.append(" detached");
-        }
-        if (this.w) {
-            sb.append(" hidden");
-        }
-        String str2 = this.y;
-        if (str2 != null) {
-            ct8.A(" targetWho=", str2, " targetRequestCode=", sb);
-            sb.append(this.E);
-        }
-        if (this.F) {
-            sb.append(" userVisibleHint");
-        }
-        return sb.toString();
+    public ViewGroup getSpansContainer() {
+        return this.d;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeString(this.b);
-        parcel.writeInt(this.c ? 1 : 0);
-        parcel.writeInt(this.d ? 1 : 0);
-        parcel.writeInt(this.e);
-        parcel.writeInt(this.f);
-        parcel.writeString(this.h);
-        parcel.writeInt(this.n ? 1 : 0);
-        parcel.writeInt(this.r ? 1 : 0);
-        parcel.writeInt(this.s ? 1 : 0);
-        parcel.writeInt(this.w ? 1 : 0);
-        parcel.writeInt(this.x);
-        parcel.writeString(this.y);
-        parcel.writeInt(this.E);
-        parcel.writeInt(this.F ? 1 : 0);
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        if (this.h) {
+            this.h = false;
+            return false;
+        }
+        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+        rect.top = qs9.v(20.0f, this.n, rect.top);
+        rect.bottom = qs9.v(50.0f, this.n, rect.bottom);
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 
-    public tu4(dt4 dt4Var) {
-        this.a = dt4Var.getClass().getName();
-        this.b = dt4Var.e;
-        this.c = dt4Var.E;
-        this.d = dt4Var.G;
-        this.e = dt4Var.O;
-        this.f = dt4Var.P;
-        this.h = dt4Var.Q;
-        this.n = dt4Var.T;
-        this.r = dt4Var.x;
-        this.s = dt4Var.S;
-        this.w = dt4Var.R;
-        this.x = dt4Var.d0.ordinal();
-        this.y = dt4Var.n;
-        this.E = dt4Var.r;
-        this.F = dt4Var.Y;
+    public void setDelegate(qu4 qu4Var) {
+        this.f = qu4Var;
     }
 }

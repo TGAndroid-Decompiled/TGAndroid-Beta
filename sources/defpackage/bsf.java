@@ -1,14 +1,18 @@
 package defpackage;
-public final class bsf {
-    public final Integer a;
-    public final Integer b;
-    public final Integer c;
-    public final Integer d;
 
-    public bsf(zha zhaVar) {
-        this.a = (Integer) zhaVar.b;
-        this.b = (Integer) zhaVar.c;
-        this.c = (Integer) zhaVar.d;
-        this.d = (Integer) zhaVar.e;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+public final class bsf extends AbstractOwnableSynchronizer implements Runnable {
+    public final qgc a;
+
+    public bsf(qgc qgcVar) {
+        this.a = qgcVar;
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override
+    public final void run() {
     }
 }

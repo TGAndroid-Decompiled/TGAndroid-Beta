@@ -1,20 +1,20 @@
 package defpackage;
-public final class emf extends luf {
+public final class emf extends nuf {
     private static final emf zzb;
     private int zzd;
     private int zze;
     private int zzf;
     private int zzg;
-    private tuf zzh = hwf.d;
+    private int zzh;
 
     static {
-        emf emfVar = new emf();
-        zzb = emfVar;
-        luf.e(emf.class, emfVar);
+        ?? nufVar = new nuf();
+        zzb = nufVar;
+        nuf.e(emf.class, nufVar);
     }
 
     @Override
-    public final Object h(int i, luf lufVar) {
+    public final Object h(int i, nuf nufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -25,11 +25,11 @@ public final class emf extends luf {
                         }
                         return zzb;
                     }
-                    return new kuf(zzb);
+                    return new muf(zzb);
                 }
-                return new emf();
+                return new nuf();
             }
-            return new iwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", cmf.class});
+            return new kwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
         }
         return (byte) 1;
     }

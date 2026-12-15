@@ -1,80 +1,51 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
-import java.io.IOException;
-public final class xad implements Continuation {
-    public static void b() {
-        throw new UnsupportedOperationException();
-    }
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
+public abstract class xad {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    public static void c(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static void d(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static void e(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void f(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static void g(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    public static void h() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    public static void i(String str) {
-        throw new IOException(str);
-    }
-
-    public static void j(String str) {
-        throw new zzsx(str);
-    }
-
-    @Override
-    public final Object then(Task task) {
-        int i;
-        Task forException;
-        String message;
-        task.getClass();
-        zg4 zg4Var = zg4.e;
-        boolean isSuccessful = task.isSuccessful();
-        vi0 vi0Var = xfd.b;
-        if (isSuccessful) {
-            vi0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(zg4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
+    public static boolean a(t68 t68Var) {
+        String n = t68Var.n(StandardCharsets.UTF_8);
+        if (n != null && n.startsWith("WEBVTT")) {
+            return true;
         }
-        Log.e(vi0Var.b, vi0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception != null && (message = exception.getMessage()) != null && fnb.f(0, 2, message, "test_number_token is invalid") >= 0) {
-            vi0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new em4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
-        } else {
-            if (exception instanceof bp) {
-                i = ((bp) exception).getStatus().a;
+        return false;
+    }
+
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+        }
+        throw new NumberFormatException("Percentages must end with %");
+    }
+
+    public static long c(String str) {
+        String str2 = pmc.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() == 3) {
+                j2 += Long.parseLong(trim);
             } else {
-                i = 55501;
+                hi6.j("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
             }
-            forException = Tasks.forException(new em4(i, "Failed to fetch the Verification Support Info"));
         }
-        forException.getClass();
-        return forException;
+        return j2 * 1000;
+    }
+
+    public static void d(t68 t68Var) {
+        int i = t68Var.b;
+        if (a(t68Var)) {
+            return;
+        }
+        t68Var.N(i);
+        throw w68.a("Expected WEBVTT. Got " + t68Var.n(StandardCharsets.UTF_8), null);
     }
 }

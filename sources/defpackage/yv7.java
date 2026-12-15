@@ -1,46 +1,17 @@
 package defpackage;
 
 import android.app.Notification;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
-public final class yv7 extends nw7 {
-    public IconCompat e;
-    public IconCompat f;
-    public boolean g;
-
-    @Override
-    public final void b(z41 z41Var) {
-        Context context = (Context) z41Var.b;
-        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) z41Var.c).setBigContentTitle(this.b);
-        IconCompat iconCompat = this.e;
-        if (iconCompat != null) {
-            if (Build.VERSION.SDK_INT >= 31) {
-                xv7.a(bigContentTitle, t0f.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
-            }
-        }
-        if (this.g) {
-            IconCompat iconCompat2 = this.f;
-            if (iconCompat2 == null) {
-                bigContentTitle.bigLargeIcon((Bitmap) null);
-            } else {
-                wv7.a(bigContentTitle, t0f.a(iconCompat2, context));
-            }
-        }
-        if (this.d) {
-            bigContentTitle.setSummaryText(this.c);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            xv7.c(bigContentTitle, false);
-            xv7.b(bigContentTitle, null);
-        }
+import android.graphics.drawable.Icon;
+public abstract class yv7 {
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigPicture(icon);
     }
 
-    @Override
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$BigPictureStyle";
+    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
+        bigPictureStyle.setContentDescription(charSequence);
+    }
+
+    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
+        bigPictureStyle.showBigPictureWhenCollapsed(z);
     }
 }

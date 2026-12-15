@@ -8,7 +8,7 @@ import org.telegram.ui.Components.p;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ThemeActivity;
-public final class b20 implements fzb {
+public final class b20 implements hzb {
     public final byte a;
     public final Object b;
 
@@ -33,7 +33,7 @@ public final class b20 implements fzb {
             case 1:
                 yh3 yh3Var = ((l81) obj).a0;
                 if (yh3Var != null) {
-                    yh3Var.o0(cyb.v0(null, cyb.b5, false));
+                    yh3Var.o0(eyb.v0(null, eyb.b5, false));
                     return;
                 }
                 return;
@@ -49,11 +49,11 @@ public final class b20 implements fzb {
             case 5:
                 p pVar = (p) obj;
                 t7 t7Var = pVar.J;
-                t7Var.setIconColor(cyb.u0(cyb.A6, pVar.e0));
-                cyb.A1(cyb.u0(cyb.C5, pVar.e0), t7Var.getBackground());
-                t7Var.O(cyb.u0(cyb.y8, pVar.e0), false);
-                t7Var.O(cyb.u0(cyb.z8, pVar.e0), true);
-                t7Var.I(cyb.u0(cyb.A8, pVar.e0));
+                t7Var.setIconColor(eyb.u0(eyb.A6, pVar.e0));
+                eyb.A1(eyb.u0(eyb.C5, pVar.e0), t7Var.getBackground());
+                t7Var.O(eyb.u0(eyb.y8, pVar.e0), false);
+                t7Var.O(eyb.u0(eyb.z8, pVar.e0), true);
+                t7Var.I(eyb.u0(eyb.A8, pVar.e0));
                 return;
             case 6:
                 om3 om3Var = (om3) obj;
@@ -61,36 +61,36 @@ public final class b20 implements fzb {
                 if (vl3Var != null) {
                     s6 actionMode = vl3Var.getActionMode();
                     if (actionMode != null) {
-                        ezb.h(cyb.q8, om3Var.getResourceProvider(), actionMode);
+                        gzb.h(eyb.q8, om3Var.getResourceProvider(), actionMode);
                     }
                     t7 speedItem = om3Var.D0.getSpeedItem();
                     if (speedItem != null) {
-                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(om3Var.getThemedColor(cyb.s8), PorterDuff.Mode.SRC_IN));
+                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(om3Var.getThemedColor(eyb.s8), PorterDuff.Mode.SRC_IN));
                         return;
                     }
                     return;
                 }
                 return;
             case 7:
-                ((h75) obj).y0();
+                ((i75) obj).y0();
                 return;
             case 8:
-                ((iy5) obj).b0(true);
+                ((jy5) obj).b0(true);
                 return;
             case 9:
-                ((ko6) obj).R1();
+                ((lo6) obj).R1();
                 return;
             case 10:
-                ((vq6) obj).e0();
+                ((wq6) obj).e0();
                 return;
             case 11:
-                ((ld7) obj).d0();
+                ((md7) obj).d0();
                 return;
             case 12:
-                ((xc8) obj).K0();
+                ((yc8) obj).K0();
                 return;
             case 13:
-                ((pr8) obj).C0();
+                ((qr8) obj).C0();
                 return;
             case 14:
                 ((PremiumPreviewFragment) obj).A0();
@@ -100,12 +100,12 @@ public final class b20 implements fzb {
                 ((ProfileActivity) obj).R3();
                 return;
             case 16:
-                ((od9) obj).b.f();
+                ((pd9) obj).b.f();
                 return;
             case 17:
-                g6a g6aVar = ((vl3) obj).A0;
-                if (g6aVar != null) {
-                    g6aVar.setTextColor(cyb.v0(null, cyb.s8, false));
+                h6a h6aVar = ((vl3) obj).A0;
+                if (h6aVar != null) {
+                    h6aVar.setTextColor(eyb.v0(null, eyb.s8, false));
                     return;
                 }
                 return;
@@ -113,10 +113,10 @@ public final class b20 implements fzb {
                 ((Runnable) obj).run();
                 return;
             case 19:
-                ((sbb) obj).t0();
+                ((tbb) obj).t0();
                 return;
             case 20:
-                ((peb) obj).M0(false);
+                ((qeb) obj).M0(false);
                 return;
             case 21:
                 ThemeActivity themeActivity = (ThemeActivity) obj;
@@ -124,43 +124,43 @@ public final class b20 implements fzb {
                     View childAt = themeActivity.b.getChildAt(i);
                     if (childAt instanceof os) {
                         ((os) childAt).getAdapter().f();
-                    } else if (childAt instanceof ac8) {
-                        ((ac8) childAt).updateColors();
+                    } else if (childAt instanceof bc8) {
+                        ((bc8) childAt).updateColors();
                     }
                 }
                 for (int i2 = 0; i2 < themeActivity.b.getCachedChildCount(); i2++) {
                     View R = themeActivity.b.R(i2);
                     if (R instanceof os) {
                         ((os) R).getAdapter().f();
-                    } else if (R instanceof ac8) {
-                        ((ac8) R).updateColors();
+                    } else if (R instanceof bc8) {
+                        ((bc8) R).updateColors();
                     }
                 }
                 for (int i3 = 0; i3 < themeActivity.b.getHiddenChildCount(); i3++) {
                     View Y = themeActivity.b.Y(i3);
                     if (Y instanceof os) {
                         ((os) Y).getAdapter().f();
-                    } else if (Y instanceof ac8) {
-                        ((ac8) Y).updateColors();
+                    } else if (Y instanceof bc8) {
+                        ((bc8) Y).updateColors();
                     }
                 }
                 for (int i4 = 0; i4 < themeActivity.b.getAttachedScrapChildCount(); i4++) {
                     View Q = themeActivity.b.Q(i4);
                     if (Q instanceof os) {
                         ((os) Q).getAdapter().f();
-                    } else if (Q instanceof ac8) {
-                        ((ac8) Q).updateColors();
+                    } else if (Q instanceof bc8) {
+                        ((bc8) Q).updateColors();
                     }
                 }
                 return;
             case 22:
-                ((w0c) obj).T0();
+                ((y0c) obj).T0();
                 return;
             case 23:
-                ((j7c) obj).a0();
+                ((l7c) obj).a0();
                 return;
             default:
-                ((kgc) obj).d();
+                ((mgc) obj).d();
                 return;
         }
     }

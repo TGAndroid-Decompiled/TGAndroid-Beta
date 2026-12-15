@@ -1,17 +1,11 @@
 package defpackage;
-public final class uje implements fz7 {
-    public static final uje a = new Object();
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
-    }
+import java.io.Serializable;
+public final class uje extends zje implements Serializable {
+    public final byte[] b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public uje(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

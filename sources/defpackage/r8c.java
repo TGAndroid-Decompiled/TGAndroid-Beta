@@ -1,0 +1,25 @@
+package defpackage;
+
+import java.util.ArrayList;
+public final class r8c implements Runnable {
+    public final byte a;
+    public final b9c b;
+    public final long c;
+    public final ArrayList d;
+    public final boolean e;
+    public final long f;
+
+    public r8c(b9c b9cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
+        this.a = b;
+        this.b = b9cVar;
+        this.c = j;
+        this.d = arrayList;
+        this.e = z;
+        this.f = j2;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r8c.run():void");
+    }
+}

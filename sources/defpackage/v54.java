@@ -1,16 +1,37 @@
 package defpackage;
 
-import java.util.Map;
-public final class v54 extends zu5 {
-    public static final v54 h = new zu5(ni9.h, 0);
+import java.io.Serializable;
+public final class v54 implements d03, Serializable {
+    public static final v54 a = new Object();
 
     @Override
-    public final Map a() {
-        return this.e;
+    public final b03 get(c03 c03Var) {
+        c03Var.getClass();
+        return null;
+    }
+
+    public final int hashCode() {
+        return 0;
     }
 
     @Override
-    public final cv5 m() {
-        return this.e;
+    public final d03 minusKey(c03 c03Var) {
+        c03Var.getClass();
+        return this;
+    }
+
+    @Override
+    public final d03 plus(d03 d03Var) {
+        d03Var.getClass();
+        return d03Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override
+    public final Object fold(Object obj, hw4 hw4Var) {
+        return obj;
     }
 }

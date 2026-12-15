@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
-public final class fg2 implements xmc {
+public final class fg2 implements zmc {
     public final byte a;
     public final vg2 b;
 
@@ -25,12 +25,12 @@ public final class fg2 implements xmc {
                 ii1 ii1Var = (ii1) obj;
                 if (vg2Var.getContext() != null) {
                     gw1 gw1Var = vg2Var.q1;
-                    bb6 bb6Var = new bb6(22, vg2Var.a, vg2Var.H0, vg2Var.getContext(), gw1Var);
-                    bb6Var.m1(ii1Var);
-                    bb6Var.l1(vg2Var.U1, true);
-                    bb6Var.n1(vg2Var.q1.a());
-                    bb6Var.H2 = new eg2(vg2Var, (byte) 2);
-                    bb6Var.show();
+                    cb6 cb6Var = new cb6(22, vg2Var.a, vg2Var.H0, vg2Var.getContext(), gw1Var);
+                    cb6Var.m1(ii1Var);
+                    cb6Var.l1(vg2Var.U1, true);
+                    cb6Var.n1(vg2Var.q1.a());
+                    cb6Var.H2 = new eg2(vg2Var, (byte) 2);
+                    cb6Var.show();
                     return;
                 }
                 return;

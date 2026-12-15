@@ -13,13 +13,13 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
-public class Switch extends View implements vxb {
+public class Switch extends View implements xxb {
     public int E;
     public int F;
     public Drawable G;
     public int H;
     public boolean I;
-    public wv9 J;
+    public xv9 J;
     public final int[] K;
     public byte L;
     public boolean M;
@@ -32,7 +32,7 @@ public class Switch extends View implements vxb {
     public float T;
     public Paint U;
     public Paint V;
-    public final yxb W;
+    public final ayb W;
     public final on0 a;
     public int a0;
     public final RectF b;
@@ -48,17 +48,17 @@ public class Switch extends View implements vxb {
     public int x;
     public int y;
 
-    public Switch(Context context, yxb yxbVar) {
+    public Switch(Context context, ayb aybVar) {
         super(context);
         this.a = new on0(0, new mh0(this, (byte) 3), f73.h, 380L, true);
         this.w = 1.0f;
-        this.x = cyb.l7;
-        this.y = cyb.P6;
-        int i = cyb.X5;
+        this.x = eyb.l7;
+        this.y = eyb.P6;
+        int i = eyb.X5;
         this.E = i;
         this.F = i;
         this.K = new int[]{16842910, 16842919};
-        this.W = yxbVar;
+        this.W = aybVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
@@ -85,7 +85,7 @@ public class Switch extends View implements vxb {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f2);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new nqb(this, (byte) 0));
+                this.d.addListener(new rqb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -115,7 +115,7 @@ public class Switch extends View implements vxb {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", f3);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new nqb(this, (byte) 1));
+                this.e.addListener(new rqb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -194,7 +194,7 @@ public class Switch extends View implements vxb {
                 } else {
                     i2 = this.x;
                 }
-                int u0 = cyb.u0(i2, this.W);
+                int u0 = eyb.u0(i2, this.W);
                 this.H = u0;
                 mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
             }
@@ -262,8 +262,8 @@ public class Switch extends View implements vxb {
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
         if (!super.verifyDrawable(drawable)) {
-            wv9 wv9Var = this.J;
-            if (wv9Var == null || drawable != wv9Var) {
+            xv9 xv9Var = this.J;
+            if (xv9Var == null || drawable != xv9Var) {
                 return false;
             }
             return true;
@@ -279,6 +279,6 @@ public class Switch extends View implements vxb {
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(oqb oqbVar) {
+    public void setOnCheckedChangeListener(sqb sqbVar) {
     }
 }

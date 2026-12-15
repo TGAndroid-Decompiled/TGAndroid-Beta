@@ -1,73 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class whb extends TLObject {
-    public final TL_stories.StoryItem a;
-    public int b;
+import android.content.Context;
+import android.view.View;
+public final class whb extends hic {
+    public static final int c = 0;
+    public it2 b;
 
-    public whb(TL_stories.StoryItem storyItem) {
-        int i;
-        int i2;
-        this.b = 0;
-        this.a = storyItem;
-        boolean z = storyItem.translated;
-        this.b = z ? 1 : 0;
-        if (storyItem.detectedLng != null) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        int i3 = (z ? 1 : 0) + i;
-        this.b = i3;
-        if (storyItem.translatedText != null) {
-            i2 = 4;
-        } else {
-            i2 = 0;
-        }
-        int i4 = i3 + i2;
-        this.b = i4;
-        this.b = i4 + (storyItem.translatedLng != null ? 8 : 0);
+    static {
+        hic.h(new hic());
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2 = true;
-        int readInt32 = inputSerializedData.readInt32(true);
-        this.b = readInt32;
-        if ((readInt32 & 1) == 0) {
-            z2 = false;
+    public final void a(eg9 eg9Var, View view, iic iicVar) {
+        boolean z;
+        usa usaVar = (usa) view;
+        if (iicVar != null && iicVar.h) {
+            z = true;
+        } else {
+            z = false;
         }
-        TL_stories.StoryItem storyItem = this.a;
-        storyItem.translated = z2;
-        if ((readInt32 & 2) != 0) {
-            storyItem.detectedLng = inputSerializedData.readString(z);
-        }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.b & 8) != 0) {
-            storyItem.translatedLng = inputSerializedData.readString(z);
-        }
+        usaVar.l(z, false);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1);
-        outputSerializedData.writeInt32(this.b);
-        int i = this.b & 2;
-        TL_stories.StoryItem storyItem = this.a;
-        if (i != 0) {
-            outputSerializedData.writeString(storyItem.detectedLng);
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        usa usaVar = (usa) view;
+        usaVar.k(iicVar.w, (bb7) iicVar.H, false);
+        usaVar.i(iicVar.e, false);
+        usaVar.l(iicVar.h, false);
+    }
+
+    @Override
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        if (this.b == null) {
+            this.b = new it2(context, aybVar);
         }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText.serializeToStream(outputSerializedData);
+        usa usaVar = new usa(context, this.b, i);
+        usaVar.x0 = true;
+        usaVar.e0 = true;
+        return usaVar;
+    }
+
+    @Override
+    public final boolean e(iic iicVar, iic iicVar2) {
+        if (iicVar.r == iicVar2.r && iicVar.e == iicVar2.e && iicVar.C == iicVar2.C) {
+            return true;
         }
-        if ((this.b & 8) != 0) {
-            outputSerializedData.writeString(storyItem.translatedLng);
-        }
+        return false;
     }
 }

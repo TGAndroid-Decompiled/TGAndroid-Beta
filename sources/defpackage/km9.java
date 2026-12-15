@@ -1,42 +1,41 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class km9 {
-    private volatile AtomicReferenceArray<Object> array;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum km9 implements Parcelable {
+    RESIDENT_KEY_DISCOURAGED("discouraged"),
+    RESIDENT_KEY_PREFERRED("preferred"),
+    RESIDENT_KEY_REQUIRED("required");
+    
+    public static final Parcelable.Creator<km9> CREATOR = new fpd((byte) 5);
+    public final String a;
 
-    public km9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+    km9(String str) {
+        this.a = str;
     }
 
-    public final int a() {
-        return this.array.length();
+    public static km9 a(String str) {
+        km9[] values;
+        for (km9 km9Var : values()) {
+            if (str.equals(km9Var.a)) {
+                return km9Var;
+            }
+        }
+        throw new Exception(jo4.x("Resident key requirement ", str, " not supported"));
     }
 
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
-        }
-        return null;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final void c(int i, i03 i03Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, i03Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, i03Var);
-        this.array = atomicReferenceArray2;
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

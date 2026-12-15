@@ -1,7 +1,9 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class ca8 {
-    public ArrayList a;
+    public float a;
     public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
 }

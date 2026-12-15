@@ -1,20 +1,8 @@
 package defpackage;
-
-import android.media.MediaRouter;
-public final class bo8 extends e27 {
-    public final MediaRouter.RouteInfo a;
-
-    public bo8(MediaRouter.RouteInfo routeInfo) {
-        this.a = routeInfo;
-    }
-
+public final class bo8 extends fo8 {
     @Override
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
-    }
-
-    @Override
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
+    public void u(do8 do8Var, i17 i17Var) {
+        super.u(do8Var, i17Var);
+        i17Var.a.putInt("deviceType", do8Var.a.getDeviceType());
     }
 }

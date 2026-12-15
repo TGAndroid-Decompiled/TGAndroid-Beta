@@ -1,17 +1,8 @@
 package defpackage;
+public final class cid {
+    public final v37 a;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class cid extends BasePendingResult {
-    public final Status o;
-
-    public cid(Status status) {
-        super(null);
-        this.o = status;
-    }
-
-    @Override
-    public final dn9 d(Status status) {
-        return this.o;
+    public cid(v37 v37Var) {
+        this.a = v37Var;
     }
 }

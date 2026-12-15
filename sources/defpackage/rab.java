@@ -1,60 +1,83 @@
 package defpackage;
 
+import android.app.Activity;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class rab extends vsc {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final FrameLayout d;
-    public final sbb e;
+public final class rab extends ftc {
+    public boolean W;
+    public final tbb a0;
 
-    public rab(sbb sbbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = sbbVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public rab(tbb tbbVar, Activity activity) {
+        super(activity, null);
+        this.a0 = tbbVar;
     }
 
     @Override
-    public final View d(int i) {
-        sbb sbbVar = this.e;
-        if (sbbVar.o0) {
-            return sbbVar.j0;
-        }
-        if (this.a) {
-            if (i != 0) {
-                i--;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            tbb tbbVar = this.a0;
+            if (tbbVar.k0 != null) {
+                View currentView = getCurrentView();
+                vk1 vk1Var = tbbVar.k0;
+                if (currentView == vk1Var) {
+                    boolean H = vk1Var.H(motionEvent.getX() - tbbVar.k0.getX(), motionEvent.getY() - tbbVar.k0.getY());
+                    vk1Var.Q0 = H;
+                    if (H && vk1Var.a1.b.canScrollHorizontally(-1)) {
+                        z = true;
+                        this.W = z;
+                    }
+                }
             }
-            return this.d;
+            z = false;
+            this.W = z;
         }
-        if (this.b) {
-            if (i == 0) {
-                return sbbVar.j0;
+        try {
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if (actionMasked != 1 && actionMasked != 3) {
+                return dispatchTouchEvent;
             }
-            i--;
+            this.W = false;
+            return dispatchTouchEvent;
+        } catch (Throwable th) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.W = false;
+            }
+            throw th;
         }
-        if (this.c && i == 0) {
-            return sbbVar.k0;
-        }
-        return this.d;
     }
 
     @Override
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!this.W && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
         }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+        return false;
     }
 
     @Override
-    public final int h(int i) {
-        return i;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.W && B(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
+    public final void t() {
+        tbb tbbVar = this.a0;
+        tbbVar.q0(tbbVar.i0.getCurrentPosition(), true);
+        tbbVar.r0(false, 0.0f);
+    }
+
+    @Override
+    public final void w(boolean z) {
+        tbb tbbVar = this.a0;
+        float positionAnimated = tbbVar.i0.getPositionAnimated();
+        tbbVar.r0(!z, positionAnimated);
+        if (!z) {
+            tbbVar.q0(Math.round(positionAnimated), true);
+        }
     }
 }

@@ -1,36 +1,33 @@
 package defpackage;
-public final class zx5 extends gs5 {
-    public final String b;
-    public final String c;
-    public final String d;
 
-    public zx5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class zx5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && zx5.class == obj.getClass()) {
-                zx5 zx5Var = (zx5) obj;
-                if (this.c.equals(zx5Var.c) && this.b.equals(zx5Var.b) && this.d.equals(zx5Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new fn2(bArr, 0, 0, false).e(0);
+        } catch (my5 e) {
+            throw new IllegalArgumentException(e);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return this.d.hashCode() + zu2.h(zu2.h(527, 31, this.b), 31, this.c);
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        zad.f(str);
     }
 
-    @Override
-    public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

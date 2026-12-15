@@ -1,22 +1,22 @@
 package defpackage;
-public final class yu7 implements ds3, hj2 {
-    public static final yu7 a = new Object();
-
+public final class yu7 extends pk6 implements rv5 {
     @Override
-    public final boolean a(Throwable th) {
+    public final boolean i() {
         return false;
     }
 
     @Override
-    public final r16 getParent() {
-        return null;
-    }
-
-    public final String toString() {
-        return "NonDisposableHandle";
+    public final boolean isActive() {
+        return true;
     }
 
     @Override
-    public final void dispose() {
+    public final String toString() {
+        return super.toString();
+    }
+
+    @Override
+    public final yu7 b() {
+        return this;
     }
 }

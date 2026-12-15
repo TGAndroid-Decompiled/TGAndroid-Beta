@@ -1,25 +1,28 @@
 package defpackage;
-public final class pv8 {
-    public final xt4 a;
-    public final long b;
+public final class pv8 implements Runnable {
+    public final byte a;
+    public final uv8 b;
 
-    public pv8(rv8 rv8Var, xt4 xt4Var) {
-        long length;
-        long j;
-        this.a = xt4Var;
-        long length2 = ((rv8Var.b.length() + rv8Var.a.length()) << 1) + 128;
-        y86 y86Var = (y86) xt4Var.b;
-        if (y86Var == null) {
-            j = 1024;
-        } else {
-            long length3 = (((int[]) y86Var.b).length << 2) + 64;
-            if (((int[]) y86Var.c) == null) {
-                length = 0;
-            } else {
-                length = ((int[]) y86Var.c).length << 2;
-            }
-            j = length + length3;
+    public pv8(uv8 uv8Var, byte b) {
+        this.a = b;
+        this.b = uv8Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        uv8 uv8Var = this.b;
+        switch (b) {
+            case 0:
+                om2 om2Var = uv8Var.h;
+                if (om2Var != null) {
+                    om2Var.close();
+                    return;
+                }
+                return;
+            default:
+                uv8Var.a();
+                return;
         }
-        this.b = length2 + j;
     }
 }

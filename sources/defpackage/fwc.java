@@ -1,27 +1,32 @@
 package defpackage;
 
 import org.telegram.messenger.voip.VoIPService;
-public final class fwc implements qmc {
+import org.telegram.tgnet.TLRPC;
+public final class fwc implements Runnable {
     public final byte a;
     public final VoIPService b;
+    public final TLRPC.Updates c;
+    public final long d;
 
-    public fwc(VoIPService voIPService, byte b) {
+    public fwc(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
         this.a = b;
         this.b = voIPService;
+        this.c = updates;
+        this.d = j;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
+        long j = this.d;
+        TLRPC.Updates updates = this.c;
         VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                voIPService.lambda$startConferenceGroupCall$49(updates, j);
                 return;
             default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                voIPService.lambda$startConferenceGroupCall$41(updates, j);
                 return;
         }
     }

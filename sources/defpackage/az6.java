@@ -1,4 +1,62 @@
 package defpackage;
-public final class az6 extends zy6 {
-    public static final az6 r = new zy6(new yy6());
+public class az6 {
+    public static final az6 i = new az6(new zy6());
+    public static final String j = "0";
+    public static final String k = "1";
+    public static final String l = "2";
+    public static final String m = "3";
+    public static final String n = "4";
+    public static final String o = "5";
+    public static final String p = "6";
+    public static final String q = "7";
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+
+    public az6(zy6 zy6Var) {
+        this.a = pmc.i0(zy6Var.a);
+        this.c = pmc.i0(zy6Var.b);
+        this.b = zy6Var.a;
+        this.d = zy6Var.b;
+        this.e = zy6Var.c;
+        this.f = zy6Var.d;
+        this.g = zy6Var.e;
+        this.h = zy6Var.f;
+    }
+
+    public final zy6 a() {
+        ?? obj = new Object();
+        obj.a = this.b;
+        obj.b = this.d;
+        obj.c = this.e;
+        obj.d = this.f;
+        obj.e = this.g;
+        obj.f = this.h;
+        return obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof az6)) {
+            return false;
+        }
+        az6 az6Var = (az6) obj;
+        if (this.b == az6Var.b && this.d == az6Var.d && this.e == az6Var.e && this.f == az6Var.f && this.g == az6Var.g && this.h == az6Var.h) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j2 = this.b;
+        long j3 = this.d;
+        return (((((((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
+    }
 }

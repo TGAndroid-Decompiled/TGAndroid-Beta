@@ -2,46 +2,55 @@ package defpackage;
 
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public final class s88 implements TextWatcher {
-    public final byte a = 1;
+    public final byte a;
     public final EditTextBoldCursor b;
-    public final Serializable c;
-    public final Object d;
-    public final nv7 e;
+    public final String c;
+    public final s98 d;
 
-    public s88(peb pebVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = pebVar;
-        this.c = iArr;
-        this.d = textView;
+    public s88(s98 s98Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
+        this.a = b;
+        this.d = s98Var;
         this.b = editTextBoldCursor;
+        this.c = str;
     }
 
     @Override
     public final void afterTextChanged(Editable editable) {
         boolean z;
-        switch (this.a) {
+        byte b = this.a;
+        String str = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        s98 s98Var = this.d;
+        switch (b) {
             case 0:
-                r98 r98Var = (r98) this.e;
-                String str = (String) this.c;
-                if (((HashMap) this.d) == r98Var.u1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                r98Var.Q0(editTextBoldCursor, str, editable, z);
+                s98Var.Q0(editTextBoldCursor, str, editable, false);
+                return;
+            case 1:
                 int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = r98Var.Z[intValue];
-                if (intValue == 6) {
-                    r98Var.S0(true);
+                int i = 0;
+                while (true) {
+                    if (i < editable.length()) {
+                        char charAt = editable.charAt(i);
+                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != ' ' && charAt != '\'' && charAt != ',' && charAt != '.' && charAt != '&' && charAt != '-' && charAt != '/'))) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (z && !s98Var.v0) {
+                    editTextBoldCursor.setErrorText(ii6.M0(2131747091, null));
                     return;
                 }
+                s98Var.u0[intValue] = z;
+                s98Var.Q0(editTextBoldCursor, str, editable, false);
                 return;
             default:
+                s98Var.Q0(editTextBoldCursor, str, editable, false);
                 return;
         }
     }
@@ -53,26 +62,10 @@ public final class s88 implements TextWatcher {
 
     @Override
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((peb) this.e).z0((TextView) this.d, this.b.getText().toString(), false);
-                    return;
-                }
-                return;
-        }
+        byte b = this.a;
     }
 
-    public s88(r98 r98Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = r98Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 
     private final void b(int i, int i2, int i3, CharSequence charSequence) {
@@ -82,5 +75,11 @@ public final class s88 implements TextWatcher {
     }
 
     private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

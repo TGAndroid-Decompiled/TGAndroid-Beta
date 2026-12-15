@@ -1,124 +1,298 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import android.view.View;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
-public final class a19 extends View implements g29 {
-    public final float[] E;
-    public boolean F;
-    public float G;
-    public float H;
-    public float[] I;
-    public long J;
-    public float K;
-    public int L;
-    public float M;
-    public int N;
-    public float O;
-    public int P;
-    public final ProfileActivity Q;
-    public final int a;
-    public final Rect b;
-    public final Rect c;
-    public final RectF d;
-    public final GradientDrawable e;
-    public final GradientDrawable f;
-    public final ValueAnimator h;
-    public final float[] n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final GradientDrawable[] x;
-    public final boolean[] y;
+import android.view.ViewGroup;
+import android.widget.HorizontalScrollView;
+import java.util.Iterator;
+import java.util.Stack;
+import org.telegram.ui.SecretMediaViewer;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class a19 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
 
-    public a19(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a19.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
+    public a19(rqa rqaVar, qg9 qg9Var) {
+        this.a = (byte) 22;
+        this.b = rqaVar;
     }
 
     @Override
-    public final void a() {
-        Arrays.fill(this.y, false);
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void b(boolean z) {
-        this.y[!z ? 1 : 0] = true;
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void c() {
-        RectF rectF = ProfileActivity.s7;
-        this.Q.p4(false);
-    }
-
-    @Override
-    public final void d() {
-        invalidate();
-    }
-
-    public final void e(boolean z, float f) {
-        int i = (int) (255.0f * f);
-        this.e.setAlpha(i);
-        this.f.setAlpha(i);
-        this.r.setAlpha((int) (66.0f * f));
-        this.s.setAlpha((int) (85.0f * f));
-        this.w.setAlpha(i);
-        this.H = f;
-        if (!z) {
-            this.G = f;
-        }
-        invalidate();
-    }
-
-    public final void f(boolean z, float f) {
-        if (z != this.F) {
-            this.F = z;
-            ValueAnimator valueAnimator = this.h;
-            valueAnimator.cancel();
-            float f2 = this.G;
-            float[] fArr = this.n;
-            float V1 = bm.V1(f2, fArr);
-            float f3 = 1.0f;
-            if (z) {
-                valueAnimator.setDuration(((1.0f - V1) * 250.0f) / f);
-            } else {
-                valueAnimator.setDuration((250.0f * V1) / f);
-            }
-            fArr[0] = V1;
-            if (!z) {
-                f3 = 0.0f;
-            }
-            fArr[1] = f3;
-            valueAnimator.start();
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 23:
+                ssa ssaVar = (ssa) this.b;
+                AnimatorSet animatorSet = ssaVar.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ssaVar.h = null;
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a19.onDraw(android.graphics.Canvas):void");
+    public final void onAnimationEnd(Animator animator) {
+        boolean z;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                b19 b19Var = (b19) obj;
+                if (!b19Var.F) {
+                    b19Var.setVisibility(8);
+                    return;
+                }
+                return;
+            case 1:
+                f49 f49Var = (f49) obj;
+                if (animator.equals(f49Var.d)) {
+                    f49Var.d = null;
+                    return;
+                }
+                return;
+            case 2:
+                ProfileStoriesView profileStoriesView = (ProfileStoriesView) obj;
+                iz8 iz8Var = profileStoriesView.h;
+                profileStoriesView.H = 1.0f;
+                iz8Var.S = 1.0f;
+                iz8Var.invalidate();
+                profileStoriesView.invalidate();
+                return;
+            case 3:
+                ((l79) obj).b();
+                return;
+            case 4:
+                ((rc9) obj).h.setVisibility(8);
+                return;
+            case 5:
+                ((Runnable) obj).run();
+                return;
+            case 6:
+                ((rd9) obj).y.c();
+                return;
+            case 7:
+                eg9 eg9Var = (eg9) obj;
+                View view = eg9Var.b1;
+                if (view != null) {
+                    view.setVisibility(8);
+                }
+                if (eg9Var.g1()) {
+                    eg9Var.invalidate();
+                    return;
+                }
+                return;
+            case 8:
+                super.onAnimationEnd(animator);
+                ((at9) obj).w = null;
+                return;
+            case 9:
+                nx9 nx9Var = (nx9) obj;
+                if (nx9Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) nx9Var.getParent()).removeView(nx9Var);
+                    return;
+                }
+                return;
+            case 10:
+                v3a v3aVar = (v3a) obj;
+                if (v3aVar.s != null) {
+                    v3aVar.j();
+                    v3aVar.s.invalidate();
+                    v3aVar.e.invalidate();
+                    v3aVar.invalidate();
+                    v3aVar.s = null;
+                    return;
+                }
+                return;
+            case 11:
+                ((a4a) obj).d = false;
+                return;
+            case 12:
+                ((k6a) obj).P0.setVisibility(8);
+                return;
+            case 13:
+                ((x6a) obj).d.Z.k0 = 1.0f;
+                return;
+            case 14:
+                SecretMediaViewer secretMediaViewer = ((x6a) obj).d;
+                secretMediaViewer.Z.setVisibility(4);
+                secretMediaViewer.Z.k0 = 1.0f;
+                return;
+            case 15:
+                naa naaVar = ((c9a) obj).e;
+                naaVar.T0.H = 0.0f;
+                naaVar.T0 = null;
+                naaVar.i0.invalidate();
+                return;
+            case 16:
+                bp5.a();
+                naa naaVar2 = (naa) obj;
+                j9a j9aVar = naaVar2.i0;
+                j9a j9aVar2 = naaVar2.i0;
+                j9aVar.setLayerType(0, null);
+                d9a d9aVar = naaVar2.g0;
+                d9aVar.setLayerType(0, null);
+                naaVar2.f0.setLayerType(0, null);
+                naaVar2.c0.setLayerType(0, null);
+                n82 n82Var = naaVar2.o0;
+                if (n82Var != null) {
+                    n82Var.setLayerType(0, null);
+                }
+                View view2 = naaVar2.n0;
+                if (view2 != null) {
+                    view2.setLayerType(0, null);
+                }
+                d9aVar.a();
+                naaVar2.e0.m(false);
+                sv7.e().k(102, 512);
+                naaVar2.Y1.e();
+                bm.f3(new jv7(sv7.e(), (byte) 3));
+                naaVar2.f();
+                naaVar2.E(1.0f);
+                for (int i2 = 0; i2 < j9aVar2.getChildCount(); i2++) {
+                    View childAt = j9aVar2.getChildAt(i2);
+                    childAt.setScaleX(1.0f);
+                    childAt.setScaleY(1.0f);
+                }
+                while (true) {
+                    int childCount = naaVar2.e0.b.getChildCount();
+                    y14 y14Var = naaVar2.e0;
+                    if (i < childCount) {
+                        View childAt2 = y14Var.b.getChildAt(i);
+                        childAt2.setScaleX(1.0f);
+                        childAt2.setScaleY(1.0f);
+                        i++;
+                    } else {
+                        y14Var.b.invalidate();
+                        naaVar2.l0.invalidate();
+                        j9aVar2.invalidate();
+                        return;
+                    }
+                }
+            case 17:
+                ((gca) obj).N = null;
+                return;
+            case 18:
+                qca qcaVar = (qca) obj;
+                qcaVar.x = null;
+                qcaVar.r = 1.0f;
+                qcaVar.invalidate();
+                return;
+            case 19:
+                dha dhaVar = (dha) obj;
+                if (animator == dhaVar.h) {
+                    dhaVar.h = null;
+                    return;
+                }
+                return;
+            case 20:
+                ((hna) obj).f = null;
+                return;
+            case 21:
+                k09 k09Var = (k09) obj;
+                if (k09Var.getParent() != null) {
+                    ((ViewGroup) k09Var.getParent()).removeView(k09Var);
+                    return;
+                }
+                return;
+            case 22:
+                rqa rqaVar = (rqa) obj;
+                ro4 ro4Var = rqaVar.c;
+                ro4Var.setAlpha(1.0f);
+                qg9.w0(ro4Var);
+                rqaVar.a.removeView(ro4Var);
+                return;
+            case 23:
+                ssa ssaVar = (ssa) obj;
+                AnimatorSet animatorSet = ssaVar.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ssaVar.h = null;
+                    return;
+                }
+                return;
+            case 24:
+                usa usaVar = (usa) obj;
+                usaVar.n.P0 = true;
+                usaVar.invalidate();
+                return;
+            case 25:
+                nva nvaVar = (nva) obj;
+                if (nvaVar.f == animator) {
+                    nvaVar.f = null;
+                    return;
+                }
+                return;
+            case 26:
+                dza dzaVar = (dza) obj;
+                Stack stack = dzaVar.c;
+                Iterator it = dzaVar.h.iterator();
+                while (it.hasNext()) {
+                    zya zyaVar = (zya) it.next();
+                    if (stack.size() < dzaVar.d) {
+                        stack.push(zyaVar);
+                    }
+                    it.remove();
+                }
+                Runnable runnable = dzaVar.q;
+                if (runnable != null) {
+                    runnable.run();
+                    dzaVar.q = null;
+                }
+                dzaVar.r = null;
+                dzaVar.invalidateSelf();
+                return;
+            case 27:
+                l3b l3bVar = (l3b) obj;
+                l3bVar.F = 1.0f;
+                l3bVar.G = -1;
+                k3b k3bVar = l3bVar.I;
+                if (k3bVar != null && (z = k3bVar.l) && z) {
+                    k3bVar.l = false;
+                    k3bVar.b();
+                }
+                l3bVar.H = null;
+                return;
+            case 28:
+                bj2 bj2Var = ((x8b) obj).c;
+                bj2Var.setScaleX(1.0f);
+                bj2Var.setScaleY(1.0f);
+                return;
+            default:
+                ((tbb) obj).b0.setVisibility(8);
+                return;
+        }
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
-        Rect rect = this.b;
-        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
-        Rect rect2 = this.c;
-        rect2.set(0, (int) (i2 - (bm.M(72.0f) * 0.5f)), i, i2);
-        this.e.setBounds(0, rect.bottom, i, bm.M(16.0f) + currentActionBarHeight);
-        RectF rectF = ProfileActivity.s7;
-        this.f.setBounds(0, ((i2 - this.Q.e2()) - bm.M(72.0f)) - bm.M(24.0f), i, rect2.top);
-        GradientDrawable[] gradientDrawableArr = this.x;
-        int i5 = i / 5;
-        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
-        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((b19) obj).setVisibility(0);
+                return;
+            case 11:
+                a4a a4aVar = (a4a) obj;
+                a4aVar.d = true;
+                if (a4aVar.getParent() instanceof HorizontalScrollView) {
+                    ((HorizontalScrollView) a4aVar.getParent()).requestDisallowInterceptTouchEvent(false);
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
+    }
+
+    public a19(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

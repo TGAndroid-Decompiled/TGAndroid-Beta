@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class bpd {
-    public static final yef a = new yef((byte) 19);
+public interface bpd {
+    void g(String str, long j, int i, mod modVar, long j2, long j3);
+
+    void i(String str, long j, long j2, long j3);
 }

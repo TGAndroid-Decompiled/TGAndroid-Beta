@@ -1,35 +1,16 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class us5 {
-    public static final us5 b;
-    public final float a;
+import java.util.concurrent.Executor;
+public final class us5 extends fn7 implements ts5 {
+    public final yb4 f;
 
-    static {
-        ?? obj = new Object();
-        obj.a = 0.5f;
-        b = new us5(obj);
+    public us5(lp6 lp6Var, Executor executor, yb4 yb4Var) {
+        super(lp6Var, executor);
+        this.f = yb4Var;
     }
 
-    public us5(uo4 uo4Var) {
-        this.a = uo4Var.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof us5)) {
-            return false;
-        }
-        us5 us5Var = (us5) obj;
-        if (us5.class.equals(us5.class) && Float.compare(this.a, us5Var.a) == 0 && h6f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{us5.class, Float.valueOf(this.a), null});
+    @Override
+    public final yb4[] a() {
+        return new yb4[]{this.f};
     }
 }

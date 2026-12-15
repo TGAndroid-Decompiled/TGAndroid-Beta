@@ -42,7 +42,7 @@ public final class yy2 implements View.OnClickListener {
                     } else if (intValue == 4) {
                         iz2Var.l.p(iz2Var.W);
                     } else if (intValue == 5) {
-                        py6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                        qy6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                     }
                     iz2Var.d();
                     return;
@@ -76,19 +76,19 @@ public final class yy2 implements View.OnClickListener {
                 runnable2.run();
                 return;
             default:
-                r89 r89Var = (r89) obj2;
+                s89 s89Var = (s89) obj2;
                 Runnable runnable4 = (Runnable) obj;
                 if (z) {
-                    ((qsa) r89Var.b).J.p();
+                    ((rsa) s89Var.b).J.p();
                 }
                 runnable4.run();
                 return;
         }
     }
 
-    public yy2(r89 r89Var, boolean z, Runnable runnable) {
+    public yy2(s89 s89Var, boolean z, Runnable runnable) {
         this.a = (byte) 3;
-        this.c = r89Var;
+        this.c = s89Var;
         this.b = z;
         this.d = runnable;
     }

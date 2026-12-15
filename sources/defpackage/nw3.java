@@ -1,58 +1,57 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
-public final class nw3 implements View.OnFocusChangeListener {
-    public final byte a;
-    public final KeyEvent.Callback b;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class nw3 implements TextWatcher {
+    public final int a;
+    public final yw3 b;
+    public final boolean c;
+    public final pw3 d;
 
-    public nw3(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public nw3(pw3 pw3Var, int i, yw3 yw3Var, boolean z) {
+        this.d = pw3Var;
+        this.a = i;
+        this.b = yw3Var;
+        this.c = z;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                ow3 ow3Var = (ow3) callback;
-                ow3Var.n = z;
-                if (ow3Var.h) {
-                    ow3Var.c();
-                    return;
-                }
-                return;
-            case 1:
-                zw3 zw3Var = (zw3) callback;
-                zw3Var.s = z;
-                if (zw3Var.n) {
-                    zw3Var.c();
-                }
-                zw3Var.a(z);
-                return;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    return;
-                }
-                return;
-            default:
-                if (z) {
-                    qaa qaaVar = (qaa) callback;
-                    qaaVar.Z1 = true;
-                    pb6 pb6Var = new pb6(qaaVar.getContext(), 2);
-                    pb6Var.a = 1;
-                    pb6Var.p = (a.getCurrentActionBarHeight() + bm.m) - bm.M(1.0f);
-                    ((nb6) qaaVar.j1.getLayoutManager()).v0(pb6Var);
-                    return;
-                }
-                return;
+    public final void afterTextChanged(Editable editable) {
+        pw3 pw3Var = this.d;
+        boolean z = pw3Var.a;
+        int i = this.a;
+        if (!z) {
+            if (i > 0 && editable != null && editable.length() > i) {
+                pw3Var.a = true;
+                CharSequence subSequence = editable.subSequence(0, i);
+                yw3 yw3Var = this.b;
+                yw3Var.setText(subSequence);
+                yw3Var.setSelection(yw3Var.length());
+                pw3Var.a = false;
+            }
+            pw3Var.b(editable);
         }
+        if (this.c) {
+            while (true) {
+                int indexOf = editable.toString().indexOf("\n");
+                if (indexOf < 0) {
+                    break;
+                }
+                editable.delete(indexOf, indexOf + 1);
+            }
+        }
+        io ioVar = pw3Var.y;
+        if (ioVar != null && i > 0) {
+            ioVar.a();
+            pw3Var.c();
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

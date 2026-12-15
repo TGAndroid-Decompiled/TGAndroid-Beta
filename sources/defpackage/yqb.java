@@ -1,66 +1,43 @@
 package defpackage;
 
-import android.os.Handler;
-import java.util.ArrayList;
-public final class yqb {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+import java.io.Serializable;
+public final class yqb implements x86, Serializable {
+    public rv4 a;
+    public volatile Object b;
+    public final Object c;
 
-    public yqb(Handler handler) {
-        this.a = handler;
+    public yqb(rv4 rv4Var) {
+        rv4Var.getClass();
+        this.a = rv4Var;
+        this.b = am5.d;
+        this.c = this;
     }
 
-    public static xqb d() {
-        xqb xqbVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            if (arrayList.isEmpty()) {
-                xqbVar = new Object();
-            } else {
-                xqbVar = (xqb) arrayList.remove(arrayList.size() - 1);
+    @Override
+    public final Object getValue() {
+        Object obj;
+        Object obj2 = this.b;
+        am5 am5Var = am5.d;
+        if (obj2 != am5Var) {
+            return obj2;
+        }
+        synchronized (this.c) {
+            obj = this.b;
+            if (obj == am5Var) {
+                rv4 rv4Var = this.a;
+                rv4Var.getClass();
+                obj = rv4Var.invoke();
+                this.b = obj;
+                this.a = null;
             }
         }
-        return xqbVar;
+        return obj;
     }
 
-    public final xqb a(int i) {
-        xqb d = d();
-        d.a = this.a.obtainMessage(i);
-        return d;
-    }
-
-    public final xqb b(int i, int i2, int i3) {
-        xqb d = d();
-        d.a = this.a.obtainMessage(i, i2, i3);
-        return d;
-    }
-
-    public final xqb c(int i, Object obj) {
-        xqb d = d();
-        d.a = this.a.obtainMessage(i, obj);
-        return d;
-    }
-
-    public final void e(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void f() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void g(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
+    public final String toString() {
+        if (this.b != am5.d) {
+            return String.valueOf(getValue());
         }
-        k7f.f(z);
-        this.a.removeMessages(i);
-    }
-
-    public final void h(int i) {
-        this.a.sendEmptyMessage(i);
+        return "Lazy value not initialized yet.";
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface guf {
-    oy zza();
+public final class guf {
 }

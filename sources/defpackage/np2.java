@@ -12,16 +12,16 @@ public final class np2 {
     public static final String l;
     public static final String m;
     public static final String n;
-    public final mia a;
+    public final nia a;
     public final int b;
     public final int c;
     public final Bundle d;
-    public final uu5 e;
+    public final vu5 e;
     public final boolean f;
     public final Object g;
 
     static {
-        String str = nmc.a;
+        String str = pmc.a;
         h = "0";
         i = "1";
         j = "2";
@@ -31,13 +31,13 @@ public final class np2 {
         n = "9";
     }
 
-    public np2(mia miaVar, int i2, int i3, Bundle bundle, boolean z, uu5 uu5Var, Object obj) {
-        this.a = miaVar;
+    public np2(nia niaVar, int i2, int i3, Bundle bundle, boolean z, vu5 vu5Var, Object obj) {
+        this.a = niaVar;
         this.b = i2;
         this.c = i3;
         this.d = new Bundle(bundle);
         this.f = z;
-        this.e = uu5Var;
+        this.e = vu5Var;
         this.g = obj;
     }
 
@@ -50,20 +50,20 @@ public final class np2 {
         return false;
     }
 
-    public static np2 c(mia miaVar) {
+    public static np2 c(nia niaVar) {
         int i2;
-        String str = miaVar.b;
-        Bundle bundle = miaVar.c;
+        String str = niaVar.b;
+        Bundle bundle = niaVar.c;
         boolean z = true;
         int i3 = 0;
         if (str.startsWith("androidx.media3.session.PLAYER_COMMAND_")) {
             int parseInt = Integer.parseInt(str.substring(39));
             Object g = g(h(parseInt), bundle);
             mp2 mp2Var = new mp2();
-            if (((mia) mp2Var.d) != null) {
+            if (((nia) mp2Var.d) != null) {
                 z = false;
             }
-            k7f.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", z);
+            m7f.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", z);
             mp2Var.a = parseInt;
             mp2Var.g = k(h(parseInt), g);
             return mp2Var.a();
@@ -76,35 +76,35 @@ public final class np2 {
         }
         Object g2 = g(i2, bundle);
         mp2 mp2Var2 = new mp2();
-        mia miaVar2 = new mia(parseInt2);
+        nia niaVar2 = new nia(parseInt2);
         if (mp2Var2.a != -1) {
             z = false;
         }
-        k7f.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", z);
-        mp2Var2.d = miaVar2;
-        if (miaVar2.a == 40010) {
+        m7f.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", z);
+        mp2Var2.d = niaVar2;
+        if (niaVar2.a == 40010) {
             i3 = 5;
         }
         mp2Var2.g = k(i3, g2);
         return mp2Var2.a();
     }
 
-    public static ii9 f(List list) {
+    public static ji9 f(List list) {
         int b;
         if (list.isEmpty()) {
-            wu5 wu5Var = yu5.b;
-            return ii9.e;
+            xu5 xu5Var = zu5.b;
+            return ji9.e;
         }
         int i2 = -1;
         int i3 = -1;
         for (int i4 = 0; i4 < list.size(); i4++) {
             np2 np2Var = (np2) list.get(i4);
             boolean z = np2Var.f;
-            uu5 uu5Var = np2Var.e;
+            vu5 vu5Var = np2Var.e;
             if (z && np2Var.a()) {
                 int i5 = 0;
                 while (true) {
-                    if (i5 < uu5Var.b && (b = uu5Var.b(i5)) != 6) {
+                    if (i5 < vu5Var.b && (b = vu5Var.b(i5)) != 6) {
                         if (i2 == -1 && b == 2) {
                             i2 = i4;
                             break;
@@ -118,7 +118,7 @@ public final class np2 {
                 }
             }
         }
-        vu5 p = yu5.p();
+        wu5 p = zu5.p();
         if (i2 != -1) {
             p.c(((np2) list.get(i2)).d(2));
         }
@@ -150,19 +150,19 @@ public final class np2 {
             case 5:
                 Bundle bundle2 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle2.getClass();
-                return ub9.a(bundle2);
+                return vb9.a(bundle2);
             case 6:
                 Bundle bundle3 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle3.getClass();
-                return kz6.a(10, bundle3);
+                return lz6.a(10, bundle3);
             case 7:
                 Bundle bundle4 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle4.getClass();
-                return sz6.b(10, bundle4);
+                return tz6.b(10, bundle4);
             case 8:
                 Bundle bundle5 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle5.getClass();
-                return icc.b(bundle5);
+                return kcc.b(bundle5);
             default:
                 return null;
         }
@@ -218,31 +218,31 @@ public final class np2 {
                 if (obj instanceof Integer) {
                     obj = Long.valueOf(((Integer) obj).longValue());
                 }
-                k7f.e("Parameter has incorrect type.", obj instanceof Long);
+                m7f.e("Parameter has incorrect type.", obj instanceof Long);
                 return obj;
             case 2:
-                k7f.e("Parameter has incorrect type.", obj instanceof Integer);
+                m7f.e("Parameter has incorrect type.", obj instanceof Integer);
                 return obj;
             case 3:
-                k7f.e("Parameter has incorrect type.", obj instanceof Boolean);
+                m7f.e("Parameter has incorrect type.", obj instanceof Boolean);
                 return obj;
             case 4:
                 if (obj instanceof Double) {
                     obj = Float.valueOf(((Double) obj).floatValue());
                 }
-                k7f.e("Parameter has incorrect type.", obj instanceof Float);
+                m7f.e("Parameter has incorrect type.", obj instanceof Float);
                 return obj;
             case 5:
-                k7f.e("Parameter has incorrect type.", obj instanceof ub9);
+                m7f.e("Parameter has incorrect type.", obj instanceof vb9);
                 return obj;
             case 6:
-                k7f.e("Parameter has incorrect type.", obj instanceof kz6);
+                m7f.e("Parameter has incorrect type.", obj instanceof lz6);
                 return obj;
             case 7:
-                k7f.e("Parameter has incorrect type.", obj instanceof sz6);
+                m7f.e("Parameter has incorrect type.", obj instanceof tz6);
                 return obj;
             case 8:
-                k7f.e("Parameter has incorrect type.", obj instanceof icc);
+                m7f.e("Parameter has incorrect type.", obj instanceof kcc);
                 return obj;
             default:
                 return null;
@@ -251,9 +251,9 @@ public final class np2 {
 
     public final boolean a() {
         Object obj = this.g;
-        mia miaVar = this.a;
-        if (miaVar != null) {
-            int i2 = miaVar.a;
+        nia niaVar = this.a;
+        if (niaVar != null) {
+            int i2 = niaVar.a;
             if (i2 == 0) {
                 return true;
             }
@@ -300,28 +300,28 @@ public final class np2 {
     public final np2 d(int i2) {
         String str;
         Bundle bundle = this.d;
-        mia miaVar = this.a;
-        if (miaVar != null && miaVar.a == 0) {
-            uu5 uu5Var = new uu5(new int[]{i2}, 1);
-            if (this.e.equals(uu5Var)) {
+        nia niaVar = this.a;
+        if (niaVar != null && niaVar.a == 0) {
+            vu5 vu5Var = new vu5(new int[]{i2}, 1);
+            if (this.e.equals(vu5Var)) {
                 return this;
             }
-            return new np2(this.a, this.b, this.c, new Bundle(bundle), this.f, uu5Var, this.g);
+            return new np2(this.a, this.b, this.c, new Bundle(bundle), this.f, vu5Var, this.g);
         }
         Bundle bundle2 = Bundle.EMPTY;
         if (this.g != null) {
             bundle2 = new Bundle();
             l("androidx.media3.session.CUSTOM_COMMAND_PARAMETER", 10, bundle2);
         }
-        if (miaVar != null) {
-            str = "androidx.media3.session.SESSION_COMMAND_" + miaVar.a;
+        if (niaVar != null) {
+            str = "androidx.media3.session.SESSION_COMMAND_" + niaVar.a;
         } else {
             str = "androidx.media3.session.PLAYER_COMMAND_" + this.b;
         }
-        return new np2(new mia(str, bundle2), -1, this.c, bundle, this.f, new uu5(new int[]{i2}, 1), null);
+        return new np2(new nia(str, bundle2), -1, this.c, bundle, this.f, new vu5(new int[]{i2}, 1), null);
     }
 
-    public final void e(xo8 xo8Var) {
+    public final void e(yo8 yo8Var) {
         if (this.f) {
             Object obj = this.g;
             int i2 = this.b;
@@ -332,68 +332,68 @@ public final class np2 {
                             switch (i2) {
                                 case 1:
                                     if (obj != null) {
-                                        xo8Var.V(((Boolean) obj).booleanValue());
+                                        yo8Var.V(((Boolean) obj).booleanValue());
                                         return;
                                     } else {
-                                        xo8Var.V(!xo8Var.s());
+                                        yo8Var.V(!yo8Var.s());
                                         return;
                                     }
                                 case 2:
-                                    xo8Var.a();
+                                    yo8Var.a();
                                     return;
                                 case 3:
-                                    xo8Var.stop();
+                                    yo8Var.stop();
                                     return;
                                 case 4:
-                                    xo8Var.E();
+                                    yo8Var.E();
                                     return;
                                 case 5:
                                     if (obj != null) {
-                                        xo8Var.g(((Long) obj).longValue());
+                                        yo8Var.g(((Long) obj).longValue());
                                         return;
                                     }
                                     return;
                                 case 6:
-                                    xo8Var.C();
+                                    yo8Var.C();
                                     return;
                                 case 7:
-                                    xo8Var.S();
+                                    yo8Var.S();
                                     return;
                                 case 8:
-                                    xo8Var.d0();
+                                    yo8Var.d0();
                                     return;
                                 case 9:
-                                    xo8Var.J0();
+                                    yo8Var.J0();
                                     return;
                                 case 10:
                                     if (obj != null) {
-                                        xo8Var.W(((Integer) obj).intValue());
+                                        yo8Var.W(((Integer) obj).intValue());
                                         return;
                                     }
                                     return;
                                 case 11:
-                                    xo8Var.L0();
+                                    yo8Var.L0();
                                     return;
                                 case 12:
-                                    xo8Var.K0();
+                                    yo8Var.K0();
                                     return;
                                 case 13:
                                     if (obj != null) {
-                                        xo8Var.c(((Float) obj).floatValue());
+                                        yo8Var.c(((Float) obj).floatValue());
                                         return;
                                     }
                                     return;
                                 case 14:
                                     if (obj != null) {
-                                        xo8Var.v(((Boolean) obj).booleanValue());
+                                        yo8Var.v(((Boolean) obj).booleanValue());
                                         return;
                                     } else {
-                                        xo8Var.v(!xo8Var.F0());
+                                        yo8Var.v(!yo8Var.F0());
                                         return;
                                     }
                                 case 15:
                                     if (obj != null) {
-                                        xo8Var.n0(((Integer) obj).intValue());
+                                        yo8Var.n0(((Integer) obj).intValue());
                                         return;
                                     }
                                     return;
@@ -401,20 +401,20 @@ public final class np2 {
                                     return;
                             }
                         } else if (obj != null) {
-                            xo8Var.q0((kz6) obj);
+                            yo8Var.q0((lz6) obj);
                         }
                     } else if (obj != null) {
-                        xo8Var.M((icc) obj);
+                        yo8Var.M((kcc) obj);
                     }
                 } else if (obj != null) {
-                    xo8Var.R(((Float) obj).floatValue());
-                } else if (xo8Var.D() == 0.0f) {
-                    xo8Var.a0();
+                    yo8Var.R(((Float) obj).floatValue());
+                } else if (yo8Var.D() == 0.0f) {
+                    yo8Var.a0();
                 } else {
-                    xo8Var.C0();
+                    yo8Var.C0();
                 }
             } else if (obj != null) {
-                xo8Var.j0((sz6) obj);
+                yo8Var.j0((tz6) obj);
             }
         }
     }
@@ -439,9 +439,9 @@ public final class np2 {
 
     public final Bundle j(int i2) {
         Bundle bundle = new Bundle();
-        mia miaVar = this.a;
-        if (miaVar != null) {
-            bundle.putBundle(h, miaVar.a());
+        nia niaVar = this.a;
+        if (niaVar != null) {
+            bundle.putBundle(h, niaVar.a());
         }
         int i3 = this.b;
         if (i3 != -1) {
@@ -459,9 +459,9 @@ public final class np2 {
         if (!z) {
             bundle.putBoolean(l, z);
         }
-        uu5 uu5Var = this.e;
-        if (uu5Var.b != 1 || uu5Var.b(0) != 6) {
-            bundle.putIntArray(m, Arrays.copyOfRange(uu5Var.a, 0, uu5Var.b));
+        vu5 vu5Var = this.e;
+        if (vu5Var.b != 1 || vu5Var.b(0) != 6) {
+            bundle.putIntArray(m, Arrays.copyOfRange(vu5Var.a, 0, vu5Var.b));
         }
         if (this.g != null) {
             l(n, i2, bundle);
@@ -471,9 +471,9 @@ public final class np2 {
 
     public final void l(String str, int i2, Bundle bundle) {
         int h2;
-        mia miaVar = this.a;
-        if (miaVar != null) {
-            if (miaVar.a == 40010) {
+        nia niaVar = this.a;
+        if (niaVar != null) {
+            if (niaVar.a == 40010) {
                 h2 = 5;
             } else {
                 h2 = 0;
@@ -496,16 +496,16 @@ public final class np2 {
                 bundle.putFloat(str, ((Float) obj).floatValue());
                 return;
             case 5:
-                bundle.putBundle(str, ((ub9) obj).c());
+                bundle.putBundle(str, ((vb9) obj).c());
                 return;
             case 6:
-                bundle.putBundle(str, ((kz6) obj).b(i2, false));
+                bundle.putBundle(str, ((lz6) obj).b(i2, false));
                 return;
             case 7:
-                bundle.putBundle(str, ((sz6) obj).c(i2));
+                bundle.putBundle(str, ((tz6) obj).c(i2));
                 return;
             case 8:
-                bundle.putBundle(str, ((icc) obj).c());
+                bundle.putBundle(str, ((kcc) obj).c());
                 return;
             default:
                 return;

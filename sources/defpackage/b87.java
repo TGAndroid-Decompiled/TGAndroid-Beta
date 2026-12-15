@@ -1,52 +1,33 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class b87 {
-    public final e a;
-    public final g87 b;
+import org.telegram.tgnet.TLRPC;
+public final class b87 extends yp {
+    public final h87 c;
 
-    public b87(g87 g87Var, e eVar) {
-        this.b = g87Var;
-        this.a = eVar;
+    public b87(h87 h87Var) {
+        this.c = h87Var;
     }
 
-    public final void a(boolean z) {
-        g87 g87Var = this.b;
-        w77 w77Var = g87Var.f;
-        boolean z2 = false;
-        if (g87Var.getNeededLayoutManager() != g87Var.getCurrentLayoutManager() && g87Var.a()) {
-            if (w77Var.N0 > 0) {
-                g87Var.P = true;
-                g87Var.o(false);
-                return;
+    @Override
+    public final int i(int i) {
+        h87 h87Var = this.c;
+        x77 x77Var = h87Var.f;
+        if (i != 0) {
+            int i2 = i - 1;
+            Object J = x77Var.J(i2);
+            if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
+                return 100;
             }
-            g87Var.b.setLayoutManager(g87Var.getNeededLayoutManager());
-        }
-        if (z && !g87Var.a()) {
-            z = false;
-        }
-        if (!z || w77Var.K() > 0) {
-            z2 = z;
-        }
-        g87Var.o(z2);
-    }
-
-    public final void b(boolean z) {
-        this.b.l(z);
-    }
-
-    public final void c() {
-        long j;
-        g87 g87Var = this.b;
-        f86 f86Var = g87Var.L;
-        if (g87Var.b.getLayoutManager() != g87Var.d && g87Var.K) {
-            bm.r(f86Var);
-            if (this.a.getFragmentBeginToShow()) {
-                j = 0;
-            } else {
-                j = 100;
+            if (J instanceof TLRPC.Document) {
+                return 20;
             }
-            bm.g3(f86Var, j);
+            if (x77Var.I() != null || x77Var.V != null) {
+                i = i2;
+            }
+            a87 a87Var = h87Var.d;
+            a87Var.z1();
+            return a87Var.R.get(i);
         }
+        return 100;
     }
 }

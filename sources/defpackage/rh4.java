@@ -1,169 +1,65 @@
 package defpackage;
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-public class rh4 extends ac5 {
-    public final SparseArray Q;
-    public int R;
-    public int S;
-    public int T;
-    public final int U;
-    public final dg9 V;
-    public boolean W;
-    public boolean X;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+public final class rh4 extends Thread {
+    public final byte a = 0;
+    public final Object b;
 
-    public rh4(int i, df5 df5Var) {
-        super(i, false);
-        this.Q = new SparseArray();
-        this.R = -1;
-        this.W = true;
-        this.X = true;
-        this.V = df5Var;
-        this.U = 0;
-    }
-
-    public boolean A1() {
-        return true;
+    public rh4(qva qvaVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = qvaVar;
     }
 
     @Override
-    public final void P() {
-        this.Q.clear();
-        z1();
-    }
-
-    @Override
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        super.U(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override
-    public final void V(RecyclerView recyclerView) {
-        this.Q.clear();
-        z1();
-        super.V(recyclerView);
-    }
-
-    @Override
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        super.W(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        super.X(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override
-    public final void Y() {
-        z1();
-    }
-
-    @Override
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        super.Z(recyclerView, i, i2, obj);
-        z1();
-    }
-
-    @Override
-    public final void c0(yj2 yj2Var, bh9 bh9Var, int i, int i2) {
-        int i3 = this.S;
-        this.T = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.S = size;
-        if (i3 != size) {
-            z1();
-        }
-        super.c0(yj2Var, bh9Var, i, i2);
-    }
-
-    @Override
-    public final boolean e() {
-        return this.X;
-    }
-
-    @Override
-    public final void v1(int i, View view, boolean z) {
-        if (this.V.I(view).b() == A() - 1) {
-            ((ViewGroup.MarginLayoutParams) ((qg9) view.getLayoutParams())).height = Math.max(this.R, 0);
-        }
-        super.v1(i, view, z);
-    }
-
-    public final void z1() {
-        dg9 dg9Var;
-        ig9 adapter;
-        int i;
-        dg9 dg9Var2;
-        if (this.S > 0 && A1() && (adapter = (dg9Var = this.V).getAdapter()) != null) {
-            int i2 = this.J;
-            boolean z = true;
-            int b = adapter.b() - 1;
-            yp ypVar = this.O;
-            boolean z2 = true;
-            int i3 = 0;
-            int i4 = 0;
-            int i5 = 0;
-            while (true) {
-                i = this.U;
-                if (i3 < b) {
-                    int i6 = ypVar.i(i3);
-                    i4 += i6;
-                    if (i6 == i2 || i4 > i2) {
-                        z2 = z;
-                        i4 = i6;
-                    }
-                    if (!z2) {
-                        dg9Var2 = dg9Var;
-                    } else {
-                        int d = adapter.d(i3);
-                        SparseArray sparseArray = this.Q;
-                        eh9 eh9Var = (eh9) sparseArray.get(d, null);
-                        if (eh9Var == null) {
-                            eh9Var = adapter.a(dg9Var, d);
-                            View view = eh9Var.a;
-                            sparseArray.put(d, eh9Var);
-                            if (view.getLayoutParams() == null) {
-                                view.setLayoutParams(n());
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(hoa.d0)) {
+                    ArrayList f1 = bm.f1();
+                    int size = f1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) f1.get(i);
+                            if (file.getAbsolutePath().startsWith(hoa.d0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
                             }
                         }
-                        View view2 = eh9Var.a;
-                        if (this.W) {
-                            adapter.t(eh9Var, i3);
-                        }
-                        qg9 qg9Var = (qg9) view2.getLayoutParams();
-                        dg9Var2 = dg9Var;
-                        view2.measure(pg9.s(d(), this.T, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) qg9Var).leftMargin + ((ViewGroup.MarginLayoutParams) qg9Var).rightMargin, ((ViewGroup.MarginLayoutParams) qg9Var).width), pg9.s(this.X, this.S, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) qg9Var).topMargin + ((ViewGroup.MarginLayoutParams) qg9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) qg9Var).height));
-                        i5 += view2.getMeasuredHeight();
-                        if (i5 >= (this.S - i) - dg9Var2.getPaddingBottom()) {
-                            break;
-                        }
-                        z2 = false;
                     }
-                    i3++;
-                    dg9Var = dg9Var2;
-                    z = true;
-                } else {
-                    dg9Var2 = dg9Var;
-                    break;
                 }
-            }
-            this.R = Math.max(0, ((this.S - i5) - i) - dg9Var2.getPaddingBottom());
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
+                }
+                cg4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                bm.f3(new wy3(this, (byte) 22));
+                return;
+            default:
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        kja.l(e);
+                        return;
+                    }
+                } while (((qva) this.b).j());
+                return;
         }
     }
 
-    public rh4(int i, int i2, dg9 dg9Var) {
-        super(i);
-        this.Q = new SparseArray();
-        this.R = -1;
-        this.W = true;
-        this.X = true;
-        this.V = dg9Var;
-        this.U = i2;
+    public rh4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

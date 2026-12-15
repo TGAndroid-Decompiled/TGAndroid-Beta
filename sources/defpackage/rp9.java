@@ -1,94 +1,52 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 public final class rp9 extends Drawable {
-    public final Context a;
-    public final Drawable b;
-    public Drawable c;
-    public int d;
-    public int e;
-    public Drawable f;
-    public boolean g;
+    public boolean c;
+    public final Paint a = new Paint(1);
+    public final gn b = new gn(new j49(this, (byte) 23), 420, f73.h, 0);
+    public int d = 255;
 
-    public rp9(Context context, int i) {
-        Drawable e = o40.e(context, i);
-        this.d = cyb.X5;
-        this.g = true;
-        this.a = context;
-        this.b = e;
+    public rp9(int i) {
+        a(i);
     }
 
-    public final void a(boolean z) {
-        if (this.g == z) {
-            return;
-        }
-        this.g = z;
-        invalidateSelf();
+    public final void a(int i) {
+        this.a.setColor(i);
     }
 
     @Override
     public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        Drawable drawable = this.b;
-        drawable.setBounds(ds1.A(2, centerX, drawable), ds1.z(2, centerY, drawable), ds1.x(2, centerX, drawable), ds1.m(2, centerY, drawable));
-        drawable.draw(canvas);
-        if (this.g) {
-            int M = bm.M(9.0f) + centerX;
-            int M2 = bm.M(9.0f) + centerY;
-            int v0 = cyb.v0(null, this.d, false);
-            Drawable drawable2 = this.c;
-            Context context = this.a;
-            if (drawable2 == null) {
-                Drawable e = o40.e(context, 2131232784);
-                this.c = e;
-                this.e = v0;
-                e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            if (v0 != this.e) {
-                Drawable drawable3 = this.c;
-                this.e = v0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.f == null) {
-                this.f = o40.e(context, 2131232783);
-            }
-            this.c.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
-            this.c.draw(canvas);
-            this.f.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
-            this.f.draw(canvas);
+        float d = this.b.d(this.c);
+        if (d <= 0.0f) {
+            return;
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return Math.max(bm.M(38.0f), this.b.getIntrinsicHeight());
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return Math.max(bm.M(38.0f), this.b.getIntrinsicWidth());
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.d * d));
+        paint.setShadowLayer(bm.M(12.0f) * d, 0.0f, bm.M(3.0f), eyb.p1(d, 805306368));
+        Rect bounds = getBounds();
+        float M = bm.M(8.0f) * d;
+        float M2 = bm.M(0.0f) * d;
+        float M3 = bm.M(12.0f) * d;
+        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (bm.M(6.0f) * d) + (bounds.bottom - M2), M3, M3, paint);
     }
 
     @Override
     public final int getOpacity() {
-        return this.b.getOpacity();
+        return -2;
     }
 
     @Override
     public final void setAlpha(int i) {
-        this.b.setAlpha(i);
+        this.d = i;
     }
 
     @Override
     public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+        this.a.setColorFilter(colorFilter);
     }
 }

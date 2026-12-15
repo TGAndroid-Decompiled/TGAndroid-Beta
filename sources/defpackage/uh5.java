@@ -1,76 +1,40 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class uh5 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class uh5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final vg5 b;
-    public final wh5 c;
+    public final xh5 b;
 
-    public uh5(wh5 wh5Var, vg5 vg5Var, byte b) {
+    public uh5(xh5 xh5Var, byte b) {
         this.a = b;
-        this.c = wh5Var;
-        this.b = vg5Var;
+        this.b = xh5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         float f;
         byte b = this.a;
-        wh5 wh5Var = this.c;
-        vg5 vg5Var = this.b;
+        xh5 xh5Var = this.b;
         switch (b) {
             case 0:
-                wh5Var.O0 = null;
-                vg5Var.F = false;
-                vg5 vg5Var2 = wh5Var.F;
-                if (vg5Var2 != null) {
-                    if (vg5Var2.getParent() != null) {
-                        wh5Var.removeView(wh5Var.F);
-                        wh5Var.F.e();
-                    }
-                    wh5Var.F = null;
-                    return;
-                }
+                xh5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xh5Var.invalidate();
                 return;
-            case 1:
-                wh5Var.y.e();
-                wh5Var.r = null;
-                vg5Var.r = false;
-                if (!wh5Var.b) {
-                    wh5Var.d();
-                    wh5Var.E = null;
-                    wh5Var.d = 0L;
-                }
-                if (wh5Var.b) {
+            default:
+                xh5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xh5Var.c = floatValue;
+                vf5 vf5Var = xh5Var.k0;
+                vf5Var.q3.setAlpha(1.0f - floatValue);
+                pe5 pe5Var = vf5Var.D1;
+                if (pe5Var.getTag() != null) {
                     f = 1.0f;
                 } else {
                     f = 0.0f;
                 }
-                wh5Var.c = f;
-                wh5Var.j();
-                wh5Var.g(false);
-                if (!wh5Var.b) {
-                    wh5Var.l0.setVisibility(8);
-                    wh5Var.m0.setVisibility(8);
-                    wh5Var.f0.setVisibility(8);
-                    wh5Var.g0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                if (vg5Var.getParent() != null) {
-                    wh5Var.removeView(vg5Var);
-                    vg5Var.e();
-                    return;
-                }
-                return;
-            default:
-                if (vg5Var.getParent() != null) {
-                    wh5Var.removeView(vg5Var);
-                    vg5Var.e();
-                    return;
-                }
+                pe5Var.setAlpha((1.0f - vf5Var.P3.c) * f);
+                vf5Var.t1(vf5Var.o2);
+                xh5Var.j();
                 return;
         }
     }

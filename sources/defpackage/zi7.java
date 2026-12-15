@@ -1,6 +1,6 @@
 package defpackage;
-public interface zi7 {
-    void a();
 
-    void m(boolean z);
+import org.telegram.tgnet.TLRPC;
+public interface zi7 {
+    void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str);
 }

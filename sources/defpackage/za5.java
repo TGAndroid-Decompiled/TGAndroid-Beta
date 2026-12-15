@@ -1,19 +1,46 @@
 package defpackage;
+public final class za5 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final bb5 c;
+    public final hr7 d;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class za5 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public TL_wallet.tonConnectSession e;
-    public boolean f;
+    public za5(boolean[] zArr, bb5 bb5Var, hr7 hr7Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = bb5Var;
+        this.d = hr7Var;
+    }
 
-    public za5(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
-        this.e = tonconnectsession;
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        hr7 hr7Var = this.d;
+        bb5 bb5Var = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    if (bb5Var.m) {
+                        bm.g3(this, 1000L);
+                        return;
+                    } else {
+                        hr7Var.dismiss();
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    if (bb5Var.m) {
+                        bm.g3(this, 1000L);
+                        return;
+                    } else {
+                        hr7Var.dismiss();
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

@@ -9,62 +9,62 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class jh2 extends FrameLayout implements vxb {
+public final class jh2 extends FrameLayout implements xxb {
     public final TextView a;
     public final ImageView b;
     public final FrameLayout c;
-    public final yxb d;
+    public final ayb d;
     public int e;
 
-    public jh2(Context context, yxb yxbVar) {
+    public jh2(Context context, ayb aybVar) {
         super(context);
         int i;
-        this.d = yxbVar;
+        this.d = aybVar;
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
         frameLayout.setBackgroundResource(2131232454);
         Drawable background = frameLayout.getBackground();
-        int i2 = cyb.rf;
+        int i2 = eyb.rf;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        ezb.x(frameLayout, background, i2, yxbVar, mode);
-        addView(frameLayout, h3f.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
+        gzb.x(frameLayout, background, i2, aybVar, mode);
+        addView(frameLayout, j3f.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setImageResource(2131231249);
-        imageView.setColorFilter(new PorterDuffColorFilter(a(cyb.pf), mode));
+        imageView.setColorFilter(new PorterDuffColorFilter(a(eyb.pf), mode));
         imageView.setPadding(0, bm.M(2.0f), 0, 0);
-        frameLayout.addView(imageView, h3f.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        frameLayout.addView(imageView, j3f.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setPadding(0, 0, 0, bm.M(1.0f));
         textView.setTextSize(1, 14.0f);
-        if (cyb.g1(yxbVar)) {
-            i = cyb.za;
+        if (eyb.g1(aybVar)) {
+            i = eyb.za;
         } else {
-            i = cyb.qf;
+            i = eyb.qf;
         }
-        ezb.X(textView, i, yxbVar);
+        gzb.X(textView, i, aybVar);
         textView.setTypeface(bm.o());
-        addView(textView, h3f.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
-        if (cyb.g1(yxbVar)) {
-            int i3 = cyb.ya;
-            ezb.B(frameLayout, cyb.Y(0, a(i3)), ezb.M(i3), yxbVar);
+        addView(textView, j3f.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
+        if (eyb.g1(aybVar)) {
+            int i3 = eyb.ya;
+            gzb.B(frameLayout, eyb.Y(0, a(i3)), gzb.M(i3), aybVar);
             imageView.setVisibility(8);
         }
     }
 
     public final int a(int i) {
         Integer num;
-        yxb yxbVar = this.d;
-        if (yxbVar != null) {
-            num = Integer.valueOf(yxbVar.i(i));
+        ayb aybVar = this.d;
+        if (aybVar != null) {
+            num = Integer.valueOf(aybVar.i(i));
         } else {
             num = null;
         }
         if (num != null) {
             return num.intValue();
         }
-        return cyb.v0(null, i, false);
+        return eyb.v0(null, i, false);
     }
 
     public FrameLayout getBackgroundLayout() {
@@ -91,7 +91,7 @@ public final class jh2 extends FrameLayout implements vxb {
     @Override
     public final void updateColors() {
         try {
-            int a = a(cyb.pf);
+            int a = a(eyb.pf);
             ImageView imageView = this.b;
             if (imageView != null && a != this.e) {
                 this.e = a;
@@ -99,7 +99,7 @@ public final class jh2 extends FrameLayout implements vxb {
             }
             invalidate();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 

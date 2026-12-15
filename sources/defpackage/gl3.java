@@ -7,7 +7,7 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class gl3 extends nv9 {
+public final class gl3 extends ov9 {
     public boolean T;
     public nm3 U;
     public final hm3 V;
@@ -64,7 +64,7 @@ public final class gl3 extends nv9 {
     public final void e(boolean z) {
         int i;
         float f;
-        l45 l45Var;
+        m45 m45Var;
         int i2;
         om3 om3Var = this.a0;
         om3Var.E = true;
@@ -73,9 +73,9 @@ public final class gl3 extends nv9 {
         nm3 nm3Var = om3Var.f0[0];
         this.U = nm3Var;
         if (nm3Var.G == null) {
-            nm3Var.G = new dg9(this.W, null);
-            l45Var = ((e) om3Var).glassEngine;
-            l45Var.b(this.U.G);
+            nm3Var.G = new eg9(this.W, null);
+            m45Var = ((e) om3Var).glassEngine;
+            m45Var.b(this.U.G);
             this.U.G.setLayoutManager(new fl3(this, this.U));
             nm3 nm3Var2 = this.U;
             int i3 = this.U.s;
@@ -98,7 +98,7 @@ public final class gl3 extends nv9 {
             } else {
                 i = 0;
             }
-            eh9 N = this.U.a.N(i, false);
+            fh9 N = this.U.a.N(i, false);
             if (N != null && N.a.getTop() >= this.U.a.getPaddingTop()) {
                 f = 0.0f;
             } else {
@@ -194,7 +194,7 @@ public final class gl3 extends nv9 {
         }
         if (om3Var.Y2 != 0 || om3Var.a3 != 0) {
             Paint paint = om3Var.h1;
-            int i = cyb.X5;
+            int i = eyb.X5;
             paint.setColor(hp2.f(f, om3Var.getThemedColor(i), om3Var.getThemedColor(i)));
         }
         nm3 nm3Var = this.U;

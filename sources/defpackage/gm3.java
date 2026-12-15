@@ -21,7 +21,7 @@ public final class gm3 implements Runnable {
                 om3 om3Var = hm3Var.f0;
                 Context context = hm3Var.getContext();
                 i = ((e) om3Var).currentAccount;
-                om3Var.showDialog(new bb6(3, i, null, context, om3Var));
+                om3Var.showDialog(new cb6(3, i, null, context, om3Var));
                 return;
             default:
                 om3 om3Var2 = hm3Var.f0;

@@ -24,17 +24,17 @@ public final class zu1 implements Runnable {
                 return;
             case 1:
                 gw1 gw1Var2 = qv1Var.a;
-                new rt8((e) gw1Var2, 8, true).show();
+                new st8((e) gw1Var2, 8, true).show();
                 gw1Var2.getMessagesController().P3();
                 return;
             case 2:
                 gw1 gw1Var3 = qv1Var.a;
-                new rt8((e) gw1Var3, 8, true).show();
+                new st8((e) gw1Var3, 8, true).show();
                 gw1Var3.getMessagesController().P3();
                 return;
             case 3:
                 gw1 gw1Var4 = qv1Var.a;
-                new rt8((e) gw1Var4, 8, true).show();
+                new st8((e) gw1Var4, 8, true).show();
                 gw1Var4.getMessagesController().P3();
                 return;
             case 4:
@@ -59,7 +59,7 @@ public final class zu1 implements Runnable {
                 return;
             default:
                 gw1 gw1Var7 = qv1Var.a;
-                gw1Var7.showDialog(new rt8((e) gw1Var7, 39, false));
+                gw1Var7.showDialog(new st8((e) gw1Var7, 39, false));
                 return;
         }
     }

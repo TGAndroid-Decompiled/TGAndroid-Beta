@@ -1,20 +1,17 @@
 package defpackage;
-
-import android.net.Uri;
-import java.util.Map;
 public final class ah6 {
-    public long a;
-    public ia3 b;
-    public long c;
-    public Uri d;
-    public Map e = ni9.h;
-    public long f;
-    public long g;
+    public final byte a;
+    public final int b;
 
-    public ah6(long j, ia3 ia3Var, long j2) {
-        this.a = j;
-        this.b = ia3Var;
-        this.d = ia3Var.a;
-        this.c = j2;
+    public ah6(int i, long j) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m7f.f(z);
+        this.a = i;
+        this.b = (int) j;
     }
 }

@@ -4,19 +4,19 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 public class z61 implements Iterable, Serializable {
-    public static final z61 c = new z61(yx5.b);
+    public static final z61 c = new z61(zx5.b);
     public static final y61 d;
     public int a = 0;
     public final byte[] b;
 
     static {
-        y61 elfVar;
+        y61 glfVar;
         if (rk.a()) {
-            elfVar = new utf((byte) 14);
+            glfVar = new wtf((byte) 14);
         } else {
-            elfVar = new elf((byte) 14);
+            glfVar = new glf((byte) 14);
         }
-        d = elfVar;
+        d = glfVar;
     }
 
     public z61(byte[] bArr) {
@@ -29,13 +29,13 @@ public class z61 implements Iterable, Serializable {
         if ((i | i2 | i4 | (i3 - i2)) < 0) {
             if (i >= 0) {
                 if (i2 < i) {
-                    vu3.g(o40.i(i, i2, "Beginning index larger than ending index: ", ", "));
+                    wu3.g(o40.i(i, i2, "Beginning index larger than ending index: ", ", "));
                     return 0;
                 }
-                vu3.g(o40.i(i2, i3, "End index: ", " >= "));
+                wu3.g(o40.i(i2, i3, "End index: ", " >= "));
                 return 0;
             }
-            vu3.g(io4.n(i, "Beginning index: ", " < 0"));
+            wu3.g(jo4.n(i, "Beginning index: ", " < 0"));
             return 0;
         }
         return i4;
@@ -70,10 +70,10 @@ public class z61 implements Iterable, Serializable {
                                     }
                                     return true;
                                 }
-                                xad.e(z61Var.size(), ps9.l(size, "Ran off end of other: 0, ", ", "));
+                                zad.e(z61Var.size(), qs9.l(size, "Ran off end of other: 0, ", ", "));
                                 return false;
                             }
-                            oqf.a(size, size());
+                            qqf.a(size, size());
                             return false;
                         }
                     } else {
@@ -138,7 +138,7 @@ public class z61 implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int size = size();
         if (size() <= 50) {
-            concat = hbf.a(this);
+            concat = jbf.a(this);
         } else {
             int i = i(0, 47, size());
             if (i == 0) {
@@ -146,7 +146,7 @@ public class z61 implements Iterable, Serializable {
             } else {
                 x61Var = new x61(this.b, l(), i);
             }
-            concat = hbf.a(x61Var).concat("...");
+            concat = jbf.a(x61Var).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

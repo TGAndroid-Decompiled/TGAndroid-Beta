@@ -1,48 +1,38 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class qc5 implements RequestDelegate {
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class qc5 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
+    public final vf5 b;
 
-    public qc5(hi6 hi6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = hi6Var;
-        this.b = z;
-        this.c = i;
+    public qc5(vf5 vf5Var, byte b) {
+        this.a = b;
+        this.b = vf5Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.d;
+        vf5 vf5Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new wt1((uf5) obj, tLObject, this.c, this.b, (byte) 5));
-                return;
-            case 1:
-                hi6 hi6Var = (hi6) obj;
-                if (tLObject instanceof Vector) {
-                    bm.f3(new wt1(hi6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
+                e S = LaunchActivity.S();
+                if (vf5Var.n2 && (S instanceof gw1)) {
+                    ((gw1) S).fa(true, true);
                     return;
                 }
                 return;
+            case 1:
+                vf5Var.dismiss();
+                return;
+            case 2:
+                vf5Var.g2 = null;
+                return;
             default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                vf5Var.u3 = null;
                 return;
         }
-    }
-
-    public qc5(nv7 nv7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = nv7Var;
-        this.c = i;
-        this.b = z;
     }
 }

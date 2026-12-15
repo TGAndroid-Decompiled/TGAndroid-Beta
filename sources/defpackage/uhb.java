@@ -1,27 +1,71 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class uhb implements xmc {
-    public final byte a;
-    public final vhb b;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
+public final class uhb extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile ih4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    public uhb(vhb vhbVar, byte b) {
-        this.a = b;
-        this.b = vhbVar;
+    public uhb(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        vhb vhbVar = this.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-        switch (b) {
-            case 0:
-                vhbVar.d(tL_messages_stickerSet);
-                return;
-            default:
-                vhbVar.b(tL_messages_stickerSet);
-                return;
+    public final void close() {
+        this.e = true;
+        ih4 ih4Var = this.c;
+        if (ih4Var != null) {
+            try {
+                ih4Var.close();
+            } catch (Throwable unused) {
+            }
         }
+    }
+
+    @Override
+    public final long getSize() {
+        return this.b;
+    }
+
+    @Override
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (!this.e) {
+            int i3 = -1;
+            if (j >= this.b) {
+                return -1;
+            }
+            if (i2 == 0) {
+                return 0;
+            }
+            if (this.c == null || j != this.d) {
+                ih4 ih4Var = this.c;
+                this.c = null;
+                if (ih4Var != null) {
+                    ih4Var.close();
+                }
+                ih4 ih4Var2 = new ih4();
+                ih4Var2.open(new ia3(j, this.a));
+                this.c = ih4Var2;
+                this.d = j;
+            }
+            int read = this.c.read(bArr, i, i2);
+            if (!this.e) {
+                if (read <= 0) {
+                    if (read == 0) {
+                        i3 = 0;
+                    }
+                    return i3;
+                }
+                this.d += read;
+                return read;
+            }
+            throw new IOException("closed");
+        }
+        throw new IOException("closed");
     }
 }

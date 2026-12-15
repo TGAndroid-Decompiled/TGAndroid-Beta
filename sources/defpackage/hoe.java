@@ -1,19 +1,17 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.Comparator;
-public abstract class hoe {
-    public static final Comparator a;
+public final class hoe implements gz7 {
+    public static final hoe a = new Object();
 
     static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(hoe.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = coe.a;
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        a = comparator;
+        throw new ClassCastException();
     }
 }

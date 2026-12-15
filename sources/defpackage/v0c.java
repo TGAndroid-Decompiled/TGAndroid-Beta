@@ -1,6 +1,8 @@
 package defpackage;
+public final class v0c {
+    public final w0c a;
 
-import org.telegram.tgnet.TLRPC;
-public interface v0c {
-    void a(TLRPC.WallPaper wallPaper);
+    public v0c(w0c w0cVar) {
+        this.a = w0cVar;
+    }
 }

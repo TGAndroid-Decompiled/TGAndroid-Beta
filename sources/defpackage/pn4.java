@@ -1,19 +1,23 @@
 package defpackage;
-public final class pn4 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public byte e;
-    public byte f;
-    public float g;
-    public float h;
-    public short i;
-    public float j;
-    public float k;
-    public final qn4 l;
 
-    public pn4(qn4 qn4Var) {
-        this.l = qn4Var;
+import java.io.Serializable;
+public final class pn4 {
+    public long a;
+    public Object b;
+    public Serializable c;
+    public Object d;
+
+    public final void a(f46 f46Var, boolean z) {
+        xb5 xb5Var = (xb5) this.d;
+        if (((f46) this.c) != f46Var) {
+            bm.r(xb5Var);
+            this.c = f46Var;
+            if (z) {
+                ((s3d) this.b).a(f46Var);
+            }
+            if (f46Var == f46.b || f46Var == f46.c) {
+                bm.g3(xb5Var, this.a);
+            }
+        }
     }
 }

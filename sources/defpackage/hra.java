@@ -1,50 +1,78 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class hra implements Runnable {
-    public final byte a;
-    public final ira b;
-    public final String c;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hra implements p4a, eq6 {
+    public final jra a;
 
-    public hra(ira iraVar, String str, byte b) {
-        this.a = b;
-        this.b = iraVar;
-        this.c = str;
+    public hra(jra jraVar) {
+        this.a = jraVar;
     }
 
     @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
-            case 0:
-                ira iraVar = this.b;
-                String str = this.c;
-                iraVar.getClass();
-                bm.f3(new hra(iraVar, str, (byte) 1));
-                return;
-            default:
-                ira iraVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                iraVar2.f = null;
-                if (!bf2.T(iraVar2.n) && iraVar2.s.g1 != null) {
-                    arrayList = new ArrayList(iraVar2.s.g1.participants.participants);
-                }
-                iraVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.b(new eq9(iraVar2, str2, arrayList, (byte) 26));
-                } else {
-                    iraVar2.r = 1;
-                }
-                p4a p4aVar = iraVar2.e;
-                if (bf2.T(iraVar2.n)) {
-                    j = iraVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                p4aVar.g(str2, false, false, true, false, j, false, 2, 1);
-                return;
+    public final uo6 S0() {
+        return null;
+    }
+
+    @Override
+    public final boolean T1(int i) {
+        return true;
+    }
+
+    @Override
+    public final boolean d(fq6 fq6Var, boolean z) {
+        int intValue = ((Integer) fq6Var.getTag()).intValue();
+        jra jraVar = this.a;
+        TLObject E = jraVar.E(intValue);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+            TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+            tL_chatChannelParticipant.channelParticipant = channelParticipant;
+            tL_chatChannelParticipant.user_id = bb7.C1(channelParticipant.peer);
+            tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+            tL_chatChannelParticipant.date = channelParticipant.date;
+            return jraVar.s.G1.g(tL_chatChannelParticipant, true, !z, fq6Var);
         }
+        return false;
+    }
+
+    @Override
+    public final void s(int i) {
+        jra jraVar = this.a;
+        jraVar.f();
+        if (i == 1) {
+            int i2 = jraVar.r - 1;
+            jraVar.r = i2;
+            if (i2 == 0) {
+                int i3 = 0;
+                while (true) {
+                    rsa rsaVar = jraVar.s;
+                    lra[] lraVarArr = rsaVar.n0;
+                    if (i3 < lraVarArr.length) {
+                        lra lraVar = lraVarArr[i3];
+                        if (lraVar.F == 7) {
+                            if (jraVar.h == 0) {
+                                lraVar.w.e(false, true);
+                            } else {
+                                rsaVar.j(lraVar.h, 0, null);
+                            }
+                        }
+                        i3++;
+                    } else {
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final uo6 u1() {
+        return null;
+    }
+
+    @Override
+    public final void l2(ArrayList arrayList) {
     }
 }

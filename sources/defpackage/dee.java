@@ -1,17 +1,18 @@
 package defpackage;
-public final class dee implements fz7 {
+public final class dee implements gz7 {
     public static final dee a = new Object();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+    public static final se4 b = new se4("inferenceCommonLogEvent", o40.o(l4c.o(dod.class, new wmd(1))));
+    public static final se4 c = new se4("options", o40.o(l4c.o(dod.class, new wmd(2))));
+    public static final se4 d = new se4("identifyLanguageResult", o40.o(l4c.o(dod.class, new wmd(3))));
+    public static final se4 e = new se4("identifyPossibleLanguagesResult", o40.o(l4c.o(dod.class, new wmd(4))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        z3f z3fVar = (z3f) obj;
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, z3fVar.a);
+        hz7Var.a(c, z3fVar.b);
+        hz7Var.a(d, z3fVar.c);
+        hz7Var.a(e, null);
     }
 }

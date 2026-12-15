@@ -1,29 +1,56 @@
 package defpackage;
-public final class pf8 implements nv7 {
-    public final int a;
-    public final xmc b;
-    public final nv7[] c;
 
-    public pf8(int i, xmc xmcVar, nv7[] nv7VarArr) {
-        this.a = i;
-        this.b = xmcVar;
-        this.c = nv7VarArr;
+import android.app.Activity;
+public final class pf8 implements zmc {
+    public final byte a;
+    public final String[] b;
+    public final Activity c;
+    public final zmc d;
+
+    public pf8(String[] strArr, Activity activity, zmc zmcVar, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = activity;
+        this.d = zmcVar;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = rv7.u5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            String[] strArr = (String[]) objArr[1];
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                xmc xmcVar = this.b;
-                if (xmcVar != null) {
-                    xmcVar.a(iArr);
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        zmc zmcVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
+        int[] iArr = (int[]) obj;
+        switch (b) {
+            case 0:
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    }
                 }
-                rv7.e().n(this.c[0], i3);
-            }
+                zmcVar.a(Boolean.valueOf(z));
+                return;
+            default:
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length2) {
+                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                            i2++;
+                        }
+                    } else {
+                        z = true;
+                    }
+                }
+                zmcVar.a(Boolean.valueOf(z));
+                return;
         }
     }
 }

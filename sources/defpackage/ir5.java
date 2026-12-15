@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface ir5 extends IInterface {
-    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
+import android.os.Binder;
+public abstract class ir5 extends Binder implements jr5 {
+    public static final int a = 0;
 }

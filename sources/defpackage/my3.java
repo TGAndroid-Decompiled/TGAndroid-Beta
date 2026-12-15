@@ -1,11 +1,5 @@
 package defpackage;
-
-import android.graphics.drawable.Drawable;
-public abstract class my3 extends Drawable {
-    public boolean a = false;
-    public int b = 268435456;
-
-    public abstract boolean a();
-
-    public abstract void b();
+public final class my3 {
+    public byte a;
+    public short b;
 }

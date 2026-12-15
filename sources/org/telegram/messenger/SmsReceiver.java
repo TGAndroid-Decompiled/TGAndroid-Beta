@@ -42,7 +42,7 @@ public class SmsReceiver extends BroadcastReceiver {
                     }
                 }
             } catch (Throwable th) {
-                bg4.g(th, true);
+                cg4.g(th, true);
             }
         }
     }

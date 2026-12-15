@@ -19,7 +19,7 @@ public final class z01 {
                 sb.append(", ch=");
                 sb.append(this.b);
                 sb.append(", q=");
-                return ps9.k(sb, this.d, "}");
+                return qs9.k(sb, this.d, "}");
             default:
                 return super.toString();
         }

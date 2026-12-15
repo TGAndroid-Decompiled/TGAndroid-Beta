@@ -44,7 +44,7 @@ public final class rq0 extends Drawable {
         float M = (rectF.right + bm.M(8.0f)) - this.h.e(false, this.f);
         if (d > 0.0f) {
             canvas.save();
-            canvas.translate(M, io4.z(1.0f, d, bm.M(6.16f), bm.M(8.0f)));
+            canvas.translate(M, jo4.z(1.0f, d, bm.M(6.16f), bm.M(8.0f)));
             canvas.drawPath(this.d, paint);
             canvas.restore();
         }

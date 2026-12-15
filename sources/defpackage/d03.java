@@ -1,6 +1,6 @@
 package defpackage;
 public interface d03 {
-    Object fold(Object obj, gw4 gw4Var);
+    Object fold(Object obj, hw4 hw4Var);
 
     b03 get(c03 c03Var);
 

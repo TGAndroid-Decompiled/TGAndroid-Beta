@@ -1,15 +1,16 @@
 package defpackage;
-public final class b16 extends v2 {
-    public static final b16 e = new b16(new Object[0]);
-    public final Object[] d;
 
-    public b16(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
+import java.util.Iterator;
+public final class b16 extends fdc {
+    public final dw4 b;
+
+    public b16(Iterator it, dw4 dw4Var) {
+        super(it);
+        this.b = dw4Var;
     }
 
     @Override
-    public final Object a(int i) {
-        return this.d[i];
+    public final Object a(Object obj) {
+        return this.b.apply(obj);
     }
 }

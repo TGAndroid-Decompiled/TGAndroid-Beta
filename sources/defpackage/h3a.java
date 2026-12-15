@@ -1,107 +1,33 @@
 package defpackage;
+public class h3a extends c2 implements n03 {
+    public final qz2 e;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.view.View;
-public final class h3a extends Drawable {
-    public final byte a;
-    public int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-
-    public h3a(View view, View view2, xha xhaVar, int i) {
-        this.a = (byte) 1;
-        this.d = view;
-        this.e = view2;
-        this.f = xhaVar;
-        this.b = i;
-        this.c = new RectF();
+    public h3a(qz2 qz2Var, d03 d03Var) {
+        super(d03Var, true);
+        this.e = qz2Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                vc6 vc6Var = (vc6) obj4;
-                if (this.b > 0) {
-                    RectF rectF = bm.P;
-                    rectF.set(getBounds());
-                    float f = rectF.left;
-                    CornerPathEffect cornerPathEffect = vc6.w;
-                    rectF.left = f - (bm.M(5.0f) / 2.0f);
-                    canvas.save();
-                    canvas.saveLayerAlpha(rectF, this.b, 31);
-                    int[] iArr = (int[]) obj3;
-                    canvas.translate(iArr[0], iArr[1]);
-                    canvas.drawPath(vc6Var, (Paint) obj2);
-                    canvas.clipPath(vc6Var);
-                    ((StaticLayout) obj).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                Rect bounds = getBounds();
-                RectF rectF2 = (RectF) obj4;
-                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-                xha xhaVar = (xha) obj;
-                cyb.G1((View) obj3, (View) obj2, xhaVar);
-                float f2 = this.b;
-                canvas.drawRoundRect(rectF2, f2, f2, xhaVar.b(1.0f, 1));
-                return;
+    public final boolean A() {
+        return true;
+    }
+
+    @Override
+    public void f(Object obj) {
+        xhc.c(f1f.a(this.e), dae.a(obj));
+    }
+
+    @Override
+    public void g(Object obj) {
+        this.e.resumeWith(dae.a(obj));
+    }
+
+    @Override
+    public final n03 getCallerFrame() {
+        qz2 qz2Var = this.e;
+        if (qz2Var instanceof n03) {
+            return (n03) qz2Var;
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b = i;
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    public h3a(vc6 vc6Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
-        this.a = (byte) 0;
-        this.c = vc6Var;
-        this.d = iArr;
-        this.e = paint;
-        this.f = staticLayout;
-        this.b = 255;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+        return null;
     }
 }

@@ -1,67 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class se9 extends FrameLayout {
-    public final ud0 a;
-    public final TextView b;
-    public ne9 c;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class se9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final j49 e;
+    public final zmc f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
 
-    public se9(int i, yxb yxbVar, Context context) {
-        super(context);
-        this.a = new ud0(i, this, bm.M(24.0f), bm.M(10.0f), bm.O(1.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        ezb.X(textView, cyb.y8, yxbVar);
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(19);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextSize(1, 16.0f);
-        setPadding(bm.M(16.0f), 0, bm.M(68.0f), 0);
-        addView(textView, h3f.g());
+    public se9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, j49 j49Var, zmc zmcVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = j49Var;
+        this.f = zmcVar;
     }
 
-    public final wjc a(e eVar, long j, int i, byte[] bArr, int i2, xmc xmcVar) {
-        ne9 ne9Var = this.c;
-        if (ne9Var != null) {
-            return ne9Var;
+    public final void a() {
+        int i;
+        if (!this.h && !this.i) {
+            this.i = true;
+            TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
+            String str = this.g;
+            if (str != null) {
+                i = 10;
+            } else {
+                i = 15;
+            }
+            tL_messages_getPollVotes.limit = i;
+            tL_messages_getPollVotes.peer = this.b;
+            tL_messages_getPollVotes.id = this.c;
+            tL_messages_getPollVotes.option = this.d;
+            tL_messages_getPollVotes.offset = str;
+            ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new tc((byte) 0), new ne9(this, (byte) 1));
         }
-        re9 re9Var = new re9(eVar.getCurrentAccount(), eVar.getMessagesController().j1(j), i, bArr, new i49(this, (byte) 10), xmcVar);
-        bm.g3(new i49(re9Var, (byte) 11), 1000L);
-        ne9 ne9Var2 = new ne9(eVar, new me9(re9Var, (byte) 0), i2);
-        this.c = ne9Var2;
-        ne9Var2.h3.r = false;
-        ne9Var2.k(new ok1(this, re9Var, (byte) 10));
-        return this.c;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int width = getWidth() - bm.M(11.0f);
-        ud0 ud0Var = this.a;
-        ud0Var.setBounds(width - ((int) ud0Var.c.d.f.a), bm.M(12.0f), getWidth() - bm.M(11.0f), bm.M(24.0f) + bm.M(12.0f));
-        ud0Var.c(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
     }
 }

@@ -1,103 +1,36 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
-public final class ti5 implements View.OnKeyListener {
-    public final byte a;
-    public boolean b;
-    public final e c;
+import android.content.Context;
+public final class ti5 extends tu4 {
+    public final cj5 r;
 
-    public ti5(e eVar, byte b) {
-        this.a = b;
-        this.c = eVar;
+    public ti5(cj5 cj5Var, Context context, int i) {
+        super(context, i);
+        this.r = cj5Var;
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        e eVar = this.c;
-        boolean z = true;
-        switch (b) {
-            case 0:
-                bj5 bj5Var = (bj5) eVar;
-                if (i == 67) {
-                    if (keyEvent.getAction() == 0) {
-                        if (bj5Var.f.r.length() != 0) {
-                            z = false;
-                        }
-                        this.b = z;
-                    } else if (keyEvent.getAction() == 1 && this.b && !bj5Var.b0.isEmpty()) {
-                        bj5Var.h.c((ij5) o40.h(1, bj5Var.b0));
-                        bj5Var.y0();
-                        bj5Var.n0();
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
-                ArrayList arrayList = usersSelectActivity.Q;
-                if (i == 67) {
-                    if (keyEvent.getAction() == 0) {
-                        if (usersSelectActivity.c.length() != 0) {
-                            z = false;
-                        }
-                        this.b = z;
-                    } else if (keyEvent.getAction() == 1 && this.b && !arrayList.isEmpty()) {
-                        ij5 ij5Var = (ij5) o40.h(1, arrayList);
-                        usersSelectActivity.b.b(ij5Var);
-                        if (usersSelectActivity.y == 2) {
-                            if (ij5Var.getUid() == -9223372036854775800L) {
-                                usersSelectActivity.L &= -2;
-                            } else if (ij5Var.getUid() == -9223372036854775799L) {
-                                usersSelectActivity.L &= -3;
-                            } else if (ij5Var.getUid() == Long.MIN_VALUE) {
-                                usersSelectActivity.L &= -5;
-                            } else if (ij5Var.getUid() == -9223372036854775807L) {
-                                usersSelectActivity.L &= -9;
-                            }
-                        } else if (ij5Var.getUid() == Long.MIN_VALUE) {
-                            int i2 = usersSelectActivity.L;
-                            int i3 = lj7.w5;
-                            usersSelectActivity.L = i2 & (-2);
-                        } else if (ij5Var.getUid() == -9223372036854775807L) {
-                            int i4 = usersSelectActivity.L;
-                            int i5 = lj7.w5;
-                            usersSelectActivity.L = i4 & (-3);
-                        } else if (ij5Var.getUid() == -9223372036854775806L) {
-                            int i6 = usersSelectActivity.L;
-                            int i7 = lj7.w5;
-                            usersSelectActivity.L = i6 & (-5);
-                        } else if (ij5Var.getUid() == -9223372036854775805L) {
-                            int i8 = usersSelectActivity.L;
-                            int i9 = lj7.w5;
-                            usersSelectActivity.L = i8 & (-9);
-                        } else if (ij5Var.getUid() == -9223372036854775804L) {
-                            int i10 = usersSelectActivity.L;
-                            int i11 = lj7.w5;
-                            usersSelectActivity.L = i10 & (-17);
-                        } else if (ij5Var.getUid() == -9223372036854775803L) {
-                            int i12 = usersSelectActivity.L;
-                            int i13 = lj7.w5;
-                            usersSelectActivity.L = i12 & (-33);
-                        } else if (ij5Var.getUid() == -9223372036854775802L) {
-                            int i14 = usersSelectActivity.L;
-                            int i15 = lj7.w5;
-                            usersSelectActivity.L = i14 & (-65);
-                        } else if (ij5Var.getUid() == -9223372036854775801L) {
-                            int i16 = usersSelectActivity.L;
-                            int i17 = lj7.w5;
-                            usersSelectActivity.L = i16 & (-129);
-                        }
-                        usersSelectActivity.e0();
-                        usersSelectActivity.b0();
-                        return true;
-                    }
-                }
-                return false;
+    public final void a(jj5 jj5Var) {
+        super.a(jj5Var);
+        this.r.w0();
+    }
+
+    @Override
+    public final void b() {
+        super.b();
+        this.r.w0();
+    }
+
+    @Override
+    public final void c(jj5 jj5Var) {
+        cj5 cj5Var = this.r;
+        if (jj5Var == cj5Var.Y) {
+            cj5Var.Y = null;
         }
+        if (jj5Var == cj5Var.Z) {
+            cj5Var.Z = null;
+        }
+        super.c(jj5Var);
+        cj5Var.w0();
     }
 }

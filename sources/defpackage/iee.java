@@ -1,19 +1,28 @@
 package defpackage;
 
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-public final class iee extends c4 {
-    public static final Parcelable.Creator<iee> CREATOR = new hee((byte) 8);
-    public final String a;
+public final class iee implements IInterface {
+    public final IBinder a;
 
-    public iee(String str) {
-        this.a = str;
+    public iee(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 2, this.a);
-        m9f.s(parcel, r);
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

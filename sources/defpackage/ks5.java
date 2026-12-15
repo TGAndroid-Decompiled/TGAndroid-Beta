@@ -1,82 +1,144 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class ks5 extends Drawable {
-    public byte[] a;
-    public final Paint b = new Paint();
-    public final int[] c = {-1, -2758925, -13805707, -13657655};
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ks5 extends e {
+    public k7a a;
+    public int b;
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte[] bArr = this.a;
-        if (bArr != null) {
-            int length = bArr.length;
-            int[] iArr = this.c;
-            Paint paint = this.b;
-            if (length == 16) {
-                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
-                float f = 8.0f * floor;
-                float B = zu2.B(getBounds().width(), f, 2.0f, 0.0f);
-                float B2 = zu2.B(getBounds().height(), f, 2.0f, 0.0f);
-                int i = 0;
-                for (int i2 = 0; i2 < 8; i2++) {
-                    int i3 = 0;
-                    while (i3 < 8) {
-                        int i4 = i + 2;
-                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
-                        float f2 = (i3 * floor) + B;
-                        float f3 = i2 * floor;
-                        canvas.drawRect(f2, f3 + B2, f2 + floor, f3 + floor + B2, paint);
-                        i3++;
-                        i = i4;
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(eyb.U6));
+        hashSet.add(Integer.valueOf(eyb.X5));
+        hashSet.add(Integer.valueOf(eyb.A6));
+        hashSet.add(Integer.valueOf(eyb.v6));
+        hashSet.add(Integer.valueOf(eyb.D6));
+    }
+
+    @Override
+    public final View createView(Context context) {
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setTitle(ii6.M0(2131751091, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 29));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        u1 u1Var = new u1(context, (byte) 9);
+        u1Var.setOrientation(1);
+        k7a k7aVar = new k7a(context, u1Var, this.resourceProvider, false);
+        this.a = k7aVar;
+        k7aVar.setFillViewport(true);
+        this.a.setVerticalScrollBarEnabled(false);
+        gzb.h(eyb.U6, this.resourceProvider, this.a);
+        this.a.addView(u1Var, new FrameLayout.LayoutParams(-1, -2));
+        frameLayout.addView(this.a, j3f.c(-1.0f, -1));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setTag(-33024);
+        frameLayout2.setPadding(0, bm.M(8.0f), 0, bm.M(12.0f));
+        u1Var.addView(frameLayout2, j3f.o(-1, -2));
+        d83 d83Var = new d83(this, context, frameLayout2, (byte) 1);
+        d83Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        this.a.addOnLayoutChangeListener(new bm1(d83Var, (byte) 5));
+        frameLayout2.addView(d83Var, j3f.e(-1, -2, 1));
+        TextView textView = new TextView(context);
+        gzb.h(eyb.X5, this.resourceProvider, textView);
+        gzb.X(textView, eyb.A6, this.resourceProvider);
+        textView.setGravity(17);
+        textView.setTypeface(Typeface.MONOSPACE);
+        textView.setTextSize(1, 16.0f);
+        textView.setLineSpacing(bm.M(2.0f), 1.0f);
+        textView.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
+        u1Var.addView(textView, j3f.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        textView2.setTag(-33024);
+        gzb.X(textView2, eyb.v6, this.resourceProvider);
+        gzb.G(textView2, eyb.D6, this.resourceProvider);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setLinksClickable(true);
+        textView2.setClickable(true);
+        textView2.setGravity(17);
+        textView2.setMovementMethod(new xl((byte) 2));
+        textView2.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), bm.M(12.0f));
+        u1Var.addView(textView2, j3f.o(-1, -2));
+        TLRPC.EncryptedChat a1 = mj7.s1(this.currentAccount).a1(Integer.valueOf(this.b));
+        if (a1 != null) {
+            ls5 ls5Var = new ls5();
+            d83Var.setImageDrawable(ls5Var);
+            byte[] bArr = a1.key_hash;
+            ls5Var.a = bArr;
+            if (bArr == null) {
+                byte[] bArr2 = new byte[16];
+                System.arraycopy(Utilities.n(a1.auth_key), 0, bArr2, 0, 16);
+                ls5Var.a = bArr2;
+                a1.key_hash = bArr2;
+            }
+            ls5Var.invalidateSelf();
+            TLRPC.User X1 = mj7.s1(this.currentAccount).X1(Long.valueOf(a1.user_id));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            byte[] bArr3 = a1.key_hash;
+            if (bArr3.length > 16) {
+                String f = Utilities.f(bArr3);
+                for (int i = 0; i < 32; i++) {
+                    if (i != 0) {
+                        if (i % 8 == 0) {
+                            spannableStringBuilder.append('\n');
+                        } else if (i % 4 == 0) {
+                            spannableStringBuilder.append(' ');
+                        }
+                    }
+                    int i2 = i << 1;
+                    spannableStringBuilder.append((CharSequence) f.substring(i2, i2 + 2));
+                    if (i % 8 != 7) {
+                        spannableStringBuilder.append(' ');
                     }
                 }
-                return;
             }
-            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
-            float f4 = 12.0f * floor2;
-            float B3 = zu2.B(getBounds().width(), f4, 2.0f, 0.0f);
-            float B4 = zu2.B(getBounds().height(), f4, 2.0f, 0.0f);
-            int i5 = 0;
-            int i6 = 0;
-            while (i6 < 12) {
-                int i7 = i5;
-                for (int i8 = 0; i8 < 12; i8++) {
-                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
-                    float f5 = (i8 * floor2) + B3;
-                    float f6 = i6 * floor2;
-                    canvas.drawRect(f5, f6 + B4, f5 + floor2, f6 + floor2 + B4, paint);
-                    i7 += 2;
-                }
-                i6++;
-                i5 = i7;
+            textView.setText(spannableStringBuilder.toString());
+            spannableStringBuilder.clear();
+            String str = X1.first_name;
+            spannableStringBuilder.append((CharSequence) bm.V2(ii6.a0("EncryptionKeyDescription", null, 2131751090, str, str)));
+            int indexOf = spannableStringBuilder.toString().indexOf("telegram.org");
+            if (indexOf != -1) {
+                spannableStringBuilder.setSpan(new oic(ii6.M0(2131751089, null), null), indexOf, indexOf + 12, 33);
             }
+            textView2.setText(spannableStringBuilder);
         }
+        return this.fragmentView;
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(32.0f);
+    public final k7a getScrollViewForSimpleGlass() {
+        return this.a;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(32.0f);
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final boolean onFragmentCreate() {
+        this.b = getArguments().getInt("chat_id");
+        return super.onFragmentCreate();
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

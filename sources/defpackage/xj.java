@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.widget.TextView;
-public final class xj extends fd6 {
+public final class xj extends gd6 {
     @Override
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(qy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+        super.setText(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

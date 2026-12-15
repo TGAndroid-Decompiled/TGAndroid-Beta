@@ -42,7 +42,7 @@ public final class bz extends AnimatorListenerAdapter {
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        mza mzaVar;
+        nza nzaVar;
         byte b = this.a;
         b32 b32Var = this.b;
         switch (b) {
@@ -53,7 +53,7 @@ public final class bz extends AnimatorListenerAdapter {
                     b32Var.E = (byte) 0;
                     bm.f3(new c1(this, (byte) 29));
                 }
-                rv7.e().k(102, 512);
+                sv7.e().k(102, 512);
                 return;
             case 1:
                 if (b32Var.A3 == animator) {
@@ -63,7 +63,7 @@ public final class bz extends AnimatorListenerAdapter {
                 return;
             default:
                 AnimatorSet animatorSet2 = b32Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator) && (mzaVar = b32Var.R3) != null && !mzaVar.f) {
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (nzaVar = b32Var.R3) != null && !nzaVar.f) {
                     ip1 ip1Var = b32Var.T3;
                     b32Var.T3 = null;
                     if (ip1Var != null) {

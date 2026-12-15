@@ -10,7 +10,7 @@ public final class wd extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         if (this.b > 0.0f && Color.alpha(this.a) > 0) {
-            canvas.drawColor(cyb.p1(this.b, this.a));
+            canvas.drawColor(eyb.p1(this.b, this.a));
         }
         super.dispatchDraw(canvas);
     }

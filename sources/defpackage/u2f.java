@@ -1,17 +1,14 @@
 package defpackage;
-public final class u2f implements fz7 {
-    public static final u2f a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
-    }
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class u2f {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static boolean a(defpackage.c46 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u2f.a(c46, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

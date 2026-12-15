@@ -1,8 +1,4 @@
 package defpackage;
-public class pob extends nc3 {
-    public long r;
-
-    public pob() {
-        super(1, 0);
-    }
+public interface pob {
+    public static final lx8 A = new lx8((byte) 21);
 }

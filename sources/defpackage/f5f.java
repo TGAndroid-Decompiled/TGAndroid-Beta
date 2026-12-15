@@ -1,21 +1,17 @@
 package defpackage;
+public final class f5f implements gz7 {
+    public static final f5f a = new Object();
 
-import java.io.Serializable;
-public enum f5f {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(iye.class, iye.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+    static {
+        l4c.y(l4c.p(zxd.class, new uvd(1)));
+    }
 
-    f5f(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

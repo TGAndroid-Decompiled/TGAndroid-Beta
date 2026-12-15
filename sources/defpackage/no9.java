@@ -1,43 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import java.util.HashSet;
-public final class no9 extends View implements vxb {
-    public final yxb a;
-    public final Paint b;
-    public wl0 c;
+public final class no9 extends hic {
+    public static final int b = 0;
 
-    public no9(Context context, yxb yxbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = yxbVar;
-        updateColors();
+    static {
+        hic.h(new hic());
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(cyb.ol));
-    }
-
-    public wl0 getRow() {
-        return this.c;
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        ((oo9) view).c = (wl0) iicVar.H;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, bm.M(6.0f), getMeasuredWidth(), bm.M(6.0f) + 1, this.b);
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new oo9(context, aybVar);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(6.0f) + 1);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.b.setColor(cyb.u0(cyb.ol, this.a));
+    public final boolean f() {
+        return false;
     }
 }

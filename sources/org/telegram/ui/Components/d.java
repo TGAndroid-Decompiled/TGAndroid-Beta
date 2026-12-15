@@ -67,9 +67,9 @@ public final class d {
         gw1 gw1Var = chatActivityEnterView.E3;
         if (gw1Var != null) {
             gw1Var.ed();
-            bpb bpbVar = gw1Var.s1;
-            if (bpbVar != null) {
-                bpbVar.e();
+            fpb fpbVar = gw1Var.s1;
+            if (fpbVar != null) {
+                fpbVar.e();
             }
         }
     }
@@ -78,7 +78,7 @@ public final class d {
         ChatActivityEnterView chatActivityEnterView = this.a;
         by1 by1Var = chatActivityEnterView.R0;
         SparseArray sparseArray = chatActivityEnterView.C1;
-        int i2 = cyb.Fl;
+        int i2 = eyb.Fl;
         int i3 = ChatActivityEnterView.U7;
         int I0 = chatActivityEnterView.I0(i2);
         if (f <= 0.004f) {
@@ -136,9 +136,9 @@ public final class d {
             chatActivityEnterView.c2(z);
         }
         chatActivityEnterView.v2();
-        qyb qybVar = chatActivityEnterView.e2;
-        if (qybVar != null) {
-            qybVar.invalidate();
+        syb sybVar = chatActivityEnterView.e2;
+        if (sybVar != null) {
+            sybVar.invalidate();
         }
         dy1 dy1Var = chatActivityEnterView.g2;
         if (dy1Var != null) {

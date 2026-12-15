@@ -1,143 +1,240 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.io.IOException;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.webrtc.DtmfSender;
-import org.webrtc.EglThread;
-import org.webrtc.JniCommon;
-import org.webrtc.NativeLifecycleLock;
-public final class vu3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, pw4, dz4, Vector.TLDeserializer, edc, et2, re6, se6, vd, Continuation {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import java.lang.reflect.InvocationTargetException;
+public class vu3 extends ListView {
+    public final Rect a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public tu3 h;
+    public boolean n;
+    public final boolean r;
+    public boolean s;
+    public ne6 w;
+    public p1 x;
 
-    public vu3(byte b) {
-        this.a = b;
+    public vu3(Context context, boolean z) {
+        super(context, null, 2130968772);
+        this.a = new Rect();
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = 0;
+        this.r = z;
+        setCacheColorHint(0);
     }
 
-    public static void c(Object obj, String str) {
-        throw new IOException(str + obj);
+    public final int a(int i, int i2) {
+        int i3;
+        int listPaddingTop = getListPaddingTop();
+        int listPaddingBottom = getListPaddingBottom();
+        int dividerHeight = getDividerHeight();
+        Drawable divider = getDivider();
+        ListAdapter adapter = getAdapter();
+        int i4 = listPaddingTop + listPaddingBottom;
+        if (adapter == null) {
+            return i4;
+        }
+        dividerHeight = (dividerHeight <= 0 || divider == null) ? 0 : 0;
+        int count = adapter.getCount();
+        int i5 = 0;
+        View view = null;
+        for (int i6 = 0; i6 < count; i6++) {
+            int itemViewType = adapter.getItemViewType(i6);
+            if (itemViewType != i5) {
+                view = null;
+                i5 = itemViewType;
+            }
+            view = adapter.getView(i6, view, this);
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (layoutParams == null) {
+                layoutParams = generateDefaultLayoutParams();
+                view.setLayoutParams(layoutParams);
+            }
+            int i7 = layoutParams.height;
+            if (i7 > 0) {
+                i3 = View.MeasureSpec.makeMeasureSpec(i7, 1073741824);
+            } else {
+                i3 = 0;
+            }
+            view.measure(i, i3);
+            view.forceLayout();
+            if (i6 > 0) {
+                i4 += dividerHeight;
+            }
+            i4 += view.getMeasuredHeight();
+            if (i4 >= i2) {
+                return i2;
+            }
+        }
+        return i4;
     }
 
-    public static void d(String str) {
-        throw new IOException(str);
-    }
-
-    public static void f(String str, Throwable th) {
-        throw new IllegalStateException(str, th);
-    }
-
-    public static void g(String str) {
-        throw new IndexOutOfBoundsException(str);
+    public final boolean b(int r18, android.view.MotionEvent r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vu3.b(int, android.view.MotionEvent):boolean");
     }
 
     @Override
-    public final Object H(mo2 mo2Var) {
-        switch (this.a) {
-            case 12:
-                return (ScheduledExecutorService) ExecutorsRegistrar.a.get();
-            case 13:
-                return (ScheduledExecutorService) ExecutorsRegistrar.c.get();
-            case 14:
-                return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
-            default:
-                x86 x86Var = ExecutorsRegistrar.a;
-                return qic.a;
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable selector;
+        Rect rect = this.a;
+        if (!rect.isEmpty() && (selector = getSelector()) != null) {
+            selector.setBounds(rect);
+            selector.draw(canvas);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void drawableStateChanged() {
+        if (this.x == null) {
+            super.drawableStateChanged();
+            tu3 tu3Var = this.h;
+            if (tu3Var != null) {
+                tu3Var.b = true;
+            }
+            Drawable selector = getSelector();
+            if (selector != null && this.s && isPressed()) {
+                selector.setState(getDrawableState());
+            }
         }
     }
 
     @Override
-    public final e41 a(m41 m41Var) {
-        return m41Var.k(false);
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        zia ziaVar = (zia) obj;
-        String u = aja.b.u(ziaVar);
-        u.getClass();
-        ziaVar.getClass();
-        Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
-        byte[] bytes = u.getBytes(wl1.a);
-        bytes.getClass();
-        return bytes;
-    }
-
-    @Override
-    public final Object call(long j) {
-        Integer lambda$interToneGap$4;
-        lambda$interToneGap$4 = DtmfSender.lambda$interToneGap$4(j);
-        return lambda$interToneGap$4;
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final void dispose(long j) {
-        JniCommon.nativeReleaseRef(j);
-    }
-
-    @Override
-    public final void e(Object obj, ho4 ho4Var) {
-        ((vo8) obj).d(new uo8(ho4Var));
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        vo8 vo8Var = (vo8) obj;
-        switch (this.a) {
-            case 17:
-                vo8Var.F(new c94(2, new RuntimeException("Player release timed out."), 1003));
-                return;
-            default:
-                vo8Var.onRenderedFirstFrame();
-                return;
+    public final boolean hasFocus() {
+        if (!this.r && !super.hasFocus()) {
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final Object n(Object obj) {
-        Integer num = (Integer) obj;
-        int i = o54.U2;
-        return 0;
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        deVar.dismiss();
-    }
-
-    @Override
-    public final boolean onRelease(EglThread eglThread) {
-        boolean lambda$create$1;
-        lambda$create$1 = EglThread.lambda$create$1(eglThread);
-        return lambda$create$1;
-    }
-
-    @Override
-    public final Object then(Task task) {
-        int i;
-        switch (this.a) {
-            case 21:
-                i = 403;
-                break;
-            default:
-                i = -1;
-                break;
+    public final boolean hasWindowFocus() {
+        if (!this.r && !super.hasWindowFocus()) {
+            return false;
         }
-        return Integer.valueOf(i);
+        return true;
     }
 
-    public vu3(Object obj, byte b) {
-        this.a = b;
+    @Override
+    public final boolean isFocused() {
+        if (!this.r && !super.isFocused()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean isInTouchMode() {
+        if ((this.r && this.n) || super.isInTouchMode()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.x = null;
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public boolean onHoverEvent(MotionEvent motionEvent) {
+        int i = Build.VERSION.SDK_INT;
+        if (i < 26) {
+            return super.onHoverEvent(motionEvent);
+        }
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 10 && this.x == null) {
+            p1 p1Var = new p1(this, (byte) 29);
+            this.x = p1Var;
+            post(p1Var);
+        }
+        boolean onHoverEvent = super.onHoverEvent(motionEvent);
+        if (actionMasked != 9 && actionMasked != 7) {
+            setSelection(-1);
+            return onHoverEvent;
+        }
+        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
+        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
+            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
+            if (childAt.isEnabled()) {
+                requestFocus();
+                if (i >= 30 && ru3.d) {
+                    try {
+                        ru3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
+                        ru3.b.invoke(this, Integer.valueOf(pointToPosition));
+                        ru3.c.invoke(this, Integer.valueOf(pointToPosition));
+                    } catch (IllegalAccessException e) {
+                        e.printStackTrace();
+                    } catch (InvocationTargetException e2) {
+                        e2.printStackTrace();
+                    }
+                } else {
+                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
+                }
+            }
+            Drawable selector = getSelector();
+            if (selector != null && this.s && isPressed()) {
+                selector.setState(getDrawableState());
+            }
+        }
+        return onHoverEvent;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
+        }
+        p1 p1Var = this.x;
+        if (p1Var != null) {
+            vu3 vu3Var = (vu3) p1Var.b;
+            vu3Var.x = null;
+            vu3Var.removeCallbacks(p1Var);
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setListSelectionHidden(boolean z) {
+        this.n = z;
+    }
+
+    @Override
+    public void setSelector(Drawable drawable) {
+        tu3 tu3Var = null;
+        if (drawable != 0) {
+            ?? drawable2 = new Drawable();
+            Drawable drawable3 = drawable2.a;
+            if (drawable3 != null) {
+                drawable3.setCallback(null);
+            }
+            drawable2.a = drawable;
+            drawable.setCallback(drawable2);
+            drawable2.b = true;
+            tu3Var = drawable2;
+        }
+        this.h = tu3Var;
+        super.setSelector(tu3Var);
+        Rect rect = new Rect();
+        if (drawable != 0) {
+            drawable.getPadding(rect);
+        }
+        this.b = rect.left;
+        this.c = rect.top;
+        this.d = rect.right;
+        this.e = rect.bottom;
     }
 }

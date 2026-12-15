@@ -1,5 +1,5 @@
 package defpackage;
-public final class l22 implements lwa {
+public final class l22 implements mwa {
     public final b32 a;
 
     public l22(b32 b32Var) {

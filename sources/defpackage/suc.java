@@ -1,38 +1,19 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
-public final class suc extends LinearLayout {
-    public final wuc a;
+import android.content.Context;
+public final class suc extends bx8 {
+    public final yuc W;
 
-    public suc(wuc wucVar, Activity activity) {
-        super(activity);
-        this.a = wucVar;
+    public suc(yuc yucVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.W = yucVar;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPServiceState sharedState = VoIPService.getSharedState();
-        CharSequence text = this.a.F.getText();
-        if (sharedState != null && !TextUtils.isEmpty(text)) {
-            StringBuilder sb = new StringBuilder(text);
-            sb.append(", ");
-            if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
-                sb.append(hi6.M0(2131742851, null));
-            } else {
-                sb.append(hi6.M0(2131742854, null));
-            }
-            long callDuration = sharedState.getCallDuration();
-            if (callDuration > 0) {
-                sb.append(", ");
-                sb.append(hi6.z((int) (callDuration / 1000)));
-            }
-            accessibilityNodeInfo.setText(sb);
-        }
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        yuc yucVar = this.W;
+        yucVar.Z.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], yucVar.Z.getMeasuredWidth()};
     }
 }

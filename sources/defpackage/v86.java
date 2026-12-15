@@ -1,38 +1,57 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-public enum v86 {
-    DEFAULT("DefaultIcon", 2131231496, 2131558426, 2131754222, false),
-    VINTAGE("VintageIcon", 2131231491, 2131558419, 2131754218, false),
-    AQUA("AquaIcon", 2131231485, 2131558426, 2131754224, false),
-    PREMIUM("PremiumIcon", 2131231482, 2131558407, 2131754220, true),
-    TURBO("TurboIcon", 2131231488, 2131558414, 2131754219, true),
-    NOX("NoxIcon", 2131558402, 2131558426, 2131754221, true);
-    
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class v86 extends c4 {
+    public static final Parcelable.Creator<v86> CREATOR = new fpd((byte) 26);
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final a63 d;
 
-    v86(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public v86() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v86.<init>():void");
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName == null) {
-            String packageName = context.getPackageName();
-            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
-            this.f = componentName2;
-            return componentName2;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return componentName;
+        if (!(obj instanceof v86)) {
+            return false;
+        }
+        v86 v86Var = (v86) obj;
+        if (this.a == v86Var.a && ef1.d(this.b, v86Var.b) && this.c == v86Var.c && ef1.d(this.d, v86Var.d)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
+    }
+
+    public final String toString() {
+        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        o9f.l(parcel, 3, this.b);
+        o9f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        o9f.k(parcel, 5, this.d, i);
+        o9f.s(parcel, r);
+    }
+
+    public v86(boolean z, String str, boolean z2, a63 a63Var) {
+        this.a = z;
+        this.b = str;
+        this.c = z2;
+        this.d = a63Var;
     }
 }

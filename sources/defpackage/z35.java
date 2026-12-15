@@ -1,58 +1,113 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
-public final class z35 implements d55, m45 {
-    public final int a;
-    public final a45 b;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class z35 {
+    public final RenderNode e;
+    public final RenderNode f;
+    public final RenderNode g;
+    public final RenderNode h;
+    public final RenderNode i;
+    public ColorMatrixColorFilter j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public byte o;
+    public byte p;
+    public float s;
+    public float t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public final RectF a = new RectF();
+    public final Rect b = new Rect();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public int q = 1;
+    public final RectF r = new RectF();
 
-    public z35(a45 a45Var, int i) {
-        this.b = a45Var;
-        this.a = i;
+    public z35(int i) {
+        iw1.l();
+        RenderNode renderNode = new RenderNode("cap-" + i);
+        this.e = renderNode;
+        renderNode.setUseCompositingLayer(true, null);
+        iw1.l();
+        RenderNode renderNode2 = new RenderNode("glass-" + i);
+        this.f = renderNode2;
+        renderNode2.setRenderEffect(fz.o());
+        iw1.l();
+        this.g = new RenderNode("glass-frosted-" + i);
+        iw1.l();
+        RenderNode renderNode3 = new RenderNode("filtered-" + i);
+        this.h = renderNode3;
+        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(b45.v));
+        iw1.l();
+        this.i = new RenderNode("frosted-filtered-" + i);
     }
 
-    @Override
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.c(canvas, this.a, f, f2, f3, f4);
-    }
-
-    @Override
-    public final int a() {
-        boolean c = io4.c(this.a);
-        a45 a45Var = this.b;
-        if (c) {
-            return a45Var.s;
+    public final RenderNode a(int i) {
+        int F = dt8.F(i);
+        if (F != 0) {
+            if (F != 1) {
+                if (F != 2) {
+                    if (F == 3) {
+                        return this.i;
+                    }
+                    hi6.j("Unknown source index: ".concat(jo4.B(i)));
+                    return null;
+                }
+                return this.g;
+            }
+            return this.f;
         }
-        return a45Var.q;
+        return this.e;
     }
 
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        this.b.b(this.a, canvas, rectF, i, f, f2);
-    }
-
-    @Override
-    public final int e() {
-        boolean c = io4.c(this.a);
-        a45 a45Var = this.b;
-        if (c) {
-            return a45Var.n;
+    public final void b(int i, int i2, int i3) {
+        float max;
+        float f = 0.0f;
+        if (this.o != i) {
+            this.o = i;
+            float O = bm.O(7.0f);
+            if (O <= 0.0f) {
+                max = 0.0f;
+            } else {
+                max = Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+            }
+            this.s = max;
+            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
         }
-        return a45Var.m;
-    }
-
-    @Override
-    public final int f() {
-        boolean c = io4.c(this.a);
-        a45 a45Var = this.b;
-        if (c) {
-            return a45Var.r;
+        if (this.p != i2) {
+            this.p = i2;
+            float O2 = bm.O(36.0f);
+            if (O2 > 0.0f) {
+                f = Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f);
+            }
+            this.t = f;
+            RenderNode renderNode = this.g;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+            RenderNode renderNode2 = this.i;
+            float f2 = this.t;
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
         }
-        return a45Var.p;
+        this.q = i3;
     }
 
-    @Override
-    public final boolean g() {
-        return true;
+    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
+        if (this.j != colorMatrixColorFilter) {
+            this.j = colorMatrixColorFilter;
+            RenderNode renderNode = this.h;
+            if (colorMatrixColorFilter == null) {
+                colorMatrixColorFilter = b45.v;
+            }
+            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
+        }
     }
 }

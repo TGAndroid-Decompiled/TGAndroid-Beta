@@ -1,128 +1,154 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.app.Dialog;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class gj7 {
-    public final int a;
-    public final long b;
-    public final ArrayList c = new ArrayList();
-    public int d;
-    public boolean e;
-    public boolean f;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class gj7 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public gj7(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public gj7(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = obj3;
     }
 
-    public final TLRPC.Document a() {
-        ab7 ab7Var;
-        ArrayList arrayList = this.c;
-        if (arrayList.isEmpty() || (ab7Var = (ab7) arrayList.get(0)) == null) {
-            return null;
-        }
-        return ab7Var.F0();
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gj7.a():void");
     }
 
-    public final void b() {
-        if (!this.f && !this.e) {
-            this.f = true;
-            TLRPC.TL_getSavedMusic tL_getSavedMusic = new TLRPC.TL_getSavedMusic();
-            int i = this.a;
-            tL_getSavedMusic.id = lj7.s1(i).o1(this.b);
-            tL_getSavedMusic.offset = this.c.size();
-            tL_getSavedMusic.limit = 30;
-            ConnectionsManager.getInstance(i).sendRequest(tL_getSavedMusic, new r75(this, (byte) 15));
-        }
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gj7.b():void");
     }
 
-    public final void c(int i, int i2) {
-        ab7 ab7Var;
-        TLRPC.Document F0;
-        TLRPC.Document a = a();
-        ArrayList arrayList = this.c;
-        ab7 ab7Var2 = (ab7) arrayList.get(i);
-        arrayList.set(i, (ab7) arrayList.get(i2));
-        arrayList.set(i2, ab7Var2);
-        if (a() != a) {
-            e();
-        }
-        if (i2 == 0) {
-            ab7Var = null;
+    private final void c() {
+        m41 m41Var;
+        e41 Q;
+        m1b m1bVar = (m1b) this.c;
+        TL_stars.StarGift starGift = (TL_stars.StarGift) this.d;
+        String str = (String) this.b;
+        e S = LaunchActivity.S();
+        if (m1bVar != null) {
+            m41Var = (m41) m1bVar.run();
         } else {
-            ab7Var = (ab7) arrayList.get(i2 - 1);
+            m41Var = null;
         }
-        TLRPC.Document F02 = ab7Var2.F0();
-        if (ab7Var == null) {
-            F0 = null;
-        } else {
-            F0 = ab7Var.F0();
-        }
-        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
-        if (F02 == null) {
-            return;
-        }
-        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-        tL_account_saveMusic.id = tL_inputDocument;
-        tL_inputDocument.id = F02.id;
-        tL_inputDocument.access_hash = F02.access_hash;
-        byte[] bArr = F02.file_reference;
-        tL_inputDocument.file_reference = bArr;
-        if (bArr == null) {
-            tL_inputDocument.file_reference = new byte[0];
-        }
-        if (F0 != null) {
-            tL_account_saveMusic.flags |= 2;
-            TLRPC.TL_inputDocument tL_inputDocument2 = new TLRPC.TL_inputDocument();
-            tL_account_saveMusic.after_id = tL_inputDocument2;
-            tL_inputDocument2.id = F0.id;
-            tL_inputDocument2.access_hash = F0.access_hash;
-            byte[] bArr2 = F0.file_reference;
-            tL_inputDocument2.file_reference = bArr2;
-            if (bArr2 == null) {
-                tL_inputDocument2.file_reference = new byte[0];
+        if (m41Var == null) {
+            if (S != null) {
+                m41Var = m41.b0(S);
+            } else {
+                m41Var = m41.Y();
             }
         }
-        tL_account_saveMusic.unsave = false;
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_account_saveMusic, null);
-    }
-
-    public final ab7 d(TLRPC.Document document) {
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = goa.p();
-        int i = this.a;
-        lj7 s1 = lj7.s1(i);
-        long j = this.b;
-        tL_message.peer_id = s1.y1(j);
-        tL_message.from_id = lj7.s1(i).y1(j);
-        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-        tL_message.media = tL_messageMediaDocument;
-        tL_messageMediaDocument.document = document;
-        ab7 ab7Var = new ab7(i, tL_message, false, false);
-        ab7Var.K(true);
-        return ab7Var;
-    }
-
-    public final void e() {
-        TLRPC.Document a = a();
-        int i = this.a;
-        lj7 s1 = lj7.s1(i);
-        long j = this.b;
-        TLRPC.UserFull Y1 = s1.Y1(j);
-        if (Y1 == null) {
-            return;
-        }
-        int i2 = Y1.flags2;
-        if (a == null) {
-            Y1.flags2 = i2 & (-2097153);
-            Y1.saved_music = null;
+        TLRPC.Document document = starGift.getDocument();
+        if (document != null) {
+            Q = m41Var.q(document, str);
         } else {
-            Y1.flags2 = i2 | 2097152;
-            Y1.saved_music = a;
+            Q = m41Var.Q(2131623990, 36, str);
         }
-        zl7.a0(i).p2(Y1, false);
-        dlc.h(i).u(true);
-        rv7.f(i).k(rv7.Z3, Long.valueOf(j));
+        Q.u = true;
+        Q.j();
+    }
+
+    private final void d() {
+        ((j28) this.c).i0((TLObject) this.d, (TLRPC.TL_error) this.b);
+    }
+
+    private final void e() {
+        String G;
+        s98 s98Var = (s98) this.c;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.b;
+        TLObject tLObject = (TLObject) this.d;
+        s98Var.B1();
+        if (tL_error == null) {
+            TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery = (TLRPC.TL_auth_passwordRecovery) tLObject;
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(s98Var.getParentActivity());
+            String a0 = ii6.a0("RestoreEmailSent", null, 2131745719, tL_auth_passwordRecovery.email_pattern);
+            de deVar = alertDialog$Builder.a;
+            deVar.U = a0;
+            deVar.S = ii6.M0(2131745717, null);
+            alertDialog$Builder.j(ii6.M0(2131747473, null), new ht6(s98Var, tL_auth_passwordRecovery, (byte) 17));
+            Dialog showDialog = s98Var.showDialog(deVar);
+            if (showDialog != null) {
+                showDialog.setCanceledOnTouchOutside(false);
+                showDialog.setCancelable(false);
+            }
+        } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+            int intValue = Utilities.z(tL_error.text).intValue();
+            if (intValue < 60) {
+                G = ii6.G(intValue, "Seconds", new Object[0]);
+            } else {
+                G = ii6.G(intValue / 60, "Minutes", new Object[0]);
+            }
+            s98Var.Q1(ii6.M0(2131689472, null), ii6.a0("FloodWaitTime", null, 2131750640, G));
+        } else {
+            s98Var.Q1(ii6.M0(2131689472, null), tL_error.text);
+        }
+    }
+
+    private final void f() {
+        ((yt4) this.c).S(((TLRPC.TL_error) this.d).text, (String) this.b);
+    }
+
+    private final void g() {
+        i98 i98Var = (i98) this.c;
+        byte[] bArr = (byte[]) this.d;
+        String str = (String) this.b;
+        SecureRandom secureRandom = Utilities.b;
+        s98 s98Var = i98Var.e;
+        secureRandom.setSeed(s98Var.K.secure_random);
+        TL_account.updatePasswordSettings updatepasswordsettings = new TL_account.updatePasswordSettings();
+        TL_account.Password password = s98Var.K;
+        TLRPC.PasswordKdfAlgo passwordKdfAlgo = password.current_algo;
+        if (passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+            updatepasswordsettings.password = c1a.d(bArr, password.srp_id, password.srp_B, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
+        }
+        updatepasswordsettings.new_settings = new TL_account.passwordInputSettings();
+        byte[] k1 = s98.k1();
+        s98Var.d1 = k1;
+        s98Var.c1 = Utilities.g(Utilities.o(32L, k1));
+        TLRPC.SecurePasswordKdfAlgo securePasswordKdfAlgo = s98Var.K.new_secure_algo;
+        if (securePasswordKdfAlgo instanceof TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) {
+            TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 tL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 = (TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) securePasswordKdfAlgo;
+            byte[] m = Utilities.m(bm.j1(str), tL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000.salt);
+            s98Var.f1 = m;
+            byte[] bArr2 = new byte[32];
+            System.arraycopy(m, 0, bArr2, 0, 32);
+            byte[] bArr3 = new byte[16];
+            System.arraycopy(s98Var.f1, 32, bArr3, 0, 16);
+            byte[] bArr4 = s98Var.d1;
+            Utilities.b(bArr4, bArr2, bArr3, 0, bArr4.length, 0, 1);
+            updatepasswordsettings.new_settings.new_secure_settings = new TLRPC.TL_secureSecretSettings();
+            TL_account.passwordInputSettings passwordinputsettings = updatepasswordsettings.new_settings;
+            TLRPC.TL_secureSecretSettings tL_secureSecretSettings = passwordinputsettings.new_secure_settings;
+            tL_secureSecretSettings.secure_algo = tL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000;
+            tL_secureSecretSettings.secure_secret = s98Var.d1;
+            tL_secureSecretSettings.secure_secret_id = s98Var.c1;
+            passwordinputsettings.flags |= 4;
+        }
+        ConnectionsManager.getInstance(s98.A0(s98Var)).sendRequest(updatepasswordsettings, new f98(i98Var, (byte) 0));
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gj7.run():void");
+    }
+
+    public gj7(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
     }
 }

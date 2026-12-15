@@ -17,7 +17,7 @@ public final class sc1 implements OnFailureListener {
         uc1 uc1Var = this.b;
         switch (b) {
             case 0:
-                bg4.e("CaptchaController: getTasksClient failure", exc);
+                cg4.e("CaptchaController: getTasksClient failure", exc);
                 StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
                 if (exc == null) {
                     str = "NULL";
@@ -28,7 +28,7 @@ public final class sc1 implements OnFailureListener {
                 uc1Var.a(sb.toString());
                 return;
             default:
-                bg4.e("CaptchaController: executeTask failure", exc);
+                cg4.e("CaptchaController: executeTask failure", exc);
                 StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
                 if (exc == null) {
                     str = "NULL";

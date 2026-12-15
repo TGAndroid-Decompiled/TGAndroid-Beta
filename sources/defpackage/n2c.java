@@ -1,63 +1,103 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
 public final class n2c {
-    public int a;
-    public boolean b;
-    public q2c c;
-    public String d;
-    public long e;
-    public long f;
-    public float g;
-    public float h;
-    public float i;
-    public final RectF j = new RectF();
-    public final gn k;
-    public final s2c l;
+    public final gn a;
+    public final int b;
+    public final short[] d;
+    public short e;
+    public final MediaExtractor f;
+    public final MediaFormat g;
+    public final long h;
+    public final FfmpegAudioWaveformLoader k;
+    public final u2c l;
+    public int c = 0;
+    public final Object i = new Object();
+    public boolean j = false;
 
-    public n2c(s2c s2cVar) {
-        this.l = s2cVar;
-        this.k = new gn(360L, s2cVar, f73.h);
-    }
-
-    public final void a(boolean z) {
-        s2c s2cVar = this.l;
-        if (s2cVar.getMeasuredWidth() > 0) {
-            q2c q2cVar = this.c;
-            if (q2cVar != null) {
-                if (z) {
-                    q2cVar.a();
-                    this.c = null;
+    public n2c(u2c u2cVar, String str, int i) {
+        long j;
+        this.l = u2cVar;
+        this.a = new gn(u2cVar, 0L, 600L, f73.h);
+        int i2 = 0;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.f = mediaExtractor;
+        String str2 = null;
+        try {
+            mediaExtractor.setDataSource(str);
+            int trackCount = mediaExtractor.getTrackCount();
+            while (true) {
+                if (i2 < trackCount) {
+                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
+                    str2 = trackFormat.getString("mime");
+                    if (str2 != null && str2.startsWith("audio/")) {
+                        this.f.selectTrack(i2);
+                        this.g = trackFormat;
+                        break;
+                    }
+                    i2++;
                 } else {
-                    return;
+                    break;
                 }
             }
-            Long l = null;
-            boolean z2 = this.b;
-            String str = this.d;
-            int i = s2cVar.w1;
-            int i2 = s2cVar.z1;
-            int i3 = (i - i2) - i2;
-            int M = bm.M(38.0f);
-            long j = this.e;
-            if (j > 2) {
-                l = Long.valueOf(j);
+            MediaFormat mediaFormat = this.g;
+            if (mediaFormat != null) {
+                this.h = mediaFormat.getLong("durationUs") / 1000000;
             }
-            this.c = new q2c(s2cVar, z2, str, i3, M, l, s2cVar.getMaxScrollDuration(), s2cVar.a1, s2cVar.b1, new cub(this, (byte) 12));
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+        p2c p2cVar = u2cVar.h;
+        if (p2cVar != null) {
+            j = p2cVar.e;
+        } else if (!u2cVar.s.isEmpty()) {
+            j = u2cVar.getBaseDuration();
+        } else if (u2cVar.F) {
+            j = u2cVar.I;
+        } else {
+            j = this.h * 1000;
+        }
+        int min = Math.min(Math.round(((((float) (this.h * 1000)) / ((float) Math.min(j, u2cVar.getMaxScrollDuration()))) * i) / Math.round(bm.O(3.3333f))), 4000);
+        this.b = min;
+        this.d = new short[min];
+        if (this.h > 0 && this.g != null) {
+            if (!"audio/mpeg".equals(str2) && !"audio/mp3".equals(str2) && !"audio/mp4a".equals(str2) && !"audio/mp4a-latm".equals(str2)) {
+                Utilities.h.b(new fub(this, (byte) 11));
+            } else {
+                this.k = new FfmpegAudioWaveformLoader(str, min, new g9b(this, (byte) 7));
+            }
         }
     }
 
-    public final void b() {
-        s2c s2cVar = this.l;
-        ArrayList arrayList = s2cVar.r;
-        int i = this.a;
-        if (i >= 0 && i < arrayList.size()) {
-            l2c l2cVar = (l2c) arrayList.get(this.a);
-            if (s2cVar.getMeasuredWidth() <= 0 || l2cVar != null) {
-                return;
-            }
-            arrayList.set(this.a, new l2c(s2cVar, this.d, (s2cVar.getMeasuredWidth() - s2cVar.getPaddingLeft()) - s2cVar.getPaddingRight()));
+    public final void a() {
+        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
+        if (ffmpegAudioWaveformLoader != null) {
+            ffmpegAudioWaveformLoader.destroy();
         }
+        Utilities.h.a(new fub(this, (byte) 11));
+        synchronized (this.i) {
+            this.j = true;
+        }
+    }
+
+    public final void b(short[] sArr, int i) {
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = this.c + i2;
+            short[] sArr2 = this.d;
+            if (i3 >= sArr2.length) {
+                break;
+            }
+            sArr2[i3] = sArr[i2];
+            short s = this.e;
+            short s2 = sArr[i2];
+            if (s < s2) {
+                this.e = s2;
+            }
+        }
+        this.c += i;
+        this.l.invalidate();
     }
 }

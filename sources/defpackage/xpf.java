@@ -1,3 +1,33 @@
 package defpackage;
-public abstract class xpf {
+public final class xpf extends nuf {
+    private static final xpf zzb;
+    private int zzd;
+    private tif zze;
+
+    static {
+        ?? nufVar = new nuf();
+        zzb = nufVar;
+        nuf.e(xpf.class, nufVar);
+    }
+
+    @Override
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new muf(zzb);
+                }
+                return new nuf();
+            }
+            return new kwf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
+        }
+        return (byte) 1;
+    }
 }

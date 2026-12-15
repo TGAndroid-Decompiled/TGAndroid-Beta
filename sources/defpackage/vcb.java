@@ -1,30 +1,272 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class vcb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final wcb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.AccelerateInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public class vcb extends FrameLayout implements ov7, fg9 {
+    public static final AccelerateInterpolator O = new AccelerateInterpolator(0.5f);
+    public boolean E;
+    public final int F;
+    public final boolean G;
+    public boolean H;
+    public final float I;
+    public boolean J;
+    public final ImageView K;
+    public int L;
+    public boolean M;
+    public final ayb N;
+    public final ucb a;
+    public final xt8 b;
+    public TLRPC.Document c;
+    public kga d;
+    public Object e;
+    public String f;
+    public final TextView h;
+    public float n;
+    public boolean r;
+    public long s;
+    public boolean w;
+    public float x;
+    public long y;
 
-    public vcb(wcb wcbVar, byte b) {
-        this.a = b;
-        this.b = wcbVar;
+    public vcb(ayb aybVar, Context context, boolean z) {
+        super(context);
+        this.n = 1.0f;
+        this.F = glc.t0;
+        this.I = 1.0f;
+        this.N = aybVar;
+        this.G = z;
+        ucb ucbVar = new ucb(this, aybVar);
+        this.a = ucbVar;
+        ucbVar.S0 = true;
+        ucbVar.A1 = true;
+        ucbVar.m0(1);
+        TextView textView = new TextView(context);
+        this.h = textView;
+        textView.setTextSize(1, 16.0f);
+        new Paint(1).setColor(eyb.v0(null, eyb.xi, false));
+        xt8 xt8Var = new xt8(1, null, context);
+        this.b = xt8Var;
+        xt8Var.setImageReceiver(ucbVar);
+        xt8Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+        xt8Var.setImageReceiver(ucbVar);
+        addView(xt8Var, j3f.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.K = imageView;
+        imageView.setImageResource(2131231974);
+        imageView.setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        int M = bm.M(12.0f);
+        int i = eyb.k5;
+        ShapeDrawable Y = eyb.Y(M, eyb.u0(i, aybVar));
+        czb M2 = gzb.M(i);
+        imageView.setBackground(Y);
+        gzb.j(imageView, Y, M2, null, aybVar);
+        imageView.setAlpha(0.0f);
+        addView(imageView, j3f.e(-2, -2, 5));
+        setFocusable(true);
+    }
+
+    public final void a(boolean z) {
+        ImageView imageView = this.K;
+        if (z) {
+            imageView.animate().alpha(0.0f).scaleX(0.4f).scaleY(0.4f).setDuration(200L).setInterpolator(f73.f).start();
+        } else {
+            imageView.setAlpha(0.0f);
+        }
+    }
+
+    public final void b(android.graphics.Canvas r10, android.view.ViewGroup r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vcb.b(android.graphics.Canvas, android.view.ViewGroup):void");
+    }
+
+    public final void c(boolean z) {
+        ImageView imageView = this.K;
+        if (z) {
+            imageView.setAlpha(0.0f);
+            imageView.setScaleX(0.4f);
+            imageView.setScaleY(0.4f);
+            imageView.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(f73.f).start();
+            return;
+        }
+        imageView.setAlpha(1.0f);
+        imageView.setScaleX(1.0f);
+        imageView.setScaleY(1.0f);
+    }
+
+    public final void d(org.telegram.tgnet.TLRPC.Document r29, defpackage.kga r30, java.lang.Object r31, java.lang.String r32, boolean r33, boolean r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vcb.d(org.telegram.tgnet.TLRPC$Document, kga, java.lang.Object, java.lang.String, boolean, boolean):void");
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wcb wcbVar = this.b;
-        switch (b) {
-            case 0:
-                wcbVar.s.setVisibility(8);
-                return;
-            case 1:
-                wcbVar.s.setVisibility(8);
-                return;
-            default:
-                wcbVar.s.setVisibility(8);
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == sv7.k5) {
+            e(true);
         }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        if (!this.M) {
+            b(canvas, this);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public final void e(boolean z) {
+        if (this.H) {
+            this.J = true;
+        } else {
+            this.J = false;
+        }
+        xt8 xt8Var = this.b;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) xt8Var.getLayoutParams();
+        int i = this.F;
+        if (!glc.h(i).p()) {
+            int M = bm.M(24.0f);
+            layoutParams.width = M;
+            layoutParams.height = M;
+            layoutParams.gravity = 81;
+            layoutParams.rightMargin = 0;
+            layoutParams.bottomMargin = bm.M(8.0f);
+            xt8Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+        } else {
+            int M2 = bm.M(16.0f);
+            layoutParams.width = M2;
+            layoutParams.height = M2;
+            layoutParams.gravity = 85;
+            layoutParams.bottomMargin = bm.M(8.0f);
+            layoutParams.rightMargin = bm.M(8.0f);
+            xt8Var.setPadding(bm.M(1.0f), bm.M(1.0f), bm.M(1.0f), bm.M(1.0f));
+        }
+        xt8Var.setLocked(!glc.h(i).p());
+        bm.W3(xt8Var, this.J, 0.9f, true, z);
+        invalidate();
+    }
+
+    public String getEmoji() {
+        return this.f;
+    }
+
+    public ImageReceiver getImageView() {
+        return this.a;
+    }
+
+    public Object getParentObject() {
+        return this.e;
+    }
+
+    public xa7 getSendAnimationData() {
+        ucb ucbVar = this.a;
+        if (!ucbVar.E()) {
+            return null;
+        }
+        ?? obj = new Object();
+        int[] iArr = new int[2];
+        getLocationInWindow(iArr);
+        obj.a = ucbVar.r() + iArr[0];
+        obj.b = ucbVar.s() + iArr[1];
+        obj.c = ucbVar.N0;
+        return obj;
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.c;
+    }
+
+    public kga getStickerPath() {
+        kga kgaVar = this.d;
+        if (kgaVar != null && kgaVar.c) {
+            return kgaVar;
+        }
+        return null;
+    }
+
+    @Override
+    public final void invalidate() {
+        if (this.M && getParent() != null) {
+            ((View) getParent()).invalidate();
+        }
+        this.h.invalidate();
+        super.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        boolean z = this.M;
+        ucb ucbVar = this.a;
+        if (z) {
+            ucbVar.K0 = true;
+            ucbVar.p0((View) getParent());
+        } else {
+            ucbVar.p0(this);
+        }
+        ucbVar.I();
+        sv7.f(this.F).b(this, sv7.k5);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+        sv7.f(this.F).n(this, sv7.k5);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        String M0 = ii6.M0(2131753921, null);
+        if (this.c != null) {
+            int i = 0;
+            while (true) {
+                if (i >= this.c.attributes.size()) {
+                    break;
+                }
+                TLRPC.DocumentAttribute documentAttribute = this.c.attributes.get(i);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                    String str = documentAttribute.alt;
+                    if (str != null && str.length() > 0) {
+                        String str2 = documentAttribute.alt;
+                        TextView textView = this.h;
+                        textView.setText(ry3.m(str2, textView.getPaint().getFontMetricsInt(), false, null, 0));
+                        M0 = e37.o(documentAttribute.alt, " ", M0, new StringBuilder());
+                    }
+                } else {
+                    i++;
+                }
+            }
+        }
+        accessibilityNodeInfo.setContentDescription(M0);
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    public void setRecent(boolean z) {
+        this.E = z;
+    }
+
+    public void setScaled(boolean z) {
+        this.w = z;
+        this.s = System.currentTimeMillis();
+        invalidate();
+    }
+
+    public void setSticker(kga kgaVar) {
+        boolean z;
+        String str = kgaVar.b;
+        if (str != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        d(null, kgaVar, null, str, z, false);
     }
 }

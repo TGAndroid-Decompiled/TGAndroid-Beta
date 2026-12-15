@@ -1,29 +1,32 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class te5 extends AnimatorListenerAdapter {
+import android.view.ViewTreeObserver;
+public final class te5 implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
-    public final uf5 b;
+    public final vf5 b;
 
-    public te5(uf5 uf5Var, byte b) {
+    public te5(vf5 vf5Var, byte b) {
         this.a = b;
-        this.b = uf5Var;
+        this.b = vf5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final boolean onPreDraw() {
         byte b = this.a;
-        uf5 uf5Var = this.b;
+        vf5 vf5Var = this.b;
         switch (b) {
             case 0:
-                uf5Var.K1.setVisibility(4);
-                uf5Var.L1.setVisibility(4);
-                uf5Var.J1.setVisibility(4);
-                return;
+                vf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                vf5Var.P3.h(null);
+                bm.Y3(vf5Var.a4);
+                vf5Var.b.requestLayout();
+                return false;
             default:
-                uf5Var.W1 = null;
-                return;
+                vf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                vf5Var.P3.h(null);
+                bm.Y3(vf5Var.a4);
+                vf5Var.b.requestLayout();
+                return false;
         }
     }
 }

@@ -1,35 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 public final class lx6 implements Runnable {
-    public final byte a;
-    public final my6 b;
-    public final ArrayList c;
-    public final String d;
+    public final qy6 a;
+    public final long b;
+    public final byte c;
 
-    public lx6(my6 my6Var, ArrayList arrayList, String str, byte b) {
-        this.a = b;
-        this.b = my6Var;
-        this.c = arrayList;
-        this.d = str;
+    public lx6(qy6 qy6Var, long j, int i) {
+        this.a = qy6Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        ArrayList arrayList = this.c;
-        my6 my6Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new lx6(my6Var, arrayList, str, (byte) 2));
-                return;
-            case 1:
-                my6Var.i(str, arrayList);
-                return;
-            default:
-                my6Var.i(str, arrayList);
-                return;
+        qy6 qy6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = qy6Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
     }
 }

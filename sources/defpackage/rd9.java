@@ -1,77 +1,62 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-public final class rd9 extends mf0 {
-    public boolean H;
-    public qm I;
-    public sm J;
-    public boolean K;
-    public final td9 L;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class rd9 extends FrameLayout {
+    public final e a;
+    public final View b;
+    public final boolean c;
+    public final bb7 d;
+    public final gw1 e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final float r;
+    public final float s;
+    public final float w;
+    public final yd9 x;
+    public final ud9 y;
 
-    public rd9(td9 td9Var, Context context) {
+    public rd9(ud9 ud9Var, Context context, e eVar, View view, boolean z, bb7 bb7Var, gw1 gw1Var, int i, int i2, boolean z2, float f, float f2, float f3, yd9 yd9Var) {
         super(context);
-        this.L = td9Var;
-        getImageReceiver().T(3);
+        this.y = ud9Var;
+        this.a = eVar;
+        this.b = view;
+        this.c = z;
+        this.d = bb7Var;
+        this.e = gw1Var;
+        this.f = i;
+        this.h = i2;
+        this.n = z2;
+        this.r = f;
+        this.s = f2;
+        this.w = f3;
+        this.x = yd9Var;
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd9.dispatchDraw(android.graphics.Canvas):void");
     }
 
     @Override
     public final void onAttachedToWindow() {
+        ArrayList arrayList = this.y.x;
         super.onAttachedToWindow();
-        this.K = true;
-        qm qmVar = this.I;
-        if (qmVar != null) {
-            qmVar.b(this);
-        }
-        sm smVar = this.J;
-        if (smVar != null) {
-            smVar.f(this);
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((td9) arrayList.get(i)).a.I();
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
+        ArrayList arrayList = this.y.x;
         super.onDetachedFromWindow();
-        this.K = false;
-        qm qmVar = this.I;
-        if (qmVar != null) {
-            qmVar.o(this);
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((td9) arrayList.get(i)).a.K();
         }
-        sm smVar = this.J;
-        if (smVar != null) {
-            smVar.d(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        qm qmVar = this.I;
-        if (qmVar != null) {
-            qmVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.I.setAlpha(255);
-            this.I.draw(canvas);
-            this.H = true;
-            return;
-        }
-        sm smVar = this.J;
-        if (smVar != null) {
-            smVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.J.b(canvas);
-            this.H = true;
-            return;
-        }
-        if (getImageReceiver().y() != null && getImageReceiver().y().l0) {
-            this.H = true;
-        }
-        if (!this.H && getImageReceiver().y() != null && !getImageReceiver().y().l0) {
-            td9 td9Var = this.L;
-            if (td9Var.a == 2 && !td9Var.z) {
-                getImageReceiver().y().J(getImageReceiver().y().e[0] - 1, false, false);
-            } else {
-                getImageReceiver().y().J(0, false, false);
-                getImageReceiver().y().start();
-            }
-        }
-        super.onDraw(canvas);
     }
 }

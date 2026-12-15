@@ -1,26 +1,17 @@
 package defpackage;
 
-import android.view.View;
-public final class nib implements View.OnClickListener {
-    public final byte a;
-    public final sib b;
+import android.content.Context;
+public final class nib extends yc6 {
+    public final pib u0;
 
-    public nib(sib sibVar, byte b) {
-        this.a = b;
-        this.b = sibVar;
+    public nib(pib pibVar, Context context, float f) {
+        super(context, f);
+        this.u0 = pibVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        sib sibVar = this.b;
-        switch (b) {
-            case 0:
-                sibVar.U0();
-                return;
-            default:
-                sibVar.X0();
-                return;
-        }
+    public final void invalidate() {
+        this.u0.d.invalidate();
+        super.invalidate();
     }
 }

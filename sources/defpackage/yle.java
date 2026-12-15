@@ -1,35 +1,24 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-public final class yle extends zhf implements Serializable {
-    public final MessageDigest a;
-    public final int b;
-    public final boolean c;
-    public final String d;
+import android.os.Bundle;
+public final class yle extends hkd {
+    public final rh0 g;
 
-    public yle() {
-        boolean z;
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            this.a = messageDigest;
-            this.b = messageDigest.getDigestLength();
-            this.d = "Hashing.sha256()";
-            try {
-                messageDigest.clone();
-                z = true;
-            } catch (CloneNotSupportedException unused) {
-                z = false;
-            }
-            this.c = z;
-        } catch (NoSuchAlgorithmException e) {
-            i57.a(e);
-            throw null;
-        }
+    public yle(rh0 rh0Var, int i, Bundle bundle) {
+        super(rh0Var, i, bundle);
+        this.g = rh0Var;
     }
 
-    public final String toString() {
-        return this.d;
+    @Override
+    public final boolean a() {
+        this.g.o.a(mv2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(mv2 mv2Var) {
+        rh0 rh0Var = this.g;
+        rh0Var.o.a(mv2Var);
+        rh0Var.s(mv2Var);
     }
 }

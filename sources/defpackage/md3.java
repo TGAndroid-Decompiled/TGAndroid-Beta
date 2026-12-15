@@ -16,13 +16,13 @@ public final class md3 extends Handler {
     public boolean b;
     public final Object c;
 
-    public md3(c17 c17Var, Looper looper) {
+    public md3(d17 d17Var, Looper looper) {
         super(looper);
-        this.c = c17Var;
+        this.c = d17Var;
         this.b = false;
     }
 
-    public final boolean a(Message message, uy6 uy6Var) {
+    public final boolean a(Message message, vy6 vy6Var) {
         Throwable iOException;
         long min;
         nd3 nd3Var = (nd3) message.obj;
@@ -31,22 +31,22 @@ public final class md3 extends Handler {
             nd3Var.e = i;
             ((od3) this.c).i.getClass();
             if (i <= 3) {
-                ah6 ah6Var = new ah6(nd3Var.a, uy6Var.a, SystemClock.elapsedRealtime());
-                ah6Var.d = uy6Var.b;
-                ah6Var.e = uy6Var.c;
-                ah6Var.f = SystemClock.elapsedRealtime() - nd3Var.c;
-                ah6Var.g = uy6Var.d;
-                bh6 bh6Var = new bh6(ah6Var);
-                if (uy6Var.getCause() instanceof IOException) {
-                    iOException = (IOException) uy6Var.getCause();
+                bh6 bh6Var = new bh6(nd3Var.a, vy6Var.a, SystemClock.elapsedRealtime());
+                bh6Var.d = vy6Var.b;
+                bh6Var.e = vy6Var.c;
+                bh6Var.f = SystemClock.elapsedRealtime() - nd3Var.c;
+                bh6Var.g = vy6Var.d;
+                ch6 ch6Var = new ch6(bh6Var);
+                if (vy6Var.getCause() instanceof IOException) {
+                    iOException = (IOException) vy6Var.getCause();
                 } else {
-                    iOException = new IOException(uy6Var.getCause());
+                    iOException = new IOException(vy6Var.getCause());
                 }
-                yhf yhfVar = ((od3) this.c).i;
+                aif aifVar = ((od3) this.c).i;
                 int i2 = nd3Var.e;
-                yhfVar.getClass();
+                aifVar.getClass();
                 while (iOException != null) {
-                    if (!(iOException instanceof v68) && !(iOException instanceof FileNotFoundException) && !(iOException instanceof to5) && !(iOException instanceof ih6) && (!(iOException instanceof fa3) || ((fa3) iOException).a != 2008)) {
+                    if (!(iOException instanceof w68) && !(iOException instanceof FileNotFoundException) && !(iOException instanceof uo5) && !(iOException instanceof jh6) && (!(iOException instanceof fa3) || ((fa3) iOException).a != 2008)) {
                         iOException = iOException.getCause();
                     } else {
                         min = -9223372036854775807L;
@@ -56,9 +56,9 @@ public final class md3 extends Handler {
                 min = Math.min((i2 - 1) * 1000, 5000);
                 if (min != -9223372036854775807L) {
                     synchronized (((od3) this.c).o) {
-                        xl4 xl4Var = ((od3) this.c).y;
-                        if (xl4Var != null) {
-                            ((vu5) xl4Var.b).c(bh6Var);
+                        yl4 yl4Var = ((od3) this.c).y;
+                        if (yl4Var != null) {
+                            ((wu5) yl4Var.b).c(ch6Var);
                         }
                     }
                     synchronized (this) {
@@ -81,8 +81,8 @@ public final class md3 extends Handler {
 
     @Override
     public final void handleMessage(Message message) {
-        ty6 ty6Var;
-        bh6 bh6Var;
+        uy6 uy6Var;
+        ch6 ch6Var;
         switch (this.a) {
             case 0:
                 nd3 nd3Var = (nd3) message.obj;
@@ -91,15 +91,15 @@ public final class md3 extends Handler {
                     if (i != 1) {
                         if (i == 2) {
                             od3 od3Var = (od3) this.c;
-                            ty6 q = od3Var.k.q(od3Var.l, (z84) nd3Var.d);
+                            uy6 q = od3Var.k.q(od3Var.l, (a94) nd3Var.d);
                             synchronized (((od3) this.c).o) {
                                 try {
-                                    xl4 xl4Var = ((od3) this.c).y;
-                                    if (xl4Var != null && (bh6Var = q.b) != null) {
-                                        ah6 a = bh6Var.a();
+                                    yl4 yl4Var = ((od3) this.c).y;
+                                    if (yl4Var != null && (ch6Var = q.b) != null) {
+                                        bh6 a = ch6Var.a();
                                         a.a = nd3Var.a;
                                         a.f = SystemClock.elapsedRealtime() - nd3Var.c;
-                                        ((vu5) xl4Var.b).c(new bh6(a));
+                                        ((wu5) yl4Var.b).c(new ch6(a));
                                     }
                                 } finally {
                                 }
@@ -108,43 +108,43 @@ public final class md3 extends Handler {
                             throw new RuntimeException();
                         }
                     } else {
-                        ty6Var = ((od3) this.c).k.r((a94) nd3Var.d);
+                        uy6Var = ((od3) this.c).k.r((b94) nd3Var.d);
                     }
-                } catch (uy6 e) {
+                } catch (vy6 e) {
                     boolean a2 = a(message, e);
-                    ty6Var = e;
+                    uy6Var = e;
                     if (a2) {
                         return;
                     }
                 } catch (Exception e2) {
-                    jqd.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
-                    ty6Var = e2;
+                    lqd.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
+                    uy6Var = e2;
                 }
-                yhf yhfVar = ((od3) this.c).i;
+                aif aifVar = ((od3) this.c).i;
                 long j = nd3Var.a;
-                yhfVar.getClass();
+                aifVar.getClass();
                 synchronized (this) {
                     if (!this.b) {
-                        ((od3) this.c).n.obtainMessage(message.what, Pair.create(nd3Var.d, ty6Var)).sendToTarget();
+                        ((od3) this.c).n.obtainMessage(message.what, Pair.create(nd3Var.d, uy6Var)).sendToTarget();
                     }
                 }
                 return;
             default:
-                c17 c17Var = (c17) this.c;
+                d17 d17Var = (d17) this.c;
                 if (this.b) {
                     switch (message.what) {
                         case 1:
-                            v37.D(message.getData());
+                            w37.D(message.getData());
                             String str = (String) message.obj;
                             return;
                         case 2:
-                            c17Var.b((PlaybackStateCompat) message.obj);
+                            d17Var.b((PlaybackStateCompat) message.obj);
                             return;
                         case 3:
-                            c17Var.a((MediaMetadataCompat) message.obj);
+                            d17Var.a((MediaMetadataCompat) message.obj);
                             return;
                         case 4:
-                            gv6 gv6Var = (gv6) message.obj;
+                            hv6 hv6Var = (hv6) message.obj;
                             return;
                         case 5:
                             List list = (List) message.obj;
@@ -153,10 +153,10 @@ public final class md3 extends Handler {
                             CharSequence charSequence = (CharSequence) message.obj;
                             return;
                         case 7:
-                            v37.D((Bundle) message.obj);
+                            w37.D((Bundle) message.obj);
                             return;
                         case 8:
-                            c17Var.d();
+                            d17Var.d();
                             return;
                         case 9:
                             ((Integer) message.obj).getClass();

@@ -1,5 +1,5 @@
 package defpackage;
-public final class c31 extends so4 {
+public final class c31 extends to4 {
     public final byte a;
 
     public c31(byte b) {
@@ -12,9 +12,9 @@ public final class c31 extends so4 {
             case 0:
                 return ((i31) obj).inOutOffset;
             case 1:
-                return ((aq6) obj).O;
+                return ((bq6) obj).O;
             default:
-                return ((aq6) obj).N;
+                return ((bq6) obj).N;
         }
     }
 
@@ -25,14 +25,14 @@ public final class c31 extends so4 {
                 i31.b((i31) obj, f);
                 return;
             case 1:
-                aq6 aq6Var = (aq6) obj;
-                aq6Var.O = f;
-                aq6Var.invalidate();
+                bq6 bq6Var = (bq6) obj;
+                bq6Var.O = f;
+                bq6Var.invalidate();
                 return;
             default:
-                aq6 aq6Var2 = (aq6) obj;
-                aq6Var2.N = f;
-                aq6Var2.invalidate();
+                bq6 bq6Var2 = (bq6) obj;
+                bq6Var2.N = f;
+                bq6Var2.invalidate();
                 return;
         }
     }

@@ -1,42 +1,29 @@
 package defpackage;
+public final class fl6 implements vd {
+    public final byte a;
+    public final lo6 b;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
-public final class fl6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final ko6 b;
-    public final String c;
-    public final TLRPC.auth_SentCode d;
-    public final Bundle e;
-    public final boolean f;
-
-    public fl6(ko6 ko6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = ko6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public fl6(lo6 lo6Var, byte b) {
+        this.a = b;
+        this.b = lo6Var;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        lo6 lo6Var = this.b;
+        switch (b) {
             case 0:
-                this.b.u1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+                lo6Var.b[lo6Var.a].d();
+                lo6Var.z1(true, true);
                 return;
             default:
-                this.b.v1(this.c, this.d, this.e, this.f, (q1a) obj);
+                lo6Var.o0 = true;
+                if (lo6Var.a != 0) {
+                    lo6Var.L1(0, true, null, true);
+                    return;
+                }
                 return;
         }
-    }
-
-    public fl6(ko6 ko6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = ko6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
     }
 }

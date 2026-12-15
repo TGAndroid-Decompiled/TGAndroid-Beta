@@ -1,37 +1,54 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-public abstract class nwf {
-    public static final bl6 a = new bl6("MediaSessionUtils", null);
+import java.util.Iterator;
+import java.util.Map;
+public final class nwf extends lsf {
+    public final transient and h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public static ArrayList a(v8e v8eVar) {
-        try {
-            Parcel T = v8eVar.T(v8eVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(dv7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", v8e.class.getSimpleName()};
-            bl6 bl6Var = a;
-            Log.e(bl6Var.a, bl6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    public nwf(and andVar, Object[] objArr) {
+        super((byte) 2);
+        this.h = andVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    public static int[] b(v8e v8eVar) {
-        try {
-            Parcel T = v8eVar.T(v8eVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", v8e.class.getSimpleName()};
-            bl6 bl6Var = a;
-            Log.e(bl6Var.a, bl6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        xmf xmfVar = this.f;
+        if (xmfVar == null) {
+            xmfVar = new bwf(this);
+            this.f = xmfVar;
+        }
+        return xmfVar.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        xmf xmfVar = this.f;
+        if (xmfVar == null) {
+            xmfVar = new bwf(this);
+            this.f = xmfVar;
+        }
+        return xmfVar.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

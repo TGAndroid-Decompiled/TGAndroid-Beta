@@ -1,71 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class f5a extends EditTextBoldCursor {
-    public final fm N1;
-    public int O1;
-    public final io P1;
-    public final yxb Q1;
-
-    public f5a(Context context, yxb yxbVar) {
-        super(context);
-        this.Q1 = yxbVar;
-        this.N1 = new fm(this);
-        io ioVar = new io(false, true, true);
-        this.P1 = ioVar;
-        ioVar.n(0.2f, 160L, f73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.setCallback(this);
-        ioVar.b = 5;
-    }
-
+public final class f5a extends ve3 {
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.O1 < 0) {
-            i = cyb.j7;
-        } else {
-            i = cyb.J5;
+    public final boolean r(fh9 fh9Var, p99 p99Var, int i, int i2, int i3, int i4) {
+        l5a l5aVar;
+        k5a k5aVar;
+        View view = fh9Var.a;
+        if ((view instanceof l5a) && (k5aVar = (l5aVar = (l5a) view).a) != null) {
+            k5aVar.h = k5aVar.M;
+            k5aVar.f = k5aVar.N;
+            k5aVar.g = k5aVar.O;
+            l5aVar.b.e(true, 0.0f);
+            l5aVar.invalidate();
         }
-        int a = this.N1.a(cyb.u0(i, this.Q1), false);
-        io ioVar = this.P1;
-        ioVar.u(a);
-        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        ioVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), 1073741824));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        io ioVar = this.P1;
-        if (ioVar != null) {
-            this.O1 = 12 - charSequence.length();
-            ioVar.a();
-            if (this.O1 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.O1);
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(fh9Var);
+        int i5 = i3 - translationX;
+        int i6 = i4 - translationY;
+        if (i5 == 0) {
+            if (i6 == 0) {
+                v(fh9Var);
+                return false;
             }
-            ioVar.t(valueOf, true, true);
+        } else {
+            view.setTranslationX(-i5);
         }
+        if (i6 != 0) {
+            view.setTranslationY(-i6);
+        }
+        this.r.add(new ue3(fh9Var, translationX, translationY, i3, i4));
+        return true;
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
+    public final boolean t(fh9 fh9Var) {
         return true;
     }
 }

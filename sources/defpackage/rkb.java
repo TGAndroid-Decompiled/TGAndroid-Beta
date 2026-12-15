@@ -1,11 +1,25 @@
 package defpackage;
+public final class rkb implements Runnable {
+    public final byte a;
+    public final xlb b;
 
-import android.app.Activity;
-public final class rkb extends yib {
-    public final ulb E;
+    public rkb(xlb xlbVar, byte b) {
+        this.a = b;
+        this.b = xlbVar;
+    }
 
-    public rkb(ulb ulbVar, Activity activity) {
-        super(activity);
-        this.E = ulbVar;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        xlb xlbVar = this.b;
+        switch (b) {
+            case 0:
+                xlbVar.j0(false);
+                xlbVar.f2 = null;
+                return;
+            default:
+                xlbVar.T();
+                return;
+        }
     }
 }

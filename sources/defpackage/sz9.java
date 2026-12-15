@@ -1,17 +1,25 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class sz9 extends ViewOutlineProvider {
-    public final c0a a;
+import android.view.Surface;
+public final class sz9 implements o0a {
+    public final d0a a;
 
-    public sz9(c0a c0aVar) {
-        this.a = c0aVar;
+    public sz9(d0a d0aVar) {
+        this.a = d0aVar;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * bm.M(12.0f));
+    public final void a(int i, int i2) {
+        bm.f3(new gu(this, i / i2, (byte) 4));
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.a.r0;
     }
 }

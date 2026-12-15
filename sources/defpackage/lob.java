@@ -1,3 +1,21 @@
 package defpackage;
-public final class lob extends lc3 {
+
+import android.animation.ValueAnimator;
+import android.text.StaticLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class lob {
+    public final EditTextBoldCursor a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public StaticLayout d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public float h;
+    public float i;
+    public ValueAnimator j;
+
+    public lob(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
+    }
 }

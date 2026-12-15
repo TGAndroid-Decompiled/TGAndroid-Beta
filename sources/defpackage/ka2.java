@@ -4,7 +4,7 @@ import android.text.SpannableStringBuilder;
 import android.view.KeyEvent;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class ka2 implements xmc {
+public final class ka2 implements zmc {
     public final byte a;
     public final ra2 b;
 
@@ -16,7 +16,7 @@ public final class ka2 implements xmc {
     @Override
     public final void a(Object obj) {
         bn[] bnVarArr;
-        avb avbVar;
+        cvb cvbVar;
         long j;
         byte b = this.a;
         ra2 ra2Var = this.b;
@@ -39,8 +39,8 @@ public final class ka2 implements xmc {
                             ra2Var.I.remove(Long.valueOf(bnVar.documentId));
                             ra2Var.J.remove(Long.valueOf(bnVar.documentId));
                             ra2Var.b.A(Long.valueOf(bnVar.documentId));
-                            if (bnVar.documentId == -1 && (avbVar = ra2Var.r) != null) {
-                                avbVar.setChecked(false);
+                            if (bnVar.documentId == -1 && (cvbVar = ra2Var.r) != null) {
+                                cvbVar.setChecked(false);
                                 ra2Var.h.setMaxLength(ra2Var.O);
                             }
                             if (bool.booleanValue()) {
@@ -49,7 +49,7 @@ public final class ka2 implements xmc {
                                 bm.g3(ja2Var, 350L);
                                 return;
                             }
-                            bnVar.setRemoved(new pl7(ra2Var, bnVar, editTextSelectionEnd, (byte) 17));
+                            bnVar.setRemoved(new ql7(ra2Var, bnVar, editTextSelectionEnd, (byte) 17));
                             ra2Var.d0(bnVar);
                             ra2Var.f0(false);
                             return;

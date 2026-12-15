@@ -1,25 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class uf6 extends ve3 {
-    public final sd8 F;
+import java.util.Comparator;
+public final class uf6 implements Comparator {
+    public final byte a;
 
-    public uf6(sd8 sd8Var) {
-        this.F = sd8Var;
+    public uf6(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final float A(View view) {
-        return 0.5f;
+    public final int compare(java.lang.Object r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uf6.compare(java.lang.Object, java.lang.Object):int");
     }
 
-    @Override
-    public final void M() {
-        this.F.c.invalidate();
-    }
-
-    @Override
-    public final void P(eh9 eh9Var) {
-        this.F.c.invalidate();
+    public uf6(ov7 ov7Var, byte b) {
+        this.a = b;
     }
 }

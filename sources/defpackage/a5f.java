@@ -1,11 +1,17 @@
 package defpackage;
+public final class a5f implements gz7 {
+    public static final a5f a = new Object();
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface a5f extends List, RandomAccess {
-    a5f zza(int i);
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+    }
 
-    boolean zza();
-
-    void zzb();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

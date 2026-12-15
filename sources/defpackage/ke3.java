@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-public final class ke3 extends jye implements Map {
+public final class ke3 extends lye implements Map {
     public final Map b;
 
     public ke3(Map map) {
@@ -26,17 +26,17 @@ public final class ke3 extends jye implements Map {
 
     @Override
     public final boolean containsValue(Object obj) {
-        ddc ddcVar = new ddc(entrySet().iterator());
+        fdc fdcVar = new fdc(entrySet().iterator());
         if (obj == null) {
-            while (ddcVar.hasNext()) {
-                if (ddcVar.next() == null) {
+            while (fdcVar.hasNext()) {
+                if (fdcVar.next() == null) {
                     return true;
                 }
             }
             return false;
         }
-        while (ddcVar.hasNext()) {
-            if (obj.equals(ddcVar.next())) {
+        while (fdcVar.hasNext()) {
+            if (obj.equals(fdcVar.next())) {
                 return true;
             }
         }
@@ -50,12 +50,12 @@ public final class ke3 extends jye implements Map {
 
     @Override
     public final Set entrySet() {
-        return z9f.b(this.b.entrySet(), new je3((byte) 0));
+        return baf.b(this.b.entrySet(), new je3((byte) 0));
     }
 
     @Override
     public final boolean equals(Object obj) {
-        if (obj != null && e4f.b(this, obj)) {
+        if (obj != null && g4f.b(this, obj)) {
             return true;
         }
         return false;
@@ -71,7 +71,7 @@ public final class ke3 extends jye implements Map {
 
     @Override
     public final int hashCode() {
-        return z9f.c(entrySet());
+        return baf.c(entrySet());
     }
 
     @Override
@@ -85,7 +85,7 @@ public final class ke3 extends jye implements Map {
 
     @Override
     public final Set keySet() {
-        return z9f.b(this.b.keySet(), new je3((byte) 1));
+        return baf.b(this.b.keySet(), new je3((byte) 1));
     }
 
     @Override

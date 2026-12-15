@@ -3,8 +3,8 @@ public final class gs1 extends cd2 {
     public Runnable W;
     public final gw1 X;
 
-    public gs1(gw1 gw1Var, gw1 gw1Var2, es1 es1Var, yxb yxbVar) {
-        super(gw1Var2, es1Var, yxbVar);
+    public gs1(gw1 gw1Var, gw1 gw1Var2, es1 es1Var, ayb aybVar) {
+        super(gw1Var2, es1Var, aybVar);
         this.X = gw1Var;
     }
 
@@ -39,7 +39,7 @@ public final class gs1 extends cd2 {
             this.W = null;
         }
         if (o21.a) {
-            bg4.b("chatItemAnimator disable notifications");
+            cg4.b("chatItemAnimator disable notifications");
         }
         p1 p1Var = gw1Var.a0.getAdjustPanLayoutHelper().h;
         bm.r(p1Var);

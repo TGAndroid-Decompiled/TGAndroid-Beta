@@ -8,7 +8,7 @@ import java.util.List;
 public final class uz2 {
     public final String a;
     public final CarText b;
-    public final rf8 c;
+    public final sf8 c;
     public final CarIcon d;
     public final boolean e;
     public List f;

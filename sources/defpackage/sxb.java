@@ -1,133 +1,82 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class sxb extends Drawable {
-    public final byte a = 1;
-    public final int b;
-    public final int c;
-    public Object d;
+import android.util.SparseIntArray;
+public final class sxb extends aa7 {
+    public final byte U;
+    public final Object V;
 
-    public sxb(int i, int i2, int i3) {
-        this.b = i;
-        this.c = i3;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(i);
-        paint.setColor(i2);
+    public sxb(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        float f;
-        byte b = this.a;
-        int i2 = this.c;
+    public final int h(int i) {
+        byte b = this.U;
+        Object obj = this.V;
         switch (b) {
             case 0:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
-                return;
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey > 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return eyb.Zl[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
             default:
-                Rect bounds2 = getBounds();
-                int i3 = this.b;
-                if (i3 == 7) {
-                    RectF rectF = (RectF) this.d;
-                    if (rectF == null) {
-                        rectF = new RectF();
-                        this.d = rectF;
-                    }
-                    rectF.set(bounds2);
-                    if (i2 <= 0) {
-                        f = bm.M(6.0f);
-                    } else {
-                        f = i2;
-                    }
-                    canvas.drawRoundRect((RectF) this.d, f, f, cyb.z);
+                return super.h(i);
+        }
+    }
+
+    @Override
+    public final int j(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.j(i);
+        }
+    }
+
+    @Override
+    public final void p(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((y0c) this.V).f2) {
+                    super.p(i, i2, i3);
                     return;
                 }
-                if (i3 != 1 && i3 != 6) {
-                    if (i3 == 3) {
-                        i = Math.max(bounds2.width(), bounds2.height()) / 2;
-                    } else {
-                        i = (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
-                    }
-                } else {
-                    if (i2 <= 0) {
-                        i2 = bm.M(20.0f);
-                    }
-                    i = i2;
+                return;
+            default:
+                super.p(i, i2, i3);
+                return;
+        }
+    }
+
+    @Override
+    public final void q(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((y0c) this.V).f2) {
+                    super.q(i, i2, i3, i4, i5, i6, z, z2);
+                    return;
                 }
-                canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, cyb.z);
+                return;
+            default:
+                super.q(i, i2, i3, i4, i5, i6, z, z2);
                 return;
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            default:
-                return 0;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setAlpha(i);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setColorFilter(colorFilter);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public sxb(int i, int i2) {
-        this.b = i;
-        this.c = i2;
+    public sxb(y0c y0cVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = y0cVar;
     }
 }

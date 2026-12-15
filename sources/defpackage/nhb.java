@@ -1,10 +1,7 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface nhb {
-    void a(ArrayList arrayList);
-
-    void c(long j, long j2, boolean z);
-
-    void f();
+public final class nhb {
+    public float[] a;
+    public long b;
+    public long c;
+    public long d;
 }

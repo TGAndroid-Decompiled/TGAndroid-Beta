@@ -1,40 +1,31 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class ae8 implements d87 {
-    public final ef8 a;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+public final class ae8 extends h87 {
+    public final ff8 W;
 
-    public ae8(ef8 ef8Var) {
-        this.a = ef8Var;
+    public ae8(ff8 ff8Var, Context context, long j, e eVar, s83 s83Var) {
+        super(context, j, 0L, eVar, s83Var);
+        this.W = ff8Var;
     }
 
     @Override
-    public final void F(TLRPC.TL_document tL_document, String str, Object obj) {
-        ef8 ef8Var = this.a;
-        dk.X(ef8Var.d2, ef8Var.c1, 1, new tv0(this, tL_document, str, obj, (byte) 14));
-    }
-
-    @Override
-    public final void J(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.C1.x1(i, i2, charSequence, z);
-    }
-
-    @Override
-    public final void L(String str) {
-        xd8 xd8Var = this.a.C1;
-        xd8Var.a0();
-        xd8Var.V0.d(str);
-    }
-
-    @Override
-    public final void f(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-        ef8 ef8Var = this.a;
-        dk.X(ef8Var.d2, ef8Var.c1, 1, new t42(this, botInlineResult, z, i, (byte) 1));
-    }
-
-    @Override
-    public final Paint.FontMetricsInt x() {
-        return this.a.C1.getEditField().getPaint().getFontMetricsInt();
+    public final void f(Canvas canvas, Rect rect, float f) {
+        ff8 ff8Var = this.W;
+        eq eqVar = ff8Var.q1;
+        eqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = bm.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) eqVar.a);
+        canvas.drawRoundRect(rectF, f, f, ff8Var.O1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, ff8Var.c0.c("paintDivider"));
+        }
     }
 }

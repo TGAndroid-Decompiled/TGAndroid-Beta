@@ -1,33 +1,29 @@
 package defpackage;
-public final class rtd extends jtd {
-    public final c79 a;
 
-    public rtd(c79 c79Var) {
-        this.a = c79Var;
+import java.util.AbstractMap;
+public final class rtd extends wpd {
+    public final wtd h;
+
+    public rtd(wtd wtdVar) {
+        super((byte) 0);
+        this.h = wtdVar;
     }
 
     @Override
-    public final Object a() {
-        return this.a;
+    public final Object get(int i) {
+        wtd wtdVar = this.h;
+        xif.a(i, wtdVar.r ? 1 : 0);
+        Object[] objArr = wtdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
-    public final boolean b() {
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof rtd) {
-            return this.a.equals(((rtd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
-    }
-
-    public final String toString() {
-        return io4.x("Optional.of(", this.a.toString(), ")");
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

@@ -1,76 +1,70 @@
 package defpackage;
 
 import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class by8 implements xmc {
+public final class by8 implements Runnable {
     public final byte a;
     public final ProfileActivity b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
+    public final TLRPC.TL_channels_getParticipants e;
 
-    public by8(ProfileActivity profileActivity, byte b) {
+    public by8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
         this.a = b;
         this.b = profileActivity;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = tL_channels_getParticipants;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                View view = (View) obj;
                 RectF rectF = ProfileActivity.s7;
-                if (view instanceof gvb) {
-                    gvb gvbVar = (gvb) view;
-                    gvbVar.a.setLoading(profileActivity.o5);
-                    gvbVar.b.setLoading(profileActivity.o5);
-                    return;
+                ProfileActivity profileActivity = this.b;
+                if (this.c == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
+                    profileActivity.getMessagesController().k4(tL_channels_channelParticipants.users, false);
+                    profileActivity.getMessagesController().d4(tL_channels_channelParticipants.chats, false);
+                    if (tL_channels_channelParticipants.users.size() < 200) {
+                        profileActivity.D1 = true;
+                    }
+                    if (this.e.offset == 0) {
+                        profileActivity.C1.b();
+                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
+                        profileActivity.getMessagesStorage().q1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
+                        am7 messagesStorage = profileActivity.getMessagesStorage();
+                        messagesStorage.a.b(new il7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
+                    }
+                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+                        long C1 = bb7.C1(channelParticipant.peer);
+                        tL_chatChannelParticipant.user_id = C1;
+                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
+                        if (profileActivity.C1.h(C1) < 0) {
+                            TLRPC.ChatFull chatFull = profileActivity.v2;
+                            if (chatFull.participants == null) {
+                                chatFull.participants = new TLRPC.TL_chatParticipants();
+                            }
+                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
+                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
+                        }
+                    }
                 }
-                return;
-            case 1:
-                RectF rectF2 = ProfileActivity.s7;
-                profileActivity.H2((Boolean) obj);
-                return;
-            case 2:
-                View view2 = (View) obj;
-                RectF rectF3 = ProfileActivity.s7;
-                if (view2 instanceof vl5) {
-                    ((vl5) view2).setTextColor(cyb.u0(cyb.F6, profileActivity.A0));
-                } else if (view2 instanceof gvb) {
-                    ((gvb) view2).updateColors();
-                } else if (view2 instanceof wub) {
-                    ((wub) view2).updateColors();
-                } else if (view2 instanceof t1) {
-                    ((t1) view2).updateColors();
-                } else if (view2 instanceof cx7) {
-                    ((cx7) view2).getCheckBox().invalidate();
-                } else if (view2 instanceof q39) {
-                    q39 q39Var = (q39) view2;
-                    ol2 ol2Var = q39Var.r;
-                    int M = bm.M(8.0f);
-                    int i = cyb.i6;
-                    k09 k09Var = q39Var.a;
-                    int p1 = cyb.p1(0.1f, cyb.u0(i, k09Var));
-                    int p12 = cyb.p1(0.22f, cyb.u0(i, k09Var));
-                    ol2Var.setBackground(cyb.g0(M, M, M, M, p1, p12, p12));
-                    ol2Var.setTextColor(cyb.u0(i, k09Var));
-                } else if (view2 instanceof z19) {
-                    ((z19) view2).updateColors();
-                }
-                y09 y09Var = profileActivity.d;
-                profileActivity.a.getClass();
-                y09Var.d(RecyclerView.T(view2));
-                profileActivity.d.getClass();
+                profileActivity.B1 = false;
+                profileActivity.u3();
+                profileActivity.k4(true, false);
                 return;
             default:
-                RectF rectF4 = ProfileActivity.s7;
-                profileActivity.getClass();
-                ArrayList arrayList = new ArrayList(1);
-                arrayList.add((TLRPC.InputStickerSet) obj);
-                profileActivity.showDialog(new l14(profileActivity, profileActivity.getParentActivity(), profileActivity.A0, arrayList));
+                RectF rectF2 = ProfileActivity.s7;
+                ProfileActivity profileActivity2 = this.b;
+                profileActivity2.getNotificationCenter().d(new by8(profileActivity2, this.c, this.d, this.e, (byte) 0));
                 return;
         }
     }

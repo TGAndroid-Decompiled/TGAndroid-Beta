@@ -49,7 +49,7 @@ public final class ru1 implements e02 {
     public final boolean E0() {
         gw1 gw1Var = this.b;
         TLRPC.User user = gw1Var.f;
-        if (user != null && !rlc.D(user) && !gw1Var.f.bot && gw1Var.h == null && gw1Var.g4 == 0) {
+        if (user != null && !tlc.D(user) && !gw1Var.f.bot && gw1Var.h == null && gw1Var.g4 == 0) {
             return true;
         }
         return false;
@@ -109,11 +109,11 @@ public final class ru1 implements e02 {
         Activity parentActivity = gw1Var.getParentActivity();
         i = ((e) gw1Var).currentAccount;
         long j = gw1Var.l6;
-        pd7 pd7Var = gw1Var.y5;
-        if (pd7Var == null) {
-            pd7Var = pd7.a();
+        qd7 qd7Var = gw1Var.y5;
+        if (qd7Var == null) {
+            qd7Var = qd7.a();
         }
-        new od7(parentActivity, i, j, pd7Var, gw1Var, gw1Var.getResourceProvider(), 0, new pm1(gw1Var, (byte) 9)).show();
+        new pd7(parentActivity, i, j, qd7Var, gw1Var, gw1Var.getResourceProvider(), 0, new pm1(gw1Var, (byte) 9)).show();
     }
 
     @Override
@@ -169,14 +169,14 @@ public final class ru1 implements e02 {
             }
             animate.alpha(f).setInterpolator(f73.f).start();
         }
-        bpb bpbVar = gw1Var.s1;
-        if (bpbVar != null) {
-            bpbVar.setVisibility(0);
+        fpb fpbVar = gw1Var.s1;
+        if (fpbVar != null) {
+            fpbVar.setVisibility(0);
             ViewPropertyAnimator animate2 = gw1Var.s1.animate();
             if (!z3 && !gw1Var.isInPreviewMode()) {
                 f2 = 1.0f;
             }
-            animate2.alpha(f2).setInterpolator(f73.f).withEndAction(new clc((byte) 9, this, z3)).start();
+            animate2.alpha(f2).setInterpolator(f73.f).withEndAction(new elc((byte) 9, this, z3)).start();
         }
     }
 
@@ -210,9 +210,9 @@ public final class ru1 implements e02 {
 
     @Override
     public final boolean U0() {
-        cb7 cb7Var;
-        eb7 eb7Var = this.b.x5;
-        if (eb7Var != null && (cb7Var = eb7Var.b) != null && !cb7Var.e.isEmpty()) {
+        db7 db7Var;
+        fb7 fb7Var = this.b.x5;
+        if (fb7Var != null && (db7Var = fb7Var.b) != null && !db7Var.e.isEmpty()) {
             return true;
         }
         return false;
@@ -221,7 +221,7 @@ public final class ru1 implements e02 {
     @Override
     public final void V() {
         gw1 gw1Var = this.b;
-        qga sendMessagesHelper = gw1Var.getSendMessagesHelper();
+        rga sendMessagesHelper = gw1Var.getSendMessagesHelper();
         long j = gw1Var.l6;
         SparseArray sparseArray = sendMessagesHelper.e;
         SparseArray sparseArray2 = sendMessagesHelper.c;
@@ -266,8 +266,8 @@ public final class ru1 implements e02 {
         fr0 b = fr0.b(i);
         long j3 = gw1Var.l6;
         long c = (int) gw1Var.c();
-        yv9 yv9Var = b.a;
-        LongSparseArray y = yv9Var.y(j3, c);
+        zv9 zv9Var = b.a;
+        LongSparseArray y = zv9Var.y(j3, c);
         if (y != null && y.size() > 0) {
             int size = y.size();
             ar0 ar0Var = null;
@@ -299,12 +299,12 @@ public final class ru1 implements e02 {
                     ar0Var2.e = true;
                     j2 = j5;
                 } else {
-                    yv9Var.K(j3, c, j5);
+                    zv9Var.K(j3, c, j5);
                     j2 = j5;
-                    rv7 notificationCenter = b.getNotificationCenter();
+                    sv7 notificationCenter = b.getNotificationCenter();
                     br0 br0Var = new br0(j3, ar0Var2.b, c);
                     c = c;
-                    notificationCenter.k(rv7.Q5, br0Var);
+                    notificationCenter.k(sv7.Q5, br0Var);
                 }
                 TLRPC.TL_sendMessageStopDraftAction tL_sendMessageStopDraftAction = new TLRPC.TL_sendMessageStopDraftAction();
                 tL_sendMessageStopDraftAction.random_id = j2;
@@ -327,7 +327,7 @@ public final class ru1 implements e02 {
         int i2;
         gw1 gw1Var = this.b;
         if (!gw1Var.X7() && (i = gw1Var.g4) != 6 && i != 8) {
-            lj7 messagesController = gw1Var.getMessagesController();
+            mj7 messagesController = gw1Var.getMessagesController();
             long j = gw1Var.l6;
             long j2 = gw1Var.s4;
             i2 = ((e) gw1Var).classGuid;
@@ -342,9 +342,9 @@ public final class ru1 implements e02 {
 
     @Override
     public final void d() {
-        bpb bpbVar = this.b.s1;
-        if (bpbVar != null) {
-            bpbVar.f();
+        fpb fpbVar = this.b.s1;
+        if (fpbVar != null) {
+            fpbVar.f();
         }
     }
 
@@ -395,9 +395,9 @@ public final class ru1 implements e02 {
 
     @Override
     public final void i1() {
-        bpb bpbVar = this.b.s1;
-        if (bpbVar != null) {
-            bpbVar.e();
+        fpb fpbVar = this.b.s1;
+        if (fpbVar != null) {
+            fpbVar.e();
         }
     }
 
@@ -490,17 +490,17 @@ public final class ru1 implements e02 {
         gw1 gw1Var = this.b;
         if (gw1Var.getParentActivity() != null) {
             if ((gw1Var.e != null || gw1Var.t8 != null) && gw1Var.fragmentView != null) {
-                um5 um5Var = gw1Var.u2;
-                if ((um5Var == null || !um5Var.W) && (indexOfChild = gw1Var.m1.indexOfChild(gw1Var.U)) != -1) {
+                vm5 vm5Var = gw1Var.u2;
+                if ((vm5Var == null || !vm5Var.W) && (indexOfChild = gw1Var.m1.indexOfChild(gw1Var.U)) != -1) {
                     try {
                         gw1Var.fragmentView.performHapticFeedback(3, 2);
                     } catch (Exception e) {
-                        bg4.g(e, true);
+                        cg4.g(e, true);
                     }
-                    um5 um5Var2 = gw1Var.u2;
-                    if (um5Var2 == null) {
-                        um5Var2 = gw1Var.w4(310.0f, 3, indexOfChild + 1, false);
-                        gw1Var.u2 = um5Var2;
+                    vm5 vm5Var2 = gw1Var.u2;
+                    if (vm5Var2 == null) {
+                        vm5Var2 = gw1Var.w4(310.0f, 3, indexOfChild + 1, false);
+                        gw1Var.u2 = vm5Var2;
                     }
                     TLRPC.UserFull userFull = gw1Var.t8;
                     if (userFull != null && userFull.voice_messages_forbidden) {
@@ -509,35 +509,35 @@ public final class ru1 implements e02 {
                         } else {
                             i = 2131743075;
                         }
-                        um5Var2.u(bm.V2(hi6.a0(null, null, i, gw1Var.f.first_name)));
+                        vm5Var2.u(bm.V2(ii6.a0(null, null, i, gw1Var.f.first_name)));
                     } else if (!bf2.v(gw1Var.e) && !bf2.s(gw1Var.e)) {
                         if (!gw1Var.U4()) {
                             boolean z = gw1Var.a0.d1;
-                            um5 um5Var3 = gw1Var.u2;
+                            vm5 vm5Var3 = gw1Var.u2;
                             TLRPC.Chat chat = gw1Var.e;
                             if (z) {
-                                um5Var3.u(bf2.L(21, chat));
+                                vm5Var3.u(bf2.L(21, chat));
                             } else {
-                                um5Var3.u(bf2.L(20, chat));
+                                vm5Var3.u(bf2.L(20, chat));
                             }
                         } else {
                             return;
                         }
                     } else if (bf2.P(20, gw1Var.e)) {
-                        gw1Var.u2.u(hi6.M0(2131749275, null));
+                        gw1Var.u2.u(ii6.M0(2131749275, null));
                     } else if (bf2.P(21, gw1Var.e)) {
-                        gw1Var.u2.u(hi6.M0(2131749278, null));
+                        gw1Var.u2.u(ii6.M0(2131749278, null));
                     } else if (bf2.P(7, gw1Var.e)) {
-                        gw1Var.u2.u(hi6.M0(2131749281, null));
+                        gw1Var.u2.u(ii6.M0(2131749281, null));
                     } else {
                         TLRPC.TL_chatBannedRights tL_chatBannedRights = gw1Var.e.banned_rights;
                         if (tL_chatBannedRights != null) {
                             boolean E1 = bm.E1(tL_chatBannedRights);
-                            um5 um5Var4 = gw1Var.u2;
+                            vm5 vm5Var4 = gw1Var.u2;
                             if (E1) {
-                                um5Var4.u(hi6.M0(2131753940, null));
+                                vm5Var4.u(ii6.M0(2131753940, null));
                             } else {
-                                um5Var4.u(hi6.a0("AttachMediaRestricted", null, 2131753941, hi6.v(gw1Var.e.banned_rights.until_date)));
+                                vm5Var4.u(ii6.a0("AttachMediaRestricted", null, 2131753941, ii6.v(gw1Var.e.banned_rights.until_date)));
                             }
                         } else {
                             return;
@@ -556,23 +556,23 @@ public final class ru1 implements e02 {
 
     @Override
     public final void o() {
-        bpb bpbVar = this.b.s1;
-        if (bpbVar != null) {
-            bpbVar.e();
+        fpb fpbVar = this.b.s1;
+        if (fpbVar != null) {
+            fpbVar.e();
         }
     }
 
     @Override
     public final void p(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        h34 h34Var;
-        ab7 ab7Var;
+        i34 i34Var;
+        bb7 bb7Var;
         int i3;
         long c2;
-        eb7 eb7Var;
-        cb7 cb7Var;
+        fb7 fb7Var;
+        db7 db7Var;
         boolean z2;
         TLRPC.Message message;
-        cb7 cb7Var2;
+        db7 db7Var2;
         gw1 gw1Var = this.b;
         ArrayList arrayList = gw1Var.M6;
         if (gw1Var.B0 != null) {
@@ -591,13 +591,13 @@ public final class ru1 implements e02 {
             if (charSequence != null) {
                 gw1Var.h4 = i4 + 1;
             }
-            eb7 eb7Var2 = gw1Var.x5;
-            if (eb7Var2 != null && (cb7Var2 = eb7Var2.b) != null && !cb7Var2.e.isEmpty()) {
+            fb7 fb7Var2 = gw1Var.x5;
+            if (fb7Var2 != null && (db7Var2 = fb7Var2.b) != null && !db7Var2.e.isEmpty()) {
                 gw1Var.h4 = gw1Var.x5.b.e.size() + gw1Var.h4;
             }
             gw1Var.nd(false);
         }
-        if (!TextUtils.isEmpty(charSequence) && (eb7Var = gw1Var.x5) != null && (cb7Var = eb7Var.b) != null && !cb7Var.e.isEmpty() && gw1Var.x5.d == null && j <= 0) {
+        if (!TextUtils.isEmpty(charSequence) && (fb7Var = gw1Var.x5) != null && (db7Var = fb7Var.b) != null && !db7Var.e.isEmpty() && gw1Var.x5.d == null && j <= 0) {
             ArrayList arrayList2 = new ArrayList();
             gw1Var.x5.b.b(arrayList2);
             if (arrayList2.size() > 0) {
@@ -611,26 +611,26 @@ public final class ru1 implements e02 {
                 if (i5 >= arrayList2.size()) {
                     break;
                 }
-                ab7 ab7Var2 = (ab7) arrayList2.get(i5);
-                if (ab7Var2 != null && (message = ab7Var2.k) != null && !ab7.z5(message.peer_id, y1)) {
+                bb7 bb7Var2 = (bb7) arrayList2.get(i5);
+                if (bb7Var2 != null && (message = bb7Var2.k) != null && !bb7.z5(message.peer_id, y1)) {
                     z2 = false;
                     break;
                 }
                 i5++;
             }
             if (z2) {
-                e41 I = m41.b0(gw1Var).I(2131624049, hi6.M0(2131743862, null), hi6.M0(2131743861, null));
-                gb9 gb9Var = ((b41) I.e).a;
-                gb9Var.setScaleX(1.8f);
-                gb9Var.setScaleY(1.8f);
+                e41 I = m41.b0(gw1Var).I(2131624049, ii6.M0(2131743862, null), ii6.M0(2131743861, null));
+                hb9 hb9Var = ((b41) I.e).a;
+                hb9Var.setScaleX(1.8f);
+                hb9Var.setScaleY(1.8f);
                 I.k(true);
             }
         }
-        if (bf2.c0(gw1Var.e) && !gw1Var.x4 && (ab7Var = gw1Var.F5) != null) {
-            TLRPC.TL_forumTopic tL_forumTopic = ab7Var.j1;
+        if (bf2.c0(gw1Var.e) && !gw1Var.x4 && (bb7Var = gw1Var.F5) != null) {
+            TLRPC.TL_forumTopic tL_forumTopic = bb7Var.j1;
             if (tL_forumTopic == null) {
                 i3 = ((e) gw1Var).currentAccount;
-                c2 = ab7.c2(i3, gw1Var.F5.k, true, false);
+                c2 = bb7.c2(i3, gw1Var.F5.k, true, false);
             } else {
                 c2 = tL_forumTopic.id;
             }
@@ -641,17 +641,17 @@ public final class ru1 implements e02 {
         }
         gw1Var.ac(false, null, null, null, z, i, null, false, j, true);
         ws1 ws1Var = gw1Var.a0;
-        if (ws1Var != null && ws1Var.getEmojiView() != null && (h34Var = gw1Var.a0.getEmojiView().U0) != null) {
-            if (h34Var.e) {
-                lj7.s1(h34Var.a).Q4(2, 0, h34Var.b, h34Var.c, null);
+        if (ws1Var != null && ws1Var.getEmojiView() != null && (i34Var = gw1Var.a0.getEmojiView().U0) != null) {
+            if (i34Var.e) {
+                mj7.s1(i34Var.a).Q4(2, 0, i34Var.b, i34Var.c, null);
             }
-            h34Var.f = -1L;
+            i34Var.f = -1L;
         }
         if (!gw1Var.getMessagesController().N3() && gw1Var.getMessagesController().J3 <= 0 && gw1Var.getMessagesController().d4 < 2 && !gw1Var.getUserConfig().p() && !TextUtils.isEmpty(charSequence) && arrayList != null) {
             for (int i6 = 1; i6 < Math.min(5, arrayList.size()); i6++) {
-                ab7 ab7Var3 = (ab7) arrayList.get(i6);
-                if (ab7Var3 != null && !ab7Var3.Q3() && ((ab7.T4(ab7Var3.k) || ab7Var3.i4()) && ab7Var3.k.media_unread)) {
-                    adc.z(ab7Var3, true);
+                bb7 bb7Var3 = (bb7) arrayList.get(i6);
+                if (bb7Var3 != null && !bb7Var3.Q3() && ((bb7.T4(bb7Var3.k) || bb7Var3.i4()) && bb7Var3.k.media_unread)) {
+                    cdc.z(bb7Var3, true);
                 }
             }
         }
@@ -684,12 +684,12 @@ public final class ru1 implements e02 {
         if (gw1Var.q3 == null && CameraView.isCameraAllowed() && gw1Var.getParentActivity() != null) {
             Activity parentActivity = gw1Var.getParentActivity();
             ew1 ew1Var = gw1Var.Ga;
-            int i4 = lx5.e;
+            int i4 = mx5.e;
             r rVar = new r(parentActivity, gw1Var, ew1Var, true);
             gw1Var.q3 = rVar;
             rVar.setAnimationCallback(new om1(gw1Var, (byte) 7));
             gw1Var.q3.setTrimCallback(new om1(gw1Var, (byte) 8));
-            gw1Var.q3.setRecordingUiFrameCallback(new xi9(gw1Var));
+            gw1Var.q3.setRecordingUiFrameCallback(new yi9(gw1Var));
             gw1Var.q3.setClipToPadding(false);
             r rVar2 = gw1Var.q3;
             tm0 tm0Var = gw1Var.L;
@@ -703,7 +703,7 @@ public final class ru1 implements e02 {
             if (indexOfChild < 0) {
                 indexOfChild = gw1Var.m1.getChildCount();
             }
-            gw1Var.m1.addView(gw1Var.q3, Math.min(indexOfChild + 1, gw1Var.m1.getChildCount()), h3f.e(-1, -1, 51));
+            gw1Var.m1.addView(gw1Var.q3, Math.min(indexOfChild + 1, gw1Var.m1.getChildCount()), j3f.e(-1, -1, 51));
         }
         r rVar3 = gw1Var.q3;
         if (rVar3 != null) {
@@ -739,13 +739,13 @@ public final class ru1 implements e02 {
     @Override
     public final void u1() {
         gw1 gw1Var = this.b;
-        um5 um5Var = gw1Var.v2;
-        if (um5Var != null) {
-            um5Var.f(true);
+        vm5 vm5Var = gw1Var.v2;
+        if (vm5Var != null) {
+            vm5Var.f(true);
         }
-        um5 um5Var2 = gw1Var.x2;
-        if (um5Var2 != null) {
-            um5Var2.f(true);
+        vm5 vm5Var2 = gw1Var.x2;
+        if (vm5Var2 != null) {
+            vm5Var2.f(true);
         }
     }
 
@@ -759,10 +759,10 @@ public final class ru1 implements e02 {
 
     @Override
     public final boolean v0() {
-        ey9 ey9Var;
+        fy9 fy9Var;
         r rVar = this.b.q3;
-        if (rVar != null && (ey9Var = rVar.S) != null) {
-            int i = ey9Var.a;
+        if (rVar != null && (fy9Var = rVar.S) != null) {
+            int i = fy9Var.a;
             if (i == 4 || i == 5 || i == 6) {
                 return true;
             }
@@ -796,7 +796,7 @@ public final class ru1 implements e02 {
         boolean z3;
         CharSequence charSequence2;
         long j;
-        um5 um5Var;
+        vm5 vm5Var;
         TLRPC.ChatFull chatFull;
         MediaController y = MediaController.y();
         boolean isEmpty = TextUtils.isEmpty(charSequence);
@@ -815,9 +815,9 @@ public final class ru1 implements e02 {
         } else {
             charSequence2 = charSequence;
         }
-        vw4 vw4Var = gw1Var.b6;
-        if (vw4Var != null) {
-            bm.r(vw4Var);
+        ww4 ww4Var = gw1Var.b6;
+        if (ww4Var != null) {
+            bm.r(ww4Var);
             gw1Var.b6 = null;
         }
         TLRPC.Chat chat = gw1Var.e;
@@ -828,14 +828,14 @@ public final class ru1 implements e02 {
                     gw1Var.rb(charSequence2, true);
                 } else {
                     gw1Var.X4(charSequence2);
-                    vw4 vw4Var2 = new vw4(this, charSequence2, false, (byte) 4);
-                    gw1Var.b6 = vw4Var2;
+                    ww4 ww4Var2 = new ww4(this, charSequence2, false, (byte) 4);
+                    gw1Var.b6 = ww4Var2;
                     if (bm.S == null) {
                         j = 3000;
                     } else {
                         j = 1000;
                     }
-                    bm.g3(vw4Var2, j);
+                    bm.g3(ww4Var2, j);
                 }
             }
         }
@@ -843,35 +843,35 @@ public final class ru1 implements e02 {
         if (gt1Var != null) {
             ArrayList arrayList = gt1Var.G;
             for (int i = 0; i < arrayList.size(); i++) {
-                ((ty3) arrayList.get(i)).n = true;
+                ((uy3) arrayList.get(i)).n = true;
             }
         }
-        td9 td9Var = td9.B;
-        if (td9Var != null) {
-            td9Var.l = true;
+        ud9 ud9Var = ud9.B;
+        if (ud9Var != null) {
+            ud9Var.l = true;
         }
-        td9 td9Var2 = td9.C;
-        if (td9Var2 != null) {
-            td9Var2.l = true;
+        ud9 ud9Var2 = ud9.C;
+        if (ud9Var2 != null) {
+            ud9Var2.l = true;
         }
         if (!z2) {
-            um5 um5Var2 = gw1Var.v2;
-            if ((um5Var2 != null && um5Var2.W) || ((um5Var = gw1Var.x2) != null && um5Var.W)) {
-                if (um5Var2 != null) {
-                    um5Var2.f(true);
+            vm5 vm5Var2 = gw1Var.v2;
+            if ((vm5Var2 != null && vm5Var2.W) || ((vm5Var = gw1Var.x2) != null && vm5Var.W)) {
+                if (vm5Var2 != null) {
+                    vm5Var2.f(true);
                 }
-                um5 um5Var3 = gw1Var.x2;
-                if (um5Var3 != null) {
-                    um5Var3.f(true);
+                vm5 vm5Var3 = gw1Var.x2;
+                if (vm5Var3 != null) {
+                    vm5Var3.f(true);
                     return;
                 }
                 return;
             }
             on1 on1Var = gw1Var.qb;
-            if (rlc.D(gw1Var.f) || ((chatFull = gw1Var.s8) != null && chatFull.slowmode_next_send_date > 0 && gw1Var.g4 == 0)) {
+            if (tlc.D(gw1Var.f) || ((chatFull = gw1Var.s8) != null && chatFull.slowmode_next_send_date > 0 && gw1Var.g4 == 0)) {
                 z4 = true;
             }
-            if (!gw1Var.y2 && !gw1Var.w2 && !z4 && goa.L < 3 && !gw1Var.a0.S0()) {
+            if (!gw1Var.y2 && !gw1Var.w2 && !z4 && hoa.L < 3 && !gw1Var.a0.S0()) {
                 bm.r(on1Var);
                 bm.g3(on1Var, 4000L);
             }
@@ -906,9 +906,9 @@ public final class ru1 implements e02 {
 
     @Override
     public final void z() {
-        bpb bpbVar = this.b.s1;
-        if (bpbVar != null) {
-            bpbVar.f();
+        fpb fpbVar = this.b.s1;
+        if (fpbVar != null) {
+            fpbVar.f();
         }
     }
 }

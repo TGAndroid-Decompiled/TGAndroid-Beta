@@ -38,14 +38,14 @@ public final class p01 implements Runnable {
                 return;
             case 4:
                 g11 g11Var2 = this.b;
-                j84[] j84VarArr = g11Var2.z;
+                k84[] k84VarArr = g11Var2.z;
                 g11Var2.n = null;
                 byte b2 = g11Var2.c;
                 if (b2 != 4) {
                     TreeMap treeMap = g11Var2.d;
                     if (b2 == 2 && g11Var2.t) {
-                        j84 j84Var = j84VarArr[g11Var2.y ? 1 : 0];
-                        if (g11Var2.o(j84Var)) {
+                        k84 k84Var = k84VarArr[g11Var2.y ? 1 : 0];
+                        if (g11Var2.o(k84Var)) {
                             long h = g11Var2.a.h();
                             if (!g11Var2.F) {
                                 ArrayList arrayList = new ArrayList();
@@ -59,7 +59,7 @@ public final class p01 implements Runnable {
                                     Object obj = arrayList.get(i);
                                     i++;
                                     w01 w01Var2 = (w01) obj;
-                                    int a = g11Var2.a(j84Var, h, w01Var2.f, w01Var2.b, 1, w01Var2.a);
+                                    int a = g11Var2.a(k84Var, h, w01Var2.f, w01Var2.b, 1, w01Var2.a);
                                     if (a >= 0) {
                                         w01Var2.c.cancel();
                                         w01Var2.c = null;
@@ -89,12 +89,12 @@ public final class p01 implements Runnable {
                                         int i4 = i3 + 1;
                                         e11 e11Var2 = (e11) arrayList3.get(i3);
                                         d11 l2 = g11Var2.l(e11Var2.a);
-                                        j84 j84Var2 = j84VarArr[g11Var2.y ? 1 : 0];
+                                        k84 k84Var2 = k84VarArr[g11Var2.y ? 1 : 0];
                                         long j = e11Var2.g;
                                         int i5 = size3;
                                         int i6 = e11Var2.c;
                                         l2.getClass();
-                                        int a2 = g11Var2.a(j84Var2, h, j, i6, 0, w01Var3.a);
+                                        int a2 = g11Var2.a(k84Var2, h, j, i6, 0, w01Var3.a);
                                         if (a2 >= 0) {
                                             g11Var2.g(e11Var2);
                                             e11Var2.c = a2;

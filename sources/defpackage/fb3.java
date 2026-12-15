@@ -1,5 +1,5 @@
 package defpackage;
-public final class fb3 extends zpb implements sv4 {
+public final class fb3 extends dqb implements tv4 {
     public final byte a = 1;
     public byte b;
     public final jb3 c;
@@ -7,11 +7,11 @@ public final class fb3 extends zpb implements sv4 {
     public final Object e;
     public final Object f;
 
-    public fb3(oh9 oh9Var, jb3 jb3Var, mh9 mh9Var, qz2 qz2Var) {
+    public fb3(ph9 ph9Var, jb3 jb3Var, nh9 nh9Var, qz2 qz2Var) {
         super(1, qz2Var);
-        this.e = oh9Var;
+        this.e = ph9Var;
         this.c = jb3Var;
-        this.f = mh9Var;
+        this.f = nh9Var;
     }
 
     @Override
@@ -22,22 +22,22 @@ public final class fb3 extends zpb implements sv4 {
         jb3 jb3Var = this.c;
         switch (b) {
             case 0:
-                return new fb3((oh9) obj2, jb3Var, (mh9) obj, qz2Var);
+                return new fb3((ph9) obj2, jb3Var, (nh9) obj, qz2Var);
             default:
-                return new fb3(jb3Var, (d03) obj2, (gw4) obj, qz2Var);
+                return new fb3(jb3Var, (d03) obj2, (hw4) obj, qz2Var);
         }
     }
 
     @Override
     public final Object invoke(Object obj) {
         byte b = this.a;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         qz2 qz2Var = (qz2) obj;
         switch (b) {
             case 0:
-                return ((fb3) create(qz2Var)).invokeSuspend(mjcVar);
+                return ((fb3) create(qz2Var)).invokeSuspend(ojcVar);
             default:
-                return ((fb3) create(qz2Var)).invokeSuspend(mjcVar);
+                return ((fb3) create(qz2Var)).invokeSuspend(ojcVar);
         }
     }
 
@@ -46,10 +46,10 @@ public final class fb3 extends zpb implements sv4 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.fb3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    public fb3(jb3 jb3Var, d03 d03Var, gw4 gw4Var, qz2 qz2Var) {
+    public fb3(jb3 jb3Var, d03 d03Var, hw4 hw4Var, qz2 qz2Var) {
         super(1, qz2Var);
         this.c = jb3Var;
         this.e = d03Var;
-        this.f = gw4Var;
+        this.f = hw4Var;
     }
 }

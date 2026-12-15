@@ -1,33 +1,82 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class q26 implements Runnable {
-    public final byte a;
-    public final v26 b;
-    public final TLRPC.TL_chatInviteJoinResultWebView c;
-    public final long d;
+public abstract class q26 extends vy0 {
+    public boolean h1;
 
-    public q26(v26 v26Var, TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j, byte b) {
-        this.a = b;
-        this.b = v26Var;
-        this.c = tL_chatInviteJoinResultWebView;
-        this.d = j;
+    public q26(Context context, TLRPC.Chat chat) {
+        super(context, true);
+        this.u0 = false;
+        this.t0 = false;
+        LinearLayout i = qs9.i(context, 1);
+        this.N = i;
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setRoundRadius(bm.M(45.0f));
+        i.addView(mf0Var, j3f.t(90, 90, 49, 0, 29, 0, 0));
+        mf0Var.g(chat, new ad0(chat));
+        TextView textView = new TextView(context);
+        dt8.w(textView, 1, 18.0f);
+        gzb.X(textView, eyb.d5, null);
+        textView.setGravity(1);
+        TextView m = dt8.m(i, textView, j3f.t(-2, -2, 49, 17, 24, 17, 0), context);
+        m.setTextSize(1, 14.0f);
+        gzb.X(m, eyb.l5, null);
+        m.setGravity(1);
+        i.addView(m, j3f.t(-2, -2, 49, 30, 8, 30, 0));
+        ze2 g1 = mj7.s1(k5.a(this.a).a).g1(chat.id, false, null);
+        if (g1 != null) {
+            if (TextUtils.isEmpty(g1.b.title)) {
+                textView.setText(chat.title);
+            } else {
+                textView.setText(g1.b.title);
+            }
+            int i2 = g1.b.participants_count;
+            if (i2 == 0) {
+                m.setText(ii6.M0(2131747832, null));
+            } else {
+                m.setText(ii6.G(i2, "Participants", new Object[0]));
+            }
+        } else {
+            textView.setText(chat.title);
+            m.setText(ii6.M0(2131747832, null));
+        }
+        ?? frameLayout = new FrameLayout(context);
+        View view = new View(context);
+        frameLayout.a = view;
+        view.setBackground(wxb.f(eyb.xi, 4.0f));
+        frameLayout.addView(view, j3f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView2 = new TextView(context);
+        frameLayout.b = textView2;
+        textView2.setLines(1);
+        textView2.setSingleLine(true);
+        textView2.setGravity(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        textView2.setGravity(17);
+        zu2.s(textView2, eyb.Bi, null, 1, 14.0f);
+        frameLayout.addView(textView2, j3f.e(-2, -2, 17));
+        frameLayout.setBackground(null);
+        if (bf2.W(chat)) {
+            frameLayout.setText(ii6.M0(2131743029, null));
+        } else {
+            frameLayout.setText(ii6.M0(2131742919, null));
+        }
+        view.setOnClickListener(new rg5(this, (byte) 16));
+        i.addView((View) frameLayout, j3f.t(-1, 50, 51, 0, 30, 0, 0));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = this.c;
-        v26 v26Var = this.b;
-        switch (b) {
-            case 0:
-                lj7.s1(v26Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
-                kr0.b(v26Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
-                return;
-            default:
-                lj7.s1(v26Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
-                kr0.b(v26Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
-                return;
+    public final void F() {
+        super.F();
+        if (this.h1) {
+            y0();
         }
     }
+
+    public abstract void y0();
 }

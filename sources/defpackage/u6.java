@@ -26,8 +26,8 @@ public final class u6 implements View.OnClickListener {
                 } else if (t7Var.s()) {
                     t7Var.e.m();
                     for (int i = 0; i < arrayList.size(); i++) {
-                        if (t7Var.I != null && ((pl4) arrayList.get(i)).h) {
-                            t7Var.I.j((pl4) arrayList.get(i));
+                        if (t7Var.I != null && ((ql4) arrayList.get(i)).h) {
+                            t7Var.I.j((ql4) arrayList.get(i));
                         }
                     }
                     t7Var.n();

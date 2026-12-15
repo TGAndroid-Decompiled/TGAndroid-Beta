@@ -1,12 +1,7 @@
 package defpackage;
-
-import android.graphics.Canvas;
-public final class uab extends dbb {
+public final class uab extends ve3 {
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(cyb.v0(null, cyb.X5, false));
-        }
-        super.onDraw(canvas);
+    public final long K(long j, long j2, long j3) {
+        return j;
     }
 }

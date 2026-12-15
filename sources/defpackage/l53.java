@@ -25,7 +25,7 @@ public final class l53 implements Runnable {
                     a53Var.M(new l43(new i1((byte) 4), jSONException.getMessage()));
                     return;
                 } else {
-                    dy5.e("callback");
+                    ey5.e("callback");
                     throw null;
                 }
             default:
@@ -40,7 +40,7 @@ public final class l53 implements Runnable {
                     a53Var2.M(l43Var);
                     return;
                 }
-                dy5.e("callback");
+                ey5.e("callback");
                 throw null;
         }
     }

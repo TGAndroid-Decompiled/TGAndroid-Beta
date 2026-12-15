@@ -1,129 +1,93 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.view.KeyEvent;
-import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
-public final class h66 implements im3, vd {
-    public final int a;
-    public final KeyEvent.Callback b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class h66 implements im3 {
+    public final byte a = 0;
+    public final LaunchActivity b;
+    public final TLRPC.User c;
+    public final String d;
+    public final int e;
 
-    public h66(s52 s52Var, tv0 tv0Var, int i, ca9 ca9Var, TextView textView, xmc xmcVar) {
-        this.b = s52Var;
-        this.c = tv0Var;
-        this.a = i;
-        this.d = ca9Var;
-        this.e = textView;
-        this.f = xmcVar;
+    public h66(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
+        this.b = launchActivity;
+        this.d = str;
+        this.e = i;
+        this.c = user;
     }
 
     @Override
     public final boolean G() {
+        byte b = this.a;
         return false;
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        int i2;
-        s52 s52Var = (s52) this.b;
-        tv0 tv0Var = (tv0) this.c;
-        ca9 ca9Var = (ca9) this.d;
-        TextView textView = (TextView) this.e;
-        xmc xmcVar = (xmc) this.f;
-        String obj = s52Var.getText().toString();
-        if (obj.length() > 0 && obj.length() <= 32) {
-            da9 f = da9.f(this.a);
-            if (ca9Var == null) {
-                i2 = -1;
-            } else {
-                i2 = ca9Var.a;
-            }
-            ca9 d = f.d(obj);
-            if (d != null && d.a != i2) {
-                bm.C3(s52Var);
-                textView.setText(hi6.M0(2131752637, null));
-                tv0Var.a(Boolean.TRUE);
-                return;
-            }
-            xmcVar.a(obj);
-            deVar.dismiss();
-            return;
-        }
-        bm.C3(s52Var);
-        tv0Var.a(Boolean.FALSE);
-    }
-
-    @Override
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, z9c z9cVar) {
-        String str;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        final LaunchActivity launchActivity = (LaunchActivity) this.b;
-        final TLRPC.User user = (TLRPC.User) this.c;
-        final String str2 = (String) this.d;
-        final String str3 = (String) this.e;
-        final om3 om3Var2 = (om3) this.f;
-        String str4 = LaunchActivity.D1;
-        final long j = ((yl7) arrayList.get(0)).a;
-        final TLRPC.Chat M0 = lj7.s1(launchActivity.P).M0(Long.valueOf(-j));
-        final int i3 = this.a;
-        if (M0 != null && (M0.creator || ((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.add_admins))) {
-            lj7.s1(i3).I(M0, user, new yi7() {
-                @Override
-                public final void a(boolean z3, TLRPC.TL_chatAdminRights tL_chatAdminRights2, String str5) {
-                    String str6 = LaunchActivity.D1;
-                    bm.f3(new a76(LaunchActivity.this, str2, tL_chatAdminRights2, z3, str3, i3, M0, om3Var2, user, j, str5));
+    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, bac bacVar) {
+        byte b = this.a;
+        int i3 = this.e;
+        String str = this.d;
+        TLRPC.User user = this.c;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.D1;
+                long j = ((zl7) arrayList.get(0)).a;
+                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
+                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
+                tL_inputMediaGame.id = tL_inputGameShortName;
+                tL_inputGameShortName.short_name = str;
+                tL_inputGameShortName.bot_id = mj7.s1(i3).q1(user);
+                rga.B(i3).o0(mj7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
+                Bundle j2 = zu2.j("scrollToTopOnResume", true);
+                if (si3.B(j)) {
+                    j2.putInt("enc_id", (int) (j & 4294967295L));
+                } else if (si3.D(j)) {
+                    j2.putLong("user_id", j);
+                } else {
+                    j2.putLong("chat_id", -j);
                 }
-            });
-        } else {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-            String M02 = hi6.M0(2131754456, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M02;
-            if (M0 == null) {
-                str = "";
-            } else {
-                str = M0.title;
-            }
-            deVar.U = bm.V2(hi6.a0("AddMembersAlertNamesText", null, 2131754392, rlc.r(user), str));
-            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
-            alertDialog$Builder.j(hi6.M0(2131754456, null), new vd() {
-                @Override
-                public final void o(de deVar2, int i4) {
-                    String str5 = LaunchActivity.D1;
-                    Bundle j2 = zu2.j("scrollToTopOnResume", true);
-                    long j3 = -j;
-                    j2.putLong("chat_id", j3);
-                    gw1 gw1Var = new gw1(j2);
-                    int i5 = i3;
-                    rv7.f(i5).k(rv7.s, new Object[0]);
-                    lj7.s1(i5).k(j3, user, str3, gw1Var, false, null, null);
-                    ((ActionBarLayout) LaunchActivity.this.N()).T(gw1Var, true, false);
+                if (mj7.s1(i3).C(j2, om3Var, null, null)) {
+                    sv7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).T(new gw1(j2), true, false);
                 }
-            });
-            alertDialog$Builder.o();
+                return true;
+            default:
+                String str3 = LaunchActivity.D1;
+                long j3 = ((zl7) arrayList.get(0)).a;
+                Bundle j4 = zu2.j("scrollToTopOnResume", true);
+                if (si3.B(j3)) {
+                    j4.putInt("enc_id", (int) (j3 & 4294967295L));
+                } else if (si3.D(j3)) {
+                    j4.putLong("user_id", j3);
+                } else {
+                    j4.putLong("chat_id", -j3);
+                }
+                j4.putString("attach_bot", tlc.p(user));
+                if (str != null) {
+                    j4.putString("attach_bot_start_command", str);
+                }
+                if (mj7.s1(i3).C(j4, om3Var, null, null)) {
+                    sv7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).T(new gw1(j4), true, false);
+                }
+                return true;
         }
-        return true;
     }
 
     @Override
     public final boolean v(om3 om3Var) {
+        byte b = this.a;
         return false;
     }
 
-    public h66(LaunchActivity launchActivity, int i, TLRPC.User user, String str, String str2, om3 om3Var) {
+    public h66(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
         this.b = launchActivity;
-        this.a = i;
         this.c = user;
         this.d = str;
-        this.e = str2;
-        this.f = om3Var;
+        this.e = i;
     }
 }

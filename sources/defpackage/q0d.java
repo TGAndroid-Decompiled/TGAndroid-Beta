@@ -1,42 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class q0d extends TextView {
-    public final roc a;
-    public final l95 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class q0d implements ov7 {
+    public final int a;
+    public final TL_wallet.walletTransaction[] b;
+    public final mm5 c;
 
-    public q0d(Context context, l95 l95Var) {
-        super(context);
-        this.b = l95Var;
-        this.a = new roc(this, (byte) 25);
-    }
-
-    public final void a() {
-        String M0;
-        roc rocVar = this.a;
-        removeCallbacks(rocVar);
-        int k = this.b.k();
-        if (k > 0) {
-            M0 = hi6.a0(null, null, 2131742490, l95.a(k));
-        } else {
-            M0 = hi6.M0(2131742489, null);
-        }
-        setText(M0);
-        if (k > 0 && isAttachedToWindow()) {
-            postDelayed(rocVar, 1000L);
-        }
+    public q0d(int i, TL_wallet.walletTransaction[] wallettransactionArr, mm5 mm5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = mm5Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == sv7.e4 || i == sv7.f4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    wallettransaction = (TL_wallet.walletTransaction) obj;
+                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                    if (wallettransaction != wallettransaction2) {
+                        if (c.A0(wallettransaction2, wallettransaction)) {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                } else {
+                    wallettransaction = null;
+                    break;
+                }
+            }
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
+        }
     }
 }

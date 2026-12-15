@@ -1,14 +1,10 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class wre {
-    public static final wre d = new wre(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public wre c;
+import java.util.logging.Logger;
+public abstract class wre {
+    public static final int a = 0;
 
-    public wre(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    static {
+        Logger.getLogger(wre.class.getName());
     }
 }

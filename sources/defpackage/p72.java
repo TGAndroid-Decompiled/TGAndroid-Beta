@@ -13,13 +13,13 @@ public final class p72 {
     public Object g;
     public final Object h;
 
-    public p72(Context context, v64 v64Var) {
+    public p72(Context context, w64 w64Var) {
         this.b = -1;
         this.c = -1;
         this.d = -1;
         this.h = new int[]{Integer.MAX_VALUE, 0};
         this.e = context;
-        this.f = v64Var;
+        this.f = w64Var;
     }
 
     public static float b(int i, int i2, float[] fArr) {

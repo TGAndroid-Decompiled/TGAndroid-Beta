@@ -1,17 +1,35 @@
 package defpackage;
-public final class nze implements fz7 {
-    public static final nze a = new Object();
+public final class nze extends vhe {
+    private static final nze zzb;
 
     static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
+        ?? vheVar = new vhe();
+        zzb = vheVar;
+        vhe.k(nze.class, vheVar);
+    }
+
+    public static nze n() {
+        return zzb;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new xfe(zzb);
+                }
+                return new vhe();
+            }
+            return new nqe(zzb, "\u0004\u0000", null);
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

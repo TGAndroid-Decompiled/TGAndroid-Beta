@@ -1,182 +1,170 @@
 package defpackage;
 
 import android.net.Uri;
-import java.io.EOFException;
-import java.math.BigInteger;
+import android.os.Handler;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class en5 extends xs6 {
-    public static final AtomicInteger d0 = new AtomicInteger();
-    public final boolean E;
-    public final int F;
-    public final ca3 G;
-    public final ia3 H;
-    public final z41 I;
-    public final boolean J;
-    public final boolean K;
-    public final c3c L;
-    public final ee3 M;
-    public final List N;
-    public final gu3 O;
-    public final fs5 P;
-    public final s68 Q;
-    public final boolean R;
-    public final boolean S;
-    public z41 T;
-    public eo5 U;
-    public int V;
-    public boolean W;
-    public volatile boolean X;
-    public boolean Y;
-    public ii9 Z;
-    public boolean a0;
-    public long b0;
-    public boolean c0;
-    public final int w;
-    public final int x;
-    public final Uri y;
+import java.util.Map;
+import java.util.TreeMap;
+public final class en5 {
+    public final hcb a;
+    public final ckd b;
+    public final gd3 c;
+    public final zu5 d;
+    public final zu5 e;
+    public final zu5 f;
+    public final zu5 g;
+    public final HashSet h;
+    public final HashSet i;
+    public final crb j;
+    public boolean k;
+    public String l;
+    public zu5 m;
 
-    public en5(ee3 ee3Var, ca3 ca3Var, ia3 ia3Var, hs4 hs4Var, boolean z, ca3 ca3Var2, ia3 ia3Var2, boolean z2, Uri uri, List list, int i, Object obj, long j, long j2, long j3, int i2, boolean z3, int i3, boolean z4, boolean z5, c3c c3cVar, gu3 gu3Var, z41 z41Var, fs5 fs5Var, s68 s68Var, boolean z6, boolean z7, cp8 cp8Var, String str) {
-        super(ca3Var, ia3Var, hs4Var, i, obj, j, j2, j3, str);
-        this.R = z;
-        this.F = i2;
-        this.b0 = z3 ? j2 - j : -9223372036854775807L;
-        this.x = i3;
-        this.H = ia3Var2;
-        this.G = ca3Var2;
-        this.W = ia3Var2 != null;
-        this.S = z2;
-        this.y = uri;
-        this.J = z5;
-        this.L = c3cVar;
-        this.K = z4;
-        this.M = ee3Var;
-        this.N = list;
-        this.O = gu3Var;
-        this.I = z41Var;
-        this.P = fs5Var;
-        this.Q = s68Var;
-        this.c0 = z6;
-        this.E = z7;
-        wu5 wu5Var = yu5.b;
-        this.Z = ii9.e;
-        this.w = d0.getAndIncrement();
+    public en5(yi9 yi9Var, ie3 ie3Var, ckd ckdVar, gd3 gd3Var) {
+        this.a = new hcb(new a65(yi9Var, (byte) 11));
+        this.b = ckdVar;
+        this.c = gd3Var;
+        zu5 c = ie3Var.c(0);
+        c.getClass();
+        this.d = c;
+        zu5 c2 = ie3Var.c(1);
+        c2.getClass();
+        this.e = c2;
+        zu5 c3 = ie3Var.c(2);
+        c3.getClass();
+        this.f = c3;
+        zu5 c4 = ie3Var.c(3);
+        c4.getClass();
+        this.g = c4;
+        m7f.p(!c.isEmpty());
+        ao5 ao5Var = (ao5) c.get(0);
+        ao5Var.getClass();
+        this.h = new HashSet(ao5Var.a());
+        this.i = new HashSet();
+        this.j = new crb(new Handler(pmc.z(), null));
+        this.l = ((ao5) c.get(0)).d;
     }
 
-    public static byte[] f(String str) {
-        int i;
-        if (p2e.c(str).startsWith("0x")) {
-            str = str.substring(2);
+    public static Uri.Builder b(Uri uri, ecb ecbVar) {
+        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
+        String str = ecbVar.a;
+        if (str != null) {
+            clearQuery.authority(str);
         }
-        byte[] byteArray = new BigInteger(str, 16).toByteArray();
-        byte[] bArr = new byte[16];
-        if (byteArray.length > 16) {
-            i = byteArray.length - 16;
-        } else {
-            i = 0;
+        TreeMap treeMap = new TreeMap();
+        for (String str2 : uri.getQueryParameterNames()) {
+            String queryParameter = uri.getQueryParameter(str2);
+            queryParameter.getClass();
+            treeMap.put(str2, queryParameter);
         }
-        System.arraycopy(byteArray, i, bArr, (16 - byteArray.length) + i, byteArray.length - i);
-        return bArr;
+        treeMap.putAll(ecbVar.b);
+        for (Map.Entry entry : treeMap.entrySet()) {
+            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
+        }
+        return clearQuery;
     }
 
-    @Override
-    public final void a() {
-        z41 z41Var;
-        this.U.getClass();
-        if (this.T == null && (z41Var = this.I) != null) {
-            bb4 a = ((bb4) z41Var.b).a();
-            if ((a instanceof rgc) || (a instanceof fv4)) {
-                this.T = this.I;
-                this.W = false;
-            }
-        }
-        ia3 ia3Var = this.H;
-        ca3 ca3Var = this.G;
-        if (this.W) {
-            ca3Var.getClass();
-            ia3Var.getClass();
-            e(ca3Var, ia3Var, this.S);
-            this.V = 0;
-            this.W = false;
-        }
-        if (!this.X) {
-            if (!this.K) {
-                e(this.r, this.b, this.R);
-            }
-            this.Y = !this.X;
-        }
-    }
-
-    @Override
-    public final void c() {
-        this.X = true;
-    }
-
-    public final void e(ca3 ca3Var, ia3 ia3Var, boolean z) {
-        ia3 b;
-        boolean z2;
-        boolean z3;
-        int i = this.V;
-        if (z) {
-            if (i != 0) {
-                z3 = true;
+    public static void d(dcb dcbVar, List list, wu5 wu5Var, wu5 wu5Var2) {
+        Uri build;
+        ecb ecbVar = dcbVar.c;
+        dv5 dv5Var = ecbVar.d;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            ao5 ao5Var = (ao5) it.next();
+            Uri uri = (Uri) ao5Var.b.get(dcbVar.a);
+            String str = ao5Var.a.b;
+            uri.getClass();
+            if (dv5Var.containsKey(str)) {
+                build = (Uri) dv5Var.get(str);
+                build.getClass();
             } else {
-                z3 = false;
+                build = b(uri, ecbVar).build();
             }
-            z2 = z3;
-            b = ia3Var;
-        } else {
-            b = ia3Var.b(i);
-            z2 = false;
-        }
-        try {
-            yd3 i2 = i(ca3Var, b);
-            if (z2) {
-                i2.l(this.V, false);
+            if (build != null) {
+                wu5Var.c(build);
+                wu5Var2.c(uri);
             }
-            do {
-                try {
-                    if (this.X) {
-                        break;
-                    }
-                } catch (EOFException e) {
-                    if ((this.d.f & 16384) != 0) {
-                        ((bb4) this.T.b).d(0L, 0L);
-                    } else {
-                        long j = ia3Var.f;
-                        if (j != -1 && i2.d >= ia3Var.e + j) {
-                            throw v68.a(null, e);
-                        }
-                        throw e;
-                    }
-                }
-            } while (((bb4) this.T.b).b(i2, z41.f) == 0);
-            this.V = (int) (i2.d - ia3Var.e);
-        } catch (Exception unused) {
-        } catch (Throwable th) {
-            qse.a(ca3Var);
-            throw th;
         }
-        qse.a(ca3Var);
     }
 
-    public final int g(int i) {
-        k7f.p(!this.c0);
-        ii9 ii9Var = this.Z;
-        if (i >= ii9Var.d) {
-            return 0;
-        }
-        return ((Integer) ii9Var.get(i)).intValue();
-    }
-
-    public final boolean h() {
-        if (this.b0 != -9223372036854775807L) {
-            return true;
+    public final boolean a(long j) {
+        if (this.k && this.m != null) {
+            String str = this.l;
+            e(j);
+            if (!this.l.equals(str)) {
+                this.i.add(str);
+                this.j.a.postDelayed(new sj5(this, str, (byte) 4), j);
+                return true;
+            }
+            return false;
         }
         return false;
     }
 
-    public final defpackage.yd3 i(defpackage.ca3 r33, defpackage.ia3 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.en5.i(ca3, ia3):yd3");
+    public final void c(long j) {
+        boolean z;
+        Uri uri;
+        String str = this.l;
+        ie3 ie3Var = (ie3) this.b.a;
+        int i = (j > (-9223372036854775807L) ? 1 : (j == (-9223372036854775807L) ? 0 : -1));
+        if (i == 0 && ie3Var.J == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        for (he3 he3Var : ie3Var.d.values()) {
+            if (i != 0) {
+                uri = he3Var.a.b();
+            } else {
+                uri = null;
+            }
+            if (uri == null) {
+                he3Var.f(str, z);
+            } else {
+                he3Var.a(j, uri, str);
+            }
+        }
+    }
+
+    public final void e(long j) {
+        String str = this.l;
+        xu5 listIterator = this.m.listIterator(0);
+        while (true) {
+            if (!listIterator.hasNext()) {
+                break;
+            }
+            String str2 = (String) listIterator.next();
+            if (j == -9223372036854775807L || !str2.equals(str)) {
+                if (this.h.contains(str2) && !this.i.contains(str2)) {
+                    this.l = str2;
+                    break;
+                }
+            }
+        }
+        if (!this.l.equals(str)) {
+            c(j);
+        }
+    }
+
+    public final void f() {
+        hcb hcbVar = this.a;
+        w37 w37Var = hcbVar.i;
+        if (w37Var != null) {
+            w37Var.d0(null);
+            hcbVar.i = null;
+        }
+        crb crbVar = hcbVar.h;
+        if (crbVar != null) {
+            crbVar.f();
+            hcbVar.h = null;
+        }
+        hcbVar.e = null;
+        hcbVar.g = null;
+        hcbVar.f = null;
+        hcbVar.j = false;
+        this.j.f();
+        this.k = false;
     }
 }

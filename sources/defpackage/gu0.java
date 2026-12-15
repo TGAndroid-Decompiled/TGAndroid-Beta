@@ -7,7 +7,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 public final class gu0 extends EditTextBoldCursor {
     public final byte N1;
 
-    public gu0(z4a z4aVar, Context context) {
+    public gu0(a5a a5aVar, Context context) {
         super(context);
         this.N1 = (byte) 5;
     }

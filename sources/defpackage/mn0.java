@@ -7,12 +7,12 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class mn0 extends tjc {
+public final class mn0 extends vjc {
     public gb f;
     public final xt h;
     public final ut n;
-    public iva r;
-    public iva s;
+    public jva r;
+    public jva s;
     public String w;
     public final gb e = new gb(null, this.currentAccount, new uz(this, (byte) 16));
     public final HashSet x = new HashSet();
@@ -29,7 +29,7 @@ public final class mn0 extends tjc {
         }
         String lowerCase = str.toLowerCase();
         String lowerCase2 = str2.toLowerCase();
-        if (!lowerCase.startsWith(lowerCase2) && !ps9.s(" ", lowerCase2, lowerCase) && !ps9.s(".", lowerCase2, lowerCase)) {
+        if (!lowerCase.startsWith(lowerCase2) && !qs9.s(" ", lowerCase2, lowerCase) && !qs9.s(".", lowerCase2, lowerCase)) {
             String L3 = bm.L3(lowerCase);
             String L32 = bm.L3(lowerCase2);
             if (!L3.startsWith(L32) && !L3.contains(" ".concat(L32)) && !L3.contains(".".concat(L32))) {
@@ -40,7 +40,7 @@ public final class mn0 extends tjc {
     }
 
     @Override
-    public final void a0(ArrayList arrayList, rjc rjcVar) {
+    public final void a0(ArrayList arrayList, tjc tjcVar) {
         CharSequence charSequence;
         TLRPC.WebPage webPage;
         String str;
@@ -57,24 +57,24 @@ public final class mn0 extends tjc {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                ab7 ab7Var = (ab7) obj;
-                String a = ib.a(ab7Var);
+                bb7 bb7Var = (bb7) obj;
+                String a = ib.a(bb7Var);
                 if (!TextUtils.isEmpty(a) && !a.startsWith("#") && !a.startsWith("$") && !a.startsWith("@")) {
                     hashSet.add(a);
                     int i2 = eb.b;
-                    gic M = gic.M(eb.class);
+                    iic M = iic.M(eb.class);
                     M.A = 3;
                     M.r = false;
-                    M.I = ab7Var;
-                    M.N(j0(ab7Var));
+                    M.I = bb7Var;
+                    M.N(j0(bb7Var));
                     arrayList.add(M);
                 }
             }
             charSequence = null;
             if (!gbVar.f) {
-                arrayList.add(gic.q(arrayList.size(), 32));
-                arrayList.add(gic.q(arrayList.size(), 32));
-                arrayList.add(gic.q(arrayList.size(), 32));
+                arrayList.add(iic.q(arrayList.size(), 32));
+                arrayList.add(iic.q(arrayList.size(), 32));
+                arrayList.add(iic.q(arrayList.size(), 32));
             }
         } else {
             charSequence = null;
@@ -84,13 +84,13 @@ public final class mn0 extends tjc {
             while (i3 < size2) {
                 Object obj2 = arrayList3.get(i3);
                 i3++;
-                ab7 ab7Var2 = (ab7) obj2;
-                String a2 = ib.a(ab7Var2);
+                bb7 bb7Var2 = (bb7) obj2;
+                String a2 = ib.a(bb7Var2);
                 if (!TextUtils.isEmpty(a2) && !a2.startsWith("#") && !a2.startsWith("$") && !a2.startsWith("@")) {
                     hashSet.add(a2);
                     String K0 = bm.K0(a2, true);
-                    z8d b = gb4.c().b(K0);
-                    TLRPC.Message message = ab7Var2.k;
+                    b9d b = hb4.c().b(K0);
+                    TLRPC.Message message = bb7Var2.k;
                     if (message != null && (messageMedia = message.media) != null) {
                         webPage = messageMedia.webpage;
                     } else {
@@ -111,12 +111,12 @@ public final class mn0 extends tjc {
                     if (l0(K0, this.w) || l0(str, this.w) || l0(str2, this.w)) {
                         String str3 = this.w;
                         int i4 = eb.b;
-                        gic M2 = gic.M(eb.class);
+                        iic M2 = iic.M(eb.class);
                         M2.A = 3;
                         M2.r = false;
-                        M2.I = ab7Var2;
+                        M2.I = bb7Var2;
                         M2.n = str3;
-                        M2.N(j0(ab7Var2));
+                        M2.N(j0(bb7Var2));
                         arrayList.add(M2);
                     }
                 }
@@ -127,46 +127,46 @@ public final class mn0 extends tjc {
             while (i5 < size3) {
                 Object obj3 = arrayList4.get(i5);
                 i5++;
-                ab7 ab7Var3 = (ab7) obj3;
-                String a3 = ib.a(ab7Var3);
+                bb7 bb7Var3 = (bb7) obj3;
+                String a3 = ib.a(bb7Var3);
                 if (!TextUtils.isEmpty(a3) && !a3.startsWith("#") && !a3.startsWith("$") && !a3.startsWith("@")) {
                     hashSet.add(a3);
                     String str4 = this.w;
                     int i6 = eb.b;
-                    gic M3 = gic.M(eb.class);
+                    iic M3 = iic.M(eb.class);
                     M3.A = 3;
                     M3.r = false;
-                    M3.I = ab7Var3;
+                    M3.I = bb7Var3;
                     M3.n = str4;
-                    M3.N(j0(ab7Var3));
+                    M3.N(j0(bb7Var3));
                     arrayList.add(M3);
                 }
             }
             if (!this.f.f) {
-                arrayList.add(gic.q(arrayList.size(), 32));
-                arrayList.add(gic.q(arrayList.size(), 32));
-                arrayList.add(gic.q(arrayList.size(), 32));
+                arrayList.add(iic.q(arrayList.size(), 32));
+                arrayList.add(iic.q(arrayList.size(), 32));
+                arrayList.add(iic.q(arrayList.size(), 32));
             }
         }
         if (!arrayList.isEmpty()) {
-            arrayList.add(gic.E(charSequence));
+            arrayList.add(iic.E(charSequence));
         }
     }
 
     @Override
     public final CharSequence b0() {
-        return hi6.M0(2131742396, null);
+        return ii6.M0(2131742396, null);
     }
 
     @Override
-    public final void c0(gic gicVar, View view) {
-        if (gicVar.J(eb.class)) {
+    public final void c0(iic iicVar, View view) {
+        if (iicVar.J(eb.class)) {
             if (this.simpleActionBar.M()) {
-                h0(gicVar, view);
+                h0(iicVar, view);
                 return;
             }
             finishFragment();
-            this.n.a(ib.a((ab7) gicVar.I));
+            this.n.a(ib.a((bb7) iicVar.I));
         }
     }
 
@@ -175,35 +175,35 @@ public final class mn0 extends tjc {
         setHasOwnBackground(true);
         View createView = super.createView(context);
         this.fragmentView = createView;
-        ezb.h(cyb.U6, getResourceProvider(), createView);
+        gzb.h(eyb.U6, getResourceProvider(), createView);
         this.a.y1();
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 8));
-        hva A = this.simpleActionBar.A();
-        this.s = A.b(2131296500, 2131232234, null, null, bm.M(54.0f), hi6.M0(2131754873, null));
-        A.c(2131296496, 2131232118, bm.M(54.0f), hi6.M0(2131751557, null));
-        hva D = this.simpleActionBar.D();
+        iva A = this.simpleActionBar.A();
+        this.s = A.b(2131296500, 2131232234, null, null, bm.M(54.0f), ii6.M0(2131754873, null));
+        A.c(2131296496, 2131232118, bm.M(54.0f), ii6.M0(2131751557, null));
+        iva D = this.simpleActionBar.D();
         getResourceProvider();
-        iva a = D.a(0, 2131232512);
+        jva a = D.a(0, 2131232512);
         a.N();
         a.E0 = new ln0(this);
         this.r = a;
-        a.setSearchFieldHint(hi6.M0(2131745476, null));
-        this.r.setContentDescription(hi6.M0(2131745476, null));
+        a.setSearchFieldHint(ii6.M0(2131745476, null));
+        this.r.setContentDescription(ii6.M0(2131745476, null));
         this.a.k(new y(this, (byte) 6));
-        wcb wcbVar = new wcb(context, null, 1, null);
-        wcbVar.d.setText(hi6.M0(2131742376, null));
-        wcbVar.e.setVisibility(8);
-        wcbVar.e(false, false);
-        wcbVar.setAnimateLayoutChange(true);
-        ((FrameLayout) this.fragmentView).addView(wcbVar, h3f.c(-1.0f, -1));
-        this.a.setEmptyView(wcbVar);
+        xcb xcbVar = new xcb(context, null, 1, null);
+        xcbVar.d.setText(ii6.M0(2131742376, null));
+        xcbVar.e.setVisibility(8);
+        xcbVar.e(false, false);
+        xcbVar.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(xcbVar, j3f.c(-1.0f, -1));
+        this.a.setEmptyView(xcbVar);
         return this.fragmentView;
     }
 
     @Override
-    public final boolean d0(gic gicVar, View view) {
-        if (gicVar.J(eb.class)) {
-            h0(gicVar, view);
+    public final boolean d0(iic iicVar, View view) {
+        if (iicVar.J(eb.class)) {
+            h0(iicVar, view);
             return true;
         }
         return false;
@@ -216,40 +216,40 @@ public final class mn0 extends tjc {
     }
 
     @Override
-    public final dg9 getListViewForSimpleGlass() {
+    public final eg9 getListViewForSimpleGlass() {
         return this.a;
     }
 
-    public final void h0(gic gicVar, View view) {
+    public final void h0(iic iicVar, View view) {
         fb fbVar = (fb) view;
-        ab7 ab7Var = (ab7) gicVar.I;
-        boolean j0 = j0(ab7Var);
+        bb7 bb7Var = (bb7) iicVar.I;
+        boolean j0 = j0(bb7Var);
         HashSet hashSet = this.x;
         boolean z = false;
         if (j0) {
-            if (ab7Var != null) {
-                hashSet.remove(Integer.valueOf(ab7Var.f1()));
+            if (bb7Var != null) {
+                hashSet.remove(Integer.valueOf(bb7Var.f1()));
             }
             fbVar.setChecked(false);
         } else {
-            if (ab7Var != null) {
-                hashSet.add(Integer.valueOf(ab7Var.f1()));
+            if (bb7Var != null) {
+                hashSet.add(Integer.valueOf(bb7Var.f1()));
             }
             fbVar.setChecked(true);
         }
         this.simpleActionBar.Y(hashSet.size(), this.simpleActionBar.M());
         boolean isEmpty = hashSet.isEmpty();
-        bva bvaVar = this.simpleActionBar;
+        cva cvaVar = this.simpleActionBar;
         if (isEmpty) {
-            bvaVar.L();
+            cvaVar.L();
         } else {
-            bvaVar.f0();
+            cvaVar.f0();
         }
-        iva ivaVar = this.s;
+        jva jvaVar = this.s;
         if (hashSet.size() == 1) {
             z = true;
         }
-        bm.S3(ivaVar, z, true);
+        bm.S3(jvaVar, z, true);
     }
 
     public final void i0() {
@@ -257,7 +257,7 @@ public final class mn0 extends tjc {
         if (hashSet.size() != 1) {
             return;
         }
-        long e = dlc.h(this.currentAccount).e();
+        long e = glc.h(this.currentAccount).e();
         int intValue = ((Integer) hashSet.iterator().next()).intValue();
         finishFragment();
         xt xtVar = this.h;
@@ -272,9 +272,9 @@ public final class mn0 extends tjc {
         return true;
     }
 
-    public final boolean j0(ab7 ab7Var) {
-        if (ab7Var != null) {
-            if (this.x.contains(Integer.valueOf(ab7Var.f1()))) {
+    public final boolean j0(bb7 bb7Var) {
+        if (bb7Var != null) {
+            if (this.x.contains(Integer.valueOf(bb7Var.f1()))) {
                 return true;
             }
             return false;
@@ -283,7 +283,7 @@ public final class mn0 extends tjc {
     }
 
     public final void k0(HashSet hashSet) {
-        lj7.s1(this.currentAccount).X(new ArrayList(hashSet), null, null, dlc.h(this.currentAccount).e(), 0, true, 0);
+        mj7.s1(this.currentAccount).X(new ArrayList(hashSet), null, null, glc.h(this.currentAccount).e(), 0, true, 0);
         this.e.b(new ArrayList(hashSet));
         gb gbVar = this.f;
         if (gbVar != null) {
@@ -296,8 +296,8 @@ public final class mn0 extends tjc {
 
     @Override
     public final boolean onBackPressed(boolean z) {
-        bva bvaVar = this.simpleActionBar;
-        if (bvaVar != null && bvaVar.M()) {
+        cva cvaVar = this.simpleActionBar;
+        if (cvaVar != null && cvaVar.M()) {
             if (z) {
                 g0();
                 return false;

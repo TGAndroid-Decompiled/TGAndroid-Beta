@@ -1,83 +1,47 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
 import org.telegram.ui.LaunchActivity;
-public final class df5 extends dg9 {
-    public final LongSparseIntArray g3;
-    public final uf5 h3;
+public final class df5 extends wva {
+    public LinearGradient O0;
+    public int P0;
+    public final Matrix Q0;
+    public float R0;
+    public float S0;
+    public float T0;
+    public float U0;
+    public float V0;
+    public long W0;
+    public final vf5 X0;
 
-    public df5(uf5 uf5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.h3 = uf5Var;
-        this.g3 = new LongSparseIntArray();
+    public df5(vf5 vf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.X0 = vf5Var;
+        this.Q0 = new Matrix();
+        this.R0 = -1.0f;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.df5.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.h3.I4) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        kf5 kf5Var = this.h3.M1;
-        HashSet hashSet = kf5Var.I;
-        uf5 uf5Var = kf5Var.L;
-        HashSet hashSet2 = kf5Var.H;
-        if (kf5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(kf5Var.q);
-            hashSet.clear();
-            hashSet.addAll(kf5Var.p);
-            kf5Var.J = 0.0f;
-            kf5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
-                return;
-            }
-            df5 df5Var = uf5Var.F1;
-            int childCount = df5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = df5Var.getChildAt(i6);
-                eh9 I = df5Var.I(childAt);
-                if (I != null && (i5 = I.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(I)) {
-                    kf5Var.J = Math.max(kf5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    kf5Var.K = Math.min(kf5Var.K, Math.max(0.0f, childAt.getY()));
-                }
-            }
-            kf5Var.F = 0.0f;
-            df5Var.invalidate();
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.P0) {
+            float f = textWidth;
+            this.V0 = 1.3f * f;
+            float f2 = f * 2.0f;
+            int v0 = eyb.v0(null, eyb.Rh, false);
+            int v02 = eyb.v0(null, eyb.Th, false);
+            int i2 = eyb.Sh;
+            this.O0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{v0, v02, eyb.v0(null, i2, false), eyb.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.O0);
+            this.P0 = textWidth;
         }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof bg5) {
-                    bg5 bg5Var = (bg5) childAt;
-                    if (childAt.isAttachedToWindow() && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    this.h3.z0(bg5Var, z);
-                }
-            }
-        }
-        super.setVisibility(i);
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.df5.onDraw(android.graphics.Canvas):void");
     }
 }

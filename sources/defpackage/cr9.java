@@ -1,8 +1,8 @@
 package defpackage;
-public final class cr9 {
-    public final jr9 a;
+public final class cr9 implements zn9 {
+    public final kr9 a;
 
-    public cr9(jr9 jr9Var) {
-        this.a = jr9Var;
+    public cr9(kr9 kr9Var) {
+        this.a = kr9Var;
     }
 }

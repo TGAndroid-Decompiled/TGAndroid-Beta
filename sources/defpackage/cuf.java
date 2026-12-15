@@ -1,4 +1,3 @@
 package defpackage;
-public interface cuf {
-    void a(oy oyVar);
+public final class cuf extends wed implements gp5 {
 }

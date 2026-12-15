@@ -1,17 +1,15 @@
 package defpackage;
-public final class oyd implements fz7 {
-    public static final oyd a = new Object();
-
+public final class oyd {
     static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+        int i = vud.a;
+        Class cls = oud.a;
+        if (cls != null) {
+            try {
+                vud vudVar = (vud) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        throw new ClassCastException();
+        int i2 = vud.a;
     }
 }

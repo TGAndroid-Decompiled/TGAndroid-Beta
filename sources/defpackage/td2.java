@@ -18,9 +18,9 @@ public final class td2 {
     public StaticLayout h;
     public boolean i;
     public int j;
-    public wv9 k;
+    public xv9 k;
     public int l;
-    public nh6 m;
+    public oh6 m;
     public boolean n;
     public final float[] o;
     public final yd2 p;
@@ -29,7 +29,7 @@ public final class td2 {
         this.p = yd2Var;
         ImageReceiver imageReceiver = new ImageReceiver(yd2Var);
         this.b = imageReceiver;
-        this.c = new ad0((yxb) null);
+        this.c = new ad0((ayb) null);
         this.d = new RectF();
         this.e = new e61(yd2Var);
         this.o = new float[8];
@@ -54,7 +54,7 @@ public final class td2 {
         if (Y2 != null) {
             int M3 = bm.M(4.0f) + yd2.M1(Y2);
             M2 -= M3;
-            this.j = ps9.v(6.0f, M3, this.j);
+            this.j = qs9.v(6.0f, M3, this.j);
         }
         int i4 = 0;
         if (tLObject != null && (!(tLObject instanceof TLRPC.User) ? !(!(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null) : !((userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null))) {
@@ -76,7 +76,7 @@ public final class td2 {
             } else {
                 i3 = 0;
             }
-            this.j = ps9.v(21.0f, i3, i5);
+            this.j = qs9.v(21.0f, i3, i5);
         } else {
             imageReceiver.f();
         }

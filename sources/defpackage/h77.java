@@ -1,135 +1,103 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class h77 extends ViewGroup {
-    public final GestureDetector a;
-    private final Path b;
-    public final RectF c;
-    public boolean d;
-    public final i77 e;
+public final class h77 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final float c;
+    public final KeyEvent.Callback d;
 
-    public h77(i77 i77Var, Context context) {
-        super(context);
-        this.e = i77Var;
-        this.a = new GestureDetector(getContext(), new qo3(this, (byte) 1));
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = true;
+    public h77(KeyEvent.Callback callback, boolean z, float f, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = z;
+        this.c = f;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        this.e.c.draw(canvas);
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int height = getHeight();
-        i77 i77Var = this.e;
-        int i5 = i77Var.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = i77Var.f;
-        int i6 = i77Var.b;
-        int c = (height - i77Var.c()) / 2;
-        int width = getWidth();
-        k29 k29Var = i77Var.h;
-        int measuredWidth = (width - k29Var.getMeasuredWidth()) / 2;
-        k29Var.layout(measuredWidth, c, k29Var.getMeasuredWidth() + measuredWidth, k29Var.getMeasuredHeight() + c);
-        f77 f77Var = i77Var.n;
-        f77Var.layout(k29Var.getLeft(), k29Var.getTop(), k29Var.getRight(), f77Var.getMeasuredHeight() + k29Var.getTop());
-        int v = ps9.v(12.0f, k29Var.getMeasuredHeight(), c);
-        TextView textView = i77Var.d;
-        textView.layout(bm.M(16.0f) + k29Var.getLeft(), v, k29Var.getRight() - bm.M(16.0f), textView.getMeasuredHeight() + v);
-        int measuredHeight = textView.getMeasuredHeight() + v;
-        TextView textView2 = i77Var.e;
-        int i7 = 8;
-        if (textView2.getVisibility() != 8) {
-            int M = bm.M(4.0f) + measuredHeight;
-            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
-            measuredHeight = textView2.getMeasuredHeight() + M;
-        }
-        int M2 = bm.M(12.0f) + measuredHeight;
-        i77Var.c.setBounds(k29Var.getLeft() - i6, k29Var.getTop() - i5, k29Var.getRight() + i6, i5 + M2);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((k29Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, k29Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4) {
-            i7 = 0;
-        }
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(i7);
-        int M3 = bm.M(6.0f);
-        RectF rectF = this.c;
-        rectF.set(k29Var.getLeft(), k29Var.getTop(), k29Var.getRight(), k29Var.getTop() + (M3 << 1));
-        this.b.reset();
-        Path path = this.b;
-        float f = M3;
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, f, f, direction);
-        rectF.set(i, k29Var.getTop() + M3, i3, i4);
-        this.b.addRect(rectF, direction);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setWillNotDraw(false);
-        super.onMeasure(i, i2);
-        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (bm.M(12.0f) << 1);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE);
-        i77 i77Var = this.e;
-        k29 k29Var = i77Var.h;
-        k29Var.measure(makeMeasureSpec, makeMeasureSpec);
-        i77Var.n.measure(makeMeasureSpec, makeMeasureSpec);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (bm.M(16.0f) << 1), 1073741824);
-        i77Var.d.measure(makeMeasureSpec2, 0);
-        i77Var.e.measure(makeMeasureSpec2, 0);
-        i77Var.f.measure(View.MeasureSpec.makeMeasureSpec(k29Var.getMeasuredWidth() + (i77Var.b << 1), Integer.MIN_VALUE), 0);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Point point = bm.q;
-        int i5 = point.x;
-        int i6 = point.y;
-        i77 i77Var = this.e;
-        if (i5 > i6) {
-            super/*android.app.Dialog*/.dismiss();
-        }
-        if (i != i3 && i2 != i4) {
-            if (!this.d) {
-                i77Var.f();
-            }
-            this.d = false;
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        byte b = this.a;
+        boolean z = this.b;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (!z) {
+                    super/*android.app.Dialog*/.dismiss();
+                    return;
+                }
+                return;
+            default:
+                v3a v3aVar = (v3a) callback;
+                syb sybVar = v3aVar.e;
+                v3aVar.i0 = null;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                v3aVar.j0 = f;
+                for (int i = 0; i < sybVar.getChildCount(); i++) {
+                    sybVar.getChildAt(i).invalidate();
+                }
+                sybVar.invalidate();
+                v3aVar.p();
+                if (!z) {
+                    float childCount = v3aVar.l0 * sybVar.getChildCount();
+                    float f2 = this.c;
+                    float scrollX = (v3aVar.getScrollX() + f2) / (v3aVar.k0 * sybVar.getChildCount());
+                    float measuredWidth = (childCount - v3aVar.getMeasuredWidth()) / childCount;
+                    if (scrollX > measuredWidth) {
+                        f2 = 0.0f;
+                        scrollX = measuredWidth;
+                    }
+                    float f3 = childCount * scrollX;
+                    if (f3 - f2 < 0.0f) {
+                        f3 = f2;
+                    }
+                    v3aVar.m0 = (v3aVar.getScrollX() + f2) - f3;
+                    int i2 = (int) (f3 - f2);
+                    v3aVar.n0 = i2;
+                    if (i2 < 0) {
+                        v3aVar.n0 = 0;
+                    }
+                    for (int i3 = 0; i3 < sybVar.getChildCount(); i3++) {
+                        View childAt = sybVar.getChildAt(i3);
+                        if (childAt instanceof tdb) {
+                            ((tdb) childAt).setExpanded(false);
+                        }
+                        childAt.getLayoutParams().width = bm.M(33.0f);
+                    }
+                    v3aVar.h0 = false;
+                    v3aVar.getLayoutParams().height = bm.M(36.0f);
+                    sybVar.requestLayout();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e.c && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                super.onAnimationStart(animator);
+                i77 i77Var = ((j77) this.d).E;
+                i77Var.setVisibility(0);
+                if (this.b) {
+                    float f = this.c;
+                    i77Var.setScaleX(f);
+                    i77Var.setScaleY(f);
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        return true;
     }
 }

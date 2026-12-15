@@ -1,31 +1,31 @@
 package defpackage;
-public final class jd1 implements xmc {
+public final class jd1 implements zmc {
     public final byte a;
-    public final klb b;
+    public final nlb b;
 
-    public jd1(klb klbVar, byte b) {
+    public jd1(nlb nlbVar, byte b) {
         this.a = b;
-        this.b = klbVar;
+        this.b = nlbVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        klb klbVar = this.b;
+        nlb nlbVar = this.b;
         Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                klbVar.setPeriod(num.intValue());
-                xmc xmcVar = klbVar.B1;
-                if (xmcVar != null) {
-                    xmcVar.a(num);
+                nlbVar.setPeriod(num.intValue());
+                zmc zmcVar = nlbVar.B1;
+                if (zmcVar != null) {
+                    zmcVar.a(num);
                     return;
                 }
                 return;
             default:
-                xmc xmcVar2 = klbVar.C1;
-                if (xmcVar2 != null) {
-                    xmcVar2.a(num);
+                zmc zmcVar2 = nlbVar.C1;
+                if (zmcVar2 != null) {
+                    zmcVar2.a(num);
                     return;
                 }
                 return;

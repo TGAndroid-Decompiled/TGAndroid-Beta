@@ -26,7 +26,7 @@ public final class s53 implements OutcomeReceiver {
                 Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
                 String type = createCredentialException.getType();
                 type.getClass();
-                ((akd) a53Var).M(soe.a(createCredentialException.getMessage(), type));
+                ((ckd) a53Var).M(uoe.a(createCredentialException.getMessage(), type));
                 return;
             default:
                 GetCredentialException getCredentialException = (GetCredentialException) th;
@@ -34,7 +34,7 @@ public final class s53 implements OutcomeReceiver {
                 Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
                 String type2 = getCredentialException.getType();
                 type2.getClass();
-                a53Var.M(soe.b(getCredentialException.getMessage(), type2));
+                a53Var.M(uoe.b(getCredentialException.getMessage(), type2));
                 return;
         }
     }
@@ -49,7 +49,7 @@ public final class s53 implements OutcomeReceiver {
                 Log.i("CredManProvService", "Create Result returned from framework: ");
                 Bundle data = createCredentialResponse.getData();
                 data.getClass();
-                ((akd) a53Var).onResult(hqe.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                ((ckd) a53Var).onResult(jqe.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
                 return;
             default:
                 GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
@@ -61,12 +61,12 @@ public final class s53 implements OutcomeReceiver {
                 type.getClass();
                 Bundle data2 = credential.getData();
                 data2.getClass();
-                a53Var.onResult(new rz4(xqe.a(type, data2)));
+                a53Var.onResult(new sz4(zqe.a(type, data2)));
                 return;
         }
     }
 
-    public s53(akd akdVar, m43 m43Var, t53 t53Var) {
-        this.b = akdVar;
+    public s53(ckd ckdVar, m43 m43Var, t53 t53Var) {
+        this.b = ckdVar;
     }
 }

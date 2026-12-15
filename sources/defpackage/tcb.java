@@ -1,36 +1,141 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-public final class tcb extends ImageReceiver {
-    public final yxb K1;
-    public final ucb L1;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+public abstract class tcb extends o61 {
+    public final gn0 m0;
+    public final RectF n0;
+    public byte o0;
+    public final jdb p0;
+    public final ayb q0;
+    public int r0;
+    public boolean s0;
 
-    public tcb(ucb ucbVar, yxb yxbVar) {
-        super(null);
-        this.L1 = ucbVar;
-        this.K1 = yxbVar;
+    public tcb(jdb jdbVar, ContextThemeWrapper contextThemeWrapper, ayb aybVar, cn0 cn0Var) {
+        super(aybVar, contextThemeWrapper, false);
+        this.n0 = new RectF();
+        this.r0 = 8;
+        this.q0 = aybVar;
+        this.p0 = jdbVar;
+        this.m0 = new gn0(cn0Var, this, 0, true);
+        setWillNotDraw(false);
+        setTextColor(-1);
+        setFlickeringLoading(true);
+        this.d.x(bm.o());
+        removeView(this.r);
+        setForeground(eyb.V(eyb.p1(0.08f, -1), 8, 8));
+        setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        ucb ucbVar = this.L1;
-        ImageView imageView = ucbVar.K;
-        if ((drawable instanceof BitmapDrawable) && ucbVar.L == 0) {
-            int J0 = bm.J0(((BitmapDrawable) drawable).getBitmap());
-            ucbVar.L = J0;
-            if (J0 != -1 && J0 != 0) {
-                imageView.setBackground(cyb.Y(bm.M(12.0f), ucbVar.L));
-            } else {
-                int i3 = cyb.k5;
-                yxb yxbVar = this.K1;
-                ucbVar.L = cyb.u0(i3, yxbVar);
-                ezb.B(imageView, cyb.Y(bm.M(12.0f), ucbVar.L), ezb.M(i3), yxbVar);
-            }
-            invalidate();
+    public void onDraw(Canvas canvas) {
+        boolean z = this.i0;
+        RectF rectF = this.n0;
+        if (z) {
+            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
+            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
+        } else {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
-        return super.h0(drawable, str, i, z, i2);
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (this.s0) {
+            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        gdb[] gdbVarArr;
+        jdb jdbVar = this.p0;
+        super.setAlpha((!jdbVar.E || (gdbVarArr = jdbVar.I) == null || gdbVarArr.length <= 0) ? 0.0f : 0.0f);
+    }
+
+    public void setCancelState(boolean z) {
+        this.o0 = (byte) 2;
+        i(ii6.M0(2131752564, null), z, true);
+    }
+
+    public void setCutOutState(boolean z) {
+        this.o0 = (byte) 0;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131231756, 0);
+        ip2Var.c(bm.M(22.0f));
+        ip2Var.r = bm.M(1.0f);
+        ip2Var.s = bm.M(2.0f);
+        ip2Var.H = 1.2f;
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ii6.M0(2131745314, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setEraseState(boolean z) {
+        this.o0 = (byte) 3;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131231735, 0);
+        ip2Var.c(bm.M(20.0f));
+        ip2Var.r = bm.M(-3.0f);
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ii6.M0(2131745312, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setOutlineState(boolean z) {
+        this.o0 = (byte) 6;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131231766, 0);
+        ip2Var.c(bm.M(20.0f));
+        ip2Var.r = bm.M(-3.0f);
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ii6.M0(2131745311, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setRad(int i) {
+        this.r0 = i;
+        setForeground(eyb.V(eyb.u0(eyb.c6, this.q0), i, i));
+    }
+
+    public void setRestoreState(boolean z) {
+        this.o0 = (byte) 4;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131231736, 0);
+        ip2Var.c(bm.M(20.0f));
+        ip2Var.r = bm.M(-3.0f);
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ii6.M0(2131745310, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setUndoCutState(boolean z) {
+        this.o0 = (byte) 1;
+    }
+
+    public void setUndoState(boolean z) {
+        this.o0 = (byte) 5;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        ip2 ip2Var = new ip2(2131232557, 0);
+        ip2Var.c(bm.M(20.0f));
+        ip2Var.r = bm.M(-3.0f);
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ii6.M0(2131745308, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        if (Build.VERSION.SDK_INT < 24) {
+            super.setVisibility(8);
+        } else {
+            super.setVisibility(i);
+        }
     }
 }

@@ -55,7 +55,7 @@ public abstract class ui0 {
             }
             return storageVolume.getDescription(a.b);
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             return null;
         }
     }

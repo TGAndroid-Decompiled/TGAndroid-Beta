@@ -51,7 +51,7 @@ public final class gb2 implements RequestDelegate {
                                         }
                                         nbVar.a(chat, z);
                                         arrayList.add(nbVar);
-                                        ub2Var2.y.addView(nbVar, h3f.o(-1, 72));
+                                        ub2Var2.y.addView(nbVar, j3f.o(-1, 72));
                                     }
                                     ub2Var2.i0();
                                     return;
@@ -99,7 +99,7 @@ public final class gb2 implements RequestDelegate {
                                         }
                                         nbVar.a(chat, z);
                                         arrayList.add(nbVar);
-                                        ub2Var2.y.addView(nbVar, h3f.o(-1, 72));
+                                        ub2Var2.y.addView(nbVar, j3f.o(-1, 72));
                                     }
                                     ub2Var2.i0();
                                     return;

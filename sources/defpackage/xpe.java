@@ -1,17 +1,14 @@
 package defpackage;
-public final class xpe implements fz7 {
-    public static final xpe a = new Object();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)), 5)));
+public abstract class xpe {
+    public static final oz2 a(d03 d03Var) {
+        if (d03Var.get(am5.c) == null) {
+            d03Var = d03Var.plus(new u16());
+        }
+        return new oz2(d03Var);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final Object b(hw4 hw4Var, qz2 qz2Var) {
+        h3a h3aVar = new h3a(qz2Var, qz2Var.getContext());
+        return ndf.a(h3aVar, h3aVar, hw4Var);
     }
 }

@@ -19,7 +19,7 @@ public final class xk1 {
     public final Drawable h;
     public final Paint i;
     public final Paint j;
-    public final tub k;
+    public final vub k;
     public boolean l;
     public boolean m;
     public final e61 n;
@@ -43,13 +43,13 @@ public final class xk1 {
             this.c[i3] = new ImageReceiver(yd2Var);
             this.c[i3].p0(yd2Var);
             this.c[i3].q0(bm.M(54.0f));
-            this.b[i3] = new ad0((yxb) null);
+            this.b[i3] = new ad0((ayb) null);
             if (i3 < tLObjectArr.length && (tLObject = tLObjectArr[i3]) != null) {
                 this.b[i3].o(tLObject);
                 this.c[i3].U(tLObjectArr[i3], this.b[i3], null);
             } else {
                 Paint paint = new Paint(1);
-                int[] iArr = {cyb.s(cyb.u0(cyb.la, yd2Var.ic), cyb.p1(0.5f, cyb.u0(cyb.s6, yd2Var.ic)))};
+                int[] iArr = {eyb.s(eyb.u0(eyb.la, yd2Var.ic), eyb.p1(0.5f, eyb.u0(eyb.s6, yd2Var.ic)))};
                 paint.setColor(iArr[0]);
                 this.c[i3].g0(new sc(yd2Var, iArr, paint));
             }
@@ -58,13 +58,13 @@ public final class xk1 {
             a();
         }
         this.d.setTextSize(bm.M(11.0f));
-        boolean p = dlc.h(yd2Var.d6).p();
+        boolean p = glc.h(yd2Var.d6).p();
         if (p) {
             i2 = 2131748041;
         } else {
             i2 = 2131743412;
         }
-        this.e = hi6.M0(i2, null);
+        this.e = ii6.M0(i2, null);
         this.i.setStyle(Paint.Style.STROKE);
         this.g = true;
         if (p) {
@@ -76,7 +76,7 @@ public final class xk1 {
         if (b(this.o) == null) {
             this.k = null;
         } else {
-            this.k = new tub(ps9.j(i, "+"), 9.33f, bm.o());
+            this.k = new vub(qs9.j(i, "+"), 9.33f, bm.o());
         }
     }
 
@@ -85,10 +85,10 @@ public final class xk1 {
         if (tLObject instanceof TLRPC.Chat) {
             int i2 = ((TLRPC.Chat) tLObject).participants_count;
             if (i2 > 1) {
-                return hi6.S(null, i2);
+                return ii6.S(null, i2);
             }
         } else if ((tLObject instanceof TLRPC.User) && (i = ((TLRPC.User) tLObject).bot_active_users) > 1) {
-            return hi6.S(null, i);
+            return ii6.S(null, i);
         }
         return null;
     }
@@ -125,7 +125,7 @@ public final class xk1 {
             a();
         }
         this.b = r1;
-        ad0 ad0Var = new ad0((yxb) null);
+        ad0 ad0Var = new ad0((ayb) null);
         ad0[] ad0VarArr = {ad0Var};
         ad0Var.o(tLObject);
         imageReceiverArr[0].U(tLObject, ad0VarArr[0], null);
@@ -133,12 +133,12 @@ public final class xk1 {
         if (tLObject instanceof TLRPC.Chat) {
             charSequence = ((TLRPC.Chat) tLObject).title;
         } else if (tLObject instanceof TLRPC.User) {
-            charSequence = rlc.r((TLRPC.User) tLObject);
+            charSequence = tlc.r((TLRPC.User) tLObject);
         } else {
             charSequence = "";
         }
         try {
-            charSequence = qy3.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0);
+            charSequence = ry3.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0);
         } catch (Exception unused) {
         }
         this.e = charSequence;
@@ -148,7 +148,7 @@ public final class xk1 {
         if (b(tLObject) == null) {
             this.k = null;
         } else {
-            this.k = new tub(b(tLObject), 9.33f, bm.o());
+            this.k = new vub(b(tLObject), 9.33f, bm.o());
         }
     }
 }

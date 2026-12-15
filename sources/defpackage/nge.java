@@ -1,42 +1,17 @@
 package defpackage;
-public final class nge {
-    public final byte a;
+public final class nge implements gz7 {
+    public static final nge a = new Object();
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = lfe.a(j, bArr);
-                    byte a2 = lfe.a(j + 1, bArr);
-                    nge ngeVar = cge.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    g95.i();
-                    return 0;
-                }
-            } else {
-                byte a3 = lfe.a(j, bArr);
-                nge ngeVar2 = cge.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
-        }
-        nge ngeVar3 = cge.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
     }
 
-    public final boolean b(byte[] r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nge.b(byte[], int, int):boolean");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

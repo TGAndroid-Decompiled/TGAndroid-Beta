@@ -22,7 +22,7 @@ public final class dm extends FrameLayout {
         int i5;
         jo joVar = this.d;
         jo joVar2 = this.c;
-        int E = ct8.E(42.0f, a.getCurrentActionBarHeight(), 2);
+        int E = dt8.E(42.0f, a.getCurrentActionBarHeight(), 2);
         if (this.a) {
             i5 = bm.m;
         } else {

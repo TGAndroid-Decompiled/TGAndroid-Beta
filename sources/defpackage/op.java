@@ -83,83 +83,83 @@ public final class op {
             this.a = null;
             return bundle2;
         }
-        prb.b("You can consumeRestoredStateForKey only after super.onCreate of corresponding component");
+        trb.b("You can consumeRestoredStateForKey only after super.onCreate of corresponding component");
         return null;
     }
 
-    public final r2a d() {
+    public final s2a d() {
         Map.Entry entry;
-        r2a r2aVar;
-        Iterator it = ((l1a) this.f).iterator();
+        s2a s2aVar;
+        Iterator it = ((m1a) this.f).iterator();
         do {
-            h1a h1aVar = (h1a) it;
-            if (h1aVar.hasNext()) {
-                entry = (Map.Entry) h1aVar.next();
+            i1a i1aVar = (i1a) it;
+            if (i1aVar.hasNext()) {
+                entry = (Map.Entry) i1aVar.next();
                 entry.getClass();
-                r2aVar = (r2a) entry.getValue();
+                s2aVar = (s2a) entry.getValue();
             } else {
                 return null;
             }
-        } while (!dy5.a((String) entry.getKey(), "androidx.lifecycle.internal.SavedStateHandlesProvider"));
-        return r2aVar;
+        } while (!ey5.a((String) entry.getKey(), "androidx.lifecycle.internal.SavedStateHandlesProvider"));
+        return s2aVar;
     }
 
     public final void e(android.util.AttributeSet r8, int r9) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.op.e(android.util.AttributeSet, int):void");
     }
 
-    public final void f(String str, r2a r2aVar) {
+    public final void f(String str, s2a s2aVar) {
         Object obj;
-        r2aVar.getClass();
-        l1a l1aVar = (l1a) this.f;
-        i1a h = l1aVar.h(str);
+        s2aVar.getClass();
+        m1a m1aVar = (m1a) this.f;
+        j1a h = m1aVar.h(str);
         if (h != null) {
             obj = h.b;
         } else {
-            i1a i1aVar = new i1a(str, r2aVar);
-            l1aVar.d++;
-            i1a i1aVar2 = l1aVar.b;
-            if (i1aVar2 == null) {
-                l1aVar.a = i1aVar;
-                l1aVar.b = i1aVar;
+            j1a j1aVar = new j1a(str, s2aVar);
+            m1aVar.d++;
+            j1a j1aVar2 = m1aVar.b;
+            if (j1aVar2 == null) {
+                m1aVar.a = j1aVar;
+                m1aVar.b = j1aVar;
             } else {
-                i1aVar2.c = i1aVar;
-                i1aVar.d = i1aVar2;
-                l1aVar.b = i1aVar;
+                j1aVar2.c = j1aVar;
+                j1aVar.d = j1aVar2;
+                m1aVar.b = j1aVar;
             }
             obj = null;
         }
-        if (((r2a) obj) == null) {
+        if (((s2a) obj) == null) {
             return;
         }
-        gi6.j("SavedStateProvider with the given key is already registered");
+        hi6.j("SavedStateProvider with the given key is already registered");
     }
 
     public final void g() {
         if (this.e) {
-            ye9 ye9Var = (ye9) this.b;
-            if (ye9Var == null) {
-                ye9Var = new ye9(this);
+            ze9 ze9Var = (ze9) this.b;
+            if (ze9Var == null) {
+                ze9Var = new ze9(this);
             }
-            this.b = ye9Var;
+            this.b = ze9Var;
             try {
-                d96.class.getDeclaredConstructor(null);
-                ye9 ye9Var2 = (ye9) this.b;
-                if (ye9Var2 != null) {
-                    ye9Var2.a.add(d96.class.getName());
+                e96.class.getDeclaredConstructor(null);
+                ze9 ze9Var2 = (ze9) this.b;
+                if (ze9Var2 != null) {
+                    ze9Var2.a.add(e96.class.getName());
                     return;
                 }
                 return;
             } catch (NoSuchMethodException e) {
-                String simpleName = d96.class.getSimpleName();
+                String simpleName = e96.class.getSimpleName();
                 throw new IllegalArgumentException("Class " + simpleName + " must have default constructor in order to be automatically recreated", e);
             }
         }
-        prb.b("Can not perform this action after onSaveInstanceState");
+        trb.b("Can not perform this action after onSaveInstanceState");
     }
 
     public op() {
-        this.f = new l1a();
+        this.f = new m1a();
         this.e = true;
     }
 }

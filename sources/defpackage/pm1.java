@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.tl.TL_stories;
-public final class pm1 implements xmc {
+public final class pm1 implements zmc {
     public final byte a;
     public final gw1 b;
 
@@ -29,7 +29,7 @@ public final class pm1 implements xmc {
                 return;
             case 2:
             case 9:
-                gw1Var.ec((pd7) obj);
+                gw1Var.ec((qd7) obj);
                 return;
             case 3:
                 TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
@@ -93,9 +93,9 @@ public final class pm1 implements xmc {
                 }
             case 6:
                 Long l = (Long) obj;
-                rbc rbcVar = gw1Var.g2;
-                if (rbcVar != null) {
-                    rbcVar.k(l.longValue(), true);
+                tbc tbcVar = gw1Var.g2;
+                if (tbcVar != null) {
+                    tbcVar.k(l.longValue(), true);
                     return;
                 }
                 return;
@@ -104,10 +104,10 @@ public final class pm1 implements xmc {
                 jt2Var.c.add(((t7) obj).getIconView());
                 return;
             case 8:
-                pd7 pd7Var = (pd7) obj;
+                qd7 qd7Var = (qd7) obj;
                 gw1 gw1Var2 = this.b;
-                gw1Var2.y5 = pd7Var;
-                gw1Var2.H5.k.suggested_post = pd7Var.c();
+                gw1Var2.y5 = qd7Var;
+                gw1Var2.H5.k.suggested_post = qd7Var.c();
                 gw1Var2.Zb(true, null, gw1Var2.H5, null, null, true, 0, null, false, 0L, null, true);
                 return;
             default:

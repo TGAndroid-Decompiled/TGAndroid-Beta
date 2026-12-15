@@ -1,28 +1,17 @@
 package defpackage;
-public enum e6c extends a7c {
+public enum e6c extends c7c {
     public e6c() {
-        super("Doctype", 50);
+        super("CharacterReferenceInRcdata", 3);
     }
 
     @Override
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        f6c f6cVar = a7c.p0;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '>') {
-                if (d != 65535) {
-                    k4cVar.m(this);
-                    k4cVar.c = f6cVar;
-                    return;
-                }
-                k4cVar.l(this);
-            }
-            k4cVar.m(this);
-            k4cVar.m.s();
-            k4cVar.j();
-            k4cVar.c = a7c.a;
-            return;
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        int[] c = m4cVar.c(null, false);
+        if (c == null) {
+            m4cVar.f('&');
+        } else {
+            m4cVar.h(new String(c, 0, c.length));
         }
-        k4cVar.c = f6cVar;
+        m4cVar.c = c7c.c;
     }
 }

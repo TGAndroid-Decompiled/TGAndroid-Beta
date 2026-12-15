@@ -8,20 +8,20 @@ public final class cl0 implements d01 {
     public int c;
     public final Object d;
 
-    public cl0(io7 io7Var, hs4 hs4Var) {
-        s68 s68Var = io7Var.e;
-        this.d = s68Var;
-        s68Var.N(12);
-        int E = s68Var.E();
-        if ("audio/raw".equals(hs4Var.t)) {
-            int u = nmc.u(hs4Var.Q) * hs4Var.N;
+    public cl0(jo7 jo7Var, is4 is4Var) {
+        t68 t68Var = jo7Var.e;
+        this.d = t68Var;
+        t68Var.N(12);
+        int E = t68Var.E();
+        if ("audio/raw".equals(is4Var.t)) {
+            int u = pmc.u(is4Var.Q) * is4Var.N;
             if (E % u != 0) {
-                jqd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
+                lqd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
                 E = u;
             }
         }
         this.b = E == 0 ? -1 : E;
-        this.c = s68Var.E();
+        this.c = t68Var.E();
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class cl0 implements d01 {
     public final int c() {
         int i = this.b;
         if (i == -1) {
-            return ((s68) this.d).E();
+            return ((t68) this.d).E();
         }
         return i;
     }
@@ -88,7 +88,7 @@ public final class cl0 implements d01 {
             }
             return i2;
         }
-        gi6.j(String.valueOf(i));
+        hi6.j(String.valueOf(i));
         return 0;
     }
 

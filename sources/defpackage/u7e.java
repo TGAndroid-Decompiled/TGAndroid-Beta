@@ -1,17 +1,19 @@
 package defpackage;
-public final class u7e implements fz7 {
-    public static final u7e a = new Object();
-
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)));
+public abstract class u7e {
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            throw new NullPointerException("null value in entry: " + obj + "=null");
+        }
+        throw new NullPointerException("null key in entry: null=" + obj2);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
         }
-        throw new ClassCastException();
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

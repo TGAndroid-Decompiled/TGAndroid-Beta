@@ -2,216 +2,202 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.util.SparseArray;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class fz3 extends dg9 {
-    public static final int r3 = 0;
-    public k27 g3;
-    public boolean h3;
-    public float i3;
-    public float j3;
-    public boolean k3;
-    public final SparseArray l3;
-    public final ArrayList m3;
-    public final ArrayList n3;
-    public final ArrayList o3;
-    public final ArrayList p3;
-    public final PorterDuffColorFilter q3;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class fz3 extends View {
+    public lp2 a;
+    public boolean b;
+    public final int c;
+    public qm d;
+    public final gz3 e;
+    public ImageReceiver f;
+    public long h;
+    public final vt5[] n;
+    public ImageReceiver r;
+    public final e61 s;
+    public boolean w;
 
-    public fz3(Context context) {
-        super(context, null);
-        this.k3 = false;
-        this.l3 = new SparseArray();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new ArrayList();
-        this.p3 = new ArrayList();
-        this.q3 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+    public fz3(Context context, gz3 gz3Var) {
+        super(context);
+        this.c = glc.t0;
+        this.n = new vt5[2];
+        this.s = new e61(this);
+        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        this.e = gz3Var;
     }
 
-    public final void G1(int i, int i2) {
-        int i3;
-        if (this.g3 != null && (getLayoutManager() instanceof ac5)) {
-            ac5 ac5Var = (ac5) getLayoutManager();
-            View m = ac5Var.m(i);
-            int K0 = ac5Var.K0();
-            if ((m == null && Math.abs(i - K0) > ac5Var.J * 9.0f) || !goa.c()) {
-                k27 k27Var = this.g3;
-                if (ac5Var.K0() < i) {
-                    i3 = 0;
-                } else {
-                    i3 = 1;
+    public final void a(TLRPC.Document document, boolean z) {
+        long j;
+        int i;
+        long j2 = this.h;
+        if (document == null) {
+            j = 0;
+        } else {
+            j = document.id;
+        }
+        if (j2 != j) {
+            qm qmVar = this.d;
+            if (qmVar != null) {
+                qmVar.o(this);
+            }
+            if (document != null) {
+                int i2 = 1;
+                this.b = true;
+                this.h = document.id;
+                int i3 = b04.y1;
+                if (!z) {
+                    i2 = 16388;
                 }
-                k27Var.b = i3;
-                this.g3.d(i, i2, false, false);
+                if (ze6.e(i2)) {
+                    i = 3;
+                } else {
+                    i = 13;
+                }
+                qm l = qm.l(this.c, i, document);
+                this.d = l;
+                if (this.w) {
+                    l.b(this);
+                    return;
+                }
                 return;
             }
-            cz3 cz3Var = new cz3((byte) 0, getContext(), this);
-            cz3Var.a = i;
-            cz3Var.p = i2;
-            ac5Var.v0(cz3Var);
+            this.b = false;
+            this.h = 0L;
+            this.d = null;
+        }
+    }
+
+    public float getScale() {
+        return this.s.a(0.15f);
+    }
+
+    @Override
+    public final void invalidate() {
+        this.e.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.w = true;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.b(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.I();
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        SparseArray sparseArray;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        dz3 dz3Var;
-        int top;
-        if (getVisibility() != 0) {
-            return;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.w = false;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
         }
-        int saveCount = canvas.getSaveCount();
-        canvas.save();
-        canvas.clipRect(0.0f, this.i3, getWidth(), this.j3);
-        if (!this.h3) {
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.K();
         }
-        Rect rect = this.F1;
-        if (!rect.isEmpty()) {
-            this.C1.setBounds(rect);
-            canvas.save();
-            fw2 fw2Var = this.n2;
-            if (fw2Var != null) {
-                fw2Var.accept(canvas);
-            }
-            this.C1.draw(canvas);
-            canvas.restore();
-        }
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            sparseArray = this.l3;
-            int size = sparseArray.size();
-            arrayList = this.m3;
-            if (i2 >= size) {
-                break;
-            }
-            ArrayList arrayList3 = (ArrayList) sparseArray.valueAt(i2);
-            arrayList3.clear();
-            arrayList.add(arrayList3);
-            i2++;
-        }
-        sparseArray.clear();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt instanceof ez3) {
-                ez3 ez3Var = (ez3) childAt;
-                if (ez3Var.getY() < this.j3 && ez3Var.getY() + ez3Var.getHeight() > this.i3) {
-                    if (this.k3) {
-                        top = (int) ez3Var.getY();
-                    } else {
-                        top = ez3Var.getTop();
-                    }
-                    ArrayList arrayList4 = (ArrayList) sparseArray.get(top);
-                    if (arrayList4 == null) {
-                        if (!arrayList.isEmpty()) {
-                            arrayList4 = (ArrayList) io4.l(1, arrayList);
-                        } else {
-                            arrayList4 = new ArrayList();
-                        }
-                        sparseArray.put(top, arrayList4);
-                    }
-                    arrayList4.add(ez3Var);
-                }
-            }
-        }
-        ArrayList arrayList5 = this.p3;
-        arrayList5.clear();
-        ArrayList arrayList6 = this.o3;
-        arrayList5.addAll(arrayList6);
-        arrayList6.clear();
-        canvas.save();
-        canvas.clipRect(0, getPaddingTop(), getWidth(), getHeight() - getPaddingBottom());
-        long currentTimeMillis = System.currentTimeMillis();
-        int i4 = 0;
-        while (true) {
-            int size2 = sparseArray.size();
-            arrayList2 = this.n3;
-            if (i4 >= size2) {
-                break;
-            }
-            ArrayList arrayList7 = (ArrayList) sparseArray.valueAt(i4);
-            ez3 ez3Var2 = (ez3) arrayList7.get(i);
-            int T = RecyclerView.T(ez3Var2);
-            while (true) {
-                if (i < arrayList5.size()) {
-                    if (((dz3) arrayList5.get(i)).N == T) {
-                        dz3Var = (dz3) arrayList5.get(i);
-                        arrayList5.remove(i);
-                        break;
-                    }
-                    i++;
-                } else {
-                    dz3Var = null;
-                    break;
-                }
-            }
-            if (dz3Var == null) {
-                if (!arrayList2.isEmpty()) {
-                    dz3Var = (dz3) io4.l(1, arrayList2);
-                } else {
-                    dz3Var = new dz3(this);
-                    dz3Var.l(7);
-                }
-                dz3Var.N = T;
-                dz3Var.e();
-            }
-            arrayList6.add(dz3Var);
-            dz3Var.P = arrayList7;
-            canvas.save();
-            canvas.translate(ez3Var2.getLeft(), ez3Var2.getY());
-            dz3Var.O = ez3Var2.getLeft();
-            int measuredWidth = getMeasuredWidth() - (ez3Var2.getLeft() << 1);
-            int measuredHeight = ez3Var2.getMeasuredHeight();
-            if (measuredWidth > 0 && measuredHeight > 0) {
-                dz3Var.a(canvas, currentTimeMillis, measuredWidth, measuredHeight, getAlpha());
-            }
-            canvas.restore();
-            i4++;
-            i = 0;
-        }
-        for (int i5 = 0; i5 < arrayList5.size(); i5++) {
-            if (arrayList2.size() < 3) {
-                arrayList2.add((dz3) arrayList5.get(i5));
-                ((dz3) arrayList5.get(i5)).P = null;
-                ((dz3) arrayList5.get(i5)).k();
-            } else {
-                ((dz3) arrayList5.get(i5)).f();
-            }
-        }
-        arrayList5.clear();
-        for (int i6 = 0; i6 < getChildCount(); i6++) {
-            View childAt2 = getChildAt(i6);
-            if (childAt2 != null && !(childAt2 instanceof ez3) && childAt2.getY() <= getHeight() - getPaddingBottom() && childAt2.getY() + childAt2.getHeight() >= getPaddingTop()) {
-                canvas.save();
-                canvas.translate((int) childAt2.getX(), (int) childAt2.getY());
-                childAt2.draw(canvas);
-                canvas.restore();
-            }
-        }
-        canvas.restore();
-        canvas.restoreToCount(saveCount);
     }
 
     @Override
-    public final void setLayoutManager(pg9 pg9Var) {
-        super.setLayoutManager(pg9Var);
-        this.g3 = null;
-        if (pg9Var instanceof nb6) {
-            k27 k27Var = new k27(this, (nb6) pg9Var);
-            this.g3 = k27Var;
-            k27Var.i = new bz3(this, (byte) 0);
-            k27Var.h = new gx3(this, (byte) 2);
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.i0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.f.h(canvas, null);
+            return;
+        }
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.d.draw(canvas);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
+    }
+
+    public void setDrawable(Drawable drawable) {
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        this.d = null;
+        this.h = 0L;
+        this.b = false;
+        if (this.f == null) {
+            ImageReceiver imageReceiver = new ImageReceiver(null);
+            this.f = imageReceiver;
+            imageReceiver.m0(7);
+            ImageReceiver imageReceiver2 = this.f;
+            imageReceiver2.S0 = true;
+            if (this.w) {
+                imageReceiver2.I();
+            }
+        }
+        this.f.g0(drawable);
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.s.c(z);
+    }
+
+    public void setSticker(TLRPC.Document document) {
+        View view;
+        String str;
+        this.b = false;
+        if (document != null) {
+            long j = this.h;
+            long j2 = document.id;
+            if (j != j2) {
+                this.h = j2;
+                if (this.f == null) {
+                    ImageReceiver imageReceiver = new ImageReceiver(null);
+                    this.f = imageReceiver;
+                    imageReceiver.m0(7);
+                    ImageReceiver imageReceiver2 = this.f;
+                    imageReceiver2.S0 = true;
+                    if (this.w) {
+                        imageReceiver2.I();
+                    }
+                }
+                ImageReceiver imageReceiver3 = this.f;
+                if (!this.b) {
+                    view = this;
+                } else {
+                    view = this.e;
+                }
+                imageReceiver3.p0(view);
+                TLRPC.PhotoSize x = xf4.x(document.thumbs, 90, false, null, false);
+                if ("video/webm".equals(document.mime_type)) {
+                    str = "80_80_g";
+                } else {
+                    str = "80_80";
+                }
+                if (!ze6.e(1)) {
+                    str = str.concat("_firstframe");
+                }
+                this.f.Z(tt5.b(document), str, tt5.c(x, document), "80_80", null, 0L, null, document, 0);
+                return;
+            }
+            return;
+        }
+        ImageReceiver imageReceiver4 = this.f;
+        if (imageReceiver4 != null) {
+            this.h = 0L;
+            imageReceiver4.f();
         }
     }
 }

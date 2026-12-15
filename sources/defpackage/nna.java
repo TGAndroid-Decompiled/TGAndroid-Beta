@@ -1,15 +1,26 @@
 package defpackage;
-
-import java.util.Comparator;
-public final class nna implements Comparator {
+public final class nna implements Runnable {
     public final byte a;
+    public final rna b;
+    public final int c;
+    public final String d;
 
-    public nna(byte b) {
-        this.a = b;
+    public nna(rna rnaVar, int i, String str) {
+        this.a = (byte) 1;
+        this.b = rnaVar;
+        this.c = i;
+        this.d = str;
     }
 
     @Override
-    public final int compare(java.lang.Object r10, java.lang.Object r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nna.compare(java.lang.Object, java.lang.Object):int");
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nna.run():void");
+    }
+
+    public nna(rna rnaVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = rnaVar;
+        this.d = str;
+        this.c = i;
     }
 }

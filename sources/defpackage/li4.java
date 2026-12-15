@@ -1,53 +1,55 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class li4 implements Comparator {
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class li4 implements vd, uf9 {
     public final byte a;
-    public final LongSparseIntArray b;
+    public final nj4 b;
 
-    public li4(LongSparseIntArray longSparseIntArray, byte b) {
+    public li4(nj4 nj4Var, byte b) {
         this.a = b;
-        this.b = longSparseIntArray;
+        this.b = nj4Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final boolean c(int i, View view) {
+        nj4 nj4Var = this.b;
+        ej4 ej4Var = (ej4) nj4Var.Q.get(i);
+        if (ej4Var != null && (view instanceof clc)) {
+            clc clcVar = (clc) view;
+            nj4Var.C0(ej4Var, clcVar.getName(), clcVar.getCurrentObject(), ej4Var.g);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
+        nj4 nj4Var = this.b;
         switch (b) {
             case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i > i2) {
-                    return 1;
-                }
-                if (i >= i2) {
-                    return 0;
-                }
-                return -1;
+                nj4Var.x0();
+                return;
             case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 > i4) {
-                    return 1;
-                }
-                if (i3 >= i4) {
-                    return 0;
-                }
-                return -1;
             default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 < i6) {
-                    return 1;
+                nj4Var.finishFragment();
+                return;
+            case 2:
+                de deVar2 = null;
+                if (nj4Var.getParentActivity() != null) {
+                    de deVar3 = new de(3, null, nj4Var.getParentActivity());
+                    deVar3.j0 = false;
+                    deVar3.show();
+                    deVar2 = deVar3;
                 }
-                if (i5 <= i6) {
-                    return 0;
-                }
-                return -1;
+                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
+                tL_messages_updateDialogFilter.id = nj4Var.r.a;
+                nj4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new oz3(nj4Var, deVar2, (byte) 2));
+                return;
+            case 3:
+                nj4Var.x0();
+                return;
         }
     }
 }

@@ -1,35 +1,35 @@
 package defpackage;
 public final class ky0 implements Runnable {
     public final byte a;
-    public final kva b;
+    public final lva b;
 
-    public ky0(kva kvaVar, byte b) {
+    public ky0(lva lvaVar, byte b) {
         this.a = b;
-        this.b = kvaVar;
+        this.b = lvaVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        kva kvaVar = this.b;
+        lva lvaVar = this.b;
         switch (b) {
             case 0:
-                kvaVar.a(true);
+                lvaVar.a(true);
                 return;
             case 1:
-                kvaVar.a(true);
+                lvaVar.a(true);
                 return;
             case 2:
-                kvaVar.a(true);
+                lvaVar.a(true);
                 return;
             case 3:
-                if (!kvaVar.I && kvaVar.W) {
-                    kvaVar.c();
+                if (!lvaVar.I && lvaVar.W) {
+                    lvaVar.c();
                     return;
                 }
                 return;
             default:
-                kvaVar.a(true);
+                lvaVar.a(true);
                 return;
         }
     }

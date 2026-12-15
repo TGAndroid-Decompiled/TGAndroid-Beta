@@ -1,88 +1,19 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.webkit.WebView;
-public final class fy3 extends WebView {
-    public final byte a;
-    public final Context b;
-    public final KeyEvent.Callback c;
+import android.content.DialogInterface;
+public final class fy3 implements DialogInterface.OnShowListener {
+    public final ky3 a;
 
-    public fy3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.a = b;
-        this.c = callback;
-        this.b = context2;
+    public fy3(ky3 ky3Var) {
+        this.a = ky3Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.draw(canvas);
-                ViewParent parent = getParent();
-                fl8 fl8Var = (fl8) this.c;
-                if (parent != fl8Var && fl8Var.h.getVisibility() == 0) {
-                    canvas.drawColor(-16777216);
-                    fl8Var.j(canvas, getWidth(), getHeight());
-                    return;
-                }
-                return;
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                bm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                return;
-            default:
-                bm.u(this.b, true);
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                bm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                bm.u(this.b, false);
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (onTouchEvent) {
-                    int action = motionEvent.getAction();
-                    jy3 jy3Var = (jy3) this.c;
-                    if (action == 1) {
-                        jy3Var.C0 = false;
-                    } else {
-                        jy3Var.C0 = true;
-                    }
-                }
-                return onTouchEvent;
-            default:
-                return super.onTouchEvent(motionEvent);
+    public final void onShow(DialogInterface dialogInterface) {
+        ky3 ky3Var = this.a;
+        m9d m9dVar = ky3Var.i1;
+        if (ky3Var.C0() && m9dVar.f()) {
+            m9dVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 2));
         }
     }
 }

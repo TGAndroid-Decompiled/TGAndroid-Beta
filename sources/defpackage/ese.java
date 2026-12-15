@@ -1,17 +1,16 @@
 package defpackage;
-public final class ese implements fz7 {
-    public static final ese a = new Object();
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ese implements IInterface {
+    public final IBinder a;
+
+    public ese(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

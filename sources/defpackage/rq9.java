@@ -1,17 +1,8 @@
 package defpackage;
-public final class rq9 {
-    public final jr9 a;
+public final class rq9 implements ju9 {
+    public final kr9 a;
 
-    public rq9(jr9 jr9Var) {
-        this.a = jr9Var;
-    }
-
-    public final void a() {
-        jr9 jr9Var = this.a;
-        xp9 xp9Var = jr9Var.S3;
-        if (xp9Var != null) {
-            xp9Var.g();
-        }
-        jr9Var.q3.onContentChanged();
+    public rq9(kr9 kr9Var) {
+        this.a = kr9Var;
     }
 }

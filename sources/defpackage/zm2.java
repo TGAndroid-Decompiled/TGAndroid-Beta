@@ -13,18 +13,18 @@ import android.view.MotionEvent;
 import android.view.ViewGroup;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public abstract class zm2 extends EditTextBoldCursor {
-    public static final sva e2;
-    public static final sva f2;
-    public static final sva g2;
-    public static final sva h2;
+    public static final tva e2;
+    public static final tva f2;
+    public static final tva g2;
+    public static final tva h2;
     public float N1;
     public float O1;
     public float P1;
     public float Q1;
-    public mza R1;
-    public mza S1;
-    public mza T1;
-    public mza U1;
+    public nza R1;
+    public nza S1;
+    public nza T1;
+    public nza U1;
     public boolean V1;
     public float W1;
     public float X1;
@@ -36,32 +36,32 @@ public abstract class zm2 extends EditTextBoldCursor {
     public boolean d2;
 
     static {
-        sva svaVar = new sva(new p32((byte) 17), new p32((byte) 18));
-        svaVar.c = 100.0f;
-        e2 = svaVar;
-        sva svaVar2 = new sva(new p32((byte) 19), new p32((byte) 20));
-        svaVar2.c = 100.0f;
-        f2 = svaVar2;
-        sva svaVar3 = new sva(new p32((byte) 21), new p32((byte) 22));
-        svaVar3.c = 100.0f;
-        g2 = svaVar3;
-        sva svaVar4 = new sva(new p32((byte) 23), new p32((byte) 24));
-        svaVar4.c = 100.0f;
-        h2 = svaVar4;
+        tva tvaVar = new tva(new p32((byte) 17), new p32((byte) 18));
+        tvaVar.c = 100.0f;
+        e2 = tvaVar;
+        tva tvaVar2 = new tva(new p32((byte) 19), new p32((byte) 20));
+        tvaVar2.c = 100.0f;
+        f2 = tvaVar2;
+        tva tvaVar3 = new tva(new p32((byte) 21), new p32((byte) 22));
+        tvaVar3.c = 100.0f;
+        g2 = tvaVar3;
+        tva tvaVar4 = new tva(new p32((byte) 23), new p32((byte) 24));
+        tvaVar4.c = 100.0f;
+        h2 = tvaVar4;
     }
 
-    public static void D(mza mzaVar, float f) {
-        nza nzaVar = mzaVar.m;
-        if (nzaVar != null && f == ((float) nzaVar.i)) {
+    public static void D(nza nzaVar, float f) {
+        oza ozaVar = nzaVar.m;
+        if (ozaVar != null && f == ((float) ozaVar.i)) {
             return;
         }
-        mzaVar.d();
-        nza nzaVar2 = new nza(f);
-        nzaVar2.b(400.0f);
-        nzaVar2.a(1.0f);
-        nzaVar2.i = f;
-        mzaVar.m = nzaVar2;
-        mzaVar.h();
+        nzaVar.d();
+        oza ozaVar2 = new oza(f);
+        ozaVar2.b(400.0f);
+        ozaVar2.a(1.0f);
+        ozaVar2.i = f;
+        nzaVar.m = ozaVar2;
+        nzaVar.h();
     }
 
     public final void B(float f) {
@@ -74,16 +74,16 @@ public abstract class zm2 extends EditTextBoldCursor {
 
     public final void E(float f) {
         D(this.T1, f * 100.0f);
-        mza mzaVar = this.U1;
-        mzaVar.d();
+        nza nzaVar = this.U1;
+        nzaVar.d();
         if (f != 0.0f) {
-            nza n = ds1.n(1.0f, 500.0f, 0.75f);
+            oza n = ds1.n(1.0f, 500.0f, 0.75f);
             n.i = 100.0d;
-            mzaVar.m = n;
-            mzaVar.b = 100.0f;
-            mzaVar.c = true;
-            mzaVar.a = 4000.0f;
-            mzaVar.h();
+            nzaVar.m = n;
+            nzaVar.b = 100.0f;
+            nzaVar.c = true;
+            nzaVar.a = 4000.0f;
+            nzaVar.h();
             return;
         }
         this.Q1 = 1.0f;

@@ -1,28 +1,20 @@
 package defpackage;
-public enum hse implements r3f {
-    UNKNOWN_FORMAT(0),
-    CONTACT_INFO(1),
-    EMAIL(2),
-    ISBN(3),
-    PHONE(4),
-    PRODUCT(5),
-    SMS(6),
-    TEXT(7),
-    URL(8),
-    WIFI(9),
-    GEO(10),
-    CALENDAR_EVENT(11),
-    DRIVER_LICENSE(12),
-    BOARDING_PASS(13);
-    
-    public final byte a;
-
-    hse(int i) {
-        this.a = i;
-    }
+public final class hse implements gz7 {
+    public static final hse a = new Object();
+    public static final se4 b = new se4("inferenceCommonLogEvent", o40.o(l4c.q(e0e.class, new wyd(1))));
+    public static final se4 c = new se4("options", o40.o(l4c.q(e0e.class, new wyd(2))));
+    public static final se4 d = new se4("imageInfo", o40.o(l4c.q(e0e.class, new wyd(3))));
+    public static final se4 e = new se4("labelCount", o40.o(l4c.q(e0e.class, new wyd(4))));
+    public static final se4 f = new se4("highestConfidence", o40.o(l4c.q(e0e.class, new wyd(5))));
 
     @Override
-    public final String toString() {
-        return "<" + hse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        icf icfVar = (icf) obj;
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, icfVar.a);
+        hz7Var.a(c, icfVar.b);
+        hz7Var.a(d, icfVar.c);
+        hz7Var.a(e, null);
+        hz7Var.a(f, null);
     }
 }

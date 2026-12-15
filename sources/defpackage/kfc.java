@@ -1,3 +1,3 @@
 package defpackage;
-public interface kfc {
+public final class kfc extends Exception {
 }

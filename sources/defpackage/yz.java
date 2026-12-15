@@ -9,11 +9,11 @@ import android.widget.LinearLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class yz extends x9b {
+public final class yz extends y9b {
     public final e00 n0;
 
-    public yz(e00 e00Var, Context context, yxb yxbVar) {
-        super(context, yxbVar);
+    public yz(e00 e00Var, Context context, ayb aybVar) {
+        super(context, aybVar);
         this.n0 = e00Var;
     }
 
@@ -31,19 +31,19 @@ public final class yz extends x9b {
         }
         View[] viewArr = new View[1];
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, e00Var.H0, context);
-        String M0 = hi6.M0(2131750294, null);
+        String M0 = ii6.M0(2131750294, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
-        deVar.U = hi6.a0(null, null, 2131750293, Integer.valueOf(e00Var.c2.d.gifts_per_round));
+        deVar.U = ii6.a0(null, null, 2131750293, Integer.valueOf(e00Var.c2.d.gifts_per_round));
         a00 a00Var = new a00(context, e00Var.H0, o40.e(context, 2131232786));
         a00Var.setTextSize(1, 18.0f);
-        ezb.X(a00Var, cyb.d5, e00Var.H0);
-        ezb.l(a00Var, 34, cyb.Gi, e00Var.H0);
-        a00Var.setHintText(hi6.M0(2131750292, null));
+        gzb.X(a00Var, eyb.d5, e00Var.H0);
+        gzb.l(a00Var, 34, eyb.Gi, e00Var.H0);
+        a00Var.setHintText(ii6.M0(2131750292, null));
         a00Var.setFocusable(true);
         a00Var.setInputType(2);
         a00Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        ezb.F(a00Var, cyb.e6, cyb.f6, cyb.j7, e00Var.H0);
+        gzb.F(a00Var, eyb.e6, eyb.f6, eyb.j7, e00Var.H0);
         a00Var.setImeOptions(268435462);
         a00Var.setBackgroundDrawable(null);
         a00Var.l1 = bm.M(24.0f);
@@ -51,12 +51,12 @@ public final class yz extends x9b {
         a00Var.addTextChangedListener(new b00(e00Var, viewArr, (byte) 0));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.addView(a00Var, h3f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        linearLayout.addView(a00Var, j3f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder.b();
         alertDialog$Builder.n(linearLayout);
         deVar.a = bm.M(300.0f);
-        alertDialog$Builder.j(hi6.M0(2131750296, null), new o(e00Var, a00Var, (byte) 15));
-        alertDialog$Builder.g(hi6.M0(2131752564, null), new vg((byte) 29));
+        alertDialog$Builder.j(ii6.M0(2131750296, null), new o(e00Var, a00Var, (byte) 15));
+        alertDialog$Builder.g(ii6.M0(2131752564, null), new vg((byte) 29));
         de[] deVarArr = {deVar};
         if (Q != null) {
             bm.X2(X, Q.getClassGuid());

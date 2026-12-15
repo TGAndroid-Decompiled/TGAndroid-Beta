@@ -1,17 +1,8 @@
 package defpackage;
-public final class ydf implements fz7 {
-    public static final ydf a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.view.View;
+public abstract class ydf {
+    public static void a(View view, float f, float f2, float f3, float f4) {
+        view.setPadding(bm.M(f), bm.M(f2), bm.M(f3), bm.M(f4));
     }
 }

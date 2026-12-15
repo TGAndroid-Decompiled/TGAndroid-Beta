@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-public final class hs0 extends gsa {
+public final class hs0 extends hsa {
     public final ps0 w3;
 
     public hs0(ps0 ps0Var, Context context) {
@@ -30,10 +30,10 @@ public final class hs0 extends gsa {
         ps0 ps0Var = this.w3;
         ms0 ms0Var = ps0Var.K;
         if (ps0Var.b) {
-            jra jraVar = ps0Var.r;
+            kra kraVar = ps0Var.r;
             int i4 = 0;
-            for (int i5 = 0; i5 < jraVar.getChildCount(); i5++) {
-                int bottom2 = jraVar.getChildAt(i5).getBottom() - jraVar.getPaddingTop();
+            for (int i5 = 0; i5 < kraVar.getChildCount(); i5++) {
+                int bottom2 = kraVar.getChildAt(i5).getBottom() - kraVar.getPaddingTop();
                 if (bottom2 > i4) {
                     i4 = bottom2;
                 }
@@ -63,7 +63,7 @@ public final class hs0 extends gsa {
     }
 
     @Override
-    public final lf9 getMovingAdapter() {
+    public final mf9 getMovingAdapter() {
         ps0 ps0Var = this.w3;
         if (ps0Var.H.E == 0 && !ps0Var.a0.H.F1) {
             return ps0Var.w;
@@ -72,12 +72,12 @@ public final class hs0 extends gsa {
     }
 
     @Override
-    public final lf9 getSupportingAdapter() {
+    public final mf9 getSupportingAdapter() {
         return this.w3.x;
     }
 
     @Override
-    public final jra getSupportingListView() {
+    public final kra getSupportingListView() {
         return this.w3.r;
     }
 }

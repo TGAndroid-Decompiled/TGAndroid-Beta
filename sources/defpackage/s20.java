@@ -23,7 +23,7 @@ public final class s20 extends FrameLayout {
         switch (b) {
             case 0:
                 View[] viewArr = p30Var.c2;
-                int E = ct8.E(248.0f, i3 - i, 4);
+                int E = dt8.E(248.0f, i3 - i, 4);
                 for (int i5 = 0; i5 < 5; i5++) {
                     int M = (E * i5) + bm.M((i5 * 48) + 4);
                     int M2 = bm.M(9.0f);

@@ -1,10 +1,10 @@
 package defpackage;
 public interface zs6 {
-    void b(io8 io8Var);
+    public static final aif z = new aif((byte) 21);
 
-    io8 e();
+    long a();
 
-    long f();
+    long d();
 
-    boolean g();
+    boolean next();
 }

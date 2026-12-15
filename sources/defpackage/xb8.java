@@ -1,57 +1,76 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class xb8 implements qmc {
-    public final byte a;
-    public final TL_stars.TL_starGiftUnique b;
-    public final long c;
-    public final nv7 d;
+public final class xb8 implements zmc {
+    public final byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final long d;
     public final Object e;
     public final Object f;
 
-    public xb8(nv7 nv7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
-        this.a = b;
-        this.d = nv7Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+    public xb8(yc8 yc8Var, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, vb8 vb8Var) {
+        this.e = yc8Var;
+        this.b = jkVar;
+        this.c = tL_starGiftUnique;
+        this.d = j;
+        this.f = vb8Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        boolean z;
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        nv7 nv7Var = this.d;
+        Object obj2 = this.f;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
+        Object obj5 = this.e;
         switch (b) {
             case 0:
-                ((xc8) nv7Var).I0((boolean[]) obj4, this.b, this.c, (ub8) obj3, (u3b) obj, (u11) obj2);
+                ((yc8) obj5).H0((jk) obj4, (TL_stars.TL_starGiftUnique) obj3, this.d, (vb8) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
                 return;
-            default:
-                s4b s4bVar = (s4b) nv7Var;
-                a25 a25Var = (a25) obj3;
-                String str = (String) obj2;
-                ((u11) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    c3b c3bVar = s4bVar.L2;
-                    if (c3bVar != null) {
-                        if (a25Var != null) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        c3bVar.a(this.b, this.c, z);
-                    }
-                    if (a25Var != null) {
-                        bm.f3(new t15(a25Var, (byte) 3));
-                        s4bVar.M0 = true;
-                    }
-                    s4bVar.dismiss();
+            case 1:
+                hm9 hm9Var = (hm9) obj5;
+                jk jkVar = (jk) obj4;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
+                ((de) obj2).dismiss();
+                if (tL_payments_paymentFormStarGift != null) {
+                    v3b v3bVar = new v3b(jkVar, tL_payments_paymentFormStarGift);
+                    Context context = hm9Var.getContext();
+                    ayb aybVar = hm9Var.H0;
+                    int i = hm9Var.a;
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(tL_starGiftUnique.title);
+                    sb.append(" #");
+                    String m = e37.m(tL_starGiftUnique.num, ',', sb);
+                    long j = this.d;
+                    new x3b(context, aybVar, tL_starGiftUnique, v3bVar, i, j, m, true, new zz4(hm9Var, tL_starGiftUnique, j, (byte) 5)).b();
                     return;
                 }
                 return;
+            default:
+                long longValue = ((Long) obj3).longValue();
+                long j2 = this.d;
+                ((t4b) obj5).f1(j2, (TL_stars.starGiftDepositPayload) obj4, longValue, (u11) obj, (u25) obj2);
+                return;
         }
+    }
+
+    public xb8(hm9 hm9Var, de deVar, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        this.e = hm9Var;
+        this.f = deVar;
+        this.b = jkVar;
+        this.c = tL_starGiftUnique;
+        this.d = j;
+    }
+
+    public xb8(t4b t4bVar, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload, Long l, u25 u25Var) {
+        this.e = t4bVar;
+        this.d = j;
+        this.b = stargiftdepositpayload;
+        this.c = l;
+        this.f = u25Var;
     }
 }

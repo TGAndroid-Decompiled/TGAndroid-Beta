@@ -1,125 +1,94 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class kbd {
-    public long A;
-    public boolean B;
-    public boolean C;
-    public int D;
-    public int E;
-    public int F;
-    public int G;
-    public double H;
-    public double I;
-    public double J;
-    public long K;
-    public boolean L;
-    public int M;
-    public boolean N;
-    public final Runnable O;
-    public final String a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
-    public final long l;
-    public final String m;
-    public final long n;
-    public final boolean o;
-    public at0 p;
-    public String q;
-    public String r;
-    public long s;
-    public TLRPC.TL_messageMediaWidget t;
-    public String u;
-    public tbd v;
-    public jv9 w;
-    public final ArrayList x;
-    public jv9 y;
-    public int z;
+public final class kbd implements zbd {
+    public final mz2 a;
+    public final String b;
+    public final vbd c;
+    public final ayb d;
+    public final Paint e = new Paint(1);
+    private final Path f = new Path();
+    public acd h;
+    public int n;
+    public boolean r;
 
-    public kbd(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
-        boolean z2;
-        boolean z3;
-        this.x = new ArrayList();
-        this.O = new z2d(this, (byte) 12);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.n = j2;
-        this.e = Math.max(0, tL_messageMediaWidget.width);
-        this.f = Math.max(0, tL_messageMediaWidget.height);
-        this.g = tL_messageMediaWidget.payload;
-        this.k = z;
-        boolean z4 = true;
-        if (!z && tL_messageMediaWidget.is_copy) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public kbd(mz2 mz2Var, int i, TLRPC.BotInlineResult botInlineResult, ayb aybVar) {
+        this.a = mz2Var;
+        this.d = aybVar;
+        String w = pbd.w(i, botInlineResult);
+        this.b = w;
+        this.c = pbd.h(w);
+    }
+
+    public final void a(Canvas canvas, float f, float f2) {
+        int i;
+        vbd vbdVar = this.c;
+        if (vbdVar != null && (i = this.n) > 0) {
+            int min = Math.min(pbd.c(this.b, vbdVar, i), bm.M(320.0f));
+            float M = bm.M(hoa.U0);
+            canvas.save();
+            canvas.translate(f, f2);
+            this.f.rewind();
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, this.n, min);
+            this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
+            canvas.clipPath(this.f);
+            Paint paint = this.e;
+            paint.setColor(eyb.u0(eyb.lb, this.d) | (-16777216));
+            canvas.drawRect(rectF, paint);
+            acd acdVar = this.h;
+            if (acdVar != null && acdVar.c(canvas, this.n)) {
+                this.a.postInvalidateOnAnimation();
+            }
+            canvas.restore();
         }
-        this.h = z2;
-        if (!z && tL_messageMediaWidget.can_query && i2 > 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.i = z3;
-        this.j = (z || !tL_messageMediaWidget.background_query || i2 <= 0) ? false : z4;
-        this.l = tL_messageMediaWidget.widget_id;
-        String str2 = null;
-        if (!z && !z2) {
-            if (si3.D(j)) {
-                str2 = "private";
-            } else {
-                TLRPC.Chat M0 = lj7.s1(i).M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    str2 = !bf2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
+    }
+
+    public final void c(int i) {
+        vbd vbdVar = this.c;
+        if (vbdVar != null && i > 0) {
+            this.n = i;
+            vbdVar.m(i);
+            if (!this.r) {
+                this.r = true;
+                vbdVar.k(gcd.a(this.d, true));
+                acd acdVar = this.h;
+                if (acdVar == null) {
+                    acdVar = new acd(this, bm.p);
+                    this.h = acdVar;
                 }
+                acdVar.b(vbdVar);
+                this.h.q(true);
+                pbd.u(vbdVar);
             }
         }
-        this.m = str2;
-        this.t = tL_messageMediaWidget;
-        this.q = nbd.D(tL_messageMediaWidget.chat_data);
-        this.r = nbd.D(tL_messageMediaWidget.public_data);
-        this.s = tL_messageMediaWidget.public_data_hash;
-        this.o = false;
     }
 
-    public final String a() {
-        long j = this.c;
-        return nbd.C(this.b, this.d, j);
+    @Override
+    public final void h() {
+        this.a.invalidate();
     }
 
-    public kbd(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        this.x = new ArrayList();
-        this.O = new z2d(this, (byte) 12);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = 0;
-        this.n = j;
-        this.e = 0;
-        this.f = 0;
-        this.g = tL_botProfileWidget.payload;
-        this.k = false;
-        this.h = false;
-        this.i = tL_botProfileWidget.can_query;
-        this.j = tL_botProfileWidget.background_query;
-        this.l = 0L;
-        this.m = null;
-        this.t = null;
-        this.q = nbd.D(tL_botProfileWidget.chat_data);
-        this.r = nbd.D(tL_botProfileWidget.public_data);
-        this.s = tL_botProfileWidget.public_data_hash;
-        this.o = true;
+    @Override
+    public final void j() {
+        mz2 mz2Var = this.a;
+        mz2Var.requestLayout();
+        mz2Var.invalidate();
+    }
+
+    @Override
+    public final void b(boolean z) {
+    }
+
+    @Override
+    public final void d() {
+    }
+
+    @Override
+    public final void setCursor(String str) {
     }
 }

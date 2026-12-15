@@ -1,65 +1,6 @@
 package defpackage;
-
-import android.os.Environment;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.FilesMigrationService;
-import org.telegram.messenger.a;
-public final class qh4 extends Thread {
-    public final byte a = 0;
-    public final Object b;
-
-    public qh4(pva pvaVar) {
-        super("ExoPlayer:SimpleDecoder");
-        this.b = pvaVar;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
-                File externalStorageDirectory = Environment.getExternalStorageDirectory();
-                if (!TextUtils.isEmpty(goa.d0)) {
-                    ArrayList f1 = bm.f1();
-                    int size = f1.size();
-                    int i = 0;
-                    while (true) {
-                        if (i < size) {
-                            File file = (File) f1.get(i);
-                            if (file.getAbsolutePath().startsWith(goa.d0)) {
-                                externalStorageDirectory = file;
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
-                File file3 = new File(externalStorageDirectory, "Telegram");
-                filesMigrationService.a = FilesMigrationService.b(file3);
-                long currentTimeMillis = System.currentTimeMillis();
-                if (file3.canRead() && file3.canWrite()) {
-                    filesMigrationService.c(file3, file2);
-                }
-                bg4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
-                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
-                bm.f3(new vy3(this, (byte) 22));
-                return;
-            default:
-                do {
-                    try {
-                    } catch (InterruptedException e) {
-                        jja.l(e);
-                        return;
-                    }
-                } while (((pva) this.b).j());
-                return;
-        }
-    }
-
-    public qh4(FilesMigrationService filesMigrationService) {
-        this.b = filesMigrationService;
+public final class qh4 extends mg4 {
+    public final java.lang.Object b(java.lang.Object r6, defpackage.rz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qh4.b(java.lang.Object, rz2):java.lang.Object");
     }
 }

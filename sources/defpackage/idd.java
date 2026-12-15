@@ -1,36 +1,44 @@
 package defpackage;
 
-import android.view.View;
+import android.view.DisplayCutout;
 import android.view.WindowInsets;
+import j$.util.Objects;
 public class idd extends hdd {
-    public static final ndd r;
-
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = ndd.h(null, windowInsets);
-    }
-
-    public idd(ndd nddVar, WindowInsets windowInsets) {
-        super(nddVar, windowInsets);
+    public idd(pdd pddVar, WindowInsets windowInsets) {
+        super(pddVar, windowInsets);
     }
 
     @Override
-    public uw5 f(int i) {
-        return uw5.c(this.c.getInsets(ldd.a(i)));
+    public pdd a() {
+        return pdd.h(null, this.c.consumeDisplayCutout());
     }
 
     @Override
-    public uw5 g(int i) {
-        return uw5.c(this.c.getInsetsIgnoringVisibility(ldd.a(i)));
+    public cs3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
+        }
+        return new cs3(displayCutout);
     }
 
     @Override
-    public boolean p(int i) {
-        return this.c.isVisible(ldd.a(i));
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof idd)) {
+            return false;
+        }
+        idd iddVar = (idd) obj;
+        if (Objects.equals(this.c, iddVar.c) && Objects.equals(this.g, iddVar.g) && gdd.B(this.h, iddVar.h)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void d(View view) {
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

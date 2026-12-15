@@ -1,24 +1,24 @@
 package defpackage;
 
 import android.os.Build;
-public final class z80 implements fz7 {
+public final class z80 implements gz7 {
     public static final z80 a = new Object();
-    public static final re4 b = re4.c("packageName");
-    public static final re4 c = re4.c("versionName");
-    public static final re4 d = re4.c("appBuildVersion");
-    public static final re4 e = re4.c("deviceManufacturer");
-    public static final re4 f = re4.c("currentProcessDetails");
-    public static final re4 g = re4.c("appProcessDetails");
+    public static final se4 b = se4.c("packageName");
+    public static final se4 c = se4.c("versionName");
+    public static final se4 d = se4.c("appBuildVersion");
+    public static final se4 e = se4.c("deviceManufacturer");
+    public static final se4 f = se4.c("currentProcessDetails");
+    public static final se4 g = se4.c("appProcessDetails");
 
     @Override
     public final void a(Object obj, Object obj2) {
         sk skVar = (sk) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, skVar.a);
-        gz7Var.a(c, skVar.b);
-        gz7Var.a(d, skVar.c);
-        gz7Var.a(e, Build.MANUFACTURER);
-        gz7Var.a(f, skVar.d);
-        gz7Var.a(g, skVar.e);
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, skVar.a);
+        hz7Var.a(c, skVar.b);
+        hz7Var.a(d, skVar.c);
+        hz7Var.a(e, Build.MANUFACTURER);
+        hz7Var.a(f, skVar.d);
+        hz7Var.a(g, skVar.e);
     }
 }

@@ -2,30 +2,30 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class w0d extends u1d {
-    public final i1d m0;
+public final class w0d extends View {
+    public final byte a;
+    public final k1d b;
 
-    public w0d(i1d i1dVar, Context context) {
+    public w0d(k1d k1dVar, Context context, byte b) {
         super(context);
-        this.m0 = i1dVar;
+        this.a = b;
+        this.b = k1dVar;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        i1d i1dVar = this.m0;
-        if (i1dVar.r > 0 && getMeasuredHeight() > i1dVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, i1dVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+        byte b = this.a;
+        k1d k1dVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                k1dVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - bm.M(24.0f)), 1073741824), 0);
+                setMeasuredDimension(size, bm.M(36.0f) + k1dVar.f0.getMeasuredHeight());
+                return;
+            default:
+                k1dVar.e.measure(i, 0);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), k1dVar.e.getMeasuredHeight());
+                return;
         }
-    }
-
-    @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        i1d i1dVar = this.m0;
-        i1dVar.d1(i1dVar.F0);
-        i1dVar.e1(fArr);
     }
 }

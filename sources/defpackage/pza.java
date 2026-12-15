@@ -1,95 +1,103 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class pza implements tob {
-    public static final Pattern h = Pattern.compile("(?:(\\d+):)?(\\d+):(\\d+)[:.](\\d+)");
-    public final boolean a;
-    public final hv3 b;
-    public LinkedHashMap d;
-    public float e = -3.4028235E38f;
-    public float f = -3.4028235E38f;
-    public final s68 c = new s68();
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class pza extends CharacterStyle {
+    public final Paint a;
+    private final Path b;
 
-    public pza(List list) {
-        if (list != null && !list.isEmpty()) {
-            this.a = true;
-            String r = nmc.r((byte[]) list.get(0));
-            k7f.f(r.startsWith("Format:"));
-            hv3 a = hv3.a(r);
-            a.getClass();
-            this.b = a;
-            b(new s68((byte[]) list.get(1)), StandardCharsets.UTF_8);
-            return;
-        }
-        this.a = false;
-        this.b = null;
+    public pza() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public static int a(long j, ArrayList arrayList, ArrayList arrayList2) {
-        int i;
-        ArrayList arrayList3;
-        int size = arrayList.size() - 1;
-        while (true) {
-            if (size >= 0) {
-                if (((Long) arrayList.get(size)).longValue() == j) {
-                    return size;
+    public static void a(Canvas canvas, Layout layout) {
+        CharSequence text;
+        int lineStart;
+        int lineEnd;
+        Layout layout2 = layout;
+        if (layout2 != null && (text = layout2.getText()) != null && (text instanceof Spanned)) {
+            Spanned spanned = (Spanned) text;
+            pza[] pzaVarArr = (pza[]) spanned.getSpans(0, spanned.length(), pza.class);
+            if (pzaVarArr != null && pzaVarArr.length != 0) {
+                int i = 0;
+                while (i < pzaVarArr.length) {
+                    pza pzaVar = pzaVarArr[i];
+                    int spanStart = spanned.getSpanStart(pzaVar);
+                    int spanEnd = spanned.getSpanEnd(pzaVar);
+                    int lineForOffset = layout2.getLineForOffset(spanStart);
+                    int lineForOffset2 = layout2.getLineForOffset(spanEnd);
+                    int i2 = lineForOffset;
+                    while (i2 <= lineForOffset2) {
+                        float lineBottom = layout2.getLineBottom(i2) - bm.M(1.0f);
+                        if (i2 == lineForOffset) {
+                            lineStart = spanStart;
+                        } else {
+                            lineStart = layout2.getLineStart(i2);
+                        }
+                        float primaryHorizontal = layout2.getPrimaryHorizontal(lineStart);
+                        if (i2 == lineForOffset2) {
+                            lineEnd = spanEnd;
+                        } else {
+                            lineEnd = layout2.getLineEnd(i2) - 1;
+                        }
+                        float primaryHorizontal2 = layout2.getPrimaryHorizontal(lineEnd);
+                        pzaVar.getClass();
+                        float M = bm.M(1.33f);
+                        float M2 = bm.M(10.0f);
+                        float M3 = bm.M(2.0f);
+                        Paint paint = pzaVar.a;
+                        Spanned spanned2 = spanned;
+                        pza[] pzaVarArr2 = pzaVarArr;
+                        int i3 = i;
+                        paint.setColor(eyb.v0(null, eyb.xi, false));
+                        paint.setStrokeWidth(M);
+                        pzaVar.b.rewind();
+                        pzaVar.b.moveTo(primaryHorizontal, lineBottom);
+                        float f = primaryHorizontal;
+                        while (f < primaryHorizontal2) {
+                            pzaVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
+                            f += M2;
+                            pzaVar.b.quadTo(jo4.A(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
+                            spanStart = spanStart;
+                            spanEnd = spanEnd;
+                        }
+                        int i4 = spanStart;
+                        int i5 = spanEnd;
+                        if (f > primaryHorizontal2) {
+                            canvas.save();
+                            float f2 = M / 2.0f;
+                            canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
+                            canvas.drawPath(pzaVar.b, paint);
+                            canvas.restore();
+                        } else {
+                            canvas.drawPath(pzaVar.b, paint);
+                        }
+                        i2++;
+                        layout2 = layout;
+                        spanned = spanned2;
+                        pzaVarArr = pzaVarArr2;
+                        i = i3;
+                        spanStart = i4;
+                        spanEnd = i5;
+                    }
+                    i++;
+                    layout2 = layout;
                 }
-                if (((Long) arrayList.get(size)).longValue() < j) {
-                    i = size + 1;
-                    break;
-                }
-                size--;
-            } else {
-                i = 0;
-                break;
             }
         }
-        arrayList.add(i, Long.valueOf(j));
-        if (i == 0) {
-            arrayList3 = new ArrayList();
-        } else {
-            arrayList3 = new ArrayList((Collection) arrayList2.get(i - 1));
-        }
-        arrayList2.add(i, arrayList3);
-        return i;
-    }
-
-    public static long c(String str) {
-        Matcher matcher = h.matcher(str.trim());
-        if (!matcher.matches()) {
-            return -9223372036854775807L;
-        }
-        String group = matcher.group(1);
-        String str2 = nmc.a;
-        return (Long.parseLong(matcher.group(4)) * 10000) + (Long.parseLong(matcher.group(3)) * 1000000) + (Long.parseLong(matcher.group(2)) * 60000000) + (Long.parseLong(group) * 3600000000L);
-    }
-
-    public final void b(defpackage.s68 r39, java.nio.charset.Charset r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pza.b(s68, java.nio.charset.Charset):void");
     }
 
     @Override
-    public final job j(int i, int i2, byte[] bArr) {
-        return ps9.c(this, bArr, i2);
-    }
-
-    @Override
-    public final void m(byte[] r44, int r45, int r46, defpackage.sob r47, defpackage.ew2 r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pza.m(byte[], int, int, sob, ew2):void");
-    }
-
-    @Override
-    public final int p() {
-        return 1;
-    }
-
-    @Override
-    public final void reset() {
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

@@ -1,12 +1,34 @@
 package defpackage;
-public interface wx5 {
-    Object a(ib3 ib3Var);
 
-    Object b(qz2 qz2Var);
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wx5 implements Parcelable {
+    public static final Parcelable.Creator<wx5> CREATOR = new p41((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    Object c(sv4 sv4Var, qz2 qz2Var);
+    public wx5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
+    }
 
-    jq4 d();
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
 
-    Object e(gw4 gw4Var, qz2 qz2Var);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
+    }
 }

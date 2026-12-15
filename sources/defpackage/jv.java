@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class jv extends FrameLayout implements ewb {
+public final class jv extends FrameLayout implements gwb {
     public final cv a;
     public final gv b;
     public yw c;
@@ -40,7 +40,7 @@ public final class jv extends FrameLayout implements ewb {
         gv gvVar = new gv(this);
         this.b = gvVar;
         cvVar.setAdapter(gvVar);
-        addView(cvVar, h3f.c(-2.0f, -1));
+        addView(cvVar, j3f.c(-2.0f, -1));
         setWillNotDraw(false);
     }
 
@@ -110,7 +110,7 @@ public final class jv extends FrameLayout implements ewb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(hi6.M0(2131754891, null));
+        StringBuilder sb = new StringBuilder(ii6.M0(2131754891, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -146,7 +146,7 @@ public final class jv extends FrameLayout implements ewb {
                 int M2 = bm.M(18.0f) + bm.M(i5 * 14);
                 this.e = M2;
                 this.f = M2;
-                i3 = ct8.C(18.0f, M2, size);
+                i3 = dt8.C(18.0f, M2, size);
                 M = i3;
             } else {
                 this.e = 0;
@@ -171,7 +171,7 @@ public final class jv extends FrameLayout implements ewb {
             if (n != null) {
                 int height = jvVar.c.d.getHeight() + bm.M(4.0f);
                 jvVar.n = height;
-                measuredHeight = ps9.v(4.0f, height, measuredHeight);
+                measuredHeight = qs9.v(4.0f, height, measuredHeight);
                 yw ywVar = jvVar.c;
                 ywVar.s = jvVar.f;
                 ywVar.w = jvVar.h;
@@ -181,7 +181,7 @@ public final class jv extends FrameLayout implements ewb {
             TL_iv.pageBlockCollage pageblockcollage3 = jvVar.s;
             TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
             if (jvVar.x.H) {
-                alignment = kab.a();
+                alignment = lab.a();
             }
             yw n2 = o.n(oVar, jvVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, jvVar.x);
             jvVar.d = n2;

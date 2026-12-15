@@ -1,4 +1,3 @@
 package defpackage;
-public interface go4 {
-    boolean run();
+public abstract class go4 {
 }

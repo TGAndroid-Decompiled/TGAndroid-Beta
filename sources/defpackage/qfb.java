@@ -1,142 +1,129 @@
 package defpackage;
 
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stories;
-public final class qfb {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public boolean i;
-    public final bgb j;
+public final class qfb extends vfb {
+    public final String C;
+    public final String D;
+    public final TL_stories.MediaArea E;
+    public final ArrayList F;
+    public boolean G;
+    public String H;
+    public int I;
+    public int J;
 
-    public qfb(int i, long j, bgb bgbVar) {
-        boolean z;
-        this.j = bgbVar;
-        this.a = i;
-        this.b = j;
-        if (j == dlc.h(i).e()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-        d();
+    public qfb(int i, String str, String str2) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = str2;
+        this.D = str;
+        this.E = null;
     }
 
-    public final boolean a() {
-        if ((this.c || this.j.h(this.b)) && this.f && this.h.size() < lj7.s1(this.a).n4.C.f()) {
-            return true;
+    @Override
+    public final bb7 f(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.i;
+            if (i < arrayList.size()) {
+                return (bb7) arrayList.get(i);
+            }
+            return null;
         }
+        return null;
+    }
+
+    @Override
+    public final int g() {
+        return this.J;
+    }
+
+    @Override
+    public final ArrayList h() {
+        return this.F;
+    }
+
+    @Override
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override
+    public final boolean k() {
+        return this.G;
+    }
+
+    @Override
+    public final boolean l() {
         return false;
     }
 
-    public final vfb b(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 < arrayList.size()) {
-                vfb vfbVar = (vfb) arrayList.get(i2);
-                if (i == vfbVar.a) {
-                    return vfbVar;
-                }
-                i2++;
-            } else {
-                return null;
+    @Override
+    public final boolean q(int i, List list, boolean z) {
+        if (this.G || this.H == null) {
+            return false;
+        }
+        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
+        tL_stories_searchPosts.offset = this.H;
+        tL_stories_searchPosts.limit = i;
+        String str = this.C;
+        if (str != null) {
+            tL_stories_searchPosts.flags |= 1;
+            tL_stories_searchPosts.hashtag = str;
+        }
+        TL_stories.MediaArea mediaArea = this.E;
+        if (mediaArea != null) {
+            tL_stories_searchPosts.flags |= 2;
+            tL_stories_searchPosts.area = mediaArea;
+        }
+        this.G = true;
+        String str2 = this.D;
+        boolean isEmpty = TextUtils.isEmpty(str2);
+        TLObject tLObject = null;
+        int i2 = this.c;
+        if (!isEmpty) {
+            TLObject c2 = mj7.s1(i2).c2(str2);
+            if (c2 == null) {
+                mj7.s1(i2).a2().a(str2, null, new t42(this, z, i, list));
+                return true;
             }
+            tLObject = c2;
         }
+        if (tLObject != null) {
+            tL_stories_searchPosts.flags |= 4;
+            tL_stories_searchPosts.peer = mj7.k1(tLObject);
+        }
+        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new vv9(this, (byte) 11));
+        return true;
     }
 
-    public final int c(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 < arrayList.size()) {
-                if (i == ((vfb) arrayList.get(i2)).a) {
-                    return i2;
-                }
-                i2++;
-            } else {
-                return -1;
-            }
-        }
+    @Override
+    public final boolean r(int i) {
+        return false;
     }
 
-    public final void d() {
-        if (!this.e && !this.f) {
-            this.e = true;
-            boolean z = this.d;
-            long j = this.b;
-            int i = this.a;
-            if (!z) {
-                zl7 a0 = zl7.a0(i);
-                a0.a.b(new hw6(a0, j, new py8(this, (byte) 1), (byte) 15));
-                return;
-            }
-            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
-            tL_getAlbums.peer = lj7.s1(i).j1(j);
-            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new uv9(this, (byte) 12));
-        }
+    public qfb(int i, TL_stories.MediaArea mediaArea) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = null;
+        this.D = null;
+        this.E = mediaArea;
     }
 
-    public final void e(ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList2 = this.h;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            vfb vfbVar = (vfb) obj;
-            hashMap.put(Integer.valueOf(vfbVar.a), vfbVar);
-        }
-        ArrayList arrayList3 = new ArrayList();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj2;
-            num.intValue();
-            vfb vfbVar2 = (vfb) hashMap.get(num);
-            if (vfbVar2 != null) {
-                arrayList3.add(vfbVar2);
-            }
-        }
-        arrayList2.clear();
-        arrayList2.addAll(arrayList3);
+    @Override
+    public final void j() {
     }
 
-    public final void f() {
-        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
-        int i = this.a;
-        tL_reorderAlbums.peer = lj7.s1(i).j1(this.b);
-        tL_reorderAlbums.order = new ArrayList<>();
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            tL_reorderAlbums.order.add(Integer.valueOf(((vfb) obj).a));
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
+    @Override
+    public final void s() {
     }
 
-    public final void g(boolean z) {
-        int i = this.a;
-        zl7 a0 = zl7.a0(i);
-        sr3 sr3Var = a0.a;
-        long j = this.b;
-        sr3Var.b(new hl7(a0, j, this.h, (byte) 2));
-        if (z) {
-            rv7.f(i).k(rv7.m3, Long.valueOf(j), this);
-        }
+    @Override
+    public final void x() {
     }
 }

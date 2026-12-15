@@ -1,13 +1,96 @@
 package defpackage;
-public final class vu5 extends qu5 {
-    @Override
-    public final ru5 a(Object obj) {
-        c(obj);
-        return this;
+
+import java.io.Serializable;
+public final class vu5 implements Serializable {
+    public static final vu5 c = new vu5(new int[0], 0);
+    public final int[] a;
+    public final int b;
+
+    public vu5(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    public final ii9 f() {
-        this.c = true;
-        return yu5.o(this.b, this.a);
+    public static vu5 c(int... iArr) {
+        boolean z;
+        if (iArr.length <= 2147483646) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m7f.e("the total number of elements must fit in an int", z);
+        int length = iArr.length + 1;
+        int[] iArr2 = new int[length];
+        iArr2[0] = 0;
+        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
+        return new vu5(iArr2, length);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            if (i2 < this.b) {
+                if (this.a[i2] == i) {
+                    break;
+                }
+                i2++;
+            } else {
+                i2 = -1;
+                break;
+            }
+        }
+        if (i2 < 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int b(int i) {
+        m7f.j(i, this.b);
+        return this.a[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof vu5) {
+                vu5 vu5Var = (vu5) obj;
+                int i = vu5Var.b;
+                int i2 = this.b;
+                if (i2 == i) {
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        if (b(i3) == vu5Var.b(i3)) {
+                        }
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + this.a[i2];
+        }
+        return i;
+    }
+
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        sb.append(iArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(iArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

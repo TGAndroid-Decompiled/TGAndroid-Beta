@@ -1,5 +1,12 @@
 package defpackage;
 
-import android.os.Parcelable;
-public abstract class ird implements Parcelable.Creator {
+import java.util.concurrent.Callable;
+public final class ird implements Callable {
+    public static final ird a = new Object();
+
+    @Override
+    public final Object call() {
+        s33 s33Var = fn7.e;
+        return null;
+    }
 }

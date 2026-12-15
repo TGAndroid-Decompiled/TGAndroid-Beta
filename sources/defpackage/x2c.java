@@ -1,27 +1,20 @@
 package defpackage;
-public class x2c {
-    public final String c;
-    public int d;
-    public final y2c e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+public final class x2c extends h3a implements Runnable {
+    public final long f;
 
-    public x2c(y2c y2cVar, String str) {
-        this.e = y2cVar;
-        this.c = str;
-        y2cVar.a++;
+    public x2c(long j, qz2 qz2Var) {
+        super(qz2Var, qz2Var.getContext());
+        this.f = j;
     }
 
-    public String toString() {
-        String p;
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        if (this.b < 0) {
-            p = "not done";
-        } else {
-            p = d37.p(new StringBuilder(), this.b - this.a, "ms");
-        }
-        sb.append(p);
-        return sb.toString();
+    @Override
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
+    }
+
+    @Override
+    public final void run() {
+        kte.b(this.d);
+        i(new w2c("Timed out waiting for " + this.f + " ms", this));
     }
 }

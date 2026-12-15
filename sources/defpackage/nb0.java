@@ -49,6 +49,6 @@ public final class nb0 {
     }
 
     public final String toString() {
-        return d37.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return e37.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

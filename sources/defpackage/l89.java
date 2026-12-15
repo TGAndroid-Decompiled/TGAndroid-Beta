@@ -1,6 +1,42 @@
 package defpackage;
-public interface l89 {
-    void a(String str);
 
-    void b(m89 m89Var);
+import org.telegram.ui.ActionBar.e;
+public final class l89 implements Runnable {
+    public final byte a = 1;
+    public final String b;
+    public final zmc c;
+    public final e d;
+
+    public l89(String str, zmc zmcVar, e eVar) {
+        this.b = str;
+        this.c = zmcVar;
+        this.d = eVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.d;
+        zmc zmcVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                n89.p(eVar, 0, new l89(str, zmcVar, eVar));
+                return;
+            default:
+                if (str != null) {
+                    zmcVar.a(str);
+                    return;
+                } else {
+                    m41.b0(eVar).N(ii6.M0(2131745501, null), ii6.M0(2131751064, null)).j();
+                    return;
+                }
+        }
+    }
+
+    public l89(e eVar, String str, zmc zmcVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = zmcVar;
+    }
 }

@@ -1,18 +1,31 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-public final class keb extends ucb {
-    public final leb P;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class keb extends FrameLayout implements xxb {
+    public ayb a;
+    public ShapeDrawable b;
+    public View c;
 
-    public keb(leb lebVar, Context context, yxb yxbVar) {
-        super(yxbVar, context, false);
-        this.P = lebVar;
+    @Override
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                eyb.A1(eyb.p1(0.12f, eyb.u0(eyb.yf, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        peb pebVar = this.P.r;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pebVar.E1, 1073741824), View.MeasureSpec.makeMeasureSpec(pebVar.E1, 1073741824));
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

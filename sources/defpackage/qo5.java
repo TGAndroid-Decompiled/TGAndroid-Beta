@@ -1,59 +1,22 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Map;
-public final class qo5 extends so5 {
-    public final qo5 e;
-    public ArrayList f;
+import java.util.regex.Pattern;
+public final class qo5 extends gw5 {
+    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
 
-    public qo5(String str, int i, Map map, qo5 qo5Var) {
-        super(i, str, map);
-        this.e = qo5Var;
+    @Override
+    public final sp6 b() {
+        String a = a(e);
+        if (a != null) {
+            im2 im2Var = new im2((byte) 1);
+            im2Var.h = a;
+            return im2Var;
+        }
+        return null;
     }
 
     @Override
-    public final Map a() {
-        return this.c;
-    }
-
-    public final void b(int i) {
-        if (this.d > -1) {
-            return;
-        }
-        this.d = i;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((qo5) obj).b(i);
-            }
-        }
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("BlockImpl{name='");
-        sb.append(this.a);
-        sb.append("', start=");
-        sb.append(this.b);
-        sb.append(", end=");
-        sb.append(this.d);
-        sb.append(", attributes=");
-        sb.append(this.c);
-        sb.append(", parent=");
-        qo5 qo5Var = this.e;
-        if (qo5Var != null) {
-            str = qo5Var.a;
-        } else {
-            str = null;
-        }
-        sb.append(str);
-        sb.append(", children=");
-        sb.append(this.f);
-        sb.append('}');
-        return sb.toString();
+    public final char c() {
+        return '<';
     }
 }

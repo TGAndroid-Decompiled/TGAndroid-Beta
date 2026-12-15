@@ -1,32 +1,17 @@
 package defpackage;
-public final class v9e extends qae {
-    public final int d;
+public final class v9e implements gz7 {
+    public static final v9e a = new Object();
 
-    public v9e(int i, byte[] bArr) {
-        super(bArr);
-        qae.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ps9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
+        throw new ClassCastException();
     }
 }

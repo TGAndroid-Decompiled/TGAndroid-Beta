@@ -1,4 +1,6 @@
 package defpackage;
+
+import android.view.View;
 public interface ymc {
-    Object a(Object obj);
+    Boolean i(iic iicVar, View view, Integer num, Float f, Float f2);
 }

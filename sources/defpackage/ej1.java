@@ -5,19 +5,19 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class ej1 extends cg9 {
+public final class ej1 extends dg9 {
     public final int c;
-    public final yxb d;
+    public final ayb d;
     public final gj1 e;
 
-    public ej1(gj1 gj1Var, int i, yxb yxbVar) {
+    public ej1(gj1 gj1Var, int i, ayb aybVar) {
         this.e = gj1Var;
         this.c = i;
-        this.d = yxbVar;
+        this.d = aybVar;
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
+    public final boolean D(fh9 fh9Var) {
         return true;
     }
 
@@ -27,33 +27,33 @@ public final class ej1 extends cg9 {
     }
 
     @Override
-    public final void t(defpackage.eh9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ej1.t(eh9, int):void");
+    public final void t(defpackage.fh9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ej1.t(fh9, int):void");
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    public final fh9 x(ViewGroup viewGroup, int i) {
         Context context = viewGroup.getContext();
-        return new eh9(new h1c(this.c, 3, this.d, context));
+        return new fh9(new j1c(this.c, 3, this.d, context));
     }
 
     @Override
-    public final void y(eh9 eh9Var) {
+    public final void y(fh9 fh9Var) {
         TLRPC.WallPaper wallPaper;
         gj1 gj1Var = this.e;
         ArrayList arrayList = gj1Var.c;
-        int b = eh9Var.b();
-        View view = eh9Var.a;
+        int b = fh9Var.b();
+        View view = fh9Var.a;
         if (b >= 0 && b < arrayList.size()) {
             ug2 ug2Var = (ug2) arrayList.get(b);
-            h1c h1cVar = (h1c) view;
-            h1cVar.h(ug2Var.d, false);
+            j1c j1cVar = (j1c) view;
+            j1cVar.h(ug2Var.d, false);
             if (ug2Var.a.b) {
                 wallPaper = null;
             } else {
                 wallPaper = gj1Var.w;
             }
-            h1cVar.setFallbackWallpaper(wallPaper);
+            j1cVar.setFallbackWallpaper(wallPaper);
         }
     }
 }

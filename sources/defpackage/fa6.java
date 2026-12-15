@@ -1,31 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fa6 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class fa6 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final ga6 b;
+    public final ia6 b;
     public final ha6 c;
 
-    public fa6(ha6 ha6Var, ga6 ga6Var, byte b) {
+    public fa6(ia6 ia6Var, ha6 ha6Var, byte b) {
         this.a = b;
+        this.b = ia6Var;
         this.c = ha6Var;
-        this.b = ga6Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         ha6 ha6Var = this.c;
-        ga6 ga6Var = this.b;
+        ia6 ia6Var = this.b;
         switch (b) {
             case 0:
-                ga6Var.f = null;
-                ha6Var.a();
+                ha6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ia6Var.invalidate();
                 return;
             default:
-                ga6Var.f = null;
-                ha6Var.a();
+                ia6Var.getClass();
+                ha6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ia6Var.invalidate();
                 return;
         }
     }

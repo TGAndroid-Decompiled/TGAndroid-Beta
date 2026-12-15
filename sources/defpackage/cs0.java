@@ -112,7 +112,7 @@ public final class cs0 {
             jSONObject.put("speed_accuracy", (Object) null);
             return jSONObject;
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             return jSONObject;
         }
     }
@@ -167,22 +167,22 @@ public final class cs0 {
         } else {
             final boolean[] zArr = new boolean[1];
             int i = this.b;
-            TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(this.c));
+            TLRPC.User X1 = mj7.s1(i).X1(Long.valueOf(this.c));
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, e2);
-            SpannableStringBuilder V2 = bm.V2(hi6.a0(null, null, 2131753035, rlc.r(X1), rlc.r(X1)));
+            SpannableStringBuilder V2 = bm.V2(ii6.a0(null, null, 2131753035, tlc.r(X1), tlc.r(X1)));
             de deVar = alertDialog$Builder.a;
             deVar.U = V2;
-            bs0 bs0Var = new bs0(this.a, dlc.h(i).f(), X1);
-            int i2 = cyb.F5;
-            int v0 = cyb.v0(null, i2, false);
+            bs0 bs0Var = new bs0(this.a, glc.h(i).f(), X1);
+            int i2 = eyb.F5;
+            int v0 = eyb.v0(null, i2, false);
             deVar.c0 = bs0Var;
             deVar.d0 = v0;
             deVar.e0 = -1;
             alertDialog$Builder.m(i2, null);
             if (!a() && (e = e()) != null && (!e.shouldShowRequestPermissionRationale("android.permission.ACCESS_COARSE_LOCATION") || !e.shouldShowRequestPermissionRationale("android.permission.ACCESS_FINE_LOCATION"))) {
-                alertDialog$Builder.j(hi6.M0(2131753031, null), new cf(e2, zArr, hv0Var, (byte) 5));
+                alertDialog$Builder.j(ii6.M0(2131753031, null), new cf(e2, zArr, hv0Var, (byte) 5));
             } else {
-                alertDialog$Builder.j(hi6.M0(2131753037, null), new vd(this) {
+                alertDialog$Builder.j(ii6.M0(2131753037, null), new vd(this) {
                     public final cs0 b;
 
                     {
@@ -200,7 +200,7 @@ public final class cs0 {
                             case 0:
                                 zArr2[0] = true;
                                 if (!cs0Var.a()) {
-                                    x6f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, hv0Var2, (byte) 5));
+                                    z6f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, hv0Var2, (byte) 5));
                                     return;
                                 }
                                 cs0Var.d = true;
@@ -231,7 +231,7 @@ public final class cs0 {
                     }
                 });
             }
-            alertDialog$Builder.g(hi6.M0(2131753036, null), new vd(this) {
+            alertDialog$Builder.g(ii6.M0(2131753036, null), new vd(this) {
                 public final cs0 b;
 
                 {
@@ -249,7 +249,7 @@ public final class cs0 {
                         case 0:
                             zArr2[0] = true;
                             if (!cs0Var.a()) {
-                                x6f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, hv0Var2, (byte) 5));
+                                z6f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, hv0Var2, (byte) 5));
                                 return;
                             }
                             cs0Var.d = true;
@@ -284,7 +284,7 @@ public final class cs0 {
         }
     }
 
-    public final void i(xmc xmcVar) {
+    public final void i(zmc zmcVar) {
         JSONObject jSONObject = new JSONObject();
         if (this.e && a() && c()) {
             LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
@@ -305,52 +305,52 @@ public final class cs0 {
                     if (context != null) {
                         try {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                            int i = cyb.F5;
-                            alertDialog$Builder.l(2131624123, 72, cyb.v0(null, i, false), null);
+                            int i = eyb.F5;
+                            alertDialog$Builder.l(2131624123, 72, eyb.v0(null, i, false), null);
                             alertDialog$Builder.m(i, null);
-                            alertDialog$Builder.a.U = hi6.M0(2131749268, null);
-                            alertDialog$Builder.j(hi6.M0(2131751119, null), new kh(context, (byte) 2));
-                            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+                            alertDialog$Builder.a.U = ii6.M0(2131749268, null);
+                            alertDialog$Builder.j(ii6.M0(2131751119, null), new kh(context, (byte) 2));
+                            alertDialog$Builder.g(ii6.M0(2131752564, null), null);
                             alertDialog$Builder.o();
                         } catch (Exception e) {
-                            bg4.g(e, true);
+                            cg4.g(e, true);
                         }
                     }
-                    xmcVar.a(g(null));
+                    zmcVar.a(g(null));
                     return;
                 }
                 try {
-                    as0 as0Var = new as0(this, locationManager, r0, xmcVar);
+                    as0 as0Var = new as0(this, locationManager, r0, zmcVar);
                     LocationListener[] locationListenerArr = {as0Var};
                     locationManager.requestLocationUpdates("gps", 1L, 0.0f, as0Var);
                     return;
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
-                    xmcVar.a(g(null));
+                    cg4.g(e2, true);
+                    zmcVar.a(g(null));
                     return;
                 }
             }
-            xmcVar.a(g(location));
+            zmcVar.a(g(location));
             return;
         }
         try {
             jSONObject.put("available", false);
         } catch (Exception e3) {
-            bg4.g(e3, true);
+            cg4.g(e3, true);
         }
-        xmcVar.a(jSONObject);
+        zmcVar.a(jSONObject);
     }
 
     public final void j() {
         SharedPreferences.Editor edit = this.a.getSharedPreferences("botlocation_" + this.b, 0).edit();
         StringBuilder sb = new StringBuilder();
         long j = this.c;
-        edit.putBoolean(d37.p(sb, j, "_granted"), this.e);
+        edit.putBoolean(e37.p(sb, j, "_granted"), this.e);
         edit.putBoolean(j + "_requested", this.d);
         edit.apply();
     }
 
-    public final void k(boolean z, final el8 el8Var) {
+    public final void k(boolean z, final fl8 fl8Var) {
         this.d = true;
         if (z && !a()) {
             Activity e = e();
@@ -358,21 +358,21 @@ public final class cs0 {
                 return;
             }
             int i = this.b;
-            TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(this.c));
+            TLRPC.User X1 = mj7.s1(i).X1(Long.valueOf(this.c));
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, e());
-            SpannableStringBuilder V2 = bm.V2(hi6.a0(null, null, 2131753035, rlc.r(X1), rlc.r(X1)));
+            SpannableStringBuilder V2 = bm.V2(ii6.a0(null, null, 2131753035, tlc.r(X1), tlc.r(X1)));
             de deVar = alertDialog$Builder.a;
             deVar.U = V2;
-            bs0 bs0Var = new bs0(this.a, dlc.h(i).f(), X1);
-            int i2 = cyb.F5;
-            int v0 = cyb.v0(null, i2, false);
+            bs0 bs0Var = new bs0(this.a, glc.h(i).f(), X1);
+            int i2 = eyb.F5;
+            int v0 = eyb.v0(null, i2, false);
             deVar.c0 = bs0Var;
             deVar.d0 = v0;
             deVar.e0 = -1;
             alertDialog$Builder.m(i2, null);
             Activity e2 = e();
             if (e2 == null || (e2.shouldShowRequestPermissionRationale("android.permission.ACCESS_COARSE_LOCATION") && e2.shouldShowRequestPermissionRationale("android.permission.ACCESS_FINE_LOCATION"))) {
-                alertDialog$Builder.j(hi6.M0(2131753037, null), new vd(this) {
+                alertDialog$Builder.j(ii6.M0(2131753037, null), new vd(this) {
                     public final cs0 b;
 
                     {
@@ -382,12 +382,12 @@ public final class cs0 {
                     @Override
                     public final void o(de deVar2, int i3) {
                         byte b = r3;
-                        el8 el8Var2 = el8Var;
+                        fl8 fl8Var2 = fl8Var;
                         cs0 cs0Var = this.b;
                         switch (b) {
                             case 0:
                                 if (!cs0Var.a()) {
-                                    x6f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, el8Var2, (byte) 6));
+                                    z6f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, fl8Var2, (byte) 6));
                                     return;
                                 }
                                 cs0Var.d = true;
@@ -406,8 +406,8 @@ public final class cs0 {
                                 while (it2.hasNext()) {
                                     ((Runnable) it2.next()).run();
                                 }
-                                if (el8Var2 != null) {
-                                    el8Var2.run();
+                                if (fl8Var2 != null) {
+                                    fl8Var2.run();
                                     return;
                                 }
                                 return;
@@ -415,9 +415,9 @@ public final class cs0 {
                     }
                 });
             } else {
-                alertDialog$Builder.j(hi6.M0(2131753031, null), new jf(e, (byte) 1));
+                alertDialog$Builder.j(ii6.M0(2131753031, null), new jf(e, (byte) 1));
             }
-            alertDialog$Builder.g(hi6.M0(2131753036, null), new vd(this) {
+            alertDialog$Builder.g(ii6.M0(2131753036, null), new vd(this) {
                 public final cs0 b;
 
                 {
@@ -427,12 +427,12 @@ public final class cs0 {
                 @Override
                 public final void o(de deVar2, int i3) {
                     byte b = r3;
-                    el8 el8Var2 = el8Var;
+                    fl8 fl8Var2 = fl8Var;
                     cs0 cs0Var = this.b;
                     switch (b) {
                         case 0:
                             if (!cs0Var.a()) {
-                                x6f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, el8Var2, (byte) 6));
+                                z6f.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(cs0Var, fl8Var2, (byte) 6));
                                 return;
                             }
                             cs0Var.d = true;
@@ -451,8 +451,8 @@ public final class cs0 {
                             while (it2.hasNext()) {
                                 ((Runnable) it2.next()).run();
                             }
-                            if (el8Var2 != null) {
-                                el8Var2.run();
+                            if (fl8Var2 != null) {
+                                fl8Var2.run();
                                 return;
                             }
                             return;
@@ -466,8 +466,8 @@ public final class cs0 {
             while (it.hasNext()) {
                 ((Runnable) it.next()).run();
             }
-            if (el8Var != null) {
-                el8Var.run();
+            if (fl8Var != null) {
+                fl8Var.run();
             }
         }
         j();

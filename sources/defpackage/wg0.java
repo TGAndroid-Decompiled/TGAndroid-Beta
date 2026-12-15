@@ -56,7 +56,7 @@ public final class wg0 {
         float f4 = i2 * i;
         canvas.save();
         float f5 = 0.82f * f2;
-        canvas.translate(0.0f, io4.z(1.0f, tuVar.H, f5, -bm.M(1.0f)));
+        canvas.translate(0.0f, jo4.z(1.0f, tuVar.H, f5, -bm.M(1.0f)));
         canvas.translate(0.0f, (-bm.M(4.0f)) * f4);
         float U1 = bm.U1(1.0f, 0.86f, f4) * tuVar.H;
         canvas.scale(U1, U1, 0.0f, 0.0f);
@@ -65,10 +65,10 @@ public final class wg0 {
         canvas.restore();
         float d = ((gn) this.f).d(this.b);
         canvas.save();
-        canvas.translate(0.0f, d37.z(1.0f, f4, bm.M(4.0f), (bm.M(14.0f) * f4) + ((1.0f - tuVar.H) * f5 * f4) + (-bm.M(1.0f))));
+        canvas.translate(0.0f, e37.z(1.0f, f4, bm.M(4.0f), (bm.M(14.0f) * f4) + ((1.0f - tuVar.H) * f5 * f4) + (-bm.M(1.0f))));
         float U12 = bm.U1(1.15f, 0.9f, f4) * tuVar.H;
         canvas.scale(U12, U12, 0.0f, 0.0f);
-        ioVar2.u(hp2.f(d, this.a, cyb.v0(null, cyb.k7, false)));
+        ioVar2.u(hp2.f(d, this.a, eyb.v0(null, eyb.k7, false)));
         if (d > 0.0f) {
             if (this.c != textPaint.getColor()) {
                 int color = textPaint.getColor();
@@ -91,7 +91,7 @@ public final class wg0 {
         Canvas canvas;
         Paint paint = (Paint) this.g;
         RectF rectF = (RectF) this.f;
-        int u0 = cyb.u0(cyb.X5, (yxb) this.h);
+        int u0 = eyb.u0(eyb.X5, (ayb) this.h);
         int i3 = (i + i2) << 10;
         if (i3 == this.a && !this.b) {
             if (u0 != this.c && (canvas = (Canvas) this.e) != null && ((Bitmap) this.d) != null) {
@@ -112,7 +112,7 @@ public final class wg0 {
         return (Bitmap) this.d;
     }
 
-    public wg0(yxb yxbVar) {
+    public wg0(ayb aybVar) {
         this.f = new RectF();
         Paint paint = new Paint(1);
         this.g = paint;
@@ -120,6 +120,6 @@ public final class wg0 {
         this.b = true;
         paint.setColor(0);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = yxbVar;
+        this.h = aybVar;
     }
 }

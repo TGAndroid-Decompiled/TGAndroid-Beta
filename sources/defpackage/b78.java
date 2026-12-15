@@ -1,23 +1,40 @@
 package defpackage;
+
+import org.telegram.ui.PasscodeActivity;
 public final class b78 implements Runnable {
     public final byte a;
-    public final zm2 b;
+    public final PasscodeActivity b;
+    public final boolean c;
 
-    public b78(zm2 zm2Var, byte b) {
+    public b78(PasscodeActivity passcodeActivity, boolean z, byte b) {
         this.a = b;
-        this.b = zm2Var;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zm2 zm2Var = this.b;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                zm2Var.E(1.0f);
+                passcodeActivity.getMediaDataController().o();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    oc6 oc6Var = passcodeActivity.V;
+                    if (oc6Var != null) {
+                        bm.f3(oc6Var);
+                        passcodeActivity.V = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                }
+                sv7.e().k(53, new Object[0]);
                 return;
             default:
-                zm2Var.E(1.0f);
+                passcodeActivity.x.e(true, z);
+                bm.r(passcodeActivity.U);
                 return;
         }
     }

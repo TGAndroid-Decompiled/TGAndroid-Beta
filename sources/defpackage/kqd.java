@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class kqd {
-    public static final Object a = new Object();
+public final class kqd {
+    public final nqd a;
+
+    public kqd(nqd nqdVar) {
+        this.a = nqdVar;
+    }
 }

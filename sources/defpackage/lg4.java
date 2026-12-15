@@ -1,25 +1,22 @@
 package defpackage;
 
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public class lg4 implements dm2 {
-    public final File a;
-    public final sha b;
-    public final AtomicBoolean c;
+import java.io.FileInputStream;
+public final class lg4 extends rz2 {
+    public Object a;
+    public FileInputStream b;
+    public Object c;
+    public final mg4 d;
+    public int e;
 
-    public lg4(File file, sha shaVar) {
-        shaVar.getClass();
-        this.a = file;
-        this.b = shaVar;
-        this.c = new AtomicBoolean(false);
-    }
-
-    public static java.lang.Object a(defpackage.lg4 r7, defpackage.rz2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lg4.a(lg4, rz2):java.lang.Object");
+    public lg4(mg4 mg4Var, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = mg4Var;
     }
 
     @Override
-    public final void close() {
-        this.c.set(true);
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return mg4.a(this.d, this);
     }
 }

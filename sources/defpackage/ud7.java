@@ -1,31 +1,168 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ud7 implements Runnable {
+public final class ud7 implements RequestDelegate {
     public final byte a;
-    public final lj7 b;
-    public final TLRPC.User c;
+    public final mj7 b;
+    public final long c;
 
-    public ud7(lj7 lj7Var, TLRPC.User user, byte b) {
+    public ud7(mj7 mj7Var, long j, byte b) {
         this.a = b;
-        this.b = lj7Var;
-        this.c = user;
+        this.b = mj7Var;
+        this.c = j;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TLRPC.User user = this.c;
-        lj7 lj7Var = this.b;
+        long j = this.c;
+        mj7 mj7Var = this.b;
         switch (b) {
             case 0:
-                lj7Var.f3(user, lj7Var.m1, true, null);
+                if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
+                    mj7Var.T3(j, (TLRPC.TL_channels_channelParticipants) tLObject);
+                    return;
+                }
                 return;
             case 1:
-                lj7Var.j1.remove(Long.valueOf(user.id));
+                if (tL_error == null) {
+                    mj7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                    return;
+                }
                 return;
+            case 2:
+                if (tL_error == null) {
+                    mj7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                    return;
+                }
+                return;
+            case 3:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    mj7Var.X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                }
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                    return;
+                }
+                return;
+            case 4:
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                    return;
+                }
+                return;
+            case 5:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages2 = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    mj7Var.X3(tL_messages_affectedMessages2.pts, -1, tL_messages_affectedMessages2.pts_count);
+                }
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                    return;
+                }
+                return;
+            case 6:
+                if (tL_error == null) {
+                    bm.f3(new cf7(mj7Var, tLObject, j));
+                    return;
+                }
+                return;
+            case 7:
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                    return;
+                } else {
+                    mj7Var.getClass();
+                    return;
+                }
+            case 8:
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                    return;
+                } else {
+                    mj7Var.getClass();
+                    return;
+                }
+            case 9:
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                    return;
+                }
+                return;
+            case 10:
+                mj7Var.getMessagesStorage().u1(j);
+                return;
+            case 11:
+                if (tL_error == null) {
+                    mj7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                    return;
+                }
+                return;
+            case 12:
+                if (tLObject != null) {
+                    TLRPC.TL_chatOnlines tL_chatOnlines = (TLRPC.TL_chatOnlines) tLObject;
+                    mj7 mj7Var2 = this.b;
+                    am7 messagesStorage = mj7Var2.getMessagesStorage();
+                    int i = tL_chatOnlines.onlines;
+                    tr3 tr3Var = messagesStorage.a;
+                    long j2 = this.c;
+                    tr3Var.b(new dk7(messagesStorage, i, j2, (byte) 7));
+                    bm.f3(new iw6(mj7Var2, j2, tL_chatOnlines, (byte) 7));
+                    return;
+                }
+                return;
+            case 13:
+                if (tL_error == null) {
+                    mj7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    bm.g3(new je7(mj7Var, j, (byte) 19), 1000L);
+                    return;
+                }
+                return;
+            case 14:
+                if (tL_error == null) {
+                    mj7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    bm.g3(new je7(mj7Var, j, (byte) 21), 1000L);
+                    return;
+                }
+                mj7Var.getClass();
+                return;
+            case 15:
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
+                }
+                if (tLObject != null) {
+                    mj7Var.Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            case 16:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    long j3 = -j;
+                    if (mj7Var.N0(j3) == null) {
+                        mj7Var.e3(0, j3, true);
+                        return;
+                    }
+                    return;
+                } else if (tL_error != null && tL_error.code == 400) {
+                    mj7Var.e3(0, -j, true);
+                    return;
+                } else {
+                    return;
+                }
             default:
-                lj7Var.getContactsController().a(user);
+                bm.f3(new cf7(mj7Var, j, tLObject));
                 return;
         }
     }

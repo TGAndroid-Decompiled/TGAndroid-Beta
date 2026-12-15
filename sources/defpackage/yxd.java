@@ -1,40 +1,17 @@
 package defpackage;
+public final class yxd implements gz7 {
+    public static final yxd a = new Object();
 
-import java.util.Iterator;
-public final class yxd extends ovd {
-    public final transient iyd c;
-    public final transient cyd d;
-
-    public yxd(iyd iydVar, cyd cydVar) {
-        this.c = iydVar;
-        this.d = cydVar;
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final wud k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+        throw new ClassCastException();
     }
 }

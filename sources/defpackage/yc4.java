@@ -1,48 +1,54 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class yc4 extends mf0 {
-    public boolean H;
-    public float I;
-    public final Paint J;
-    public final qs6 K;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class yc4 extends hic {
+    public static final int b = 0;
 
-    public yc4(Context context) {
-        super(context);
-        this.I = 1.0f;
-        Paint paint = new Paint(1);
-        this.J = paint;
-        qs6 qs6Var = new qs6();
-        this.K = qs6Var;
-        paint.setColor(1711276032);
-        qs6Var.d(0, false);
-        qs6Var.c(-1);
+    static {
+        hic.h(new hic());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.H && this.I > 0.0f) {
-            int width = getWidth() / 2;
-            int height = getHeight() / 2;
-            int M = bm.M(22.0f);
-            float U1 = bm.U1(0.5f, 1.0f, this.I);
-            canvas.save();
-            float f = width;
-            float f2 = height;
-            canvas.scale(U1, U1, f, f2);
-            int i = (int) (this.I * 102.0f);
-            Paint paint = this.J;
-            paint.setAlpha(i);
-            canvas.drawCircle(f, f2, M, paint);
-            float f3 = this.I;
-            qs6 qs6Var = this.K;
-            qs6Var.o = f3;
-            qs6Var.setBounds(width - M, height - M, width + M, height + M);
-            qs6Var.draw(canvas);
-            canvas.restore();
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        bd4 bd4Var;
+        fd4 fd4Var = (fd4) view;
+        fd4Var.b0 = z;
+        if (yjcVar instanceof bd4) {
+            bd4Var = (bd4) yjcVar;
+        } else {
+            bd4Var = null;
         }
+        fd4Var.setHost(bd4Var);
+        if (fd4Var.J0 != 0.0f) {
+            fd4Var.J0 = 0.0f;
+            fd4Var.invalidate();
+        }
+        fd4Var.setScrimHidden(false);
+        fd4Var.x((bb7) iicVar.H, (ArrayList) iicVar.I);
+        fd4Var.invalidate();
+    }
+
+    @Override
+    public final boolean c(iic iicVar, iic iicVar2) {
+        if (iicVar.H == iicVar2.H && Objects.equals(iicVar.I, iicVar2.I) && iicVar.j == iicVar2.j) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new fd4(i, aybVar, context);
+    }
+
+    @Override
+    public final boolean e(iic iicVar, iic iicVar2) {
+        if (iicVar.d == iicVar2.d && iicVar.C == iicVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

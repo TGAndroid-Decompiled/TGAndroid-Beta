@@ -1,10 +1,12 @@
 package defpackage;
-public final class w17 {
-    public final Object a;
-    public final byte b;
 
-    public w17(Object obj, int i) {
-        this.a = obj;
-        this.b = i;
+import android.view.View;
+import android.widget.TextView;
+public final class w17 extends fh9 {
+    public final TextView v;
+
+    public w17(View view) {
+        super(view);
+        this.v = (TextView) view.findViewById(2131296525);
     }
 }

@@ -26,13 +26,13 @@ public final class sb implements Runnable {
                 } else {
                     i = 2131754299;
                 }
-                v11.u(parentActivity, hi6.M0(i, null));
+                v11.u(parentActivity, ii6.M0(i, null));
                 return;
             case 1:
                 xb xbVar = fcVar.W;
                 int i2 = fcVar.b0.end_date;
                 if (i2 != 0) {
-                    str = cca.f((i2 - fcVar.getConnectionsManager().getCurrentTime()) * 1000);
+                    str = dca.f((i2 - fcVar.getConnectionsManager().getCurrentTime()) * 1000);
                 }
                 xbVar.g(str, true);
                 if (fcVar.b0.end_date != 0 && fcVar.e0) {

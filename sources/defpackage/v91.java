@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
 public final class v91 extends FrameLayout {
     public static final int E = 0;
-    public final vva a;
+    public final wva a;
     public int b;
     public int c;
     public int d;
@@ -19,7 +19,7 @@ public final class v91 extends FrameLayout {
     public int h;
     public SparseArray n;
     public SparseArray r;
-    public final wl4 s;
+    public final xl4 s;
     public final SparseArray w;
     public final SparseArray x;
     public final y91 y;
@@ -32,25 +32,25 @@ public final class v91 extends FrameLayout {
         this.w = new SparseArray();
         this.x = new SparseArray();
         setWillNotDraw(false);
-        vva vvaVar = new vva(context);
-        this.a = vvaVar;
+        wva wvaVar = new wva(context);
+        this.a = wvaVar;
         if (y91Var.f0 == 0 && y91Var.e0) {
-            vvaVar.setOnLongClickListener(new yt(this, (byte) 1));
-            vvaVar.setOnClickListener(new h6(this, (byte) 2));
+            wvaVar.setOnLongClickListener(new yt(this, (byte) 1));
+            wvaVar.setOnClickListener(new h6(this, (byte) 2));
         }
-        int i = cyb.c6;
-        wv9 c0 = cyb.c0(cyb.v0(null, i, false), 2, -1);
-        azb M = ezb.M(i);
-        vvaVar.setBackground(c0);
-        ezb.j(vvaVar, c0, null, M, null);
-        vvaVar.setTextSize(15);
-        vvaVar.setTypeface(bm.o());
-        vvaVar.setGravity(17);
-        ezb.W(vvaVar, cyb.A6, null);
-        addView(vvaVar, h3f.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
-        wl4 wl4Var = new wl4(context, new t91(this, context));
-        this.s = wl4Var;
-        ((GestureDetector) wl4Var.b).setIsLongpressEnabled(y91Var.f0 == 0);
+        int i = eyb.c6;
+        xv9 c0 = eyb.c0(eyb.v0(null, i, false), 2, -1);
+        czb M = gzb.M(i);
+        wvaVar.setBackground(c0);
+        gzb.j(wvaVar, c0, null, M, null);
+        wvaVar.setTextSize(15);
+        wvaVar.setTypeface(bm.o());
+        wvaVar.setGravity(17);
+        gzb.W(wvaVar, eyb.A6, null);
+        addView(wvaVar, j3f.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
+        xl4 xl4Var = new xl4(context, new t91(this, context));
+        this.s = xl4Var;
+        ((GestureDetector) xl4Var.b).setIsLongpressEnabled(y91Var.f0 == 0);
     }
 
     public final void a(int i, int i2, int i3, boolean z, boolean z2) {
@@ -94,7 +94,7 @@ public final class v91 extends FrameLayout {
         sparseArray2.put(i, obj);
         if (z2) {
             ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-            duration.setInterpolator(dw3.e);
+            duration.setInterpolator(ew3.e);
             final float f10 = f4;
             final float f11 = f;
             final float f12 = f2;
@@ -105,15 +105,15 @@ public final class v91 extends FrameLayout {
                     float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                     float f14 = f10;
                     float f15 = f11;
-                    float z3 = io4.z(f14, f15, floatValue, f15);
+                    float z3 = jo4.z(f14, f15, floatValue, f15);
                     x91 x91Var2 = obj;
                     x91Var2.a = z3;
                     float f16 = f5;
                     float f17 = f12;
-                    x91Var2.b = io4.z(f16, f17, floatValue, f17);
+                    x91Var2.b = jo4.z(f16, f17, floatValue, f17);
                     float f18 = f13;
                     float f19 = f3;
-                    x91Var2.c = io4.z(f18, f19, floatValue, f19);
+                    x91Var2.c = jo4.z(f18, f19, floatValue, f19);
                     v91.this.invalidate();
                 }
             });
@@ -134,9 +134,9 @@ public final class v91 extends FrameLayout {
                 w91 w91Var = (w91) this.n.get(i, null);
                 if (w91Var != null) {
                     float f2 = w91Var.m;
-                    w91Var.l = io4.z(w91Var.n, f2, f, f2);
+                    w91Var.l = jo4.z(w91Var.n, f2, f, f2);
                     float f3 = w91Var.j;
-                    w91Var.i = io4.z(w91Var.k, f3, f, f3);
+                    w91Var.i = jo4.z(w91Var.k, f3, f, f3);
                 }
             }
         }

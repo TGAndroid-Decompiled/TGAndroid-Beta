@@ -1,6 +1,24 @@
 package defpackage;
-public final class bt4 implements u96 {
-    @Override
-    public final void b(x96 x96Var, n96 n96Var) {
+
+import android.os.Bundle;
+public final class bt4 {
+    public final et4 a;
+
+    public bt4(et4 et4Var) {
+        this.a = et4Var;
+    }
+
+    public final void a() {
+        Bundle bundle;
+        et4 et4Var = this.a;
+        et4Var.h0.f();
+        osd.b(et4Var);
+        Bundle bundle2 = et4Var.b;
+        if (bundle2 != null) {
+            bundle = bundle2.getBundle("registryState");
+        } else {
+            bundle = null;
+        }
+        et4Var.h0.g(bundle);
     }
 }

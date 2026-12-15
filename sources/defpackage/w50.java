@@ -9,7 +9,7 @@ public final class w50 {
     public boolean A;
     public long B;
     public final pv2 a;
-    public final wqb b;
+    public final arb b;
     public final long[] c;
     public final AudioTrack d;
     public final int e;
@@ -35,10 +35,10 @@ public final class w50 {
     public long y;
     public long z;
 
-    public w50(pv2 pv2Var, wqb wqbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+    public w50(pv2 pv2Var, arb arbVar, AudioTrack audioTrack, int i, int i2, int i3) {
         long j;
         this.a = pv2Var;
-        this.b = wqbVar;
+        this.b = arbVar;
         this.d = audioTrack;
         try {
             this.m = AudioTrack.class.getMethod("getLatency", null);
@@ -50,10 +50,10 @@ public final class w50 {
         this.h = new k50(audioTrack, pv2Var);
         int sampleRate = audioTrack.getSampleRate();
         this.e = sampleRate;
-        boolean N = nmc.N(i);
+        boolean N = pmc.N(i);
         this.g = N;
         if (N) {
-            j = nmc.Z(sampleRate, i3 / i2);
+            j = pmc.Z(sampleRate, i3 / i2);
         } else {
             j = -9223372036854775807L;
         }
@@ -112,16 +112,16 @@ public final class w50 {
         int i2 = this.e;
         if (i == 0) {
             if (this.u != -9223372036854775807L) {
-                D = nmc.Z(i2, c());
+                D = pmc.Z(i2, c());
             } else {
-                D = nmc.Z(i2, a());
+                D = pmc.Z(i2, a());
             }
         } else {
-            D = nmc.D(j + this.k, this.i);
+            D = pmc.D(j + this.k, this.i);
         }
         long max = Math.max(0L, D - this.n);
         if (this.u != -9223372036854775807L) {
-            return Math.min(nmc.Z(i2, this.x), max);
+            return Math.min(pmc.Z(i2, this.x), max);
         }
         return max;
     }
@@ -131,20 +131,20 @@ public final class w50 {
             return this.w;
         }
         this.b.getClass();
-        return this.w + nmc.b0(nmc.D(nmc.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
+        return this.w + pmc.b0(pmc.D(pmc.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
     }
 
     public final void d(long j) {
         long j2 = this.j;
         if (j2 != -9223372036854775807L && j >= j2) {
-            long H = nmc.H(j - j2, this.i);
+            long H = pmc.H(j - j2, this.i);
             this.b.getClass();
-            long currentTimeMillis = System.currentTimeMillis() - nmc.i0(H);
+            long currentTimeMillis = System.currentTimeMillis() - pmc.i0(H);
             this.j = -9223372036854775807L;
-            ue6 ue6Var = ((t50) this.a.a).i;
-            ue6Var.getClass();
-            if (Thread.currentThread() == ue6Var.a) {
-                ue6Var.e(-1, new p50((byte) 0, currentTimeMillis));
+            ve6 ve6Var = ((t50) this.a.a).i;
+            ve6Var.getClass();
+            if (Thread.currentThread() == ve6Var.a) {
+                ve6Var.e(-1, new p50((byte) 0, currentTimeMillis));
             }
         }
     }

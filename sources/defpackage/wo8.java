@@ -1,166 +1,66 @@
 package defpackage;
+public interface wo8 {
+    void A(int i, xo8 xo8Var, xo8 xo8Var2);
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class wo8 {
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Object a;
-    public final int b;
-    public final kz6 c;
-    public final Object d;
-    public final int e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final int i;
+    void B(tz6 tz6Var);
 
-    static {
-        String str = nmc.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
-    }
+    void C(tz6 tz6Var);
 
-    public wo8(Object obj, int i, kz6 kz6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
-        boolean z;
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        k7f.f(z);
-        k7f.f(i2 >= 0);
-        this.a = obj;
-        this.b = i;
-        this.c = kz6Var;
-        this.d = obj2;
-        this.e = i2;
-        this.f = j2;
-        this.g = j3;
-        this.h = i3;
-        this.i = i4;
-    }
+    void D(j2c j2cVar, int i);
 
-    public final boolean a(wo8 wo8Var) {
-        if (this.b == wo8Var.b && this.e == wo8Var.e && this.f == wo8Var.f && this.g == wo8Var.g && this.h == wo8Var.h && this.i == wo8Var.i && Objects.equals(this.c, wo8Var.c)) {
-            return true;
-        }
-        return false;
-    }
+    void E(d94 d94Var);
 
-    public final wo8 b(boolean z, boolean z2) {
-        int i;
-        kz6 kz6Var;
-        long j2;
-        long j3;
-        int i2;
-        int i3;
-        if (z && z2) {
-            return this;
-        }
-        int i4 = 0;
-        if (z2) {
-            i = this.b;
-        } else {
-            i = 0;
-        }
-        if (z) {
-            kz6Var = this.c;
-        } else {
-            kz6Var = null;
-        }
-        if (z2) {
-            i4 = this.e;
-        }
-        int i5 = i4;
-        if (z) {
-            long j4 = this.f;
-            long j5 = this.g;
-            i2 = this.h;
-            i3 = this.i;
-            j3 = j5;
-            j2 = j4;
-        } else {
-            j2 = 0;
-            j3 = 0;
-            i2 = -1;
-            i3 = -1;
-        }
-        return new wo8(this.a, i, kz6Var, this.d, i5, j2, j3, i2, i3);
-    }
+    void F(d94 d94Var);
 
-    public final Bundle c(int i) {
-        Bundle bundle = new Bundle();
-        int i2 = this.b;
-        if (i < 3 || i2 != 0) {
-            bundle.putInt(j, i2);
-        }
-        kz6 kz6Var = this.c;
-        if (kz6Var != null) {
-            bundle.putBundle(k, kz6Var.b(i, false));
-        }
-        int i3 = this.e;
-        if (i < 3 || i3 != 0) {
-            bundle.putInt(l, i3);
-        }
-        long j2 = this.f;
-        if (i < 3 || j2 != 0) {
-            bundle.putLong(m, j2);
-        }
-        long j3 = this.g;
-        if (i < 3 || j3 != 0) {
-            bundle.putLong(n, j3);
-        }
-        int i4 = this.h;
-        if (i4 != -1) {
-            bundle.putInt(o, i4);
-        }
-        int i5 = this.i;
-        if (i5 != -1) {
-            bundle.putInt(p, i5);
-        }
-        return bundle;
-    }
+    void G(ji9 ji9Var);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && wo8.class == obj.getClass()) {
-            wo8 wo8Var = (wo8) obj;
-            if (a(wo8Var) && Objects.equals(this.a, wo8Var.a) && Objects.equals(this.d, wo8Var.d)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void H(int i, boolean z);
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
-    }
+    void J(jo8 jo8Var);
 
-    public final String toString() {
-        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
-        int i = this.h;
-        if (i == -1) {
-            return str;
-        }
-        StringBuilder m2 = o40.m(str, ", contentPos=");
-        m2.append(this.g);
-        m2.append(", adGroup=");
-        m2.append(i);
-        m2.append(", ad=");
-        m2.append(this.i);
-        return m2.toString();
-    }
+    void K(uo8 uo8Var);
+
+    void L(lm7 lm7Var);
+
+    void M(int i, int i2);
+
+    void P(boolean z);
+
+    void b(sqc sqcVar);
+
+    void c(int i);
+
+    void d(vo8 vo8Var);
+
+    void e(int i);
+
+    void f(boolean z);
+
+    void g(int i);
+
+    void h(int i);
+
+    void j(boolean z);
+
+    void l(y00 y00Var);
+
+    void m(kcc kccVar);
+
+    void o(boolean z);
+
+    void onRenderedFirstFrame();
+
+    void p(int i, boolean z);
+
+    void q(float f);
+
+    void r(int i, lz6 lz6Var);
+
+    void t(int i);
+
+    void v(boolean z);
+
+    void x(i73 i73Var);
+
+    void z(ncc nccVar);
 }

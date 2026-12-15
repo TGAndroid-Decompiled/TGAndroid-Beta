@@ -1,5 +1,8 @@
 package defpackage;
 public final class ojc {
-    public int a;
-    public int b;
+    public static final ojc a = new Object();
+
+    public final String toString() {
+        return "kotlin.Unit";
+    }
 }

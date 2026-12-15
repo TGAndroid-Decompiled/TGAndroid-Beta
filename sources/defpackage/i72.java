@@ -38,7 +38,7 @@ public final class i72 extends CameraView {
             boolean z = chatAttachAlertPhotoLayout.p0;
             if (z) {
                 rectF = bm.P;
-                rectF.set(io4.z(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.S1), Math.max(chatAttachAlertPhotoLayout.P1, chatAttachAlertPhotoLayout.w0(this)), chatAttachAlertPhotoLayout.R1, Math.min(bm.U1(Math.min(min, chatAttachAlertPhotoLayout.Q1), getMeasuredHeight(), chatAttachAlertPhotoLayout.q0), chatAttachAlertPhotoLayout.v0(this)));
+                rectF.set(jo4.z(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.S1), Math.max(chatAttachAlertPhotoLayout.P1, chatAttachAlertPhotoLayout.w0(this)), chatAttachAlertPhotoLayout.R1, Math.min(bm.U1(Math.min(min, chatAttachAlertPhotoLayout.Q1), getMeasuredHeight(), chatAttachAlertPhotoLayout.q0), chatAttachAlertPhotoLayout.v0(this)));
             } else if (!z && !chatAttachAlertPhotoLayout.n0) {
                 bm.P.set(0.0f, chatAttachAlertPhotoLayout.l0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
                 return;

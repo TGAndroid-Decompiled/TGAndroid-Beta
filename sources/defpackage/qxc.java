@@ -1,74 +1,297 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.zip.Inflater;
-public final class qxc implements tob {
-    public static final k73 e;
-    public final s68 a = new s68();
-    public final s68 b = new s68();
-    public final pxc c;
-    public Inflater d;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.view.MotionEvent;
+import android.view.View;
+public final class qxc extends View {
+    public ValueAnimator E;
+    public final utc F;
+    public ValueAnimator G;
+    public float H;
+    public float I;
+    public float J;
+    public eb9 a;
+    public eb9 b;
+    public eb9 c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path h;
+    public final int n;
+    public int r;
+    public int s;
+    public boolean w;
+    public int x;
+    public pxc y;
 
-    static {
-        wu5 wu5Var = yu5.b;
-        e = new k73(-9223372036854775807L, -9223372036854775807L, ii9.e);
+    public qxc(Context context, utc utcVar) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.h = new Path();
+        int M = bm.M(26.0f);
+        this.n = M;
+        this.r = M;
+        this.s = 0;
+        this.w = false;
+        this.x = 0;
+        this.H = 1.0f;
+        this.F = utcVar;
+        utcVar.a(this);
+        setLayerType(1, null);
+        paint2.setColor(-1);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint3.setColor(-16777216);
+        paint3.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP));
+        paint3.setAlpha(35);
     }
 
-    public qxc(List list) {
-        String[] split;
-        int i;
-        pxc pxcVar = new pxc();
-        this.c = pxcVar;
-        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
-        String str = nmc.a;
-        for (String str2 : trim.split("\\r?\\n", -1)) {
-            if (str2.startsWith("palette: ")) {
-                String[] split2 = str2.substring(9).split(",", -1);
-                pxcVar.f = new int[split2.length];
-                for (int i2 = 0; i2 < split2.length; i2++) {
-                    int[] iArr = pxcVar.f;
-                    try {
-                        i = Integer.parseInt(split2[i2].trim(), 16);
-                    } catch (RuntimeException e2) {
-                        jqd.g("VobsubParser", "Parsing color failed", e2);
-                        i = 0;
-                    }
-                    iArr[i2] = i;
+    private void setPressedBtn(boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = this.H;
+        if (z) {
+            f = 0.8f;
+        } else {
+            f = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.G = ofFloat;
+        ofFloat.addUpdateListener(new nxc(this, (byte) 0));
+        this.G.setDuration(150L);
+        this.G.start();
+    }
+
+    public final void a(int i, boolean z, boolean z2) {
+        ValueAnimator ofInt;
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null && valueAnimator.isRunning()) {
+            this.E.removeAllUpdateListeners();
+            this.E.cancel();
+            z2 = false;
+        }
+        int i2 = this.n;
+        if (z2) {
+            eb9 eb9Var = this.c;
+            ValueAnimator valueAnimator2 = this.E;
+            if (eb9Var != null) {
+                if (valueAnimator2 != null) {
+                    valueAnimator2.removeAllUpdateListeners();
+                    this.E.cancel();
                 }
-            } else if (str2.startsWith("size: ")) {
-                String[] split3 = str2.substring(6).trim().split("x", -1);
-                if (split3.length != 2) {
-                    jqd.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                if (z) {
+                    ofInt = ValueAnimator.ofInt(20, 100);
                 } else {
-                    try {
-                        pxcVar.g = Integer.parseInt(split3[0]);
-                        pxcVar.h = Integer.parseInt(split3[1]);
-                        pxcVar.d = true;
-                    } catch (RuntimeException e3) {
-                        jqd.g("VobsubParser", "Parsing IDX failed", e3);
-                    }
+                    ofInt = ValueAnimator.ofInt(100, 20);
+                }
+                this.E = ofInt;
+                ofInt.addUpdateListener(new nxc(this, (byte) 1));
+                this.E.setDuration(200L);
+                this.E.start();
+                if (i == 2) {
+                    this.c.J(0, false, false);
+                    this.c.start();
+                }
+            } else {
+                if (valueAnimator2 != null) {
+                    valueAnimator2.removeAllUpdateListeners();
+                    this.E.cancel();
+                }
+                ValueAnimator ofInt2 = ValueAnimator.ofInt(0, i2);
+                this.E = ofInt2;
+                if (z) {
+                    this.r = i2;
+                    ofInt2.addUpdateListener(new nxc(this, (byte) 2));
+                    this.E.addListener(new oxc(this, (byte) 0));
+                    this.E.setDuration(200L);
+                    this.E.start();
+                    this.b.J(0, false, false);
+                    this.b.start();
+                } else {
+                    this.s = i2;
+                    ofInt2.addUpdateListener(new nxc(this, (byte) 3));
+                    this.E.setDuration(200L);
+                    this.E.addListener(new oxc(this, (byte) 1));
+                    this.E.start();
                 }
             }
+        } else if (z) {
+            this.s = i2;
+            this.r = 0;
+            this.x = 100;
+            if (i == 3 || i == 1) {
+                eb9 eb9Var2 = this.b;
+                eb9Var2.J(eb9Var2.e[0] - 1, false, false);
+            }
+        } else {
+            this.s = 0;
+            this.r = i2;
+            this.x = 20;
+        }
+        this.w = z;
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        boolean z2;
+        int i;
+        int i2;
+        canvas.save();
+        float f = this.H;
+        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) ((View) getParent()).getParent()).getY() + getY();
+        utc utcVar = this.F;
+        int i3 = utcVar.g;
+        Paint paint = utcVar.j;
+        eq eqVar = utcVar.a;
+        float f2 = utcVar.g;
+        float f3 = 1.12f * f2;
+        float f4 = -x;
+        float f5 = -y;
+        eqVar.l(f4 - ((f3 - utcVar.f) / 2.0f), f5 - ((f3 - f2) / 2.0f), (i3 * 1.12f) / ((Bitmap) eqVar.c).getHeight(), utcVar.h);
+        utcVar.c.j(f4, f5, utcVar.f - x, utcVar.g - y);
+        eb9 eb9Var = this.c;
+        Paint paint2 = this.e;
+        Paint paint3 = this.d;
+        int i4 = this.n;
+        if (eb9Var != null) {
+            if (this.x > 20) {
+                Paint paint4 = this.f;
+                paint4.setAlpha((int) ((i2 * 35) / 100.0f));
+                paint2.setAlpha((int) ((this.x * 255) / 100.0f));
+                canvas.drawCircle(width, height, i4, paint2);
+                this.c.m(canvas, paint3, false, 0L, 0);
+                this.c.m(canvas, paint4, false, 0L, 0);
+                return;
+            }
+            float f6 = i4;
+            if (!utcVar.i) {
+                paint = (Paint) eqVar.a;
+            }
+            canvas.drawCircle(width, height, f6, paint);
+            if (utcVar.e) {
+                canvas.drawCircle(width, height, f6, (Paint) utcVar.c.a);
+            }
+            this.c.draw(canvas);
+        } else if (this.b != null && this.a != null) {
+            int i5 = this.r;
+            if (i5 == i4 && this.s == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int i6 = this.s;
+            if (i6 == i4 && i5 == 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (i6 == i4 && i5 > 0 && i5 != i4) {
+                canvas.drawCircle(width, height, i6, paint2);
+                canvas.drawCircle(width, height, this.r, paint3);
+                this.b.setAlpha(255);
+                i = i4;
+                this.b.m(canvas, paint3, false, 0L, 0);
+                this.b.setAlpha(35);
+                this.b.draw(canvas);
+                this.h.reset();
+                this.h.addCircle(width, height, this.r, Path.Direction.CW);
+                canvas.clipPath(this.h);
+                canvas.drawCircle(width, height, this.r, paint3);
+            } else {
+                i = i4;
+            }
+            if (z || this.r > 0) {
+                float f7 = this.r;
+                if (!utcVar.i) {
+                    paint = (Paint) eqVar.a;
+                }
+                canvas.drawCircle(width, height, f7, paint);
+                if (utcVar.e) {
+                    canvas.drawCircle(width, height, this.r, (Paint) utcVar.c.a);
+                }
+                this.a.draw(canvas);
+            }
+            if (z2 || (this.s > 0 && this.r == i)) {
+                this.h.reset();
+                this.h.addCircle(width, height, this.s, Path.Direction.CW);
+                canvas.clipPath(this.h);
+                canvas.drawCircle(width, height, this.s, paint2);
+                this.b.setAlpha(255);
+                this.b.m(canvas, paint3, false, 0L, 0);
+                this.b.setAlpha(35);
+                this.b.draw(canvas);
+            }
+            canvas.restore();
         }
     }
 
     @Override
-    public final job j(int i, int i2, byte[] bArr) {
-        return ps9.c(this, bArr, i2);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        pxc pxcVar;
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            boolean z2 = false;
+            if (action != 1) {
+                if (action == 3) {
+                    setPressedBtn(false);
+                    return true;
+                }
+            } else {
+                setPressedBtn(false);
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                float f = this.I;
+                float f2 = this.J;
+                float abs = Math.abs(f - x);
+                float abs2 = Math.abs(f2 - y);
+                if (abs <= bm.M(48.0f) && abs2 <= bm.M(48.0f)) {
+                    int i = this.r;
+                    int i2 = this.n;
+                    if (i == i2 && this.s == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (this.s == i2 && i == 0) {
+                        z2 = true;
+                    }
+                    if ((z || z2) && (pxcVar = this.y) != null) {
+                        pxcVar.c(this);
+                    }
+                }
+            }
+            return true;
+        }
+        setPressedBtn(true);
+        this.I = motionEvent.getX();
+        this.J = motionEvent.getY();
+        return true;
     }
 
-    @Override
-    public final void m(byte[] r26, int r27, int r28, defpackage.sob r29, defpackage.ew2 r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qxc.m(byte[], int, int, sob, ew2):void");
-    }
-
-    @Override
-    public final int p() {
-        return 2;
-    }
-
-    @Override
-    public final void reset() {
+    public void setOnBtnClickedListener(pxc pxcVar) {
+        this.y = pxcVar;
     }
 }

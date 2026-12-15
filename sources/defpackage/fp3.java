@@ -14,7 +14,7 @@ public final class fp3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.fp3.run():void");
     }
 
-    public fp3(View view, gd6 gd6Var, ClickableSpan clickableSpan, byte b) {
+    public fp3(View view, hd6 hd6Var, ClickableSpan clickableSpan, byte b) {
         this.a = b;
     }
 

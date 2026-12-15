@@ -1,33 +1,51 @@
 package defpackage;
-public final class bja extends zpb implements gw4 {
-    public ww5 a;
-    public dja b;
-    public aja c;
-    public im4 d;
-    public xia e;
-    public hka f;
-    public byte h;
-    public final dja n;
-    public final xia r;
 
-    public bja(dja djaVar, xia xiaVar, qz2 qz2Var) {
-        super(2, qz2Var);
-        this.n = djaVar;
-        this.r = xiaVar;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+public final class bja {
+    public static final bja a = new Object();
+    public static final xl4 b;
+
+    static {
+        i36 i36Var = new i36();
+        i36Var.a(aja.class, d90.a);
+        i36Var.a(gja.class, e90.a);
+        i36Var.a(o93.class, b90.a);
+        i36Var.a(rs.class, a90.a);
+        i36Var.a(sk.class, z80.a);
+        i36Var.a(hx8.class, c90.a);
+        i36Var.d = true;
+        b = new xl4(i36Var, (byte) 12);
     }
 
-    @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new bja(this.n, this.r, qz2Var);
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((bja) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bja.invokeSuspend(java.lang.Object):java.lang.Object");
+    public static rs a(jm4 jm4Var) {
+        String valueOf;
+        jm4Var.a();
+        Context context = jm4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            valueOf = String.valueOf(packageInfo.getLongVersionCode());
+        } else {
+            valueOf = String.valueOf(packageInfo.versionCode);
+        }
+        String str = valueOf;
+        jm4Var.a();
+        String str2 = jm4Var.c.b;
+        str2.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str3 = packageInfo.versionName;
+        if (str3 == null) {
+            str3 = str;
+        }
+        Build.MANUFACTURER.getClass();
+        jm4Var.a();
+        hx8 g = t4.g(context);
+        jm4Var.a();
+        return new rs(str2, new sk(packageName, str3, str, g, t4.d(context)));
     }
 }

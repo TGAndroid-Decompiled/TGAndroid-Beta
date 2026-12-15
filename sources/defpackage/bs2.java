@@ -11,7 +11,7 @@ public final class bs2 implements SensorEventListener {
     public float G;
     public boolean H;
     public long I;
-    public final vi6 a;
+    public final wi6 a;
     public SensorManager b;
     public Sensor c;
     public Sensor d;
@@ -25,8 +25,8 @@ public final class bs2 implements SensorEventListener {
     public boolean x;
     public float y;
 
-    public bs2(vi6 vi6Var) {
-        this.a = vi6Var;
+    public bs2(wi6 wi6Var) {
+        this.a = wi6Var;
     }
 
     public final void a(Location location) {
@@ -36,7 +36,7 @@ public final class bs2 implements SensorEventListener {
         try {
             this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 

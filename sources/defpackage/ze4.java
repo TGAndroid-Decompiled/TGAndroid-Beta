@@ -1,29 +1,36 @@
 package defpackage;
 public final class ze4 implements Runnable {
     public final byte a;
-    public final gf4 b;
-    public final ff4 c;
+    public final hf4 b;
+    public final int c;
 
-    public ze4(gf4 gf4Var, ff4 ff4Var, byte b) {
+    public ze4(hf4 hf4Var, int i, byte b) {
         this.a = b;
-        this.b = gf4Var;
-        this.c = ff4Var;
+        this.b = hf4Var;
+        this.c = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ff4 ff4Var = this.c;
-        gf4 gf4Var = this.b;
+        int i = this.c;
+        hf4 hf4Var = this.b;
         switch (b) {
             case 0:
-                gf4Var.k(ff4Var, null);
-                ff4Var.f.freeResources();
+                vf4 vf4Var = hf4Var.g0;
+                if (vf4Var != null) {
+                    vf4Var.b(hf4Var, i);
+                }
+                hf4Var.g();
+                return;
+            case 1:
+                hf4Var.F0.add(Integer.valueOf(i));
+                return;
+            case 2:
+                hf4Var.F0.remove(Integer.valueOf(i));
                 return;
             default:
-                ff4Var.l = null;
-                gf4Var.H0.remove(ff4Var);
-                ff4Var.k = true;
+                hf4Var.F0.remove(Integer.valueOf(i));
                 return;
         }
     }

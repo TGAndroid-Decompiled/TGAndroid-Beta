@@ -1,6 +1,63 @@
 package defpackage;
 
-import android.os.Parcelable;
-public interface n1a extends Parcelable {
-    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
+public final class n1a implements Runnable {
+    public final byte a;
+    public final Runnable b;
+
+    public n1a(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    runnable.run();
+                    return;
+                } catch (Exception e) {
+                    b4f.b("Executor", "Background execution failure.", e);
+                    return;
+                }
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                return;
+            case 3:
+                Deque deque = (Deque) cn7.b.get();
+                l7f.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                    return;
+                }
+                return;
+            default:
+                cn7.b.set(new ArrayDeque());
+                runnable.run();
+                return;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
+        }
+    }
 }

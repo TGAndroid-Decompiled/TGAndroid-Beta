@@ -20,10 +20,10 @@ public final class j43 extends ResultReceiver {
     public final byte a;
     public final Object b;
 
-    public j43(dv6 dv6Var) {
+    public j43(ev6 ev6Var) {
         super(null);
         this.a = (byte) 5;
-        this.b = new WeakReference(dv6Var);
+        this.b = new WeakReference(ev6Var);
     }
 
     @Override
@@ -35,7 +35,7 @@ public final class j43 extends ResultReceiver {
         boolean z;
         byte[] bArr;
         o33 o33Var;
-        wq5 wq5Var;
+        xq5 xq5Var;
         boolean z2 = false;
         switch (this.a) {
             case 0:
@@ -48,7 +48,7 @@ public final class j43 extends ResultReceiver {
                     if (a53Var != null) {
                         if (!k53.b(bundle, i43Var, executor, a53Var, k43Var.h)) {
                             int i2 = bundle.getInt("ACTIVITY_REQUEST_CODE");
-                            Intent intent = (Intent) y5e.a(bundle);
+                            Intent intent = (Intent) a6e.a(bundle);
                             boolean z3 = k53.c;
                             if (i2 != z3) {
                                 Log.w("CreatePublicKey", "Returned request code " + (z3 ? 1 : 0) + " does not match what was given " + i2);
@@ -58,7 +58,7 @@ public final class j43 extends ResultReceiver {
                             CancellationSignal cancellationSignal = k43Var.h;
                             if (i != -1) {
                                 ?? obj = new Object();
-                                obj.a = new n33(bre.a(i), (byte) 2);
+                                obj.a = new n33(dre.a(i), (byte) 2);
                                 if (i == 0) {
                                     obj.a = new m33("activity is cancelled by the user.");
                                 }
@@ -79,7 +79,7 @@ public final class j43 extends ResultReceiver {
                                             executor2.execute(new e43(k43Var, (byte) 1));
                                             return;
                                         } else {
-                                            dy5.e("executor");
+                                            ey5.e("executor");
                                             throw null;
                                         }
                                     }
@@ -93,7 +93,7 @@ public final class j43 extends ResultReceiver {
                                     if (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_RESPONSE_TYPE")) == null || (bundle2 = bundleExtra.getBundle("androidx.credentials.provider.extra.CREATE_CREDENTIAL_REQUEST_DATA")) == null) {
                                         w33Var = null;
                                     } else {
-                                        w33Var = hqe.a(string, bundle2);
+                                        w33Var = jqe.a(string, bundle2);
                                     }
                                 }
                                 if (w33Var != null) {
@@ -105,7 +105,7 @@ public final class j43 extends ResultReceiver {
                                             executor3.execute(new ty2(k43Var, w33Var, (byte) 10));
                                             return;
                                         } else {
-                                            dy5.e("executor");
+                                            ey5.e("executor");
                                             throw null;
                                         }
                                     }
@@ -121,9 +121,9 @@ public final class j43 extends ResultReceiver {
                                     } else {
                                         String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
                                         if (string2 != null) {
-                                            a = soe.a(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
+                                            a = uoe.a(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
                                         } else {
-                                            gi6.j("Bundle was missing exception type.");
+                                            hi6.j("Bundle was missing exception type.");
                                             return;
                                         }
                                     }
@@ -136,7 +136,7 @@ public final class j43 extends ResultReceiver {
                                         executor4.execute(new g43(k43Var, a, (byte) 1));
                                         return;
                                     } else {
-                                        dy5.e("executor");
+                                        ey5.e("executor");
                                         throw null;
                                     }
                                 }
@@ -146,10 +146,10 @@ public final class j43 extends ResultReceiver {
                         }
                         return;
                     }
-                    dy5.e("callback");
+                    ey5.e("callback");
                     throw null;
                 }
-                dy5.e("executor");
+                ey5.e("executor");
                 throw null;
             case 1:
                 bundle.getClass();
@@ -167,9 +167,9 @@ public final class j43 extends ResultReceiver {
                     CancellationSignal cancellationSignal5 = i53Var.h;
                     if (i != -1) {
                         ?? obj2 = new Object();
-                        obj2.a = new nz4(bre.a(i), (byte) 2);
+                        obj2.a = new oz4(dre.a(i), (byte) 2);
                         if (i == 0) {
-                            obj2.a = new lz4("activity is cancelled by the user.");
+                            obj2.a = new mz4("activity is cancelled by the user.");
                         }
                         j53 j53Var2 = new j53(a2Var2, obj2, (byte) 1);
                         CredentialProviderPlayServicesImpl.Companion.getClass();
@@ -180,8 +180,8 @@ public final class j43 extends ResultReceiver {
                         return;
                     }
                     try {
-                        w0f.a(i53Var.e);
-                        rz4 d = i53Var.d(ijd.f(intent2));
+                        y0f.a(i53Var.e);
+                        sz4 d = i53Var.d(kjd.f(intent2));
                         CancellationSignal cancellationSignal6 = i53Var.h;
                         CredentialProviderPlayServicesImpl.Companion.getClass();
                         if (!y53.a(cancellationSignal6)) {
@@ -191,11 +191,11 @@ public final class j43 extends ResultReceiver {
                         return;
                     } catch (bp e) {
                         ?? obj3 = new Object();
-                        obj3.a = new nz4(e.getMessage(), (byte) 2);
+                        obj3.a = new oz4(e.getMessage(), (byte) 2);
                         if (e.getStatusCode() == 16) {
-                            obj3.a = new lz4(e.getMessage());
+                            obj3.a = new mz4(e.getMessage());
                         } else if (k53.b.contains(Integer.valueOf(e.getStatusCode()))) {
-                            obj3.a = new pz4(e.getMessage());
+                            obj3.a = new qz4(e.getMessage());
                         }
                         CancellationSignal cancellationSignal7 = i53Var.h;
                         CredentialProviderPlayServicesImpl.Companion.getClass();
@@ -204,7 +204,7 @@ public final class j43 extends ResultReceiver {
                             return;
                         }
                         return;
-                    } catch (oz4 e2) {
+                    } catch (pz4 e2) {
                         CancellationSignal cancellationSignal8 = i53Var.h;
                         CredentialProviderPlayServicesImpl.Companion.getClass();
                         if (!y53.a(cancellationSignal8)) {
@@ -213,11 +213,11 @@ public final class j43 extends ResultReceiver {
                         }
                         return;
                     } catch (Throwable th) {
-                        nz4 nz4Var = new nz4(th.getMessage(), (byte) 2);
+                        oz4 oz4Var = new oz4(th.getMessage(), (byte) 2);
                         CancellationSignal cancellationSignal9 = i53Var.h;
                         CredentialProviderPlayServicesImpl.Companion.getClass();
                         if (!y53.a(cancellationSignal9)) {
-                            i53Var.f().execute(new ty2(i53Var, nz4Var, (byte) 13));
+                            i53Var.f().execute(new ty2(i53Var, oz4Var, (byte) 13));
                             return;
                         }
                         return;
@@ -244,7 +244,7 @@ public final class j43 extends ResultReceiver {
                             CancellationSignal cancellationSignal10 = p53Var.h;
                             if (i != -1) {
                                 ?? obj4 = new Object();
-                                obj4.a = new n33(bre.a(i), (byte) 2);
+                                obj4.a = new n33(dre.a(i), (byte) 2);
                                 if (i == 0) {
                                     obj4.a = new m33("activity is cancelled by the user.");
                                 }
@@ -273,38 +273,38 @@ public final class j43 extends ResultReceiver {
                                             executor6.execute(new n53(p53Var, (byte) 1));
                                             return;
                                         } else {
-                                            dy5.e("executor");
+                                            ey5.e("executor");
                                             throw null;
                                         }
                                     }
                                     return;
                                 }
-                                y69 y69Var = (y69) n9f.a(bArr, y69.CREATOR);
-                                y69Var.getClass();
-                                LinkedHashMap linkedHashMap = z69.a;
-                                c4 c4Var = y69Var.d;
+                                z69 z69Var = (z69) p9f.a(bArr, z69.CREATOR);
+                                z69Var.getClass();
+                                LinkedHashMap linkedHashMap = a79.a;
+                                c4 c4Var = z69Var.d;
                                 c4 c4Var2 = c4Var;
                                 if (c4Var == null) {
-                                    c4 c4Var3 = y69Var.e;
+                                    c4 c4Var3 = z69Var.e;
                                     c4Var2 = c4Var3;
                                     if (c4Var3 == null) {
-                                        c4 c4Var4 = y69Var.f;
+                                        c4 c4Var4 = z69Var.f;
                                         c4Var2 = c4Var4;
                                         if (c4Var4 == null) {
-                                            prb.b("No response set.");
+                                            trb.b("No response set.");
                                             return;
                                         }
                                     }
                                 }
                                 if (c4Var2 instanceof l60) {
                                     l60 l60Var = (l60) c4Var2;
-                                    p74 p74Var = l60Var.a;
-                                    p74Var.getClass();
-                                    i1 i1Var = (i1) z69.a.get(p74Var);
+                                    q74 q74Var = l60Var.a;
+                                    q74Var.getClass();
+                                    i1 i1Var = (i1) a79.a.get(q74Var);
                                     String str = l60Var.b;
                                     if (i1Var == null) {
                                         o33Var = new l43(new i1((byte) 26), o40.j("unknown fido gms exception - ", str));
-                                    } else if (p74Var == p74.NOT_ALLOWED_ERR && str != null && fnb.f(0, 2, str, "Unable to get sync account") >= 0) {
+                                    } else if (q74Var == q74.NOT_ALLOWED_ERR && str != null && inb.f(0, 2, str, "Unable to get sync account") >= 0) {
                                         o33Var = new m33("Passkey registration was cancelled by the user.");
                                     } else {
                                         o33Var = new l43(i1Var, str);
@@ -321,14 +321,14 @@ public final class j43 extends ResultReceiver {
                                             executor7.execute(new o53(p53Var, o33Var, (byte) 1));
                                             return;
                                         } else {
-                                            dy5.e("executor");
+                                            ey5.e("executor");
                                             throw null;
                                         }
                                     }
                                     return;
                                 }
                                 try {
-                                    n43 e3 = p53.e(y69Var);
+                                    n43 e3 = p53.e(z69Var);
                                     CancellationSignal cancellationSignal13 = p53Var.h;
                                     CredentialProviderPlayServicesImpl.Companion.getClass();
                                     if (!y53.a(cancellationSignal13)) {
@@ -337,7 +337,7 @@ public final class j43 extends ResultReceiver {
                                             executor8.execute(new ty2(p53Var, e3, (byte) 17));
                                             return;
                                         } else {
-                                            dy5.e("executor");
+                                            ey5.e("executor");
                                             throw null;
                                         }
                                     }
@@ -351,7 +351,7 @@ public final class j43 extends ResultReceiver {
                                             executor9.execute(new l53(p53Var, e4, (byte) 0));
                                             return;
                                         } else {
-                                            dy5.e("executor");
+                                            ey5.e("executor");
                                             throw null;
                                         }
                                     }
@@ -365,7 +365,7 @@ public final class j43 extends ResultReceiver {
                                             executor10.execute(new m53(p53Var, th2, (byte) 0));
                                             return;
                                         } else {
-                                            dy5.e("executor");
+                                            ey5.e("executor");
                                             throw null;
                                         }
                                     }
@@ -376,10 +376,10 @@ public final class j43 extends ResultReceiver {
                         }
                         return;
                     }
-                    dy5.e("callback");
+                    ey5.e("callback");
                     throw null;
                 }
-                dy5.e("executor");
+                ey5.e("executor");
                 throw null;
             case 3:
                 bundle.getClass();
@@ -391,90 +391,90 @@ public final class j43 extends ResultReceiver {
                     if (a53Var3 != null) {
                         if (!k53.b(bundle, i43Var4, executor11, a53Var3, v53Var.h)) {
                             int i7 = bundle.getInt("ACTIVITY_REQUEST_CODE");
-                            Intent intent4 = (Intent) y5e.a(bundle);
+                            Intent intent4 = (Intent) a6e.a(bundle);
                             Executor executor12 = v53Var.g;
                             if (executor12 != null) {
                                 a53 a53Var4 = v53Var.f;
                                 if (a53Var4 != null) {
-                                    z8f.a(i7, i, intent4, executor12, a53Var4, v53Var.h);
+                                    b9f.a(i7, i, intent4, executor12, a53Var4, v53Var.h);
                                     return;
                                 } else {
-                                    dy5.e("callback");
+                                    ey5.e("callback");
                                     throw null;
                                 }
                             }
-                            dy5.e("executor");
+                            ey5.e("executor");
                             throw null;
                         }
                         return;
                     }
-                    dy5.e("callback");
+                    ey5.e("callback");
                     throw null;
                 }
-                dy5.e("executor");
+                ey5.e("executor");
                 throw null;
             case 4:
                 bundle.getClass();
                 i43 i43Var5 = new i43(2, k53.a, f53.class, "getCredentialExceptionTypeToException", "getCredentialExceptionTypeToException$credentials_play_services_auth_release(Ljava/lang/String;Ljava/lang/String;)Landroidx/credentials/exceptions/GetCredentialException;", 0, (byte) 4);
-                mz4 mz4Var = (mz4) this.b;
-                Executor executor13 = mz4Var.g;
+                nz4 nz4Var = (nz4) this.b;
+                Executor executor13 = nz4Var.g;
                 if (executor13 != null) {
-                    a53 a53Var5 = mz4Var.f;
+                    a53 a53Var5 = nz4Var.f;
                     if (a53Var5 != null) {
-                        if (!k53.b(bundle, i43Var5, executor13, a53Var5, mz4Var.h)) {
+                        if (!k53.b(bundle, i43Var5, executor13, a53Var5, nz4Var.h)) {
                             int i8 = bundle.getInt("ACTIVITY_REQUEST_CODE");
-                            Intent intent5 = (Intent) y5e.a(bundle);
-                            Executor executor14 = mz4Var.g;
+                            Intent intent5 = (Intent) a6e.a(bundle);
+                            Executor executor14 = nz4Var.g;
                             if (executor14 != null) {
-                                a53 a53Var6 = mz4Var.f;
+                                a53 a53Var6 = nz4Var.f;
                                 if (a53Var6 != null) {
-                                    z8f.a(i8, i, intent5, executor14, a53Var6, mz4Var.h);
+                                    b9f.a(i8, i, intent5, executor14, a53Var6, nz4Var.h);
                                     return;
                                 } else {
-                                    dy5.e("callback");
+                                    ey5.e("callback");
                                     throw null;
                                 }
                             }
-                            dy5.e("executor");
+                            ey5.e("executor");
                             throw null;
                         }
                         return;
                     }
-                    dy5.e("callback");
+                    ey5.e("callback");
                     throw null;
                 }
-                dy5.e("executor");
+                ey5.e("executor");
                 throw null;
             default:
-                dv6 dv6Var = (dv6) ((WeakReference) this.b).get();
-                if (dv6Var != null && bundle != null) {
-                    synchronized (dv6Var.b) {
-                        t37 t37Var = dv6Var.e;
+                ev6 ev6Var = (ev6) ((WeakReference) this.b).get();
+                if (ev6Var != null && bundle != null) {
+                    synchronized (ev6Var.b) {
+                        u37 u37Var = ev6Var.e;
                         IBinder binder = bundle.getBinder("android.support.v4.media.session.EXTRA_BINDER");
-                        int i9 = j37.b;
+                        int i9 = k37.b;
                         if (binder == null) {
-                            wq5Var = null;
+                            xq5Var = null;
                         } else {
                             IInterface queryLocalInterface = binder.queryLocalInterface("android.support.v4.media.session.IMediaSession");
-                            if (queryLocalInterface != null && (queryLocalInterface instanceof wq5)) {
-                                wq5Var = (wq5) queryLocalInterface;
+                            if (queryLocalInterface != null && (queryLocalInterface instanceof xq5)) {
+                                xq5Var = (xq5) queryLocalInterface;
                             } else {
                                 ?? obj5 = new Object();
                                 obj5.a = binder;
-                                wq5Var = obj5;
+                                xq5Var = obj5;
                             }
                         }
-                        t37Var.b(wq5Var);
-                        dv6Var.e.c(q68.b(bundle));
-                        ArrayList arrayList = dv6Var.c;
-                        if (dv6Var.e.a() != null) {
+                        u37Var.b(xq5Var);
+                        ev6Var.e.c(r68.b(bundle));
+                        ArrayList arrayList = ev6Var.c;
+                        if (ev6Var.e.a() != null) {
                             Iterator it = arrayList.iterator();
                             if (!it.hasNext()) {
                                 arrayList.clear();
                             } else if (it.next() != null) {
-                                nfc.e();
+                                pfc.e();
                             } else {
-                                dv6Var.d.put(null, new av6());
+                                ev6Var.d.put(null, new bv6());
                                 throw null;
                             }
                         }

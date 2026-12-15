@@ -1,60 +1,68 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class r2e extends eyd {
-    public final transient Object s;
-
-    public r2e(Object obj) {
-        super((byte) 4);
-        this.s = obj;
-    }
-
-    @Override
-    public final oxd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            uvd uvdVar = oxd.n;
-            if (objArr[i] == null) {
-                xad.f(ps9.j(i, "at index "));
-                return null;
+public abstract class r2e {
+    public static boolean a(String str, String str2) {
+        char charAt;
+        char charAt2;
+        char c;
+        int length = str.length();
+        if (str != str2) {
+            if (length == str2.length()) {
+                for (int i = 0; i < length; i++) {
+                    if (str.charAt(i) == str2.charAt(i) || ((c = (char) ((charAt | ' ') - 97)) < 26 && c == ((char) ((charAt2 | ' ') - 97)))) {
+                    }
+                }
+                return true;
             }
+            return false;
         }
-        return oxd.A(1, objArr);
+        return true;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
+    public static boolean b(char c) {
+        if (c >= 'A' && c <= 'Z') {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
+    public static String c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            if (b(str.charAt(i))) {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (b(c)) {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
+        }
+        return str;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return new yzd(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return io4.x("[", this.s.toString(), "]");
-    }
-
-    @Override
-    public final bkc u() {
-        return new yzd(this.s);
+    public static String d(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
+        }
+        return str;
     }
 }

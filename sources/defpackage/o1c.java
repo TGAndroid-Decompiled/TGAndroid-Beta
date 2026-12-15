@@ -1,15 +1,10 @@
 package defpackage;
+public final class o1c {
+    public final Object[] a;
+    public final zz2[] b;
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class o1c {
-    public static final Handler a = new Handler(Looper.getMainLooper());
-
-    public static void a(Runnable runnable) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            runnable.run();
-        } else {
-            a.post(runnable);
-        }
+    public o1c(int i, d03 d03Var) {
+        this.a = new Object[i];
+        this.b = new zz2[i];
     }
 }

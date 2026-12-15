@@ -1,3 +1,4 @@
 package defpackage;
-public final class euf {
+public interface euf {
+    void a(oy oyVar);
 }

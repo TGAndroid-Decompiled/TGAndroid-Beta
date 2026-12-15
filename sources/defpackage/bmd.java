@@ -1,37 +1,98 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class bmd extends y55 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+public abstract class bmd {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final cn9 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile kld e = null;
+
+    public bmd(cn9 cn9Var, String str, Object obj) {
+        String str2;
+        String str3;
+        if (((Uri) cn9Var.c) != null) {
+            this.a = cn9Var;
+            String valueOf = String.valueOf((String) cn9Var.b);
+            if (str.length() != 0) {
+                str2 = valueOf.concat(str);
+            } else {
+                str2 = new String(valueOf);
+            }
+            this.c = str2;
+            String valueOf2 = String.valueOf((String) cn9Var.d);
+            if (str.length() != 0) {
+                str3 = valueOf2.concat(str);
+            } else {
+                str3 = new String(valueOf2);
+            }
+            this.b = str3;
+            this.d = obj;
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof ald) {
-            return (ald) queryLocalInterface;
+        hi6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
+        throw null;
+    }
+
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
+                }
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
+            }
         }
-        return new ald(iBinder);
     }
 
-    @Override
-    public final int i() {
-        return 12600000;
+    public static Object c(bod bodVar) {
+        try {
+            return bodVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return bodVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
+        }
     }
 
-    @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    public static boolean e() {
+        String str;
+        if (h == null) {
+            Context context = g;
+            boolean z = false;
+            if (context == null) {
+                return false;
+            }
+            if (Binder.getCallingPid() == Process.myPid()) {
+                str = context.getPackageName();
+            } else {
+                str = null;
+            }
+            if (y6f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
+                z = true;
+            }
+            h = Boolean.valueOf(z);
+        }
+        return h.booleanValue();
     }
 
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    public final java.lang.Object a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bmd.a():java.lang.Object");
     }
 
-    @Override
-    public final boolean x() {
-        return true;
-    }
+    public abstract Object d(String str);
 }

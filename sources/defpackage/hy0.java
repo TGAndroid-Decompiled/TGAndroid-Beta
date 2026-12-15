@@ -11,18 +11,18 @@ public final class hy0 extends View {
     public int c;
     public int d;
     public final RectF e;
-    public final nsc f;
+    public final psc f;
     public final int h;
     public int n;
     public int r;
 
-    public hy0(Context context, nsc nscVar, int i) {
+    public hy0(Context context, psc pscVar, int i) {
         super(context);
         this.a = new Paint(1);
         this.e = new RectF();
         this.n = -1;
         this.r = -1;
-        this.f = nscVar;
+        this.f = pscVar;
         this.h = i;
     }
 
@@ -35,9 +35,9 @@ public final class hy0 extends View {
         int i2 = this.n;
         Paint paint = this.a;
         if (i2 >= 0) {
-            paint.setColor((cyb.v0(null, i2, false) & 16777215) | (-1275068416));
+            paint.setColor((eyb.v0(null, i2, false) & 16777215) | (-1275068416));
         } else {
-            if (cyb.A0().o()) {
+            if (eyb.A0().o()) {
                 i = -11184811;
             } else {
                 i = -4473925;
@@ -60,7 +60,7 @@ public final class hy0 extends View {
         }
         int i5 = this.r;
         if (i5 >= 0) {
-            paint.setColor(cyb.v0(null, i5, false));
+            paint.setColor(eyb.v0(null, i5, false));
         } else {
             paint.setColor(-14509328);
         }
@@ -69,7 +69,7 @@ public final class hy0 extends View {
             if (this.c >= this.d) {
                 rectF.set(M2, 0.0f, (bm.M(11.0f) * this.b) + bm.M(5.0f) + M2, bm.M(5.0f));
             } else {
-                rectF.set(d37.z(1.0f, this.b, bm.M(11.0f), M2), 0.0f, bm.M(5.0f) + M2, bm.M(5.0f));
+                rectF.set(e37.z(1.0f, this.b, bm.M(11.0f), M2), 0.0f, bm.M(5.0f) + M2, bm.M(5.0f));
             }
         } else {
             rectF.set(M2, 0.0f, bm.M(5.0f) + M2, bm.M(5.0f));

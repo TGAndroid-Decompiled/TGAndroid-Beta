@@ -1,52 +1,46 @@
 package defpackage;
+public final class xjd extends yjd {
+    public final transient int r;
+    public final transient int s;
+    public final yjd w;
 
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-public final class xjd extends th0 {
-    public final byte q;
-
-    public xjd(nhd nhdVar, byte b) {
-        super(y50.a, nhdVar);
-        this.q = b;
+    public xjd(yjd yjdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = yjdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void a(dn9 dn9Var) {
-        a(dn9Var);
+    public final Object get(int i) {
+        fff.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final dn9 d(Status status) {
-        byte b = this.q;
-        return status;
+    public final int m() {
+        return this.w.n() + this.r + this.s;
     }
 
     @Override
-    public final void n(y55 y55Var) {
-        switch (this.q) {
-            case 0:
-                rjd rjdVar = (rjd) y55Var;
-                bkd bkdVar = (bkd) rjdVar.k();
-                ujd ujdVar = new ujd(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = rjdVar.F;
-                Parcel e = bkdVar.e();
-                int i = ojd.a;
-                e.writeStrongBinder(ujdVar);
-                ojd.c(e, googleSignInOptions);
-                bkdVar.f(e, 102);
-                return;
-            default:
-                rjd rjdVar2 = (rjd) y55Var;
-                bkd bkdVar2 = (bkd) rjdVar2.k();
-                ujd ujdVar2 = new ujd(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = rjdVar2.F;
-                Parcel e2 = bkdVar2.e();
-                int i2 = ojd.a;
-                e2.writeStrongBinder(ujdVar2);
-                ojd.c(e2, googleSignInOptions2);
-                bkdVar2.f(e2, 103);
-                return;
-        }
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final yjd subList(int i, int i2) {
+        fff.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

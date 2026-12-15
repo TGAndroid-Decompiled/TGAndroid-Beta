@@ -1,27 +1,16 @@
 package defpackage;
 public final class yg6 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
+    public final dp8 a;
+    public final j2c b;
+    public final a67 c;
+    public final long d;
+    public final float e;
 
-    public yg6(boolean z, int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = z;
-    }
-
-    public final boolean a(int i) {
-        if (i == 1) {
-            if (this.a - this.b <= 1) {
-                return false;
-            }
-        } else if (this.c - this.d <= 1) {
-            return false;
-        }
-        return true;
+    public yg6(dp8 dp8Var, j2c j2cVar, a67 a67Var, long j, float f, boolean z, long j2) {
+        this.a = dp8Var;
+        this.b = j2cVar;
+        this.c = a67Var;
+        this.d = j;
+        this.e = f;
     }
 }

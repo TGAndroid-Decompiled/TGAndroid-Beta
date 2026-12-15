@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
-public final class rj2 extends zbb {
+public final class rj2 extends acb {
     public final byte a;
     public boolean b;
     public long c;
@@ -109,7 +109,7 @@ public final class rj2 extends zbb {
                 }
                 float interpolation2 = f73Var2.getInterpolation(f2);
                 if (this.d) {
-                    M = io4.z(1.0f, interpolation, bm.M(7.0f) - bm.M(2.1f), bm.M(2.1f) * interpolation);
+                    M = jo4.z(1.0f, interpolation, bm.M(7.0f) - bm.M(2.1f), bm.M(2.1f) * interpolation);
                     O = (1.0f - f73Var2.getInterpolation(this.e / 2.0f)) * bm.O(1.5f);
                 } else {
                     M = ((bm.M(7.0f) - bm.M(2.1f)) * interpolation) + ((1.0f - interpolation) * bm.M(2.1f));
@@ -119,11 +119,11 @@ public final class rj2 extends zbb {
                 float O2 = bm.O(2.0f);
                 float O3 = (bm.O(0.5f) * interpolation) - (bm.O(0.5f) * interpolation2);
                 if (paint == null) {
-                    paint = cyb.b2;
+                    paint = eyb.b2;
                 }
                 Paint paint2 = (Paint) obj;
                 if (paint2 == null) {
-                    paint2 = cyb.a2;
+                    paint2 = eyb.a2;
                 }
                 if (paint.getStrokeWidth() != bm.M(0.8f)) {
                     paint.setStrokeWidth(bm.M(0.8f));
@@ -161,7 +161,7 @@ public final class rj2 extends zbb {
             default:
                 RectF rectF2 = (RectF) obj;
                 if (paint == null) {
-                    paint = cyb.b2;
+                    paint = eyb.b2;
                 }
                 if (paint.getStrokeWidth() != bm.M(2.0f)) {
                     paint.setStrokeWidth(bm.M(2.0f));

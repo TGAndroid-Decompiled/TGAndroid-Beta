@@ -3,46 +3,46 @@ package defpackage;
 import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
-public abstract class fi0 implements ca4 {
+public abstract class fi0 implements da4 {
     public static final wa g = new wa((byte) 7);
-    public final zbc a;
+    public final bcc a;
     public final int b;
     public final int[] c;
-    public final hs4[] d;
+    public final is4[] d;
     public final long[] e;
     public int f;
 
-    public fi0(int i, zbc zbcVar, int[] iArr) {
+    public fi0(int i, bcc bccVar, int[] iArr) {
         boolean z;
-        hs4[] hs4VarArr;
+        is4[] is4VarArr;
         int i2 = 0;
         if (iArr.length > 0) {
             z = true;
         } else {
             z = false;
         }
-        k7f.p(z);
-        zbcVar.getClass();
-        this.a = zbcVar;
+        m7f.p(z);
+        bccVar.getClass();
+        this.a = bccVar;
         int length = iArr.length;
         this.b = length;
-        this.d = new hs4[length];
+        this.d = new is4[length];
         int i3 = 0;
         while (true) {
             int length2 = iArr.length;
-            hs4VarArr = this.d;
+            is4VarArr = this.d;
             if (i3 >= length2) {
                 break;
             }
-            hs4VarArr[i3] = zbcVar.d[iArr[i3]];
+            is4VarArr[i3] = bccVar.d[iArr[i3]];
             i3++;
         }
-        Arrays.sort(hs4VarArr, g);
+        Arrays.sort(is4VarArr, g);
         this.c = new int[this.b];
         while (true) {
             int i4 = this.b;
             if (i2 < i4) {
-                this.c[i2] = zbcVar.a(this.d[i2]);
+                this.c[i2] = bccVar.a(this.d[i2]);
                 i2++;
             } else {
                 this.e = new long[i4];
@@ -60,14 +60,14 @@ public abstract class fi0 implements ca4 {
     }
 
     @Override
-    public final zbc c() {
+    public final bcc c() {
         return this.a;
     }
 
     @Override
-    public final int e(hs4 hs4Var) {
+    public final int e(is4 is4Var) {
         for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == hs4Var) {
+            if (this.d[i] == is4Var) {
                 return i;
             }
         }
@@ -108,7 +108,7 @@ public abstract class fi0 implements ca4 {
     }
 
     @Override
-    public final hs4 i(int i) {
+    public final is4 i(int i) {
         return this.d[i];
     }
 
@@ -133,7 +133,7 @@ public abstract class fi0 implements ca4 {
     }
 
     @Override
-    public final hs4 n() {
+    public final is4 n() {
         return this.d[d()];
     }
 
@@ -152,7 +152,7 @@ public abstract class fi0 implements ca4 {
             return false;
         }
         long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], nmc.a(elapsedRealtime, j));
+        jArr[i] = Math.max(jArr[i], pmc.a(elapsedRealtime, j));
         return true;
     }
 

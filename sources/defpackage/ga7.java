@@ -1,94 +1,123 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class ga7 extends cg9 {
-    public final Context c;
-    public final cn0 d;
-    public final v10 e;
-    public final boolean f;
-    public final i58 h;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.TextureView;
+import org.telegram.messenger.ImageReceiver;
+public final class ga7 extends yd2 {
+    public final gn0 je;
+    public final float[] ke;
+    private final Path le;
+    public final Paint me;
+    public final Rect ne;
+    public final RectF oe;
+    public final ha7 pe;
 
-    public ga7(i58 i58Var, Context context, cn0 cn0Var, v10 v10Var, boolean z) {
-        this.h = i58Var;
-        this.c = context;
-        this.d = cn0Var;
-        this.e = v10Var;
-        this.f = z;
+    public ga7(ha7 ha7Var, Context context, int i, ja7 ja7Var) {
+        super(context, i, false, null, ja7Var);
+        this.pe = ha7Var;
+        this.je = new gn0(ha7Var.d, this, 10, false);
+        this.ke = new float[8];
+        this.le = new Path();
+        Paint paint = new Paint();
+        this.me = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.ne = new Rect();
+        this.oe = new RectF();
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
-        return true;
+    public final Paint Z1(float f, int i) {
+        if (i == 1) {
+            this.pe.h.x0 = true;
+            Paint c = this.je.c(f);
+            if (c != null) {
+                return c;
+            }
+        }
+        return this.N.b(f, i);
     }
 
     @Override
-    public final int b() {
-        return this.h.u0.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        ArrayList arrayList = this.h.u0;
-        return bc2.c((ab7) arrayList.get((arrayList.size() - 1) - i)).ordinal();
-    }
-
-    @Override
-    public final void t(eh9 eh9Var, int i) {
-        boolean z;
-        boolean z2;
-        sa7 d;
-        boolean z3;
-        i58 i58Var = this.h;
-        ArrayList arrayList = i58Var.u0;
-        ab7 ab7Var = (ab7) arrayList.get((arrayList.size() - 1) - i);
-        View view = eh9Var.a;
-        if (view instanceof yd2) {
-            yd2 yd2Var = (yd2) view;
-            va7 va7Var = i58Var.v0;
-            if (va7Var != null && (d = va7Var.d(ab7Var)) != null) {
-                if (d.c != 0) {
-                    z3 = true;
-                } else {
-                    z3 = false;
+    public final boolean k1(Canvas canvas) {
+        v10 v10Var;
+        float[] fArr;
+        ImageReceiver photoImage = getPhotoImage();
+        ha7 ha7Var = this.pe;
+        j58 j58Var = ha7Var.h;
+        if (ha7Var.f && photoImage != null && (((v10Var = ha7Var.e) != null && v10Var.g && v10Var.d && j58Var.z0) || j58Var.w0 || (j58Var.y0 != null && j58Var.O0.j0))) {
+            int i = 0;
+            while (true) {
+                int[] iArr = photoImage.X0;
+                int length = iArr.length;
+                fArr = this.ke;
+                if (i >= length) {
+                    break;
                 }
-                z = z3;
-            } else {
-                z = false;
+                int i2 = i << 1;
+                float f = iArr[i];
+                fArr[i2] = f;
+                fArr[i2 + 1] = f;
+                i++;
             }
-            va7 va7Var2 = i58Var.v0;
-            if (va7Var2 != null) {
-                z2 = true;
-            } else {
-                z2 = false;
+            RectF rectF = bm.P;
+            rectF.set(photoImage.L0, photoImage.M0, photoImage.w(), photoImage.x());
+            this.le.rewind();
+            this.le.addRoundRect(rectF, fArr, Path.Direction.CW);
+            TextureView textureView = j58Var.y0;
+            if (textureView != null && j58Var.O0.j0) {
+                Bitmap bitmap = textureView.getBitmap();
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.clipPath(this.le);
+                    canvas.translate(-getX(), -getY());
+                    float max = Math.max(photoImage.N0 / j58Var.A0, photoImage.O0 / j58Var.B0);
+                    canvas.translate(photoImage.r() - ((j58Var.A0 * max) / 2.0f), photoImage.s() - ((j58Var.B0 * max) / 2.0f));
+                    canvas.scale((j58Var.A0 / j58Var.y0.getWidth()) * max, (j58Var.B0 / j58Var.y0.getHeight()) * max);
+                    int width = bitmap.getWidth();
+                    int height = bitmap.getHeight();
+                    Rect rect = this.ne;
+                    rect.set(0, 0, width, height);
+                    RectF rectF2 = this.oe;
+                    rectF2.set(0.0f, 0.0f, j58Var.y0.getWidth(), j58Var.y0.getHeight());
+                    canvas.drawBitmap(bitmap, rect, rectF2, (Paint) null);
+                    canvas.restore();
+                    return true;
+                }
+                return super.k1(canvas);
             }
-            yd2Var.B3(ab7Var, va7Var2, z2, z, false, false);
-        } else if (view instanceof lm1) {
-            ((lm1) view).setMessageObject(ab7Var);
+            canvas.drawPath(this.le, this.me);
+            return true;
         }
+        return super.k1(canvas);
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        ia7 ia7Var = this.h.F0;
-        bc2 bc2Var = bc2.M[i];
-        boolean b = bc2Var.b();
-        Context context = this.c;
-        if (b) {
-            lm1 D = lm1.D(context, bc2Var, false, ia7Var);
-            gn0 gn0Var = new gn0(this.d, D, 10, false);
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setTypeface(bm.o());
-            textPaint.setTextSize(bm.M(Math.max(16, goa.S0) - 2));
-            textPaint.setColor(-1);
-            D.setPaintsOverride(new lp3(this, textPaint, gn0Var, false, (byte) 20));
-            return new eh9(D);
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        ha7 ha7Var = this.pe;
+        v10 v10Var = ha7Var.e;
+        if ((v10Var != null && v10Var.g && v10Var.d) || ha7Var.h.w0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        } else {
+            canvas2 = canvas;
+            canvas2.save();
         }
-        fa7 fa7Var = new fa7(this, context, dlc.t0, ia7Var);
-        fa7Var.i6 = true;
-        return new eh9(fa7Var);
+        c1(canvas2);
+        canvas2.restore();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

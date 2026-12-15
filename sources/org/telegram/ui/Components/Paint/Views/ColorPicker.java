@@ -66,8 +66,8 @@ public class ColorPicker extends FrameLayout {
         return null;
     }
 
-    public jqb getSwatch() {
-        return new jqb(this.a, this.b, a(this.a));
+    public nqb getSwatch() {
+        return new nqb(this.a, this.b, a(this.a));
     }
 
     @Override
@@ -101,9 +101,9 @@ public class ColorPicker extends FrameLayout {
         throw null;
     }
 
-    public void setSwatch(jqb jqbVar) {
-        setLocation(jqbVar.b);
-        setWeight(jqbVar.c);
+    public void setSwatch(nqb nqbVar) {
+        setLocation(nqbVar.b);
+        setWeight(nqbVar.c);
     }
 
     public void setUndoEnabled(boolean z) {

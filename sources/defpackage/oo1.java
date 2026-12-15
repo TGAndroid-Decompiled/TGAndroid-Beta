@@ -15,7 +15,7 @@ public final class oo1 implements Runnable {
     @Override
     public final void run() {
         c8 c8Var;
-        um5 um5Var;
+        vm5 vm5Var;
         byte b = this.a;
         boolean z = true;
         gw1 gw1Var = this.b;
@@ -90,10 +90,10 @@ public final class oo1 implements Runnable {
                 return;
             case 15:
                 gw1Var.L5(false);
-                rt8 rt8Var = new rt8((e) gw1Var, 24, true);
-                rt8Var.n0 = false;
-                rt8Var.G0 = new rm1(gw1Var, (byte) 8);
-                rt8Var.show();
+                st8 st8Var = new st8((e) gw1Var, 24, true);
+                st8Var.n0 = false;
+                st8Var.G0 = new rm1(gw1Var, (byte) 8);
+                st8Var.show();
                 return;
             case 16:
                 gw1Var.x6(false, true, 0.0f);
@@ -148,8 +148,8 @@ public final class oo1 implements Runnable {
                 return;
             case 26:
                 zs1 zs1Var = gw1Var.g3;
-                if ((zs1Var == null || zs1Var.getVisibility() != 0) && (um5Var = gw1Var.L1) != null) {
-                    um5Var.w();
+                if ((zs1Var == null || zs1Var.getVisibility() != 0) && (vm5Var = gw1Var.L1) != null) {
+                    vm5Var.w();
                     return;
                 }
                 return;
@@ -169,14 +169,14 @@ public final class oo1 implements Runnable {
                     boolean T = bf2.T(gw1Var.e);
                     de deVar2 = alertDialog$Builder.a;
                     if (T && !gw1Var.e.megagroup) {
-                        deVar2.U = hi6.M0(2131748806, null);
-                        deVar2.S = hi6.M0(2131748805, null);
+                        deVar2.U = ii6.M0(2131748806, null);
+                        deVar2.S = ii6.M0(2131748805, null);
                     } else {
-                        deVar2.U = hi6.M0(2131748804, null);
-                        deVar2.S = hi6.M0(2131748803, null);
+                        deVar2.U = ii6.M0(2131748804, null);
+                        deVar2.S = ii6.M0(2131748803, null);
                     }
-                    alertDialog$Builder.j(hi6.M0(2131748802, null), new om1(gw1Var, (byte) 5));
-                    alertDialog$Builder.g(hi6.M0(2131752564, null), new om1(gw1Var, (byte) 6));
+                    alertDialog$Builder.j(ii6.M0(2131748802, null), new om1(gw1Var, (byte) 5));
+                    alertDialog$Builder.g(ii6.M0(2131752564, null), new om1(gw1Var, (byte) 6));
                     gw1Var.showDialog(deVar2);
                     return;
                 }

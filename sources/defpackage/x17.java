@@ -1,63 +1,10 @@
 package defpackage;
+public final class x17 {
+    public final Object a;
+    public final byte b;
 
-import android.view.View;
-import android.widget.CheckBox;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-public final class x17 extends s17 {
-    public final ImageView A;
-    public final ProgressBar B;
-    public final TextView C;
-    public final RelativeLayout D;
-    public final CheckBox E;
-    public final float F;
-    public final int G;
-    public final h6 H;
-    public final y17 I;
-    public final View z;
-
-    public x17(defpackage.y17 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x17.<init>(y17, android.view.View):void");
-    }
-
-    public final boolean v(m27 m27Var) {
-        int i;
-        if (!m27Var.g()) {
-            pd3 b = this.I.x.r.b(m27Var);
-            if (b != null) {
-                c27 c27Var = (c27) b.b;
-                if (c27Var != null) {
-                    i = c27Var.b;
-                } else {
-                    i = 1;
-                }
-                if (i != 3) {
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void w(boolean z, boolean z2) {
-        CheckBox checkBox = this.E;
-        int i = 0;
-        checkBox.setEnabled(false);
-        this.z.setEnabled(false);
-        checkBox.setChecked(z);
-        if (z) {
-            this.A.setVisibility(4);
-            this.B.setVisibility(0);
-        }
-        if (z2) {
-            if (z) {
-                i = this.G;
-            }
-            this.I.D(i, this.D);
-        }
+    public x17(Object obj, int i) {
+        this.a = obj;
+        this.b = i;
     }
 }

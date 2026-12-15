@@ -12,20 +12,20 @@ public final class uz1 implements bk, vd {
     public final Object f;
     public final Object h;
 
-    public uz1(xz1 xz1Var, View view, Object obj, String str, Object obj2, tu6 tu6Var, boolean z) {
+    public uz1(xz1 xz1Var, View view, Object obj, String str, Object obj2, uu6 uu6Var, boolean z) {
         this.c = xz1Var;
         this.d = view;
         this.e = obj;
         this.a = str;
         this.f = obj2;
-        this.h = tu6Var;
+        this.h = uu6Var;
         this.b = z;
     }
 
     @Override
     public final void H(int i, int i2, boolean z) {
         boolean z2 = this.b;
-        ((xz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (tu6) this.h, z2);
+        ((xz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (uu6) this.h, z2);
     }
 
     @Override

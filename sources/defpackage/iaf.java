@@ -1,19 +1,17 @@
 package defpackage;
+public final class iaf implements gz7 {
+    public static final iaf a = new Object();
 
-import java.nio.ByteBuffer;
-public abstract class iaf {
-    public final km7 a(mm7 mm7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = mm7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        k7f.f(z);
-        return b(mm7Var, byteBuffer);
+    static {
+        l4c.y(l4c.p(zxd.class, new uvd(1)));
     }
 
-    public abstract km7 b(mm7 mm7Var, ByteBuffer byteBuffer);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,12 +1,17 @@
 package defpackage;
+public final class k6e implements gz7 {
+    public static final k6e a = new Object();
 
-import java.util.List;
-public abstract class k6e {
-    public static String a(String str) {
-        if (str != null) {
-            return eza.j(new eza(str, (List) null));
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        gi6.j("applicationId cannot be null");
-        return null;
+        throw new ClassCastException();
     }
 }

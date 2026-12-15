@@ -1,100 +1,83 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.content.Context;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class cg5 extends FrameLayout implements vxb {
-    public mf0 a;
-    public vva b;
-    public vva c;
-    public ImageView d;
-    public ad0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
+public abstract class cg5 extends FrameLayout {
+    public int a;
+    public di5 b;
+    public wg5 c;
+    public af2 d;
+    public boolean e;
+    public final boolean f;
 
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        cyb.F1(imageView.getDrawable(), i2 & 620756991, true);
+    public cg5(Context context, boolean z) {
+        super(context);
+        this.f = z;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M;
-        int i;
-        if (this.r) {
-            if (hi6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(68.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (hi6.a0) {
-                i = bm.M(68.0f);
-            } else {
-                i = 0;
-            }
-            canvas2 = canvas;
-            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
+    public float getItemHeight() {
+        int measuredHeight;
+        di5 di5Var = this.b;
+        if (di5Var != null) {
+            measuredHeight = di5Var.F();
         } else {
-            canvas2 = canvas;
+            measuredHeight = getMeasuredHeight();
         }
-        super.dispatchDraw(canvas2);
+        return measuredHeight;
     }
 
-    public CharSequence getName() {
-        return this.b.getText();
+    public af2 getParticipant() {
+        return this.d;
     }
 
-    public TLRPC.User getUser() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public wg5 getRenderer() {
+        return this.c;
     }
 
     @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), 1073741824));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
     }
 
     @Override
-    public final void updateColors() {
-        int v0;
-        try {
-            this.h.setColor(cyb.v0(null, cyb.Pg, false));
-            if (this.d != null && this.c != null && (v0 = cyb.v0(null, this.n, false)) != this.s) {
-                this.s = v0;
-                a(this.n, v0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            bg4.g(e, true);
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int i3;
+        float f2;
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), 1073741824));
+            return;
         }
+        if (vf5.q5) {
+            f = 3.0f;
+        } else {
+            f = 2.0f;
+        }
+        int M = bm.q.x - (bm.M(14.0f) << 1);
+        if (vf5.q5) {
+            i3 = -bm.M(90.0f);
+        } else {
+            i3 = 0;
+        }
+        float f3 = M + i3;
+        if (vf5.r5) {
+            f2 = f3 / 2.0f;
+        } else {
+            f2 = f3 / f;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + bm.M(4.0f)), 1073741824));
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public void setRenderer(wg5 wg5Var) {
+        this.c = wg5Var;
     }
 }

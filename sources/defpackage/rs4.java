@@ -1,69 +1,43 @@
 package defpackage;
 
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-public abstract class rs4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public qs4 e;
-    public qs4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+import android.view.ViewParent;
+public final class rs4 implements Runnable {
+    public final byte a;
+    public final ss4 b;
 
-    public rs4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
-    }
-
-    public final void a() {
-        qs4 qs4Var = this.f;
-        View view = this.d;
-        if (qs4Var != null) {
-            view.removeCallbacks(qs4Var);
-        }
-        qs4 qs4Var2 = this.e;
-        if (qs4Var2 != null) {
-            view.removeCallbacks(qs4Var2);
-        }
-    }
-
-    public abstract yta b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        yta b = b();
-        if (b != null && b.a()) {
-            b.dismiss();
-            return true;
-        }
-        return true;
+    public rs4(ss4 ss4Var, byte b) {
+        this.a = b;
+        this.b = ss4Var;
     }
 
     @Override
-    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rs4.onTouch(android.view.View, android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        qs4 qs4Var = this.e;
-        if (qs4Var != null) {
-            this.d.removeCallbacks(qs4Var);
+    public final void run() {
+        byte b = this.a;
+        ss4 ss4Var = this.b;
+        switch (b) {
+            case 0:
+                ViewParent parent = ss4Var.d.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(true);
+                    return;
+                }
+                return;
+            default:
+                ss4Var.a();
+                View view = ss4Var.d;
+                if (view.isEnabled() && !view.isLongClickable() && ss4Var.c()) {
+                    view.getParent().requestDisallowInterceptTouchEvent(true);
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                    view.onTouchEvent(obtain);
+                    obtain.recycle();
+                    ss4Var.h = true;
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
     }
 }

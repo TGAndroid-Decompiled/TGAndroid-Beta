@@ -1,32 +1,85 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-public final class r9a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final u9a b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class r9a extends FrameLayout {
+    public final TextView a;
+    public final hb9 b;
+    public final ImageView c;
+    public float d;
+    public ValueAnimator e;
+    public final naa f;
 
-    public r9a(u9a u9aVar, byte b) {
-        this.a = b;
-        this.b = u9aVar;
+    public r9a(naa naaVar, Context context, boolean z) {
+        super(context);
+        int i;
+        this.f = naaVar;
+        LinearLayout i2 = qs9.i(context, 0);
+        if (z) {
+            i = 3;
+        } else {
+            i = 17;
+        }
+        addView(i2, j3f.e(-2, -2, i));
+        ?? imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.f(2131624313, 20, 20, null);
+        int i3 = eyb.Ff;
+        ayb aybVar = naaVar.a1;
+        gzb.s(imageView, i3, aybVar, PorterDuff.Mode.SRC_ATOP);
+        i2.addView((View) imageView, j3f.o(20, 20));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        gzb.X(textView, i3, aybVar);
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        i2.addView(textView, j3f.r(-2, -2, 17));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(2131232106);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        gzb.s(imageView2, eyb.Hf, aybVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView2, j3f.e(24, 24, 21));
+    }
+
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        b(z);
+    }
+
+    public final void b(boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.e = null;
+        }
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.d = f;
+        float M = (1.0f - this.d) * bm.M(-8.0f);
+        hb9 hb9Var = this.b;
+        hb9Var.setTranslationX(M);
+        this.a.setTranslationX((1.0f - this.d) * bm.M(-8.0f));
+        hb9Var.setAlpha(this.d);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        u9a u9aVar = this.b;
-        switch (b) {
-            case 0:
-                u9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u9aVar.W.i0.invalidate();
-                return;
-            case 1:
-                u9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u9aVar.W.i0.invalidate();
-                return;
-            default:
-                u9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u9aVar.W.i0.invalidate();
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), 1073741824));
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
+public final class msf extends qkf {
+    public final auf n;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class msf implements IInterface {
-    public final IBinder a;
-
-    public msf(IBinder iBinder) {
-        this.a = iBinder;
+    public msf(auf aufVar) {
+        this.n = aufVar;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final String a() {
+        zmf zmfVar = (zmf) this.n.a.get();
+        if (zmfVar == null) {
+            return "Completer object has been garbage collected, future will fail soon";
+        }
+        return jo4.x("tag=[", String.valueOf(zmfVar.a), "]");
     }
 }

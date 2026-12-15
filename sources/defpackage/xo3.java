@@ -16,10 +16,10 @@ public final class xo3 implements Runnable {
         jp3 jp3Var = this.b;
         switch (b) {
             case 0:
-                DictationAsr.T(jp3Var);
+                DictationAsr.U(jp3Var);
                 return;
             default:
-                DictationAsr.T(jp3Var);
+                DictationAsr.U(jp3Var);
                 return;
         }
     }

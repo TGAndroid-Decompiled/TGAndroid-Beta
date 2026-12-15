@@ -1,17 +1,6 @@
 package defpackage;
-public final class bye implements fz7 {
-    public static final bye a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class bye {
+    public static final java.io.Serializable a(defpackage.kq4 r4, defpackage.lq4 r5, defpackage.qz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bye.a(kq4, lq4, qz2):java.io.Serializable");
     }
 }

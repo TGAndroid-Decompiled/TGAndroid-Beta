@@ -1,5 +1,9 @@
 package defpackage;
+public final class ox5 extends w9d {
+    public final int b;
 
-import java.util.RandomAccess;
-public abstract class ox5 extends t3 implements RandomAccess {
+    public ox5(int i) {
+        super(20, "The end of the stream has been reached unexpectedly.");
+        this.b = i;
+    }
 }

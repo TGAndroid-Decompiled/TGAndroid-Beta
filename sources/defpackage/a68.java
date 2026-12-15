@@ -1,27 +1,26 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class a68 extends AnimatorListenerAdapter {
+public final class a68 implements Runnable {
     public final byte a;
-    public final b68 b;
+    public final c68 b;
+    public final oy c;
 
-    public a68(b68 b68Var, byte b) {
+    public a68(c68 c68Var, oy oyVar, byte b) {
         this.a = b;
-        this.b = b68Var;
+        this.b = c68Var;
+        this.c = oyVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        b68 b68Var = this.b;
+        oy oyVar = this.c;
+        c68 c68Var = this.b;
         switch (b) {
             case 0:
-                b68Var.K = null;
-                b68Var.f.f(new i38(this, (byte) 1));
+                c68Var.p(oyVar, true);
                 return;
             default:
-                b68Var.f.f(new i38(this, (byte) 2));
+                c68Var.f.f(new a68(c68Var, oyVar, (byte) 0));
                 return;
         }
     }

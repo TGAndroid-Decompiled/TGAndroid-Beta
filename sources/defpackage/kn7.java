@@ -1,24 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kn7 extends c4 {
-    public static final Parcelable.Creator<kn7> CREATOR = new q37((byte) 29);
-    public final boolean a;
-    public final int b;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class kn7 extends FutureTask {
+    public final ly a;
 
-    public kn7(int i, boolean z) {
-        this.a = z;
-        this.b = i;
+    public kn7(ly lyVar, jn7 jn7Var) {
+        super(jn7Var);
+        this.a = lyVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        m9f.s(parcel, r);
+    public final void done() {
+        ly lyVar = this.a;
+        AtomicBoolean atomicBoolean = lyVar.d;
+        try {
+            Object obj = get();
+            if (!atomicBoolean.get()) {
+                lyVar.b(obj);
+            }
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (!atomicBoolean.get()) {
+                lyVar.b(null);
+            }
+        } catch (ExecutionException e2) {
+            pfc.h("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            pfc.h("An error occurred while executing doInBackground()", th);
+        }
     }
 }

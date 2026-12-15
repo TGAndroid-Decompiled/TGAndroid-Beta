@@ -37,7 +37,7 @@ public final class ov1 implements gz2 {
     }
 
     @Override
-    public final s06 G(ViewGroup viewGroup) {
+    public final t06 G(ViewGroup viewGroup) {
         return null;
     }
 
@@ -50,7 +50,7 @@ public final class ov1 implements gz2 {
     public final void M() {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(this.b);
-        qga sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        rga sendMessagesHelper = this.d.a.getSendMessagesHelper();
         yd2 yd2Var = this.c;
         sendMessagesHelper.v0(yd2Var.getMessageObject(), arrayList, null);
         yd2Var.Z(true);
@@ -63,12 +63,12 @@ public final class ov1 implements gz2 {
             TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
             tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
             tL_inputStickerSetID.id = inputStickerSet.id;
-            peb pebVar = new peb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
+            qeb qebVar = new qeb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
             boolean U7 = gw1Var.U7();
-            pebVar.g0 = U7;
-            pebVar.h = U7;
-            pebVar.Y1 = z;
-            gw1Var.showDialog(pebVar);
+            qebVar.g0 = U7;
+            qebVar.h = U7;
+            qebVar.Y1 = z;
+            gw1Var.showDialog(qebVar);
         }
     }
 
@@ -147,7 +147,7 @@ public final class ov1 implements gz2 {
 
     @Override
     public final void q() {
-        qga sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        rga sendMessagesHelper = this.d.a.getSendMessagesHelper();
         yd2 yd2Var = this.c;
         sendMessagesHelper.v0(yd2Var.getMessageObject(), null, null);
         yd2Var.Z(true);
@@ -159,7 +159,7 @@ public final class ov1 implements gz2 {
     }
 
     @Override
-    public final ab7 x() {
+    public final bb7 x() {
         return this.c.getMessageObject();
     }
 
@@ -177,7 +177,7 @@ public final class ov1 implements gz2 {
     }
 
     @Override
-    public final void J(jga jgaVar) {
+    public final void J(kga kgaVar) {
     }
 
     @Override

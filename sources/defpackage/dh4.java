@@ -1,22 +1,21 @@
 package defpackage;
 public final class dh4 extends rz2 {
-    public eh4 a;
-    public Object b;
-    public Object c;
-    public ph4 d;
-    public Object e;
-    public final eh4 f;
-    public int h;
+    public fh4 a;
+    public mg4 b;
+    public boolean c;
+    public Object d;
+    public final fh4 e;
+    public int f;
 
-    public dh4(eh4 eh4Var, rz2 rz2Var) {
+    public dh4(fh4 fh4Var, rz2 rz2Var) {
         super(rz2Var);
-        this.f = eh4Var;
+        this.e = fh4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.b(null, this);
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.a(null, this);
     }
 }

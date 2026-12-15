@@ -3,9 +3,9 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-public final class t93 extends zpb implements gw4 {
+public final class t93 extends dqb implements hw4 {
     public Iterator a;
-    public ysa b;
+    public zsa b;
     public Object c;
     public byte d;
     public Object e;
@@ -27,7 +27,7 @@ public final class t93 extends zpb implements gw4 {
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
-        return ((t93) create(obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((t93) create(obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override

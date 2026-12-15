@@ -1,11 +1,21 @@
 package defpackage;
-public final class xj7 implements Runnable {
-    public final byte a;
-    public final zl7 b;
 
-    public xj7(zl7 zl7Var, byte b) {
-        this.a = b;
-        this.b = zl7Var;
+import java.util.ArrayList;
+public final class xj7 implements Runnable {
+    public final am7 a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final ArrayList e;
+    public final int f;
+
+    public xj7(am7 am7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
+        this.a = am7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.e = arrayList;
+        this.f = i3;
     }
 
     @Override

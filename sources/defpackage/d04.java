@@ -1,35 +1,104 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class d04 extends fve {
-    public final nk a;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
+public final class d04 extends PopupWindow {
+    public static Field f;
+    public static final g8 g = new Object();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final c04 c;
+    public boolean d;
+    public final int e;
 
-    public d04(nk nkVar) {
-        this.a = nkVar;
-    }
-
-    @Override
-    public final void a(Throwable th) {
-        ((h04) this.a.b).d(th);
-    }
-
-    @Override
-    public final void b(o9d o9dVar) {
-        nk nkVar = this.a;
-        nkVar.c = o9dVar;
-        nkVar.a = new vj2((o9d) nkVar.c, new bm2((byte) 19), ((h04) nkVar.b).h);
-        h04 h04Var = (h04) nkVar.b;
-        ArrayList arrayList = new ArrayList();
-        h04Var.a.writeLock().lock();
-        try {
-            h04Var.c = (byte) 1;
-            arrayList.addAll(h04Var.b);
-            h04Var.b.clear();
-            h04Var.a.writeLock().unlock();
-            h04Var.d.post(new f04(arrayList, h04Var.c, null));
-        } catch (Throwable th) {
-            h04Var.a.writeLock().unlock();
-            throw th;
+    public d04(c04 c04Var) {
+        super(c04Var);
+        float f2;
+        if (bm.R1()) {
+            f2 = 40.0f;
+        } else {
+            f2 = 32.0f;
         }
+        this.e = bm.M(f2);
+        this.c = c04Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        c04Var.setFocusableInTouchMode(true);
+        c04Var.setOnKeyListener(new y6(this, (byte) 3));
+    }
+
+    public final void a(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (this.a != null) {
+            if (view.getWindowToken() != null) {
+                viewTreeObserver = view.getViewTreeObserver();
+            } else {
+                viewTreeObserver = null;
+            }
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
+        }
+        if (this.a != null && (viewTreeObserver = this.b) != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.b.removeOnScrollChangedListener(this.a);
+            }
+            this.b = null;
+        }
+    }
+
+    @Override
+    public final void showAsDropDown(View view, int i, int i2) {
+        try {
+            super.showAsDropDown(view, i, i2);
+            a(view);
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a != null && (viewTreeObserver = this.b) != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.b.removeOnScrollChangedListener(this.a);
+            }
+            this.b = null;
+        }
+    }
+
+    @Override
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
+    }
+
+    @Override
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

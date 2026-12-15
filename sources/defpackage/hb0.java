@@ -61,7 +61,7 @@ public final class hb0 {
                         return true;
                     }
                     return false;
-                } else if (ct8.c(i2, i)) {
+                } else if (dt8.c(i2, i)) {
                     return true;
                 } else {
                     return false;
@@ -108,7 +108,7 @@ public final class hb0 {
         int i5 = (i4 ^ hashCode4) * 1000003;
         int i6 = this.e;
         if (i6 != 0) {
-            i = ct8.F(i6);
+            i = dt8.F(i6);
         }
         return i5 ^ i;
     }

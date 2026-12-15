@@ -1,30 +1,18 @@
 package defpackage;
+public final class j8b implements ov7 {
+    public final boolean[] a;
+    public final vy0[] b;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class j8b extends ClickableSpan {
-    public final vy0[] a;
-    public final long b;
-
-    public j8b(vy0[] vy0VarArr, long j) {
-        this.a = vy0VarArr;
-        this.b = j;
+    public j8b(boolean[] zArr, vy0[] vy0VarArr) {
+        this.a = zArr;
+        this.b = vy0VarArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(gw1.da(this.b));
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        vy0 vy0Var;
+        if (i == sv7.D3 && this.a[0] && (vy0Var = this.b[0]) != null) {
+            vy0Var.dismiss();
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

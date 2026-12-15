@@ -7,17 +7,17 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class u71 implements xmc {
+public final class u71 implements zmc {
     public final byte a;
     public final int b;
     public final Object c;
     public final Object d;
 
-    public u71(int i, c1 c1Var, ni7 ni7Var) {
+    public u71(int i, c1 c1Var, oi7 oi7Var) {
         this.a = (byte) 6;
         this.b = i;
         this.c = c1Var;
-        this.d = ni7Var;
+        this.d = oi7Var;
     }
 
     @Override
@@ -25,7 +25,7 @@ public final class u71 implements xmc {
         switch (this.a) {
             case 0:
                 float f = this.b;
-                ((p) this.c).a(Float.valueOf((m4f.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
+                ((p) this.c).a(Float.valueOf((o4f.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
                 return;
             case 1:
                 e eVar = (e) this.c;
@@ -34,32 +34,32 @@ public final class u71 implements xmc {
                 eVar.showDialog(new vp2(eVar.getContext(), chat, -chat2.id, new kr2(eVar, this.b, chat2, chat, (byte) 0)));
                 return;
             case 2:
-                mr4 mr4Var = (mr4) this.c;
+                nr4 nr4Var = (nr4) this.c;
                 int i = this.b;
-                mr4Var.r2 = ((Boolean) obj).booleanValue();
-                mr4Var.dismiss();
-                ((xmc) this.d).a(Integer.valueOf(i));
+                nr4Var.r2 = ((Boolean) obj).booleanValue();
+                nr4Var.dismiss();
+                ((zmc) this.d).a(Integer.valueOf(i));
                 return;
             case 3:
-                j39 j39Var = (j39) this.c;
+                k39 k39Var = (k39) this.c;
                 int i2 = this.b;
                 ArrayList arrayList = (ArrayList) obj;
-                e eVar2 = j39Var.a;
-                t6b t6bVar = j39Var.e;
-                t6bVar.a(i2, arrayList);
-                ((f39) this.d).g(true);
-                j39Var.f(true);
-                j39Var.r();
-                TL_stars.TL_starGiftCollection c = t6bVar.c(i2);
+                e eVar2 = k39Var.a;
+                u6b u6bVar = k39Var.e;
+                u6bVar.a(i2, arrayList);
+                ((g39) this.d).g(true);
+                k39Var.f(true);
+                k39Var.r();
+                TL_stars.TL_starGiftCollection c = u6bVar.c(i2);
                 if (c != null) {
                     if (arrayList.size() > 1) {
-                        e41 R = m41.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), bm.V2(hi6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
+                        e41 R = m41.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), bm.V2(ii6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
                         R.s = false;
                         R.j();
                         return;
                     } else if (arrayList.size() == 1) {
                         TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
-                        e41 R2 = m41.b0(eVar2).R(savedStarGift.gift.getDocument(), bm.V2(hi6.a0(null, null, 2131750344, s4b.p1(savedStarGift.gift), c.title)));
+                        e41 R2 = m41.b0(eVar2).R(savedStarGift.gift.getDocument(), bm.V2(ii6.a0(null, null, 2131750344, t4b.p1(savedStarGift.gift), c.title)));
                         R2.s = false;
                         R2.j();
                         return;
@@ -69,13 +69,13 @@ public final class u71 implements xmc {
                 }
                 return;
             case 4:
-                bm.f3(new pla((TLRPC.UserFull) obj, (hv0) this.c, this.b, (TLRPC.User) this.d, (byte) 0));
+                bm.f3(new qla((TLRPC.UserFull) obj, (hv0) this.c, this.b, (TLRPC.User) this.d, (byte) 0));
                 return;
             case 5:
-                Utilities.i.b(new ae7((idb) this.c, this.b, (List) obj, new ArrayList(), (ui8) this.d, (byte) 29));
+                Utilities.i.b(new be7((jdb) this.c, this.b, (List) obj, new ArrayList(), (vi8) this.d, (byte) 29));
                 return;
             case 6:
-                bm.f3(new pla(this.b, (c1) this.c, (SparseIntArray) obj, (ni7) this.d, (byte) 12));
+                bm.f3(new qla(this.b, (c1) this.c, (SparseIntArray) obj, (oi7) this.d, (byte) 13));
                 return;
             default:
                 ((boolean[]) this.c)[this.b] = ((Boolean) obj).booleanValue();

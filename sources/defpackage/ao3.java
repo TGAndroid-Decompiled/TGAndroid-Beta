@@ -43,20 +43,20 @@ public final class ao3 implements RequestDelegate {
                 ArrayList arrayList = new ArrayList();
                 if (tL_error == null) {
                     TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    to6 to6Var = new to6();
-                    to6 to6Var2 = new to6();
+                    uo6 uo6Var = new uo6();
+                    uo6 uo6Var2 = new uo6();
                     for (int i4 = 0; i4 < messages_messages.chats.size(); i4++) {
                         TLRPC.Chat chat = messages_messages.chats.get(i4);
-                        to6Var.k(chat.id, chat);
+                        uo6Var.k(chat.id, chat);
                     }
                     for (int i5 = 0; i5 < messages_messages.users.size(); i5++) {
                         TLRPC.User user = messages_messages.users.get(i5);
-                        to6Var2.k(user.id, user);
+                        uo6Var2.k(user.id, user);
                     }
                     for (int i6 = 0; i6 < messages_messages.messages.size(); i6++) {
-                        ab7 ab7Var = new ab7(lo3Var.t0, messages_messages.messages.get(i6), to6Var2, to6Var, false, true);
-                        arrayList.add(ab7Var);
-                        ab7Var.O5(str, true);
+                        bb7 bb7Var = new bb7(lo3Var.t0, messages_messages.messages.get(i6), uo6Var2, uo6Var, false, true);
+                        arrayList.add(bb7Var);
+                        bb7Var.O5(str, true);
                     }
                 }
                 bm.f3(new bo3(lo3Var, i2, i3, tL_error, str, tLObject, tL_messages_search, arrayList, (byte) 0));
@@ -72,30 +72,30 @@ public final class ao3 implements RequestDelegate {
                 ArrayList arrayList2 = new ArrayList();
                 if (tL_error == null) {
                     TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
-                    to6 to6Var3 = new to6();
-                    to6 to6Var4 = new to6();
+                    uo6 uo6Var3 = new uo6();
+                    uo6 uo6Var4 = new uo6();
                     int i10 = 0;
                     while (i10 < messages_messages2.chats.size()) {
                         TLRPC.Chat chat2 = messages_messages2.chats.get(i10);
-                        to6Var3.k(chat2.id, chat2);
+                        uo6Var3.k(chat2.id, chat2);
                         i10++;
                         arrayList2 = arrayList2;
                     }
                     ArrayList arrayList3 = arrayList2;
                     for (int i11 = 0; i11 < messages_messages2.users.size(); i11++) {
                         TLRPC.User user2 = messages_messages2.users.get(i11);
-                        to6Var4.k(user2.id, user2);
+                        uo6Var4.k(user2.id, user2);
                     }
                     int i12 = 0;
                     while (i12 < messages_messages2.messages.size()) {
-                        to6 to6Var5 = to6Var3;
-                        to6 to6Var6 = to6Var4;
-                        ab7 ab7Var2 = new ab7(lo3Var2.t0, messages_messages2.messages.get(i12), to6Var6, to6Var5, false, true);
-                        arrayList3.add(ab7Var2);
-                        ab7Var2.O5(str2, z2);
+                        uo6 uo6Var5 = uo6Var3;
+                        uo6 uo6Var6 = uo6Var4;
+                        bb7 bb7Var2 = new bb7(lo3Var2.t0, messages_messages2.messages.get(i12), uo6Var6, uo6Var5, false, true);
+                        arrayList3.add(bb7Var2);
+                        bb7Var2.O5(str2, z2);
                         i12++;
-                        to6Var4 = to6Var6;
-                        to6Var3 = to6Var5;
+                        uo6Var4 = uo6Var6;
+                        uo6Var3 = uo6Var5;
                         z2 = true;
                     }
                     arrayList2 = arrayList3;
@@ -106,11 +106,11 @@ public final class ao3 implements RequestDelegate {
                     int i13 = 0;
                     while (i13 < messages_messages3.messages.size()) {
                         TLRPC.Message message = messages_messages3.messages.get(i13);
-                        long B0 = ab7.B0(message);
+                        long B0 = bb7.B0(message);
                         if (message.out) {
-                            concurrentHashMap = lj7.s1(i9).S;
+                            concurrentHashMap = mj7.s1(i9).S;
                         } else {
-                            concurrentHashMap = lj7.s1(i9).R;
+                            concurrentHashMap = mj7.s1(i9).R;
                         }
                         TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal2 = tL_messages_searchGlobal;
                         if (((Integer) concurrentHashMap.get(Long.valueOf(B0))) == null) {
@@ -125,35 +125,35 @@ public final class ao3 implements RequestDelegate {
                     bm.f3(bo3Var);
                     return;
                 } else {
-                    zl7.a0(i9).a.b(new g33(lo3Var2, hashSet, bo3Var, (byte) 5));
+                    am7.a0(i9).a.b(new g33(lo3Var2, hashSet, bo3Var, (byte) 5));
                     return;
                 }
             default:
-                gf4 gf4Var = (gf4) this.b;
-                ff4 ff4Var = (ff4) this.c;
+                hf4 hf4Var = (hf4) this.b;
+                gf4 gf4Var = (gf4) this.c;
                 int i14 = this.d;
                 int i15 = this.e;
                 TLObject tLObject2 = this.f;
-                if (ff4Var.k) {
-                    bg4.d("received chunk but definitely cancelled offset=" + ff4Var.e + " size=" + ff4Var.c + " token=" + ff4Var.a);
+                if (gf4Var.k) {
+                    cg4.d("received chunk but definitely cancelled offset=" + gf4Var.e + " size=" + gf4Var.c + " token=" + gf4Var.a);
                     return;
                 }
-                if (ff4Var.j) {
-                    bg4.d("received cancelled chunk after cancelRequests! offset=" + ff4Var.e + " size=" + ff4Var.c + " token=" + ff4Var.a);
+                if (gf4Var.j) {
+                    cg4.d("received cancelled chunk after cancelRequests! offset=" + gf4Var.e + " size=" + gf4Var.c + " token=" + gf4Var.a);
                 }
-                if (!gf4Var.G0.contains(ff4Var)) {
-                    if (gf4Var.H0.contains(ff4Var)) {
+                if (!hf4Var.G0.contains(gf4Var)) {
+                    if (hf4Var.H0.contains(gf4Var)) {
                         int i16 = 0;
                         boolean z3 = false;
-                        while (i16 < gf4Var.G0.size()) {
-                            ff4 ff4Var2 = (ff4) gf4Var.G0.get(i16);
-                            if (ff4Var2 != null && ff4Var2 != ff4Var) {
+                        while (i16 < hf4Var.G0.size()) {
+                            gf4 gf4Var2 = (gf4) hf4Var.G0.get(i16);
+                            if (gf4Var2 != null && gf4Var2 != gf4Var) {
                                 z = z3;
-                                if (ff4Var2.e == ff4Var.e && ff4Var2.c == ff4Var.c) {
-                                    bg4.d("received cancelled chunk faster than new one! received=" + ff4Var.a + " new=" + ff4Var2.a);
-                                    ArrayList arrayList4 = gf4Var.G0;
+                                if (gf4Var2.e == gf4Var.e && gf4Var2.c == gf4Var.c) {
+                                    cg4.d("received cancelled chunk faster than new one! received=" + gf4Var.a + " new=" + gf4Var2.a);
+                                    ArrayList arrayList4 = hf4Var.G0;
                                     if (!z) {
-                                        arrayList4.set(i16, ff4Var);
+                                        arrayList4.set(i16, gf4Var);
                                         z3 = true;
                                         i16++;
                                     } else {
@@ -172,172 +172,172 @@ public final class ao3 implements RequestDelegate {
                     }
                 }
                 int i17 = 0;
-                while (i17 < gf4Var.H0.size()) {
-                    ff4 ff4Var3 = (ff4) gf4Var.H0.get(i17);
-                    if (ff4Var3 != null && ff4Var3 != ff4Var && ff4Var3.e == ff4Var.e && ff4Var3.c == ff4Var.c) {
-                        bg4.d("received new chunk faster than cancelled one! received=" + ff4Var.a + " cancelled=" + ff4Var3.a);
-                        gf4Var.H0.remove(i17);
+                while (i17 < hf4Var.H0.size()) {
+                    gf4 gf4Var3 = (gf4) hf4Var.H0.get(i17);
+                    if (gf4Var3 != null && gf4Var3 != gf4Var && gf4Var3.e == gf4Var.e && gf4Var3.c == gf4Var.c) {
+                        cg4.d("received new chunk faster than cancelled one! received=" + gf4Var.a + " cancelled=" + gf4Var3.a);
+                        hf4Var.H0.remove(i17);
                         i17 += -1;
                     }
                     i17++;
                 }
                 if (o21.a) {
                     StringBuilder sb = new StringBuilder("debug_loading: ");
-                    sb.append(gf4Var.L0.getName());
+                    sb.append(hf4Var.L0.getName());
                     sb.append(" time=");
-                    sb.append(System.currentTimeMillis() - ff4Var.b);
+                    sb.append(System.currentTimeMillis() - gf4Var.b);
                     sb.append(" dcId=");
                     sb.append(i14);
                     sb.append(" cdn=");
-                    sb.append(gf4Var.u0);
+                    sb.append(hf4Var.u0);
                     sb.append(" conType=");
                     sb.append(i15);
                     sb.append(" reqId");
-                    o40.q(ff4Var.a, sb);
+                    o40.q(gf4Var.a, sb);
                 }
-                if (ff4Var == gf4Var.f0) {
-                    ct8.r(gf4Var.f0.e, new StringBuilder("frame get request completed "));
-                    gf4Var.f0 = null;
+                if (gf4Var == hf4Var.f0) {
+                    dt8.r(hf4Var.f0.e, new StringBuilder("frame get request completed "));
+                    hf4Var.f0 = null;
                 }
                 if (tL_error != null) {
-                    Runnable runnable = ff4Var.l;
+                    Runnable runnable = gf4Var.l;
                     if (runnable != null) {
                         runnable.run();
                     }
                     if (tL_error.code == -2000) {
-                        gf4Var.G0.remove(ff4Var);
-                        long j = gf4Var.Q;
-                        long j2 = ff4Var.c;
-                        gf4Var.Q = j - j2;
-                        ArrayList arrayList5 = gf4Var.O;
-                        long j3 = ff4Var.e;
-                        gf4.l(j3, j2 + j3, arrayList5);
+                        hf4Var.G0.remove(gf4Var);
+                        long j = hf4Var.Q;
+                        long j2 = gf4Var.c;
+                        hf4Var.Q = j - j2;
+                        ArrayList arrayList5 = hf4Var.O;
+                        long j3 = gf4Var.e;
+                        hf4.l(j3, j2 + j3, arrayList5);
                         return;
-                    } else if (xg4.r(tL_error.text)) {
-                        gf4Var.n(ff4Var);
+                    } else if (yg4.r(tL_error.text)) {
+                        hf4Var.n(gf4Var);
                         return;
                     } else if ((tLObject2 instanceof TLRPC.TL_upload_getCdnFile) && tL_error.text.equals("FILE_TOKEN_INVALID")) {
-                        gf4Var.u0 = false;
-                        gf4Var.c(ff4Var, false, false);
-                        gf4Var.q(i15);
+                        hf4Var.u0 = false;
+                        hf4Var.c(gf4Var, false, false);
+                        hf4Var.q(i15);
                         return;
                     }
                 }
                 if (tLObject instanceof TLRPC.TL_upload_fileCdnRedirect) {
                     TLRPC.TL_upload_fileCdnRedirect tL_upload_fileCdnRedirect = (TLRPC.TL_upload_fileCdnRedirect) tLObject;
                     if (!tL_upload_fileCdnRedirect.file_hashes.isEmpty()) {
-                        if (gf4Var.q0 == null) {
-                            gf4Var.q0 = new HashMap();
+                        if (hf4Var.q0 == null) {
+                            hf4Var.q0 = new HashMap();
                         }
                         for (int i18 = 0; i18 < tL_upload_fileCdnRedirect.file_hashes.size(); i18++) {
                             TLRPC.TL_fileHash tL_fileHash = tL_upload_fileCdnRedirect.file_hashes.get(i18);
-                            gf4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
+                            hf4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
                         }
                     }
                     byte[] bArr2 = tL_upload_fileCdnRedirect.encryption_iv;
                     if (bArr2 != null && (bArr = tL_upload_fileCdnRedirect.encryption_key) != null && bArr2.length == 16 && bArr.length == 32) {
-                        gf4Var.u0 = true;
-                        if (gf4Var.P == null) {
+                        hf4Var.u0 = true;
+                        if (hf4Var.P == null) {
                             ArrayList arrayList6 = new ArrayList();
-                            gf4Var.P = arrayList6;
-                            arrayList6.add(new ef4(0L, gf4Var.q));
+                            hf4Var.P = arrayList6;
+                            arrayList6.add(new ff4(0L, hf4Var.q));
                         }
-                        gf4Var.y0 = tL_upload_fileCdnRedirect.dc_id;
-                        gf4Var.v0 = tL_upload_fileCdnRedirect.encryption_iv;
-                        gf4Var.w0 = tL_upload_fileCdnRedirect.encryption_key;
-                        gf4Var.x0 = tL_upload_fileCdnRedirect.file_token;
-                        gf4Var.c(ff4Var, false, false);
-                        gf4Var.q(i15);
+                        hf4Var.y0 = tL_upload_fileCdnRedirect.dc_id;
+                        hf4Var.v0 = tL_upload_fileCdnRedirect.encryption_iv;
+                        hf4Var.w0 = tL_upload_fileCdnRedirect.encryption_key;
+                        hf4Var.x0 = tL_upload_fileCdnRedirect.file_token;
+                        hf4Var.c(gf4Var, false, false);
+                        hf4Var.q(i15);
                         return;
                     }
-                    Runnable runnable2 = ff4Var.l;
+                    Runnable runnable2 = gf4Var.l;
                     if (runnable2 != null) {
                         runnable2.run();
                     }
                     TLRPC.TL_error tL_error2 = new TLRPC.TL_error();
                     tL_error2.text = "bad redirect response";
                     tL_error2.code = 400;
-                    gf4Var.k(ff4Var, tL_error2);
+                    hf4Var.k(gf4Var, tL_error2);
                     return;
                 } else if (tLObject instanceof TLRPC.TL_upload_cdnFileReuploadNeeded) {
-                    if (!gf4Var.z0) {
-                        gf4Var.c(ff4Var, false, false);
-                        gf4Var.z0 = true;
+                    if (!hf4Var.z0) {
+                        hf4Var.c(gf4Var, false, false);
+                        hf4Var.z0 = true;
                         TLRPC.TL_upload_reuploadCdnFile tL_upload_reuploadCdnFile = new TLRPC.TL_upload_reuploadCdnFile();
-                        tL_upload_reuploadCdnFile.file_token = gf4Var.x0;
+                        tL_upload_reuploadCdnFile.file_token = hf4Var.x0;
                         tL_upload_reuploadCdnFile.request_token = ((TLRPC.TL_upload_cdnFileReuploadNeeded) tLObject).request_token;
-                        ConnectionsManager.getInstance(gf4Var.R).sendRequest(tL_upload_reuploadCdnFile, new wh7(gf4Var, i15, ff4Var, (byte) 6), null, null, 0, gf4Var.T, 1, true);
+                        ConnectionsManager.getInstance(hf4Var.R).sendRequest(tL_upload_reuploadCdnFile, new xh7(hf4Var, i15, gf4Var, (byte) 6), null, null, 0, hf4Var.T, 1, true);
                         return;
                     }
                     return;
                 } else {
                     if (tLObject instanceof TLRPC.TL_upload_file) {
-                        ff4Var.f = (TLRPC.TL_upload_file) tLObject;
+                        gf4Var.f = (TLRPC.TL_upload_file) tLObject;
                     } else if (tLObject instanceof TLRPC.TL_upload_webFile) {
                         TLRPC.TL_upload_webFile tL_upload_webFile = (TLRPC.TL_upload_webFile) tLObject;
-                        ff4Var.g = tL_upload_webFile;
-                        if (gf4Var.b0 == 0 && (i = tL_upload_webFile.size) != 0) {
-                            gf4Var.b0 = i;
+                        gf4Var.g = tL_upload_webFile;
+                        if (hf4Var.b0 == 0 && (i = tL_upload_webFile.size) != 0) {
+                            hf4Var.b0 = i;
                         }
                     } else {
-                        ff4Var.h = (TLRPC.TL_upload_cdnFile) tLObject;
+                        gf4Var.h = (TLRPC.TL_upload_cdnFile) tLObject;
                     }
                     if (tLObject != null) {
-                        int i19 = gf4Var.b1;
+                        int i19 = hf4Var.b1;
                         if (i19 == 50331648) {
-                            wbb.c(gf4Var.R).f(tLObject.networkType, 3, tLObject.getObjectSize() + 4);
+                            xbb.c(hf4Var.R).f(tLObject.networkType, 3, tLObject.getObjectSize() + 4);
                         } else if (i19 == 33554432) {
-                            wbb.c(gf4Var.R).f(tLObject.networkType, 2, tLObject.getObjectSize() + 4);
+                            xbb.c(hf4Var.R).f(tLObject.networkType, 2, tLObject.getObjectSize() + 4);
                         } else if (i19 == 16777216) {
-                            wbb.c(gf4Var.R).f(tLObject.networkType, 4, tLObject.getObjectSize() + 4);
+                            xbb.c(hf4Var.R).f(tLObject.networkType, 4, tLObject.getObjectSize() + 4);
                         } else if (i19 == 67108864) {
-                            String str3 = gf4Var.P0;
-                            if (str3 != null && (str3.toLowerCase().endsWith("mp3") || gf4Var.P0.toLowerCase().endsWith("m4a"))) {
-                                wbb.c(gf4Var.R).f(tLObject.networkType, 7, tLObject.getObjectSize() + 4);
+                            String str3 = hf4Var.P0;
+                            if (str3 != null && (str3.toLowerCase().endsWith("mp3") || hf4Var.P0.toLowerCase().endsWith("m4a"))) {
+                                xbb.c(hf4Var.R).f(tLObject.networkType, 7, tLObject.getObjectSize() + 4);
                             } else {
-                                wbb.c(gf4Var.R).f(tLObject.networkType, 5, tLObject.getObjectSize() + 4);
+                                xbb.c(hf4Var.R).f(tLObject.networkType, 5, tLObject.getObjectSize() + 4);
                             }
                         }
                     }
                     if (tL_error == null && tLObject != null) {
                         int objectSize = tLObject.getObjectSize();
                         long elapsedRealtime = SystemClock.elapsedRealtime();
-                        long j4 = gf4Var.g1;
-                        if (j4 != 0 && elapsedRealtime - gf4Var.h1 <= 2000) {
-                            long j5 = gf4Var.i1 + objectSize;
-                            gf4Var.i1 = j5;
-                            int i20 = gf4Var.j1 + 1;
-                            gf4Var.j1 = i20;
+                        long j4 = hf4Var.g1;
+                        if (j4 != 0 && elapsedRealtime - hf4Var.h1 <= 2000) {
+                            long j5 = hf4Var.i1 + objectSize;
+                            hf4Var.i1 = j5;
+                            int i20 = hf4Var.j1 + 1;
+                            hf4Var.j1 = i20;
                             if (i20 >= 2 && j5 >= 131072) {
                                 long j6 = elapsedRealtime - j4;
                                 if (j6 >= 500) {
                                     long j7 = j5 << 3;
-                                    synchronized (ot3.class) {
+                                    synchronized (pt3.class) {
                                         if (j7 > 0 && j6 > 0) {
                                             double d = (j7 * 1000.0d) / j6;
                                             long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                                            long j8 = ot3.b;
+                                            long j8 = pt3.b;
                                             if (j8 != 0 && elapsedRealtime2 - j8 <= 60000) {
-                                                d = (d * 0.3d) + (ot3.a * 0.7d);
+                                                d = (d * 0.3d) + (pt3.a * 0.7d);
                                             }
-                                            ot3.a = d;
-                                            ot3.b = elapsedRealtime2;
+                                            pt3.a = d;
+                                            pt3.b = elapsedRealtime2;
                                         }
                                     }
-                                    gf4Var.g1 = elapsedRealtime;
-                                    gf4Var.i1 = 0L;
-                                    gf4Var.j1 = 0;
+                                    hf4Var.g1 = elapsedRealtime;
+                                    hf4Var.i1 = 0L;
+                                    hf4Var.j1 = 0;
                                 }
                             }
                         } else {
-                            gf4Var.g1 = elapsedRealtime;
-                            gf4Var.i1 = 0L;
-                            gf4Var.j1 = 0;
+                            hf4Var.g1 = elapsedRealtime;
+                            hf4Var.i1 = 0L;
+                            hf4Var.j1 = 0;
                         }
-                        gf4Var.h1 = elapsedRealtime;
+                        hf4Var.h1 = elapsedRealtime;
                     }
-                    gf4Var.k(ff4Var, tL_error);
-                    Runnable runnable3 = ff4Var.l;
+                    hf4Var.k(gf4Var, tL_error);
+                    Runnable runnable3 = gf4Var.l;
                     if (runnable3 != null) {
                         runnable3.run();
                         return;

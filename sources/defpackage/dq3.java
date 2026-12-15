@@ -169,9 +169,9 @@ public final class dq3 {
             return null;
         }
         if (z) {
-            iArr = (int[]) h5b.V.clone();
+            iArr = (int[]) i5b.V.clone();
         } else {
-            iArr = (int[]) h5b.W.clone();
+            iArr = (int[]) i5b.W.clone();
         }
         for (int i = 0; i < iArr.length; i++) {
             iArr[i] = e(iArr[i]);
@@ -229,10 +229,10 @@ public final class dq3 {
         }
         float sin = (((float) Math.sin((0.9f * f12) + atan2)) * 0.5f) + 0.5f;
         float sin2 = (((float) Math.sin((1.3f * max) + ((atan2 * 2.0f) - (f12 * 0.6f)))) * 0.5f) + 0.5f;
-        float z = io4.z(f10, f9, sin, f9);
-        float z2 = io4.z(f5, f3, sin, f3);
-        float z3 = io4.z(f6, f4, sin, f4);
-        int rgb = Color.rgb(Math.round(Math.min(1.0f, io4.z(f7, z, sin2, z)) * 255.0f), Math.round(Math.min(1.0f, io4.z(f11, z2, sin2, z2)) * 255.0f), Math.round(Math.min(1.0f, io4.z(f8, z3, sin2, z3)) * 255.0f));
+        float z = jo4.z(f10, f9, sin, f9);
+        float z2 = jo4.z(f5, f3, sin, f3);
+        float z3 = jo4.z(f6, f4, sin, f4);
+        int rgb = Color.rgb(Math.round(Math.min(1.0f, jo4.z(f7, z, sin2, z)) * 255.0f), Math.round(Math.min(1.0f, jo4.z(f11, z2, sin2, z2)) * 255.0f), Math.round(Math.min(1.0f, jo4.z(f8, z3, sin2, z3)) * 255.0f));
         if (this.h) {
             return e(rgb);
         }
@@ -293,7 +293,7 @@ public final class dq3 {
                         f6 = eq3.d(f12);
                         f3 = eq3.d(f13);
                         c = 1;
-                        f8 = ps9.y(f10, 0.16f, 0.95f, f8);
+                        f8 = qs9.y(f10, 0.16f, 0.95f, f8);
                     } else {
                         c = 1;
                         f6 = h2 - 28.0f;

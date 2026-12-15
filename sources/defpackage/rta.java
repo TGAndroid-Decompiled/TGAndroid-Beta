@@ -1,136 +1,113 @@
 package defpackage;
 
-import android.app.Person;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.LocusId;
 import android.content.pm.ShortcutInfo;
 import android.os.Build;
 import android.os.PersistableBundle;
 import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import java.util.Arrays;
 public final class rta {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public rf8[] i;
-    public Set j;
-    public sk6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+    public final sta a;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new qta(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
-    }
-
-    public final Intent b() {
-        Intent[] intentArr = this.c;
-        return intentArr[intentArr.length - 1];
-    }
-
-    public final ShortcutInfo c() {
-        String str;
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(t0f.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            rf8[] rf8VarArr = this.i;
-            if (rf8VarArr != null && rf8VarArr.length > 0) {
-                int length = rf8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    rf8 rf8Var = this.i[i];
-                    rf8Var.getClass();
-                    personArr[i] = gp.G(rf8Var);
-                    i++;
-                }
-                intents.setPersons(personArr);
-            }
-            sk6 sk6Var = this.k;
-            if (sk6Var != null) {
-                intents.setLocusId(sk6Var.b);
-            }
-            intents.setLongLived(this.l);
+    public rta(Context context, ShortcutInfo shortcutInfo) {
+        sf8[] sf8VarArr;
+        String string;
+        ?? obj = new Object();
+        this.a = obj;
+        obj.a = context;
+        obj.b = shortcutInfo.getId();
+        shortcutInfo.getPackage();
+        Intent[] intents = shortcutInfo.getIntents();
+        obj.c = (Intent[]) Arrays.copyOf(intents, intents.length);
+        obj.d = shortcutInfo.getActivity();
+        obj.e = shortcutInfo.getShortLabel();
+        obj.f = shortcutInfo.getLongLabel();
+        obj.g = shortcutInfo.getDisabledMessage();
+        if (Build.VERSION.SDK_INT >= 28) {
+            shortcutInfo.getDisabledReason();
         } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
+            shortcutInfo.isEnabled();
+        }
+        obj.j = shortcutInfo.getCategories();
+        PersistableBundle extras = shortcutInfo.getExtras();
+        tk6 tk6Var = null;
+        if (extras != null && extras.containsKey("extraPersonCount")) {
+            int i = extras.getInt("extraPersonCount");
+            sf8VarArr = new sf8[i];
+            int i2 = 0;
+            while (i2 < i) {
+                StringBuilder sb = new StringBuilder("extraPerson_");
+                int i3 = i2 + 1;
+                sb.append(i3);
+                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
+                String string2 = persistableBundle.getString("name");
+                String string3 = persistableBundle.getString("uri");
+                String string4 = persistableBundle.getString("key");
+                boolean z = persistableBundle.getBoolean("isBot");
+                boolean z2 = persistableBundle.getBoolean("isImportant");
+                ?? obj2 = new Object();
+                obj2.a = string2;
+                obj2.b = null;
+                obj2.c = string3;
+                obj2.d = string4;
+                obj2.e = z;
+                obj2.f = z2;
+                sf8VarArr[i2] = obj2;
+                i2 = i3;
             }
-            rf8[] rf8VarArr2 = this.i;
-            if (rf8VarArr2 != null && rf8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", rf8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    rf8 rf8Var2 = this.i[i];
-                    rf8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = rf8Var2.a;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
-                    } else {
-                        str = null;
-                    }
-                    persistableBundle4.putString("name", str);
-                    persistableBundle4.putString("uri", rf8Var2.c);
-                    persistableBundle4.putString("key", rf8Var2.d);
-                    persistableBundle4.putBoolean("isBot", rf8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", rf8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
+        } else {
+            sf8VarArr = 0;
+        }
+        obj.i = sf8VarArr;
+        shortcutInfo.getUserHandle();
+        shortcutInfo.getLastChangedTimestamp();
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 30) {
+            shortcutInfo.isCached();
+        }
+        shortcutInfo.isDynamic();
+        shortcutInfo.isPinned();
+        shortcutInfo.isDeclaredInManifest();
+        shortcutInfo.isImmutable();
+        shortcutInfo.isEnabled();
+        shortcutInfo.hasKeyFieldsOnly();
+        sta staVar = this.a;
+        if (i4 >= 29) {
+            if (shortcutInfo.getLocusId() != null) {
+                LocusId locusId = shortcutInfo.getLocusId();
+                z7f.a(locusId, "locusId cannot be null");
+                String id = locusId.getId();
+                if (!TextUtils.isEmpty(id)) {
+                    tk6Var = new tk6(id);
+                } else {
+                    hi6.j("id cannot be empty");
+                    throw null;
                 }
             }
-            sk6 sk6Var2 = this.k;
-            if (sk6Var2 != null) {
-                this.n.putString("extraLocusId", sk6Var2.a);
+        } else {
+            PersistableBundle extras2 = shortcutInfo.getExtras();
+            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
+                tk6Var = new tk6(string);
             }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.l(intents);
+        staVar.k = tk6Var;
+        this.a.m = shortcutInfo.getRank();
+        this.a.n = shortcutInfo.getExtras();
+    }
+
+    public final sta a() {
+        sta staVar = this.a;
+        if (!TextUtils.isEmpty(staVar.e)) {
+            Intent[] intentArr = staVar.c;
+            if (intentArr != null && intentArr.length != 0) {
+                return staVar;
+            }
+            hi6.j("Shortcut must have an intent");
+            return null;
         }
-        return intents.build();
+        hi6.j("Shortcut must have a non-empty label");
+        return null;
     }
 }

@@ -1,54 +1,76 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class d9c extends nb6 {
-    public boolean I;
-    public final z9c J;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class d9c implements e6, xi7, v02, wz7, vf9 {
+    public final bac a;
 
-    public d9c(z9c z9cVar) {
-        this.J = z9cVar;
+    public d9c(bac bacVar) {
+        this.a = bacVar;
     }
 
     @Override
-    public final void a0(yj2 yj2Var, bh9 bh9Var) {
-        boolean z = o21.a;
-        try {
-            super.a0(yj2Var, bh9Var);
-        } catch (IndexOutOfBoundsException e) {
-            bg4.g(e, true);
-            bm.f3(new cub(this, (byte) 16));
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.L0(tL_error);
+    }
+
+    @Override
+    public final void d(boolean z, boolean z2) {
+        bac bacVar = this.a;
+        bacVar.V0.j(bacVar.S0.b(), z, z2);
+    }
+
+    @Override
+    public final boolean mo5g(float f, float f2, int i, View view) {
+        return this.a.K0(view, f);
+    }
+
+    @Override
+    public final void i(Canvas canvas, float f, Rect rect, Paint paint) {
+        if (hoa.f()) {
+            bac bacVar = this.a;
+            if (bacVar.j1 != null) {
+                canvas.save();
+                canvas.translate(0.0f, -f);
+                bacVar.j1.J(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
+                canvas.restore();
+                int alpha = paint.getAlpha();
+                paint.setAlpha(178);
+                canvas.drawRect(rect, paint);
+                paint.setAlpha(alpha);
+                return;
+            }
         }
+        canvas.drawRect(rect, paint);
     }
 
     @Override
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
-    }
-
-    @Override
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.J.O.getPaddingTop();
+    public final pdd r1(View view, pdd pddVar) {
+        int i = pddVar.a.f(519).d;
+        bac bacVar = this.a;
+        bacVar.h1 = i;
+        x9c x9cVar = bacVar.s0;
+        if (x9cVar != null) {
+            x9cVar.setPadding(0, 0, 0, i);
         }
-        super.g1(i, i2);
-    }
-
-    @Override
-    public final int n0(int r17, defpackage.yj2 r18, defpackage.bh9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d9c.n0(int, yj2, bh9):int");
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, bh9 bh9Var, int i) {
-        if (this.J.y > 0 && i == 1) {
-            super.u0(recyclerView, bh9Var, i);
-            return;
+        f8c f8cVar = bacVar.n;
+        if (f8cVar != null) {
+            ((TextView) f8cVar.d).setTranslationY((-bacVar.h1) - bacVar.g1);
         }
-        pb6 pb6Var = new pb6(recyclerView.getContext(), 0);
-        pb6Var.a = i;
-        v0(pb6Var);
+        bacVar.h.setTranslationY(((-bacVar.Y0) - bacVar.h1) - bacVar.g1);
+        bacVar.D0();
+        return pdd.b;
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void h(float f) {
     }
 }

@@ -18,7 +18,7 @@ public final class no2 {
     public int g;
 
     static {
-        String str = nmc.a;
+        String str = pmc.a;
         i = "0";
         j = "1";
         k = "2";
@@ -40,7 +40,7 @@ public final class no2 {
         if (i2 != -1) {
             if (i2 != 1) {
                 if (i2 != 2) {
-                    return ps9.j(i2, "Undefined color range ");
+                    return qs9.j(i2, "Undefined color range ");
                 }
                 return "Limited range";
             }
@@ -54,7 +54,7 @@ public final class no2 {
             if (i2 != 6) {
                 if (i2 != 1) {
                     if (i2 != 2) {
-                        return ps9.j(i2, "Undefined color space ");
+                        return qs9.j(i2, "Undefined color space ");
                     }
                     return "BT601";
                 }
@@ -73,7 +73,7 @@ public final class no2 {
                         if (i2 != 3) {
                             if (i2 != 6) {
                                 if (i2 != 7) {
-                                    return ps9.j(i2, "Undefined color transfer ");
+                                    return qs9.j(i2, "Undefined color transfer ");
                                 }
                                 return "HLG";
                             }

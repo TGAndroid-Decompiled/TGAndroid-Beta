@@ -1,33 +1,40 @@
 package defpackage;
 
-import java.util.List;
+import org.telegram.tgnet.TLRPC;
 public final class vea implements Runnable {
     public final byte a;
-    public final qga b;
-    public final String c;
-    public final List d;
+    public final rga b;
+    public final TLRPC.Message c;
+    public final int d;
 
-    public vea(qga qgaVar, String str, List list, byte b) {
+    public vea(rga rgaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = qgaVar;
-        this.c = str;
-        this.d = list;
+        this.b = rgaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        qga qgaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        rga rgaVar = this.b;
+        boolean z = true;
         switch (b) {
             case 0:
-                qgaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 2;
+                rgaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                rgaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
+                }
+                rgaVar.h0(i2, z);
                 return;
             default:
-                qgaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 0;
+                rgaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 return;
         }
     }

@@ -2,30 +2,35 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 public final class xuf extends c4 {
-    public static final Parcelable.Creator<xuf> CREATOR = new nvf((byte) 4);
+    public static final Parcelable.Creator<xuf> CREATOR = new uff((byte) 27);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final long e;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof xuf)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.FALSE});
-    }
-
-    public final String toString() {
-        return "DevicePublicKeyExtension{devicePublicKey=false}";
+    public xuf(int i, int i2, int i3, long j, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = j;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(0);
-        m9f.s(parcel, r);
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        o9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        o9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        o9f.q(parcel, 5, 8);
+        parcel.writeLong(this.e);
+        o9f.s(parcel, r);
     }
 }

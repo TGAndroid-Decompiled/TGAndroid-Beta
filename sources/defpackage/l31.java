@@ -8,36 +8,36 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 public class l31 extends z21 {
-    public final gb9 a;
+    public final hb9 a;
     public TextView b;
     public int c;
 
-    public l31(Context context, yxb yxbVar) {
-        super(context, yxbVar);
+    public l31(Context context, ayb aybVar) {
+        super(context, aybVar);
         ?? imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, h3f.h(56.0f, 48.0f, 8388627));
+        addView((View) imageView, j3f.h(56.0f, 48.0f, 8388627));
         k31 k31Var = new k31(context, null, (byte) 0);
         k31Var.setDisablePaddingsOffset(true);
         this.b = k31Var;
-        rv7.i(k31Var);
+        sv7.i(k31Var);
         this.b.setSingleLine();
         this.b.setTypeface(Typeface.SANS_SERIF);
         this.b.setTextSize(1, 15.0f);
         this.b.setEllipsize(TextUtils.TruncateAt.END);
         this.b.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        addView(this.b, h3f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        ezb.G(this.b, cyb.pj, yxbVar);
-        setTextColor(getThemedColor(cyb.qj));
-        setBackground(getThemedColor(cyb.oj));
+        addView(this.b, j3f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        gzb.G(this.b, eyb.pj, aybVar);
+        setTextColor(getThemedColor(eyb.qj));
+        setBackground(getThemedColor(eyb.oj));
     }
 
     public final void g(int i, int i2, int i3, String... strArr) {
-        gb9 gb9Var = this.a;
-        gb9Var.f(i, i2, i3, null);
+        hb9 hb9Var = this.a;
+        hb9Var.f(i, i2, i3, null);
         for (String str : strArr) {
-            gb9Var.h(this.c, str);
+            hb9Var.h(this.c, str);
         }
     }
 
@@ -51,11 +51,11 @@ public class l31 extends z21 {
     }
 
     public final void i(TLRPC.Document document, String... strArr) {
-        gb9 gb9Var = this.a;
-        gb9Var.setAutoRepeat(true);
-        gb9Var.g(36, 36, document);
+        hb9 hb9Var = this.a;
+        hb9Var.setAutoRepeat(true);
+        hb9Var.g(36, 36, document);
         for (String str : strArr) {
-            gb9Var.h(this.c, str);
+            hb9Var.h(this.c, str);
         }
     }
 
@@ -66,7 +66,7 @@ public class l31 extends z21 {
     }
 
     public void setIconPaddingBottom(int i) {
-        this.a.setLayoutParams(h3f.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
+        this.a.setLayoutParams(j3f.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
     }
 
     public void setTextColor(int i) {
@@ -74,8 +74,8 @@ public class l31 extends z21 {
         this.b.setTextColor(i);
     }
 
-    public l31(int i, int i2, yxb yxbVar, Context context) {
-        this(context, yxbVar);
+    public l31(int i, int i2, ayb aybVar, Context context) {
+        this(context, aybVar);
         setBackground(i);
         setTextColor(i2);
     }

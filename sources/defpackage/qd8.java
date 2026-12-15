@@ -1,32 +1,31 @@
 package defpackage;
-public final class qd8 implements Runnable {
-    public final byte a;
-    public final Runnable b;
-    public final long c;
 
-    public qd8(Runnable runnable, long j, byte b) {
+import android.animation.ValueAnimator;
+public final class qd8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ff8 b;
+
+    public qd8(ff8 ff8Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = j;
+        this.b = ff8Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ff8 ff8Var = this.b;
+        switch (b) {
             case 0:
-                Runnable runnable = this.b;
-                bm.r(runnable);
-                bm.g3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                ff8Var.i2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ff8Var.invalidate();
                 return;
             case 1:
-                Runnable runnable2 = this.b;
-                bm.r(runnable2);
-                bm.g3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ff8Var.U2 = floatValue;
+                ff8Var.S2.setTransitionProgress(floatValue);
                 return;
             default:
-                Runnable runnable3 = this.b;
-                bm.r(runnable3);
-                bm.g3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                ff8Var.x0(valueAnimator);
                 return;
         }
     }

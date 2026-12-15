@@ -1,20 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class yz8 extends bva {
-    public final ProfileActivity Q0;
+public final class yz8 extends una {
+    public final ProfileActivity Q2;
 
-    public yz8(ProfileActivity profileActivity, Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        this.Q0 = profileActivity;
+    public yz8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = profileActivity;
     }
 
     @Override
-    public final void u(int i, float f, float f2, qb4 qb4Var) {
-        super.u(i, f, f2, qb4Var);
-        RectF rectF = ProfileActivity.s7;
-        this.Q0.d4();
+    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        bm.g3(new xz8(this, uo6Var, i), 250L);
     }
 }

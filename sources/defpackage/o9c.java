@@ -1,64 +1,27 @@
 package defpackage;
-public final class o9c extends ve3 {
-    public Runnable F;
-    public int G;
-    public final z9c H;
 
-    public o9c(z9c z9cVar) {
-        this.H = z9cVar;
+import android.content.Context;
+import java.util.ArrayList;
+public final class o9c extends z9c {
+    public final bac q3;
+
+    public o9c(bac bacVar, Context context) {
+        super(bacVar, context);
+        this.q3 = bacVar;
     }
 
     @Override
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
-            if (runnable != null) {
-                bm.r(runnable);
-                this.F = null;
-            }
+    public final boolean Y0() {
+        ArrayList arrayList = this.q3.b;
+        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((u9c) arrayList.get(0)).c == null || ((u9c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.F = null;
-        }
-        n9c n9cVar = new n9c(this, (byte) 0);
-        this.F = n9cVar;
-        bm.f3(n9cVar);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            bm.r(runnable);
-        }
-        n9c n9cVar = new n9c(this, (byte) 1);
-        this.F = n9cVar;
-        bm.f3(n9cVar);
-    }
-
-    @Override
-    public final void z(eh9 eh9Var) {
-        z9c z9cVar = this.H;
-        w9c w9cVar = z9cVar.d1;
-        if (w9cVar == eh9Var.a) {
-            w9cVar.setTranslationX(0.0f);
-            f9c f9cVar = z9cVar.P;
-            if (f9cVar != null) {
-                f9cVar.G.clear();
-            }
-            w9c w9cVar2 = z9cVar.d1;
-            if (ct8.B(w9cVar2)) {
-                w9cVar2.setTopicIcon(w9cVar2.c5);
-            }
-            z9cVar.d1 = null;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.q3.A0();
     }
 }

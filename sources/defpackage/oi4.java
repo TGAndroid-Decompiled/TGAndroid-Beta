@@ -1,23 +1,31 @@
 package defpackage;
-public final class oi4 implements Runnable {
-    public final byte a;
-    public final mj4 b;
 
-    public oi4(mj4 mj4Var, byte b) {
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class oi4 implements zmc {
+    public final byte a;
+    public final nj4 b;
+
+    public oi4(nj4 nj4Var, byte b) {
         this.a = b;
-        this.b = mj4Var;
+        this.b = nj4Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        mj4 mj4Var = this.b;
+        nj4 nj4Var = this.b;
         switch (b) {
             case 0:
-                mj4Var.q0();
+                Boolean bool = (Boolean) obj;
+                nj4Var.finishFragment();
                 return;
+            case 1:
+            case 3:
+                nj4Var.t0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                return;
+            case 2:
             default:
-                mj4Var.p0();
+                nj4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
                 return;
         }
     }

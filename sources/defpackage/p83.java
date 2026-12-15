@@ -2,15 +2,15 @@ package defpackage;
 
 import java.io.Closeable;
 public final class p83 implements Closeable {
-    public z59 a;
+    public a69 a;
     public pd3 b;
-    public z59 c;
-    public r89 d;
-    public z59 e;
-    public z59 f;
+    public a69 c;
+    public s89 d;
+    public a69 e;
+    public a69 f;
 
     @Override
     public final void close() {
-        ((a1a) this.e.mo22get()).close();
+        ((b1a) this.e.mo22get()).close();
     }
 }

@@ -152,7 +152,7 @@ public class SurfaceViewRenderer extends SurfaceView implements SurfaceHolder.Ca
         if (i3 == 0 || i3 == 180) {
             i = i2;
         }
-        postOrRun(new au(this, i4, i, (byte) 15));
+        postOrRun(new au(this, i4, i, (byte) 16));
     }
 
     @Override

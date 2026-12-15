@@ -1,3 +1,3 @@
 package defpackage;
-public interface kj2 extends r16 {
+public interface kj2 extends s16 {
 }

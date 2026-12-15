@@ -86,7 +86,7 @@ public abstract class yz2 {
                 }
             }
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fromHtml.toString());
-            py6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
+            qy6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
             for (Object obj2 : spans) {
                 if (obj2 instanceof URLSpan) {
                     int spanStart2 = fromHtml.getSpanStart(obj2);
@@ -96,11 +96,11 @@ public abstract class yz2 {
                     if (charSequence.equals(url)) {
                         spannableStringBuilder.setSpan(new URLSpan(url), spanStart2, spanEnd2, 33);
                     } else {
-                        spannableStringBuilder.setSpan(new mic(url, null), spanStart2, spanEnd2, 33);
+                        spannableStringBuilder.setSpan(new oic(url, null), spanStart2, spanEnd2, 33);
                     }
                 }
             }
-            py6.a(arrayList, spannableStringBuilder, null);
+            qy6.a(arrayList, spannableStringBuilder, null);
             for (int i = 0; i < arrayList2.size(); i++) {
                 xz2 xz2Var2 = (xz2) arrayList2.get(i);
                 int spanStart3 = fromHtml.getSpanStart(xz2Var2);
@@ -116,11 +116,11 @@ public abstract class yz2 {
                 } else {
                     z = false;
                 }
-                ta9.e(spannableStringBuilder, spanStart4, spanEnd4, z);
+                ua9.e(spannableStringBuilder, spanStart4, spanEnd4, z);
             }
             return spannableStringBuilder;
         } catch (Exception e) {
-            bg4.e("Html.fromHtml", e);
+            cg4.e("Html.fromHtml", e);
             return null;
         }
     }

@@ -2,7 +2,7 @@ package defpackage;
 
 import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
-public final class ee3 implements ktc {
+public final class ee3 implements mtc {
     public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
     public boolean a;
     public byte b;
@@ -47,15 +47,15 @@ public final class ee3 implements ktc {
         super/*android.view.ViewGroup*/.setVisibility(this.b);
     }
 
-    public final hs4 e(hs4 hs4Var) {
+    public final is4 e(is4 is4Var) {
         String str;
-        if (this.a && ((utf) this.c).g(hs4Var)) {
-            gs4 a = hs4Var.a();
-            String str2 = hs4Var.l;
-            a.s = tm7.n("application/x-media3-cues");
-            a.T = ((utf) this.c).y(hs4Var);
+        if (this.a && ((wtf) this.c).g(is4Var)) {
+            hs4 a = is4Var.a();
+            String str2 = is4Var.l;
+            a.s = um7.n("application/x-media3-cues");
+            a.T = ((wtf) this.c).y(is4Var);
             StringBuilder sb = new StringBuilder();
-            sb.append(hs4Var.t);
+            sb.append(is4Var.t);
             if (str2 != null) {
                 str = " ".concat(str2);
             } else {
@@ -64,8 +64,8 @@ public final class ee3 implements ktc {
             sb.append(str);
             a.k = sb.toString();
             a.x = Long.MAX_VALUE;
-            return new hs4(a);
+            return new is4(a);
         }
-        return hs4Var;
+        return is4Var;
     }
 }

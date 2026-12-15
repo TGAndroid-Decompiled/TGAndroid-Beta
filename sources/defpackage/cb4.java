@@ -1,22 +1,18 @@
 package defpackage;
-public interface cb4 extends u93 {
-    void b(int i, int i2, byte[] bArr);
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+import java.util.List;
+public interface cb4 {
+    cb4 a();
 
-    boolean f(byte[] bArr, int i, int i2, boolean z);
+    int b(db4 db4Var, e31 e31Var);
 
-    long g();
+    boolean c(db4 db4Var);
 
-    long getLength();
+    void d(long j, long j2);
 
-    long getPosition();
+    List e();
 
-    void h(int i);
+    void f(eb4 eb4Var);
 
-    void i();
-
-    void o(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    void release();
 }

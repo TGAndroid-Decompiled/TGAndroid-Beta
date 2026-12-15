@@ -1,4 +1,3 @@
 package defpackage;
-public interface kr6 {
-    Object e(Object obj, Object obj2);
+public final class kr6 extends fdc {
 }

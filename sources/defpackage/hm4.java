@@ -1,26 +1,33 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
+import android.util.Log;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicReference;
-public final class hm4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
-
-    public hm4(Context context) {
-        this.a = context;
-    }
+public final class hm4 implements ye0 {
+    public static final AtomicReference a = new AtomicReference();
 
     @Override
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (im4.k) {
-            Iterator it = ((jt) im4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((im4) it.next()).e();
+    public final void a(boolean z) {
+        synchronized (jm4.k) {
+            ArrayList arrayList = new ArrayList(jm4.l.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                jm4 jm4Var = (jm4) obj;
+                if (jm4Var.e.get()) {
+                    Log.d("FirebaseApp", "Notifying background state change listeners.");
+                    Iterator it = jm4Var.i.iterator();
+                    while (it.hasNext()) {
+                        jm4 jm4Var2 = ((gm4) it.next()).a;
+                        if (!z) {
+                            ((de3) jm4Var2.h.get()).c();
+                        }
+                    }
+                }
             }
         }
-        this.a.unregisterReceiver(this);
     }
 }

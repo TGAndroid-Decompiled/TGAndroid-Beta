@@ -1,10 +1,7 @@
 package defpackage;
-public interface gla {
-    Object a(qz2 qz2Var);
 
-    Boolean b();
-
-    bv3 c();
-
-    Double d();
+import android.content.SharedPreferences;
+import org.telegram.messenger.a;
+public abstract class gla {
+    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
 }

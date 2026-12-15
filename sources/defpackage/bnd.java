@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class bnd extends ted implements fnd {
-    public static final int b = 0;
+public @interface bnd {
+    int zza();
+
+    tmd zzb() default tmd.a;
 }

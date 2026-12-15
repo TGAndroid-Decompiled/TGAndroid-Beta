@@ -2,17 +2,17 @@ package defpackage;
 
 import android.view.ViewTreeObserver;
 public final class ry1 implements ViewTreeObserver.OnDrawListener {
-    public final mva a;
-    public final zga b;
+    public final nva a;
+    public final aha b;
 
-    public ry1(mva mvaVar, zga zgaVar) {
-        this.a = mvaVar;
-        this.b = zgaVar;
+    public ry1(nva nvaVar, aha ahaVar) {
+        this.a = nvaVar;
+        this.b = ahaVar;
     }
 
     @Override
     public final void onDraw() {
-        mva mvaVar = this.a;
-        mvaVar.post(new ip1(this, mvaVar, this.b, (byte) 7));
+        nva nvaVar = this.a;
+        nvaVar.post(new ip1(this, nvaVar, this.b, (byte) 7));
     }
 }

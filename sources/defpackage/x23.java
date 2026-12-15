@@ -4,14 +4,14 @@ import android.util.Log;
 import java.lang.Thread;
 import java.util.concurrent.atomic.AtomicBoolean;
 public final class x23 implements Thread.UncaughtExceptionHandler {
-    public final akd a;
+    public final ckd a;
     public final ud1 b;
     public final Thread.UncaughtExceptionHandler c;
     public final q13 d;
     public final AtomicBoolean e = new AtomicBoolean(false);
 
-    public x23(akd akdVar, ud1 ud1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, q13 q13Var) {
-        this.a = akdVar;
+    public x23(ckd ckdVar, ud1 ud1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, q13 q13Var) {
+        this.a = ckdVar;
         this.b = ud1Var;
         this.c = uncaughtExceptionHandler;
         this.d = q13Var;
@@ -47,14 +47,14 @@ public final class x23 implements Thread.UncaughtExceptionHandler {
                     Log.d("FirebaseCrashlytics", "Uncaught exception will not be recorded by Crashlytics.", null);
                 }
             } catch (Exception e) {
-                ule uleVar = ule.b;
-                if (uleVar.g(6)) {
+                wle wleVar = wle.b;
+                if (wleVar.g(6)) {
                     Log.e("FirebaseCrashlytics", "An error occurred in the uncaught exception handler", e);
                 }
                 if (uncaughtExceptionHandler != null) {
-                    uleVar.h("Completed exception processing. Invoking default exception handler.");
+                    wleVar.h("Completed exception processing. Invoking default exception handler.");
                 } else {
-                    uleVar.h("Completed exception processing, but no default exception handler.");
+                    wleVar.h("Completed exception processing, but no default exception handler.");
                 }
             }
         } finally {

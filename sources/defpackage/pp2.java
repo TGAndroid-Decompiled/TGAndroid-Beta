@@ -1,7 +1,7 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class pp2 extends gs5 {
+public final class pp2 extends hs5 {
     public final String b;
     public final String c;
     public final String d;

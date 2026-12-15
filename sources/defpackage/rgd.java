@@ -1,88 +1,95 @@
 package defpackage;
 
-import android.os.Parcelable;
+import android.os.IInterface;
+import android.os.Parcel;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.SignInAccount;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.common.data.DataHolder;
-import com.google.android.gms.fido.common.Transport;
-import com.google.android.gms.maps.model.CameraPosition;
-public final class rgd implements Parcelable.Creator {
-    public final byte a;
+import com.google.android.gms.common.api.Status;
+public abstract class rgd extends ved implements IInterface {
+    public final byte b;
 
     public rgd(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rgd.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new mub[i];
+        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
+        this.b = b;
+        switch (b) {
             case 1:
-                return new ln7[i];
-            case 2:
-                return new qgd[i];
-            case 3:
-                return new GoogleSignInAccount[i];
-            case 4:
-                return new dhd[i];
-            case 5:
-                return new mn7[i];
-            case 6:
-                return new fp[i];
-            case 7:
-                return new DataHolder[i];
-            case 8:
-                return new GoogleSignInOptions[i];
-            case 9:
-                return new l8d[i];
-            case 10:
-                return new kid[i];
-            case 11:
-                return new mid[i];
-            case 12:
-                return new sid[i];
-            case 13:
-                return new rm7[i];
-            case 14:
-                return new bjd[i];
-            case 15:
-                return new djd[i];
-            case 16:
-                return new SignInAccount[i];
-            case 17:
-                return new ri0[i];
-            case 18:
-                return new si0[i];
-            case 19:
-                return new ni0[i];
-            case 20:
-                return new oi0[i];
-            case 21:
-                return new pi0[i];
-            case 22:
-                return new qi0[i];
-            case 23:
-                return new SignInConfiguration[i];
-            case 24:
-                return new jua[i];
-            case 25:
-                return new Transport[i];
-            case 26:
-                return new lz[i];
-            case 27:
-                return new ca[i];
-            case 28:
-                return new xe1[i];
+                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
+                return;
             default:
-                return new CameraPosition[i];
+                return;
+        }
+    }
+
+    public void T(Status status, ln7 ln7Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract void U(uid uidVar);
+
+    public void V(Status status, nn7 nn7Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        switch (this.b) {
+            case 0:
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            if (i == 4) {
+                                Status status = (Status) whd.a(parcel, Status.CREATOR);
+                                whd.d(parcel);
+                                zad.b();
+                            }
+                        } else {
+                            Status status2 = (Status) whd.a(parcel, Status.CREATOR);
+                            mn7 mn7Var = (mn7) whd.a(parcel, mn7.CREATOR);
+                            whd.d(parcel);
+                            zad.b();
+                        }
+                        return false;
+                    }
+                    whd.d(parcel);
+                    V((Status) whd.a(parcel, Status.CREATOR), (nn7) whd.a(parcel, nn7.CREATOR));
+                    return true;
+                }
+                whd.d(parcel);
+                T((Status) whd.a(parcel, Status.CREATOR), (ln7) whd.a(parcel, ln7.CREATOR));
+                return true;
+            default:
+                switch (i) {
+                    case 3:
+                        mv2 mv2Var = (mv2) whd.a(parcel, mv2.CREATOR);
+                        sgd sgdVar = (sgd) whd.a(parcel, sgd.CREATOR);
+                        whd.d(parcel);
+                        break;
+                    case 4:
+                        Status status3 = (Status) whd.a(parcel, Status.CREATOR);
+                        whd.d(parcel);
+                        break;
+                    case 5:
+                    default:
+                        return false;
+                    case 6:
+                        Status status4 = (Status) whd.a(parcel, Status.CREATOR);
+                        whd.d(parcel);
+                        break;
+                    case 7:
+                        Status status5 = (Status) whd.a(parcel, Status.CREATOR);
+                        GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) whd.a(parcel, GoogleSignInAccount.CREATOR);
+                        whd.d(parcel);
+                        break;
+                    case 8:
+                        whd.d(parcel);
+                        U((uid) whd.a(parcel, uid.CREATOR));
+                        break;
+                    case 9:
+                        mid midVar = (mid) whd.a(parcel, mid.CREATOR);
+                        whd.d(parcel);
+                        break;
+                }
+                parcel2.writeNoException();
+                return true;
         }
     }
 }

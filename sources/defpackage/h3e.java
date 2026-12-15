@@ -1,16 +1,16 @@
 package defpackage;
+public final class h3e extends ved {
+    public rh0 b;
+    public final int c;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class h3e extends xqd implements s8e {
-    public static s8e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof s8e) {
-            return (s8e) queryLocalInterface;
-        }
-        return new zwd(iBinder);
+    public h3e(rh0 rh0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = rh0Var;
+        this.c = i;
+    }
+
+    @Override
+    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h3e.d(int, android.os.Parcel, android.os.Parcel):boolean");
     }
 }

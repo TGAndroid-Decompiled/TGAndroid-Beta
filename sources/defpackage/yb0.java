@@ -20,16 +20,16 @@ public final class yb0 {
                         this.f = vj2Var;
                         return;
                     }
-                    xad.f("Null installUuid");
+                    zad.f("Null installUuid");
                     throw null;
                 }
-                xad.f("Null versionName");
+                zad.f("Null versionName");
                 throw null;
             }
-            xad.f("Null versionCode");
+            zad.f("Null versionCode");
             throw null;
         }
-        xad.f("Null appIdentifier");
+        zad.f("Null appIdentifier");
         throw null;
     }
 

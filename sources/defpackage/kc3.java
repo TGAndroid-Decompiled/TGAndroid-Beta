@@ -28,7 +28,7 @@ public final class kc3 {
         int i10 = this.j;
         long j = this.k;
         int i11 = this.l;
-        String str = nmc.a;
+        String str = pmc.a;
         Locale locale = Locale.US;
         StringBuilder n = zu2.n("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
         zu2.v(n, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");

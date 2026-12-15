@@ -9,10 +9,10 @@ public final class ku implements RequestDelegate {
     public final byte a = 1;
     public final long b;
     public final int c;
-    public final nv7 d;
+    public final ov7 d;
 
-    public ku(lj7 lj7Var, long j, int i) {
-        this.d = lj7Var;
+    public ku(mj7 mj7Var, long j, int i) {
+        this.d = mj7Var;
         this.b = j;
         this.c = i;
     }
@@ -20,17 +20,17 @@ public final class ku implements RequestDelegate {
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        nv7 nv7Var = this.d;
+        ov7 ov7Var = this.d;
         switch (b) {
             case 0:
-                bm.f3(new ge7((o) nv7Var, tLObject, this.c, this.b, (byte) 2));
+                bm.f3(new he7((o) ov7Var, tLObject, this.c, this.b, (byte) 2));
                 return;
             default:
-                lj7 lj7Var = (lj7) nv7Var;
-                HashMap hashMap = lj7Var.m5;
+                mj7 mj7Var = (mj7) ov7Var;
+                HashMap hashMap = mj7Var.m5;
                 hashMap.remove(this.b + "_" + this.c);
                 if (tL_error == null && tLObject != null) {
-                    lj7Var.Z3((TLRPC.Updates) tLObject, false);
+                    mj7Var.Z3((TLRPC.Updates) tLObject, false);
                     return;
                 }
                 return;

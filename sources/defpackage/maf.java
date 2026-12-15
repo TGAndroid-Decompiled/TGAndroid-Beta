@@ -1,33 +1,14 @@
 package defpackage;
+public final class maf implements gz7 {
+    public static final maf a = new Object();
+    public static final se4 b = new se4("errorCode", o40.o(l4c.p(zxd.class, new uvd(1))));
+    public static final se4 c = new se4("subjectSegmenterOptions", o40.o(l4c.p(zxd.class, new uvd(2))));
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class maf {
-    public static FrameLayout a(Activity activity, yxb yxbVar, int i, int i2, String str, String str2) {
-        FrameLayout frameLayout = new FrameLayout(activity);
-        ImageView imageView = new ImageView(activity);
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        imageView.setImageResource(i);
-        frameLayout.addView(imageView, h3f.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        textView.setTextColor(cyb.u0(cyb.d5, yxbVar));
-        textView.setTypeface(bm.o());
-        textView.setTextSize(0, bm.M(14.0f));
-        textView.setText(str);
-        linearLayout.addView(textView, h3f.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextColor(cyb.u0(cyb.t6, yxbVar));
-        textView2.setTextSize(0, bm.M(14.0f));
-        textView2.setText(str2);
-        linearLayout.addView(textView2, h3f.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, h3f.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        pqf pqfVar = (pqf) obj;
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, pqfVar.a);
+        hz7Var.a(c, pqfVar.b);
     }
 }

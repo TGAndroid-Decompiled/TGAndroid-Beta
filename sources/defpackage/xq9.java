@@ -1,101 +1,100 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class xq9 extends fwb {
-    public final hr9 F0;
-    public final jr9 G0;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class xq9 implements ms9 {
+    public final v67 a;
+    public final wl0 b;
+    public final kr9 c;
 
-    public xq9(jr9 jr9Var, hr9 hr9Var) {
-        this.G0 = jr9Var;
-        this.F0 = hr9Var;
+    public xq9(kr9 kr9Var, v67 v67Var, wl0 wl0Var) {
+        this.c = kr9Var;
+        this.a = v67Var;
+        this.b = wl0Var;
     }
 
     @Override
-    public final boolean B() {
-        jr9 jr9Var = this.G0;
-        CharSequence q = jr9Var.w3.q();
-        if (q != null && q.length() != 0) {
-            jr9Var.m5(q);
-            return true;
+    public final void a() {
+        v67 v67Var = this.a;
+        v67Var.a = (byte) 3;
+        kr9 kr9Var = this.c;
+        kr9Var.i4.remove(v67Var);
+        kr9Var.y4(this.b, v67Var);
+        kr9Var.q3.onContentChanged();
+    }
+
+    @Override
+    public final void b(int i, int i2) {
+        if (i > 0 && i2 > 0) {
+            v67 v67Var = this.a;
+            v67Var.j = i;
+            v67Var.k = i2;
         }
-        return true;
-    }
-
-    @Override
-    public final void C() {
-        jr9 jr9Var = this.G0;
-        CharSequence q = jr9Var.w3.q();
-        if (q != null && q.length() > 0) {
-            jr9Var.m5(q);
+        View J1 = this.c.J1(this.b);
+        if (J1 instanceof hs9) {
+            J1.requestLayout();
+            J1.invalidate();
         }
-        jr9Var.H2();
     }
 
     @Override
-    public final void E() {
-        super.E();
-        this.F0.n();
-    }
-
-    @Override
-    public final void G() {
-        this.G0.j4();
-    }
-
-    @Override
-    public final boolean I() {
-        if (Z()) {
-            return true;
+    public final void c(TLRPC.Photo photo) {
+        int i;
+        int i2;
+        v67 v67Var = this.a;
+        v67Var.g = photo;
+        v67Var.a = (byte) 2;
+        TLRPC.PhotoSize x = xf4.x(photo.sizes, bm.a1(false), false, null, false);
+        if (x != null && (i = x.w) > 0 && (i2 = x.h) > 0) {
+            v67Var.j = i;
+            v67Var.k = i2;
         }
-        return this.G0.c5();
-    }
-
-    @Override
-    public final void J(float f, float f2) {
-        jr9 jr9Var = this.G0;
-        jr9Var.B3 = true;
-        jr9Var.C3 = f;
-        jr9Var.D3 = f2;
-    }
-
-    @Override
-    public final boolean i() {
-        int size;
-        String str;
-        int length;
-        jr9 jr9Var = this.G0;
-        xq9 xq9Var = jr9Var.w3;
-        ArrayList arrayList = jr9Var.u3;
-        boolean z = false;
-        if (!arrayList.isEmpty() && xq9Var.w() && xq9Var.p0 == 0 && xq9Var.q0 == 0 && xq9Var.r0 <= 0 && xq9Var.s0 == (size = arrayList.size() - 1)) {
-            wl0 wl0Var = (wl0) arrayList.get(size);
-            if (fv9.n(wl0Var.b)) {
-                str = hv9.l(fv9.h(wl0Var.b));
-            } else {
-                str = "";
-            }
-            int i = !str.isEmpty();
-            if (xq9Var.t0 == i) {
-                if (i == 1) {
-                    length = str.length();
-                } else {
-                    length = fv9.y(wl0Var.b).length();
-                }
-                if (xq9Var.u0 >= length) {
-                    z = true;
-                }
-            }
+        wl0 wl0Var = this.b;
+        TL_iv.PageBlock Q3 = kr9.Q3(wl0Var, v67Var);
+        if (Q3 instanceof TL_iv.pageBlockPhoto) {
+            ((TL_iv.pageBlockPhoto) Q3).photo_id = photo.id;
         }
-        return !z;
+        kr9 kr9Var = this.c;
+        kr9Var.i4.remove(v67Var);
+        kr9Var.v4(wl0Var);
+        kr9Var.q3.onContentChanged();
     }
 
     @Override
-    public final int n() {
-        return this.G0.getPaddingBottom();
+    public final void d(TLRPC.Document document) {
+        v67 v67Var = this.a;
+        v67Var.h = document;
+        v67Var.a = (byte) 2;
+        wl0 wl0Var = this.b;
+        TL_iv.PageBlock Q3 = kr9.Q3(wl0Var, v67Var);
+        if (Q3 instanceof TL_iv.pageBlockVideo) {
+            ((TL_iv.pageBlockVideo) Q3).video_id = document.id;
+        }
+        kr9 kr9Var = this.c;
+        kr9Var.i4.remove(v67Var);
+        kr9Var.v4(wl0Var);
+        kr9Var.q3.onContentChanged();
     }
 
     @Override
-    public final int o() {
-        return this.G0.getPaddingTop();
+    public final void g(float f) {
+        this.a.f = f;
+        wl0 wl0Var = this.b;
+        kr9 kr9Var = this.c;
+        View J1 = kr9Var.J1(wl0Var);
+        if (J1 instanceof hs9) {
+            J1.requestLayout();
+            J1.invalidate();
+        }
+        kr9Var.q3.onContentChanged();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void f(TLRPC.Document document) {
     }
 }

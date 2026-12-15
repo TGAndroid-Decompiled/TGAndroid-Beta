@@ -1,17 +1,24 @@
 package defpackage;
-public final class nae implements fz7 {
-    public static final nae a = new Object();
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class nae extends c4 {
+    public static final Parcelable.Creator<nae> CREATOR = new k5e((byte) 22);
+    public final int a;
+    public final ConnectionConfiguration[] b;
+
+    public nae(int i, ConnectionConfiguration[] connectionConfigurationArr) {
+        this.a = i;
+        this.b = connectionConfigurationArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        o9f.o(parcel, 3, this.b, i);
+        o9f.s(parcel, r);
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
 public final class nj0 {
-    public final rx8 a;
+    public final sx8 a;
     public final String b;
 
-    public nj0(u37 u37Var) {
-        this.a = (rx8) u37Var.b;
-        this.b = (String) u37Var.c;
+    public nj0(v37 v37Var) {
+        this.a = (sx8) v37Var.b;
+        this.b = (String) v37Var.c;
     }
 }

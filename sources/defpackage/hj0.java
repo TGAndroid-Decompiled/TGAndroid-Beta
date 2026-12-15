@@ -21,7 +21,7 @@ public final class hj0 implements Runnable {
                     mj0Var.o(Collections.singletonList(mj0.k), new ij0(mj0Var, (byte) 0));
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             default:

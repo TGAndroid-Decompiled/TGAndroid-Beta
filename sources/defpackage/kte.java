@@ -1,17 +1,31 @@
 package defpackage;
-public final class kte implements fz7 {
-    public static final kte a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
+public abstract class kte {
+    public static final Object a(long j, qz2 qz2Var) {
+        if (j > 0) {
+            jc1 jc1Var = new jc1(1, f1f.a(qz2Var));
+            jc1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(jc1Var.e).b(j, jc1Var);
+            }
+            Object q = jc1Var.q();
+            if (q == m03.a) {
+                return q;
+            }
+        }
+        return ojc.a;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static final rg3 b(d03 d03Var) {
+        rg3 rg3Var;
+        b03 b03Var = d03Var.get(bm2.b);
+        if (b03Var instanceof rg3) {
+            rg3Var = (rg3) b03Var;
+        } else {
+            rg3Var = null;
         }
-        throw new ClassCastException();
+        if (rg3Var == null) {
+            return xd3.a;
+        }
+        return rg3Var;
     }
 }

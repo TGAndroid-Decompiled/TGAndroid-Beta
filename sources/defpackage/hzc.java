@@ -1,6 +1,4 @@
 package defpackage;
-public final class hzc implements nv7 {
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-    }
+public abstract class hzc {
+    public static final ap a = new ap("Wallet.API", new by5((byte) 12), new Object());
 }

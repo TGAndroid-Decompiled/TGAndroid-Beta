@@ -1,30 +1,26 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class gjf {
-    public final djf a;
-    public final Integer b;
+import android.content.Context;
+import java.util.ArrayList;
+public final class gjf implements qjf {
+    public final ArrayList a;
 
-    public gjf(qgc qgcVar) {
-        this.a = (djf) qgcVar.b;
-        this.b = (Integer) qgcVar.c;
+    public gjf(Context context, zif zifVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        zifVar.getClass();
+        arrayList.add(new ikf(context, zifVar));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((qjf) obj).a(oyVar);
         }
-        if (!(obj instanceof gjf)) {
-            return false;
-        }
-        gjf gjfVar = (gjf) obj;
-        if (h6f.a(this.a, gjfVar.a) && h6f.a(this.b, gjfVar.b) && h6f.a(null, null) && h6f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

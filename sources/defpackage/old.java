@@ -1,55 +1,29 @@
 package defpackage;
+public final class old extends ur2 {
+    public final byte f;
+    public final wr2 h;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class old extends c4 {
-    public static final Parcelable.Creator<old> CREATOR = new mkd((byte) 12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-
-    public old(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof old) {
-            old oldVar = (old) obj;
-            if (this.a == oldVar.a && this.b == oldVar.b && this.c == oldVar.c && this.d == oldVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder n = zu2.n("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        n.append(this.d);
-        n.append(" system time ms: ");
-        n.append(this.c);
-        return n.toString();
+    public old(wr2 wr2Var, byte b) {
+        super(wr2Var, (byte) 0);
+        this.f = b;
+        this.h = wr2Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        m9f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        m9f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        m9f.s(parcel, r);
+    public final Object b(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new fnd(wr2Var, i);
+            default:
+                Object[] objArr2 = wr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

@@ -76,11 +76,11 @@ public final class eo extends AnimatorListenerAdapter {
                     }
                     bm.f3(new ct0(this, (byte) 7));
                 }
-                rv7.e().k(102, 512);
+                sv7.e().k(102, 512);
                 return;
             case 3:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                mwa mwaVar = chatActivityEnterView.b2;
+                nwa nwaVar = chatActivityEnterView.b2;
                 chatActivityEnterView.p4 = false;
                 chatActivityEnterView.q4 = null;
                 tz1 tz1Var = chatActivityEnterView.V0;
@@ -90,10 +90,10 @@ public final class eo extends AnimatorListenerAdapter {
                     }
                     chatActivityEnterView.V0.setLayerType(0, null);
                 }
-                if (mwaVar != null) {
-                    mwaVar.requestLayout();
-                    mwaVar.setForeground(null);
-                    mwaVar.setWillNotDraw(false);
+                if (nwaVar != null) {
+                    nwaVar.requestLayout();
+                    nwaVar.setForeground(null);
+                    nwaVar.setWillNotDraw(false);
                 }
                 if (chatActivityEnterView.o3 && chatActivityEnterView.T0()) {
                     chatActivityEnterView.h2(0, chatActivityEnterView.U2, true, true);
@@ -111,7 +111,7 @@ public final class eo extends AnimatorListenerAdapter {
                     rVar.y.setRotationY(0.0f);
                     rVar.t0 = true;
                     rVar.e0 = null;
-                    bg4.b("RoundVideo camera flip visual animation completed: elapsedMs=" + r.b(rVar));
+                    cg4.b("RoundVideo camera flip visual animation completed: elapsedMs=" + r.b(rVar));
                     rVar.q();
                     return;
                 }
@@ -120,45 +120,45 @@ public final class eo extends AnimatorListenerAdapter {
                 ((LaunchActivity) obj).D0(i);
                 return;
             case 6:
-                ax8 ax8Var = (ax8) obj;
-                ax8Var.y = -1;
-                ax8Var.w = i;
-                ax8Var.s = 0.0f;
-                ax8Var.V = null;
-                ax8Var.e();
+                bx8 bx8Var = (bx8) obj;
+                bx8Var.y = -1;
+                bx8Var.w = i;
+                bx8Var.s = 0.0f;
+                bx8Var.V = null;
+                bx8Var.e();
                 return;
             case 7:
-                f29 f29Var = (f29) obj;
-                f29Var.I = null;
-                f29Var.Q.e1.delete(i);
+                g29 g29Var = (g29) obj;
+                g29Var.I = null;
+                g29Var.Q.e1.delete(i);
                 return;
             case 8:
-                hf9 hf9Var = (hf9) ((e52) obj).d;
-                hf9Var.b.remove(i);
-                hf9Var.d = true;
-                hf9Var.a.invalidate();
+                if9 if9Var = (if9) ((e52) obj).d;
+                if9Var.b.remove(i);
+                if9Var.d = true;
+                if9Var.a.invalidate();
                 return;
             case 9:
-                gs9 gs9Var = (gs9) obj;
-                gs9Var.a0 = i;
-                gs9Var.b0 = 0.0f;
-                gs9Var.requestLayout();
-                gs9Var.invalidate();
+                hs9 hs9Var = (hs9) obj;
+                hs9Var.a0 = i;
+                hs9Var.b0 = 0.0f;
+                hs9Var.requestLayout();
+                hs9Var.invalidate();
                 return;
             case 10:
-                pt9 pt9Var = (pt9) obj;
-                pt9Var.d0 = i;
-                pt9Var.e0 = 0.0f;
-                View view = pt9Var.Y;
+                qt9 qt9Var = (qt9) obj;
+                qt9Var.d0 = i;
+                qt9Var.e0 = 0.0f;
+                View view = qt9Var.Y;
                 if (view != null) {
                     view.invalidate();
                     return;
                 }
                 return;
             default:
-                qqa qqaVar = (qqa) obj;
-                qqaVar.e.U1.remove(i);
-                qqaVar.a.invalidate();
+                rqa rqaVar = (rqa) obj;
+                rqaVar.e.U1.remove(i);
+                rqaVar.a.invalidate();
                 return;
         }
     }

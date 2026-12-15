@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.content.Context;
-public final class mp0 extends bq6 {
+public final class mp0 extends cq6 {
     public final byte n;
 
-    public mp0(Context context, yxb yxbVar, byte b) {
-        super(context, yxbVar);
+    public mp0(Context context, ayb aybVar, byte b) {
+        super(context, aybVar);
         this.n = b;
     }
 

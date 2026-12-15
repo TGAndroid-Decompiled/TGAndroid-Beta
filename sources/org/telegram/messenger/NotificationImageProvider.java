@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-public class NotificationImageProvider extends ContentProvider implements nv7 {
+public class NotificationImageProvider extends ContentProvider implements ov7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -26,7 +26,7 @@ public class NotificationImageProvider extends ContentProvider implements nv7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.a2) {
+        if (i == sv7.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -57,8 +57,8 @@ public class NotificationImageProvider extends ContentProvider implements nv7 {
 
     @Override
     public final boolean onCreate() {
-        for (int i = 0; i < dlc.c(); i++) {
-            rv7.f(i).a(this, rv7.a2);
+        for (int i = 0; i < glc.c(); i++) {
+            sv7.f(i).a(this, sv7.a2);
         }
         return true;
     }
@@ -100,7 +100,7 @@ public class NotificationImageProvider extends ContentProvider implements nv7 {
                         while (!file.exists()) {
                             if (System.currentTimeMillis() - currentTimeMillis >= 3000) {
                                 if (o21.a) {
-                                    bg4.l("Waiting for " + str3 + " to download timed out");
+                                    cg4.l("Waiting for " + str3 + " to download timed out");
                                 }
                                 if (!TextUtils.isEmpty(queryParameter2)) {
                                     File file2 = new File(queryParameter2);
@@ -139,8 +139,8 @@ public class NotificationImageProvider extends ContentProvider implements nv7 {
 
     @Override
     public final void shutdown() {
-        for (int i = 0; i < dlc.c(); i++) {
-            rv7.f(i).n(this, rv7.a2);
+        for (int i = 0; i < glc.c(); i++) {
+            sv7.f(i).n(this, sv7.a2);
         }
     }
 

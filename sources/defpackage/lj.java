@@ -6,12 +6,12 @@ import android.widget.LinearLayout;
 public final class lj extends LinearLayout {
     public final byte a;
     public boolean b;
-    public final oy7 c;
+    public final py7 c;
 
-    public lj(Context context, oy7 oy7Var, byte b) {
+    public lj(Context context, py7 py7Var, byte b) {
         super(context);
         this.a = b;
-        this.c = oy7Var;
+        this.c = py7Var;
         this.b = false;
     }
 
@@ -19,10 +19,10 @@ public final class lj extends LinearLayout {
     public final void onMeasure(int i, int i2) {
         byte b = this.a;
         int i3 = 5;
-        oy7 oy7Var = this.c;
+        py7 py7Var = this.c;
         switch (b) {
             case 0:
-                kj kjVar = (kj) oy7Var;
+                kj kjVar = (kj) py7Var;
                 this.b = true;
                 Point point = bm.q;
                 if (point.x > point.y) {
@@ -34,7 +34,7 @@ public final class lj extends LinearLayout {
                 super.onMeasure(i, i2);
                 return;
             default:
-                qj qjVar = (qj) oy7Var;
+                qj qjVar = (qj) py7Var;
                 this.b = true;
                 Point point2 = bm.q;
                 if (point2.x > point2.y) {

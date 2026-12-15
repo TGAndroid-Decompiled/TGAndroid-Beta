@@ -1,159 +1,204 @@
 package defpackage;
 
-import android.content.pm.ShortcutManager;
-import android.util.Log;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import java.io.File;
-import java.io.FileNotFoundException;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class jja implements Continuation, dz4, vd, rmc, bzb, czb, fua, OnFailureListener, zmc, Vector.TLDeserializer {
-    public final byte a;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class jja {
+    public static final xo8 k;
+    public static final jja l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public static final String q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public final xo8 a;
+    public final boolean b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
+    public final long g;
+    public final long h;
+    public final long i;
+    public final long j;
 
-    public jja(byte b) {
-        this.a = b;
+    static {
+        xo8 xo8Var = new xo8(null, 0, null, null, 0, 0L, 0L, -1, -1);
+        k = xo8Var;
+        l = new jja(xo8Var, false, -9223372036854775807L, -9223372036854775807L, 0L, 0, 0L, -9223372036854775807L, -9223372036854775807L, 0L);
+        String str = pmc.a;
+        m = "0";
+        n = "1";
+        o = "2";
+        p = "3";
+        q = "4";
+        r = "5";
+        s = "6";
+        t = "7";
+        u = "8";
+        v = "9";
     }
 
-    public static ShortcutManager a(Object obj) {
-        return (ShortcutManager) obj;
-    }
-
-    public static Class c() {
-        return ShortcutManager.class;
-    }
-
-    public static void j(Object obj) {
-        throw new IllegalArgumentException(obj.toString());
-    }
-
-    public static void k(Object obj, String str) {
-        throw new FileNotFoundException(str + obj);
-    }
-
-    public static void l(Throwable th) {
-        throw new IllegalStateException(th);
-    }
-
-    @Override
-    public final float d(RecyclerView recyclerView) {
-        return hua.j(recyclerView);
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 26:
-                return TLRPC.AttachMenuPeerType.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.TL_attachMenuBotIcon.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.TL_attachMenuBotIconColor.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.AttachMenuBot.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    @Override
-    public final void e(int i, View view) {
-        ((c7b) view).setColor(i);
-    }
-
-    @Override
-    public final Object f(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        switch (this.a) {
-            case 11:
-                if (num.intValue() == 0) {
-                    return hi6.G(num2.intValue(), "MaximumReactionsValue", new Object[0]);
-                }
-                return String.valueOf(num2);
-            default:
-                if (num.intValue() == 0) {
-                    if (num2.intValue() == 0) {
-                        return hi6.M0(2131748523, null);
-                    }
-                    return hi6.H(',', "Stars", num2.intValue());
-                }
-                return String.valueOf(num2);
-        }
-    }
-
-    @Override
-    public final int g(View view) {
-        return ((c7b) view).y;
-    }
-
-    @Override
-    public final RecyclerView h(View view) {
-        return ((g9b) view).a;
-    }
-
-    @Override
-    public final Object n(Object obj) {
-        Integer num = (Integer) obj;
-        int i = tna.P2;
-        return 0;
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        switch (this.a) {
-            case 3:
-                return;
-            case 4:
-                deVar.dismiss();
-                return;
-            case 5:
-                deVar.dismiss();
-                return;
-            case 6:
-                deVar.dismiss();
-                return;
-            case 13:
-                s4b.d2(new thc(6, null));
-                return;
-            default:
-                deVar.dismiss();
-                return;
-        }
-    }
-
-    @Override
-    public final void r(RecyclerView recyclerView) {
-        ps9.d(recyclerView);
-    }
-
-    @Override
-    public final Object then(Task task) {
-        boolean z;
-        if (task.isSuccessful()) {
-            m90 m90Var = (m90) task.getResult();
-            ule uleVar = ule.b;
-            uleVar.h("Crashlytics report successfully enqueued to DataTransport: " + m90Var.b);
-            File file = m90Var.c;
-            if (file.delete()) {
-                uleVar.h("Deleted report file: " + file.getPath());
-            } else {
-                uleVar.l("Crashlytics could not delete report file: " + file.getPath(), null);
-            }
-            z = true;
+    public jja(xo8 xo8Var, boolean z, long j, long j2, long j3, int i, long j4, long j5, long j6, long j7) {
+        boolean z2;
+        if (xo8Var.h != -1) {
+            z2 = true;
         } else {
-            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
-            z = false;
+            z2 = false;
         }
-        return Boolean.valueOf(z);
+        m7f.f(z == z2);
+        this.a = xo8Var;
+        this.b = z;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = i;
+        this.g = j4;
+        this.h = j5;
+        this.i = j6;
+        this.j = j7;
     }
 
-    @Override
-    public final void onFailure(Exception exc) {
+    public final jja a(boolean z, boolean z2) {
+        boolean z3;
+        xo8 xo8Var;
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        long j5;
+        long j6;
+        if (z && z2) {
+            return this;
+        }
+        xo8 b = this.a.b(z, z2);
+        int i = 0;
+        if (z && this.b) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (z) {
+            j = this.d;
+            long j7 = this.e;
+            i = this.f;
+            j4 = this.g;
+            j2 = this.h;
+            j3 = this.i;
+            xo8Var = b;
+            j5 = this.j;
+            j6 = j7;
+        } else {
+            xo8Var = b;
+            j = -9223372036854775807L;
+            j2 = -9223372036854775807L;
+            j3 = -9223372036854775807L;
+            j4 = 0;
+            j5 = 0;
+            j6 = 0;
+        }
+        return new jja(xo8Var, z3, this.c, j, j6, i, j4, j2, j3, j5);
     }
 
-    private final void m(de deVar, int i) {
+    public final Bundle b(int i) {
+        Bundle bundle = new Bundle();
+        xo8 xo8Var = this.a;
+        if (i < 3 || !k.a(xo8Var)) {
+            bundle.putBundle(m, xo8Var.c(i));
+        }
+        boolean z = this.b;
+        if (z) {
+            bundle.putBoolean(n, z);
+        }
+        long j = this.c;
+        if (j != -9223372036854775807L) {
+            bundle.putLong(o, j);
+        }
+        long j2 = this.d;
+        if (j2 != -9223372036854775807L) {
+            bundle.putLong(p, j2);
+        }
+        long j3 = this.e;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(q, j3);
+        }
+        int i2 = this.f;
+        if (i2 != 0) {
+            bundle.putInt(r, i2);
+        }
+        long j4 = this.g;
+        if (j4 != 0) {
+            bundle.putLong(s, j4);
+        }
+        long j5 = this.h;
+        if (j5 != -9223372036854775807L) {
+            bundle.putLong(t, j5);
+        }
+        long j6 = this.i;
+        if (j6 != -9223372036854775807L) {
+            bundle.putLong(u, j6);
+        }
+        long j7 = this.j;
+        if (i >= 3 && j7 == 0) {
+            return bundle;
+        }
+        bundle.putLong(v, j7);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && jja.class == obj.getClass()) {
+                jja jjaVar = (jja) obj;
+                if (this.c == jjaVar.c && this.a.equals(jjaVar.a) && this.b == jjaVar.b && this.d == jjaVar.d && this.e == jjaVar.e && this.f == jjaVar.f && this.g == jjaVar.g && this.h == jjaVar.h && this.i == jjaVar.i && this.j == jjaVar.j) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Boolean.valueOf(this.b));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("SessionPositionInfo {PositionInfo {mediaItemIndex=");
+        xo8 xo8Var = this.a;
+        sb.append(xo8Var.b);
+        sb.append(", periodIndex=");
+        sb.append(xo8Var.e);
+        sb.append(", positionMs=");
+        sb.append(xo8Var.f);
+        sb.append(", contentPositionMs=");
+        sb.append(xo8Var.g);
+        sb.append(", adGroupIndex=");
+        sb.append(xo8Var.h);
+        sb.append(", adIndexInAdGroup=");
+        sb.append(xo8Var.i);
+        sb.append("}, isPlayingAd=");
+        sb.append(this.b);
+        sb.append(", eventTimeMs=");
+        sb.append(this.c);
+        sb.append(", durationMs=");
+        sb.append(this.d);
+        sb.append(", bufferedPositionMs=");
+        sb.append(this.e);
+        sb.append(", bufferedPercentage=");
+        sb.append(this.f);
+        sb.append(", totalBufferedDurationMs=");
+        sb.append(this.g);
+        sb.append(", currentLiveOffsetMs=");
+        sb.append(this.h);
+        sb.append(", contentDurationMs=");
+        sb.append(this.i);
+        sb.append(", contentBufferedPositionMs=");
+        return e37.p(sb, this.j, "}");
     }
 }

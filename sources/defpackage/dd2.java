@@ -5,33 +5,33 @@ import android.view.View;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
-public final class dd2 extends FrameLayout implements vxb {
-    public final m7a a;
+public final class dd2 extends FrameLayout implements xxb {
+    public final n7a a;
     public final RadialProgressView b;
-    public final yxb c;
-    public final xha d;
+    public final ayb c;
+    public final yha d;
     public float e;
     public int f;
 
-    public dd2(Context context, yxb yxbVar) {
+    public dd2(Context context, ayb aybVar) {
         super(context);
         int i;
-        this.c = yxbVar;
-        this.d = new xha(yxbVar);
-        m7a m7aVar = new m7a(this, context);
-        this.a = m7aVar;
-        m7aVar.setWillNotDraw(false);
-        addView(m7aVar, h3f.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, yxbVar);
+        this.c = aybVar;
+        this.d = new yha(aybVar);
+        n7a n7aVar = new n7a(this, context);
+        this.a = n7aVar;
+        n7aVar.setWillNotDraw(false);
+        addView(n7aVar, j3f.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, aybVar);
         this.b = radialProgressView;
         radialProgressView.setSize(bm.M(28.0f));
-        if (cyb.g1(yxbVar)) {
-            i = cyb.Ea;
+        if (eyb.g1(aybVar)) {
+            i = eyb.Ea;
         } else {
-            i = cyb.Tc;
+            i = eyb.Tc;
         }
-        radialProgressView.setProgressColor(cyb.u0(i, yxbVar));
-        m7aVar.addView(radialProgressView, h3f.e(32, 32, 17));
+        radialProgressView.setProgressColor(eyb.u0(i, aybVar));
+        n7aVar.addView(radialProgressView, j3f.e(32, 32, 17));
     }
 
     @Override
@@ -52,18 +52,18 @@ public final class dd2 extends FrameLayout implements vxb {
     @Override
     public final void updateColors() {
         int i;
-        yxb yxbVar = this.c;
+        ayb aybVar = this.c;
         try {
             RadialProgressView radialProgressView = this.b;
-            if (cyb.g1(yxbVar)) {
-                i = cyb.Ea;
+            if (eyb.g1(aybVar)) {
+                i = eyb.Ea;
             } else {
-                i = cyb.Tc;
+                i = eyb.Tc;
             }
-            radialProgressView.setProgressColor(cyb.u0(i, yxbVar));
+            radialProgressView.setProgressColor(eyb.u0(i, aybVar));
             invalidate();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 

@@ -1,26 +1,28 @@
 package defpackage;
 public final class iw5 implements Runnable {
     public final byte a;
-    public final kw5 b;
-    public final z98 c;
+    public final lw5 b;
 
-    public iw5(kw5 kw5Var, z98 z98Var, byte b) {
+    public iw5(lw5 lw5Var, byte b) {
         this.a = b;
-        this.b = kw5Var;
-        this.c = z98Var;
+        this.b = lw5Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        z98 z98Var = this.c;
-        kw5 kw5Var = this.b;
+        lw5 lw5Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new iw5(kw5Var, z98Var, (byte) 1));
+                e21 e21Var = lw5Var.A;
+                if (e21Var != null) {
+                    lw5Var.a.g(e21Var);
+                    lw5Var.A = null;
+                    return;
+                }
                 return;
             default:
-                kw5Var.i = z98Var.a;
+                lw5Var.a(null, true, null);
                 return;
         }
     }

@@ -1,17 +1,11 @@
 package defpackage;
-public enum g5c extends a7c {
+public enum g5c extends c7c {
     public g5c() {
-        super("CharacterReferenceInData", 1);
+        super("ScriptDataDoubleEscapeStart", 27);
     }
 
     @Override
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        int[] c = k4cVar.c(null, false);
-        if (c == null) {
-            k4cVar.f('&');
-        } else {
-            k4cVar.h(new String(c, 0, c.length));
-        }
-        k4cVar.c = a7c.a;
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        c7c.a(m4cVar, ul1Var, c7c.S, c7c.L);
     }
 }

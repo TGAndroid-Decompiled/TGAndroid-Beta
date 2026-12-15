@@ -1,5 +1,5 @@
 package defpackage;
-public final class fl3 extends nb6 {
+public final class fl3 extends ob6 {
     public final nm3 I;
     public final gl3 J;
 

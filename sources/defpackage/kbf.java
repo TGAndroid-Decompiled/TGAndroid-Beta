@@ -1,27 +1,17 @@
 package defpackage;
+public final class kbf implements gz7 {
+    public static final kbf a = new Object();
 
-import android.content.Context;
-import android.widget.TextView;
-public abstract class kbf {
-    public static fd6 a(Context context, float f, int i, boolean z, yxb yxbVar) {
-        int i2 = cyb.Rc;
-        fd6 fd6Var = new fd6(context, null);
-        fd6Var.setTextSize(1, f);
-        ezb.X(fd6Var, i, yxbVar);
-        ezb.G(fd6Var, i2, yxbVar);
-        if (z) {
-            fd6Var.setTypeface(bm.o());
-        }
-        return fd6Var;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, yxb yxbVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        ezb.X(textView, i, yxbVar);
-        if (z) {
-            textView.setTypeface(bm.o());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return textView;
+        throw new ClassCastException();
     }
 }

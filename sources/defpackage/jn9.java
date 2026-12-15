@@ -1,9 +1,9 @@
 package defpackage;
-public final class jn9 extends v16 {
-    public final jc1 e;
+public final class jn9 extends w16 {
+    public final x16 e;
 
-    public jn9(jc1 jc1Var) {
-        this.e = jc1Var;
+    public jn9(x16 x16Var) {
+        this.e = x16Var;
     }
 
     @Override
@@ -13,6 +13,13 @@ public final class jn9 extends v16 {
 
     @Override
     public final void l(Throwable th) {
-        this.e.resumeWith(mjc.a);
+        Object v = j().v();
+        boolean z = v instanceof js2;
+        x16 x16Var = this.e;
+        if (z) {
+            x16Var.resumeWith(c9f.a(((js2) v).a));
+        } else {
+            x16Var.resumeWith(gqd.a(v));
+        }
     }
 }

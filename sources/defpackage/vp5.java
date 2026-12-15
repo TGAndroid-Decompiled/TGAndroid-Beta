@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface vp5 extends IInterface {
+public abstract class vp5 extends ved implements wp5 {
+    public static final int b = 0;
 }

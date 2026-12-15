@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class my1 implements zqc, bk {
+public final class my1 implements brc, bk {
     public final byte a;
     public final ChatActivityEnterView b;
 
@@ -19,9 +19,9 @@ public final class my1 implements zqc, bk {
             case 2:
                 ChatActivityEnterView chatActivityEnterView = this.b;
                 boolean E1 = chatActivityEnterView.E1(z, i, i2, 0L, true);
-                bd7 bd7Var = chatActivityEnterView.M0;
-                if (bd7Var != null) {
-                    bd7Var.f(!E1);
+                cd7 cd7Var = chatActivityEnterView.M0;
+                if (cd7Var != null) {
+                    cd7Var.f(!E1);
                     chatActivityEnterView.M0 = null;
                     return;
                 }
@@ -29,9 +29,9 @@ public final class my1 implements zqc, bk {
             default:
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
                 boolean E12 = chatActivityEnterView2.E1(z, i, i2, 0L, true);
-                bd7 bd7Var2 = chatActivityEnterView2.M0;
-                if (bd7Var2 != null) {
-                    bd7Var2.f(!E12);
+                cd7 cd7Var2 = chatActivityEnterView2.M0;
+                if (cd7Var2 != null) {
+                    cd7Var2.f(!E12);
                     chatActivityEnterView2.M0 = null;
                     return;
                 }

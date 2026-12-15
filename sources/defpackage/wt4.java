@@ -1,137 +1,304 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
 import android.view.View;
-import android.view.ViewGroup;
-public final class wt4 implements LayoutInflater.Factory2 {
-    public final hu4 a;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class wt4 extends FrameLayout implements qb4, xxb {
+    public int E;
+    public int F;
+    public float G;
+    public float H;
+    public boolean I;
+    public final on0 a;
+    public final on0 b;
+    public final hb9 c;
+    public final RadialProgressView d;
+    public final ayb e;
+    public ArrayList f;
+    public final boolean h;
+    public final j55 n;
+    public final rm0 r;
+    public final wc1 s;
+    public xv9 w;
+    public int x;
+    public boolean y;
 
-    public wt4(hu4 hu4Var) {
-        this.a = hu4Var;
+    public wt4(ayb aybVar, Context context, boolean z) {
+        super(context);
+        f73 f73Var = f73.h;
+        this.a = new on0(0, this, f73Var, 380L, true);
+        this.b = new on0(1, this, f73Var, 380L, false);
+        this.e = aybVar;
+        this.h = z;
+        ?? imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView((View) imageView, j3f.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.d = radialProgressView;
+        radialProgressView.setSize(bm.M(18.0f));
+        radialProgressView.setStrokeWidth(2.0f);
+        addView(radialProgressView, j3f.c(-1.0f, -1));
+        d(radialProgressView, 0.0f);
+        t9f.a(this);
+        if (!z) {
+            setOutlineProvider(jsc.a);
+            setTranslationZ(bm.O(0.5f));
+        } else {
+            wc1 wc1Var = new wc1(eyb.b5, null);
+            this.s = wc1Var;
+            j55 j55Var = new j55();
+            this.n = j55Var;
+            rm0 rm0Var = new rm0(j55Var, j55Var, j55Var);
+            this.r = rm0Var;
+            rm0Var.q(wc1Var);
+            float O = bm.O(0.4f);
+            float O2 = bm.O(0.4f);
+            qm0 qm0Var = rm0Var.T;
+            qm0Var.i = O;
+            qm0Var.j = O2;
+            rm0Var.R = null;
+            dt8.s(rm0Var, bm.M(18.0f), 5.66f);
+        }
+        updateColors();
     }
 
-    @Override
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        dt4 dt4Var;
-        Activity activity;
-        uu4 g;
+    public static FrameLayout.LayoutParams b() {
         int i;
-        Activity activity2;
-        boolean equals = ht4.class.getName().equals(str);
-        hu4 hu4Var = this.a;
-        if (equals) {
-            return new ht4(context, attributeSet, hu4Var);
+        if (ii6.a0) {
+            i = 3;
+        } else {
+            i = 5;
         }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, wa9.a);
-            int i2 = 0;
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
-            }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = dt4.class.isAssignableFrom(bu4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
-                }
-                if (z) {
-                    if (view != null) {
-                        i2 = view.getId();
-                    }
-                    if (i2 == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
-                    }
-                    if (resourceId != -1) {
-                        dt4Var = hu4Var.C(resourceId);
-                    } else {
-                        dt4Var = null;
-                    }
-                    if (dt4Var == null && string != null) {
-                        dt4Var = hu4Var.D(string);
-                    }
-                    if (dt4Var == null && i2 != -1) {
-                        dt4Var = hu4Var.C(i2);
-                    }
-                    if (dt4Var == null) {
-                        bu4 H = hu4Var.H();
-                        context.getClassLoader();
-                        dt4Var = H.a(attributeValue);
-                        dt4Var.E = true;
-                        if (resourceId != 0) {
-                            i = resourceId;
-                        } else {
-                            i = i2;
-                        }
-                        dt4Var.O = i;
-                        dt4Var.P = i2;
-                        dt4Var.Q = string;
-                        dt4Var.F = true;
-                        dt4Var.K = hu4Var;
-                        ft4 ft4Var = hu4Var.w;
-                        dt4Var.L = ft4Var;
-                        Context context2 = ft4Var.b;
-                        dt4Var.V = true;
-                        if (ft4Var == null) {
-                            activity2 = null;
-                        } else {
-                            activity2 = ft4Var.a;
-                        }
-                        if (activity2 != null) {
-                            dt4Var.V = true;
-                        }
-                        g = hu4Var.a(dt4Var);
-                        if (hu4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + dt4Var + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else if (!dt4Var.F) {
-                        dt4Var.F = true;
-                        dt4Var.K = hu4Var;
-                        ft4 ft4Var2 = hu4Var.w;
-                        dt4Var.L = ft4Var2;
-                        Context context3 = ft4Var2.b;
-                        dt4Var.V = true;
-                        if (ft4Var2 == null) {
-                            activity = null;
-                        } else {
-                            activity = ft4Var2.a;
-                        }
-                        if (activity != null) {
-                            dt4Var.V = true;
-                        }
-                        g = hu4Var.g(dt4Var);
-                        if (hu4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + dt4Var + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(i2) + " with another fragment for " + attributeValue);
-                    }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    vu4 vu4Var = wu4.a;
-                    wu4.b(new mu4(dt4Var, "Attempting to use <fragment> tag to add fragment " + dt4Var + " to container " + viewGroup));
-                    wu4.a(dt4Var).getClass();
-                    dt4Var.W = viewGroup;
-                    g.j();
-                    g.i();
-                    prb.b(io4.x("Fragment ", attributeValue, " did not create a view."));
-                    return null;
-                }
-            }
+        return j3f.d(48, 48.0f, i | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+    }
+
+    public static FrameLayout.LayoutParams c() {
+        int i;
+        if (ii6.a0) {
+            i = 3;
+        } else {
+            i = 5;
         }
-        return null;
+        return j3f.d(48, 48.0f, i | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+    }
+
+    public static void d(View view, float f) {
+        int i;
+        if (view == null) {
+            return;
+        }
+        view.setAlpha(f);
+        view.setScaleX(bm.U1(0.4f, 1.0f, f));
+        view.setScaleY(bm.U1(0.4f, 1.0f, f));
+        if (f > 0.0f) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        view.setVisibility(i);
+    }
+
+    private void setAdditionalTranslationY(float f) {
+        if (this.G != f) {
+            this.I = true;
+            super.setTranslationY(this.H + f);
+            this.I = false;
+            this.G = f;
+        }
+    }
+
+    public final void a(View view) {
+        ArrayList arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.f = arrayList;
+        }
+        arrayList.add(view);
+        d(view, 1.0f - this.b.e);
     }
 
     @Override
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
+    public final void draw(Canvas canvas) {
+        rm0 rm0Var = this.r;
+        if (rm0Var != null) {
+            rm0Var.draw(canvas);
+        }
+        super.draw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        this.a.a(z, z2);
+    }
+
+    public boolean getButtonVisible() {
+        return this.a.f;
+    }
+
+    public boolean getProgressVisible() {
+        return this.b.f;
+    }
+
+    @Override
+    public float getTranslationY() {
+        if (this.I) {
+            return super.getTranslationY();
+        }
+        return this.H;
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        rm0 rm0Var = this.r;
+        if (rm0Var != null) {
+            rm0Var.setBounds(0, 0, i, i2);
+        }
+    }
+
+    public void setImageResource(int i) {
+        this.c.setImageResource(i);
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        if (this.H != f) {
+            this.I = true;
+            super.setTranslationY(this.G + f);
+            this.I = false;
+            this.H = f;
+        }
+    }
+
+    @Override
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        float f3;
+        int i2 = 0;
+        boolean z = false;
+        if (i == 0) {
+            d(this, f);
+            if (f >= 0.99f) {
+                z = true;
+            }
+            setClickable(z);
+            if (this.h) {
+                f3 = 64.0f;
+            } else {
+                f3 = 40.0f;
+            }
+            setAdditionalTranslationY((1.0f - f) * bm.M(f3));
+        } else if (i == 1) {
+            d(this.d, f);
+            float f4 = 1.0f - f;
+            d(this.c, f4);
+            ArrayList arrayList = this.f;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    d((View) obj, f4);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        RadialProgressView radialProgressView;
+        boolean z;
+        hb9 hb9Var = this.c;
+        if (hb9Var != null && (radialProgressView = this.d) != null) {
+            if (this.w != null && getBackground() == this.w) {
+                z = true;
+            } else {
+                z = false;
+            }
+            boolean z2 = this.h;
+            ayb aybVar = this.e;
+            if (z2) {
+                int i = eyb.p8;
+                int u0 = eyb.u0(i, aybVar);
+                if (u0 != this.x || !this.y) {
+                    this.x = u0;
+                    this.y = true;
+                    hb9Var.setColorFilter(u0, PorterDuff.Mode.SRC_IN);
+                }
+                radialProgressView.setProgressColor(eyb.u0(i, aybVar));
+                j55 j55Var = this.n;
+                if (j55Var != null) {
+                    j55Var.a(eyb.v0(null, eyb.X5, false));
+                }
+                wc1 wc1Var = this.s;
+                if (wc1Var != null) {
+                    wc1Var.d();
+                }
+                rm0 rm0Var = this.r;
+                if (rm0Var != null) {
+                    rm0Var.updateColors();
+                }
+                invalidate();
+                int M = bm.M(18.0f);
+                int u02 = eyb.u0(eyb.c6, aybVar);
+                if (z) {
+                    if (u02 != this.F) {
+                        this.F = u02;
+                        eyb.F1(this.w, u02, true);
+                        return;
+                    }
+                    return;
+                }
+                this.F = u02;
+                int M2 = bm.M(6.0f);
+                xv9 T = eyb.T(M, u02, M2, M2, M2, M2);
+                this.w = T;
+                setBackground(T);
+                return;
+            }
+            int i2 = eyb.I9;
+            int u03 = eyb.u0(i2, aybVar);
+            if (u03 != this.x || !this.y) {
+                this.x = u03;
+                this.y = true;
+                hb9Var.setColorFilter(u03, PorterDuff.Mode.SRC_IN);
+            }
+            radialProgressView.setProgressColor(eyb.u0(i2, aybVar));
+            int u04 = eyb.u0(eyb.xi, aybVar);
+            int u05 = eyb.u0(eyb.zi, aybVar);
+            if (z) {
+                if (u04 != this.E || u05 != this.F) {
+                    this.E = u04;
+                    this.F = u05;
+                    eyb.F1(this.w, u04, false);
+                    eyb.F1(this.w, u05, true);
+                    this.w.invalidateSelf();
+                    return;
+                }
+                return;
+            }
+            this.E = u04;
+            this.F = u05;
+            xv9 f0 = eyb.f0(bm.M(48.0f), u04, u05);
+            this.w = f0;
+            setBackground(f0);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override
+    public final void E(float f, int i) {
+    }
+
+    public wt4(Context context, ayb aybVar) {
+        this(aybVar, context, false);
     }
 }

@@ -1,83 +1,35 @@
 package defpackage;
 
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class atb extends ka4 {
-    public final Rect o;
-    public final ctb p;
+import android.view.ViewGroup;
+public final class atb extends ViewGroup.MarginLayoutParams {
+    public ctb a;
+    public ctb b;
 
-    public atb(ctb ctbVar, ctb ctbVar2) {
-        super(ctbVar2);
-        this.p = ctbVar;
-        this.o = new Rect();
+    public atb() {
+        super(-2, -2);
+        ctb ctbVar = ctb.e;
+        this.a = ctbVar;
+        this.b = ctbVar;
+        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
+        this.a = ctbVar;
+        this.b = ctbVar;
     }
 
-    @Override
-    public final int g(float f, float f2) {
-        int i;
-        ctb ctbVar = this.p;
-        int childCount = ctbVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            vsb e = ctbVar.e(i2);
-            int i3 = e.k;
-            if (i3 > 0 && (i = e.l) > 0) {
-                int i4 = e.p;
-                if (f >= i4 && f < i4 + i3) {
-                    int i5 = e.q;
-                    if (f2 >= i5 && f2 < i5 + i) {
-                        return i2;
-                    }
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return Integer.MIN_VALUE;
+        if (obj == null || atb.class != obj.getClass()) {
+            return false;
+        }
+        atb atbVar = (atb) obj;
+        if (this.b.equals(atbVar.b) && this.a.equals(atbVar.a)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void h(ArrayList arrayList) {
-        ctb ctbVar = this.p;
-        int childCount = ctbVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            vsb e = ctbVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
-        }
-    }
-
-    @Override
-    public final void l(int i, v4 v4Var) {
-        String str;
-        Rect rect = this.o;
-        if (i >= 0) {
-            ctb ctbVar = this.p;
-            if (i < ctbVar.getChildCount()) {
-                vsb e = ctbVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                usb usbVar = e.b;
-                if (usbVar != null) {
-                    str = usbVar.getText();
-                } else {
-                    str = null;
-                }
-                v4Var.o((str == null || str.length() == 0) ? " " : " ");
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell != null && pagetablecell.header) {
-                    v4Var.k(true);
-                    return;
-                }
-                return;
-            }
-        }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

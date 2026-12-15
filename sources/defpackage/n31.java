@@ -10,9 +10,9 @@ public final class n31 implements Runnable {
     public final Object e;
     public final Object f;
 
-    public n31(o31 o31Var, xd9 xd9Var, boolean z, int i, int i2) {
+    public n31(o31 o31Var, yd9 yd9Var, boolean z, int i, int i2) {
         this.e = o31Var;
-        this.f = xd9Var;
+        this.f = yd9Var;
         this.d = z;
         this.b = i;
         this.c = i2;
@@ -23,16 +23,16 @@ public final class n31 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.n31.run():void");
     }
 
-    public n31(gw1 gw1Var, int i, int i2, boolean z, jd9 jd9Var) {
+    public n31(gw1 gw1Var, int i, int i2, boolean z, kd9 kd9Var) {
         this.e = gw1Var;
         this.b = i;
         this.c = i2;
         this.d = z;
-        this.f = jd9Var;
+        this.f = kd9Var;
     }
 
-    public n31(qga qgaVar, TLRPC.Message message, int i, int i2, boolean z) {
-        this.e = qgaVar;
+    public n31(rga rgaVar, TLRPC.Message message, int i, int i2, boolean z) {
+        this.e = rgaVar;
         this.f = message;
         this.b = i;
         this.c = i2;

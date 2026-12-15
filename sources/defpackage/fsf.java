@@ -1,60 +1,84 @@
 package defpackage;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.RunnableFuture;
 import java.util.concurrent.TimeUnit;
-public final class fsf extends thf implements ScheduledFuture, ne6, Future {
-    public final lrf b;
-    public final ScheduledFuture c;
+public class fsf extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    public fsf(lrf lrfVar, ScheduledFuture scheduledFuture) {
-        this.b = lrfVar;
-        this.c = scheduledFuture;
+    public fsf(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
     @Override
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
-        }
-        return cancel;
+    public void close() {
+        a3.i(this);
     }
 
     @Override
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
     @Override
-    public final Object get() {
-        return this.b.get();
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
     }
 
     @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
     }
 
     @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof drf;
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new wsf(Executors.callable(runnable, obj));
     }
 
     @Override
-    public final boolean isDone() {
-        return this.b.isDone();
+    public final void shutdown() {
+        this.a.shutdown();
     }
 
     @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return (oe6) super.submit(runnable);
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        String valueOf = String.valueOf(this.a);
+        return obj + "[" + valueOf + "]";
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return (oe6) super.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return (oe6) super.submit(callable);
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new wsf(callable);
     }
 }

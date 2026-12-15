@@ -6,10 +6,10 @@ public final class cb extends yi2 {
     public final byte d;
     public final ViewGroup e;
 
-    public cb(wx4 wx4Var, Context context, s83 s83Var) {
+    public cb(xx4 xx4Var, Context context, s83 s83Var) {
         super(24, s83Var, context);
         this.d = (byte) 2;
-        this.e = wx4Var;
+        this.e = xx4Var;
     }
 
     @Override
@@ -27,13 +27,13 @@ public final class cb extends yi2 {
                 return;
             default:
                 super.invalidate();
-                ((wx4) viewGroup).invalidate();
+                ((xx4) viewGroup).invalidate();
                 return;
         }
     }
 
-    public cb(ViewGroup viewGroup, Context context, yxb yxbVar, byte b) {
-        super(21, yxbVar, context);
+    public cb(ViewGroup viewGroup, Context context, ayb aybVar, byte b) {
+        super(21, aybVar, context);
         this.d = b;
         this.e = viewGroup;
     }

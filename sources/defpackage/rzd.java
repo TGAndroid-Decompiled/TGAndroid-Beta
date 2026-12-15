@@ -1,5 +1,17 @@
 package defpackage;
-public abstract class rzd {
-    public static final xue a = new xue("id");
-    public static final xue b = new xue("type");
+public final class rzd implements gz7 {
+    public static final rzd a = new Object();
+
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

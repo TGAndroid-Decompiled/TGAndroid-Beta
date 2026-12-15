@@ -1,20 +1,37 @@
 package defpackage;
-public final class bn5 {
-    public final mn5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
 
-    public bn5(mn5 mn5Var, long j, int i) {
-        boolean z;
-        this.a = mn5Var;
-        this.b = j;
-        this.c = i;
-        if ((mn5Var instanceof jn5) && ((jn5) mn5Var).y) {
-            z = true;
-        } else {
-            z = false;
+import android.os.SystemClock;
+import java.util.List;
+public final class bn5 extends fi0 {
+    public int h;
+
+    @Override
+    public final void b(long j, long j2, long j3, List list, zs6[] zs6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!a(this.h, elapsedRealtime)) {
+            return;
         }
-        this.d = z;
+        for (int i = this.b - 1; i >= 0; i--) {
+            if (!a(i, elapsedRealtime)) {
+                this.h = i;
+                return;
+            }
+        }
+        trb.a();
+    }
+
+    @Override
+    public final int d() {
+        return this.h;
+    }
+
+    @Override
+    public final int o() {
+        return 0;
+    }
+
+    @Override
+    public final Object r() {
+        return null;
     }
 }

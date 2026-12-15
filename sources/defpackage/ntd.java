@@ -1,47 +1,43 @@
 package defpackage;
 
-import org.xmlpull.v1.XmlPullParser;
+import java.io.ByteArrayOutputStream;
+import java.util.zip.CRC32;
 public abstract class ntd {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
+    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
 
-    public static defpackage.jj2 a(java.lang.String r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ntd.a(java.lang.String):jj2");
+    public static long a(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    public static ii9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        long j;
-        vu5 p = yu5.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (sef.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = sef.a(xmlPullParser, concat3);
-                String a3 = sef.a(xmlPullParser, concat4);
-                String a4 = sef.a(xmlPullParser, concat5);
-                String a5 = sef.a(xmlPullParser, concat6);
-                if (a2 != null && a3 != null) {
-                    long j2 = 0;
-                    if (a4 != null) {
-                        j = Long.parseLong(a4);
-                    } else {
-                        j = 0;
-                    }
-                    if (a5 != null) {
-                        j2 = Long.parseLong(a5);
-                    }
-                    p.c(new yn7(a2, a3, j, j2));
-                } else {
-                    return ii9.e;
-                }
+    public static void b(long j, byte[] bArr, int i) {
+        bArr[i] = (byte) (j >>> 24);
+        bArr[i + 1] = (byte) (j >>> 16);
+        bArr[i + 2] = (byte) (j >>> 8);
+        bArr[i + 3] = (byte) j;
+    }
+
+    public static boolean c(int i, String str, byte[] bArr) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (bArr[i + i2] != str.charAt(i2)) {
+                return false;
             }
-        } while (!sef.b(xmlPullParser, concat2));
-        return p.f();
+        }
+        return true;
+    }
+
+    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
+        byte[] bArr2 = new byte[8];
+        b(bArr.length, bArr2, 0);
+        for (int i = 0; i < 4; i++) {
+            bArr2[i + 4] = (byte) str.charAt(i);
+        }
+        byteArrayOutputStream.write(bArr2, 0, 8);
+        byteArrayOutputStream.write(bArr, 0, bArr.length);
+        crc32.reset();
+        crc32.update(bArr2, 4, 4);
+        crc32.update(bArr, 0, bArr.length);
+        byte[] bArr3 = new byte[4];
+        b(crc32.getValue(), bArr3, 0);
+        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

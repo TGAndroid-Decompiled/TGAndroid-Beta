@@ -1,6 +1,6 @@
 package defpackage;
-public interface hj2 extends ds3 {
+public interface hj2 extends es3 {
     boolean a(Throwable th);
 
-    r16 getParent();
+    s16 getParent();
 }

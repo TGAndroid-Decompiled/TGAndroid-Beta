@@ -12,7 +12,7 @@ import org.telegram.ui.UsersSelectActivity;
 public final class d61 {
     public final Context a;
     public final int b;
-    public final yxb c;
+    public final ayb c;
     public final e d;
     public final Runnable e;
     public int f;
@@ -36,8 +36,8 @@ public final class d61 {
         this.c = eVar.getResourceProvider();
     }
 
-    public final void a(java.util.ArrayList r18, defpackage.rjc r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d61.a(java.util.ArrayList, rjc, boolean):void");
+    public final void a(java.util.ArrayList r18, defpackage.tjc r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d61.a(java.util.ArrayList, tjc, boolean):void");
     }
 
     public final TL_account.TL_inputBusinessBotRecipients b() {
@@ -80,7 +80,7 @@ public final class d61 {
             arrayList = this.j;
         }
         if (!arrayList.isEmpty()) {
-            lj7 s1 = lj7.s1(dlc.t0);
+            mj7 s1 = mj7.s1(glc.t0);
             tL_inputBusinessBotRecipients.flags |= 16;
             for (int i = 0; i < arrayList.size(); i++) {
                 Long l = (Long) arrayList.get(i);
@@ -89,7 +89,7 @@ public final class d61 {
             }
         }
         if (!this.h) {
-            lj7 s12 = lj7.s1(dlc.t0);
+            mj7 s12 = mj7.s1(glc.t0);
             tL_inputBusinessBotRecipients.flags |= 64;
             for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                 Long l2 = (Long) arrayList2.get(i2);
@@ -140,7 +140,7 @@ public final class d61 {
             arrayList = this.j;
         }
         if (!arrayList.isEmpty()) {
-            lj7 s1 = lj7.s1(dlc.t0);
+            mj7 s1 = mj7.s1(glc.t0);
             tL_businessBotRecipients.flags |= 16;
             for (int i = 0; i < arrayList.size(); i++) {
                 Long l = (Long) arrayList.get(i);
@@ -150,7 +150,7 @@ public final class d61 {
             }
         }
         if (!this.h) {
-            lj7 s12 = lj7.s1(dlc.t0);
+            mj7 s12 = mj7.s1(glc.t0);
             tL_businessBotRecipients.flags |= 64;
             for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                 Long l2 = (Long) arrayList2.get(i2);
@@ -208,7 +208,7 @@ public final class d61 {
             arrayList = this.j;
         }
         if (!arrayList.isEmpty()) {
-            lj7 s1 = lj7.s1(dlc.t0);
+            mj7 s1 = mj7.s1(glc.t0);
             tL_inputBusinessRecipients.flags |= 16;
             for (int i = 0; i < arrayList.size(); i++) {
                 Long l = (Long) arrayList.get(i);
@@ -258,7 +258,7 @@ public final class d61 {
             arrayList = this.j;
         }
         if (!arrayList.isEmpty()) {
-            lj7 s1 = lj7.s1(dlc.t0);
+            mj7 s1 = mj7.s1(glc.t0);
             tL_businessRecipients.flags |= 16;
             for (int i = 0; i < arrayList.size(); i++) {
                 Long l = (Long) arrayList.get(i);
@@ -305,14 +305,14 @@ public final class d61 {
         return true;
     }
 
-    public final boolean h(gic gicVar) {
+    public final boolean h(iic iicVar) {
         boolean z;
         ArrayList arrayList;
         boolean z2;
         boolean z3;
         int i;
         int i2;
-        int i3 = gicVar.d;
+        int i3 = iicVar.d;
         e eVar = this.d;
         if (i3 != 101) {
             if (i3 == 103) {
@@ -325,18 +325,18 @@ public final class d61 {
                 } else if (i3 == 104) {
                     runnable.run();
                     return true;
-                } else if (gicVar.a != 11) {
+                } else if (iicVar.a != 11) {
                     return false;
                 } else {
-                    boolean z4 = gicVar.x;
-                    String A1 = lj7.s1(this.b).A1(gicVar.y, false);
+                    boolean z4 = iicVar.x;
+                    String A1 = mj7.s1(this.b).A1(iicVar.y, false);
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, this.a);
                     if (!z4) {
                         i = 2131752661;
                     } else {
                         i = 2131752659;
                     }
-                    String M0 = hi6.M0(i, null);
+                    String M0 = ii6.M0(i, null);
                     de deVar = alertDialog$Builder.a;
                     deVar.S = M0;
                     if (!z4) {
@@ -344,9 +344,9 @@ public final class d61 {
                     } else {
                         i2 = 2131752660;
                     }
-                    deVar.U = hi6.a0(null, null, i2, A1);
-                    alertDialog$Builder.j(hi6.M0(2131745963, null), new vh(this, z4, gicVar, (byte) 1));
-                    alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+                    deVar.U = ii6.a0(null, null, i2, A1);
+                    alertDialog$Builder.j(ii6.M0(2131745963, null), new vh(this, z4, iicVar, (byte) 1));
+                    alertDialog$Builder.g(ii6.M0(2131752564, null), null);
                     if (eVar != null) {
                         eVar.showDialog(deVar);
                         return true;
@@ -472,20 +472,20 @@ public final class d61 {
         arrayList2.addAll(this.l.exclude_users);
     }
 
-    public final boolean k(wjc wjcVar) {
+    public final boolean k(yjc yjcVar) {
         if (!this.h && this.j.isEmpty() && this.f == 0) {
             gy0.APP_ERROR.a();
-            View I1 = wjcVar.I1(101);
+            View I1 = yjcVar.I1(101);
             int i = -this.m;
             this.m = i;
             bm.D3(i, I1, null);
-            wjcVar.D0(wjcVar.H1(101));
+            yjcVar.D0(yjcVar.H1(101));
             return false;
         }
         return true;
     }
 
-    public d61(Activity activity, int i, pe2 pe2Var, yxb yxbVar) {
+    public d61(Activity activity, int i, pe2 pe2Var, ayb aybVar) {
         this.j = new ArrayList();
         this.k = new ArrayList();
         this.m = -4;
@@ -493,6 +493,6 @@ public final class d61 {
         this.b = i;
         this.d = null;
         this.e = pe2Var;
-        this.c = yxbVar;
+        this.c = aybVar;
     }
 }

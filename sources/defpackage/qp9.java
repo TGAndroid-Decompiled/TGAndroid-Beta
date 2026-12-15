@@ -1,52 +1,141 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class qp9 extends Drawable {
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class qp9 extends ImageView implements xxb {
+    public final int a;
+    public int b;
     public boolean c;
-    public final Paint a = new Paint(1);
-    public final gn b = new gn(new i49(this, (byte) 23), 420, f73.h, 0);
-    public int d = 255;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final ayb h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public qp9(int i) {
-        a(i);
+    public qp9(int i, ayb aybVar, Context context) {
+        super(context);
+        this.e = (byte) 20;
+        this.f = eyb.X5;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = aybVar;
+        if (i != 0) {
+            setImageResource(i);
+        }
+        setScaleType(ImageView.ScaleType.CENTER);
+        t9f.a(this);
+        updateColors();
     }
 
-    public final void a(int i) {
-        this.a.setColor(i);
+    public final void a() {
+        e(this.a);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float d = this.b.d(this.c);
-        if (d <= 0.0f) {
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eyb.xi));
+        hashSet.add(Integer.valueOf(eyb.A6));
+        hashSet.add(Integer.valueOf(eyb.c6));
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final void b() {
+        if (!this.s) {
             return;
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.d * d));
-        paint.setShadowLayer(bm.M(12.0f) * d, 0.0f, bm.M(3.0f), cyb.p1(d, 805306368));
-        Rect bounds = getBounds();
-        float M = bm.M(8.0f) * d;
-        float M2 = bm.M(0.0f) * d;
-        float M3 = bm.M(12.0f) * d;
-        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (bm.M(6.0f) * d) + (bounds.bottom - M2), M3, M3, paint);
+        this.s = false;
+        updateColors();
+    }
+
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
+        }
+        this.f = i;
+        updateColors();
+    }
+
+    public final void d() {
+        this.c = true;
+        sp9 sp9Var = new sp9(getContext(), this.b);
+        sp9Var.d = this.f;
+        sp9Var.a(this.d);
+        setImageDrawable(sp9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (this.c) {
+            sp9 sp9Var = new sp9(getContext(), i);
+            sp9Var.d = this.f;
+            sp9Var.a(this.d);
+            bm.P3(this, sp9Var);
+            return;
+        }
+        bm.O3(this, i);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public void setEnabled(boolean z) {
+        float f;
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        animate.alpha(f).setDuration(320L).setInterpolator(f73.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof sp9) {
+            ((sp9) getDrawable()).a(z);
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.d = i;
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        updateColors();
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final void updateColors() {
+        int i;
+        boolean z = this.r;
+        ayb aybVar = this.h;
+        if (z) {
+            if (this.s) {
+                i = eyb.xi;
+            } else {
+                i = eyb.A6;
+            }
+            int v0 = eyb.v0(null, i, false);
+            setBackground(eyb.W(eyb.s(eyb.u0(this.f, aybVar), eyb.p1(0.1f, v0)), eyb.p1(0.1f, v0), bm.M(this.e), bm.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            return;
+        }
+        setBackground(eyb.W(eyb.u0(this.f, aybVar), eyb.u0(eyb.c6, aybVar), bm.M(this.e), bm.M(this.e)));
+        setColorFilter(new PorterDuffColorFilter(eyb.u0(eyb.A6, aybVar), PorterDuff.Mode.SRC_IN));
     }
 }

@@ -1,13 +1,20 @@
 package defpackage;
 
 import android.media.MediaRouter;
-public final class co8 {
+public final class co8 extends f27 {
     public final MediaRouter.RouteInfo a;
-    public final String b;
-    public i17 c;
 
-    public co8(MediaRouter.RouteInfo routeInfo, String str) {
+    public co8(MediaRouter.RouteInfo routeInfo) {
         this.a = routeInfo;
-        this.b = str;
+    }
+
+    @Override
+    public final void f(int i) {
+        this.a.requestSetVolume(i);
+    }
+
+    @Override
+    public final void i(int i) {
+        this.a.requestUpdateVolume(i);
     }
 }

@@ -1,197 +1,305 @@
 package defpackage;
 
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.p;
-public final class a0c implements to2 {
-    public final w0c a;
+import android.graphics.Bitmap;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.Paint;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.util.SparseIntArray;
+public final class a0c implements ayb {
+    public ayb a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final wha c;
+    public final TextPaint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final y0c g;
+    public final y0c h;
 
-    public a0c(w0c w0cVar) {
-        this.a = w0cVar;
-    }
-
-    @Override
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        w0c w0cVar = this.a;
-        ayb aybVar = w0cVar.w;
-        if (z) {
-            if (aybVar.r == null) {
-                w0cVar.finishFragment();
-                i2 = ((e) w0cVar).currentAccount;
-                lj7.s1(i2).K4(aybVar.b, aybVar);
-                rv7.e().k(rv7.x4, aybVar.b, aybVar);
-                return;
-            }
-            StringBuilder sb = new StringBuilder("https://");
-            i = ((e) w0cVar).currentAccount;
-            sb.append(lj7.s1(i).P2);
-            sb.append("/addtheme/");
-            sb.append(aybVar.r.slug);
-            String sb2 = sb.toString();
-            w0cVar.showDialog(new tna(w0cVar.getParentActivity(), null, sb2, false, sb2, false, null));
-            return;
-        }
-        dk.T(w0cVar, 1, null, null);
-    }
-
-    @Override
-    public final void b() {
-        w0c w0cVar = this.a;
-        if (w0cVar.getParentActivity() != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(w0cVar.getParentActivity());
-            String M0 = hi6.M0(2131751443, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            deVar.U = hi6.M0(2131751444, null);
-            alertDialog$Builder.j(hi6.M0(2131751557, null), new mpa(this, (byte) 29));
-            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
-            w0cVar.showDialog(deVar);
-            TextView textView = (TextView) deVar.d(-1);
-            if (textView != null) {
-                ezb.X(textView, cyb.k7, w0cVar.a);
-            }
+    public a0c(y0c y0cVar) {
+        this.h = y0cVar;
+        this.g = y0cVar;
+        wha whaVar = new wha();
+        this.c = whaVar;
+        TextPaint textPaint = new TextPaint();
+        this.d = textPaint;
+        TextPaint textPaint2 = new TextPaint();
+        this.e = textPaint2;
+        TextPaint textPaint3 = new TextPaint();
+        this.f = textPaint3;
+        textPaint.setTextSize(bm.M(Math.max(16, hoa.S0) - 2));
+        textPaint2.setTextSize(bm.M(Math.max(16, hoa.S0) - 2));
+        textPaint3.setTextSize(bm.M(15.0f));
+        textPaint3.setTypeface(bm.o());
+        whaVar.i(3).c.a(1073741824);
+        if (whaVar.f != Integer.MAX_VALUE) {
+            whaVar.f = Integer.MAX_VALUE;
+            whaVar.j++;
         }
     }
 
     @Override
-    public final void c(int i, int i2, boolean z) {
-        w0c w0cVar = this.a;
-        if (w0cVar.b == 2) {
-            w0cVar.g1(i, i2, true);
-            return;
+    public final boolean a() {
+        q0c q0cVar = this.h.r1;
+        if (q0cVar != null) {
+            return q0cVar.a();
         }
-        Runnable runnable = w0cVar.a0;
-        ayb aybVar = w0cVar.w;
-        if (i2 == -1) {
-            int i3 = w0cVar.n;
-            if (i3 == 1 || i3 == 2) {
-                long j = w0cVar.K;
-                if (j != 0) {
-                    aybVar.j = j;
-                } else {
-                    aybVar.j = 0L;
-                }
-                long j2 = w0cVar.L;
-                if (j2 != 0) {
-                    aybVar.k = j2;
-                } else {
-                    aybVar.k = 0L;
-                }
-                long j3 = w0cVar.M;
-                if (j3 != 0) {
-                    aybVar.l = j3;
-                } else {
-                    aybVar.l = 0L;
-                }
-                long j4 = w0cVar.N;
-                if (j4 != 0) {
-                    aybVar.m = j4;
-                } else {
-                    aybVar.m = 0L;
-                }
-                aybVar.n = w0cVar.Q;
-                if (i3 == 2) {
-                    int B0 = cyb.B0(cyb.ye);
-                    int B02 = cyb.B0(cyb.ze);
-                    int B03 = cyb.B0(cyb.Ae);
-                    int B04 = cyb.B0(cyb.Be);
-                    int i4 = (int) aybVar.k;
-                    int i5 = (int) aybVar.l;
-                    int i6 = (int) aybVar.m;
-                    int i7 = (int) aybVar.j;
-                    p pVar = w0cVar.X;
-                    if (i6 != 0) {
-                        B04 = i6;
-                    }
-                    pVar.e(B04, 3);
-                    p pVar2 = w0cVar.X;
-                    if (i5 != 0) {
-                        B03 = i5;
-                    }
-                    pVar2.e(B03, 2);
-                    p pVar3 = w0cVar.X;
-                    if (i4 != 0) {
-                        B02 = i4;
-                    }
-                    pVar3.e(B02, 1);
-                    p pVar4 = w0cVar.X;
-                    if (i7 != 0) {
-                        B0 = i7;
-                    }
-                    pVar4.e(B0, 0);
-                }
-            }
-            int i8 = w0cVar.n;
-            if (i8 == 1 || i8 == 3) {
-                int i9 = w0cVar.F;
-                if (i9 != 0) {
-                    aybVar.e = i9;
-                } else {
-                    aybVar.e = 0;
-                }
-                int i10 = w0cVar.G;
-                if (i10 != 0) {
-                    aybVar.f = i10;
-                } else {
-                    aybVar.f = 0;
-                }
-                int i11 = w0cVar.H;
-                if (i11 != 0) {
-                    aybVar.g = i11;
-                } else {
-                    aybVar.g = 0;
-                }
-                int i12 = w0cVar.I;
-                if (i12 != 0) {
-                    aybVar.h = i12;
-                } else {
-                    aybVar.h = 0;
-                    i12 = 0;
-                }
-                if (i8 == 3) {
-                    w0cVar.X.e(i12, 3);
-                    w0cVar.X.e(aybVar.g, 2);
-                    w0cVar.X.e(aybVar.f, 1);
-                    p pVar5 = w0cVar.X;
-                    int i13 = aybVar.e;
-                    if (i13 == 0) {
-                        i13 = aybVar.c;
-                    }
-                    pVar5.e(i13, 0);
-                }
-            }
-            cyb.r1(false, false);
-            w0cVar.w0.m1();
-            return;
+        q0c q0cVar2 = this.g.r1;
+        if (q0cVar2 != null) {
+            return q0cVar2.a();
         }
-        int i14 = w0cVar.Z;
-        if (i14 != -1 && i14 != i2) {
-            runnable.run();
+        ayb aybVar = this.a;
+        if (aybVar != null) {
+            return aybVar.a();
         }
-        w0cVar.Y = i;
-        w0cVar.Z = i2;
-        if (z) {
-            runnable.run();
-        } else if (!w0cVar.b0) {
-            w0cVar.b0 = true;
-            w0cVar.fragmentView.postDelayed(runnable, 16L);
+        return eyb.I.o();
+    }
+
+    @Override
+    public final ColorFilter b() {
+        return eyb.p3;
+    }
+
+    @Override
+    public final Paint c(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 561929466:
+                if (str.equals("paintChatActionBackground")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 1897339317:
+                if (str.equals("paintChatActionBackgroundSelected")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 4;
+                    break;
+                }
+                break;
+        }
+        wha whaVar = this.c;
+        switch (c) {
+            case 0:
+                return this.e;
+            case 1:
+                return whaVar.c(1);
+            case 2:
+                return this.f;
+            case 3:
+                return whaVar.c(2);
+            case 4:
+                return this.d;
+            default:
+                ayb aybVar = this.a;
+                if (aybVar != null) {
+                    return aybVar.c(str);
+                }
+                return eyb.U0(str);
         }
     }
 
     @Override
-    public final int d(int i) {
-        ayb aybVar;
-        w0c w0cVar = this.a;
-        if (w0cVar.n == 3) {
-            byb bybVar = w0cVar.g0;
-            if (bybVar.T && i == 0 && (aybVar = (ayb) bybVar.b0.get(cyb.n)) != null) {
-                return aybVar.e;
-            }
-            return 0;
+    public final wha d() {
+        return this.c;
+    }
+
+    @Override
+    public final boolean e() {
+        return hoa.C0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final boolean g() {
+        ayb aybVar = this.a;
+        if (aybVar != null) {
+            return aybVar.g();
         }
-        return 0;
+        return eyb.X.e();
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        ayb aybVar = this.a;
+        if (aybVar != null) {
+            return aybVar.getDrawable(str);
+        }
+        return eyb.P0(str);
+    }
+
+    @Override
+    public final int i(int i) {
+        ayb aybVar = this.a;
+        if (aybVar != null) {
+            return aybVar.i(i);
+        }
+        return eyb.v0(null, i, false);
+    }
+
+    @Override
+    public final int k(int i) {
+        ayb aybVar = this.a;
+        if (aybVar != null) {
+            return aybVar.k(i);
+        }
+        return i(i);
+    }
+
+    public final void l(Drawable drawable, Drawable drawable2, Float f) {
+        Bitmap bitmap;
+        s89 s89Var;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        int i = eyb.Wc;
+        int i2 = i(i);
+        int i3 = i(eyb.Xc);
+        if (drawable == null) {
+            drawable = drawable2;
+        }
+        boolean z = drawable instanceof yn7;
+        TextPaint textPaint = this.e;
+        TextPaint textPaint2 = this.d;
+        wha whaVar = this.c;
+        if ((z || (drawable instanceof BitmapDrawable)) && ze6.e(32)) {
+            if (z) {
+                yn7 yn7Var = (yn7) drawable;
+                bitmap = yn7Var.h;
+                s89Var = new s89(yn7Var, (byte) 17);
+            } else if (drawable instanceof BitmapDrawable) {
+                bitmap = ((BitmapDrawable) drawable).getBitmap();
+                s89Var = null;
+            } else {
+                bitmap = null;
+                s89Var = null;
+            }
+            whaVar.h(bitmap, s89Var);
+            textPaint2.setColor(-1);
+            textPaint.setColor(-1);
+            textPaint2.linkColor = -1;
+            this.f.setColor(-1);
+        } else {
+            whaVar.h(null, null);
+            int i4 = eyb.Tc;
+            textPaint2.setColor(i(i4));
+            textPaint.setColor(i(i4));
+            textPaint2.linkColor = i(eyb.Uc);
+        }
+        whaVar.i(1).c.a(i2);
+        whaVar.i(2).c.a(i3);
+        int i5 = 0;
+        if (whaVar.a[0].g != null && (this.b.indexOfKey(i) < 0 || z || (drawable instanceof BitmapDrawable))) {
+            ColorMatrix colorMatrix = new ColorMatrix();
+            if (z) {
+                float f6 = -0.06f;
+                if (((yn7) drawable).s >= 0.0f) {
+                    colorMatrix.setSaturation(1.6f);
+                    if (a()) {
+                        f5 = 0.97f;
+                    } else {
+                        f5 = 0.92f;
+                    }
+                    bm.o2(colorMatrix, f5);
+                    if (a()) {
+                        f6 = 0.12f;
+                    }
+                    bm.h(colorMatrix, f6);
+                } else {
+                    colorMatrix.setSaturation(1.1f);
+                    if (a()) {
+                        f4 = 0.4f;
+                    } else {
+                        f4 = 0.8f;
+                    }
+                    bm.o2(colorMatrix, f4);
+                    if (a()) {
+                        f6 = 0.08f;
+                    }
+                    bm.h(colorMatrix, f6);
+                }
+            } else {
+                colorMatrix.setSaturation(1.6f);
+                if (a()) {
+                    f2 = 0.9f;
+                } else {
+                    f2 = 0.84f;
+                }
+                bm.o2(colorMatrix, f2);
+                if (a()) {
+                    f3 = -0.04f;
+                } else {
+                    f3 = 0.06f;
+                }
+                bm.h(colorMatrix, f3);
+            }
+            if (z) {
+                float f7 = ((yn7) drawable).s;
+                if (f != null) {
+                    f7 = f.floatValue();
+                }
+                if (f7 >= 0.0f) {
+                    colorMatrix.setSaturation(1.8f);
+                    bm.o2(colorMatrix, 0.97f);
+                    bm.h(colorMatrix, 0.03f);
+                } else {
+                    colorMatrix.setSaturation(0.5f);
+                    bm.o2(colorMatrix, 0.35f);
+                    bm.h(colorMatrix, 0.03f);
+                }
+            } else {
+                colorMatrix.setSaturation(1.6f);
+                bm.o2(colorMatrix, 0.97f);
+                bm.h(colorMatrix, 0.06f);
+            }
+            whaVar.f(1, colorMatrix, 255);
+            ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
+            bm.o2(colorMatrix2, 0.85f);
+            whaVar.f(2, colorMatrix2, 255);
+        } else {
+            whaVar.f(1, null, 255);
+            whaVar.f(2, null, 255);
+        }
+        if (g()) {
+            i5 = 352321536;
+        }
+        if (whaVar.g != i5) {
+            whaVar.g = i5;
+            whaVar.j++;
+        }
+    }
+
+    @Override
+    public final ayb h() {
+        return this;
+    }
+
+    @Override
+    public final void j(int i, int i2) {
     }
 }

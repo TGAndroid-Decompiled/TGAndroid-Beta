@@ -1,72 +1,48 @@
 package defpackage;
-public abstract class kg6 {
-    public final iz7 a;
-    public boolean b;
-    public int c = -1;
-    public final cq7 d;
+public final class kg6 extends lg6 implements v96 {
+    public final y96 e;
+    public final dq7 f;
 
-    public kg6(cq7 cq7Var, iz7 iz7Var) {
-        this.d = cq7Var;
-        this.a = iz7Var;
+    public kg6(dq7 dq7Var, y96 y96Var, jz7 jz7Var) {
+        super(dq7Var, jz7Var);
+        this.f = dq7Var;
+        this.e = y96Var;
     }
 
-    public final void a(boolean z) {
-        int i;
-        boolean z2;
-        boolean z3;
-        if (z != this.b) {
-            this.b = z;
-            if (z) {
-                i = 1;
-            } else {
-                i = -1;
-            }
-            cq7 cq7Var = this.d;
-            int i2 = cq7Var.c;
-            cq7Var.c = i + i2;
-            if (!cq7Var.d) {
-                cq7Var.d = true;
-                while (true) {
-                    try {
-                        int i3 = cq7Var.c;
-                        if (i2 == i3) {
-                            break;
-                        }
-                        if (i2 == 0 && i3 > 0) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        if (i2 > 0 && i3 == 0) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        if (z2) {
-                            cq7Var.e();
-                        } else if (z3) {
-                            cq7Var.f();
-                        }
-                        i2 = i3;
-                    } finally {
-                        cq7Var.d = false;
-                    }
-                }
-            }
-            if (this.b) {
-                cq7Var.c(this);
-            }
+    @Override
+    public final void b(y96 y96Var, o96 o96Var) {
+        y96 y96Var2 = this.e;
+        p96 p96Var = y96Var2.m().b;
+        if (p96Var == p96.a) {
+            this.f.h(this.a);
+            return;
+        }
+        p96 p96Var2 = null;
+        while (p96Var2 != p96Var) {
+            a(e());
+            p96Var2 = p96Var;
+            p96Var = y96Var2.m().b;
         }
     }
 
-    public boolean d(x96 x96Var) {
+    @Override
+    public final void c() {
+        this.e.m().b(this);
+    }
+
+    @Override
+    public final boolean d(y96 y96Var) {
+        if (this.e == y96Var) {
+            return true;
+        }
         return false;
     }
 
-    public boolean e() {
-        return true;
-    }
-
-    public void c() {
+    @Override
+    public final boolean e() {
+        if (this.e.m().b.compareTo(p96.d) >= 0) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,68 +1,46 @@
 package defpackage;
-
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
 public final class gja {
-    public static final bl6 c = new bl6("SessionManager", null);
-    public final hqd a;
-    public final Context b;
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final o93 e;
+    public final String f;
+    public final String g;
 
-    public gja(hqd hqdVar, Context context) {
-        this.a = hqdVar;
-        this.b = context;
+    public gja(String str, String str2, int i, long j, o93 o93Var, String str3, String str4) {
+        str.getClass();
+        str2.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
+        this.e = o93Var;
+        this.f = str3;
+        this.g = str4;
     }
 
-    public final void a(hja hjaVar) {
-        j7f.e("Must be called from the main thread.");
-        try {
-            hqd hqdVar = this.a;
-            btd btdVar = new btd(hjaVar);
-            Parcel R = hqdVar.R();
-            awd.d(R, btdVar);
-            hqdVar.V(R, 2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", hqd.class.getSimpleName());
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof gja) {
+                gja gjaVar = (gja) obj;
+                if (!ey5.a(this.a, gjaVar.a) || !ey5.a(this.b, gjaVar.b) || this.c != gjaVar.c || this.d != gjaVar.d || !this.e.equals(gjaVar.e) || !this.f.equals(gjaVar.f) || !ey5.a(this.g, gjaVar.g)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
         }
+        return true;
     }
 
-    public final void b(boolean z) {
-        bl6 bl6Var = c;
-        j7f.e("Must be called from the main thread.");
-        try {
-            Log.i(bl6Var.a, bl6Var.d("End session for %s", this.b.getPackageName()));
-            hqd hqdVar = this.a;
-            Parcel R = hqdVar.R();
-            int i = awd.a;
-            R.writeInt(1);
-            R.writeInt(z ? 1 : 0);
-            hqdVar.V(R, 6);
-        } catch (RemoteException e) {
-            bl6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", hqd.class.getSimpleName());
-        }
+    public final int hashCode() {
+        long j = this.d;
+        return this.g.hashCode() + zu2.h((this.e.hashCode() + ((((zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
     }
 
-    public final af1 c() {
-        j7f.e("Must be called from the main thread.");
-        aia d = d();
-        if (d != null && (d instanceof af1)) {
-            return (af1) d;
-        }
-        return null;
-    }
-
-    public final aia d() {
-        j7f.e("Must be called from the main thread.");
-        try {
-            hqd hqdVar = this.a;
-            Parcel T = hqdVar.T(hqdVar.R(), 1);
-            jr5 T2 = hz7.T(T.readStrongBinder());
-            T.recycle();
-            return (aia) hz7.U(T2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", hqd.class.getSimpleName());
-            return null;
-        }
+    public final String toString() {
+        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
     }
 }

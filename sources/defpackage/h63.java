@@ -17,24 +17,24 @@ public final class h63 implements ScaleGestureDetector.OnScaleGestureListener {
 
     public final void b() {
         float f;
-        tp4 tp4Var = (tp4) this.b;
-        WindowManager.LayoutParams layoutParams = tp4Var.f;
-        int i = (int) (tp4Var.i() * tp4Var.C);
+        up4 up4Var = (up4) this.b;
+        WindowManager.LayoutParams layoutParams = up4Var.f;
+        int i = (int) (up4Var.i() * up4Var.C);
         layoutParams.width = i;
-        tp4Var.A = i;
-        dn8 dn8Var = tp4Var.b;
-        int U0 = dn8Var.U0();
-        int R1 = dn8Var.R1();
+        up4Var.A = i;
+        en8 en8Var = up4Var.b;
+        int U0 = en8Var.U0();
+        int R1 = en8Var.R1();
         if (U0 > 0 && R1 > 0) {
             f = R1 / U0;
         } else {
             f = 0.5625f;
         }
-        int j = (int) (((int) (tp4.j(f) * f)) * tp4Var.C);
+        int j = (int) (((int) (up4.j(f) * f)) * up4Var.C);
         layoutParams.height = j;
-        tp4Var.B = j;
-        tp4Var.v();
-        tp4Var.a.b.d();
+        up4Var.B = j;
+        up4Var.v();
+        up4Var.a.b.d();
     }
 
     @Override
@@ -68,49 +68,49 @@ public final class h63 implements ScaleGestureDetector.OnScaleGestureListener {
                 } else {
                     i = 0;
                 }
-                w63Var.M.f(scaleFactor, w63Var.M.b() * ((focusX - (imageView.getWidth() / 2)) / cropAreaView.getCropWidth()), w63Var.M.a() * (io4.w((imageView.getHeight() - w63Var.E) - i, w63Var.F, 2.0f, focusY) / cropAreaView.getCropHeight()));
+                w63Var.M.f(scaleFactor, w63Var.M.b() * ((focusX - (imageView.getWidth() / 2)) / cropAreaView.getCropWidth()), w63Var.M.a() * (jo4.w((imageView.getHeight() - w63Var.E) - i, w63Var.F, 2.0f, focusY) / cropAreaView.getCropHeight()));
                 w63Var.r(false);
                 return true;
             default:
-                tp4 tp4Var = (tp4) obj;
-                tp4Var.C = m4f.a(scaleGestureDetector.getScaleFactor() * tp4Var.C, 0.75f, tp4Var.D);
-                tp4Var.A = (int) (tp4Var.i() * tp4Var.C);
-                dn8 dn8Var = tp4Var.b;
-                int U0 = dn8Var.U0();
-                int R1 = dn8Var.R1();
+                up4 up4Var = (up4) obj;
+                up4Var.C = o4f.a(scaleGestureDetector.getScaleFactor() * up4Var.C, 0.75f, up4Var.D);
+                up4Var.A = (int) (up4Var.i() * up4Var.C);
+                en8 en8Var = up4Var.b;
+                int U0 = en8Var.U0();
+                int R1 = en8Var.R1();
                 if (U0 > 0 && R1 > 0) {
                     f = R1 / U0;
                 } else {
                     f = 0.5625f;
                 }
-                tp4Var.B = (int) (((int) (tp4.j(f) * f)) * tp4Var.C);
-                bm.f3(new kl4(this, (byte) 4));
+                up4Var.B = (int) (((int) (up4.j(f) * f)) * up4Var.C);
+                bm.f3(new ll4(this, (byte) 4));
                 if (scaleGestureDetector.getFocusX() >= bm.q.x / 2.0f) {
-                    n = (i2 - tp4Var.A) - tp4.n();
+                    n = (i2 - up4Var.A) - up4.n();
                 } else {
-                    n = tp4.n();
+                    n = up4.n();
                 }
-                mza mzaVar = tp4Var.G;
-                if (!mzaVar.f) {
-                    mzaVar.b = tp4Var.E;
-                    mzaVar.c = true;
-                    mzaVar.m.i = n;
+                nza nzaVar = up4Var.G;
+                if (!nzaVar.f) {
+                    nzaVar.b = up4Var.E;
+                    nzaVar.c = true;
+                    nzaVar.m.i = n;
                 } else {
-                    mzaVar.m.i = n;
+                    nzaVar.m.i = n;
                 }
-                mzaVar.h();
+                nzaVar.h();
                 float focusY2 = scaleGestureDetector.getFocusY();
-                float f3 = tp4Var.B;
-                float e = tp4.e(focusY2 - (f3 / 2.0f), f3);
-                mza mzaVar2 = tp4Var.H;
-                if (!mzaVar2.f) {
-                    mzaVar2.b = tp4Var.F;
-                    mzaVar2.c = true;
-                    mzaVar2.m.i = e;
+                float f3 = up4Var.B;
+                float e = up4.e(focusY2 - (f3 / 2.0f), f3);
+                nza nzaVar2 = up4Var.H;
+                if (!nzaVar2.f) {
+                    nzaVar2.b = up4Var.F;
+                    nzaVar2.c = true;
+                    nzaVar2.m.i = e;
                 } else {
-                    mzaVar2.m.i = e;
+                    nzaVar2.m.i = e;
                 }
-                mzaVar2.h();
+                nzaVar2.h();
                 return true;
         }
     }
@@ -122,26 +122,26 @@ public final class h63 implements ScaleGestureDetector.OnScaleGestureListener {
             case 0:
                 break;
             default:
-                tp4 tp4Var = (tp4) this.b;
-                WindowManager.LayoutParams layoutParams = tp4Var.f;
-                dn8 dn8Var = tp4Var.b;
-                if (tp4Var.u) {
-                    tp4Var.u = false;
-                    tp4Var.R = false;
-                    dn8Var.P0();
-                    bm.r(tp4Var.T);
+                up4 up4Var = (up4) this.b;
+                WindowManager.LayoutParams layoutParams = up4Var.f;
+                en8 en8Var = up4Var.b;
+                if (up4Var.u) {
+                    up4Var.u = false;
+                    up4Var.R = false;
+                    en8Var.P0();
+                    bm.r(up4Var.T);
                 }
-                tp4Var.v = true;
-                layoutParams.width = (int) (tp4Var.i() * tp4Var.D);
-                int U0 = dn8Var.U0();
-                int R1 = dn8Var.R1();
+                up4Var.v = true;
+                layoutParams.width = (int) (up4Var.i() * up4Var.D);
+                int U0 = en8Var.U0();
+                int R1 = en8Var.R1();
                 if (U0 > 0 && R1 > 0) {
                     f = R1 / U0;
                 } else {
                     f = 0.5625f;
                 }
-                layoutParams.height = (int) (((int) (tp4.j(f) * f)) * tp4Var.D);
-                tp4Var.v();
+                layoutParams.height = (int) (((int) (up4.j(f) * f)) * up4Var.D);
+                up4Var.v();
                 break;
         }
         return true;
@@ -153,27 +153,27 @@ public final class h63 implements ScaleGestureDetector.OnScaleGestureListener {
             case 0:
                 return;
             default:
-                tp4 tp4Var = (tp4) this.b;
-                pd3 z = pd3.z(tp4Var.d);
-                ((SharedPreferences) z.b).edit().putFloat("scale_factor", tp4Var.C).apply();
-                if (!tp4Var.G.f && !tp4Var.H.f) {
+                up4 up4Var = (up4) this.b;
+                pd3 z = pd3.z(up4Var.d);
+                ((SharedPreferences) z.b).edit().putFloat("scale_factor", up4Var.C).apply();
+                if (!up4Var.G.f && !up4Var.H.f) {
                     b();
                     return;
                 }
                 ArrayList arrayList = new ArrayList();
-                pp4 pp4Var = new pp4(this, arrayList);
-                mza mzaVar = tp4Var.G;
-                if (!mzaVar.f) {
-                    arrayList.add(mzaVar);
+                qp4 qp4Var = new qp4(this, arrayList);
+                nza nzaVar = up4Var.G;
+                if (!nzaVar.f) {
+                    arrayList.add(nzaVar);
                 } else {
-                    mzaVar.a(pp4Var);
+                    nzaVar.a(qp4Var);
                 }
-                mza mzaVar2 = tp4Var.H;
-                if (!mzaVar2.f) {
-                    arrayList.add(mzaVar2);
+                nza nzaVar2 = up4Var.H;
+                if (!nzaVar2.f) {
+                    arrayList.add(nzaVar2);
                     return;
                 } else {
-                    mzaVar2.a(pp4Var);
+                    nzaVar2.a(qp4Var);
                     return;
                 }
         }

@@ -1,243 +1,393 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class md4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Stack;
+public final class md4 extends gd6 {
+    public final ayb M;
+    public kd4 N;
+    public int O;
+    public ArrayList P;
+    public final ArrayList Q;
+    public final ArrayList R;
+    public final Stack S;
+    public boolean T;
+    public boolean U;
+    private final Path V;
+    public Layout W;
+    public SpannableStringBuilder a0;
+    public int b0;
+    public final Paint c0;
+    private final Path d0;
+    public final float[] e0;
+    public Drawable f0;
+    public int g0;
+    public byte h0;
+    public jd4 i0;
+    public lic j0;
+    public float k0;
+    public float l0;
+    public boolean m0;
 
-    public md4(s06 s06Var, RectF rectF) {
-        this.a = (byte) 25;
-        this.b = s06Var;
+    public md4(Context context, ayb aybVar) {
+        super(context, aybVar);
+        this.Q = new ArrayList();
+        this.R = new ArrayList();
+        this.S = new Stack();
+        this.V = new Path();
+        this.c0 = new Paint(1);
+        this.d0 = new Path();
+        this.e0 = new float[8];
+        this.h0 = (byte) 0;
+        this.M = aybVar;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        float f2;
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ud4 ud4Var = (ud4) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                while (i < ud4Var.getChildCount()) {
-                    ud4Var.getChildAt(i).setAlpha(floatValue);
-                    i++;
-                }
-                return;
-            case 1:
-                ud4 ud4Var2 = (ud4) ((nd4) obj).d;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ud4Var2.I = floatValue2;
-                float min = Math.min(1.0f, floatValue2 * 1.4f);
-                while (i < ud4Var2.getChildCount()) {
-                    ud4Var2.getChildAt(i).setAlpha(min);
-                    ud4Var2.getChildAt(i).setTranslationY((1.0f - ud4Var2.I) * bm.M(6.0f));
-                    i++;
-                }
-                ud4Var2.requestLayout();
-                return;
-            case 2:
-                pd4 pd4Var = (pd4) obj;
-                pd4Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pd4Var.b();
-                pd4Var.invalidate();
-                return;
-            case 3:
-                gj4 gj4Var = (gj4) obj;
-                gj4Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gj4Var.invalidate();
-                return;
-            case 4:
-                ((fk4) obj).f(valueAnimator);
-                return;
-            case 5:
-                fk4 fk4Var = ((xj4) obj).F;
-                fk4Var.G.invalidate();
-                fk4Var.invalidate();
-                return;
-            case 6:
-                dl4 dl4Var = (dl4) obj;
-                dl4Var.getClass();
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ImageView imageView = dl4Var.c;
-                imageView.setAlpha(floatValue3);
-                float f3 = (floatValue3 * 0.5f) + 0.5f;
-                imageView.setScaleX(f3);
-                imageView.setScaleY(f3);
-                View view = dl4Var.f;
-                float f4 = 1.0f - floatValue3;
-                view.setAlpha(f4);
-                float f5 = (f4 * 0.5f) + 0.5f;
-                view.setScaleX(f5);
-                view.setScaleY(f5);
-                return;
-            case 7:
-                oo4 oo4Var = (oo4) obj;
-                oo4Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oo4Var.i();
-                return;
-            case 8:
-                po4 po4Var = (po4) obj;
-                po4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                po4Var.invalidate();
-                return;
-            case 9:
-                ((tp4) obj).o.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 10:
-                ((iy4) obj).h1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 11:
-                q05 q05Var = (q05) obj;
-                q05Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q05Var.invalidate();
-                return;
-            case 12:
-                f15 f15Var = (f15) obj;
-                f15Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f15Var.invalidateSelf();
-                return;
-            case 13:
-                s15 s15Var = (s15) obj;
-                s15Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s15Var.invalidate();
-                kl4 kl4Var = s15Var.x;
-                if (kl4Var != null) {
-                    kl4Var.run();
-                    return;
-                }
-                return;
-            case 14:
-                uf5 uf5Var = (uf5) obj;
-                uf5Var.K2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uf5Var.E1(true);
-                uf5Var.k1.invalidate();
-                uf5Var.F1.invalidate();
-                return;
-            case 15:
-                hf5 hf5Var = (hf5) obj;
-                hf5Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hf5Var.a.invalidate();
-                return;
-            case 16:
-                kf5 kf5Var = (kf5) obj;
-                kf5Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uf5 uf5Var2 = kf5Var.L;
-                uf5Var2.F1.invalidate();
-                uf5Var2.P3.invalidate();
-                uf5Var2.b.invalidate();
-                uf5Var2.A1();
-                return;
-            case 17:
-                ch5 ch5Var = (ch5) obj;
-                ah5 ah5Var = ch5Var.a;
-                if (!ch5Var.H) {
-                    float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                    ch5Var.d0 = floatValue4;
-                    ch5Var.W.setPinnedProgress(floatValue4);
-                    ah5Var.setScaleX(1.0f - (ch5Var.d0 * 0.6f));
-                    ah5Var.setScaleY(1.0f - (ch5Var.d0 * 0.6f));
-                    if (ch5Var.Y) {
-                        ch5Var.j();
-                        return;
+    public final void e(SpannableStringBuilder spannableStringBuilder) {
+        id4[] id4VarArr;
+        setText(spannableStringBuilder, TextView.BufferType.SPANNABLE);
+        if (getText() instanceof Spannable) {
+            Spannable spannable = (Spannable) getText();
+            for (id4 id4Var : (id4[]) spannable.getSpans(0, spannable.length(), id4.class)) {
+                if (!TextUtils.isEmpty(id4Var.a.a)) {
+                    try {
+                        xm2.c(spannable, spannable.getSpanStart(id4Var), spannable.getSpanEnd(id4Var), id4Var.a.a);
+                    } catch (Exception unused) {
                     }
-                    return;
                 }
-                return;
-            case 18:
-                jh5 jh5Var = (jh5) obj;
-                jh5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jh5Var.d();
-                return;
-            case 19:
-                jj5 jj5Var = (jj5) obj;
-                mf0 mf0Var = jj5Var.a;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (jj5Var.I) {
-                    f = 1.0f - (0.18f * floatValue5);
-                } else {
-                    f = 0.82f + (0.18f * floatValue5);
-                }
-                mf0Var.setScaleX(f);
-                mf0Var.setScaleY(f);
-                if (!jj5Var.I) {
-                    floatValue5 = 1.0f - floatValue5;
-                }
-                jj5Var.J = floatValue5;
-                jj5Var.invalidate();
-                return;
-            case 20:
-                um5 um5Var = (um5) obj;
-                um5Var.A0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                um5Var.invalidate();
-                return;
-            case 21:
-                ju5 ju5Var = (ju5) obj;
-                ju5Var.getClass();
-                ju5Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 22:
-                wz5 wz5Var = (wz5) obj;
-                wz5Var.X1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wz5Var.b.invalidate();
-                return;
-            case 23:
-                wz5 wz5Var2 = ((vz5) obj).e;
-                wz5Var2.a2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                wz5Var2.b.invalidate();
-                return;
-            case 24:
-                ((o06) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 25:
-                s06 s06Var = (s06) obj;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o06 o06Var = s06Var.E;
-                if (o06Var != null) {
-                    o06Var.setProgress(floatValue6);
-                }
-                s06Var.y(floatValue6);
-                return;
-            case 26:
-                z26 z26Var = (z26) obj;
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z26Var.s = floatValue7;
-                z26Var.d(floatValue7);
-                return;
-            case 27:
-                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
-                int i2 = LimitPreviewView.p0;
-                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue8 < 0.5f) {
-                    f2 = (floatValue8 / 0.5f) * (-7.0f);
-                } else {
-                    f2 = (1.0f - ((floatValue8 - 0.5f) / 0.5f)) * (-7.0f);
-                }
-                limitPreviewView.c0 = f2;
-                return;
-            case 28:
-                lf6 lf6Var = (lf6) obj;
-                lf6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lf6Var.invalidateSelf();
-                return;
-            default:
-                sd8 sd8Var = (sd8) obj;
-                float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sd8Var.c.setAlpha(floatValue9);
-                sd8Var.a.setAlpha(bm.U1(0.0f, 0.5f, floatValue9));
-                sd8Var.invalidate();
-                return;
+            }
         }
     }
 
-    public md4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void f() {
+        this.m0 = false;
+        this.h0 = (byte) 0;
+        this.j0 = null;
+        if (this.i0 != null) {
+            this.i0 = null;
+            invalidate();
+        }
+    }
+
+    public final void g() {
+        md4 md4Var;
+        ArrayList arrayList = this.R;
+        if (arrayList == null) {
+            return;
+        }
+        Stack stack = this.S;
+        stack.addAll(arrayList);
+        arrayList.clear();
+        if (!this.T && getLayout() != null && (getText() instanceof Spanned)) {
+            ArrayList arrayList2 = this.P;
+            short s = dza.A;
+            int measuredWidth = getMeasuredWidth();
+            Layout layout = getLayout();
+            if (measuredWidth <= 0) {
+                measuredWidth = -2;
+            }
+            int i = measuredWidth;
+            md4Var = this;
+            dza.a(md4Var, layout, 0, i, (Spanned) getText(), stack, arrayList, arrayList2);
+        } else {
+            md4Var = this;
+        }
+        md4Var.invalidate();
+    }
+
+    public final boolean h(SpannableStringBuilder spannableStringBuilder, Class cls, int i) {
+        Object[] spans = spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), cls);
+        if (spans.length != 0 && i > 0) {
+            StaticLayout build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), getPaint(), i).setAlignment(Layout.Alignment.ALIGN_NORMAL).setLineSpacing(getLineSpacingExtra(), getLineSpacingMultiplier()).setIncludePad(getIncludeFontPadding()).setBreakStrategy(getBreakStrategy()).setHyphenationFrequency(getHyphenationFrequency()).build();
+            ArrayList arrayList = new ArrayList();
+            for (Object obj : spans) {
+                int spanStart = spannableStringBuilder.getSpanStart(obj);
+                int spanEnd = spannableStringBuilder.getSpanEnd(obj);
+                if (spanStart >= 0 && spanEnd > spanStart) {
+                    int lineForOffset = build.getLineForOffset(spanEnd - 1);
+                    for (int lineForOffset2 = build.getLineForOffset(spanStart); lineForOffset2 < lineForOffset; lineForOffset2++) {
+                        int lineEnd = build.getLineEnd(lineForOffset2);
+                        if (lineEnd > spanStart && lineEnd < spanEnd && spannableStringBuilder.charAt(lineEnd - 1) != '\n') {
+                            arrayList.add(Integer.valueOf(lineEnd));
+                        }
+                    }
+                }
+            }
+            if (!arrayList.isEmpty()) {
+                Collections.sort(arrayList);
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    spannableStringBuilder.insert(((Integer) arrayList.get(size)).intValue(), "\n");
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        ArrayList arrayList;
+        float f;
+        boolean z2;
+        ua9[] ua9VarArr;
+        int i;
+        float f2;
+        float f3;
+        int i2;
+        float f4;
+        float[] fArr;
+        id4[] id4VarArr;
+        Canvas canvas2 = canvas;
+        Layout layout = getLayout();
+        Layout layout2 = this.W;
+        ArrayList arrayList2 = this.Q;
+        if (layout != layout2) {
+            this.W = layout;
+            this.P = ua9.g(layout, this.P);
+            arrayList2.clear();
+            if (layout != null && (layout.getText() instanceof Spanned)) {
+                Spanned spanned = (Spanned) layout.getText();
+                for (id4 id4Var : (id4[]) spanned.getSpans(0, spanned.length(), id4.class)) {
+                    int spanStart = spanned.getSpanStart(id4Var);
+                    int spanEnd = spanned.getSpanEnd(id4Var);
+                    if (spanStart >= 0 && spanEnd > spanStart) {
+                        ?? obj = new Object();
+                        obj.a = id4Var;
+                        int lineForOffset = layout.getLineForOffset(spanStart);
+                        int lineForOffset2 = layout.getLineForOffset(Math.max(spanStart, spanEnd - 1));
+                        obj.b = id4Var.c() + layout.getLineTop(lineForOffset);
+                        id4Var.d.w = Math.max(0, (layout.getLineBottom(lineForOffset2) - id4Var.b()) - obj.b);
+                        arrayList2.add(obj);
+                    }
+                }
+            }
+            g();
+        }
+        float totalPaddingLeft = getTotalPaddingLeft() - getScrollX();
+        float totalPaddingTop = getTotalPaddingTop() - getScrollY();
+        Layout layout3 = getLayout();
+        if (layout3 != null && (((arrayList = this.P) != null && !arrayList.isEmpty()) || !arrayList2.isEmpty())) {
+            canvas2.save();
+            canvas2.translate(totalPaddingLeft, totalPaddingTop);
+            boolean z3 = layout3.getText() instanceof Spanned;
+            ayb aybVar = this.M;
+            if (z3) {
+                Spanned spanned2 = (Spanned) layout3.getText();
+                ua9[] ua9VarArr2 = (ua9[]) spanned2.getSpans(0, spanned2.length(), ua9.class);
+                if (ua9VarArr2.length != 0) {
+                    int i3 = this.O;
+                    if (i3 == 0) {
+                        i3 = eyb.u0(eyb.Fd, aybVar);
+                    }
+                    Drawable drawable = this.f0;
+                    if (drawable == null) {
+                        drawable = getContext().getResources().getDrawable(2131231975).mutate();
+                        this.f0 = drawable;
+                    }
+                    if (this.g0 != i3) {
+                        this.g0 = i3;
+                        drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
+                    }
+                    float width = layout3.getWidth();
+                    float M = bm.M(5.0f);
+                    int length = ua9VarArr2.length;
+                    int i4 = 0;
+                    while (i4 < length) {
+                        ua9 ua9Var = ua9VarArr2[i4];
+                        int spanStart2 = spanned2.getSpanStart(ua9Var);
+                        int spanEnd2 = spanned2.getSpanEnd(ua9Var);
+                        if (spanStart2 >= 0 && spanEnd2 > spanStart2) {
+                            ua9VarArr = ua9VarArr2;
+                            int lineForOffset3 = layout3.getLineForOffset(spanStart2);
+                            int lineForOffset4 = layout3.getLineForOffset(Math.max(spanStart2, spanEnd2 - 1));
+                            float M2 = bm.M(4.0f) + layout3.getLineTop(lineForOffset3);
+                            float lineBottom = layout3.getLineBottom(lineForOffset4) - bm.M(4.0f);
+                            f3 = M;
+                            bm.P.set(0.0f, M2, width, lineBottom);
+                            int i5 = 0;
+                            while (true) {
+                                f4 = M2;
+                                fArr = this.e0;
+                                if (i5 >= 8) {
+                                    break;
+                                }
+                                fArr[i5] = f3;
+                                i5++;
+                                M2 = f4;
+                            }
+                            this.d0.rewind();
+                            Path path = this.d0;
+                            RectF rectF = bm.P;
+                            f2 = width;
+                            path.addRoundRect(rectF, fArr, Path.Direction.CW);
+                            canvas2.save();
+                            canvas2.clipPath(this.d0);
+                            int p1 = eyb.p1(0.1f, i3);
+                            int i6 = length;
+                            Paint paint = this.c0;
+                            paint.setColor(p1);
+                            canvas2.drawRect(rectF, paint);
+                            paint.setColor(i3);
+                            i2 = i6;
+                            canvas2.drawRect(0.0f, f4, bm.M(3.0f), lineBottom, paint);
+                            canvas2.restore();
+                            i = i3;
+                            this.f0.setBounds((int) ((f2 - bm.M(4.0f)) - this.f0.getIntrinsicWidth()), (int) (bm.M(4.0f) + f4), (int) (f2 - bm.M(4.0f)), (int) (f4 + bm.M(4.0f) + this.f0.getIntrinsicHeight()));
+                            this.f0.draw(canvas2);
+                        } else {
+                            ua9VarArr = ua9VarArr2;
+                            i = i3;
+                            f2 = width;
+                            f3 = M;
+                            i2 = length;
+                        }
+                        i4++;
+                        length = i2;
+                        ua9VarArr2 = ua9VarArr;
+                        M = f3;
+                        width = f2;
+                        i3 = i;
+                    }
+                }
+            }
+            int u0 = eyb.u0(eyb.gl, aybVar);
+            int p12 = eyb.p1(0.5f, eyb.u0(eyb.Pc, aybVar));
+            int size = arrayList2.size();
+            int i7 = 0;
+            while (i7 < size) {
+                int i8 = i7 + 1;
+                jd4 jd4Var = (jd4) arrayList2.get(i7);
+                canvas2.save();
+                canvas2.translate(0.0f, jd4Var.b);
+                ya7 ya7Var = jd4Var.a.d;
+                float width2 = layout3.getWidth();
+                if (this.i0 == jd4Var) {
+                    f = width2;
+                    z2 = true;
+                } else {
+                    f = width2;
+                    z2 = false;
+                }
+                Canvas canvas3 = canvas2;
+                ya7Var.k(canvas3, f, u0, p12, z2, 1.0f);
+                canvas2 = canvas3;
+                canvas2.restore();
+                i7 = i8;
+            }
+            canvas2.restore();
+        }
+        ArrayList arrayList3 = this.R;
+        if (arrayList3.isEmpty()) {
+            super.onDraw(canvas);
+            return;
+        }
+        canvas2.save();
+        this.V.rewind();
+        int size2 = arrayList3.size();
+        int i9 = 0;
+        while (i9 < size2) {
+            Object obj2 = arrayList3.get(i9);
+            i9++;
+            Rect bounds = ((dza) obj2).getBounds();
+            this.V.addRect(bounds.left + totalPaddingLeft, bounds.top + totalPaddingTop, bounds.right + totalPaddingLeft, bounds.bottom + totalPaddingTop, Path.Direction.CW);
+        }
+        canvas2.clipPath(this.V, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas2.restore();
+        if (((dza) arrayList3.get(0)).f()) {
+            canvas2.save();
+            canvas2.clipPath(this.V);
+            this.V.rewind();
+            ((dza) arrayList3.get(0)).e(this.V);
+            canvas2.clipPath(this.V);
+            super.onDraw(canvas);
+            canvas2.restore();
+        }
+        if (((dza) arrayList3.get(0)).n != -1.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            canvas2.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), null, 31);
+        } else {
+            canvas2.save();
+        }
+        canvas2.translate(totalPaddingLeft, totalPaddingTop + bm.M(2.0f));
+        int size3 = arrayList3.size();
+        int i10 = 0;
+        while (i10 < size3) {
+            Object obj3 = arrayList3.get(i10);
+            i10++;
+            dza dzaVar = (dza) obj3;
+            dzaVar.h(getPaint().getColor());
+            dzaVar.draw(canvas2);
+        }
+        if (z) {
+            this.V.rewind();
+            ((dza) arrayList3.get(0)).e(this.V);
+            canvas2.drawPath(this.V, eyb.ym);
+        }
+        canvas2.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getCompoundPaddingLeft()) - getCompoundPaddingRight();
+        if (this.a0 != null && size > 0 && size != this.b0) {
+            this.b0 = size;
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.a0);
+            if ((h(spannableStringBuilder, ua9.class, size - bm.M(26.0f)) | h(spannableStringBuilder, id4.class, size - bm.M(14.0f))) || getText() == null || getText().length() != this.a0.length()) {
+                e(spannableStringBuilder);
+            }
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.W = null;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.W = null;
+        invalidate();
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.md4.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setAccentColor(int i) {
+        if (this.O != i) {
+            this.O = i;
+            invalidate();
+        }
+    }
+
+    public void setMonoCopier(kd4 kd4Var) {
+        this.N = kd4Var;
     }
 }

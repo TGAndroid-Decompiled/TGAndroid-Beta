@@ -12,7 +12,7 @@ public final class d9 extends lq implements f9 {
         setFocusable(true);
         setVisibility(0);
         setEnabled(true);
-        qcf.a(this, getContentDescription());
+        scf.a(this, getContentDescription());
         setOnTouchListener(new z8(this, this));
     }
 

@@ -1,4 +1,32 @@
 package defpackage;
-public abstract class rpd {
-    public static final String[] a = {"Hello", "Привіт", "Привет", "Bonjour", "Hola", "Ciao", "Olá", "여보세요", "你好", "Salve", "Sveiki", "Halo", "გამარჯობა", "Hallå", "Salam", "Tere", "Dia dhuit", "こんにちは", "Сайн уу", "Bongu", "Ahoj", "γεια", "Zdravo", "नमस्ते", "Habari", "Hallo", "ជំរាបសួរ", "مرحبًا", "ನಮಸ್ಕಾರ", "Салам", "Silav li wir", "سڵاو", "Kif inti", "Talofa", "Thobela", "हॅलो", "ሰላም", "Здраво", "ഹലോ", "ہیلو", "ꯍꯦꯜꯂꯣ", "Alô", "வணக்கம்", "Mhoro", "Moni", "Alo", "สวัสดี", "Salom", "Բարեւ"};
+
+import android.content.Context;
+public final class rpd implements Runnable {
+    public final byte a;
+    public final nqd b;
+
+    public rpd(nqd nqdVar, byte b) {
+        this.a = b;
+        this.b = nqdVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        nqd nqdVar = this.b;
+        switch (b) {
+            case 0:
+                fza fzaVar = nqdVar.e;
+                p27 p27Var = (p27) fzaVar.c;
+                if (p27Var == null) {
+                    p27Var = p27.d((Context) fzaVar.b);
+                    fzaVar.c = p27Var;
+                }
+                p27Var.h(nqdVar);
+                return;
+            default:
+                nqdVar.n();
+                return;
+        }
+    }
 }

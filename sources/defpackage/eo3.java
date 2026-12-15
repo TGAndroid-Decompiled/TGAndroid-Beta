@@ -1,12 +1,12 @@
 package defpackage;
 
 import org.telegram.tgnet.TLObject;
-public final class eo3 extends p4a {
-    public final c6a t;
+public final class eo3 extends q4a {
+    public final d6a t;
 
-    public eo3(c6a c6aVar) {
+    public eo3(d6a d6aVar) {
         super(false);
-        this.t = c6aVar;
+        this.t = d6aVar;
     }
 
     @Override

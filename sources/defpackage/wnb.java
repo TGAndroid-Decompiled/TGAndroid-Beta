@@ -1,73 +1,87 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Objects;
-public final class wnb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final za0 i;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
+import java.util.HashSet;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
+public final class wnb extends SSLSocketFactory {
+    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
+    public final boolean b;
+    public final boolean c;
 
-    public wnb(za0 za0Var, int i) {
-        this.i = za0Var;
-        this.a = i;
+    public wnb() {
+        String[] strArr;
+        try {
+            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
+        } catch (NoSuchAlgorithmException unused) {
+            strArr = new String[0];
+        }
+        boolean z = false;
+        boolean z2 = false;
+        for (String str : strArr) {
+            if (str.equals("TLSv1.1")) {
+                z = true;
+            } else if (str.equals("TLSv1.2")) {
+                z2 = true;
+            }
+        }
+        this.b = z;
+        this.c = z2;
     }
 
-    public final void a() {
-        Object l;
-        Object obj;
-        za0 za0Var = this.i;
-        yqb yqbVar = (yqb) za0Var.f;
-        q94 q94Var = (q94) za0Var.a;
-        if (q94Var.h() == 2 && q94Var.s() && q94Var.v0() == 0) {
-            h2c y0 = q94Var.y0();
-            if (y0.p()) {
-                l = null;
-            } else {
-                l = y0.l(q94Var.A());
-            }
-            int k0 = q94Var.k0();
-            int L = q94Var.L();
-            long b0 = q94Var.b0();
-            long max = Math.max(0L, q94Var.o() - Math.max(0L, b0 - q94Var.n()));
-            if (l != null && k0 == -1) {
-                b0 -= nmc.i0(y0.g(l, (e2c) za0Var.e).e);
-            }
-            ((wqb) za0Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.g;
-            int i = this.a;
-            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-                obj = l;
-                if (b0 == this.e && max == this.f) {
-                    if (elapsedRealtime - this.h >= i) {
-                        ((l94) za0Var.c).a.t1(new c94(2, new aob(1, i), 1003));
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                obj = l;
-            }
-            this.g = true;
-            this.h = elapsedRealtime;
-            this.b = obj;
-            this.c = k0;
-            this.d = L;
-            this.e = b0;
-            this.f = max;
-            yqbVar.g(1);
-            yqbVar.a.sendEmptyMessageDelayed(1, i);
-            return;
+    public final Socket a(Socket socket) {
+        if (!(socket instanceof SSLSocket)) {
+            return socket;
         }
-        if (this.g) {
-            yqbVar.g(1);
+        SSLSocket sSLSocket = (SSLSocket) socket;
+        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
+        if (this.b) {
+            hashSet.add("TLSv1.1");
         }
-        this.g = false;
+        if (this.c) {
+            hashSet.add("TLSv1.2");
+        }
+        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
+        return sSLSocket;
+    }
+
+    @Override
+    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
+        return a(this.a.createSocket(socket, str, i, z));
+    }
+
+    @Override
+    public final String[] getDefaultCipherSuites() {
+        return this.a.getDefaultCipherSuites();
+    }
+
+    @Override
+    public final String[] getSupportedCipherSuites() {
+        return this.a.getSupportedCipherSuites();
+    }
+
+    @Override
+    public final Socket createSocket(String str, int i) {
+        return a(this.a.createSocket(str, i));
+    }
+
+    @Override
+    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
+        return a(this.a.createSocket(str, i, inetAddress, i2));
+    }
+
+    @Override
+    public final Socket createSocket(InetAddress inetAddress, int i) {
+        return a(this.a.createSocket(inetAddress, i));
+    }
+
+    @Override
+    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
+        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
     }
 }

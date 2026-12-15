@@ -52,7 +52,7 @@ public class MediaStream {
     }
 
     public Boolean lambda$addPreservedTrack$5(VideoTrack videoTrack, long j) {
-        return (Boolean) videoTrack.lifecycleLock.call(new q67(this, j, videoTrack, (byte) 1));
+        return (Boolean) videoTrack.lifecycleLock.call(new r67(this, j, videoTrack, (byte) 1));
     }
 
     public Boolean lambda$addTrack$0(long j, AudioTrack audioTrack, long j2) {
@@ -76,7 +76,7 @@ public class MediaStream {
     }
 
     public Boolean lambda$addTrack$3(VideoTrack videoTrack, long j) {
-        return (Boolean) videoTrack.lifecycleLock.call(new q67(this, j, videoTrack, (byte) 0));
+        return (Boolean) videoTrack.lifecycleLock.call(new r67(this, j, videoTrack, (byte) 0));
     }
 
     public void lambda$dispose$10(long j) {
@@ -155,19 +155,19 @@ public class MediaStream {
     }
 
     public boolean addPreservedTrack(VideoTrack videoTrack) {
-        return ((Boolean) this.lifecycleLock.call(new p67(this, videoTrack, (byte) 1))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new q67(this, videoTrack, (byte) 1))).booleanValue();
     }
 
     public boolean addTrack(AudioTrack audioTrack) {
-        return ((Boolean) this.lifecycleLock.call(new r67(this, audioTrack, (byte) 0))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new s67(this, audioTrack, (byte) 0))).booleanValue();
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new ts6(this, (byte) 10));
+        this.lifecycleLock.dispose(new us6(this, (byte) 10));
     }
 
     public String getId() {
-        return (String) this.lifecycleLock.call(new i57((byte) 17));
+        return (String) this.lifecycleLock.call(new j57((byte) 17));
     }
 
     public long getNativeMediaStream() {
@@ -179,7 +179,7 @@ public class MediaStream {
     }
 
     public boolean removeTrack(AudioTrack audioTrack) {
-        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<r67>) new r67(this, audioTrack, (byte) 1), (r67) Boolean.FALSE)).booleanValue();
+        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<s67>) new s67(this, audioTrack, (byte) 1), (s67) Boolean.FALSE)).booleanValue();
     }
 
     public void removeVideoTrack(long j) {
@@ -191,10 +191,10 @@ public class MediaStream {
     }
 
     public boolean addTrack(VideoTrack videoTrack) {
-        return ((Boolean) this.lifecycleLock.call(new p67(this, videoTrack, (byte) 2))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new q67(this, videoTrack, (byte) 2))).booleanValue();
     }
 
     public boolean removeTrack(VideoTrack videoTrack) {
-        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<p67>) new p67(this, videoTrack, (byte) 0), (p67) Boolean.FALSE)).booleanValue();
+        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<q67>) new q67(this, videoTrack, (byte) 0), (q67) Boolean.FALSE)).booleanValue();
     }
 }

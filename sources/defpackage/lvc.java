@@ -1,13 +1,88 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class lvc implements RendererCommon.RendererEvents {
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        bm.f3(new gxa((byte) 14));
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.transition.TransitionSet;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class lvc extends LinearLayout {
+    public HashMap a;
+    public ArrayList b;
+    public ArrayList c;
+    public TransitionSet d;
+    public boolean e;
+    public boolean f;
+    public Runnable h;
+    public utc n;
+    public TextPaint r;
+
+    public final void a(int i, String str, String str2) {
+        HashMap hashMap = this.a;
+        if (hashMap.get(str2) != null) {
+            return;
+        }
+        kvc kvcVar = new kvc(getContext(), this.n, i);
+        kvcVar.a = str2;
+        int M = bm.q.x - bm.M(120.0f);
+        TextView textView = kvcVar.c;
+        StaticLayout c = lab.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
+        if (c != null) {
+            M = 0;
+            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
+                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
+            }
+        }
+        textView.setMaxWidth(M);
+        textView.setText(str);
+        kvcVar.b.setImageResource(i);
+        hashMap.put(str2, kvcVar);
+        if (this.e) {
+            this.b.add(kvcVar);
+            return;
+        }
+        this.f = true;
+        addView(kvcVar, j3f.t(-2, -2, 1, 4, 0, 0, 4));
     }
 
-    @Override
-    public final void onFirstFrameRendered() {
+    public final CharSequence b(String str) {
+        if (str == null) {
+            return "";
+        }
+        return TextUtils.ellipsize(str, this.r, bm.M(300.0f), TextUtils.TruncateAt.END);
+    }
+
+    public final void c(String str) {
+        kvc kvcVar = (kvc) this.a.remove(str);
+        this.n.m.remove(kvcVar);
+        if (kvcVar != null) {
+            if (this.e) {
+                if (!this.b.remove(kvcVar)) {
+                    this.c.add(kvcVar);
+                    return;
+                }
+                return;
+            }
+            this.f = true;
+            removeView(kvcVar);
+        }
+    }
+
+    public int getChildsHight() {
+        int i;
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            i = bm.M(16.0f);
+        } else {
+            i = 0;
+        }
+        return qs9.x(32.0f, childCount, i);
+    }
+
+    public void setOnViewsUpdated(Runnable runnable) {
+        this.h = runnable;
     }
 }

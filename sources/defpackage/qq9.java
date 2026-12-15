@@ -1,8 +1,8 @@
 package defpackage;
-public final class qq9 implements iu9 {
-    public final jr9 a;
+public final class qq9 {
+    public final kr9 a;
 
-    public qq9(jr9 jr9Var) {
-        this.a = jr9Var;
+    public qq9(kr9 kr9Var) {
+        this.a = kr9Var;
     }
 }

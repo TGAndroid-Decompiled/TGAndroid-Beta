@@ -9,17 +9,17 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class sw extends View implements ewb, ax {
+public final class sw extends View implements gwb, ax {
     public yw a;
     public TL_iv.pageBlockTitle b;
     public int c;
     public int d;
-    public final gp5 e;
+    public final hp5 e;
     public final ay f;
 
-    public sw(Activity activity, gp5 gp5Var, ay ayVar) {
+    public sw(Activity activity, hp5 hp5Var, ay ayVar) {
         super(activity);
-        this.e = gp5Var;
+        this.e = hp5Var;
         this.f = ayVar;
     }
 
@@ -30,7 +30,7 @@ public final class sw extends View implements ewb, ax {
             return -1;
         }
         int i = ywVar.s;
-        return ct8.h(this.e, 18.0f, ywVar.m() + i);
+        return dt8.h(this.e, 18.0f, ywVar.m() + i);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class sw extends View implements ewb, ax {
             return -1;
         }
         int i = ywVar.s;
-        return ct8.D(this.e, 18.0f, ywVar.n() + i);
+        return dt8.D(this.e, 18.0f, ywVar.n() + i);
     }
 
     @Override
@@ -50,11 +50,11 @@ public final class sw extends View implements ewb, ax {
             return -1;
         }
         int i = ywVar.s;
-        return ct8.D(this.e, 18.0f, ywVar.o() + i);
+        return dt8.D(this.e, 18.0f, ywVar.o() + i);
     }
 
     public int getMinWidth() {
-        return ct8.a(this);
+        return dt8.a(this);
     }
 
     @Override
@@ -114,36 +114,36 @@ public final class sw extends View implements ewb, ax {
         int i3;
         Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        gp5 gp5Var = this.e;
-        gp5Var.getClass();
+        hp5 hp5Var = this.e;
+        hp5Var.getClass();
         this.c = bm.M(18.0f);
         TL_iv.pageBlockTitle pageblocktitle = this.b;
         if (pageblocktitle != null) {
             if (pageblocktitle.first) {
-                gp5Var.getClass();
+                hp5Var.getClass();
                 i3 = bm.M(8.0f);
-                gp5Var.getClass();
+                hp5Var.getClass();
                 this.d = bm.M(16.0f);
             } else {
-                gp5Var.getClass();
+                hp5Var.getClass();
                 this.d = bm.M(8.0f);
                 i3 = 0;
             }
             TL_iv.RichText richText = this.b.text;
-            gp5 gp5Var2 = this.e;
-            int h = ct8.h(gp5Var2, 36.0f, size);
+            hp5 hp5Var2 = this.e;
+            int h = dt8.h(hp5Var2, 36.0f, size);
             TL_iv.pageBlockTitle pageblocktitle2 = this.b;
             ay ayVar = this.f;
             if (ayVar != null && ayVar.H) {
-                alignment = kab.a();
+                alignment = lab.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             swVar = this;
-            yw n = o.n(gp5Var2, swVar, null, richText, h, 0, pageblocktitle2, alignment, 0, this.f);
+            yw n = o.n(hp5Var2, swVar, null, richText, h, 0, pageblocktitle2, alignment, 0, this.f);
             swVar.a = n;
             if (n != null) {
-                gp5Var.getClass();
+                hp5Var.getClass();
                 i3 += swVar.a.d.getHeight() + bm.M(16.0f);
                 yw ywVar = swVar.a;
                 ywVar.s = swVar.c;

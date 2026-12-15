@@ -1,68 +1,73 @@
 package defpackage;
 
 import android.content.Context;
-public final class gi5 extends vva {
-    public float O0;
-    public final int P0;
-    public final ji5 Q0;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ProfileActivity;
+public final class gi5 extends RadialProgressView {
+    public final byte O = 2;
+    public final Paint P;
+    public final Object Q;
 
-    public gi5(ji5 ji5Var, Context context, int i) {
-        super(context);
-        this.Q0 = ji5Var;
-        this.P0 = i;
+    public gi5(ki5 ki5Var, Context context) {
+        super(context, null);
+        this.Q = ki5Var;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 
     @Override
-    public final float getAlpha() {
-        return this.O0;
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        this.O0 = f;
-        ji5 ji5Var = this.Q0;
-        vva[] vvaVarArr = ji5Var.d;
-        if (this.P0 == 4) {
-            float fullAlpha = vvaVarArr[4].getFullAlpha();
-            if (ji5Var.c()) {
-                float f2 = ji5Var.f0;
-                if (f2 > 0.0f) {
-                    super.setAlpha(1.0f - f2);
-                    return;
+    public final void onDraw(Canvas canvas) {
+        byte b = this.O;
+        Object obj = this.Q;
+        Paint paint = this.P;
+        switch (b) {
+            case 0:
+                ki5 ki5Var = (ki5) obj;
+                mf0 mf0Var = ki5Var.b;
+                if (mf0Var.getImageReceiver().E() && mf0Var.getAlpha() > 0.0f) {
+                    paint.setAlpha((int) (mf0Var.getAlpha() * mf0Var.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
                 }
-            }
-            if (fullAlpha > 0.0f) {
-                super.setAlpha(Math.max(f, fullAlpha));
+                ki5Var.y.setProgressColor(hp2.o(-1, (int) (mf0Var.getAlpha() * mf0Var.getImageReceiver().i1 * 255.0f)));
+                super.onDraw(canvas);
                 return;
-            } else {
-                super.setAlpha(f);
+            case 1:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                iz8 iz8Var = profileActivity.f0;
+                if (iz8Var != null && iz8Var.getImageReceiver().E()) {
+                    paint.setAlpha((int) (profileActivity.f0.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
                 return;
-            }
-        }
-        super.setAlpha((1.0f - vvaVarArr[4].getFullAlpha()) * f);
-    }
-
-    @Override
-    public final void setFullAlpha(float f) {
-        super.setFullAlpha(f);
-        int i = 0;
-        while (true) {
-            vva[] vvaVarArr = this.Q0.d;
-            if (i < vvaVarArr.length) {
-                vva vvaVar = vvaVarArr[i];
-                vvaVar.setAlpha(vvaVar.getAlpha());
-                i++;
-            } else {
+            default:
+                ala alaVar = (ala) obj;
+                mf0 mf0Var2 = alaVar.H;
+                if (mf0Var2 != null && mf0Var2.getImageReceiver().E()) {
+                    paint.setAlpha((int) (alaVar.H.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
                 return;
-            }
         }
     }
 
-    @Override
-    public final void setTranslationY(float f) {
-        if (this.P0 == 4 && getFullAlpha() > 0.0f) {
-            f = 0.0f;
-        }
-        super.setTranslationY(f);
+    public gi5(ala alaVar, Context context) {
+        super(context, null);
+        this.Q = alaVar;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
+    }
+
+    public gi5(ProfileActivity profileActivity, Context context) {
+        super(context, null);
+        this.Q = profileActivity;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 }

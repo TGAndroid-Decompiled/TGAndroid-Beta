@@ -1,18 +1,30 @@
 package defpackage;
 
+import android.content.Context;
 import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 public final class h8b extends ClickableSpan {
-    public final k7b a;
+    public final vy0[] a;
+    public final Context b;
+    public final boolean c;
 
-    public h8b(k7b k7bVar) {
-        this.a = k7bVar;
+    public h8b(vy0[] vy0VarArr, Context context, boolean z) {
+        this.a = vy0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
     @Override
     public final void onClick(View view) {
-        this.a.run();
+        int i;
+        this.a[0].dismiss();
+        if (this.c) {
+            i = 2131744487;
+        } else {
+            i = 2131744484;
+        }
+        v11.u(this.b, ii6.M0(i, null));
     }
 
     @Override

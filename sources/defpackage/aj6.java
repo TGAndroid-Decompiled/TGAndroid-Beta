@@ -1,7 +1,9 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class aj6 extends ug9 {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class aj6 implements RequestDelegate {
     public final byte a;
     public final nj6 b;
 
@@ -11,42 +13,86 @@ public final class aj6 extends ug9 {
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        boolean z = true;
-        nj6 nj6Var = this.b;
+        final nj6 nj6Var = this.b;
         switch (b) {
             case 0:
-                if (i == 1 && nj6Var.u0 && nj6Var.v0) {
-                    bm.w1(nj6Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
+                nj6Var.getClass();
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nj6 nj6Var2 = nj6Var;
+                        switch (b2) {
+                            case 0:
+                                nj6Var2.b.b(false);
+                                if (tL_error2 != null) {
+                                    m41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    l4c.x(null, 2131743437, m41.b0(nj6Var2), null);
+                                    return;
+                                } else {
+                                    nj6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (tL_error2 != null) {
+                                    nj6Var2.b.b(false);
+                                    m41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    nj6Var2.b.b(false);
+                                    l4c.x(null, 2131743437, m41.b0(nj6Var2), null);
+                                    return;
+                                } else {
+                                    nj6Var2.finishFragment();
+                                    return;
+                                }
+                        }
+                    }
+                });
                 return;
             default:
-                if (i == 0) {
-                    z = false;
-                }
-                nj6Var.N = z;
-                if (!z && nj6Var.I != null) {
-                    nj6Var.I = null;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                nj6 nj6Var = this.b;
-                nj6Var.O0(false);
-                if (nj6Var.I != null) {
-                    nj6Var.K += i2;
-                    return;
-                }
-                return;
-            default:
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nj6 nj6Var2 = nj6Var;
+                        switch (b2) {
+                            case 0:
+                                nj6Var2.b.b(false);
+                                if (tL_error2 != null) {
+                                    m41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    l4c.x(null, 2131743437, m41.b0(nj6Var2), null);
+                                    return;
+                                } else {
+                                    nj6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (tL_error2 != null) {
+                                    nj6Var2.b.b(false);
+                                    m41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    nj6Var2.b.b(false);
+                                    l4c.x(null, 2131743437, m41.b0(nj6Var2), null);
+                                    return;
+                                } else {
+                                    nj6Var2.finishFragment();
+                                    return;
+                                }
+                        }
+                    }
+                });
                 return;
         }
     }

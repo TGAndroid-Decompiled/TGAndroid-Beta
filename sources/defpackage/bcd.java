@@ -1,27 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
-public final class bcd implements fs4 {
-    public final Context a;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public abstract class bcd {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new g40((byte) 12));
+    public static File b;
 
-    public bcd(Context context) {
-        this.a = context;
-    }
-
-    @Override
-    public final void a() {
-        x xVar = x.w;
-        synchronized (xVar.a) {
-            xVar.l = false;
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[16384];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read != -1) {
+                byteArrayOutputStream.write(bArr, 0, read);
+            } else {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+            }
         }
-        xVar.b.removeCallbacks(xVar.v);
-        xVar.b.postDelayed(xVar.v, 30000L);
-    }
-
-    @Override
-    public final void b() {
-        Utilities.e.b(new jh1(this.a, (byte) 29));
     }
 }

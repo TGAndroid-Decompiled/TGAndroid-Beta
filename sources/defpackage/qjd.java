@@ -1,61 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class qjd extends y55 {
-    public final pjd F;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class qjd {
+    public static final int a = 0;
 
-    public qjd(Context context, Looper looper, gh4 gh4Var, pjd pjdVar, f65 f65Var, g65 g65Var) {
-        super(68, gh4Var, f65Var, g65Var, context, looper);
-        pjdVar = pjdVar == null ? pjd.c : pjdVar;
-        qgc qgcVar = new qgc((byte) 10, false);
-        qgcVar.b = Boolean.FALSE;
-        pjd pjdVar2 = pjd.c;
-        pjdVar.getClass();
-        qgcVar.b = Boolean.valueOf(pjdVar.a);
-        qgcVar.c = pjdVar.b;
-        qgcVar.c = kjd.a();
-        this.F = new pjd(qgcVar);
+    static {
+        qjd.class.getClassLoader();
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        if (queryLocalInterface instanceof sjd) {
-            return (sjd) queryLocalInterface;
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-        return new ued(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+        throw new BadParcelableException(qs9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    @Override
-    public final Bundle h() {
-        pjd pjdVar = this.F;
-        pjdVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", pjdVar.a);
-        bundle.putString("log_session_id", pjdVar.b);
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

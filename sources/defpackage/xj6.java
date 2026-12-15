@@ -3,38 +3,47 @@ package defpackage;
 import java.util.ArrayList;
 public final class xj6 implements Runnable {
     public final byte a;
-    public final bk6 b;
-    public final ArrayList c;
+    public final ck6 b;
+    public final bk6 c;
 
-    public xj6(bk6 bk6Var, ArrayList arrayList, byte b) {
+    public xj6(ck6 ck6Var, bk6 bk6Var, byte b) {
         this.a = b;
-        this.b = bk6Var;
-        this.c = arrayList;
+        this.b = ck6Var;
+        this.c = bk6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        bk6 bk6Var = this.b;
+        bk6 bk6Var = this.c;
+        ck6 ck6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList2 = bk6Var.b;
-                arrayList2.addAll(arrayList);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    ak6 ak6Var = (ak6) arrayList2.get(i);
-                    bk6Var.a.k(ak6Var.a, ak6Var);
+                ArrayList arrayList = ck6Var.J;
+                arrayList.remove(bk6Var);
+                ck6Var.K.l(bk6Var.a);
+                if (arrayList.isEmpty()) {
+                    ck6.s();
                 }
-                bm.f3(new xj6(bk6Var, arrayList, (byte) 1));
+                sv7.e().k(286, new Object[0]);
+                return;
+            case 1:
+                ArrayList arrayList2 = ck6Var.J;
+                arrayList2.remove(bk6Var);
+                ck6Var.K.l(bk6Var.a);
+                if (arrayList2.isEmpty()) {
+                    ck6.s();
+                }
+                sv7.e().k(286, new Object[0]);
                 return;
             default:
-                bk6Var.J.addAll(arrayList);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ak6 ak6Var2 = (ak6) arrayList.get(i2);
-                    bk6Var.K.k(ak6Var2.a, ak6Var2);
+                ArrayList arrayList3 = ck6Var.J;
+                arrayList3.remove(bk6Var);
+                ck6Var.K.l(bk6Var.a);
+                if (arrayList3.isEmpty()) {
+                    ck6.s();
                 }
-                bk6.q();
-                rv7.e().k(286, new Object[0]);
+                sv7.e().k(286, new Object[0]);
                 return;
         }
     }

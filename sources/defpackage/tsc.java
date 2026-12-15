@@ -1,29 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-public final class tsc extends ctc {
-    public final dtc v0;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class tsc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ftc b;
 
-    public tsc(dtc dtcVar, Context context, boolean z, int i, yxb yxbVar) {
-        super(i, yxbVar, context, z);
-        this.v0 = dtcVar;
+    public tsc(ftc ftcVar, byte b) {
+        this.a = b;
+        this.b = ftcVar;
     }
 
     @Override
-    public final void g(float f, int i, int i2) {
-        int i3;
-        boolean z;
-        super.g(f, i, i2);
-        if (f <= 0.5f) {
-            i3 = i;
-        } else {
-            i3 = i2;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ftc ftcVar = this.b;
+        switch (b) {
+            case 0:
+                ftcVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = ftcVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (ftcVar.E) {
+                        ftcVar.F(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        View view2 = viewArr[0];
+                        ftcVar.F(view2, (-view2.getMeasuredWidth()) * floatValue);
+                    } else {
+                        ftcVar.F(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        View view3 = viewArr[0];
+                        ftcVar.F(view3, view3.getMeasuredWidth() * floatValue);
+                    }
+                    ftcVar.c = floatValue;
+                    ftcVar.x(true);
+                    vsc vscVar = ftcVar.N;
+                    if (vscVar != null) {
+                        vscVar.w.invalidate();
+                        ftcVar.N.w.m1();
+                        ftcVar.N.invalidate();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                ftcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 2:
+                ftcVar.O.onAnimationUpdate(valueAnimator);
+                ftcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ftcVar.N.w.m1();
+                ftcVar.N.invalidate();
+                return;
+            default:
+                ftcVar.getClass();
+                ftcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
         }
-        if (i < i2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.v0.z(i3, z);
     }
 }

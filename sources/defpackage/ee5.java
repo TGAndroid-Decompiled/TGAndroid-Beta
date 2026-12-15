@@ -1,20 +1,13 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.ViewGroup;
-public final class ee5 extends Paint {
-    public final uf5 a;
-
-    public ee5(uf5 uf5Var) {
-        this.a = uf5Var;
-    }
-
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class ee5 extends FrameLayout {
     @Override
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        ViewGroup viewGroup = this.a.b;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() <= 0.95f) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

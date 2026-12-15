@@ -1,68 +1,175 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-public final class ft3 implements Runnable {
-    public final byte a;
-    public final kt3 b;
-    public final ab7 c;
+import android.app.Activity;
+import android.net.Uri;
+import android.os.Build;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+public final class ft3 extends ImageView {
+    public int a;
+    public FrameLayout b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public nk2 f;
+    public hkb h;
+    public et3 n;
+    public gib r;
+    public ct3 s;
+    public Uri w;
+    public boolean x;
+    public boolean y;
 
-    public ft3(kt3 kt3Var, ab7 ab7Var, byte b) {
-        this.a = b;
-        this.b = kt3Var;
-        this.c = ab7Var;
+    public final void a() {
+        hkb hkbVar = this.h;
+        int i = Build.VERSION.SDK_INT;
+        if ((i <= 28 || o21.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
+            Activity X = bm.X(getContext());
+            if (X != null) {
+                X.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, 113);
+            }
+        } else if (!this.c && this.r != null) {
+            if (this.w != null) {
+                if (i >= 30) {
+                    getContext().getContentResolver().delete(this.w, null);
+                    this.w = null;
+                } else if (i < 29) {
+                    try {
+                        new File(this.w.toString()).delete();
+                    } catch (Exception e) {
+                        cg4.g(e, true);
+                    }
+                    this.w = null;
+                }
+            }
+            this.c = true;
+            et3 et3Var = this.n;
+            if (et3Var != null) {
+                et3Var.a();
+                this.n = null;
+            }
+            ct3 ct3Var = this.s;
+            if (ct3Var != null) {
+                ct3Var.a(true);
+                this.s = null;
+            }
+            if (hkbVar != null) {
+                this.e = true;
+                hkbVar.a(new zs3(this, (byte) 0));
+            }
+            d();
+            if (hkbVar == null) {
+                b();
+            }
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ab7 ab7Var = this.c;
-        kt3 kt3Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    SQLitePreparedStatement executeFast = kt3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
-                    executeFast.bindInteger(1, ab7Var.F0().dc_id);
-                    executeFast.bindLong(2, ab7Var.F0().id);
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (Exception e) {
-                    bg4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    Locale locale = Locale.ENGLISH;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    int i = ab7Var.F0().dc_id;
-                    long j = ab7Var.F0().id;
-                    kt3Var.getMessagesStorage().b.executeFast("UPDATE downloading_documents SET state = 1, date = " + currentTimeMillis + " WHERE hash = " + i + " AND id = " + j).stepThis().dispose();
-                    kt3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    bg4.g(e2, true);
+    public final void b() {
+        gib gibVar;
+        if (this.e && (gibVar = this.r) != null) {
+            this.e = false;
+            if (gibVar.D()) {
+                this.d = true;
+                et3 et3Var = new et3(getContext());
+                this.n = et3Var;
+                et3Var.setOnCancelListener(new zs3(this, (byte) 1));
+                this.b.addView(this.n);
+                File t0 = bm.t0(false);
+                this.s = new ct3(this.a, this.r, t0, new at3(this, t0, (byte) 0), new bt3(this, (byte) 0), new zs3(this, (byte) 2));
+            } else {
+                this.d = false;
+                File r0 = bm.r0("png", false);
+                if (r0 == null) {
+                    this.n.b(2131624012, 3500, ii6.N0("UnknownError"));
+                    this.c = false;
+                    d();
                     return;
                 }
-            default:
-                try {
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(ab7Var.k.getObjectSize());
-                    ab7Var.k.serializeToStream(nativeByteBuffer);
-                    SQLitePreparedStatement executeFast2 = kt3Var.getMessagesStorage().b.executeFast("REPLACE INTO downloading_documents VALUES(?, ?, ?, ?, ?)");
-                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
-                    executeFast2.bindInteger(2, ab7Var.F0().dc_id);
-                    executeFast2.bindLong(3, ab7Var.F0().id);
-                    executeFast2.bindInteger(4, 0);
-                    executeFast2.bindLong(5, System.currentTimeMillis());
-                    executeFast2.step();
-                    executeFast2.dispose();
-                    nativeByteBuffer.reuse();
-                    return;
-                } catch (Exception e3) {
-                    bg4.g(e3, true);
-                    return;
-                }
+                Utilities.i.b(new at3(this, r0, (byte) 1));
+            }
+            d();
+        }
+    }
+
+    public final void c(String str) {
+        et3 et3Var = this.n;
+        if (et3Var != null) {
+            et3Var.a();
+            this.n = null;
+        }
+        et3 et3Var2 = new et3(getContext());
+        this.n = et3Var2;
+        et3Var2.b(2131624012, 3500, str);
+        this.b.addView(this.n);
+    }
+
+    public final void d() {
+        boolean z;
+        boolean z2;
+        float f;
+        boolean z3;
+        boolean z4 = this.x;
+        boolean z5 = this.c;
+        boolean z6 = false;
+        if (z5 && !this.d) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z4 != z) {
+            if (z5 && !this.d) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            this.x = z3;
+            if (z3) {
+                bm.P3(this, this.f);
+            } else {
+                bm.O3(this, 2131231746);
+            }
+        }
+        boolean z7 = this.y;
+        if (this.c && this.d) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z7 != z2) {
+            clearAnimation();
+            ViewPropertyAnimator animate = animate();
+            if (this.c && this.d) {
+                z6 = true;
+            }
+            this.y = z6;
+            if (z6) {
+                f = 0.4f;
+            } else {
+                f = 1.0f;
+            }
+            animate.alpha(f).start();
+        }
+    }
+
+    public void setEntry(gib gibVar) {
+        this.w = null;
+        this.r = gibVar;
+        ct3 ct3Var = this.s;
+        if (ct3Var != null) {
+            ct3Var.a(true);
+            this.s = null;
+        }
+        et3 et3Var = this.n;
+        if (et3Var != null) {
+            et3Var.a();
+            this.n = null;
+        }
+        if (gibVar == null) {
+            this.c = false;
+            d();
         }
     }
 }

@@ -4,20 +4,20 @@ import java.util.ArrayDeque;
 public final class kv2 {
     public final Object a;
     public final e01 b;
-    public nia d;
-    public to8 e;
+    public oia d;
+    public uo8 e;
     public boolean f;
-    public h2c h;
-    public lcc i;
+    public j2c h;
+    public ncc i;
     public final ArrayDeque c = new ArrayDeque();
-    public to8 g = to8.b;
+    public uo8 g = uo8.b;
 
-    public kv2(Object obj, e01 e01Var, nia niaVar, to8 to8Var, h2c h2cVar, lcc lccVar) {
+    public kv2(Object obj, e01 e01Var, oia oiaVar, uo8 uo8Var, j2c j2cVar, ncc nccVar) {
         this.a = obj;
         this.b = e01Var;
-        this.d = niaVar;
-        this.e = to8Var;
-        this.h = h2cVar;
-        this.i = lccVar;
+        this.d = oiaVar;
+        this.e = uo8Var;
+        this.h = j2cVar;
+        this.i = nccVar;
     }
 }

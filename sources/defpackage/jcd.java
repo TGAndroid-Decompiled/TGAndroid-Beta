@@ -1,16 +1,21 @@
 package defpackage;
-
-import android.text.TextPaint;
-import java.util.ArrayList;
 public final class jcd {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final float[][] g;
+    public kcd h;
 
-    public jcd(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public static defpackage.jcd a(java.lang.String r38, defpackage.d3c r39, float r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jcd.a(java.lang.String, d3c, float):jcd");
+    public jcd(String str, int i, int i2, int i3, int[] iArr, int[] iArr2, float[][] fArr) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = fArr;
     }
 }

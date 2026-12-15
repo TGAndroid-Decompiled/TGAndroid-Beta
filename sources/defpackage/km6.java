@@ -1,56 +1,103 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class km6 implements Runnable {
-    public final byte a;
-    public final mm6 b;
+    public final byte a = 0;
+    public final nm6 b;
+    public final TLRPC.TL_error c;
+    public final Bundle d;
+    public final TLObject e;
 
-    public km6(mm6 mm6Var, byte b) {
-        this.a = b;
-        this.b = mm6Var;
+    public km6(nm6 nm6Var, TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error) {
+        this.b = nm6Var;
+        this.e = tLObject;
+        this.d = bundle;
+        this.c = tL_error;
     }
 
     @Override
     public final void run() {
+        String str;
         byte b = this.a;
-        int i = 1;
-        mm6 mm6Var = this.b;
+        TLObject tLObject = this.e;
+        Bundle bundle = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        nm6 nm6Var = this.b;
         switch (b) {
             case 0:
-                n7 n7Var = mm6Var.c;
-                n7Var.requestFocus();
-                String str = mm6Var.L;
-                if (str != null && str.length() > 1) {
-                    String obj = n7Var.getText().toString();
-                    int length = obj.length();
-                    int i2 = 0;
-                    while (i2 < length && obj.charAt(i2) <= ' ') {
-                        i2++;
+                lo6 lo6Var = nm6Var.b0;
+                nm6Var.N = false;
+                nm6Var.w.invalidate();
+                if (tLObject != null) {
+                    nm6Var.T = bundle;
+                    TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject;
+                    nm6Var.U = tL_auth_sentCode;
+                    lo6Var.r1(bundle, tL_auth_sentCode, true);
+                    return;
+                } else if (tL_error != null && (str = tL_error.text) != null) {
+                    if (str.contains("PHONE_NUMBER_INVALID")) {
+                        lo6Var.A1(ii6.M0(2131745710, null), ii6.M0(2131748900, null));
+                        return;
+                    } else if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
+                        if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
+                            nm6Var.c(true);
+                            lo6Var.L1(0, true, null, true);
+                            lo6Var.A1(ii6.M0(2131745710, null), ii6.M0(2131751980, null));
+                            return;
+                        } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                            lo6Var.A1(ii6.M0(2131745710, null), ii6.M0(2131750641, null));
+                            return;
+                        } else if (tL_error.code != -1000) {
+                            String M0 = ii6.M0(2131745710, null);
+                            lo6Var.A1(M0, ii6.M0(2131751064, null) + "\n" + tL_error.text);
+                            return;
+                        } else {
+                            return;
+                        }
+                    } else {
+                        lo6Var.A1(ii6.M0(2131745710, null), ii6.M0(2131748904, null));
+                        return;
                     }
-                    int length2 = mm6Var.L.length() + i2;
-                    if (length2 < 0 || length2 >= obj.length() || obj.charAt(length2) != ' ') {
-                        i = 0;
-                    }
-                    n7Var.setSelection(Utilities.j(length2 + i, obj.length(), 0), n7Var.getText().length());
+                } else {
                     return;
                 }
-                n7Var.setSelection(0, n7Var.getText().length());
-                return;
-            case 1:
-                mm6Var.p(true);
-                return;
-            case 2:
-                mm6Var.n(false);
-                return;
             default:
-                n7 n7Var2 = mm6Var.c;
-                if (n7Var2 != null) {
-                    n7Var2.requestFocus();
-                    n7Var2.setSelection(n7Var2.length());
-                    bm.H3(n7Var2);
-                    return;
+                lo6 lo6Var2 = nm6Var.b0;
+                nm6Var.S = false;
+                if (tL_error == null) {
+                    lo6Var2.r1(bundle, (TLRPC.TL_auth_sentCode) tLObject, true);
+                } else {
+                    String str2 = tL_error.text;
+                    if (str2 != null) {
+                        if (str2.contains("PHONE_NUMBER_INVALID")) {
+                            lo6Var2.A1(ii6.M0(2131745710, null), ii6.M0(2131748900, null));
+                        } else if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
+                            if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
+                                nm6Var.c(true);
+                                lo6Var2.L1(0, true, null, true);
+                                lo6Var2.A1(ii6.M0(2131745710, null), ii6.M0(2131751980, null));
+                            } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                                lo6Var2.A1(ii6.M0(2131745710, null), ii6.M0(2131750641, null));
+                            } else if (tL_error.code != -1000) {
+                                String M02 = ii6.M0(2131745710, null);
+                                lo6Var2.A1(M02, ii6.M0(2131751064, null) + "\n" + tL_error.text);
+                            }
+                        } else {
+                            lo6Var2.A1(ii6.M0(2131745710, null), ii6.M0(2131748904, null));
+                        }
+                    }
                 }
+                lo6Var2.z1(false, true);
                 return;
         }
+    }
+
+    public km6(nm6 nm6Var, TLRPC.TL_error tL_error, Bundle bundle, TLObject tLObject) {
+        this.b = nm6Var;
+        this.c = tL_error;
+        this.d = bundle;
+        this.e = tLObject;
     }
 }

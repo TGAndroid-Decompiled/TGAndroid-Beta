@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import android.view.WindowInsets;
-public final class d13 implements pu4, vz7 {
+public final class d13 implements qu4, wz7 {
     public final i13 a;
 
     public d13(i13 i13Var) {
@@ -24,18 +24,18 @@ public final class d13 implements pu4, vz7 {
     }
 
     @Override
-    public final ndd r1(View view, ndd nddVar) {
+    public final pdd r1(View view, pdd pddVar) {
         boolean z;
-        WindowInsets g = nddVar.g();
+        WindowInsets g = pddVar.g();
         i13 i13Var = this.a;
         i13Var.m0(g);
         on0 on0Var = i13Var.P1;
-        if (nddVar.a.f(8).d > 0) {
+        if (pddVar.a.f(8).d > 0) {
             z = true;
         } else {
             z = false;
         }
         on0Var.a(z, true);
-        return ndd.b;
+        return pdd.b;
     }
 }

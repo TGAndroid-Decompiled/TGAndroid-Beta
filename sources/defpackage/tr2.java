@@ -40,7 +40,7 @@ public final class tr2 extends AbstractSet {
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
                     int f = wr2Var.f(entry.getKey());
-                    if (f != -1 && g6f.a(wr2Var.l(f), entry.getValue())) {
+                    if (f != -1 && i6f.a(wr2Var.l(f), entry.getValue())) {
                         return true;
                     }
                 }
@@ -98,7 +98,7 @@ public final class tr2 extends AbstractSet {
                 Objects.requireNonNull(objArr);
                 Object[] objArr2 = wr2Var.e;
                 Objects.requireNonNull(objArr2);
-                int c = o9e.c(key, value, e, obj2, iArr, objArr, objArr2);
+                int c = q9e.c(key, value, e, obj2, iArr, objArr, objArr2);
                 if (c == -1) {
                     return false;
                 }

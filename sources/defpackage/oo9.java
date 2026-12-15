@@ -1,31 +1,43 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-public final class oo9 extends fic {
-    public static final int b = 0;
+import java.util.HashSet;
+public final class oo9 extends View implements xxb {
+    public final ayb a;
+    public final Paint b;
+    public wl0 c;
 
-    static {
-        fic.h(new fic());
+    public oo9(Context context, ayb aybVar) {
+        super(context);
+        this.b = new Paint();
+        this.a = aybVar;
+        updateColors();
     }
 
     @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        po9 po9Var = (po9) view;
-        wl0 wl0Var = (wl0) gicVar.H;
-        po9Var.a = wl0Var;
-        po9Var.w = (jq9) gicVar.I;
-        po9Var.x = hi6.a0;
-        po9Var.c(wl0Var);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eyb.ol));
+    }
+
+    public wl0 getRow() {
+        return this.c;
     }
 
     @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new po9(context, yxbVar);
+    public final void onDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, bm.M(6.0f), getMeasuredWidth(), bm.M(6.0f) + 1, this.b);
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(6.0f) + 1);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.b.setColor(eyb.u0(eyb.ol, this.a));
     }
 }

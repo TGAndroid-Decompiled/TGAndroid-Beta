@@ -1,12 +1,20 @@
 package defpackage;
 
-import android.graphics.PointF;
-public final class o56 {
-    public final PointF a;
-    public final int b;
+import java.io.Serializable;
+public abstract class o56 implements rw4, Serializable {
+    public final byte a;
 
-    public o56(PointF pointF, int i) {
-        this.a = pointF;
-        this.b = i;
+    public o56(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int getArity() {
+        return this.a;
+    }
+
+    public final String toString() {
+        sh9.a.getClass();
+        return th9.a(this);
     }
 }

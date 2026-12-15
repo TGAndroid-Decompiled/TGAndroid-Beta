@@ -1,57 +1,31 @@
 package defpackage;
+public final class cka implements Runnable {
+    public final byte a;
+    public final dka b;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
-public final class cka implements yb1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final SessionsActivity c;
-
-    public cka(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    public cka(dka dkaVar, byte b) {
+        this.a = b;
+        this.b = dkaVar;
     }
 
     @Override
-    public final void I(String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.TL_authorization) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-            boolean z = tL_authorization.password_pending;
-            SessionsActivity sessionsActivity = this.c;
-            if (z) {
-                sessionsActivity.e.add(0, tL_authorization);
-                sessionsActivity.V = 4;
-                sessionsActivity.q0(false);
-            } else {
-                sessionsActivity.d.add(0, tL_authorization);
-            }
-            sessionsActivity.s0();
-            sessionsActivity.a.f();
-            sessionsActivity.r.m(0L, this.a, 11);
-        } else if (this.b != null) {
-            bm.f3(new bka(this, (byte) 0));
+    public final void run() {
+        String str;
+        byte b = this.a;
+        dka dkaVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = dkaVar.b.text;
+                if (str2 != null && str2.equals("AUTH_TOKEN_EXCEPTION")) {
+                    str = ii6.M0(2131754704, null);
+                } else {
+                    str = ii6.M0(2131751064, null) + "\n" + dkaVar.b.text;
+                }
+                dk.r0(dkaVar.c, ii6.M0(2131753880, null), str, null);
+                return;
+            default:
+                dk.r0(dkaVar.c, ii6.M0(2131753880, null), ii6.M0(2131751064, null), null);
+                return;
         }
-    }
-
-    @Override
-    public final String c1() {
-        return null;
-    }
-
-    @Override
-    public final boolean h0(String str, rb1 rb1Var) {
-        this.a = null;
-        this.b = null;
-        bm.g3(new eq9(this, str, rb1Var, (byte) 22), 750L);
-        return true;
-    }
-
-    @Override
-    public final void P1(ro7 ro7Var) {
-    }
-
-    @Override
-    public final void onDismiss() {
     }
 }

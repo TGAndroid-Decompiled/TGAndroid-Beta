@@ -1,16 +1,10 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class xre implements IInterface {
-    public final IBinder a;
+import java.util.logging.Logger;
+public abstract class xre {
+    public static final int a = 0;
 
-    public xre(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    static {
+        Logger.getLogger(xre.class.getName());
     }
 }

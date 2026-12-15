@@ -1,88 +1,49 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class jg8 implements xh8 {
+import android.view.KeyEvent;
+public final class jg8 implements ey4, m8, bk {
     public final byte a;
-    public final HashMap b;
-    public final ArrayList c;
-    public final mg8 d;
+    public final ng8 b;
 
-    public jg8(mg8 mg8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+    public jg8(ng8 ng8Var, byte b) {
         this.a = b;
-        this.d = mg8Var;
-        this.b = hashMap;
-        this.c = arrayList;
+        this.b = ng8Var;
     }
 
     @Override
-    public final boolean e() {
+    public final void H(int i, int i2, boolean z) {
         byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final void h() {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void i(Editable editable) {
-        byte b = this.a;
-        mg8 mg8Var = this.d;
+        ng8 ng8Var = this.b;
         switch (b) {
-            case 0:
-                lx3 lx3Var = mg8Var.P;
-                mg8Var.a = editable;
-                lx3Var.setText(editable);
+            case 3:
+                ng8Var.b0(ng8Var.b, ng8Var.c, z, i);
+                ng8Var.finishFragment();
                 return;
             default:
-                lx3 lx3Var2 = mg8Var.P;
-                mg8Var.a = editable;
-                lx3Var2.setText(editable);
+                ng8Var.b0(ng8Var.b, ng8Var.c, z, i);
+                ng8Var.finishFragment();
                 return;
         }
     }
 
     @Override
-    public final void j() {
+    public final boolean d(uu6 uu6Var) {
         byte b = this.a;
-    }
-
-    @Override
-    public final void l(int i, boolean z, boolean z2) {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        HashMap hashMap = this.b;
-        mg8 mg8Var = this.d;
+        ng8 ng8Var = this.b;
         switch (b) {
             case 0:
-                mg8Var.removeSelfFromStack();
-                if (!z) {
-                    mg8Var.b0(hashMap, arrayList, z2, i);
-                    return;
-                }
-                return;
+                return ng8Var.b.containsValue(uu6Var);
             default:
-                mg8Var.removeSelfFromStack();
-                if (!z) {
-                    mg8Var.b0(hashMap, arrayList, z2, i);
-                    return;
-                }
-                return;
+                return ng8Var.b.containsValue(uu6Var);
         }
     }
 
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        ng8 ng8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (ng8Var = this.b).L) != null && o8Var.isShowing()) {
+            ng8Var.L.d(true);
+        }
     }
 }

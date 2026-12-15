@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.SystemClock;
-public final class c01 implements tz7 {
+public final class c01 implements uz7 {
     public long a;
     public long b;
     public Object c;
@@ -14,18 +14,18 @@ public final class c01 implements tz7 {
         } else {
             z = false;
         }
-        k7f.p(z);
+        m7f.p(z);
         this.a = j;
         this.b = j + i;
     }
 
     @Override
     public final void T(long j) {
-        long[] jArr = (long[]) ((u37) this.d).b;
-        this.b = jArr[nmc.f(jArr, j, true)];
+        long[] jArr = (long[]) ((v37) this.d).b;
+        this.b = jArr[pmc.f(jArr, j, true)];
     }
 
-    public final ee4 a(int i, long j) {
+    public final fe4 a(int i, long j) {
         boolean z;
         String str;
         boolean z2;
@@ -42,13 +42,13 @@ public final class c01 implements tz7 {
             }
             z |= z2;
         }
-        ee4 ee4Var = (ee4) this.c;
+        fe4 fe4Var = (fe4) this.c;
         if (z) {
             str = "opened";
         } else {
             str = "neighbour";
         }
-        return new ee4(ee4Var.a, ee4Var.b, str);
+        return new fe4(fe4Var.a, fe4Var.b, str);
     }
 
     public final void b(Exception exc) {
@@ -97,15 +97,15 @@ public final class c01 implements tz7 {
     }
 
     @Override
-    public final x7a j() {
+    public final y7a j() {
         boolean z;
         if (this.a != -1) {
             z = true;
         } else {
             z = false;
         }
-        k7f.p(z);
-        return new zd0((do4) this.c, this.a, (byte) 1);
+        m7f.p(z);
+        return new zd0((eo4) this.c, this.a, (byte) 1);
     }
 
     public c01(Object obj, Object obj2, long j, long j2) {

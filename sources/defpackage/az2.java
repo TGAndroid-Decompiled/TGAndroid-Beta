@@ -27,7 +27,7 @@ public final class az2 implements View.OnClickListener {
                         gz2Var.P(iz2Var.a0, iz2Var.i);
                     }
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                    py6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                    qy6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
                     TLRPC.Document document = iz2Var.W;
                     Object obj = iz2Var.b0;
@@ -38,7 +38,7 @@ public final class az2 implements View.OnClickListener {
                     }
                     dk.J(iz2Var.w, gz2Var2.a(), new mu((Object) gz2Var2, (Object) document, obj, str, (byte) 8));
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                    py6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
+                    qy6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
                     iz2Var.l.J(iz2Var.X);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {

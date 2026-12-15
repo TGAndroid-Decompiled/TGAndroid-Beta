@@ -1,17 +1,40 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class zq5 extends ActionBarLayout {
-    public final m0 z1;
+import org.telegram.tgnet.TLRPC;
+public interface zq5 {
+    boolean a();
 
-    public zq5(Activity activity, m0 m0Var) {
-        super(activity, false);
-        this.z1 = m0Var;
-    }
+    void b(boolean z, boolean z2);
 
-    @Override
-    public final vy0 getBottomSheet() {
-        return ((vy0[]) this.z1.b)[0];
-    }
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    boolean g();
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    bb7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean k();
+
+    boolean l();
 }

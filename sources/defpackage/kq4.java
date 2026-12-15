@@ -1,4 +1,4 @@
 package defpackage;
 public interface kq4 {
-    Object c(Object obj, qz2 qz2Var);
+    Object g(lq4 lq4Var, qz2 qz2Var);
 }

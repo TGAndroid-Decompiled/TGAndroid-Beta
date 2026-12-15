@@ -1,4 +1,12 @@
 package defpackage;
+
+import java.util.List;
 public interface mob {
-    public static final kx8 A = new kx8((byte) 21);
+    int b(long j);
+
+    long d(int i);
+
+    List g(long j);
+
+    int h();
 }

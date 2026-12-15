@@ -8,20 +8,20 @@ import android.widget.FrameLayout;
 public final class p8 extends FrameLayout {
     public final o61 a;
     public final View b;
-    public final yxb c;
+    public final ayb c;
     public final Paint d;
     public boolean e;
 
-    public p8(Context context, yxb yxbVar) {
+    public p8(Context context, ayb aybVar) {
         super(context);
         this.d = new Paint(1);
-        this.c = yxbVar;
+        this.c = aybVar;
         View view = new View(context);
         this.b = view;
-        addView(view, h3f.o(-1, -1));
-        o61 o61Var = new o61(yxbVar, context, true);
+        addView(view, j3f.o(-1, -1));
+        o61 o61Var = new o61(aybVar, context, true);
         this.a = o61Var;
-        addView(o61Var, h3f.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(o61Var, j3f.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
     public final void a(int i, boolean z) {
@@ -31,8 +31,8 @@ public final class p8 extends FrameLayout {
         o61Var.setShowZero(true);
         o61Var.setEnabled(true);
         o61Var.c(i, z);
-        o61Var.i(hi6.M0(2131753180, null), z, true);
-        ezb.h(cyb.b5, this.c, this.b);
+        o61Var.i(ii6.M0(2131753180, null), z, true);
+        gzb.h(eyb.b5, this.c, this.b);
     }
 
     public final void b(boolean z) {
@@ -43,7 +43,7 @@ public final class p8 extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.e) {
-            int u0 = cyb.u0(cyb.U6, this.c);
+            int u0 = eyb.u0(eyb.U6, this.c);
             Paint paint = this.d;
             paint.setColor(u0);
             paint.setAlpha(255);
@@ -56,7 +56,7 @@ public final class p8 extends FrameLayout {
         o61 o61Var = this.a;
         o61Var.setShowZero(false);
         o61Var.setEnabled(true);
-        o61Var.i(hi6.a0("Close", null, 2131752000, new Object[0]), false, true);
+        o61Var.i(ii6.a0("Close", null, 2131752000, new Object[0]), false, true);
         this.e = z;
     }
 
@@ -67,9 +67,9 @@ public final class p8 extends FrameLayout {
         o61Var.setShowZero(false);
         o61Var.setEnabled(true);
         if (z) {
-            a0 = hi6.a0("BoostingUseLink", null, 2131753161, new Object[0]);
+            a0 = ii6.a0("BoostingUseLink", null, 2131753161, new Object[0]);
         } else {
-            a0 = hi6.a0("OK", null, 2131747473, new Object[0]);
+            a0 = ii6.a0("OK", null, 2131747473, new Object[0]);
         }
         o61Var.i(a0, false, true);
     }

@@ -1,33 +1,76 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.UUID;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class xle {
-    public static final bl6 i = new bl6("ClientCastAnalytics", null);
-    public static final boolean j = true;
-    public final gja a;
-    public final qtd b;
-    public final imd c;
-    public Long e;
-    public ofc g;
-    public byte h = 1;
-    public final String d = UUID.randomUUID().toString();
-    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+import com.google.mlkit.nl.languageid.IdentifiedLanguage;
+import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+public final class xle extends kt2 {
+    public ThickLanguageIdentifier d;
+    public final Context e;
+    public final ojd f;
 
-    public xle(Context context, pe4 pe4Var, gja gjaVar, qtd qtdVar, imd imdVar) {
-        this.a = gjaVar;
-        this.b = qtdVar;
-        this.c = imdVar;
+    public xle(Context context, ojd ojdVar) {
+        super((byte) 1);
+        this.e = context;
+        this.f = ojdVar;
+        ojdVar.getClass();
     }
 
-    public final void a(final pjf pjfVar, final int i2) {
-        this.f.execute(new Runnable() {
-            @Override
-            public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.oee.run():void");
+    @Override
+    public final void d() {
+        l7f.k(Thread.currentThread().equals(((AtomicReference) ((wl4) this.a).d).get()));
+        if (this.d == null) {
+            this.f.getClass();
+            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
+            this.d = thickLanguageIdentifier;
+            thickLanguageIdentifier.b();
+        }
+    }
+
+    @Override
+    public final void e() {
+        l7f.k(Thread.currentThread().equals(((AtomicReference) ((wl4) this.a).d).get()));
+        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+        if (thickLanguageIdentifier != null) {
+            thickLanguageIdentifier.c();
+            this.d = null;
+        }
+    }
+
+    public final String h(String str) {
+        String str2;
+        if (this.d == null) {
+            d();
+        }
+        if (!str.isEmpty()) {
+            ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+            l7f.h(thickLanguageIdentifier);
+            ArrayList a = thickLanguageIdentifier.a(str);
+            int size = a.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    Object obj = a.get(i);
+                    i++;
+                    IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
+                    if (!"unknown".equals(identifiedLanguage.a)) {
+                        str2 = identifiedLanguage.a;
+                        break;
+                    }
+                } else {
+                    str2 = "";
+                    break;
+                }
             }
-        });
+            if (str2.isEmpty()) {
+                return "und";
+            }
+            if ("iw".equals(str2)) {
+                return "he";
+            }
+            return str2;
+        }
+        return "und";
     }
 }

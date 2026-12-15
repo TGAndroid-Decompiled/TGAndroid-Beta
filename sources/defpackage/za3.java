@@ -1,5 +1,5 @@
 package defpackage;
-public final class za3 extends zpb implements gw4 {
+public final class za3 extends dqb implements hw4 {
     public final byte a;
     public byte b;
     public final jb3 c;
@@ -25,14 +25,14 @@ public final class za3 extends zpb implements gw4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         l03 l03Var = (l03) obj;
         qz2 qz2Var = (qz2) obj2;
         switch (b) {
             case 0:
-                return ((za3) create(l03Var, qz2Var)).invokeSuspend(mjcVar);
+                return ((za3) create(l03Var, qz2Var)).invokeSuspend(ojcVar);
             default:
-                return ((za3) create(l03Var, qz2Var)).invokeSuspend(mjcVar);
+                return ((za3) create(l03Var, qz2Var)).invokeSuspend(ojcVar);
         }
     }
 

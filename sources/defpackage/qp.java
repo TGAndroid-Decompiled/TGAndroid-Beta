@@ -29,15 +29,15 @@ public final class qp implements Runnable {
                 return;
             default:
                 bqVar.F.showAtLocation(bqVar.E, 55, 0, 0);
-                htc htcVar = bqVar.H;
-                if (htcVar != null) {
-                    htcVar.b();
+                jtc jtcVar = bqVar.H;
+                if (jtcVar != null) {
+                    jtcVar.b();
                 }
                 if (bqVar.J && (viewGroup = bqVar.K) != null) {
-                    WeakHashMap weakHashMap = rrc.a;
+                    WeakHashMap weakHashMap = trc.a;
                     if (viewGroup.isLaidOut()) {
                         bqVar.E.setAlpha(0.0f);
-                        htc a = rrc.a(bqVar.E);
+                        jtc a = trc.a(bqVar.E);
                         a.a(1.0f);
                         bqVar.H = a;
                         a.d(new rp(this, (byte) 0));

@@ -1,80 +1,61 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class j4d implements qmc {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class j4d implements Runnable {
     public final byte a;
-    public final t4d b;
+    public final v4d b;
 
-    public j4d(t4d t4dVar, byte b) {
+    public j4d(v4d v4dVar, byte b) {
         this.a = b;
-        this.b = t4dVar;
+        this.b = v4dVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
         byte b = this.a;
-        int i = 8;
-        t4d t4dVar = this.b;
+        v4d v4dVar = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj2;
-                t4dVar.r0((TL_wallet.walletUserAddress) obj);
+                if (v4dVar.J && (editTextBoldCursor = v4dVar.I) != null && editTextBoldCursor.isAttachedToWindow() && v4dVar.I.hasWindowFocus()) {
+                    v4dVar.I.requestFocus();
+                    if (bm.H3(v4dVar.I)) {
+                        v4dVar.J = false;
+                        return;
+                    }
+                    return;
+                }
                 return;
             case 1:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                String str2 = (String) obj2;
-                if (wallettransaction != null) {
-                    t4dVar.f0 = wallettransaction.fee;
-                    t4dVar.E0();
+                float f = v4dVar.c0;
+                if (f < 1.0f && v4dVar.b0 == null) {
+                    nza nzaVar = new nza(new vo4(f));
+                    v4dVar.b0 = nzaVar;
+                    oza ozaVar = new oza(1.0f);
+                    ozaVar.a(0.55f);
+                    ozaVar.b(65.0f);
+                    nzaVar.m = ozaVar;
+                    v4dVar.b0.f(0.001f);
+                    v4dVar.b0.b(new p20(v4dVar, (byte) 20));
+                    v4dVar.b0.a(new qx0(v4dVar, (byte) 15));
+                    v4dVar.b0.h();
                     return;
                 }
                 return;
             case 2:
-                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
-                t4dVar.r = false;
-                if (TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
-                    t4dVar.finishFragment();
-                    return;
-                }
-                t4dVar.e = walletuseraddress;
-                if (walletuseraddress != null) {
-                    t4dVar.h = walletuseraddress.address;
-                }
-                za zaVar = t4dVar.a;
-                if (zaVar != null) {
-                    zaVar.h3.O(true);
-                }
-                t4dVar.D0();
-                t4dVar.t0();
-                b4d b4dVar = t4dVar.w;
-                if (b4dVar != null) {
-                    b4dVar.a(t4dVar.h, t4dVar.f);
-                    return;
-                }
+                v4dVar.e0.setLoading(false);
                 return;
             case 3:
-                t4dVar.h0 = (String) obj;
-                t4dVar.i0 = ((Boolean) obj2).booleanValue();
-                t4dVar.Q.setText(t4dVar.h0);
-                TextView textView = t4dVar.Q;
-                if (!TextUtils.isEmpty(t4dVar.h0)) {
-                    i = 0;
-                }
-                textView.setVisibility(i);
-                t4dVar.F0();
+                v4dVar.e0.setLoading(false);
+                return;
+            case 4:
+                v4dVar.w0();
+                return;
+            case 5:
+                v4dVar.presentFragment(gw1.da(v4dVar.f.id));
                 return;
             default:
-                t4dVar.h0 = (String) obj;
-                t4dVar.i0 = ((Boolean) obj2).booleanValue();
-                t4dVar.Q.setText(t4dVar.h0);
-                TextView textView2 = t4dVar.Q;
-                if (!TextUtils.isEmpty(t4dVar.h0)) {
-                    i = 0;
-                }
-                textView2.setVisibility(i);
-                t4dVar.F0();
+                zu2.u(null, 2131742754, m41.b0(v4dVar), 2131623994, 36);
                 return;
         }
     }

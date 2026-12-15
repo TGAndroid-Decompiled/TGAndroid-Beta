@@ -7,7 +7,7 @@ public final class cj0 {
     public final boolean a;
 
     static {
-        w41 w41Var = ivb.c;
+        w41 w41Var = kvb.c;
         b = "\u200e";
         c = "\u200f";
         d = new cj0(false);
@@ -15,7 +15,7 @@ public final class cj0 {
     }
 
     public cj0(boolean z) {
-        w41 w41Var = ivb.a;
+        w41 w41Var = kvb.a;
         this.a = z;
     }
 

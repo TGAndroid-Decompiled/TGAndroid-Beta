@@ -18,7 +18,7 @@ public final class qw0 extends WebViewClient {
 
     @Override
     public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        yxb yxbVar;
+        ayb aybVar;
         Integer valueOf;
         Boolean valueOf2;
         int i = Build.VERSION.SDK_INT;
@@ -49,20 +49,20 @@ public final class qw0 extends WebViewClient {
             Context context = uw0Var.getContext();
             zw0 zw0Var = uw0Var.R;
             if (zw0Var == null) {
-                yxbVar = null;
+                aybVar = null;
             } else {
-                yxbVar = zw0Var.e;
+                aybVar = zw0Var.e;
             }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yxbVar, context);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aybVar, context);
             de deVar = alertDialog$Builder.a;
-            deVar.S = hi6.M0(2131752063, null);
-            deVar.U = bm.Q2(hi6.M0(2131752064, null), -1, 0, new ct0(this, (byte) 4), null);
-            alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+            deVar.S = ii6.M0(2131752063, null);
+            deVar.U = bm.Q2(ii6.M0(2131752064, null), -1, 0, new ct0(this, (byte) 4), null);
+            alertDialog$Builder.j(ii6.M0(2131747473, null), null);
             deVar.setOnDismissListener(new o1(this, (byte) 8));
             alertDialog$Builder.o();
             return true;
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             return false;
         }
     }

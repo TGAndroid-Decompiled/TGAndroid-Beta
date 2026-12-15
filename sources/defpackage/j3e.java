@@ -1,17 +1,16 @@
 package defpackage;
-public final class j3e implements fz7 {
-    public static final j3e a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class j3e extends zqd implements u8e {
+    public static u8e asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        throw new ClassCastException();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof u8e) {
+            return (u8e) queryLocalInterface;
+        }
+        return new bxd(iBinder);
     }
 }

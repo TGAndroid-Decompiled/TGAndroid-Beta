@@ -1,463 +1,204 @@
 package defpackage;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.ArrayDeque;
+import android.text.SpannableStringBuilder;
+import android.util.Pair;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
-import org.xmlpull.v1.XmlPullParserFactory;
-public final class xgc implements tob {
-    public static final Pattern b = Pattern.compile("^([0-9][0-9]+):([0-9][0-9]):([0-9][0-9])(?:(\\.[0-9]+)|:([0-9][0-9])(?:\\.([0-9]+))?)?$");
-    public static final Pattern c = Pattern.compile("^([0-9]+(?:\\.[0-9]+)?)(h|m|s|ms|f|t)$");
-    public static final Pattern d = Pattern.compile("^(([0-9]*.)?[0-9]+)(px|em|%)$");
-    public static final Pattern e = Pattern.compile("^([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern f = Pattern.compile("^([-+]?\\d+\\.?\\d*?)% ([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern h = Pattern.compile("^([-+]?\\d+\\.?\\d*?)px ([-+]?\\d+\\.?\\d*?)px$");
-    public static final Pattern n = Pattern.compile("^(\\d+) (\\d+)$");
-    public static final wgc r = new wgc(30.0f, 1, 1);
-    public final XmlPullParserFactory a;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.TreeSet;
+public final class xgc {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final long d;
+    public final long e;
+    public final bhc f;
+    public final String[] g;
+    public final String h;
+    public final String i;
+    public final xgc j;
+    public final HashMap k;
+    public final HashMap l;
+    public ArrayList m;
 
-    public xgc() {
-        try {
-            XmlPullParserFactory newInstance = XmlPullParserFactory.newInstance();
-            this.a = newInstance;
-            newInstance.setNamespaceAware(true);
-        } catch (XmlPullParserException e2) {
-            nfc.h("Couldn't create XmlPullParserFactory instance", e2);
-            throw null;
+    public xgc(String str, String str2, long j, long j2, bhc bhcVar, String[] strArr, String str3, String str4, xgc xgcVar) {
+        boolean z;
+        this.a = str;
+        this.b = str2;
+        this.i = str4;
+        this.f = bhcVar;
+        this.g = strArr;
+        if (str2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c = z;
+        this.d = j;
+        this.e = j2;
+        str3.getClass();
+        this.h = str3;
+        this.j = xgcVar;
+        this.k = new HashMap();
+        this.l = new HashMap();
+    }
+
+    public static xgc a(String str) {
+        return new xgc(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
+    }
+
+    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
+        if (!treeMap.containsKey(str)) {
+            g73 g73Var = new g73();
+            g73Var.a = new SpannableStringBuilder();
+            g73Var.b = null;
+            treeMap.put(str, g73Var);
+        }
+        CharSequence charSequence = ((g73) treeMap.get(str)).a;
+        charSequence.getClass();
+        return (SpannableStringBuilder) charSequence;
+    }
+
+    public final xgc b(int i) {
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            return (xgc) arrayList.get(i);
+        }
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final int c() {
+        ArrayList arrayList = this.m;
+        if (arrayList == null) {
+            return 0;
+        }
+        return arrayList.size();
+    }
+
+    public final void d(TreeSet treeSet, boolean z) {
+        boolean z2;
+        String str = this.a;
+        boolean equals = "p".equals(str);
+        boolean equals2 = "div".equals(str);
+        if (z || equals || (equals2 && this.i != null)) {
+            long j = this.d;
+            if (j != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j));
+            }
+            long j2 = this.e;
+            if (j2 != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j2));
+            }
+        }
+        if (this.m != null) {
+            for (int i = 0; i < this.m.size(); i++) {
+                xgc xgcVar = (xgc) this.m.get(i);
+                if (!z && !equals) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                xgcVar.d(treeSet, z2);
+            }
         }
     }
 
-    public static zgc a(zgc zgcVar) {
-        if (zgcVar == null) {
-            return new zgc();
-        }
-        return zgcVar;
-    }
-
-    public static boolean b(String str) {
-        if (!str.equals("tt") && !str.equals("head") && !str.equals("body") && !str.equals("div") && !str.equals("p") && !str.equals("span") && !str.equals("br") && !str.equals("style") && !str.equals("styling") && !str.equals("layout") && !str.equals("region") && !str.equals("metadata") && !str.equals("image") && !str.equals("data") && !str.equals("information")) {
-            return false;
+    public final boolean f(long j) {
+        long j2 = this.d;
+        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
+        long j3 = this.e;
+        if (i != 0 || j3 != -9223372036854775807L) {
+            if (j2 > j || j3 != -9223372036854775807L) {
+                if (j2 != -9223372036854775807L || j >= j3) {
+                    if (j2 <= j && j < j3) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
+            }
+            return true;
         }
         return true;
     }
 
-    public static int c(XmlPullParser xmlPullParser) {
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "cellResolution");
-        if (attributeValue == null) {
-            return 15;
+    public final void g(long j, String str, ArrayList arrayList) {
+        String str2;
+        String str3 = this.h;
+        if (!"".equals(str3)) {
+            str = str3;
         }
-        Matcher matcher = n.matcher(attributeValue);
-        if (!matcher.matches()) {
-            jqd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-        boolean z = true;
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            int parseInt2 = Integer.parseInt(group2);
-            k7f.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : false);
-            return parseInt2;
-        } catch (NumberFormatException unused) {
-            jqd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-    }
-
-    public static void d(String str, zgc zgcVar) {
-        Matcher matcher;
-        String str2 = nmc.a;
-        char c2 = 65535;
-        String[] split = str.split("\\s+", -1);
-        int length = split.length;
-        Pattern pattern = d;
-        if (length == 1) {
-            matcher = pattern.matcher(str);
-        } else if (split.length == 2) {
-            matcher = pattern.matcher(split[1]);
-            jqd.f("TtmlParser", "Multiple values in fontSize attribute. Picking the second value for vertical font size and ignoring the first.");
-        } else {
-            throw new Exception(ps9.k(new StringBuilder("Invalid number of entries for fontSize: "), split.length, "."));
-        }
-        if (matcher.matches()) {
-            String group = matcher.group(3);
-            group.getClass();
-            switch (group.hashCode()) {
-                case 37:
-                    if (group.equals("%")) {
-                        c2 = 0;
-                        break;
-                    }
-                    break;
-                case 3240:
-                    if (group.equals("em")) {
-                        c2 = 1;
-                        break;
-                    }
-                    break;
-                case 3592:
-                    if (group.equals("px")) {
-                        c2 = 2;
-                        break;
-                    }
-                    break;
-            }
-            switch (c2) {
-                case 0:
-                    zgcVar.j = 3;
-                    break;
-                case 1:
-                    zgcVar.j = 2;
-                    break;
-                case 2:
-                    zgcVar.j = 1;
-                    break;
-                default:
-                    throw new Exception(io4.x("Invalid unit for fontSize: '", group, "'."));
-            }
-            String group2 = matcher.group(1);
-            group2.getClass();
-            zgcVar.k = Float.parseFloat(group2);
+        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
+            arrayList.add(new Pair(str, str2));
             return;
         }
-        throw new Exception(io4.x("Invalid expression for fontSize: '", str, "'."));
+        for (int i = 0; i < c(); i++) {
+            b(i).g(j, str, arrayList);
+        }
     }
 
-    public static wgc e(XmlPullParser xmlPullParser) {
-        int i;
-        float f2;
-        String[] split;
-        boolean z;
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRate");
-        if (attributeValue != null) {
-            i = Integer.parseInt(attributeValue);
-        } else {
-            i = 30;
-        }
-        String attributeValue2 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRateMultiplier");
-        if (attributeValue2 != null) {
-            String str = nmc.a;
-            if (attributeValue2.split(" ", -1).length == 2) {
-                z = true;
+    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xgc.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
+    }
+
+    public final void i(long j, boolean z, String str, TreeMap treeMap) {
+        String str2;
+        boolean z2;
+        HashMap hashMap = this.k;
+        hashMap.clear();
+        HashMap hashMap2 = this.l;
+        hashMap2.clear();
+        String str3 = this.a;
+        if (!"metadata".equals(str3)) {
+            String str4 = this.h;
+            if ("".equals(str4)) {
+                str2 = str;
             } else {
-                z = false;
+                str2 = str4;
             }
-            k7f.e("frameRateMultiplier doesn't have 2 parts", z);
-            f2 = Integer.parseInt(split[0]) / Integer.parseInt(split[1]);
-        } else {
-            f2 = 1.0f;
-        }
-        wgc wgcVar = r;
-        int i2 = wgcVar.b;
-        String attributeValue3 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "subFrameRate");
-        if (attributeValue3 != null) {
-            i2 = Integer.parseInt(attributeValue3);
-        }
-        int i3 = wgcVar.c;
-        String attributeValue4 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "tickRate");
-        if (attributeValue4 != null) {
-            i3 = Integer.parseInt(attributeValue4);
-        }
-        return new wgc(i * f2, i2, i3);
-    }
-
-    public static void f(org.xmlpull.v1.XmlPullParser r21, java.util.HashMap r22, int r23, defpackage.o99 r24, java.util.HashMap r25, java.util.HashMap r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xgc.f(org.xmlpull.v1.XmlPullParser, java.util.HashMap, int, o99, java.util.HashMap, java.util.HashMap):void");
-    }
-
-    public static vgc g(XmlPullParser xmlPullParser, vgc vgcVar, HashMap hashMap, wgc wgcVar) {
-        long j;
-        char c2;
-        String[] split;
-        int attributeCount = xmlPullParser.getAttributeCount();
-        String[] strArr = null;
-        zgc h2 = h(xmlPullParser, null);
-        String str = null;
-        String str2 = "";
-        long j2 = -9223372036854775807L;
-        long j3 = -9223372036854775807L;
-        long j4 = -9223372036854775807L;
-        for (int i = 0; i < attributeCount; i++) {
-            String attributeName = xmlPullParser.getAttributeName(i);
-            String attributeValue = xmlPullParser.getAttributeValue(i);
-            attributeName.getClass();
-            switch (attributeName.hashCode()) {
-                case -934795532:
-                    if (attributeName.equals("region")) {
-                        c2 = 0;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 99841:
-                    if (attributeName.equals("dur")) {
-                        c2 = 1;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 100571:
-                    if (attributeName.equals("end")) {
-                        c2 = 2;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 93616297:
-                    if (attributeName.equals("begin")) {
-                        c2 = 3;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 109780401:
-                    if (attributeName.equals("style")) {
-                        c2 = 4;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1292595405:
-                    if (attributeName.equals("backgroundImage")) {
-                        c2 = 5;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                default:
-                    c2 = 65535;
-                    break;
-            }
-            switch (c2) {
-                case 0:
-                    if (hashMap.containsKey(attributeValue)) {
-                        str2 = attributeValue;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 1:
-                    j4 = i(attributeValue, wgcVar);
-                    break;
-                case 2:
-                    j3 = i(attributeValue, wgcVar);
-                    break;
-                case 3:
-                    j2 = i(attributeValue, wgcVar);
-                    break;
-                case 4:
-                    String trim = attributeValue.trim();
-                    if (trim.isEmpty()) {
-                        split = new String[0];
-                    } else {
-                        String str3 = nmc.a;
-                        split = trim.split("\\s+", -1);
-                    }
-                    if (split.length > 0) {
-                        strArr = split;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 5:
-                    if (attributeValue.startsWith("#")) {
-                        str = attributeValue.substring(1);
-                        break;
-                    } else {
-                        break;
-                    }
-            }
-        }
-        if (vgcVar != null) {
-            long j5 = vgcVar.d;
-            if (j5 != -9223372036854775807L) {
-                if (j2 != -9223372036854775807L) {
-                    j2 += j5;
-                } else {
-                    j2 = j5;
+            if (this.c && z) {
+                SpannableStringBuilder e = e(str2, treeMap);
+                String str5 = this.b;
+                str5.getClass();
+                e.append((CharSequence) str5);
+            } else if ("br".equals(str3) && z) {
+                e(str2, treeMap).append('\n');
+            } else if (f(j)) {
+                for (Map.Entry entry : treeMap.entrySet()) {
+                    CharSequence charSequence = ((g73) entry.getValue()).a;
+                    charSequence.getClass();
+                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
                 }
-                if (j3 != -9223372036854775807L) {
-                    j3 += j5;
+                boolean equals = "p".equals(str3);
+                for (int i = 0; i < c(); i++) {
+                    xgc b = b(i);
+                    if (!z && !equals) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    b.i(j, z2, str2, treeMap);
                 }
-            }
-        }
-        if (j3 == -9223372036854775807L) {
-            if (j4 != -9223372036854775807L) {
-                j3 = j2 + j4;
-            } else if (vgcVar != null) {
-                long j6 = vgcVar.e;
-                if (j6 != -9223372036854775807L) {
-                    j = j6;
-                    return new vgc(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, vgcVar);
-                }
-            }
-        }
-        j = j3;
-        return new vgc(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, vgcVar);
-    }
-
-    public static defpackage.zgc h(org.xmlpull.v1.XmlPullParser r18, defpackage.zgc r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xgc.h(org.xmlpull.v1.XmlPullParser, zgc):zgc");
-    }
-
-    public static long i(java.lang.String r13, defpackage.wgc r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xgc.i(java.lang.String, wgc):long");
-    }
-
-    public static o99 k(XmlPullParser xmlPullParser) {
-        String a = sef.a(xmlPullParser, "extent");
-        if (a == null) {
-            return null;
-        }
-        Matcher matcher = h.matcher(a);
-        if (!matcher.matches()) {
-            jqd.f("TtmlParser", "Ignoring non-pixel tts extent: ".concat(a));
-            return null;
-        }
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            return new o99(parseInt, Integer.parseInt(group2), (byte) 7);
-        } catch (NumberFormatException unused) {
-            jqd.f("TtmlParser", "Ignoring malformed tts extent: ".concat(a));
-            return null;
-        }
-    }
-
-    @Override
-    public final job j(int i, int i2, byte[] bArr) {
-        job jobVar;
-        job jobVar2 = null;
-        try {
-            XmlPullParser newPullParser = this.a.newPullParser();
-            HashMap hashMap = new HashMap();
-            HashMap hashMap2 = new HashMap();
-            HashMap hashMap3 = new HashMap();
-            hashMap2.put("", new ygc("", -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE));
-            newPullParser.setInput(new ByteArrayInputStream(bArr, i, i2), null);
-            ArrayDeque arrayDeque = new ArrayDeque();
-            int eventType = newPullParser.getEventType();
-            wgc wgcVar = r;
-            int i3 = 15;
-            int i4 = 0;
-            mo2 mo2Var = null;
-            o99 o99Var = null;
-            while (eventType != 1) {
-                vgc vgcVar = (vgc) arrayDeque.peek();
-                if (i4 == 0) {
-                    String name = newPullParser.getName();
-                    jobVar = jobVar2;
-                    if (eventType == 2) {
-                        try {
-                            if ("tt".equals(name)) {
-                                wgcVar = e(newPullParser);
-                                i3 = c(newPullParser);
-                                o99Var = k(newPullParser);
-                            }
-                            wgc wgcVar2 = wgcVar;
-                            int i5 = i3;
-                            o99 o99Var2 = o99Var;
-                            if (!b(name)) {
-                                jqd.e("TtmlParser", "Ignoring unsupported tag: " + newPullParser.getName());
-                            } else {
-                                if ("head".equals(name)) {
-                                    f(newPullParser, hashMap, i5, o99Var2, hashMap2, hashMap3);
-                                } else {
-                                    try {
-                                        vgc g = g(newPullParser, vgcVar, hashMap2, wgcVar2);
-                                        arrayDeque.push(g);
-                                        if (vgcVar != null) {
-                                            ArrayList arrayList = vgcVar.m;
-                                            if (arrayList == null) {
-                                                arrayList = new ArrayList();
-                                                vgcVar.m = arrayList;
-                                            }
-                                            arrayList.add(g);
-                                        }
-                                    } catch (lob e2) {
-                                        jqd.g("TtmlParser", "Suppressing parser error", e2);
-                                    }
-                                }
-                                o99Var = o99Var2;
-                                i3 = i5;
-                                wgcVar = wgcVar2;
-                            }
-                            i4++;
-                            o99Var = o99Var2;
-                            i3 = i5;
-                            wgcVar = wgcVar2;
-                        } catch (IOException e3) {
-                            e = e3;
-                            vu3.f("Unexpected error when reading input.", e);
-                            return jobVar;
-                        } catch (XmlPullParserException e4) {
-                            e = e4;
-                            vu3.f("Unable to decode source", e);
-                            return jobVar;
+                if (equals) {
+                    SpannableStringBuilder e2 = e(str2, treeMap);
+                    int length = e2.length() - 1;
+                    while (true) {
+                        if (length < 0) {
+                            break;
+                        } else if (e2.charAt(length) == ' ') {
+                            length--;
+                        } else if (e2.charAt(length) != '\n') {
+                            e2.append('\n');
                         }
-                    } else if (eventType == 4) {
-                        vgcVar.getClass();
-                        vgc a = vgc.a(newPullParser.getText());
-                        ArrayList arrayList2 = vgcVar.m;
-                        if (arrayList2 == null) {
-                            arrayList2 = new ArrayList();
-                            vgcVar.m = arrayList2;
-                        }
-                        arrayList2.add(a);
-                    } else if (eventType == 3) {
-                        if (newPullParser.getName().equals("tt")) {
-                            vgc vgcVar2 = (vgc) arrayDeque.peek();
-                            vgcVar2.getClass();
-                            mo2Var = new mo2(vgcVar2, hashMap, hashMap2, hashMap3);
-                        }
-                        arrayDeque.pop();
-                    }
-                } else {
-                    jobVar = jobVar2;
-                    if (eventType == 2) {
-                        i4++;
-                    } else if (eventType == 3) {
-                        i4--;
                     }
                 }
-                newPullParser.next();
-                eventType = newPullParser.getEventType();
-                jobVar2 = jobVar;
+                for (Map.Entry entry2 : treeMap.entrySet()) {
+                    CharSequence charSequence2 = ((g73) entry2.getValue()).a;
+                    charSequence2.getClass();
+                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
+                }
             }
-            jobVar = jobVar2;
-            mo2Var.getClass();
-            return mo2Var;
-        } catch (IOException e5) {
-            e = e5;
-            jobVar = jobVar2;
-        } catch (XmlPullParserException e6) {
-            e = e6;
-            jobVar = jobVar2;
         }
-    }
-
-    @Override
-    public final void m(byte[] bArr, int i, int i2, sob sobVar, ew2 ew2Var) {
-        o3f.b(j(i, i2, bArr), sobVar, ew2Var);
-    }
-
-    @Override
-    public final int p() {
-        return 1;
-    }
-
-    @Override
-    public final void reset() {
     }
 }

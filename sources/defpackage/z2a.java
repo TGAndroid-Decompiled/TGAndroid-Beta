@@ -1,21 +1,36 @@
 package defpackage;
 
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public abstract class z2a {
-    public final String a;
+public final class z2a extends a3a {
+    public final TLRPC.Chat b;
 
-    public z2a(String str) {
-        this.a = str;
+    public z2a(String str, TLRPC.Chat chat) {
+        super(str);
+        this.b = chat;
     }
 
-    public String a() {
-        return hi6.M0(2131743101, null);
+    @Override
+    public final String a() {
+        return ii6.M0(2131754814, null);
     }
 
-    public abstract String b();
+    @Override
+    public final String b() {
+        return this.b.title;
+    }
 
-    public abstract void c(e eVar);
+    @Override
+    public final void c(e eVar) {
+        eVar.presentFragment(gw1.da(-this.b.id));
+    }
 
-    public abstract void d(ImageReceiver imageReceiver);
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        ad0 ad0Var = new ad0((ayb) null);
+        TLRPC.Chat chat = this.b;
+        ad0Var.p(chat);
+        imageReceiver.U(chat, ad0Var, null);
+    }
 }

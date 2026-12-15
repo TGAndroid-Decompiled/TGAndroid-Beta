@@ -1,17 +1,11 @@
 package defpackage;
-public final class gde implements fz7 {
-    public static final gde a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public abstract class gde {
+    public static final int a = 0;
 
     static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Map map = Collections.EMPTY_MAP;
     }
 }

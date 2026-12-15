@@ -1,71 +1,50 @@
 package defpackage;
+public final class pxb implements zmc {
+    public final byte a;
+    public final boolean b;
+    public final String c;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-public final class pxb implements SensorEventListener {
-    @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (!a.x && a.w) {
-            if (f > 500.0f) {
-                ceil = 1.0f;
-                cyb.h = 1.0f;
-            } else {
-                ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-                cyb.h = ceil;
-            }
-            long j = 1800;
-            if (ceil <= cyb.q) {
-                MediaController y = MediaController.y();
-                if (y.J) {
-                    if (!y.I()) {
-                        ab7 ab7Var = y.v0;
-                        if (ab7Var != null && (ab7.T4(ab7Var.k) || y.v0.i4())) {
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                if (cyb.j) {
-                    cyb.j = false;
-                    bm.r(cyb.l);
-                }
-                if (!cyb.k) {
-                    cyb.k = true;
-                    pw pwVar = cyb.m;
-                    if (Math.abs(cyb.i - SystemClock.elapsedRealtime()) < 12000) {
-                        j = 12000;
-                    }
-                    bm.g3(pwVar, j);
-                    return;
-                }
-                return;
-            }
-            if (cyb.k) {
-                cyb.k = false;
-                bm.r(cyb.m);
-            }
-            if (!cyb.j) {
-                cyb.j = true;
-                pw pwVar2 = cyb.l;
-                if (Math.abs(cyb.i - SystemClock.elapsedRealtime()) < 12000) {
-                    j = 12000;
-                }
-                bm.g3(pwVar2, j);
-            }
-        }
+    public pxb(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        cyb cybVar = null;
+        zxb zxbVar = null;
+        String str = this.c;
+        boolean z = this.b;
+        z5d z5dVar = (z5d) obj;
+        switch (b) {
+            case 0:
+                if (z5dVar != null && z && eyb.vm.add(str)) {
+                    dyb dybVar = eyb.I;
+                    if (dybVar != null) {
+                        cybVar = dybVar.i(false);
+                    }
+                    if (cybVar != null && str.equals(cybVar.o)) {
+                        eyb.s1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (z5dVar != null && z && eyb.vm.add(str)) {
+                    dyb dybVar2 = eyb.I;
+                    if (dybVar2 != null) {
+                        zxbVar = dybVar2.j0;
+                    }
+                    if (zxbVar != null && str.equals(zxbVar.c)) {
+                        eyb.s1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
-public final class zd implements yxb {
+public final class zd implements ayb {
     public final byte a;
     public final Object b;
 
@@ -23,18 +23,18 @@ public final class zd implements yxb {
             case 1:
             case 2:
             default:
-                return cyb.I.o();
+                return eyb.I.o();
             case 3:
-                return ((xc8) obj).T;
+                return ((yc8) obj).T;
             case 4:
-                return ((s0c) obj).f.a.a();
+                return ((u0c) obj).f.a.a();
         }
     }
 
     @Override
     public final ColorFilter b() {
         byte b = this.a;
-        return cyb.p3;
+        return eyb.p3;
     }
 
     @Override
@@ -44,36 +44,36 @@ public final class zd implements yxb {
             case 1:
             case 2:
             default:
-                return cyb.U0(str);
+                return eyb.U0(str);
             case 3:
-                return cyb.U0(str);
+                return eyb.U0(str);
             case 4:
-                return ((s0c) this.b).f.a.c(str);
+                return ((u0c) this.b).f.a.c(str);
         }
     }
 
     @Override
-    public final vha d() {
+    public final wha d() {
         switch (this.a) {
             case 0:
             case 1:
             case 2:
             case 3:
             default:
-                return cyb.X;
+                return eyb.X;
             case 4:
-                yzb yzbVar = ((s0c) this.b).f.a;
-                if (yzbVar != null) {
-                    return yzbVar.c;
+                a0c a0cVar = ((u0c) this.b).f.a;
+                if (a0cVar != null) {
+                    return a0cVar.c;
                 }
-                return cyb.X;
+                return eyb.X;
         }
     }
 
     @Override
     public final boolean e() {
         byte b = this.a;
-        return goa.C0;
+        return hoa.C0;
     }
 
     @Override
@@ -90,9 +90,9 @@ public final class zd implements yxb {
             case 3:
                 return i(i);
             case 4:
-                return ((s0c) obj).f.a.i(i);
+                return ((u0c) obj).f.a.i(i);
             default:
-                return ((rjc) obj).I(i);
+                return ((tjc) obj).I(i);
         }
     }
 
@@ -105,7 +105,7 @@ public final class zd implements yxb {
             case 3:
                 return false;
             case 4:
-                return ((s0c) this.b).f.a.g();
+                return ((u0c) this.b).f.a.g();
             default:
                 return false;
         }
@@ -121,44 +121,44 @@ public final class zd implements yxb {
             case 2:
                 return null;
             case 3:
-                xc8 xc8Var = (xc8) obj;
+                yc8 yc8Var = (yc8) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return xc8Var.x;
+                    return yc8Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return xc8Var.y;
+                    return yc8Var.y;
                 }
-                yxb yxbVar = xc8Var.s;
-                if (yxbVar != null) {
-                    return yxbVar.getDrawable(str);
+                ayb aybVar = yc8Var.s;
+                if (aybVar != null) {
+                    return aybVar.getDrawable(str);
                 }
-                return cyb.P0(str);
+                return eyb.P0(str);
             case 4:
-                w0c w0cVar = ((s0c) obj).f;
+                y0c y0cVar = ((u0c) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return w0cVar.T;
+                    return y0cVar.T;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return w0cVar.U;
+                    return y0cVar.U;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return w0cVar.V;
+                    return y0cVar.V;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return w0cVar.W;
+                    return y0cVar.W;
                 }
-                yzb yzbVar = w0cVar.a;
-                if (yzbVar != null) {
-                    return yzbVar.getDrawable(str);
+                a0c a0cVar = y0cVar.a;
+                if (a0cVar != null) {
+                    return a0cVar.getDrawable(str);
                 }
-                return cyb.P0(str);
+                return eyb.P0(str);
             default:
                 return null;
         }
     }
 
     @Override
-    public final yxb h() {
+    public final ayb h() {
         byte b = this.a;
         return this;
     }
@@ -175,21 +175,21 @@ public final class zd implements yxb {
             case 2:
                 return ((gw1) obj).getThemedColor(i);
             case 3:
-                xc8 xc8Var = (xc8) obj;
-                SparseIntArray sparseIntArray = xc8Var.w;
+                yc8 yc8Var = (yc8) obj;
+                SparseIntArray sparseIntArray = yc8Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                yxb yxbVar = xc8Var.s;
-                if (yxbVar != null) {
-                    return yxbVar.i(i);
+                ayb aybVar = yc8Var.s;
+                if (aybVar != null) {
+                    return aybVar.i(i);
                 }
-                return cyb.v0(null, i, false);
+                return eyb.v0(null, i, false);
             case 4:
-                return ((s0c) obj).f.a.i(i);
+                return ((u0c) obj).f.a.i(i);
             default:
-                return ((rjc) obj).I(i);
+                return ((tjc) obj).I(i);
         }
     }
 
@@ -212,9 +212,9 @@ public final class zd implements yxb {
             case 3:
                 return i(i);
             case 4:
-                return ((s0c) obj).f.a.k(i);
+                return ((u0c) obj).f.a.k(i);
             default:
-                return ((rjc) obj).I(i);
+                return ((tjc) obj).I(i);
         }
     }
 

@@ -1,3 +1,20 @@
 package defpackage;
-public final class xod extends ued implements tpd {
+
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class xod {
+    public static final int a = 0;
+
+    static {
+        xod.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
 }

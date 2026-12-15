@@ -4,13 +4,13 @@ import java.util.ArrayList;
 public final class a0 {
     public final int a;
     public final ArrayList b;
-    public final xl8 c;
+    public final yl8 c;
     public final PhotoViewer d;
 
-    public a0(PhotoViewer photoViewer, int i, ArrayList arrayList, xl8 xl8Var) {
+    public a0(PhotoViewer photoViewer, int i, ArrayList arrayList, yl8 yl8Var) {
         this.d = photoViewer;
         this.b = arrayList;
         this.a = i;
-        this.c = xl8Var;
+        this.c = yl8Var;
     }
 }

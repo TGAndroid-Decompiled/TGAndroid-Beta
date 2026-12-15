@@ -1,35 +1,19 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class xsb extends ViewGroup.MarginLayoutParams {
-    public zsb a;
-    public zsb b;
+import android.graphics.Canvas;
+import android.view.View;
+public interface xsb extends rwb {
+    int b();
 
-    public xsb() {
-        super(-2, -2);
-        zsb zsbVar = zsb.e;
-        this.a = zsbVar;
-        this.b = zsbVar;
-        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-        this.a = zsbVar;
-        this.b = zsbVar;
-    }
+    void d(Canvas canvas, View view);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || xsb.class != obj.getClass()) {
-            return false;
-        }
-        xsb xsbVar = (xsb) obj;
-        if (this.b.equals(xsbVar.b) && this.a.equals(xsbVar.a)) {
-            return true;
-        }
-        return false;
-    }
+    void h(View view);
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
+    void i(int i);
+
+    void j(int i);
+
+    void k(View view);
+
+    void l(int i);
 }

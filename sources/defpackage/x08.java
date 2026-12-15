@@ -1,35 +1,35 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class x08 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final boolean[] b;
-    public final long c;
+import org.telegram.messenger.PushListenerController;
+public final class x08 implements Runnable {
+    public final byte a = 0;
+    public final String b;
+    public final int c;
 
-    public x08(boolean[] zArr, long j, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = j;
+    public x08(int i, String str) {
+        this.c = i;
+        this.b = str;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        long j = this.c;
-        boolean[] zArr = this.b;
+        int i = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    d18.g(j);
-                    return;
-                }
+                e41 t = e18.h().t(ii6.a0(null, null, i, str), null);
+                t.u = true;
+                t.j();
                 return;
             default:
-                if (!zArr[0]) {
-                    d18.g(j);
-                    return;
-                }
+                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
                 return;
         }
+    }
+
+    public x08(String str, int i) {
+        this.b = str;
+        this.c = i;
     }
 }

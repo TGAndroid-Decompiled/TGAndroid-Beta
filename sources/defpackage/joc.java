@@ -1,46 +1,87 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.View;
-public final class joc implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final bn9 c;
+import android.os.Parcel;
+import android.util.SparseIntArray;
+public final class joc extends ioc {
+    public final SparseIntArray d;
+    public final Parcel e;
+    public final int f;
+    public final int g;
+    public final String h;
+    public int i;
+    public int j;
+    public int k;
 
-    public joc(bn9 bn9Var, View view) {
-        this.c = bn9Var;
-        mza mzaVar = new mza((Object) view, (so4) mza.p, 0.0f);
-        bn9Var.c = mzaVar;
-        mzaVar.m.a(1.0f);
-        ((mza) bn9Var.c).m.b(350.0f);
+    public joc(Parcel parcel) {
+        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new mva(0), new mva(0), new mva(0));
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z;
-        Point point = bm.q;
-        if (point.x > point.y) {
-            z = true;
-        } else {
-            z = false;
+    public final joc a() {
+        Parcel parcel = this.e;
+        int dataPosition = parcel.dataPosition();
+        int i = this.j;
+        if (i == this.f) {
+            i = this.g;
         }
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
-        }
-        if (i6 != 0 && i6 != i2 && !this.b) {
-            bn9 bn9Var = this.c;
-            ((mza) bn9Var.c).d();
-            if (view.getVisibility() != 0) {
-                view.setTranslationY(0.0f);
-                return;
+        return new joc(parcel, dataPosition, i, o40.l(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
+    }
+
+    @Override
+    public final boolean e(int i) {
+        while (true) {
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i2 < this.g) {
+                if (i3 != i) {
+                    if (String.valueOf(i3).compareTo(String.valueOf(i)) <= 0) {
+                        int i4 = this.j;
+                        Parcel parcel = this.e;
+                        parcel.setDataPosition(i4);
+                        int readInt = parcel.readInt();
+                        this.k = parcel.readInt();
+                        this.j += readInt;
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return true;
+                }
+            } else if (i3 == i) {
+                return true;
+            } else {
+                return false;
             }
-            ((mza) bn9Var.c).m.i = 0.0d;
-            view.setTranslationY((i6 - i2) + 0.0f);
-            ((mza) bn9Var.c).h();
-            return;
         }
-        this.b = false;
+    }
+
+    @Override
+    public final void i(int i) {
+        int i2 = this.i;
+        SparseIntArray sparseIntArray = this.d;
+        Parcel parcel = this.e;
+        if (i2 >= 0) {
+            int i3 = sparseIntArray.get(i2);
+            int dataPosition = parcel.dataPosition();
+            parcel.setDataPosition(i3);
+            parcel.writeInt(dataPosition - i3);
+            parcel.setDataPosition(dataPosition);
+        }
+        this.i = i;
+        sparseIntArray.put(i, parcel.dataPosition());
+        parcel.writeInt(0);
+        parcel.writeInt(i);
+    }
+
+    public joc(Parcel parcel, int i, int i2, String str, pt ptVar, pt ptVar2, pt ptVar3) {
+        super(ptVar, ptVar2, ptVar3);
+        this.d = new SparseIntArray();
+        this.i = -1;
+        this.k = -1;
+        this.e = parcel;
+        this.f = i;
+        this.g = i2;
+        this.j = i;
+        this.h = str;
     }
 }

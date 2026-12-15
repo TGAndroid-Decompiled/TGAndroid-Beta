@@ -37,7 +37,7 @@ public class VoIPDebugToSend {
     }
 
     public void lambda$done$1(File file, TL_phone.saveCallDebug savecalldebug) {
-        wf4.H(this.currentAccount).h0(new to9(this, savecalldebug, (byte) 23), file.getAbsolutePath());
+        xf4.H(this.currentAccount).h0(new uo9(this, savecalldebug, (byte) 23), file.getAbsolutePath());
     }
 
     public void lambda$done$2(Data data, File file, TL_phone.saveCallDebug savecalldebug) {
@@ -54,20 +54,20 @@ public class VoIPDebugToSend {
                 } else {
                     gZIPOutputStream.close();
                     bufferedInputStream.close();
-                    bm.f3(new fub(this, file, savecalldebug, (byte) 24));
+                    bm.f3(new hub(this, file, savecalldebug, (byte) 24));
                     return;
                 }
             }
         } catch (FileNotFoundException e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         } catch (IOException e2) {
-            bg4.g(e2, true);
+            cg4.g(e2, true);
         }
     }
 
     public void lambda$done$3(final Data data, final TL_phone.saveCallDebug savecalldebug, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (o21.a) {
-            bg4.b("Sent debug logs, response = " + tLObject);
+            cg4.b("Sent debug logs, response = " + tLObject);
         }
         if ((tLObject instanceof TLRPC.TL_boolFalse) && !TextUtils.isEmpty(data.logPath)) {
             final File file = new File(o40.l(new StringBuilder(), data.logPath, ".gzip"));
@@ -103,7 +103,7 @@ public class VoIPDebugToSend {
     public void push(long j, long j2, Instance.FinalState finalState, String str) {
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = VoIPService.getStringFromFile(hvc.e(String.valueOf(j)));
+                finalState.debugLog = VoIPService.getStringFromFile(jvc.e(String.valueOf(j)));
             } catch (Exception e) {
                 e.printStackTrace();
             }

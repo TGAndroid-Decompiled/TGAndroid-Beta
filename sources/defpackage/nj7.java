@@ -1,21 +1,39 @@
 package defpackage;
+public final class nj7 implements gi3 {
+    public final qj7 a;
 
-import android.content.Context;
-import android.view.View;
-public final class nj7 extends fic {
-    public static final int b = 0;
-
-    static {
-        fic.h(new fic());
+    public nj7(qj7 qj7Var) {
+        this.a = qj7Var;
     }
 
     @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        ((oj7) view).a((pfb) gicVar.H);
+    public final void k(ki3 ki3Var) {
+        qj7 qj7Var = this.a;
+        gw1 gw1Var = qj7Var.f;
+        if (mj7.s1(qj7Var.r).O1().J(ki3Var.getDialogId())) {
+            gw1Var.getOrCreateStoryViewer().getClass();
+            gw1Var.getOrCreateStoryViewer().H(qj7Var.c, ki3Var.getDialogId(), kgb.a((eg9) ki3Var.getParent()));
+        }
     }
 
     @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new oj7(context, yxbVar);
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final void o(ki3 ki3Var) {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void v(ki3 ki3Var) {
+    }
+
+    @Override
+    public final void w(ki3 ki3Var) {
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
-public final class rra extends nj6 {
-    @Override
-    public final boolean k0() {
-        return true;
-    }
+public final class rra {
+    public String a;
+    public int b;
+    public int c;
+    public int d;
 }

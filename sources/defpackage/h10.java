@@ -36,7 +36,7 @@ public final class h10 implements Function {
             case 1:
                 return Long.valueOf(si3.n((TLRPC.Peer) obj));
             case 2:
-                return Long.valueOf(((ab7) obj).a1());
+                return Long.valueOf(((bb7) obj).a1());
             case 3:
                 lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
                 return lambda$poll$9;
@@ -78,7 +78,7 @@ public final class h10 implements Function {
                     return Optional.empty();
                 }
             case 6:
-                return Integer.valueOf(((ab7) obj).f1());
+                return Integer.valueOf(((bb7) obj).f1());
             case 7:
                 TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
                 if (channelParticipant == null) {
@@ -106,11 +106,11 @@ public final class h10 implements Function {
             case 13:
                 return String.valueOf((Long) obj);
             case 14:
-                return lj7.V2((int[]) obj);
+                return mj7.V2((int[]) obj);
             case 15:
                 return ((x03) obj).a;
             default:
-                return ((zec) obj).b;
+                return ((bfc) obj).b;
         }
     }
 

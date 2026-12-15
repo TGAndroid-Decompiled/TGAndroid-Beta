@@ -1,29 +1,29 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class ue5 implements nv7 {
-    public final long a;
-    public final LaunchActivity b;
-    public final k5 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ue5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final vf5 b;
 
-    public ue5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    public ue5(vf5 vf5Var, byte b) {
+        this.a = b;
+        this.b = vf5Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ze2 ze2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            rv7.e().n(this, rv7.w2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null && (ze2Var = sharedInstance.groupCall) != null && (groupCall = ze2Var.b) != null && groupCall.id == this.a && !this.b.isFinishing()) {
-                uf5.N0(this.b, this.c, null, null, false, null);
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vf5 vf5Var = this.b;
+        switch (b) {
+            case 0:
+                vf5Var.K1.setVisibility(4);
+                vf5Var.L1.setVisibility(4);
+                vf5Var.J1.setVisibility(4);
+                return;
+            default:
+                vf5Var.W1 = null;
+                return;
         }
     }
 }

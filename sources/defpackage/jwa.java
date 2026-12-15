@@ -1,49 +1,48 @@
 package defpackage;
+public final class jwa {
+    public static final jwa c = new jwa(-1, -1);
+    public final int a;
+    public final int b;
 
-import android.content.Context;
-import android.view.View;
-public final class jwa extends View {
-    public final byte a;
-    public final mwa b;
-
-    public jwa(mwa mwaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = mwaVar;
+    static {
+        new jwa(0, 0);
+        String str = pmc.a;
     }
 
-    @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 0:
-                super.invalidate();
-                this.b.L();
-                return;
-            default:
-                super.invalidate();
-                return;
+    public jwa(int i, int i2) {
+        boolean z;
+        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
+            z = false;
+        } else {
+            z = true;
         }
+        m7f.f(z);
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void onDraw(android.graphics.Canvas r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jwa.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                kwa kwaVar = this.b.N;
-                if (kwaVar != null) {
-                    kwaVar.b();
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof jwa) {
+            jwa jwaVar = (jwa) obj;
+            if (this.a == jwaVar.a && this.b == jwaVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        return this.b ^ ((i << 16) | (i >>> 16));
+    }
+
+    public final String toString() {
+        return this.a + "x" + this.b;
     }
 }

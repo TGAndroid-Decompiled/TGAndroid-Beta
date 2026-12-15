@@ -1,27 +1,88 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-public final class u7d extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+import org.telegram.tgnet.TLRPC;
+public final class u7d implements Runnable {
+    public final mj7 a;
+    public final TLRPC.User[] b;
+    public final double c;
+    public final double d;
+    public final int[] e;
+    public final ConnectionsManager f;
+    public final u62 h;
+    public final String n;
 
-    public final String a() {
-        boolean a = v7d.a();
-        float f = this.d;
-        if (a) {
-            return Math.round(f) + "°C";
-        }
-        return ps9.k(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+    public u7d(mj7 mj7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, u62 u62Var, String str) {
+        this.a = mj7Var;
+        this.b = userArr;
+        this.c = d;
+        this.d = d2;
+        this.e = iArr;
+        this.f = connectionsManager;
+        this.h = u62Var;
+        this.n = str;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    public final void run() {
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.bot = this.a.q1(this.b[0]);
+        tL_messages_getInlineBotResults.query = "";
+        tL_messages_getInlineBotResults.offset = "";
+        tL_messages_getInlineBotResults.flags |= 1;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
+        final double d = this.c;
+        tL_inputGeoPoint.lat = d;
+        final double d2 = this.d;
+        tL_inputGeoPoint._long = d2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        final int[] iArr = this.e;
+        final u62 u62Var = this.h;
+        final String str = this.n;
+        iArr[0] = this.f.sendRequest(tL_messages_getInlineBotResults, new RequestDelegate() {
+            @Override
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                final int[] iArr2 = iArr;
+                final u62 u62Var2 = u62Var;
+                final double d3 = d;
+                final double d4 = d2;
+                final String str2 = str;
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        iArr2[0] = 0;
+                        TLObject tLObject2 = tLObject;
+                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
+                        u62 u62Var3 = u62Var2;
+                        if (z) {
+                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
+                            if (!messages_botresults.results.isEmpty()) {
+                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
+                                String str3 = botInlineResult.title;
+                                try {
+                                    float parseFloat = Float.parseFloat(botInlineResult.description);
+                                    ?? tLObject3 = new TLObject();
+                                    tLObject3.a = d3;
+                                    tLObject3.b = d4;
+                                    tLObject3.c = str3;
+                                    tLObject3.d = parseFloat;
+                                    x7d.a = str2;
+                                    x7d.b = tLObject3;
+                                    u62Var3.a(tLObject3);
+                                    return;
+                                } catch (Exception unused) {
+                                    u62Var3.a(null);
+                                    return;
+                                }
+                            }
+                        }
+                        u62Var3.a(null);
+                    }
+                });
+            }
+        });
     }
 }

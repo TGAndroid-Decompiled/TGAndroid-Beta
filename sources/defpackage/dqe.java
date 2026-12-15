@@ -1,17 +1,30 @@
 package defpackage;
-public final class dqe implements fz7 {
-    public static final dqe a = new Object();
+public abstract class dqe {
+    public static jta a;
 
-    static {
-        j4c.y(j4c.q(c0e.class, new uyd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
+    public static final void a() {
+        try {
+            jta jtaVar = a;
+            if (jtaVar == null) {
+                jtaVar = (jta) ((o83) ((jn4) jm4.c().b(jn4.class))).o.mo22get();
+                jtaVar.getClass();
+                a = jtaVar;
+            }
+            if (jtaVar != null) {
+                if (jtaVar.i) {
+                    if (jtaVar != null) {
+                        jtaVar.a();
+                        return;
+                    } else {
+                        ey5.e("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            ey5.e("sharedSessionRepository");
             throw null;
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
     }
 }

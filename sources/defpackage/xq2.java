@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class xq2 implements vmc, vz7, wmc {
+public final class xq2 implements xmc, wz7, ymc {
     public final byte a;
     public final ir2 b;
 
@@ -16,13 +16,13 @@ public final class xq2 implements vmc, vz7, wmc {
     }
 
     @Override
-    public final Boolean i(gic gicVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
         boolean z;
         long j;
         boolean z2;
         boolean z3;
         int i = ir2.L1;
-        Object obj = gicVar.H;
+        Object obj = iicVar.H;
         boolean z4 = obj instanceof TLRPC.Chat;
         ir2 ir2Var = this.b;
         boolean z5 = true;
@@ -43,7 +43,7 @@ public final class xq2 implements vmc, vz7, wmc {
             if (obj instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) obj;
                 long j3 = user.id;
-                boolean v = rlc.v(user);
+                boolean v = tlc.v(user);
                 TLRPC.Chat chat3 = ir2Var.l1;
                 if (chat3 != null && ((user.bot && user.bot_can_edit) || bf2.y(27, chat3))) {
                     z = true;
@@ -58,8 +58,8 @@ public final class xq2 implements vmc, vz7, wmc {
             return Boolean.valueOf(z5);
         }
         if (z) {
-            s06 I = s06.I(ir2Var.c, null, view);
-            I.b(2131232097, hi6.M0(2131751874, null), new kn1(ir2Var, z2, z3, j, (byte) 2), true);
+            t06 I = t06.I(ir2Var.c, null, view);
+            I.b(2131232097, ii6.M0(2131751874, null), new kn1(ir2Var, z2, z3, j, (byte) 2), true);
             I.Z(ir2Var.q1.d.b1(view, true));
             I.c0();
             return Boolean.valueOf(z5);
@@ -75,35 +75,35 @@ public final class xq2 implements vmc, vz7, wmc {
         int i;
         byte b = this.a;
         ir2 ir2Var = this.b;
-        gic gicVar = (gic) obj;
+        iic iicVar = (iic) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
         switch (b) {
             case 0:
-                ir2Var.B0(gicVar);
+                ir2Var.B0(iicVar);
                 return;
             case 1:
             default:
                 int i2 = ir2.L1;
-                ir2Var.y0(gicVar);
+                ir2Var.y0(iicVar);
                 return;
             case 2:
                 int i3 = ir2.L1;
-                ir2Var.B0(gicVar);
+                ir2Var.B0(iicVar);
                 return;
             case 3:
                 int i4 = ir2.L1;
                 e eVar = ir2Var.p1;
-                if (!ir2Var.y0(gicVar)) {
-                    int i5 = gicVar.d;
+                if (!ir2Var.y0(iicVar)) {
+                    int i5 = iicVar.d;
                     boolean z = false;
                     if (i5 == 101) {
                         ir2Var.m1 = !ir2Var.m1;
-                        lj7.s1(ir2Var.a).t5(ir2Var.k1, ir2Var.m1);
-                        if (view instanceof zub) {
-                            ((zub) view).getCheckBox().c(ir2Var.m1, true);
+                        mj7.s1(ir2Var.a).t5(ir2Var.k1, ir2Var.m1);
+                        if (view instanceof bvb) {
+                            ((bvb) view).getCheckBox().c(ir2Var.m1, true);
                             return;
                         } else {
                             ir2Var.q1.d.h3.O(false);
@@ -114,7 +114,7 @@ public final class xq2 implements vmc, vz7, wmc {
                         ir2Var.C1.e();
                         return;
                     } else {
-                        Object obj3 = gicVar.H;
+                        Object obj3 = iicVar.H;
                         if (obj3 instanceof TLRPC.Chat) {
                             TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
                             z = bf2.V(chat2);
@@ -129,9 +129,9 @@ public final class xq2 implements vmc, vz7, wmc {
                         int b2 = rr2.b(ir2Var.a, j);
                         if (b2 != 1 && b2 != 2) {
                             if (b2 == 3) {
-                                v26 v26Var = new v26(ir2Var.getContext(), chat, null, ir2Var.p1, ir2Var.H0);
-                                v26Var.o1 = new m41((FrameLayout) ir2Var.b, ir2Var.H0);
-                                v26Var.show();
+                                w26 w26Var = new w26(ir2Var.getContext(), chat, null, ir2Var.p1, ir2Var.H0);
+                                w26Var.o1 = new m41((FrameLayout) ir2Var.b, ir2Var.H0);
+                                w26Var.show();
                                 return;
                             } else if (b2 == 4) {
                                 m41 m41Var = new m41((FrameLayout) ir2Var.b, ir2Var.H0);
@@ -164,10 +164,10 @@ public final class xq2 implements vmc, vz7, wmc {
                         if (bf2.c0(chat)) {
                             if (bf2.a(chat)) {
                                 gw1 gw1Var2 = new gw1(bundle);
-                                os4.a(gw1Var2, yl7.a(j, lj7.s1(ir2Var.a).a4.getLong(d37.n(chat.id, "forumlasttopic"), 1L)));
+                                ps4.a(gw1Var2, zl7.a(j, mj7.s1(ir2Var.a).a4.getLong(e37.n(chat.id, "forumlasttopic"), 1L)));
                                 eVar.presentFragment(gw1Var2);
                             } else {
-                                eVar.presentFragment(new z9c(bundle));
+                                eVar.presentFragment(new bac(bundle));
                             }
                         } else {
                             eVar.presentFragment(new gw1(bundle));
@@ -181,14 +181,14 @@ public final class xq2 implements vmc, vz7, wmc {
     }
 
     @Override
-    public final ndd r1(View view, ndd nddVar) {
-        kdd kddVar = nddVar.a;
-        uw5 f = kddVar.f(527);
+    public final pdd r1(View view, pdd pddVar) {
+        mdd mddVar = pddVar.a;
+        vw5 f = mddVar.f(527);
         ir2 ir2Var = this.b;
         ir2Var.J1 = f;
-        ir2Var.K1 = kddVar.f(519);
+        ir2Var.K1 = mddVar.f(519);
         ir2Var.v1.j(bm.M(56.0f) + ir2Var.J1.b, ir2Var.J1.d, false);
         ir2Var.x1.invalidate();
-        return ndd.b;
+        return pdd.b;
     }
 }

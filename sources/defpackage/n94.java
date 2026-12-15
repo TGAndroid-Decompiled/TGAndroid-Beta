@@ -1,22 +1,45 @@
 package defpackage;
-public final class n94 implements e67 {
-    public final Object a;
-    public final es6 b;
-    public h2c c;
 
-    public n94(Object obj, es6 es6Var) {
-        this.a = obj;
-        this.b = es6Var;
-        this.c = es6Var.o;
+import android.media.MediaFormat;
+public final class n94 implements dpc, gp8 {
+    public dpc a;
+    public n94 b;
+
+    public final void a() {
+        n94 n94Var = this.b;
+        if (n94Var != null) {
+            n94Var.a();
+        }
     }
 
     @Override
-    public final Object a() {
-        return this.a;
+    public final void b(long j, long j2, is4 is4Var, MediaFormat mediaFormat) {
+        dpc dpcVar = this.a;
+        if (dpcVar != null) {
+            dpcVar.b(j, j2, is4Var, mediaFormat);
+        }
+    }
+
+    public final void c() {
+        n94 n94Var = this.b;
+        if (n94Var != null) {
+            n94Var.c();
+        }
     }
 
     @Override
-    public final h2c b() {
-        return this.c;
+    public final void d(int i, Object obj) {
+        if (i != 7) {
+            if (i != 8) {
+                if (i != 10000 || obj == null) {
+                    return;
+                }
+                pfc.e();
+                return;
+            }
+            this.b = (n94) obj;
+            return;
+        }
+        this.a = (dpc) obj;
     }
 }

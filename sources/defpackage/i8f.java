@@ -1,17 +1,19 @@
 package defpackage;
-public final class i8f implements fz7 {
-    public static final i8f a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class i8f {
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = a79.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() != 0) {
+            byte[] decode = Base64.decode(optString, 11);
+            decode.getClass();
+            return decode;
         }
-        throw new ClassCastException();
+        throw new JSONException("Challenge not found in request or is unexpectedly empty");
     }
 }

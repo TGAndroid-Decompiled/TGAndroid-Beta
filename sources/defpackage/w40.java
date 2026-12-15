@@ -16,6 +16,10 @@ public final class w40 implements Runnable {
         this.e = obj2;
     }
 
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w40.a():void");
+    }
+
     @Override
     public final void run() {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.w40.run():void");

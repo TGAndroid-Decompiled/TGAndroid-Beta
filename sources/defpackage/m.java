@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class m implements xmc {
+public final class m implements zmc {
     public final byte a;
     public final b1 b;
     public final a1 c;

@@ -36,7 +36,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class i62 extends p22 implements vxb, nv7 {
+public final class i62 extends p22 implements xxb, ov7 {
     public Location A0;
     public int B0;
     public boolean C0;
@@ -54,11 +54,11 @@ public final class i62 extends p22 implements vxb, nv7 {
     public float L0;
     public final TextView M;
     public final int[] M0;
-    public final iva N;
+    public final jva N;
     public int N0;
     public boolean O;
     public int O0;
-    public cr6 P;
+    public dr6 P;
     public int P0;
     public TextureView Q;
     public boolean Q0;
@@ -70,22 +70,22 @@ public final class i62 extends p22 implements vxb, nv7 {
     public int T0;
     public final RectF U;
     public boolean U0;
-    public s65 V;
+    public t65 V;
     public Object V0;
-    public gq5 W;
+    public hq5 W;
     public int W0;
     public SurfaceView X0;
     public int Y0;
     public int Z0;
-    public bq5 a0;
+    public cq5 a0;
     public int a1;
     public float b0;
     public boolean c0;
     public final View d0;
     public final kd e0;
-    public final oj6 f0;
+    public final pj6 f0;
     public final cv g0;
-    public final dg9 h0;
+    public final eg9 h0;
     public final f62 i0;
     public final ImageView j0;
     public final d42 k0;
@@ -105,8 +105,8 @@ public final class i62 extends p22 implements vxb, nv7 {
     public boolean y0;
     public Location z0;
 
-    public i62(b32 b32Var, Context context, final yxb yxbVar, boolean z) {
-        super(b32Var, yxbVar, context);
+    public i62(b32 b32Var, Context context, final ayb aybVar, boolean z) {
+        super(b32Var, aybVar, context);
         final gw1 gw1Var;
         int i;
         boolean z2;
@@ -144,21 +144,21 @@ public final class i62 extends p22 implements vxb, nv7 {
         if (this.d.P0) {
             this.G0 = (byte) 7;
             i = 7;
-        } else if (z && gw1Var != null && gw1Var.h == null && !gw1Var.T7() && !rlc.D(gw1Var.h())) {
+        } else if (z && gw1Var != null && gw1Var.h == null && !gw1Var.T7() && !tlc.D(gw1Var.h())) {
             this.G0 = (byte) 1;
             i = 1;
         } else {
             this.G0 = (byte) 0;
             i = 0;
         }
-        rv7.e().b(this, rv7.A4);
-        rv7.e().b(this, rv7.B4);
+        sv7.e().b(this, sv7.A4);
+        sv7.e().b(this, sv7.B4);
         this.v0 = false;
         this.u0 = false;
         this.w0 = false;
-        oj6 oj6Var = this.f0;
-        if (oj6Var != null) {
-            oj6Var.F();
+        pj6 pj6Var = this.f0;
+        if (pj6Var != null) {
+            pj6Var.F();
         }
         f62 f62Var = this.i0;
         if (f62Var != null) {
@@ -170,121 +170,121 @@ public final class i62 extends p22 implements vxb, nv7 {
             z2 = false;
         }
         this.o0 = z2;
-        iva a = this.d.h2.D().a(0, 2131232512);
+        jva a = this.d.h2.D().a(0, 2131232512);
         a.N();
         a.E0 = new y20(this, (byte) 3);
         this.N = a;
         a.setVisibility(8);
-        a.setSearchFieldHint(hi6.M0(2131745476, null));
-        a.setContentDescription(hi6.M0(2131745476, null));
+        a.setSearchFieldHint(ii6.M0(2131745476, null));
+        a.setContentDescription(ii6.M0(2131745476, null));
         EditTextBoldCursor searchField = a.getSearchField();
-        int i2 = cyb.d5;
-        ezb.X(searchField, i2, yxbVar);
-        ezb.v(searchField, i2, yxbVar);
-        ezb.D(searchField, cyb.Ge, yxbVar);
+        int i2 = eyb.d5;
+        gzb.X(searchField, i2, aybVar);
+        gzb.v(searchField, i2, aybVar);
+        gzb.D(searchField, eyb.Ge, aybVar);
         new FrameLayout.LayoutParams(-1, bm.M(21.0f)).gravity = 83;
         kd kdVar = new kd((byte) 10, context, this);
         this.e0 = kdVar;
         kdVar.setWillNotDraw(false);
         View view = new View(context);
         this.d0 = view;
-        view.setBackgroundDrawable(new mc1(cyb.A0().o()));
-        t7 t7Var = new t7(context, null, 0, cyb.u0(cyb.dj, this.c), false, yxbVar);
+        view.setBackgroundDrawable(new mc1(eyb.A0().o()));
+        t7 t7Var = new t7(context, null, 0, eyb.u0(eyb.dj, this.c), false, aybVar);
         this.K = t7Var;
         t7Var.setClickable(true);
         t7Var.setSubMenuOpenSide(2);
         t7Var.setAdditionalXOffset(bm.M(10.0f));
         t7Var.setAdditionalYOffset(-bm.M(10.0f));
-        t7Var.d(2, 2131232223, null, hi6.M0(2131748408, null), true, false, yxbVar);
-        t7Var.d(3, 2131232359, null, hi6.M0(2131745588, null), true, false, yxbVar);
-        t7Var.d(4, 2131232194, null, hi6.M0(2131748996, null), true, false, yxbVar);
-        t7Var.setContentDescription(hi6.M0(2131754834, null));
+        t7Var.d(2, 2131232223, null, ii6.M0(2131748408, null), true, false, aybVar);
+        t7Var.d(3, 2131232359, null, ii6.M0(2131745588, null), true, false, aybVar);
+        t7Var.d(4, 2131232194, null, ii6.M0(2131748996, null), true, false, aybVar);
+        t7Var.setContentDescription(ii6.M0(2131754834, null));
         int M2 = bm.M(40.0f);
-        int i3 = cyb.fj;
-        int u0 = cyb.u0(i3, this.c);
-        int i4 = cyb.gj;
-        wv9 f0 = cyb.f0(M2, u0, cyb.u0(i4, this.c));
-        r9f.a(t7Var);
+        int i3 = eyb.fj;
+        int u0 = eyb.u0(i3, this.c);
+        int i4 = eyb.gj;
+        xv9 f0 = eyb.f0(M2, u0, eyb.u0(i4, this.c));
+        t9f.a(t7Var);
         t7Var.setTranslationZ(bm.M(2.0f));
-        sj sjVar = hsc.a;
+        sj sjVar = jsc.a;
         t7Var.setOutlineProvider(sjVar);
-        azb M3 = ezb.M(i3);
-        azb M4 = ezb.M(i4);
+        czb M3 = gzb.M(i3);
+        czb M4 = gzb.M(i4);
         t7Var.setBackground(f0);
-        ezb.j(t7Var, f0, M3, M4, yxbVar);
+        gzb.j(t7Var, f0, M3, M4, aybVar);
         t7Var.setIcon(2131232224);
-        kdVar.addView(t7Var, h3f.d(40, 40.0f, 53, 0.0f, 12.0f, 12.0f, 0.0f));
+        kdVar.addView(t7Var, j3f.d(40, 40.0f, 53, 0.0f, 12.0f, 12.0f, 0.0f));
         t7Var.setOnClickListener(new x81(this, (byte) 12));
         t7Var.setDelegate(new x52(this));
         ImageView imageView = new ImageView(context);
         this.J = imageView;
-        wv9 f02 = cyb.f0(bm.M(40.0f), cyb.u0(i3, this.c), cyb.u0(i4, this.c));
-        r9f.a(imageView);
+        xv9 f02 = eyb.f0(bm.M(40.0f), eyb.u0(i3, this.c), eyb.u0(i4, this.c));
+        t9f.a(imageView);
         imageView.setTranslationZ(bm.M(2.0f));
         imageView.setOutlineProvider(sjVar);
-        azb M5 = ezb.M(i3);
-        azb M6 = ezb.M(i4);
+        czb M5 = gzb.M(i3);
+        czb M6 = gzb.M(i4);
         imageView.setBackground(f02);
-        ezb.j(imageView, f02, M5, M6, yxbVar);
+        gzb.j(imageView, f02, M5, M6, aybVar);
         imageView.setImageResource(2131232115);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i5 = cyb.ej;
+        int i5 = eyb.ej;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        ezb.s(imageView, i5, yxbVar, mode);
+        gzb.s(imageView, i5, aybVar, mode);
         imageView.setTag(Integer.valueOf(i5));
-        imageView.setContentDescription(hi6.M0(2131754826, null));
-        kdVar.addView(imageView, h3f.d(40, 40.0f, 85, 0.0f, 0.0f, 12.0f, 12.0f));
-        imageView.setOnClickListener(new fd1(this, yxbVar, (byte) 11));
+        imageView.setContentDescription(ii6.M0(2131754826, null));
+        kdVar.addView(imageView, j3f.d(40, 40.0f, 85, 0.0f, 0.0f, 12.0f, 12.0f));
+        imageView.setOnClickListener(new fd1(this, aybVar, (byte) 11));
         LinearLayout linearLayout = new LinearLayout(context);
         this.L = linearLayout;
         linearLayout.setOrientation(1);
         linearLayout.setGravity(1);
         linearLayout.setPadding(0, bm.M(160.0f), 0, 0);
         linearLayout.setVisibility(8);
-        addView(linearLayout, h3f.c(-1.0f, -1));
+        addView(linearLayout, j3f.c(-1.0f, -1));
         linearLayout.setOnTouchListener(new y52((byte) 0));
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageResource(2131231647);
-        ezb.s(imageView2, cyb.Q5, yxbVar, mode);
-        linearLayout.addView(imageView2, h3f.o(-2, -2));
+        gzb.s(imageView2, eyb.Q5, aybVar, mode);
+        linearLayout.addView(imageView2, j3f.o(-2, -2));
         TextView textView = new TextView(context);
-        int i6 = cyb.R5;
-        ezb.X(textView, i6, yxbVar);
+        int i6 = eyb.R5;
+        gzb.X(textView, i6, aybVar);
         textView.setGravity(17);
         textView.setTypeface(bm.o());
         zu2.p(17.0f, 1, 2131747825, textView, null);
-        TextView m = ct8.m(linearLayout, textView, h3f.t(-2, -2, 17, 0, 11, 0, 0), context);
+        TextView m = dt8.m(linearLayout, textView, j3f.t(-2, -2, 17, 0, 11, 0, 0), context);
         this.M = m;
-        ezb.X(m, i6, yxbVar);
+        gzb.X(m, i6, aybVar);
         m.setGravity(17);
         m.setTextSize(1, 15.0f);
         m.setPadding(bm.M(40.0f), 0, bm.M(40.0f), 0);
-        linearLayout.addView(m, h3f.t(-2, -2, 17, 0, 6, 0, 0));
-        cv cvVar = new cv(this, context, yxbVar, (byte) 9);
+        linearLayout.addView(m, j3f.t(-2, -2, 17, 0, 6, 0, 0));
+        cv cvVar = new cv(this, context, aybVar, (byte) 9);
         this.g0 = cvVar;
         setBlur3Capture(cvVar);
         this.n = true;
         cvVar.setClipToPadding(false);
-        oj6 oj6Var2 = new oj6(context, i, k0, true, yxbVar, this.d.P0, false, false);
-        this.f0 = oj6Var2;
-        cvVar.setAdapter(oj6Var2);
+        pj6 pj6Var2 = new pj6(context, i, k0, true, aybVar, this.d.P0, false, false);
+        this.f0 = pj6Var2;
+        cvVar.setAdapter(pj6Var2);
         b32 b32Var3 = this.d;
         if (b32Var3 != null && (b32Var3.I0 || b32Var3.Q0)) {
             z3 = true;
         } else {
             z3 = false;
         }
-        oj6Var2.X = z3;
+        pj6Var2.X = z3;
         cvVar.setItemAnimator(null);
-        oj6Var2.O(this.o0, this.n0);
+        pj6Var2.O(this.o0, this.n0);
         cvVar.setVerticalScrollBarEnabled(false);
         cvVar.y1();
         d42 d42Var = new d42(this, cvVar);
         this.k0 = d42Var;
         cvVar.setLayoutManager(d42Var);
-        addView(cvVar, h3f.e(-1, -1, 51));
+        addView(cvVar, j3f.e(-1, -1, 51));
         cvVar.setOnScrollListener(new e62(this, (byte) 0));
-        cvVar.setOnItemClickListener(new rf9(this) {
+        cvVar.setOnItemClickListener(new sf9(this) {
             public final i62 b;
 
             {
@@ -294,48 +294,48 @@ public final class i62 extends p22 implements vxb, nv7 {
             @Override
             public final void c(int i7, View view2) {
                 byte b = r4;
-                yxb yxbVar2 = yxbVar;
+                ayb aybVar2 = aybVar;
                 gw1 gw1Var2 = gw1Var;
                 i62 i62Var = this.b;
                 switch (b) {
                     case 0:
-                        i62Var.o0(gw1Var2, yxbVar2, i7);
+                        i62Var.o0(gw1Var2, aybVar2, i7);
                         return;
                     default:
-                        i62Var.k0(gw1Var2, yxbVar2, i7);
+                        i62Var.k0(gw1Var2, aybVar2, i7);
                         return;
                 }
             }
         });
-        oj6Var2.P(this.H0);
-        addView(kdVar, indexOfChild(cvVar), h3f.e(-1, -1, 51));
-        gq5 onCreateMapView = ((yef) a.j()).onCreateMapView(context);
+        pj6Var2.P(this.H0);
+        addView(kdVar, indexOfChild(cvVar), j3f.e(-1, -1, 51));
+        hq5 onCreateMapView = ((aff) a.j()).onCreateMapView(context);
         this.W = onCreateMapView;
         mo2 mo2Var = (mo2) onCreateMapView;
         mo2Var.c = new x52(this);
-        mo2Var.d = new q11(this, yxbVar, (byte) 24);
+        mo2Var.d = new q11(this, aybVar, (byte) 24);
         new Thread(new a62(this, onCreateMapView, (byte) 0)).start();
         ImageView imageView3 = new ImageView(context);
         this.j0 = imageView3;
         imageView3.setImageResource(2131231654);
-        kdVar.addView(imageView3, h3f.e(28, 48, 49));
-        dg9 dg9Var = new dg9(context, yxbVar);
-        this.h0 = dg9Var;
-        dg9Var.setSections(true);
-        dg9Var.setClipToPadding(false);
-        dg9Var.setVisibility(8);
-        dg9Var.setLayoutManager(new nb6(1, false));
-        f62 f62Var2 = new f62(this, context, yxbVar, this.d.P0);
+        kdVar.addView(imageView3, j3f.e(28, 48, 49));
+        eg9 eg9Var = new eg9(context, aybVar);
+        this.h0 = eg9Var;
+        eg9Var.setSections(true);
+        eg9Var.setClipToPadding(false);
+        eg9Var.setVisibility(8);
+        eg9Var.setLayoutManager(new ob6(1, false));
+        f62 f62Var2 = new f62(this, context, aybVar, this.d.P0);
         this.i0 = f62Var2;
         f62Var2.n = new x52(this);
-        dg9Var.setItemAnimator(null);
-        addView(dg9Var, h3f.e(-1, -1, 51));
-        a(dg9Var);
+        eg9Var.setItemAnimator(null);
+        addView(eg9Var, j3f.e(-1, -1, 51));
+        a(eg9Var);
         if (this.d.H4 != null) {
-            this.P = new cr6(new w52(this, (byte) 9));
+            this.P = new dr6(new w52(this, (byte) 9));
         }
-        dg9Var.setOnScrollListener(new e62(this, (byte) 1));
-        dg9Var.setOnItemClickListener(new rf9(this) {
+        eg9Var.setOnScrollListener(new e62(this, (byte) 1));
+        eg9Var.setOnItemClickListener(new sf9(this) {
             public final i62 b;
 
             {
@@ -345,15 +345,15 @@ public final class i62 extends p22 implements vxb, nv7 {
             @Override
             public final void c(int i7, View view2) {
                 byte b = r4;
-                yxb yxbVar2 = yxbVar;
+                ayb aybVar2 = aybVar;
                 gw1 gw1Var2 = gw1Var;
                 i62 i62Var = this.b;
                 switch (b) {
                     case 0:
-                        i62Var.o0(gw1Var2, yxbVar2, i7);
+                        i62Var.o0(gw1Var2, aybVar2, i7);
                         return;
                     default:
-                        i62Var.k0(gw1Var2, yxbVar2, i7);
+                        i62Var.k0(gw1Var2, aybVar2, i7);
                         return;
                 }
             }
@@ -390,7 +390,7 @@ public final class i62 extends p22 implements vxb, nv7 {
         return location;
     }
 
-    private bk6 getLocationController() {
+    private ck6 getLocationController() {
         return this.d.k1.getLocationController();
     }
 
@@ -402,19 +402,19 @@ public final class i62 extends p22 implements vxb, nv7 {
         return bm.M(8.0f) + this.d.T.c;
     }
 
-    private jq5 getMapTarget() {
+    private kq5 getMapTarget() {
         Location location;
         if (this.D0 && (location = this.A0) != null) {
-            return new jq5(location.getLatitude(), this.A0.getLongitude());
+            return new kq5(location.getLatitude(), this.A0.getLongitude());
         }
         Location location2 = this.z0;
         if (location2 != null) {
-            return new jq5(location2.getLatitude(), this.z0.getLongitude());
+            return new kq5(location2.getLatitude(), this.z0.getLongitude());
         }
         return null;
     }
 
-    private lj7 getMessagesController() {
+    private mj7 getMessagesController() {
         return this.d.k1.getMessagesController();
     }
 
@@ -434,24 +434,24 @@ public final class i62 extends p22 implements vxb, nv7 {
         return null;
     }
 
-    private dlc getUserConfig() {
+    private glc getUserConfig() {
         return this.d.k1.getUserConfig();
     }
 
     public final void A0() {
         if (this.W != null && this.e0 != null && getMeasuredHeight() != 0) {
             cv cvVar = this.g0;
-            eh9 M = cvVar.M(0);
+            fh9 M = cvVar.M(0);
             if (M != null) {
                 View view = M.a;
                 int bottom = view.getBottom();
-                oj6 oj6Var = this.f0;
-                int b = oj6Var.b();
+                pj6 pj6Var = this.f0;
+                int b = pj6Var.b();
                 int i = 1;
                 while (true) {
                     if (i < b) {
-                        if (oj6Var.d(i) != 11) {
-                            eh9 M2 = cvVar.M(i);
+                        if (pj6Var.d(i) != 11) {
+                            fh9 M2 = cvVar.M(i);
                             if (M2 == null) {
                                 break;
                             }
@@ -525,12 +525,12 @@ public final class i62 extends p22 implements vxb, nv7 {
 
     @Override
     public final void N() {
-        gq5 gq5Var = this.W;
-        if (gq5Var != null && this.x0) {
+        hq5 hq5Var = this.W;
+        if (hq5Var != null && this.x0) {
             try {
-                ((mo2) gq5Var).z();
+                ((mo2) hq5Var).z();
             } catch (Exception e) {
-                bg4.g(e, true);
+                cg4.g(e, true);
             }
         }
         this.y0 = false;
@@ -563,12 +563,12 @@ public final class i62 extends p22 implements vxb, nv7 {
 
     @Override
     public final void P() {
-        gq5 gq5Var = this.W;
-        if (gq5Var != null && this.x0) {
+        hq5 hq5Var = this.W;
+        if (hq5Var != null && this.x0) {
             try {
-                ((mo2) gq5Var).B();
+                ((mo2) hq5Var).B();
             } catch (Throwable th) {
-                bg4.g(th, true);
+                cg4.g(th, true);
             }
         }
         this.y0 = true;
@@ -584,31 +584,31 @@ public final class i62 extends p22 implements vxb, nv7 {
     @Override
     public final void U(p22 p22Var) {
         long j;
-        setHeaderTitle(hi6.M0(2131745090, null));
-        if (((m7a) ((mo2) this.W).b).getParent() == null) {
-            FrameLayout.LayoutParams e = h3f.e(-1, bm.M(10.0f) + this.H0, 51);
+        setHeaderTitle(ii6.M0(2131745090, null));
+        if (((n7a) ((mo2) this.W).b).getParent() == null) {
+            FrameLayout.LayoutParams e = j3f.e(-1, bm.M(10.0f) + this.H0, 51);
             kd kdVar = this.e0;
-            kdVar.addView((m7a) ((mo2) this.W).b, 0, e);
-            kdVar.addView(this.d0, 1, h3f.c(-1.0f, -1));
+            kdVar.addView((n7a) ((mo2) this.W).b, 0, e);
+            kdVar.addView(this.d0, 1, j3f.c(-1.0f, -1));
         }
         this.S = true;
-        gq5 gq5Var = this.W;
-        if (gq5Var != null && this.x0) {
+        hq5 hq5Var = this.W;
+        if (hq5Var != null && this.x0) {
             try {
-                ((mo2) gq5Var).B();
+                ((mo2) hq5Var).B();
             } catch (Throwable th) {
-                bg4.g(th, true);
+                cg4.g(th, true);
             }
         }
         this.y0 = true;
         s0();
         z0();
-        s65 s65Var = this.V;
-        if (s65Var != null) {
+        t65 t65Var = this.V;
+        if (t65Var != null) {
             try {
-                s65Var.k(true);
+                t65Var.k(true);
             } catch (Exception e2) {
-                bg4.g(e2, true);
+                cg4.g(e2, true);
             }
         }
         g0();
@@ -636,25 +636,25 @@ public final class i62 extends p22 implements vxb, nv7 {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(cyb.u6));
-        hashSet.add(Integer.valueOf(cyb.A6));
-        hashSet.add(Integer.valueOf(cyb.h5));
-        hashSet.add(Integer.valueOf(cyb.U6));
-        hashSet.add(Integer.valueOf(cyb.V6));
-        hashSet.add(Integer.valueOf(cyb.xi));
-        hashSet.add(Integer.valueOf(cyb.Bi));
-        hashSet.add(Integer.valueOf(cyb.Xi));
-        hashSet.add(Integer.valueOf(cyb.aj));
-        hashSet.add(Integer.valueOf(cyb.O7));
-        hashSet.add(Integer.valueOf(cyb.N7));
-        hashSet.add(Integer.valueOf(cyb.M7));
-        hashSet.add(Integer.valueOf(cyb.L7));
-        hashSet.add(Integer.valueOf(cyb.K7));
-        hashSet.add(Integer.valueOf(cyb.J7));
-        hashSet.add(Integer.valueOf(cyb.I7));
-        hashSet.add(Integer.valueOf(cyb.D7));
-        hashSet.add(Integer.valueOf(cyb.X6));
-        hashSet.add(Integer.valueOf(cyb.c6));
+        hashSet.add(Integer.valueOf(eyb.u6));
+        hashSet.add(Integer.valueOf(eyb.A6));
+        hashSet.add(Integer.valueOf(eyb.h5));
+        hashSet.add(Integer.valueOf(eyb.U6));
+        hashSet.add(Integer.valueOf(eyb.V6));
+        hashSet.add(Integer.valueOf(eyb.xi));
+        hashSet.add(Integer.valueOf(eyb.Bi));
+        hashSet.add(Integer.valueOf(eyb.Xi));
+        hashSet.add(Integer.valueOf(eyb.aj));
+        hashSet.add(Integer.valueOf(eyb.O7));
+        hashSet.add(Integer.valueOf(eyb.N7));
+        hashSet.add(Integer.valueOf(eyb.M7));
+        hashSet.add(Integer.valueOf(eyb.L7));
+        hashSet.add(Integer.valueOf(eyb.K7));
+        hashSet.add(Integer.valueOf(eyb.J7));
+        hashSet.add(Integer.valueOf(eyb.I7));
+        hashSet.add(Integer.valueOf(eyb.D7));
+        hashSet.add(Integer.valueOf(eyb.X6));
+        hashSet.add(Integer.valueOf(eyb.c6));
     }
 
     @Override
@@ -672,55 +672,55 @@ public final class i62 extends p22 implements vxb, nv7 {
         irVar.d(z);
     }
 
-    public final void d0(bq5 bq5Var) {
+    public final void d0(cq5 cq5Var) {
         Object obj = new Object();
         this.V0 = obj;
         this.U0 = true;
-        s65 s65Var = this.V;
+        t65 t65Var = this.V;
         vj2 vj2Var = new vj2(this, obj, false, (byte) 14);
-        xt4 xt4Var = s65Var.a;
-        el0 el0Var = ((p65) bq5Var).a;
-        wl4 wl4Var = new wl4(vj2Var, (byte) 7);
-        xt4Var.getClass();
+        yt4 yt4Var = t65Var.a;
+        el0 el0Var = ((q65) cq5Var).a;
+        xl4 xl4Var = new xl4(vj2Var, (byte) 7);
+        yt4Var.getClass();
         try {
-            j7f.i(el0Var, "CameraUpdate must not be null.");
-            sle sleVar = (sle) xt4Var.b;
-            jr5 jr5Var = el0Var.a;
-            kkd kkdVar = new kkd(wl4Var);
-            Parcel R = sleVar.R();
-            jwd.c(R, jr5Var);
-            jwd.c(R, kkdVar);
-            sleVar.V(R, 6);
+            l7f.i(el0Var, "CameraUpdate must not be null.");
+            ule uleVar = (ule) yt4Var.b;
+            kr5 kr5Var = el0Var.a;
+            mkd mkdVar = new mkd(xl4Var);
+            Parcel R = uleVar.R();
+            lwd.c(R, kr5Var);
+            lwd.c(R, mkdVar);
+            uleVar.V(R, 6);
         } catch (RemoteException e) {
-            xad.g(e);
+            zad.g(e);
         }
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = rv7.A4;
-        oj6 oj6Var = this.f0;
+        int i3 = sv7.A4;
+        pj6 pj6Var = this.f0;
         int i4 = 0;
         if (i == i3) {
             this.o0 = false;
             this.n0 = false;
             u0();
-            if (oj6Var != null) {
-                oj6Var.O(this.o0, this.n0);
+            if (pj6Var != null) {
+                pj6Var.O(this.o0, this.n0);
             }
-            s65 s65Var = this.V;
-            if (s65Var != null) {
+            t65 t65Var = this.V;
+            if (t65Var != null) {
                 try {
-                    s65Var.k(true);
+                    t65Var.k(true);
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                 }
             }
-        } else if (i == rv7.B4) {
+        } else if (i == sv7.B4) {
             this.o0 = true;
             this.n0 = false;
-            if (oj6Var != null) {
-                oj6Var.O(true, false);
+            if (pj6Var != null) {
+                pj6Var.O(true, false);
             }
         }
         g0();
@@ -744,14 +744,14 @@ public final class i62 extends p22 implements vxb, nv7 {
                     kdVar.setLayoutParams(layoutParams);
                 }
             }
-            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) ((m7a) ((mo2) this.W).b).getLayoutParams();
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) ((n7a) ((mo2) this.W).b).getLayoutParams();
             if (layoutParams2 != null && layoutParams2.height != getMapContentHeight() - this.W0) {
                 layoutParams2.height = getMapContentHeight() - this.W0;
-                ((m7a) ((mo2) this.W).b).setLayoutParams(layoutParams2);
+                ((n7a) ((mo2) this.W).b).setLayoutParams(layoutParams2);
             }
             this.f0.P(this.H0);
             cv cvVar = this.g0;
-            eh9 M = cvVar.M(0);
+            fh9 M = cvVar.M(0);
             if (M != null) {
                 View view = M.a;
                 if (view.getLayoutParams() != null && view.getLayoutParams().height != this.H0) {
@@ -770,7 +770,7 @@ public final class i62 extends p22 implements vxb, nv7 {
     @Override
     public final void f(Canvas canvas, RectF rectF) {
         Canvas canvas2;
-        m7a m7aVar;
+        n7a n7aVar;
         h(canvas, rectF, this.L, false);
         kd kdVar = this.e0;
         if (kdVar != null && kdVar.getVisibility() == 0 && kdVar.getAlpha() > 0.0f) {
@@ -781,30 +781,30 @@ public final class i62 extends p22 implements vxb, nv7 {
             if (measuredHeight > y && rectF.intersects(x, y, measuredWidth, measuredHeight)) {
                 canvas.save();
                 canvas.clipRect(x, y, measuredWidth, measuredHeight);
-                int u0 = cyb.u0(cyb.b5, this.c);
+                int u0 = eyb.u0(eyb.b5, this.c);
                 Paint paint = this.T;
                 paint.setColor(u0);
                 canvas2 = canvas;
                 canvas2.drawRect(x, y, measuredWidth, measuredHeight, paint);
                 if (!this.O) {
-                    gq5 gq5Var = this.W;
-                    if (gq5Var != null) {
-                        m7aVar = (m7a) ((mo2) gq5Var).b;
+                    hq5 hq5Var = this.W;
+                    if (hq5Var != null) {
+                        n7aVar = (n7a) ((mo2) hq5Var).b;
                     } else {
-                        m7aVar = null;
+                        n7aVar = null;
                     }
-                    if (m7aVar != null && m7aVar.getParent() == kdVar && m7aVar.getVisibility() == 0 && m7aVar.getAlpha() > 0.0f) {
+                    if (n7aVar != null && n7aVar.getParent() == kdVar && n7aVar.getVisibility() == 0 && n7aVar.getAlpha() > 0.0f) {
                         TextureView textureView = this.Q;
                         if ((textureView != null && textureView.isAttachedToWindow()) || this.R) {
-                            h(canvas2, rectF, m7aVar, false);
+                            h(canvas2, rectF, n7aVar, false);
                         } else if (this.P != null) {
-                            float x2 = m7aVar.getX() + x;
-                            float y2 = m7aVar.getY() + y;
-                            float x3 = m7aVar.getX() + x + m7aVar.getWidth();
-                            float y3 = m7aVar.getY() + y + m7aVar.getHeight();
+                            float x2 = n7aVar.getX() + x;
+                            float y2 = n7aVar.getY() + y;
+                            float x3 = n7aVar.getX() + x + n7aVar.getWidth();
+                            float y3 = n7aVar.getY() + y + n7aVar.getHeight();
                             RectF rectF2 = this.U;
                             rectF2.set(x2, y2, x3, y3);
-                            this.P.a(canvas2, rectF2, m7aVar.getAlpha());
+                            this.P.a(canvas2, rectF2, n7aVar.getAlpha());
                         }
                     }
                     h(canvas2, rectF, this.d0, false);
@@ -824,13 +824,13 @@ public final class i62 extends p22 implements vxb, nv7 {
         boolean z;
         t7 t7Var = this.K;
         if (t7Var != null) {
-            t7Var.setIconColor(cyb.u0(cyb.dj, this.c));
-            this.K.I(cyb.u0(cyb.A8, this.c));
-            this.K.O(cyb.u0(cyb.z8, this.c), true);
-            this.K.O(cyb.u0(cyb.y8, this.c), false);
+            t7Var.setIconColor(eyb.u0(eyb.dj, this.c));
+            this.K.I(eyb.u0(eyb.A8, this.c));
+            this.K.O(eyb.u0(eyb.z8, this.c), true);
+            this.K.O(eyb.u0(eyb.y8, this.c), false);
         }
         if (this.V != null) {
-            if (cyb.I.o() || bm.B(cyb.u0(cyb.X5, this.c)) < 0.721f) {
+            if (eyb.I.o() || bm.B(eyb.u0(eyb.X5, this.c)) < 0.721f) {
                 z = true;
             } else {
                 z = false;
@@ -839,7 +839,7 @@ public final class i62 extends p22 implements vxb, nv7 {
             if (z) {
                 if (!z2) {
                     this.l0 = true;
-                    this.V.i(((yef) a.j()).loadRawResourceStyle(a.b, 2131624087));
+                    this.V.i(((aff) a.j()).loadRawResourceStyle(a.b, 2131624087));
                 }
             } else if (z2) {
                 this.l0 = false;
@@ -860,19 +860,19 @@ public final class i62 extends p22 implements vxb, nv7 {
             layoutParams2.topMargin = 0;
             layoutParams2.height = this.I0;
             kdVar.setLayoutParams(layoutParams2);
-            dg9 dg9Var = this.h0;
-            FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) dg9Var.getLayoutParams();
+            eg9 eg9Var = this.h0;
+            FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) eg9Var.getLayoutParams();
             layoutParams3.topMargin = N0;
-            dg9Var.setLayoutParams(layoutParams3);
+            eg9Var.setLayoutParams(layoutParams3);
             int i = this.H0;
-            oj6 oj6Var = this.f0;
-            oj6Var.P(i);
-            FrameLayout.LayoutParams layoutParams4 = (FrameLayout.LayoutParams) ((m7a) ((mo2) this.W).b).getLayoutParams();
+            pj6 pj6Var = this.f0;
+            pj6Var.P(i);
+            FrameLayout.LayoutParams layoutParams4 = (FrameLayout.LayoutParams) ((n7a) ((mo2) this.W).b).getLayoutParams();
             if (layoutParams4 != null) {
                 layoutParams4.height = bm.M(10.0f) + this.I0;
-                ((m7a) ((mo2) this.W).b).setLayoutParams(layoutParams4);
+                ((n7a) ((mo2) this.W).b).setLayoutParams(layoutParams4);
             }
-            oj6Var.f();
+            pj6Var.f();
             x0();
         }
     }
@@ -889,9 +889,9 @@ public final class i62 extends p22 implements vxb, nv7 {
             return Integer.MAX_VALUE;
         }
         int i = 0;
-        nf9 nf9Var = (nf9) cvVar.M(0);
-        if (nf9Var != null) {
-            i = Math.max((int) nf9Var.a.getY(), 0);
+        of9 of9Var = (of9) cvVar.M(0);
+        if (of9Var != null) {
+            i = Math.max((int) of9Var.a.getY(), 0);
         }
         return bm.M(56.0f) + i;
     }
@@ -912,39 +912,39 @@ public final class i62 extends p22 implements vxb, nv7 {
     }
 
     @Override
-    public ArrayList<gzb> getThemeDescriptions() {
+    public ArrayList<izb> getThemeDescriptions() {
         EditTextBoldCursor editTextBoldCursor;
-        ArrayList<gzb> arrayList = new ArrayList<>();
+        ArrayList<izb> arrayList = new ArrayList<>();
         b20 b20Var = new b20(this, (byte) 3);
-        arrayList.add(new gzb(this.e0, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.b5));
-        int i = cyb.u5;
+        arrayList.add(new izb(this.e0, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.b5));
+        int i = eyb.u5;
         cv cvVar = this.g0;
-        arrayList.add(new gzb(cvVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
-        iva ivaVar = this.N;
-        if (ivaVar != null) {
-            editTextBoldCursor = ivaVar.getSearchField();
+        arrayList.add(new izb(cvVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, i));
+        jva jvaVar = this.N;
+        if (jvaVar != null) {
+            editTextBoldCursor = jvaVar.getSearchField();
         } else {
             editTextBoldCursor = null;
         }
-        arrayList.add(new gzb(editTextBoldCursor, 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.d5));
-        int i2 = cyb.fj;
+        arrayList.add(new izb(editTextBoldCursor, 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.d5));
+        int i2 = eyb.fj;
         ImageView imageView = this.J;
-        arrayList.add(new gzb(imageView, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i2));
-        int i3 = cyb.gj;
-        arrayList.add(new gzb(imageView, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i3));
-        int i4 = cyb.dj;
+        arrayList.add(new izb(imageView, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, i2));
+        int i3 = eyb.gj;
+        arrayList.add(new izb(imageView, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, i3));
+        int i4 = eyb.dj;
         t7 t7Var = this.K;
-        arrayList.add(new gzb(t7Var, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, i4));
-        arrayList.add(new gzb(t7Var, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i2));
-        arrayList.add(new gzb(t7Var, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i3));
-        arrayList.add(new gzb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.bj));
-        arrayList.add(new gzb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.cj));
-        arrayList.add(new gzb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.hj));
-        arrayList.add(new gzb(cvVar, 393216, new Class[]{zda.class}, new String[]{"imageView"}, (Drawable[]) null, (fzb) null, cyb.Wi));
-        arrayList.add(new gzb(cvVar, 393216, new Class[]{zda.class}, new String[]{"imageView"}, (Drawable[]) null, (fzb) null, cyb.Zi));
-        arrayList.add(new gzb(cvVar, 393248, new Class[]{zda.class}, new String[]{"imageView"}, (Drawable[]) null, (fzb) null, cyb.Vi));
-        arrayList.add(new gzb(cvVar, 393248, new Class[]{zda.class}, new String[]{"imageView"}, (Drawable[]) null, (fzb) null, cyb.Yi));
-        arrayList.add(new gzb(cvVar, 196608, new Class[]{ck6.class}, new String[]{"frameLayout"}, (Drawable[]) null, (fzb) null, cyb.zi));
+        arrayList.add(new izb(t7Var, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, i4));
+        arrayList.add(new izb(t7Var, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, i2));
+        arrayList.add(new izb(t7Var, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, i3));
+        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.bj));
+        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.cj));
+        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.hj));
+        arrayList.add(new izb(cvVar, 393216, new Class[]{aea.class}, new String[]{"imageView"}, (Drawable[]) null, (hzb) null, eyb.Wi));
+        arrayList.add(new izb(cvVar, 393216, new Class[]{aea.class}, new String[]{"imageView"}, (Drawable[]) null, (hzb) null, eyb.Zi));
+        arrayList.add(new izb(cvVar, 393248, new Class[]{aea.class}, new String[]{"imageView"}, (Drawable[]) null, (hzb) null, eyb.Vi));
+        arrayList.add(new izb(cvVar, 393248, new Class[]{aea.class}, new String[]{"imageView"}, (Drawable[]) null, (hzb) null, eyb.Yi));
+        arrayList.add(new izb(cvVar, 196608, new Class[]{dk6.class}, new String[]{"frameLayout"}, (Drawable[]) null, (hzb) null, eyb.zi));
         return arrayList;
     }
 
@@ -956,22 +956,22 @@ public final class i62 extends p22 implements vxb, nv7 {
         return false;
     }
 
-    public final void i0(s65 s65Var) {
+    public final void i0(t65 t65Var) {
         PackageManager packageManager;
-        this.V = s65Var;
+        this.V = t65Var;
         w52 w52Var = new w52(this, (byte) 4);
-        xt4 xt4Var = s65Var.a;
-        z55 z55Var = new z55(w52Var, (byte) 5);
-        xt4Var.getClass();
+        yt4 yt4Var = t65Var.a;
+        a65 a65Var = new a65(w52Var, (byte) 5);
+        yt4Var.getClass();
         try {
-            sle sleVar = (sle) xt4Var.b;
-            kkd kkdVar = new kkd(z55Var, (char) 0);
-            Parcel R = sleVar.R();
-            jwd.c(R, kkdVar);
-            sleVar.V(R, 42);
-            if (cyb.I.o() || bm.B(cyb.u0(cyb.X5, this.c)) < 0.721f) {
+            ule uleVar = (ule) yt4Var.b;
+            mkd mkdVar = new mkd(a65Var, (char) 0);
+            Parcel R = uleVar.R();
+            lwd.c(R, mkdVar);
+            uleVar.V(R, 42);
+            if (eyb.I.o() || bm.B(eyb.u0(eyb.X5, this.c)) < 0.721f) {
                 this.l0 = true;
-                this.V.i(((yef) a.j()).loadRawResourceStyle(a.b, 2131624087));
+                this.V.i(((aff) a.j()).loadRawResourceStyle(a.b, 2131624087));
             }
             if (this.V != null) {
                 Location location = new Location("network");
@@ -981,34 +981,34 @@ public final class i62 extends p22 implements vxb, nv7 {
                 try {
                     this.V.k(true);
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                 }
                 this.V.g().x0();
                 this.V.g().y0();
                 this.V.g().w0();
                 this.V.l(new x52(this));
-                s65 s65Var2 = this.V;
+                t65 t65Var2 = this.V;
                 w52 w52Var2 = new w52(this, (byte) 5);
-                xt4 xt4Var2 = s65Var2.a;
-                z55 z55Var2 = new z55(w52Var2, (byte) 3);
-                xt4Var2.getClass();
+                yt4 yt4Var2 = t65Var2.a;
+                a65 a65Var2 = new a65(w52Var2, (byte) 3);
+                yt4Var2.getClass();
                 try {
-                    sle sleVar2 = (sle) xt4Var2.b;
-                    kkd kkdVar2 = new kkd(z55Var2, (byte) 0, false);
-                    Parcel R2 = sleVar2.R();
-                    jwd.c(R2, kkdVar2);
-                    sleVar2.V(R2, 99);
-                    s65 s65Var3 = this.V;
+                    ule uleVar2 = (ule) yt4Var2.b;
+                    mkd mkdVar2 = new mkd(a65Var2, (byte) 0, false);
+                    Parcel R2 = uleVar2.R();
+                    lwd.c(R2, mkdVar2);
+                    uleVar2.V(R2, 99);
+                    t65 t65Var3 = this.V;
                     c62 c62Var = new c62(this, (byte) 1);
-                    xt4 xt4Var3 = s65Var3.a;
-                    z55 z55Var3 = new z55(c62Var, (byte) 1);
-                    xt4Var3.getClass();
+                    yt4 yt4Var3 = t65Var3.a;
+                    a65 a65Var3 = new a65(c62Var, (byte) 1);
+                    yt4Var3.getClass();
                     try {
-                        sle sleVar3 = (sle) xt4Var3.b;
-                        kkd kkdVar3 = new kkd(z55Var3, (byte) 0);
-                        Parcel R3 = sleVar3.R();
-                        jwd.c(R3, kkdVar3);
-                        sleVar3.V(R3, 36);
+                        ule uleVar3 = (ule) yt4Var3.b;
+                        mkd mkdVar3 = new mkd(a65Var3, (byte) 0);
+                        Parcel R3 = uleVar3.R();
+                        lwd.c(R3, mkdVar3);
+                        uleVar3.V(R3, 36);
                         this.V.m(new p32((byte) 7));
                         u0();
                         bm.g3(new w52(this, (byte) 6), 200L);
@@ -1019,16 +1019,16 @@ public final class i62 extends p22 implements vxb, nv7 {
                                 try {
                                     if (!((LocationManager) a.b.getSystemService("location")).isProviderEnabled("gps")) {
                                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getParentActivity());
-                                        int i = cyb.F5;
-                                        alertDialog$Builder.l(2131624123, 72, cyb.u0(i, this.c), null);
+                                        int i = eyb.F5;
+                                        alertDialog$Builder.l(2131624123, 72, eyb.u0(i, this.c), null);
                                         alertDialog$Builder.m(i, this.c);
-                                        alertDialog$Builder.a.U = hi6.M0(2131749268, null);
-                                        alertDialog$Builder.j(hi6.M0(2131751765, null), new x52(this));
-                                        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+                                        alertDialog$Builder.a.U = ii6.M0(2131749268, null);
+                                        alertDialog$Builder.j(ii6.M0(2131751765, null), new x52(this));
+                                        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
                                         alertDialog$Builder.o();
                                     }
                                 } catch (Exception e2) {
-                                    bg4.g(e2, true);
+                                    cg4.g(e2, true);
                                 }
                             } else {
                                 return;
@@ -1036,47 +1036,47 @@ public final class i62 extends p22 implements vxb, nv7 {
                         }
                         x0();
                     } catch (RemoteException e3) {
-                        xad.g(e3);
+                        zad.g(e3);
                     }
                 } catch (RemoteException e4) {
-                    xad.g(e4);
+                    zad.g(e4);
                 }
             }
         } catch (RemoteException e5) {
-            xad.g(e5);
+            zad.g(e5);
         }
     }
 
     @Override
     public final void j(ArrayList arrayList) {
-        m7a m7aVar;
+        n7a n7aVar;
         arrayList.add(this.L);
         arrayList.add(this.e0);
-        gq5 gq5Var = this.W;
-        if (gq5Var != null) {
-            m7aVar = (m7a) ((mo2) gq5Var).b;
+        hq5 hq5Var = this.W;
+        if (hq5Var != null) {
+            n7aVar = (n7a) ((mo2) hq5Var).b;
         } else {
-            m7aVar = null;
+            n7aVar = null;
         }
-        arrayList.add(m7aVar);
+        arrayList.add(n7aVar);
         arrayList.add(this.d0);
         arrayList.add(this.j0);
         super.j(arrayList);
         arrayList.add(this.h0);
     }
 
-    public final void j0(gq5 gq5Var) {
+    public final void j0(hq5 hq5Var) {
         if (this.W != null && getParentActivity() != null) {
             try {
-                ((mo2) gq5Var).x();
-                ((yef) a.j()).initializeMaps(a.b);
+                ((mo2) hq5Var).x();
+                ((aff) a.j()).initializeMaps(a.b);
                 ((mo2) this.W).p(new c62(this, (byte) 0));
                 this.x0 = true;
                 if (this.y0) {
                     ((mo2) this.W).B();
                 }
             } catch (Exception e) {
-                bg4.g(e, true);
+                cg4.g(e, true);
             }
         }
     }
@@ -1086,7 +1086,7 @@ public final class i62 extends p22 implements vxb, nv7 {
         return true;
     }
 
-    public final void k0(gw1 gw1Var, yxb yxbVar, int i) {
+    public final void k0(gw1 gw1Var, ayb aybVar, int i) {
         TLRPC.TL_messageMediaVenue H = this.i0.H(i);
         if (H != null) {
             byte b = this.G0;
@@ -1097,7 +1097,7 @@ public final class i62 extends p22 implements vxb, nv7 {
                 w0(geoPoint.lat, geoPoint._long);
             } else if (this.F0 != null) {
                 if (gw1Var != null && gw1Var.T7()) {
-                    dk.I(getParentActivity(), gw1Var.a(), new b62(this, H, (byte) 0), yxbVar);
+                    dk.I(getParentActivity(), gw1Var.a(), new b62(this, H, (byte) 0), aybVar);
                     return;
                 }
                 this.F0.b(H, this.G0, true, 0, 0L);
@@ -1111,63 +1111,63 @@ public final class i62 extends p22 implements vxb, nv7 {
         return true;
     }
 
-    public final void l0(yxb yxbVar) {
+    public final void l0(ayb aybVar) {
         Activity parentActivity = getParentActivity();
         if (parentActivity != null && parentActivity.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") != 0) {
             dk.A(getParentActivity()).show();
         } else if (this.z0 != null && this.V != null) {
-            int i = cyb.ej;
+            int i = eyb.ej;
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
             ImageView imageView = this.J;
-            ezb.s(imageView, i, yxbVar, mode);
+            gzb.s(imageView, i, aybVar, mode);
             imageView.setTag(Integer.valueOf(i));
             this.f0.L(null);
             this.D0 = false;
-            d0(((yef) a.j()).newCameraUpdateLatLng(new jq5(this.z0.getLatitude(), this.z0.getLongitude())));
+            d0(((aff) a.j()).newCameraUpdateLatLng(new kq5(this.z0.getLatitude(), this.z0.getLongitude())));
         }
     }
 
-    public final void m0(gw1 gw1Var, TLRPC.TL_messageMediaGeo tL_messageMediaGeo, yxb yxbVar, Long l) {
+    public final void m0(gw1 gw1Var, TLRPC.TL_messageMediaGeo tL_messageMediaGeo, ayb aybVar, Long l) {
         if (gw1Var != null && gw1Var.T7()) {
-            dk.I(getParentActivity(), gw1Var.a(), new cf(this, tL_messageMediaGeo, l, (byte) 23), yxbVar);
+            dk.I(getParentActivity(), gw1Var.a(), new cf(this, tL_messageMediaGeo, l, (byte) 23), aybVar);
             return;
         }
         this.F0.b(tL_messageMediaGeo, this.G0, true, 0, l.longValue());
         this.d.W(true);
     }
 
-    public final void n0(gw1 gw1Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, yxb yxbVar) {
+    public final void n0(gw1 gw1Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, ayb aybVar) {
         if (gw1Var != null && gw1Var.T7()) {
-            dk.I(getParentActivity(), gw1Var.a(), new b62(this, tL_messageMediaVenue, (byte) 1), yxbVar);
+            dk.I(getParentActivity(), gw1Var.a(), new b62(this, tL_messageMediaVenue, (byte) 1), aybVar);
             return;
         }
         this.F0.b(tL_messageMediaVenue, this.G0, true, 0, 0L);
         this.d.W(true);
     }
 
-    public final void o0(gw1 gw1Var, yxb yxbVar, int i) {
+    public final void o0(gw1 gw1Var, ayb aybVar, int i) {
         i62 i62Var;
         gw1 gw1Var2;
-        yxb yxbVar2;
+        ayb aybVar2;
         TLRPC.User user;
         TLRPC.TL_messageMediaVenue tL_messageMediaVenue;
         TLRPC.TL_messageMediaVenue tL_messageMediaVenue2;
-        oj6 oj6Var = this.f0;
+        pj6 pj6Var = this.f0;
         b32 b32Var = this.d;
         byte b = this.G0;
         if (b == 7) {
-            if (i == 1 && (tL_messageMediaVenue2 = oj6Var.V) != null) {
+            if (i == 1 && (tL_messageMediaVenue2 = pj6Var.V) != null) {
                 this.F0.b(tL_messageMediaVenue2, b, true, 0, 0L);
                 b32Var.W(true);
                 return;
-            } else if (i == 2 && (tL_messageMediaVenue = oj6Var.W) != null) {
+            } else if (i == 2 && (tL_messageMediaVenue = pj6Var.W) != null) {
                 this.F0.b(tL_messageMediaVenue, b, true, 0, 0L);
                 b32Var.W(true);
                 return;
             } else {
                 i62Var = this;
                 gw1Var2 = gw1Var;
-                yxbVar2 = yxbVar;
+                aybVar2 = aybVar;
             }
         } else if (i == 1) {
             if (this.F0 != null && this.A0 != null) {
@@ -1176,7 +1176,7 @@ public final class i62 extends p22 implements vxb, nv7 {
                 tL_messageMediaGeo.geo = tL_geoPoint;
                 tL_geoPoint.lat = bm.c0(this.A0.getLatitude());
                 tL_messageMediaGeo.geo._long = bm.c0(this.A0.getLongitude());
-                dk.X(b32Var.N2, b32Var.k0(), b32Var.f0() + 1, new tv0(this, gw1Var, tL_messageMediaGeo, yxbVar, (byte) 4));
+                dk.X(b32Var.N2, b32Var.k0(), b32Var.f0() + 1, new tv0(this, gw1Var, tL_messageMediaGeo, aybVar, (byte) 4));
                 return;
             } else if (this.o0) {
                 dk.A(getParentActivity()).show();
@@ -1187,9 +1187,9 @@ public final class i62 extends p22 implements vxb, nv7 {
         } else {
             i62Var = this;
             gw1Var2 = gw1Var;
-            yxbVar2 = yxbVar;
+            aybVar2 = aybVar;
             if (i == 2 && b == 1) {
-                bk6 locationController = i62Var.getLocationController();
+                ck6 locationController = i62Var.getLocationController();
                 long j = i62Var.q0;
                 if (locationController.i(j)) {
                     i62Var.getLocationController().k(j);
@@ -1211,9 +1211,9 @@ public final class i62 extends p22 implements vxb, nv7 {
                 }
             }
         }
-        Object I = oj6Var.I(i);
+        Object I = pj6Var.I(i);
         if (I instanceof TLRPC.TL_messageMediaVenue) {
-            dk.X(b32Var.N2, b32Var.k0(), b32Var.f0() + 1, new tv0(i62Var, gw1Var2, (TLRPC.TL_messageMediaVenue) I, yxbVar2, (byte) 5));
+            dk.X(b32Var.N2, b32Var.k0(), b32Var.f0() + 1, new tv0(i62Var, gw1Var2, (TLRPC.TL_messageMediaVenue) I, aybVar2, (byte) 5));
         }
     }
 
@@ -1242,9 +1242,9 @@ public final class i62 extends p22 implements vxb, nv7 {
         b32 b32Var = this.d;
         if (b32Var != null && b32Var.k1 != null) {
             v0(location);
-            oj6 oj6Var = this.f0;
-            if (oj6Var != null && (((b = this.G0) == 7 || b == 8) && !this.D0)) {
-                oj6Var.L(this.A0);
+            pj6 pj6Var = this.f0;
+            if (pj6Var != null && (((b = this.G0) == 7 || b == 8) && !this.D0)) {
+                pj6Var.L(this.A0);
             }
             getLocationController().n(location, this.p0);
             this.p0 = false;
@@ -1270,19 +1270,19 @@ public final class i62 extends p22 implements vxb, nv7 {
         if (this.t0 && (parentActivity = getParentActivity()) != null) {
             this.t0 = false;
             int checkSelfPermission = parentActivity.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION");
-            oj6 oj6Var = this.f0;
+            pj6 pj6Var = this.f0;
             b32 b32Var = this.d;
             if (checkSelfPermission != 0) {
                 String[] strArr = (!b32Var.P0 || b32Var.y4 == null || Build.VERSION.SDK_INT < 29) ? new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"} : new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_MEDIA_LOCATION"};
                 this.n0 = true;
-                if (oj6Var != null) {
-                    oj6Var.O(this.o0, true);
+                if (pj6Var != null) {
+                    pj6Var.O(this.o0, true);
                 }
                 parentActivity.requestPermissions(strArr, 2);
             } else if (Build.VERSION.SDK_INT >= 29 && b32Var.P0 && b32Var.y4 != null && parentActivity.checkSelfPermission("android.permission.ACCESS_MEDIA_LOCATION") != 0) {
                 this.n0 = true;
-                if (oj6Var != null) {
-                    oj6Var.O(this.o0, true);
+                if (pj6Var != null) {
+                    pj6Var.O(this.o0, true);
                 }
                 parentActivity.requestPermissions(new String[]{"android.permission.ACCESS_MEDIA_LOCATION"}, 211);
             }
@@ -1291,23 +1291,23 @@ public final class i62 extends p22 implements vxb, nv7 {
 
     public final void s0() {
         SurfaceView surfaceView;
-        gq5 gq5Var;
+        hq5 hq5Var;
         SurfaceView surfaceView2;
         if (this.P != null && this.W != null && !this.R) {
             TextureView textureView = this.Q;
-            if ((textureView == null || !textureView.isAttachedToWindow()) && (((surfaceView = this.P.d) == null || !surfaceView.isAttachedToWindow()) && this.P != null && (gq5Var = this.W) != null)) {
-                m7a m7aVar = (m7a) ((mo2) gq5Var).b;
-                TextureView textureView2 = (TextureView) cr6.b(m7aVar, TextureView.class);
+            if ((textureView == null || !textureView.isAttachedToWindow()) && (((surfaceView = this.P.d) == null || !surfaceView.isAttachedToWindow()) && this.P != null && (hq5Var = this.W) != null)) {
+                n7a n7aVar = (n7a) ((mo2) hq5Var).b;
+                TextureView textureView2 = (TextureView) dr6.b(n7aVar, TextureView.class);
                 this.Q = textureView2;
                 if (textureView2 == null) {
-                    surfaceView2 = (SurfaceView) cr6.b(m7aVar, SurfaceView.class);
+                    surfaceView2 = (SurfaceView) dr6.b(n7aVar, SurfaceView.class);
                 } else {
                     surfaceView2 = null;
                 }
-                cr6 cr6Var = this.P;
-                if (cr6Var.d != surfaceView2) {
-                    cr6Var.d = surfaceView2;
-                    cr6Var.c();
+                dr6 dr6Var = this.P;
+                if (dr6Var.d != surfaceView2) {
+                    dr6Var.d = surfaceView2;
+                    dr6Var.c();
                 }
                 TextureView textureView3 = this.Q;
                 if (textureView3 != null && textureView3 != null) {
@@ -1368,7 +1368,7 @@ public final class i62 extends p22 implements vxb, nv7 {
                             if (extractMetadata != null) {
                                 Matcher matcher = Pattern.compile("([+\\-][0-9.]+)([+\\-][0-9.]+)").matcher(extractMetadata);
                                 if (matcher.find() && matcher.groupCount() == 2) {
-                                    bm.f3(new jta(this, Double.parseDouble(matcher.group(1)), Double.parseDouble(matcher.group(2)), (byte) 2));
+                                    bm.f3(new kta(this, Double.parseDouble(matcher.group(1)), Double.parseDouble(matcher.group(2)), (byte) 2));
                                     return;
                                 }
                             }
@@ -1407,16 +1407,16 @@ public final class i62 extends p22 implements vxb, nv7 {
         try {
             f0();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
-        iva ivaVar = this.N;
-        if (ivaVar != null) {
+        jva jvaVar = this.N;
+        if (jvaVar != null) {
             try {
-                if (ivaVar.getSearchField() != null) {
-                    ivaVar.getSearchField().setCursorColor(cyb.u0(cyb.d5, this.c));
+                if (jvaVar.getSearchField() != null) {
+                    jvaVar.getSearchField().setCursorColor(eyb.u0(eyb.d5, this.c));
                 }
             } catch (Exception e2) {
-                bg4.g(e2, true);
+                cg4.g(e2, true);
             }
         }
     }
@@ -1425,31 +1425,31 @@ public final class i62 extends p22 implements vxb, nv7 {
         if (location != null) {
             Location location2 = new Location(location);
             this.z0 = location2;
-            s65 s65Var = this.V;
-            oj6 oj6Var = this.f0;
-            if (s65Var != null) {
-                jq5 jq5Var = new jq5(location.getLatitude(), location.getLongitude());
-                if (oj6Var != null) {
-                    oj6Var.M(this.z0);
+            t65 t65Var = this.V;
+            pj6 pj6Var = this.f0;
+            if (t65Var != null) {
+                kq5 kq5Var = new kq5(location.getLatitude(), location.getLongitude());
+                if (pj6Var != null) {
+                    pj6Var.M(this.z0);
                 }
                 if (!this.D0) {
                     this.A0 = new Location(location);
                     if (this.E0) {
-                        d0(((yef) a.j()).newCameraUpdateLatLng(jq5Var));
+                        d0(((aff) a.j()).newCameraUpdateLatLng(kq5Var));
                         return;
                     }
                     this.E0 = true;
-                    this.V.h(((yef) a.j()).newCameraUpdateLatLngZoom(jq5Var, this.V.e() - 4.0f));
+                    this.V.h(((aff) a.j()).newCameraUpdateLatLngZoom(kq5Var, this.V.e() - 4.0f));
                     return;
                 }
                 return;
             }
-            oj6Var.M(location2);
+            pj6Var.M(location2);
         }
     }
 
     public final void w0(double d, double d2) {
-        bq5 newCameraUpdateLatLngZoom;
+        cq5 newCameraUpdateLatLngZoom;
         if (this.V != null) {
             int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
             if (i != 0 && d2 != 0.0d) {
@@ -1465,21 +1465,21 @@ public final class i62 extends p22 implements vxb, nv7 {
                 this.z0.setLatitude(d);
                 this.z0.setLongitude(d2);
             }
-            jq5 jq5Var = new jq5(d, d2);
+            kq5 kq5Var = new kq5(d, d2);
             if (i != 0 && d2 != 0.0d) {
-                newCameraUpdateLatLngZoom = ((yef) a.j()).newCameraUpdateLatLngZoom(jq5Var, this.V.e() - 4.0f);
+                newCameraUpdateLatLngZoom = ((aff) a.j()).newCameraUpdateLatLngZoom(kq5Var, this.V.e() - 4.0f);
             } else {
-                newCameraUpdateLatLngZoom = ((yef) a.j()).newCameraUpdateLatLngZoom(jq5Var, this.V.f());
+                newCameraUpdateLatLngZoom = ((aff) a.j()).newCameraUpdateLatLngZoom(kq5Var, this.V.f());
             }
             this.a0 = newCameraUpdateLatLngZoom;
             this.V.h(newCameraUpdateLatLngZoom);
-            oj6 oj6Var = this.f0;
+            pj6 pj6Var = this.f0;
             if (i != 0 && d2 != 0.0d) {
-                oj6Var.L(this.A0);
+                pj6Var.L(this.A0);
             } else {
-                oj6Var.M(this.z0);
+                pj6Var.M(this.z0);
             }
-            oj6Var.H();
+            pj6Var.H();
             this.g0.B0(0, 1, null);
             this.C0 = true;
             if (i != 0 && d2 != 0.0d) {
@@ -1490,21 +1490,21 @@ public final class i62 extends p22 implements vxb, nv7 {
 
     @Override
     public final void x() {
-        rv7.e().n(this, rv7.A4);
-        rv7.e().n(this, rv7.B4);
+        sv7.e().n(this, sv7.A4);
+        sv7.e().n(this, sv7.B4);
         this.O = true;
         kd kdVar = this.e0;
         if (kdVar != null) {
             kdVar.invalidate();
         }
-        cr6 cr6Var = this.P;
-        if (cr6Var != null) {
-            cr6Var.i = true;
-            cr6Var.g = false;
-            cr6Var.f();
-            cr6Var.d = null;
-            cr6Var.e = null;
-            cr6Var.f = null;
+        dr6 dr6Var = this.P;
+        if (dr6Var != null) {
+            dr6Var.i = true;
+            dr6Var.g = false;
+            dr6Var.f();
+            dr6Var.d = null;
+            dr6Var.e = null;
+            dr6Var.f = null;
             this.P = null;
         }
         TextureView textureView = this.Q;
@@ -1515,36 +1515,36 @@ public final class i62 extends p22 implements vxb, nv7 {
         this.Q = null;
         this.S = false;
         try {
-            s65 s65Var = this.V;
-            if (s65Var != null) {
-                s65Var.k(false);
+            t65 t65Var = this.V;
+            if (t65Var != null) {
+                t65Var.k(false);
             }
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
-        gq5 gq5Var = this.W;
+        hq5 hq5Var = this.W;
         b32 b32Var = this.d;
-        if (gq5Var != null) {
-            ((m7a) ((mo2) gq5Var).b).setTranslationY((-b32Var.b.getHeight()) * 3);
+        if (hq5Var != null) {
+            ((n7a) ((mo2) hq5Var).b).setTranslationY((-b32Var.b.getHeight()) * 3);
         }
         try {
-            gq5 gq5Var2 = this.W;
-            if (gq5Var2 != null) {
-                ((mo2) gq5Var2).z();
+            hq5 hq5Var2 = this.W;
+            if (hq5Var2 != null) {
+                ((mo2) hq5Var2).z();
             }
         } catch (Exception unused) {
         }
         try {
-            gq5 gq5Var3 = this.W;
-            if (gq5Var3 != null) {
-                ((mo2) gq5Var3).y();
+            hq5 hq5Var3 = this.W;
+            if (hq5Var3 != null) {
+                ((mo2) hq5Var3).y();
                 this.W = null;
             }
         } catch (Exception unused2) {
         }
-        oj6 oj6Var = this.f0;
-        if (oj6Var != null) {
-            oj6Var.F();
+        pj6 pj6Var = this.f0;
+        if (pj6Var != null) {
+            pj6Var.F();
         }
         f62 f62Var = this.i0;
         if (f62Var != null) {
@@ -1558,7 +1558,7 @@ public final class i62 extends p22 implements vxb, nv7 {
         kd kdVar;
         if (this.W != null && (kdVar = this.e0) != null) {
             cv cvVar = this.g0;
-            eh9 M = cvVar.M(0);
+            fh9 M = cvVar.M(0);
             if (M != null) {
                 M.a.getTop();
             } else {
@@ -1601,36 +1601,36 @@ public final class i62 extends p22 implements vxb, nv7 {
         LinearLayout linearLayout = this.L;
         if (z) {
             boolean z2 = this.w0;
-            dg9 dg9Var = this.h0;
+            eg9 eg9Var = this.h0;
             if (z2) {
-                dg9Var.setEmptyView(null);
+                eg9Var.setEmptyView(null);
                 linearLayout.setVisibility(8);
                 return;
             }
-            dg9Var.setEmptyView(linearLayout);
+            eg9Var.setEmptyView(linearLayout);
             return;
         }
         linearLayout.setVisibility(8);
     }
 
     public final void z0() {
-        gq5 gq5Var;
+        hq5 hq5Var;
         boolean z;
         kd kdVar;
-        cr6 cr6Var = this.P;
-        if (cr6Var != null && (gq5Var = this.W) != null) {
-            m7a m7aVar = (m7a) ((mo2) gq5Var).b;
-            if (this.Q == null && !this.R && this.S && this.y0 && !this.O && (kdVar = this.e0) != null && l45.f().a && kdVar.getVisibility() == 0 && m7aVar.getParent() != null && m7aVar.getVisibility() == 0) {
+        dr6 dr6Var = this.P;
+        if (dr6Var != null && (hq5Var = this.W) != null) {
+            n7a n7aVar = (n7a) ((mo2) hq5Var).b;
+            if (this.Q == null && !this.R && this.S && this.y0 && !this.O && (kdVar = this.e0) != null && m45.f().a && kdVar.getVisibility() == 0 && n7aVar.getParent() != null && n7aVar.getVisibility() == 0) {
                 z = true;
             } else {
                 z = false;
             }
-            if (cr6Var.g != z) {
-                cr6Var.g = z;
+            if (dr6Var.g != z) {
+                dr6Var.g = z;
                 if (z) {
-                    cr6Var.c();
+                    dr6Var.c();
                 } else {
-                    cr6Var.f();
+                    dr6Var.f();
                 }
             }
         }

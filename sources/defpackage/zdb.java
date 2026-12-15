@@ -1,28 +1,28 @@
 package defpackage;
 
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.StickersActivity;
-public final class zdb extends hgc {
-    public final StickersActivity b;
+public final class zdb implements xmc, ymc {
+    public final StickersActivity a;
 
-    public zdb(StickersActivity stickersActivity) {
-        this.b = stickersActivity;
+    @Override
+    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (iicVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.s0((odb) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
     @Override
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        py6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 2, this.b, false, false);
-    }
-
-    @Override
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        py6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 0, this.b, false, false);
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.m0((iic) obj, (View) obj2);
     }
 }

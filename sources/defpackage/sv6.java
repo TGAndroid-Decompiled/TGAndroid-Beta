@@ -1,88 +1,42 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.tgnet.TLRPC;
 public final class sv6 implements Runnable {
     public final byte a;
-    public final py6 b;
-    public final TLRPC.TL_messages_stickerSet c;
+    public final qy6 b;
+    public final TLRPC.Document c;
 
-    public sv6(py6 py6Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+    public sv6(qy6 qy6Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = py6Var;
-        this.c = tL_messages_stickerSet;
+        this.b = qy6Var;
+        this.c = document;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = "";
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.c;
-        py6 py6Var = this.b;
+        TLRPC.Document document = this.c;
+        qy6 qy6Var = this.b;
         switch (b) {
             case 0:
-                py6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
-                py6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
-                return;
-            case 1:
-                to6 to6Var = py6Var.I[4];
-                for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
-                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i);
-                    to6Var.k(document.id, document);
-                }
-                return;
-            case 2:
                 try {
-                    SQLitePreparedStatement executeFast = py6Var.getMessagesStorage().b.executeFast("REPLACE INTO web_recent_v3 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                    executeFast.requery();
-                    executeFast.bindString(1, "s_" + tL_messages_stickerSet.set.id);
-                    executeFast.bindInteger(2, 6);
-                    executeFast.bindString(3, "");
-                    executeFast.bindString(4, "");
-                    executeFast.bindString(5, "");
-                    executeFast.bindInteger(6, 0);
-                    executeFast.bindInteger(7, 0);
-                    executeFast.bindInteger(8, 0);
-                    executeFast.bindInteger(9, 0);
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
-                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer);
-                    executeFast.bindByteBuffer(10, nativeByteBuffer);
-                    executeFast.step();
-                    nativeByteBuffer.reuse();
-                    executeFast.dispose();
+                    SQLiteDatabase sQLiteDatabase = qy6Var.getMessagesStorage().b;
+                    sQLiteDatabase.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
-                    return;
-                }
-            case 3:
-                try {
-                    SQLitePreparedStatement executeFast2 = py6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
-                    executeFast2.requery();
-                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
-                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer2);
-                    executeFast2.bindLong(1, tL_messages_stickerSet.set.id);
-                    executeFast2.bindByteBuffer(2, nativeByteBuffer2);
-                    executeFast2.bindInteger(3, tL_messages_stickerSet.set.hash);
-                    executeFast2.bindLong(4, System.currentTimeMillis());
-                    String str2 = tL_messages_stickerSet.set.short_name;
-                    if (str2 != null) {
-                        str = str2.toLowerCase();
-                    }
-                    executeFast2.bindString(5, str);
-                    executeFast2.step();
-                    nativeByteBuffer2.reuse();
-                    executeFast2.dispose();
-                    return;
-                } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e, true);
                     return;
                 }
             default:
-                py6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
-                py6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
-                return;
+                try {
+                    SQLiteDatabase sQLiteDatabase2 = qy6Var.getMessagesStorage().b;
+                    sQLiteDatabase2.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    cg4.g(e2, true);
+                    return;
+                }
         }
     }
 }

@@ -1,23 +1,38 @@
 package defpackage;
-public final class p75 implements Runnable {
-    public final byte a;
-    public final t75 b;
 
-    public p75(t75 t75Var, byte b) {
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class p75 implements vd {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
+
+    public p75(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = t75Var;
+        this.b = twoStepVerificationActivity;
     }
 
     @Override
-    public final void run() {
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        t75 t75Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
         switch (b) {
             case 0:
-                u75.d(t75Var);
+                twoStepVerificationActivity.presentFragment(new vhc(6, null));
+                return;
+            case 1:
+                twoStepVerificationActivity.finishFragment();
+                return;
+            case 2:
+                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TL_account.declinePasswordReset(), new hhc(twoStepVerificationActivity, (byte) 0));
+                return;
+            case 3:
+                twoStepVerificationActivity.e0();
+                return;
+            case 4:
+                twoStepVerificationActivity.A0();
                 return;
             default:
-                u75.d(t75Var);
+                twoStepVerificationActivity.A0();
                 return;
         }
     }

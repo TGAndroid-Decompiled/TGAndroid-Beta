@@ -20,16 +20,16 @@ public final class kb2 implements View.OnClickListener {
             case 0:
                 TLRPC.Chat currentChannel = ((nb) view.getParent()).getCurrentChannel();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ub2Var.getParentActivity());
-                String M0 = hi6.M0(2131689472, null);
+                String M0 = ii6.M0(2131689472, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
                 if (ub2Var.b0) {
-                    deVar.U = bm.V2(hi6.a0("RevokeLinkAlertChannel", null, 2131745660, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
+                    deVar.U = bm.V2(ii6.a0("RevokeLinkAlertChannel", null, 2131745660, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
                 } else {
-                    deVar.U = bm.V2(hi6.a0("RevokeLinkAlert", null, 2131745661, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
+                    deVar.U = bm.V2(ii6.a0("RevokeLinkAlert", null, 2131745661, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
                 }
-                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
-                alertDialog$Builder.j(hi6.M0(2131745663, null), new l92(ub2Var, currentChannel, (byte) 2));
+                alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                alertDialog$Builder.j(ii6.M0(2131745663, null), new l92(ub2Var, currentChannel, (byte) 2));
                 ub2Var.showDialog(deVar);
                 return;
             case 1:
@@ -51,14 +51,14 @@ public final class kb2 implements View.OnClickListener {
                 }
                 return;
             case 3:
-                vq6 vq6Var = new vq6(ub2Var.a0, 0, 0L);
-                vq6Var.n0(ub2Var.Z, ub2Var.m0);
-                ub2Var.presentFragment(vq6Var);
+                wq6 wq6Var = new wq6(ub2Var.a0, 0, 0L);
+                wq6Var.n0(ub2Var.Z, ub2Var.m0);
+                ub2Var.presentFragment(wq6Var);
                 return;
             default:
                 boolean z = !ub2Var.c0;
                 ub2Var.c0 = z;
-                ((avb) view).setChecked(z);
+                ((cvb) view).setChecked(z);
                 return;
         }
     }

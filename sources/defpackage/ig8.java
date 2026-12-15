@@ -1,49 +1,85 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class ig8 implements dy4, m8, bk {
-    public final byte a;
-    public final mg8 b;
+import android.animation.AnimatorSet;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ig8 extends vy0 {
+    public static final int E1 = 0;
+    public f42 A1;
+    public final ArrayList B1;
+    public final ArrayList C1;
+    public final TLRPC.TL_userContact_old2 D1;
+    public final w64 h1;
+    public final bg8 i1;
+    public final LinearLayout j1;
+    public final cg8 k1;
+    public final View l1;
+    public final View m1;
+    public final TextView n1;
+    public final e o1;
+    public boolean p1;
+    public final Paint q1;
+    public int r1;
+    public AnimatorSet s1;
+    public AnimatorSet t1;
+    public final int u1;
+    public final int v1;
+    public final int w1;
+    public final int x1;
+    public final int y1;
+    public final boolean z1;
 
-    public ig8(mg8 mg8Var, byte b) {
-        this.a = b;
-        this.b = mg8Var;
+    public ig8(org.telegram.ui.ActionBar.e r19, defpackage.yx2 r20, org.telegram.tgnet.TLRPC.User r21, android.net.Uri r22, java.io.File r23, java.lang.String r24, java.lang.String r25, java.lang.String r26, final defpackage.ayb r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig8.<init>(org.telegram.ui.ActionBar.e, yx2, org.telegram.tgnet.TLRPC$User, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, ayb):void");
     }
 
     @Override
-    public final void H(int i, int i2, boolean z) {
-        byte b = this.a;
-        mg8 mg8Var = this.b;
-        switch (b) {
-            case 3:
-                mg8Var.b0(mg8Var.b, mg8Var.c, z, i);
-                mg8Var.finishFragment();
-                return;
-            default:
-                mg8Var.b0(mg8Var.b, mg8Var.c, z, i);
-                mg8Var.finishFragment();
-                return;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            y0();
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
     }
 
     @Override
-    public final boolean d(tu6 tu6Var) {
-        byte b = this.a;
-        mg8 mg8Var = this.b;
-        switch (b) {
-            case 0:
-                return mg8Var.b.containsValue(tu6Var);
-            default:
-                return mg8Var.b.containsValue(tu6Var);
-        }
+    public final void onStart() {
+        super.onStart();
+        e41.a((FrameLayout) this.b, new zz((byte) 11));
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
-        mg8 mg8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (mg8Var = this.b).L) != null && o8Var.isShowing()) {
-            mg8Var.L.d(true);
+    public final void onStop() {
+        super.onStop();
+        e41.h((FrameLayout) this.b);
+    }
+
+    public final void y0() {
+        TextView textView = this.n1;
+        if (textView != null) {
+            int u0 = eyb.u0(eyb.Bi, this.H0);
+            if (!textView.isEnabled()) {
+                u0 &= Integer.MAX_VALUE;
+            }
+            if (textView.getCurrentTextColor() != u0) {
+                textView.setTextColor(u0);
+            }
         }
+    }
+
+    public final void z0(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig8.z0(boolean):void");
     }
 }

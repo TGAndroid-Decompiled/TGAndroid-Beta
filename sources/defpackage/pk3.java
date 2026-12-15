@@ -3,7 +3,7 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class pk3 extends nb6 {
+public final class pk3 extends ob6 {
     public boolean I;
     public boolean J;
     public ValueAnimator K;
@@ -25,12 +25,12 @@ public final class pk3 extends nb6 {
     }
 
     @Override
-    public final void a0(yj2 yj2Var, bh9 bh9Var) {
+    public final void a0(yj2 yj2Var, ch9 ch9Var) {
         boolean z = o21.a;
         try {
-            super.a0(yj2Var, bh9Var);
+            super.a0(yj2Var, ch9Var);
         } catch (IndexOutOfBoundsException e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             bm.f3(new ok3(this.L, (byte) 0));
         }
     }
@@ -70,18 +70,18 @@ public final class pk3 extends nb6 {
     }
 
     @Override
-    public final int n0(int r23, defpackage.yj2 r24, defpackage.bh9 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk3.n0(int, yj2, bh9):int");
+    public final int n0(int r23, defpackage.yj2 r24, defpackage.ch9 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk3.n0(int, yj2, ch9):int");
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, bh9 bh9Var, int i) {
+    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
         if (this.M.y3() && i == 1) {
-            super.u0(recyclerView, bh9Var, i);
+            super.u0(recyclerView, ch9Var, i);
             return;
         }
-        pb6 pb6Var = new pb6(recyclerView.getContext(), 0);
-        pb6Var.a = i;
-        v0(pb6Var);
+        qb6 qb6Var = new qb6(recyclerView.getContext(), 0);
+        qb6Var.a = i;
+        v0(qb6Var);
     }
 }

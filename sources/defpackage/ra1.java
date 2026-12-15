@@ -11,15 +11,15 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ra1 extends fic {
+public final class ra1 extends hic {
     public static final int b = 0;
 
     static {
-        fic.h(new fic());
+        hic.h(new hic());
     }
 
     @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
         int i;
         String str;
         byte b2;
@@ -29,12 +29,12 @@ public final class ra1 extends fic {
         boolean z3;
         ?? r12;
         int i3;
-        ta1 ta1Var = (ta1) gicVar.H;
+        ta1 ta1Var = (ta1) iicVar.H;
         sa1 sa1Var = (sa1) view;
-        View.OnClickListener onClickListener = gicVar.E;
+        View.OnClickListener onClickListener = iicVar.E;
         int i4 = sa1Var.a;
         sd0 sd0Var = sa1Var.b;
-        g49 g49Var = sa1Var.d;
+        h49 h49Var = sa1Var.d;
         ImageView imageView = sa1Var.c;
         boolean z4 = ta1Var.e;
         ArrayList arrayList = ta1Var.c;
@@ -46,7 +46,7 @@ public final class ra1 extends fic {
         }
         imageView.setImageResource(i);
         TLRPC.Message message = (TLRPC.Message) arrayList.get(0);
-        if (hi6.a0) {
+        if (ii6.a0) {
             str = "\u202b";
         } else {
             str = "";
@@ -54,13 +54,13 @@ public final class ra1 extends fic {
         if (arrayList.size() == 1) {
             StringBuilder m = o40.m(str, "  ");
             b2 = 1;
-            m.append(hi6.t(message.date));
+            m.append(ii6.t(message.date));
             spannableString = new SpannableString(m.toString());
             z2 = false;
         } else {
             b2 = 1;
             z2 = false;
-            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), hi6.t(message.date)));
+            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), ii6.t(message.date)));
         }
         byte b3 = ta1Var.d;
         Object obj = null;
@@ -71,13 +71,13 @@ public final class ra1 extends fic {
                         Drawable mutate = sa1Var.getContext().getResources().getDrawable(2131231943).mutate();
                         boolean z5 = z2;
                         mutate.setBounds(z5 ? 1 : 0, z5 ? 1 : 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                        mutate.setColorFilter(new PorterDuffColorFilter(cyb.v0(null, cyb.l7, z5), PorterDuff.Mode.MULTIPLY));
+                        mutate.setColorFilter(new PorterDuffColorFilter(eyb.v0(null, eyb.l7, z5), PorterDuff.Mode.MULTIPLY));
                         spannableString.setSpan(new ImageSpan(mutate, z5 ? 1 : 0), str.length(), str.length() + 1, 33);
                     }
                 } else {
                     Drawable mutate2 = sa1Var.getContext().getResources().getDrawable(2131231941).mutate();
                     mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                    mutate2.setColorFilter(new PorterDuffColorFilter(cyb.v0(null, cyb.l7, false), PorterDuff.Mode.MULTIPLY));
+                    mutate2.setColorFilter(new PorterDuffColorFilter(eyb.v0(null, eyb.l7, false), PorterDuff.Mode.MULTIPLY));
                     spannableString.setSpan(new ImageSpan(mutate2, 0), str.length(), str.length() + 1, 33);
                 }
             } else {
@@ -85,7 +85,7 @@ public final class ra1 extends fic {
                     Drawable mutate3 = sa1Var.getContext().getResources().getDrawable(2131231941).mutate();
                     i3 = 0;
                     mutate3.setBounds(0, 0, mutate3.getIntrinsicWidth(), mutate3.getIntrinsicHeight());
-                    ezb.x(g49Var, mutate3, cyb.u6, null, PorterDuff.Mode.MULTIPLY);
+                    gzb.x(h49Var, mutate3, eyb.u6, null, PorterDuff.Mode.MULTIPLY);
                     sa1Var.h = mutate3;
                 } else {
                     i3 = 0;
@@ -99,7 +99,7 @@ public final class ra1 extends fic {
                 i2 = 0;
                 mutate4.setBounds(0, 0, mutate4.getIntrinsicWidth(), mutate4.getIntrinsicHeight());
                 obj = null;
-                ezb.x(g49Var, mutate4, cyb.u6, null, PorterDuff.Mode.MULTIPLY);
+                gzb.x(h49Var, mutate4, eyb.u6, null, PorterDuff.Mode.MULTIPLY);
                 sa1Var.f = mutate4;
             } else {
                 i2 = 0;
@@ -118,21 +118,21 @@ public final class ra1 extends fic {
             if (arrayList2.size() > 3) {
                 sb.append(" ");
                 r12 = 0;
-                sb.append(hi6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
+                sb.append(ii6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
             } else {
                 r12 = 0;
             }
             ArrayList arrayList3 = new ArrayList(arrayList2);
-            arrayList3.add(dlc.h(i4).f());
-            g49Var.setAllowEmojiStatus(r12);
-            g49 g49Var2 = sa1Var.d;
+            arrayList3.add(glc.h(i4).f());
+            h49Var.setAllowEmojiStatus(r12);
+            h49 h49Var2 = sa1Var.d;
             if (!arrayList2.isEmpty()) {
                 obj = arrayList2.get(r12);
             }
-            g49Var2.z(obj, null, sb.toString(), spannableString, false, false);
+            h49Var2.z(obj, null, sb.toString(), spannableString, false, false);
             sd0Var.setVisibility(r12);
-            g49Var.n.f();
-            g49Var.e = true;
+            h49Var.n.f();
+            h49Var.e = true;
             int min = Math.min(3, arrayList3.size());
             for (int i6 = 0; i6 < min; i6++) {
                 sd0Var.b(i6, i4, (TLObject) arrayList3.get(i6));
@@ -142,18 +142,18 @@ public final class ra1 extends fic {
         } else {
             SpannableString spannableString2 = spannableString;
             z3 = false;
-            g49Var.setAllowEmojiStatus(true);
-            g49 g49Var3 = sa1Var.d;
+            h49Var.setAllowEmojiStatus(true);
+            h49 h49Var3 = sa1Var.d;
             if (!arrayList2.isEmpty()) {
                 obj = arrayList2.get(0);
             }
-            g49Var3.z(obj, null, null, spannableString2, false, false);
+            h49Var3.z(obj, null, null, spannableString2, false, false);
             sd0Var.setVisibility(8);
-            g49Var.e = false;
+            h49Var.e = false;
         }
         imageView.setTag(ta1Var);
         imageView.setOnClickListener(onClickListener);
-        boolean z6 = gicVar.e;
+        boolean z6 = iicVar.e;
         yi2 yi2Var = sa1Var.e;
         if (yi2Var == null) {
             return;
@@ -162,7 +162,7 @@ public final class ra1 extends fic {
     }
 
     @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
         return new sa1(context, i);
     }
 }

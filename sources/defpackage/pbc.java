@@ -1,51 +1,25 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class pbc extends fic {
-    public static final int b = 0;
+public final class pbc {
+    public static final pbc a;
+    public static final pbc b;
+    public static final pbc c;
+    public static final pbc[] d;
 
     static {
-        fic.h(new fic());
+        ?? r0 = new Enum("TOP", 0);
+        a = r0;
+        ?? r1 = new Enum("LEFT", 1);
+        b = r1;
+        ?? r3 = new Enum("BOTTOM", 2);
+        c = r3;
+        d = new pbc[]{r0, r1, r3};
     }
 
-    @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        boolean z2;
-        qbc qbcVar = (qbc) view;
-        boolean z3 = false;
-        if (gicVar.s) {
-            qbcVar.e();
-        } else {
-            Object obj = gicVar.H;
-            if (obj == null) {
-                if (gicVar.C == -2) {
-                    qbcVar.b(gicVar.r, gicVar.e);
-                } else {
-                    if ((gicVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    qbcVar.c(z2, gicVar.r, gicVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (!gicVar.J) {
-                    qbcVar.f((TLRPC.TL_forumTopic) obj, gicVar.e);
-                } else {
-                    qbcVar.a(gicVar.y, (TLRPC.TL_forumTopic) obj, gicVar.e);
-                }
-            }
-        }
-        if (wjcVar != null && wjcVar.l3 && qbcVar.F) {
-            z3 = true;
-        }
-        qbcVar.setReorder(z3);
+    public static pbc valueOf(String str) {
+        return (pbc) Enum.valueOf(pbc.class, str);
     }
 
-    @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new qbc(i, yxbVar, context);
+    public static pbc[] values() {
+        return (pbc[]) d.clone();
     }
 }

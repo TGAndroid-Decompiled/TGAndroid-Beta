@@ -1,17 +1,18 @@
 package defpackage;
-public final class vzd implements fz7 {
-    public static final vzd a = new Object();
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)));
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class vzd extends qr5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
+
+    public vzd(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void T(Status status) {
+        fbf.a(status, this.b, this.c);
     }
 }

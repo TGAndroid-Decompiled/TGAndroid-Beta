@@ -3,13 +3,13 @@ package defpackage;
 import android.content.Context;
 import android.view.ViewPropertyAnimator;
 import android.widget.TextView;
-public final class u42 extends wcb {
+public final class u42 extends xcb {
     public final byte L = 1;
     public final Object M;
 
-    public u42(z9c z9cVar, Context context, qo4 qo4Var) {
-        super(context, qo4Var, 0, null);
-        this.M = z9cVar;
+    public u42(bac bacVar, Context context, ro4 ro4Var) {
+        super(context, ro4Var, 0, null);
+        this.M = bacVar;
     }
 
     @Override
@@ -17,19 +17,19 @@ public final class u42 extends wcb {
         switch (this.L) {
             case 2:
                 super.e(z, z2);
-                z9c z9cVar = (z9c) this.M;
-                d8c d8cVar = z9cVar.n;
+                bac bacVar = (bac) this.M;
+                f8c f8cVar = bacVar.n;
                 float f = 1.0f;
                 if (z2) {
-                    ViewPropertyAnimator animate = ((TextView) d8cVar.d).animate();
+                    ViewPropertyAnimator animate = ((TextView) f8cVar.d).animate();
                     if (z) {
                         f = 0.0f;
                     }
                     animate.alpha(f).start();
                     return;
                 }
-                ((TextView) d8cVar.d).animate().cancel();
-                TextView textView = (TextView) z9cVar.n.d;
+                ((TextView) f8cVar.d).animate().cancel();
+                TextView textView = (TextView) bacVar.n.d;
                 if (z) {
                     f = 0.0f;
                 }
@@ -55,8 +55,8 @@ public final class u42 extends wcb {
     public final void onMeasure(int i, int i2) {
         switch (this.L) {
             case 1:
-                xca xcaVar = ((tca) this.M).d;
-                super.onMeasure(i, ct8.f(xcaVar.e, xcaVar.n - xcaVar.r.getPaddingTop(), 1073741824));
+                yca ycaVar = ((uca) this.M).d;
+                super.onMeasure(i, dt8.f(ycaVar.e, ycaVar.n - ycaVar.r.getPaddingTop(), 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -76,13 +76,13 @@ public final class u42 extends wcb {
         }
     }
 
-    public u42(int i, s83 s83Var, tca tcaVar, Context context) {
+    public u42(int i, s83 s83Var, uca ucaVar, Context context) {
         super(context, null, i, s83Var);
-        this.M = tcaVar;
+        this.M = ucaVar;
     }
 
-    public u42(h52 h52Var, Context context, qo4 qo4Var, yxb yxbVar) {
-        super(context, qo4Var, 1, yxbVar);
+    public u42(h52 h52Var, Context context, ro4 ro4Var, ayb aybVar) {
+        super(context, ro4Var, 1, aybVar);
         this.M = h52Var;
     }
 }

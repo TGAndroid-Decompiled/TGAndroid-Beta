@@ -1,64 +1,35 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class e9a extends AnimatorListenerAdapter {
+import android.content.Context;
+import android.view.View;
+public final class e9a extends View {
     public final byte a;
-    public final boolean b;
-    public final maa c;
+    public final Integer b;
 
-    public e9a(maa maaVar, boolean z, byte b) {
+    public e9a(Context context, Integer num, byte b) {
+        super(context);
         this.a = b;
-        this.c = maaVar;
-        this.b = z;
+        this.b = num;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        ArrayList arrayList;
-        ArrayList arrayList2;
+    public final void onMeasure(int i, int i2) {
         byte b = this.a;
-        int i2 = 8;
-        boolean z = this.b;
-        maa maaVar = this.c;
+        Integer num = this.b;
         switch (b) {
             case 0:
-                y8a y8aVar = maaVar.j0;
-                if (z) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                y8aVar.setVisibility(i);
-                i9a i9aVar = maaVar.i0;
-                if (!z) {
-                    i2 = 0;
-                }
-                i9aVar.setVisibility(i2);
-                maaVar.G1 = null;
-                if (!z && (arrayList2 = maaVar.C1) != null) {
-                    arrayList2.clear();
-                    ArrayList arrayList3 = maaVar.F1;
-                    if (arrayList3 != null) {
-                        arrayList3.clear();
-                    }
-                    maaVar.r0.E(false);
-                }
-                if (!z && (arrayList = maaVar.D1) != null) {
-                    arrayList.clear();
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
                     return;
                 }
                 return;
             default:
-                FrameLayout frameLayout = maaVar.k0;
-                if (z && maaVar.j0.getVisibility() == 0) {
-                    i2 = 0;
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
                 }
-                frameLayout.setVisibility(i2);
-                maaVar.J1 = null;
                 return;
         }
     }

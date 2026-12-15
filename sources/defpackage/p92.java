@@ -5,7 +5,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class p92 implements p44 {
+public final class p92 implements q44 {
     public final q92 a;
 
     public p92(q92 q92Var) {
@@ -44,7 +44,7 @@ public final class p92 implements p44 {
 
     @Override
     public final void j(int i) {
-        yo9 focusedEditTextOrNull;
+        zo9 focusedEditTextOrNull;
         boolean z = false;
         q92 q92Var = this.a;
         if (i != 0 && (focusedEditTextOrNull = q92Var.K.getFocusedEditTextOrNull()) != null) {
@@ -65,7 +65,7 @@ public final class p92 implements p44 {
 
     @Override
     public final boolean l() {
-        yo9 n0 = this.a.n0();
+        zo9 n0 = this.a.n0();
         if (n0 == null || n0.length() == 0) {
             return false;
         }
@@ -76,11 +76,11 @@ public final class p92 implements p44 {
     @Override
     public final void m(String str) {
         q92 q92Var = this.a;
-        yo9 n0 = q92Var.n0();
+        zo9 n0 = q92Var.n0();
         if (n0 != null) {
             int o0 = q92Var.o0(n0);
             try {
-                CharSequence m = qy3.m(str, n0.getPaint().getFontMetricsInt(), false, null, 0);
+                CharSequence m = ry3.m(str, n0.getPaint().getFontMetricsInt(), false, null, 0);
                 n0.setText(n0.getText().insert(o0, m));
                 int length = o0 + m.length();
                 n0.setSelection(length, length);
@@ -101,7 +101,7 @@ public final class p92 implements p44 {
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
         bn bnVar;
         q92 q92Var = this.a;
-        yo9 n0 = q92Var.n0();
+        zo9 n0 = q92Var.n0();
         if (n0 != null) {
             int o0 = q92Var.o0(n0);
             try {
@@ -149,7 +149,7 @@ public final class p92 implements p44 {
     }
 
     @Override
-    public final void g(kgc kgcVar) {
+    public final void g(mgc mgcVar) {
     }
 
     @Override
@@ -185,6 +185,6 @@ public final class p92 implements p44 {
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, wa7 wa7Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i) {
     }
 }

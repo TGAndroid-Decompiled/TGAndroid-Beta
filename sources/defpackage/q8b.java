@@ -1,72 +1,69 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-public final class q8b extends fic {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class q8b extends mf0 {
+    public cza H;
+    private Path I;
+    public final RectF J;
+    public final Drawable K;
 
-    static {
-        fic.h(new fic());
+    public q8b(Context context, Context context2) {
+        super(context);
+        this.I = new Path();
+        this.J = new RectF();
+        this.K = o40.e(context2, 2131231617);
     }
 
     @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        boolean z2;
-        int i;
-        int i2;
-        int i3;
-        r8b r8bVar = (r8b) view;
-        ImageView imageView = r8bVar.b;
-        jo joVar = r8bVar.a;
-        int i4 = r8bVar.c;
-        int i5 = gicVar.d;
-        if (i4 == i5) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final void dispatchDraw(Canvas canvas) {
+        q8b q8bVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        cza czaVar = this.H;
+        if (czaVar == null) {
+            czaVar = cza.e(this);
+            this.H = czaVar;
         }
-        r8bVar.c = i5;
-        joVar.c(gicVar.m, z2, true);
-        if (gicVar.r) {
-            i = cyb.i6;
+        if (czaVar != null) {
+            RectF rectF = this.J;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.I.rewind();
+            this.I.addRoundRect(rectF, bm.M(24.0f), bm.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.I);
+            q8bVar = this;
+            canvas2 = canvas;
+            this.H.c(canvas2, q8bVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
         } else {
-            i = cyb.A6;
+            q8bVar = this;
+            canvas2 = canvas;
         }
-        cyb.t0(i);
-        if (gicVar.r) {
-            i2 = cyb.i6;
-        } else {
-            i2 = cyb.A6;
-        }
-        ezb.U(joVar, i2, null);
-        if (gicVar.r) {
-            i3 = cyb.i6;
-        } else {
-            i3 = cyb.A6;
-        }
-        ezb.s(imageView, i3, null, PorterDuff.Mode.SRC_IN);
-        float f = 180.0f;
-        if (z2) {
-            ViewPropertyAnimator animate = imageView.animate();
-            if (gicVar.f) {
-                f = 0.0f;
-            }
-            animate.rotation(f).setDuration(340L).setInterpolator(f73.h);
-        } else {
-            if (gicVar.f) {
-                f = 0.0f;
-            }
-            imageView.setRotation(f);
-        }
-        r8bVar.d = z;
-        r8bVar.setWillNotDraw(!z);
+        int width = q8bVar.getWidth();
+        Drawable drawable = q8bVar.K;
+        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (q8bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + q8bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + q8bVar.getHeight()) / 2);
+        drawable.draw(canvas2);
     }
 
     @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new r8b(context);
+    public final void onAttachedToWindow() {
+        cza czaVar = this.H;
+        if (czaVar != null) {
+            czaVar.a(this);
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        cza czaVar = this.H;
+        if (czaVar != null) {
+            czaVar.b(this);
+        }
+        super.onDetachedFromWindow();
     }
 }

@@ -1,21 +1,59 @@
 package defpackage;
-public final class y74 extends a84 {
-    public final jc1 c;
-    public final c84 d;
+public abstract class y74 extends g03 {
+    public static final int f = 0;
+    public long c;
+    public boolean d;
+    public kt e;
 
-    public y74(c84 c84Var, long j, jc1 jc1Var) {
-        super(j);
-        this.d = c84Var;
-        this.c = jc1Var;
+    public final void f(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
+        }
+        long j3 = j2 - j;
+        this.c = j3;
+        if (j3 <= 0 && this.d) {
+            shutdown();
+        }
     }
 
-    @Override
-    public final void run() {
-        this.c.C(this.d);
+    public final void g(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
+        }
+        this.c = j + j2;
+        if (!z) {
+            this.d = true;
+        }
     }
 
-    @Override
-    public final String toString() {
-        return super.toString() + this.c;
+    public abstract long h();
+
+    public final boolean i() {
+        Object removeFirst;
+        kt ktVar = this.e;
+        if (ktVar == null) {
+            return false;
+        }
+        if (ktVar.isEmpty()) {
+            removeFirst = null;
+        } else {
+            removeFirst = ktVar.removeFirst();
+        }
+        as3 as3Var = (as3) removeFirst;
+        if (as3Var == null) {
+            return false;
+        }
+        as3Var.run();
+        return true;
     }
+
+    public abstract void shutdown();
 }

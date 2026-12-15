@@ -1,40 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-public final class aq4 extends ArrayAdapter {
-    public final gq4 a;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class aq4 extends Animation {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final hq4 e;
 
-    public aq4(gq4 gq4Var, Context context) {
-        super(context, 0);
-        this.a = gq4Var;
+    public aq4(hq4 hq4Var, float f, float f2, int i, byte b) {
+        this.a = b;
+        this.e = hq4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
     }
 
     @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        gq4 gq4Var = this.a;
-        fq4 fq4Var = gq4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = gq4Var.I.getWidth();
-        boolean z = false;
-        if (view != null) {
-            int i2 = fq4Var.b;
-            if (fq4Var.e.Q.j != null) {
-                z = true;
-            }
-            iq4.e(view, menuItem, z);
-        } else {
-            iq4 iq4Var = fq4Var.e.Q;
-            Context context = fq4Var.d;
-            up4 up4Var = iq4.p;
-            view = iq4Var.b(context, menuItem, true, false, false);
-            int i3 = fq4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        int i = this.d;
+        hq4 hq4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
+        switch (b) {
+            case 0:
+                float z = jo4.z(f2, f3, f, f3);
+                hq4Var.getClass();
+                hq4Var.i.setX(z + (hq4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                hq4Var.l.setAlpha(f4);
+                hq4Var.j.setAlpha(f4);
+                return;
+            default:
+                float z2 = jo4.z(f2, f3, f, f3);
+                hq4Var.getClass();
+                hq4Var.i.setX(z2 + (hq4Var.f.getWidth() - i));
+                hq4Var.l.setAlpha(f);
+                hq4Var.j.setAlpha(f);
+                return;
         }
-        view.setMinimumWidth(width);
-        return view;
     }
 }

@@ -38,7 +38,7 @@ public final class ct0 implements Runnable {
                 }
                 return;
             case 3:
-                ((xw3) obj).requestFocus();
+                ((yw3) obj).requestFocus();
                 return;
             case 4:
                 v11.u(((qw0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
@@ -59,7 +59,7 @@ public final class ct0 implements Runnable {
                     vy0Var.F();
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 8:
@@ -67,7 +67,7 @@ public final class ct0 implements Runnable {
                     ((oy0) obj).b.F();
                     return;
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                     return;
                 }
             case 9:
@@ -111,11 +111,11 @@ public final class ct0 implements Runnable {
                 ArrayList f1 = bm.f1();
                 File file = (File) f1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(goa.d0)) {
+                if (!TextUtils.isEmpty(hoa.d0)) {
                     int size = f1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) f1.get(i);
-                        if (file2.getAbsolutePath().startsWith(goa.d0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(hoa.d0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
@@ -125,7 +125,7 @@ public final class ct0 implements Runnable {
                     bm.f3(new ir0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), la2Var));
                     return;
                 } catch (Exception e3) {
-                    bg4.g(e3, true);
+                    cg4.g(e3, true);
                     return;
                 }
             case 16:
@@ -152,7 +152,7 @@ public final class ct0 implements Runnable {
                 return;
             case 20:
                 qc1 qc1Var = (qc1) obj;
-                if (ye6.e(512)) {
+                if (ze6.e(512)) {
                     qc1Var.invalidateSelf();
                     return;
                 }
@@ -196,7 +196,7 @@ public final class ct0 implements Runnable {
                     ah1Var.W = -1;
                 }
                 if (o21.a) {
-                    bg4.b("admin logs chatItemAnimator enable notifications");
+                    cg4.b("admin logs chatItemAnimator enable notifications");
                     return;
                 }
                 return;

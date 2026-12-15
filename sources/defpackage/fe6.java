@@ -1,13 +1,9 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.view.View;
 import android.widget.PopupWindow;
 public abstract class fe6 {
-    public static void a(PopupWindow popupWindow, Rect rect) {
-        popupWindow.setEpicenterBounds(rect);
-    }
-
-    public static void b(PopupWindow popupWindow, boolean z) {
-        popupWindow.setIsClippedToScreen(z);
+    public static int a(PopupWindow popupWindow, View view, int i, boolean z) {
+        return popupWindow.getMaxAvailableHeight(view, i, z);
     }
 }

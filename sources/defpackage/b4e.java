@@ -1,35 +1,48 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.location.LocationRequest;
-public final class b4e extends c4 {
-    public static final Parcelable.Creator<b4e> CREATOR = new zvd((byte) 28);
-    public final LocationRequest a;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+public final class b4e extends ConnectivityManager.NetworkCallback {
+    public final i4e a;
 
-    public b4e(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b4e.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof b4e) {
-            return h6f.a(this.a, ((b4e) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public b4e(i4e i4eVar) {
+        this.a = i4eVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.k(parcel, 1, this.a, i);
-        m9f.s(parcel, r);
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
+    }
+
+    @Override
+    public final void onLost(Network network) {
+        i4e i4eVar = this.a;
+        synchronized (i4eVar.h) {
+            if (i4eVar.d != null && i4eVar.e != null) {
+                i4e.j.b("the network is lost", new Object[0]);
+                if (i4eVar.e.remove(network)) {
+                    i4eVar.d.remove(network);
+                }
+                i4eVar.b();
+            }
+        }
+    }
+
+    @Override
+    public final void onUnavailable() {
+        i4e i4eVar = this.a;
+        synchronized (i4eVar.h) {
+            if (i4eVar.d != null && i4eVar.e != null) {
+                i4e.j.b("all networks are unavailable.", new Object[0]);
+                i4eVar.d.clear();
+                i4eVar.e.clear();
+                i4eVar.b();
+            }
+        }
+    }
+
+    @Override
+    public final void onAvailable(Network network) {
     }
 }

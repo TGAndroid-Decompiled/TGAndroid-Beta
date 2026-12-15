@@ -1,19 +1,17 @@
 package defpackage;
+public final class y9f implements gz7 {
+    public static final y9f a = new Object();
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class y9f {
-    public static void a(pq5 pq5Var) {
-        if (pq5Var != null) {
-            try {
-                oq5 oq5Var = (oq5) pq5Var;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(0);
-                oq5Var.a.transact(3006, obtain, null, 1);
-                obtain.recycle();
-            } catch (RemoteException unused) {
-            }
+    static {
+        l4c.y(l4c.p(zxd.class, new uvd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

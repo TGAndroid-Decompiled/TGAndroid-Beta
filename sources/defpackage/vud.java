@@ -1,17 +1,11 @@
 package defpackage;
-public final class vud implements fz7 {
-    public static final vud a = new Object();
+public final class vud {
+    public static final int a = 0;
 
     static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+        try {
+            Class.forName("com.google.protobuf.Extension");
+        } catch (ClassNotFoundException unused) {
         }
-        throw new ClassCastException();
     }
 }

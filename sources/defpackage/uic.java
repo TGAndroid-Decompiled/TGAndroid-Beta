@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class uic extends g03 {
-    public static final int c = 0;
+public final class uic extends fab {
+    public static final uic b = new fab(-1);
 }

@@ -1,29 +1,22 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class swc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final twc b;
+import android.content.Context;
+public final class swc extends hxb {
+    public final twc M;
 
-    public swc(twc twcVar, byte b) {
-        this.a = b;
-        this.b = twcVar;
+    public swc(twc twcVar, Context context) {
+        super(context);
+        this.M = twcVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        twc twcVar = this.b;
-        switch (b) {
-            case 0:
-                twcVar.getClass();
-                twcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                twcVar.a(twcVar.S, twcVar.T);
-                return;
-            default:
-                twcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                twcVar.invalidate();
-                return;
-        }
+    public final void onFirstFrameRendered() {
+        super.onFirstFrameRendered();
+        this.M.b();
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
     }
 }

@@ -1,60 +1,38 @@
 package defpackage;
-public final class ju7 extends ve3 {
-    public final lu7 F;
+public final class ju7 implements zmc {
+    public final boolean[] a;
+    public final int[] b;
+    public final boolean c;
+    public final yl4 d;
+    public final boolean e;
 
-    public ju7(lu7 lu7Var) {
-        this.F = lu7Var;
+    public ju7(boolean[] zArr, int[] iArr, boolean z, yl4 yl4Var, boolean z2) {
+        this.a = zArr;
+        this.b = iArr;
+        this.c = z;
+        this.d = yl4Var;
+        this.e = z2;
     }
 
     @Override
-    public final long K(long j, long j2, long j3) {
-        long j4;
-        long j5 = 0;
-        if (j > 0) {
-            j4 = 150;
-        } else {
-            j4 = 0;
+    public final void a(Object obj) {
+        yl4 yl4Var;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        boolean[] zArr = this.a;
+        if (!booleanValue) {
+            zArr[0] = true;
         }
-        if (j2 > 0 || j3 > 0) {
-            j5 = 150;
-        }
-        return j4 + j5;
-    }
-
-    @Override
-    public final long L() {
-        return 150L;
-    }
-
-    @Override
-    public final void M() {
-        za zaVar = this.F.a;
-        if (zaVar != null) {
-            zaVar.invalidate();
-        }
-    }
-
-    @Override
-    public final void O() {
-        za zaVar = this.F.a;
-        if (zaVar != null) {
-            zaVar.invalidate();
-        }
-    }
-
-    @Override
-    public final void P(eh9 eh9Var) {
-        za zaVar = this.F.a;
-        if (zaVar != null) {
-            zaVar.invalidate();
-        }
-    }
-
-    @Override
-    public final void Q() {
-        za zaVar = this.F.a;
-        if (zaVar != null) {
-            zaVar.invalidate();
+        int[] iArr = this.b;
+        int i = iArr[0] - 1;
+        iArr[0] = i;
+        if (i == 0 && !zArr[0] && this.c && (yl4Var = this.d) != null) {
+            nt7 nt7Var = (nt7) yl4Var.b;
+            if (!nt7Var.h) {
+                if (this.e) {
+                    nt7Var.t1(1, true);
+                }
+                bm.g3(new ms7(nt7Var, (byte) 3), 150L);
+            }
         }
     }
 }

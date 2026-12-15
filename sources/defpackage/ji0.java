@@ -14,9 +14,9 @@ public final class ji0 extends nc3 {
 
     public final boolean f(nc3 nc3Var) {
         ByteBuffer byteBuffer;
-        k7f.f(!nc3Var.getFlag(1073741824));
-        k7f.f(!nc3Var.hasSupplementalData());
-        k7f.f(!nc3Var.isEndOfStream());
+        m7f.f(!nc3Var.getFlag(1073741824));
+        m7f.f(!nc3Var.hasSupplementalData());
+        m7f.f(!nc3Var.isEndOfStream());
         if (i()) {
             if (this.s < this.w) {
                 ByteBuffer byteBuffer2 = nc3Var.c;

@@ -11,11 +11,11 @@ public final class dg3 extends fg3 implements Comparable {
     public final int x;
     public final int y;
 
-    public dg3(int i, zbc zbcVar, int i2, cg3 cg3Var, int i3, String str, String str2) {
-        super(i, zbcVar, i2);
+    public dg3(int i, bcc bccVar, int i2, cg3 cg3Var, int i3, String str, String str2) {
+        super(i, bccVar, i2);
         boolean z;
         boolean z2;
-        ii9 ii9Var;
+        ji9 ji9Var;
         int i4;
         int i5;
         int bitCount;
@@ -23,10 +23,10 @@ public final class dg3 extends fg3 implements Comparable {
         boolean z4;
         boolean z5;
         boolean z6 = false;
-        this.f = d37.c(i3, false);
+        this.f = e37.c(i3, false);
         int i6 = this.d.e;
         int i7 = cg3Var.C;
-        ii9 ii9Var2 = cg3Var.y;
+        ji9 ji9Var2 = cg3Var.y;
         int i8 = i6 & (~i7);
         if ((i8 & 1) != 0) {
             z = true;
@@ -41,16 +41,16 @@ public final class dg3 extends fg3 implements Comparable {
         }
         this.n = z2;
         if (str2 != null) {
-            ii9Var = yu5.u(str2);
-        } else if (ii9Var2.isEmpty()) {
-            ii9Var = yu5.u("");
+            ji9Var = zu5.u(str2);
+        } else if (ji9Var2.isEmpty()) {
+            ji9Var = zu5.u("");
         } else {
-            ii9Var = ii9Var2;
+            ji9Var = ji9Var2;
         }
         int i9 = 0;
         while (true) {
-            if (i9 < ii9Var.d) {
-                i4 = hg3.g(this.d, (String) ii9Var.get(i9), cg3Var.D);
+            if (i9 < ji9Var.d) {
+                i4 = hg3.g(this.d, (String) ji9Var.get(i9), cg3Var.D);
                 if (i4 > 0) {
                     break;
                 }
@@ -69,21 +69,21 @@ public final class dg3 extends fg3 implements Comparable {
             i5 = cg3Var.A;
         }
         int i10 = this.d.f;
-        r28 r28Var = hg3.l;
+        s28 s28Var = hg3.l;
         if (i10 != 0 && i10 == i5) {
             bitCount = Integer.MAX_VALUE;
         } else {
             bitCount = Integer.bitCount(i10 & i5);
         }
         this.w = bitCount;
-        hs4 hs4Var = this.d;
-        if ((hs4Var.f & 1088) != 0) {
+        is4 is4Var = this.d;
+        if ((is4Var.f & 1088) != 0) {
             z3 = true;
         } else {
             z3 = false;
         }
         this.E = z3;
-        int f = hg3.f(hs4Var, cg3Var.z);
+        int f = hg3.f(is4Var, cg3Var.z);
         this.x = f;
         if (hg3.h(str) == null) {
             z4 = true;
@@ -92,12 +92,12 @@ public final class dg3 extends fg3 implements Comparable {
         }
         int g = hg3.g(this.d, str, z4);
         this.y = g;
-        if (i4 <= 0 && ((!ii9Var2.isEmpty() || bitCount <= 0) && ((!ii9Var2.isEmpty() || f == Integer.MAX_VALUE) && !this.h && ((!this.n || g <= 0) && !cg3Var.x)))) {
+        if (i4 <= 0 && ((!ji9Var2.isEmpty() || bitCount <= 0) && ((!ji9Var2.isEmpty() || f == Integer.MAX_VALUE) && !this.h && ((!this.n || g <= 0) && !cg3Var.x)))) {
             z5 = false;
         } else {
             z5 = true;
         }
-        if (d37.c(i3, cg3Var.B0) && z5) {
+        if (e37.c(i3, cg3Var.B0) && z5) {
             z6 = true;
         }
         this.e = z6;
@@ -119,21 +119,21 @@ public final class dg3 extends fg3 implements Comparable {
         as2 c = as2.a.c(this.f, dg3Var.f);
         Integer valueOf = Integer.valueOf(this.r);
         Integer valueOf2 = Integer.valueOf(dg3Var.r);
-        dr7 dr7Var = dr7.b;
-        dr7 dr7Var2 = dr7.c;
-        as2 b = c.b(valueOf, valueOf2, dr7Var2);
+        er7 er7Var = er7.b;
+        er7 er7Var2 = er7.c;
+        as2 b = c.b(valueOf, valueOf2, er7Var2);
         int i = dg3Var.s;
         int i2 = this.s;
         as2 a = b.a(i2, i);
         int i3 = dg3Var.w;
         int i4 = this.w;
-        as2 c2 = a.a(i4, i3).b(Integer.valueOf(this.x), Integer.valueOf(dg3Var.x), dr7Var2).c(this.h, dg3Var.h);
+        as2 c2 = a.a(i4, i3).b(Integer.valueOf(this.x), Integer.valueOf(dg3Var.x), er7Var2).c(this.h, dg3Var.h);
         Boolean valueOf3 = Boolean.valueOf(this.n);
         Boolean valueOf4 = Boolean.valueOf(dg3Var.n);
         if (i2 != 0) {
-            dr7Var = dr7Var2;
+            er7Var = er7Var2;
         }
-        as2 a2 = c2.b(valueOf3, valueOf4, dr7Var).a(this.y, dg3Var.y);
+        as2 a2 = c2.b(valueOf3, valueOf4, er7Var).a(this.y, dg3Var.y);
         if (i4 == 0) {
             a2 = a2.d(this.E, dg3Var.E);
         }

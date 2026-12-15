@@ -1,11 +1,33 @@
 package defpackage;
-public abstract class ttd {
-    public static final xb4 a;
-    public static final xb4[] b;
+public final class ttd extends ltd {
+    public final d79 a;
 
-    static {
-        xb4 xb4Var = new xb4("moduleinstall", 7L);
-        a = xb4Var;
-        b = new xb4[]{xb4Var};
+    public ttd(d79 d79Var) {
+        this.a = d79Var;
+    }
+
+    @Override
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ttd) {
+            return this.a.equals(((ttd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
+    }
+
+    public final String toString() {
+        return jo4.x("Optional.of(", this.a.toString(), ")");
     }
 }

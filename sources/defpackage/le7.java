@@ -1,91 +1,56 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-public final class le7 implements Runnable {
-    public final byte a = 1;
-    public final lj7 b;
+public final class le7 implements RequestDelegate {
+    public final byte a;
+    public final mj7 b;
     public final long c;
-    public final int d;
-    public final long e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+    public final long d;
 
-    public le7(lj7 lj7Var, ArrayList arrayList, long j, TLRPC.updates_ChannelDifference updates_channeldifference, TLRPC.Chat chat, to6 to6Var, int i, long j2) {
-        this.b = lj7Var;
-        this.f = arrayList;
+    public le7(mj7 mj7Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = mj7Var;
         this.c = j;
-        this.h = updates_channeldifference;
-        this.n = chat;
-        this.r = to6Var;
-        this.d = i;
-        this.e = j2;
+        this.d = j2;
     }
 
     @Override
-    public final void run() {
-        int i = 0;
-        switch (this.a) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.d;
+        long j2 = this.c;
+        switch (b) {
             case 0:
-                lj7 lj7Var = this.b;
-                boolean[] zArr = (boolean[]) this.f;
-                zl7 zl7Var = (zl7) this.h;
-                long j = this.c;
-                ?? r8 = (Runnable[]) this.n;
-                long j2 = this.e;
-                int i2 = this.d;
-                zi7 zi7Var = (zi7) this.r;
-                if (!zArr[0]) {
-                    bm.f3(new lf(lj7Var, zArr, zl7Var.P(j), r8, j2, i2, zi7Var, (byte) 3));
+                mj7 mj7Var = this.b;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    mj7Var.W3(tL_messages_affectedMessages.pts, tL_messages_affectedMessages.pts_count, j2);
+                }
+                if (j != 0) {
+                    mj7Var.getMessagesStorage().u1(j);
                     return;
                 }
                 return;
             default:
-                lj7 lj7Var2 = this.b;
-                ArrayList arrayList = (ArrayList) this.f;
-                long j3 = this.c;
-                TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) this.h;
-                TLRPC.Chat chat = (TLRPC.Chat) this.n;
-                to6 to6Var = (to6) this.r;
-                int i3 = this.d;
-                long j4 = this.e;
-                if (!arrayList.isEmpty()) {
-                    SparseArray sparseArray = new SparseArray();
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        int i4 = i + 1;
-                        TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) obj;
-                        ArrayList arrayList2 = arrayList;
-                        long[] f2 = lj7Var2.getMessagesStorage().f2(tL_updateMessageID.random_id, -j3, null, tL_updateMessageID.id, 0, -1, 0);
-                        if (f2 != null) {
-                            sparseArray.put(tL_updateMessageID.id, f2);
-                        }
-                        i = i4;
-                        arrayList = arrayList2;
-                    }
-                    if (sparseArray.size() != 0) {
-                        bm.f3(new ag7(lj7Var2, sparseArray, (byte) 1));
+                mj7 mj7Var2 = this.b;
+                if (tLObject != null) {
+                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
+                    if (!tL_messages_peerDialogs.dialogs.isEmpty()) {
+                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
+                        tL_messages_dialogs.dialogs.addAll(tL_messages_peerDialogs.dialogs);
+                        tL_messages_dialogs.messages.addAll(tL_messages_peerDialogs.messages);
+                        tL_messages_dialogs.users.addAll(tL_messages_peerDialogs.users);
+                        tL_messages_dialogs.chats.addAll(tL_messages_peerDialogs.chats);
+                        mj7Var2.U3(tL_messages_dialogs, null, null, ((TLRPC.TL_dialog) tL_messages_peerDialogs.dialogs.get(0)).folder_id, 0, 1, mj7Var2.J4, false, false, false);
                     }
                 }
-                Utilities.d.b(new ug7(lj7Var2, updates_channeldifference, j3, chat, to6Var, i3, j4));
+                if (j2 != 0) {
+                    mj7Var2.getMessagesStorage().u1(j2);
+                }
+                mj7Var2.V0.e(j);
                 return;
         }
-    }
-
-    public le7(lj7 lj7Var, boolean[] zArr, zl7 zl7Var, long j, Runnable[] runnableArr, long j2, int i, zi7 zi7Var) {
-        this.b = lj7Var;
-        this.f = zArr;
-        this.h = zl7Var;
-        this.c = j;
-        this.n = runnableArr;
-        this.e = j2;
-        this.d = i;
-        this.r = zi7Var;
     }
 }

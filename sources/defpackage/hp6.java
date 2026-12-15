@@ -1,37 +1,38 @@
 package defpackage;
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
 import java.io.File;
-import java.io.FilterInputStream;
-import java.util.HashMap;
-public final class hp6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+import java.io.FileInputStream;
+public final class hp6 extends FileInputStream {
+    public final long a;
 
-    public final FilterInputStream a() {
-        String str;
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new gp6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        ip6 ip6Var = (ip6) hashMap.get("content-transfer-encoding");
-        String str2 = null;
-        if (ip6Var == null) {
-            str = null;
-        } else {
-            str = ip6Var.a;
+    public hp6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j > 0 && skip(j) != j) {
+            lm4.j("BoundedInputStream failed to skip");
+            throw null;
         }
-        if ("base64".equals(str)) {
-            return new Base64InputStream(bufferedInputStream, 0);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
         }
-        ip6 ip6Var2 = (ip6) hashMap.get("content-transfer-encoding");
-        if (ip6Var2 != null) {
-            str2 = ip6Var2.a;
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
         }
-        if ("quoted-printable".equalsIgnoreCase(str2)) {
-            return new jp6(bufferedInputStream, (byte) 0);
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
         }
-        return bufferedInputStream;
+        return super.read();
     }
 }

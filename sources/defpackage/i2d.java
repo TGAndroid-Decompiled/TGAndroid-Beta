@@ -1,25 +1,26 @@
 package defpackage;
-public final class i2d implements qv3 {
-    public final byte a;
-    public final o2d b;
 
-    public i2d(o2d o2dVar, byte b) {
-        this.a = b;
-        this.b = o2dVar;
-    }
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
+public final class i2d {
+    public final j2d a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile h2d e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    @Override
-    public final void a(mza mzaVar, float f, float f2) {
-        byte b = this.a;
-        o2d o2dVar = this.b;
-        switch (b) {
-            case 0:
-                o2dVar.c.setScaleX(f);
-                o2dVar.c.setScaleY(f);
-                return;
-            default:
-                o2dVar.Q = f2;
-                return;
-        }
+    public i2d(j2d j2dVar, Surface surface, int i) {
+        this.a = j2dVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

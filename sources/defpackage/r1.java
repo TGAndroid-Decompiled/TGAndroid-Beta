@@ -38,7 +38,7 @@ public final class r1 extends ClickableSpan {
                     }
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 2:
@@ -74,9 +74,9 @@ public final class r1 extends ClickableSpan {
                 return;
             case 7:
                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                m41 b0 = m41.b0(((iw8) this.c).d);
-                String M0 = hi6.M0(2131748639, null);
-                yxb resourceProvider = ((iw8) this.c).d.getResourceProvider();
+                m41 b0 = m41.b0(((jw8) this.c).d);
+                String M0 = ii6.M0(2131748639, null);
+                ayb resourceProvider = ((jw8) this.c).d.getResourceProvider();
                 b0.getClass();
                 if (!bm.F3()) {
                     b = new e41();
@@ -91,27 +91,27 @@ public final class r1 extends ClickableSpan {
             case 8:
                 try {
                     ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                    if (m41.a((f1c) this.c)) {
-                        m41.j((f1c) this.c).j();
+                    if (m41.a((h1c) this.c)) {
+                        m41.j((h1c) this.c).j();
                         return;
                     }
                     return;
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                     return;
                 }
             case 9:
                 URLSpan uRLSpan = (URLSpan) this.b;
-                xdc xdcVar = (xdc) this.c;
-                ymc ymcVar = xdcVar.J1;
-                if (ymcVar != null) {
-                    if (((Boolean) ymcVar.a(uRLSpan)).booleanValue()) {
-                        xdcVar.dismiss();
+                zdc zdcVar = (zdc) this.c;
+                anc ancVar = zdcVar.J1;
+                if (ancVar != null) {
+                    if (((Boolean) ancVar.a(uRLSpan)).booleanValue()) {
+                        zdcVar.dismiss();
                         return;
                     }
                     return;
                 }
-                e eVar = xdcVar.I1;
+                e eVar = zdcVar.I1;
                 if (eVar != null) {
                     dk.n0(eVar, uRLSpan.getURL(), false, false);
                     return;
@@ -150,7 +150,7 @@ public final class r1 extends ClickableSpan {
             case 6:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                textPaint.setColor(cyb.u0(cyb.pj, (yxb) obj));
+                textPaint.setColor(eyb.u0(eyb.pj, (ayb) obj));
                 return;
             case 8:
                 super.updateDrawState(textPaint);
@@ -158,10 +158,10 @@ public final class r1 extends ClickableSpan {
                 return;
             case 9:
                 int min = Math.min(textPaint.getAlpha(), (textPaint.getColor() >> 24) & 255);
-                if (!(((URLSpan) obj) instanceof kic)) {
+                if (!(((URLSpan) obj) instanceof mic)) {
                     textPaint.setUnderlineText(true);
                 }
-                textPaint.setColor(cyb.v0(null, cyb.e5, false));
+                textPaint.setColor(eyb.v0(null, eyb.e5, false));
                 textPaint.setAlpha(min);
                 return;
             case 10:

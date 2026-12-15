@@ -1,11 +1,20 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class xqa extends ViewOutlineProvider {
+import android.content.Context;
+import android.os.Bundle;
+public final class xqa extends pw1 {
+    public final rsa f;
+
+    public xqa(rsa rsaVar, Context context, gr5 gr5Var, Bundle bundle) {
+        super(context, gr5Var, bundle);
+        this.f = rsaVar;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), bm.M(24.0f) + view.getHeight(), bm.M(24.0f));
+    public final void b(boolean z) {
+        t7 t7Var = this.f.q0;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
+        }
     }
 }

@@ -1,36 +1,24 @@
 package defpackage;
-public final class fjf extends luf {
-    private static final fjf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public enum fjf implements mxd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-    static {
-        ?? lufVar = new luf();
-        zzb = lufVar;
-        luf.e(fjf.class, lufVar);
+    fjf(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object h(int i, luf lufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new kuf(zzb);
-                }
-                return new luf();
-            }
-            return new iwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", bm2.s, "zzh"});
-        }
-        return (byte) 1;
+    public final int zza() {
+        return this.a;
     }
 }

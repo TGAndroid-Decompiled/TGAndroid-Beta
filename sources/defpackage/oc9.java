@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.ArrayList;
 public interface oc9 {
-    void f(qc9 qc9Var, int i);
+    void b(ArrayList arrayList);
 }

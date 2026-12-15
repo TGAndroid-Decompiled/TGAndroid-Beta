@@ -42,9 +42,9 @@ public final class dg implements View.OnClickListener {
             case 0:
                 int[] iArr = (int[]) obj3;
                 AlertDialog$Builder alertDialog$Builder = (AlertDialog$Builder) obj2;
-                sx7 sx7Var = (sx7) obj;
+                tx7 tx7Var = (tx7) obj;
                 iArr[0] = ((Integer) view.getTag()).intValue();
-                SharedPreferences.Editor edit = lj7.s1(dlc.t0).Z3.edit();
+                SharedPreferences.Editor edit = mj7.s1(glc.t0).Z3.edit();
                 if (i == 1) {
                     edit.putInt("popupAll", iArr[0]);
                 } else if (i == 0) {
@@ -54,23 +54,23 @@ public final class dg implements View.OnClickListener {
                 }
                 edit.commit();
                 alertDialog$Builder.a.J0.run();
-                sx7Var.run();
+                tx7Var.run();
                 return;
             case 1:
                 ((ih1) obj3).T0(i, (ArrayList) obj2, (Integer) obj);
                 return;
             case 2:
                 c cVar = (c) obj3;
-                final byc bycVar = (byc) obj2;
-                ArrayList arrayList = bycVar.b;
-                tm8 tm8Var = (tm8) obj;
+                final dyc dycVar = (dyc) obj2;
+                ArrayList arrayList = dycVar.b;
+                um8 um8Var = (um8) obj;
                 cVar.getClass();
                 ArrayList arrayList2 = new ArrayList();
                 ArrayList arrayList3 = new ArrayList();
                 for (final int i2 = 0; i2 < arrayList.size(); i2++) {
                     Context context = cVar.a.getContext();
                     CharSequence charSequence = (CharSequence) arrayList.get(i2);
-                    if (i2 == bycVar.c) {
+                    if (i2 == dycVar.c) {
                         z = true;
                     } else {
                         z = false;
@@ -82,45 +82,45 @@ public final class dg implements View.OnClickListener {
                         public final void run() {
                             byte b2 = r3;
                             int i3 = i2;
-                            byc bycVar2 = bycVar;
+                            dyc dycVar2 = dycVar;
                             switch (b2) {
                                 case 0:
-                                    bycVar2.d.a(Integer.valueOf(i3));
+                                    dycVar2.d.a(Integer.valueOf(i3));
                                     return;
                                 default:
-                                    bycVar2.d.a(Integer.valueOf(i3));
+                                    dycVar2.d.a(Integer.valueOf(i3));
                                     return;
                             }
                         }
                     });
                 }
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = tm8Var.s;
-                Activity activity = tm8Var.a;
-                yxb yxbVar = tm8Var.r;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232591, 0, yxbVar, activity);
-                t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, 2131232067, hi6.M0(2131753742, null), false, tm8Var.r).setOnClickListener(new dc7(tm8Var, (byte) 22));
-                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(activity, yxbVar), h3f.o(-1, 8));
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = um8Var.s;
+                Activity activity = um8Var.a;
+                ayb aybVar = um8Var.r;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232591, 0, aybVar, activity);
+                t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, 2131232067, ii6.M0(2131753742, null), false, um8Var.r).setOnClickListener(new ec7(um8Var, (byte) 22));
+                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(activity, aybVar), j3f.o(-1, 8));
                 for (int i3 = 0; i3 < arrayList2.size(); i3++) {
                     View view2 = (View) arrayList2.get(i3);
-                    view2.setBackground(cyb.c0(cyb.p1(0.12f, cyb.u0(cyb.y8, yxbVar)), 2, -1));
+                    view2.setBackground(eyb.c0(eyb.p1(0.12f, eyb.u0(eyb.y8, aybVar)), 2, -1));
                     view2.setMinimumWidth(bm.M(220.0f));
-                    view2.setOnClickListener(new sm8(tm8Var, (Runnable) arrayList3.get(i3), (byte) 1));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(view2, h3f.o(-1, 44));
+                    view2.setOnClickListener(new tm8(um8Var, (Runnable) arrayList3.get(i3), (byte) 1));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(view2, j3f.o(-1, 44));
                 }
                 actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(actionBarPopupWindow$ActionBarPopupWindowLayout.b(actionBarPopupWindow$ActionBarPopupWindowLayout2));
                 return;
             case 3:
                 c cVar2 = (c) obj3;
-                final byc bycVar2 = (byc) obj2;
-                ArrayList arrayList4 = bycVar2.b;
-                o15 o15Var = (o15) obj;
+                final dyc dycVar2 = (dyc) obj2;
+                ArrayList arrayList4 = dycVar2.b;
+                p15 p15Var = (p15) obj;
                 cVar2.getClass();
                 ArrayList arrayList5 = new ArrayList();
                 ArrayList arrayList6 = new ArrayList();
                 for (final int i4 = 0; i4 < arrayList4.size(); i4++) {
                     Context context2 = cVar2.a.getContext();
                     CharSequence charSequence2 = (CharSequence) arrayList4.get(i4);
-                    if (i4 == bycVar2.c) {
+                    if (i4 == dycVar2.c) {
                         z2 = true;
                     } else {
                         z2 = false;
@@ -132,36 +132,36 @@ public final class dg implements View.OnClickListener {
                         public final void run() {
                             byte b2 = r3;
                             int i32 = i4;
-                            byc bycVar22 = bycVar2;
+                            dyc dycVar22 = dycVar2;
                             switch (b2) {
                                 case 0:
-                                    bycVar22.d.a(Integer.valueOf(i32));
+                                    dycVar22.d.a(Integer.valueOf(i32));
                                     return;
                                 default:
-                                    bycVar22.d.a(Integer.valueOf(i32));
+                                    dycVar22.d.a(Integer.valueOf(i32));
                                     return;
                             }
                         }
                     });
                 }
-                o15Var.h(arrayList5, arrayList6);
+                p15Var.h(arrayList5, arrayList6);
                 return;
             case 4:
-                uf5 uf5Var = (uf5) obj3;
+                vf5 vf5Var = (vf5) obj3;
                 ArrayList arrayList7 = (ArrayList) obj2;
                 TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) obj;
                 if (i < arrayList7.size()) {
-                    TLRPC.GroupCallParticipant groupCallParticipant2 = (TLRPC.GroupCallParticipant) uf5Var.P2.d.f(ab7.C1(groupCallParticipant.peer));
+                    TLRPC.GroupCallParticipant groupCallParticipant2 = (TLRPC.GroupCallParticipant) vf5Var.P2.d.f(bb7.C1(groupCallParticipant.peer));
                     if (groupCallParticipant2 != null) {
                         groupCallParticipant = groupCallParticipant2;
                     }
-                    uf5Var.m1(groupCallParticipant, ab7.C1(groupCallParticipant.peer), ((Integer) arrayList7.get(i)).intValue());
-                    ye5 ye5Var = uf5Var.Q4;
-                    if (ye5Var != null) {
-                        ye5Var.dismiss();
+                    vf5Var.m1(groupCallParticipant, bb7.C1(groupCallParticipant.peer), ((Integer) arrayList7.get(i)).intValue());
+                    ze5 ze5Var = vf5Var.Q4;
+                    if (ze5Var != null) {
+                        ze5Var.dismiss();
                         return;
                     } else if (((Integer) arrayList7.get(i)).intValue() != 9 && ((Integer) arrayList7.get(i)).intValue() != 10 && ((Integer) arrayList7.get(i)).intValue() != 11) {
-                        uf5Var.O0(true);
+                        vf5Var.O0(true);
                         return;
                     } else {
                         return;
@@ -175,7 +175,7 @@ public final class dg implements View.OnClickListener {
                 if (!o61Var.R) {
                     o61Var.setLoading(true);
                     int i5 = this.b;
-                    e88.a(context3, i5, new f(o61Var, context3, vy0Var, i5, (byte) 8));
+                    f88.a(context3, i5, new f(o61Var, context3, vy0Var, i5, (byte) 8));
                     return;
                 }
                 return;
@@ -187,26 +187,26 @@ public final class dg implements View.OnClickListener {
                 try {
                     bm.g(str);
                     if (i == profileActivity.P3) {
-                        m41.b0(profileActivity).i(hi6.M0(2131752736, null)).j();
+                        m41.b0(profileActivity).i(ii6.M0(2131752736, null)).j();
                     } else {
-                        m41.b0(profileActivity).i(hi6.M0(2131752668, null)).j();
+                        m41.b0(profileActivity).i(ii6.M0(2131752668, null)).j();
                     }
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             default:
-                z9c z9cVar = (z9c) obj3;
+                bac bacVar = (bac) obj3;
                 TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj2;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout[] actionBarPopupWindow$ActionBarPopupWindowLayoutArr = (ActionBarPopupWindow$ActionBarPopupWindowLayout[]) obj;
-                lj7 messagesController = z9cVar.getMessagesController();
-                long j = -z9cVar.a;
+                mj7 messagesController = bacVar.getMessagesController();
+                long j = -bacVar.a;
                 if (messagesController.p2(j, tL_forumTopic.id, null)) {
-                    z9cVar.getNotificationsController().G(j, tL_forumTopic.id, false);
-                    z9cVar.finishPreviewFragment();
-                    if (m41.a(z9cVar)) {
-                        m41.z(z9cVar, 4, 0, z9cVar.getResourceProvider()).j();
+                    bacVar.getNotificationsController().G(j, tL_forumTopic.id, false);
+                    bacVar.finishPreviewFragment();
+                    if (m41.a(bacVar)) {
+                        m41.z(bacVar, 4, 0, bacVar.getResourceProvider()).j();
                         return;
                     }
                     return;

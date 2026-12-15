@@ -1,152 +1,64 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
-public final class eic extends zbb {
-    public final int a = dlc.t0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
+public final class eic extends ReplacementSpan {
+    public final r04 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    public eic(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
-        }
+    public eic(r04 r04Var) {
+        z7f.a(r04Var, "metadata cannot be null");
+        this.b = r04Var;
     }
 
     @Override
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        i04.a().getClass();
+        r04 r04Var = this.b;
+        q9d q9dVar = r04Var.b;
+        Typeface typeface = paint.getTypeface();
+        paint.setTypeface((Typeface) q9dVar.d);
+        int i6 = r04Var.a << 1;
+        canvas.drawText((char[]) q9dVar.b, i6, 2, f, i4, paint);
+        paint.setTypeface(typeface);
     }
 
     @Override
-    public final void c(boolean z) {
-        this.b = z;
-    }
-
-    @Override
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = bm.M(8.5f);
-            i = getBounds().top;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        short s;
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        r04 r04Var = this.b;
+        om7 b = r04Var.b();
+        int a = b.a(14);
+        short s2 = 0;
+        if (a != 0) {
+            s = b.b.getShort(a + b.a);
         } else {
-            M = bm.M(9.3f);
-            i = getBounds().top;
+            s = 0;
         }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = cyb.a2;
-            paint.setAlpha(255);
+        this.c = abs / s;
+        om7 b2 = r04Var.b();
+        int a2 = b2.a(14);
+        if (a2 != 0) {
+            b2.b.getShort(a2 + b2.a);
         }
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(bm.M(3.0f) + i2, f, fArr[0] * bm.p, paint);
-        canvas.drawCircle(bm.M(9.0f) + i2, f, fArr[1] * bm.p, paint);
-        canvas.drawCircle(bm.M(15.0f) + i2, f, fArr[2] * bm.p, paint);
-        f();
-    }
-
-    @Override
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
+        om7 b3 = r04Var.b();
+        int a3 = b3.a(12);
+        if (a3 != 0) {
+            s2 = b3.b.getShort(a3 + b3.a);
         }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
-    }
-
-    public final void f() {
-        if (this.g) {
-            if (rv7.f(this.a).g() && !this.i) {
-                bm.g3(new cub(this, (byte) 24), 100L);
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + ((float) j);
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-                float[] fArr3 = this.c;
-                if (i2 > 0) {
-                    int i3 = (f2 > 320.0f ? 1 : (f2 == 320.0f ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (i3 <= 0) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
-                } else {
-                    fArr3[i] = 1.33f;
-                }
-            }
-            a();
+        short s3 = (short) (s2 * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+        return s3;
     }
 }

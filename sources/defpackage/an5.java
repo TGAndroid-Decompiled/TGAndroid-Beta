@@ -1,37 +1,26 @@
 package defpackage;
 
-import android.os.SystemClock;
 import java.util.List;
-public final class an5 extends fi0 {
-    public int h;
+public final class an5 extends ai0 {
+    public final List d;
+    public final long e;
 
-    @Override
-    public final void b(long j, long j2, long j3, List list, ys6[] ys6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!a(this.h, elapsedRealtime)) {
-            return;
-        }
-        for (int i = this.b - 1; i >= 0; i--) {
-            if (!a(i, elapsedRealtime)) {
-                this.h = i;
-                return;
-            }
-        }
-        prb.a();
+    public an5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
     }
 
     @Override
-    public final int d() {
-        return this.h;
+    public final long a() {
+        b();
+        return this.e + ((nn5) this.d.get((int) this.c)).e;
     }
 
     @Override
-    public final int o() {
-        return 0;
-    }
-
-    @Override
-    public final Object r() {
-        return null;
+    public final long d() {
+        b();
+        nn5 nn5Var = (nn5) this.d.get((int) this.c);
+        return this.e + nn5Var.e + nn5Var.c;
     }
 }

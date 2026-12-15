@@ -1,17 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public final class j2b implements View.OnClickListener {
+import android.content.DialogInterface;
+public final class j2b implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final s4b b;
+    public final t4b b;
 
-    public j2b(s4b s4bVar, byte b) {
+    public j2b(t4b t4bVar, byte b) {
         this.a = b;
-        this.b = s4bVar;
+        this.b = t4bVar;
     }
 
     @Override
-    public final void onClick(android.view.View r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j2b.onClick(android.view.View):void");
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        t4b t4bVar = this.b;
+        switch (b) {
+            case 0:
+                t4bVar.b2.setLoading(false);
+                return;
+            default:
+                t4bVar.b2.setLoading(false);
+                return;
+        }
     }
 }

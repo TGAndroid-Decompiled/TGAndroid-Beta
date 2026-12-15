@@ -1,16 +1,16 @@
 package defpackage;
+public final class zhd {
+    public final re6 a;
+    public final yb4[] b;
+    public final boolean c;
+    public final short d;
+    public final gi9 e;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class zhd extends ytb {
-    public final xtb d;
-
-    public zhd(xtb xtbVar, xb4[] xb4VarArr, boolean z, int i) {
-        super(xb4VarArr, z, i);
-        this.d = xtbVar;
-    }
-
-    @Override
-    public final void c(y55 y55Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(y55Var, taskCompletionSource);
+    public zhd(gi9 gi9Var, re6 re6Var, yb4[] yb4VarArr, boolean z, int i) {
+        this.e = gi9Var;
+        this.a = re6Var;
+        this.b = yb4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

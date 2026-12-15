@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import j$.util.Objects;
 import java.util.ArrayList;
-public class AnimatedPhoneNumberEditText extends pm5 {
+public class AnimatedPhoneNumberEditText extends qm5 {
     public static final int c2 = 0;
     public final ArrayList Q1;
     public final ArrayList R1;
@@ -22,7 +22,7 @@ public class AnimatedPhoneNumberEditText extends pm5 {
     public final ArrayList Y1;
     public Boolean Z1;
     public String a2;
-    public pg7 b2;
+    public qg7 b2;
 
     public AnimatedPhoneNumberEditText(Context context) {
         super(context);
@@ -51,7 +51,7 @@ public class AnimatedPhoneNumberEditText extends pm5 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((mza) obj).d();
+            ((nza) obj).d();
         }
         if (!z) {
             super.setHintText(str);
@@ -86,7 +86,7 @@ public class AnimatedPhoneNumberEditText extends pm5 {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                ((mza) obj).d();
+                ((nza) obj).d();
             }
             arrayList2.clear();
             this.Z1 = Boolean.valueOf(z);
@@ -106,7 +106,7 @@ public class AnimatedPhoneNumberEditText extends pm5 {
         }
         if (isEmpty) {
             int length = str2.length();
-            pg7 pg7Var = new pg7(this, z, str, (byte) 5);
+            qg7 qg7Var = new qg7(this, z, str, (byte) 5);
             Runnable runnable = this.b2;
             if (runnable != null) {
                 removeCallbacks(runnable);
@@ -119,21 +119,21 @@ public class AnimatedPhoneNumberEditText extends pm5 {
                 } else {
                     f = 1.0f;
                 }
-                mza mzaVar = new mza(Integer.valueOf(i2), this.W1);
+                nza nzaVar = new nza(Integer.valueOf(i2), this.W1);
                 float f3 = f2 * 100.0f;
-                nza nzaVar = new nza(f3);
-                nzaVar.b(500.0f);
-                nzaVar.a(1.0f);
-                nzaVar.i = f3;
-                mzaVar.m = nzaVar;
-                mzaVar.b = 100.0f * f;
-                mzaVar.c = true;
-                arrayList2.add(mzaVar);
+                oza ozaVar = new oza(f3);
+                ozaVar.b(500.0f);
+                ozaVar.a(1.0f);
+                ozaVar.i = f3;
+                nzaVar.m = ozaVar;
+                nzaVar.b = 100.0f * f;
+                nzaVar.c = true;
+                arrayList2.add(nzaVar);
                 arrayList.add(Float.valueOf(f));
-                postDelayed(new c1(mzaVar, (byte) 18), i2 * 5);
+                postDelayed(new c1(nzaVar, (byte) 18), i2 * 5);
             }
-            this.b2 = pg7Var;
-            postDelayed(pg7Var, (length * 5) + 150);
+            this.b2 = qg7Var;
+            postDelayed(qg7Var, (length * 5) + 150);
         }
     }
 

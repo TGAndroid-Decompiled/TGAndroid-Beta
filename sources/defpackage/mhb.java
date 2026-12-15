@@ -1,10 +1,6 @@
 package defpackage;
 public final class mhb {
-    public int a;
-    public String b;
-    public long c = -1;
-    public long d = -1;
-    public long e = -1;
-    public String f;
-    public int[] g;
+    public String a;
+    public int[] b;
+    public boolean c;
 }

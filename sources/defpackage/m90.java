@@ -13,7 +13,7 @@ public final class m90 {
             this.c = file;
             return;
         }
-        xad.f("Null sessionId");
+        zad.f("Null sessionId");
         throw null;
     }
 

@@ -1,14 +1,14 @@
 package defpackage;
 public abstract class oud {
-    public static final xb4 a;
-    public static final xb4 b;
-    public static final xb4[] c;
+    public static final Class a;
 
     static {
-        xb4 xb4Var = new xb4("EXECUTE", 1L);
-        a = xb4Var;
-        xb4 xb4Var2 = new xb4("INIT", 1L);
-        b = xb4Var2;
-        c = new xb4[]{xb4Var, xb4Var2};
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
+        }
+        a = cls;
     }
 }

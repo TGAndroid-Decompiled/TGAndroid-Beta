@@ -37,11 +37,11 @@ public final class t20 implements Runnable {
                 }
             default:
                 p30 p30Var2 = u20Var.I;
-                tpc tpcVar = MediaController.y().j0;
-                if (tpcVar == null) {
+                vpc vpcVar = MediaController.y().j0;
+                if (vpcVar == null) {
                     U = 0;
                 } else {
-                    U = tpcVar.U();
+                    U = vpcVar.U();
                 }
                 if (U != 0 && U != -9223372036854775807L) {
                     float f2 = p30Var2.x2;
@@ -63,18 +63,18 @@ public final class t20 implements Runnable {
                         f3 = 0.0f;
                     }
                     p30Var2.x2 = f3;
-                    ab7 ab7Var = MediaController.y().v0;
-                    if (ab7Var != null && ab7Var.K3()) {
-                        p30Var2.R0(ab7Var, false);
+                    bb7 bb7Var = MediaController.y().v0;
+                    if (bb7Var != null && bb7Var.K3()) {
+                        p30Var2.R0(bb7Var, false);
                     }
                     if (p30Var2.w2 == -1 && u20Var.w > 0) {
                         if (j3 > 200 || p30Var2.x2 == 0.0f) {
                             u20Var.y = currentTimeMillis;
                             if (p30Var2.x2 == 0.0f) {
                                 MediaController.y().f0(MediaController.y().v0, 0.0f);
-                                tpc tpcVar2 = MediaController.y().j0;
-                                if (tpcVar2 != null) {
-                                    tpcVar2.f0();
+                                vpc vpcVar2 = MediaController.y().j0;
+                                if (vpcVar2 != null) {
+                                    vpcVar2.f0();
                                 }
                             } else {
                                 MediaController.y().f0(MediaController.y().v0, f3);

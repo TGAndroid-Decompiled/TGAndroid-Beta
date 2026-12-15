@@ -72,15 +72,15 @@ public final class z6 implements PopupWindow.OnDismissListener {
                 i9Var.a = false;
                 return;
             case 5:
-                ((j56) obj).t1.d();
+                ((k56) obj).t1.d();
                 return;
             case 6:
-                ((r58) obj).j1.d();
+                ((s58) obj).j1.d();
                 return;
             default:
-                w5d w5dVar = (w5d) obj;
-                w5dVar.getViewTreeObserver().removeOnGlobalLayoutListener(w5dVar.I);
-                w5dVar.getViewTreeObserver().removeOnScrollChangedListener(w5dVar.J);
+                y5d y5dVar = (y5d) obj;
+                y5dVar.getViewTreeObserver().removeOnGlobalLayoutListener(y5dVar.I);
+                y5dVar.getViewTreeObserver().removeOnScrollChangedListener(y5dVar.J);
                 return;
         }
     }

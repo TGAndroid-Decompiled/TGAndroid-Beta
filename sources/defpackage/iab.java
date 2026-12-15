@@ -1,6 +1,6 @@
 package defpackage;
-public interface iab {
-    boolean a(Exception exc);
 
-    boolean b(rb0 rb0Var);
+import java.util.concurrent.atomic.AtomicReference;
+public final class iab {
+    public final AtomicReference a = new AtomicReference(null);
 }

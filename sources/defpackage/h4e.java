@@ -1,17 +1,42 @@
 package defpackage;
-public final class h4e implements fz7 {
-    public static final h4e a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
+public abstract class h4e {
+    public static hxe a;
+
+    public static el0 a(Bitmap bitmap) {
+        try {
+            hxe hxeVar = a;
+            l7f.i(hxeVar, "IBitmapDescriptorFactory is not initialized");
+            qle qleVar = (qle) hxeVar;
+            Parcel R = qleVar.R();
+            lwd.b(R, bitmap);
+            Parcel Q = qleVar.Q(R, 6);
+            kr5 T = iz7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new el0(T, (byte) 0);
+        } catch (RemoteException e) {
+            zad.g(e);
+            return null;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static el0 b(int i) {
+        try {
+            hxe hxeVar = a;
+            l7f.i(hxeVar, "IBitmapDescriptorFactory is not initialized");
+            qle qleVar = (qle) hxeVar;
+            Parcel R = qleVar.R();
+            R.writeInt(i);
+            Parcel Q = qleVar.Q(R, 1);
+            kr5 T = iz7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new el0(T, (byte) 0);
+        } catch (RemoteException e) {
+            zad.g(e);
+            return null;
         }
-        throw new ClassCastException();
     }
 }

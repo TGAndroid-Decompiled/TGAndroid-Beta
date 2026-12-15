@@ -42,7 +42,7 @@ public final class yi0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             return "";
         }
     }
@@ -51,7 +51,7 @@ public final class yi0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             return 0;
         }
     }
@@ -90,7 +90,7 @@ public final class yi0 {
             }
             this.h = true;
             this.g = false;
-            new xo5(new y0(this, runnable, (byte) 4)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+            new yo5(new y0(this, runnable, (byte) 4)).execute("https://telegram.org/dl/android/apk-public-beta.json");
         }
     }
 
@@ -98,7 +98,7 @@ public final class yi0 {
         if (!this.j && TextUtils.isEmpty(this.d)) {
             this.j = true;
             this.k = 0.0f;
-            rv7.e().k(rv7.W4, new Object[0]);
+            sv7.e().k(sv7.W4, new Object[0]);
             if (TextUtils.isEmpty(this.f)) {
                 if (!z) {
                     a(new wi0(this, (byte) 1), true);
@@ -108,7 +108,7 @@ public final class yi0 {
                     return;
                 }
             }
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new xmc(this) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new zmc(this) {
                 public final yi0 b;
 
                 {
@@ -125,11 +125,11 @@ public final class yi0 {
                             return;
                         default:
                             yi0Var.k = ((Float) obj).floatValue();
-                            rv7.e().k(300, new Object[0]);
+                            sv7.e().k(300, new Object[0]);
                             return;
                     }
                 }
-            }, new xmc(this) {
+            }, new zmc(this) {
                 public final yi0 b;
 
                 {
@@ -146,7 +146,7 @@ public final class yi0 {
                             return;
                         default:
                             yi0Var.k = ((Float) obj).floatValue();
-                            rv7.e().k(300, new Object[0]);
+                            sv7.e().k(300, new Object[0]);
                             return;
                     }
                 }

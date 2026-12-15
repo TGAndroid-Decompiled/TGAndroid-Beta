@@ -1,32 +1,55 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class gld extends c4 {
-    public static final Parcelable.Creator<gld> CREATOR = new mkd((byte) 11);
-    public final long a;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class gld extends ved {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    public gld(long j) {
-        this.a = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gld) || this.a != ((gld) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+    public gld(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        m9f.s(parcel, r);
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                fbf.a(status, Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void R(Status status, la8 la8Var) {
+        switch (this.b) {
+            case 0:
+                int i = w80.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (b) {
+                    taskCompletionSource.setResult(la8Var);
+                    return;
+                } else {
+                    taskCompletionSource.setException(b2e.a(status));
+                    return;
+                }
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                fbf.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
+        }
     }
 }

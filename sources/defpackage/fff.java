@@ -1,19 +1,47 @@
 package defpackage;
 public abstract class fff {
-    public static String a(int i) {
-        if (i != 100) {
-            if (i != 102) {
-                if (i != 104) {
-                    if (i == 105) {
-                        return "PASSIVE";
-                    }
-                    id8.h();
-                    return null;
-                }
-                return "LOW_POWER";
-            }
-            return "BALANCED_POWER_ACCURACY";
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-        return "HIGH_ACCURACY";
+        if (i >= 0) {
+            if (i2 < 0) {
+                hi6.j(qs9.j(i2, "negative size: "));
+                return;
+            }
+            a = gff.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = gff.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
+
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = gff.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return gff.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return gff.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        hi6.j(qs9.j(i2, "negative size: "));
+        return null;
     }
 }

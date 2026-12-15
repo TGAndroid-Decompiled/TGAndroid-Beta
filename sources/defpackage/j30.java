@@ -45,7 +45,7 @@ public abstract class j30 extends FrameLayout {
                 this.a[i].setAlpha(0.0f);
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], h3f.c(-1.0f, -2));
+            addView(this.a[i], j3f.c(-1.0f, -2));
         }
         this.d = new Matrix();
         Paint paint = new Paint(1);
@@ -181,7 +181,7 @@ public abstract class j30 extends FrameLayout {
                     break;
                 }
                 TextView textView = textViewArr[i];
-                if ((textView instanceof zr6) && ((zr6) textView).d) {
+                if ((textView instanceof as6) && ((as6) textView).d) {
                     this.s = -1;
                     break;
                 }
@@ -286,8 +286,8 @@ public abstract class j30 extends FrameLayout {
         TextView[] textViewArr;
         this.x = i;
         for (TextView textView : this.a) {
-            if (textView instanceof zr6) {
-                ((zr6) textView).setCustomPaddingRight(i);
+            if (textView instanceof as6) {
+                ((as6) textView).setCustomPaddingRight(i);
             }
         }
         invalidate();

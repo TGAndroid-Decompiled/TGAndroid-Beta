@@ -1,53 +1,90 @@
 package defpackage;
-public final class mu6 implements Runnable {
-    public final byte a;
-    public final ou6 b;
-    public final int c;
 
-    public mu6(ou6 ou6Var, int i, byte b) {
-        this.a = b;
-        this.b = ou6Var;
-        this.c = i;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class mu6 {
+    public lu6 A;
+    public CharSequence a;
+    public boolean b;
+    public String c;
+    public long d;
+    public TLRPC.Photo e;
+    public bb7 f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public long m;
+    public ArrayList n;
+    public wu6 o;
+    public ArrayList p;
+    public ArrayList q;
+    public ArrayList r;
+    public zoc s;
+    public long t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public long y;
+    public Boolean z;
+
+    public abstract String a();
+
+    public final boolean b() {
+        ArrayList arrayList;
+        if (!this.b) {
+            return false;
+        }
+        zoc zocVar = this.s;
+        if (zocVar != null && (zocVar.t || zocVar.a > 0 || zocVar.b > 0)) {
+            return true;
+        }
+        lu6 lu6Var = this.A;
+        if ((lu6Var == null || lu6Var.b()) && this.o == null && this.j == null && (((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null)) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ou6 ou6Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    ou6Var.b.o(i);
-                    return;
-                } catch (Exception e) {
-                    bg4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    ou6Var.b.o(i);
-                    return;
-                } catch (Exception e2) {
-                    bg4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    ou6Var.b.o(i);
-                    return;
-                } catch (Exception e3) {
-                    bg4.g(e3, true);
-                    return;
-                }
-            default:
-                try {
-                    ou6Var.b.o(i);
-                    return;
-                } catch (Exception e4) {
-                    bg4.g(e4, true);
-                    return;
-                }
+    public final boolean c() {
+        Boolean bool = this.z;
+        if (bool == null) {
+            return hoa.d1;
         }
+        return bool.booleanValue();
+    }
+
+    public boolean d() {
+        if ((this instanceof uu6) && ((uu6) this).d()) {
+            return true;
+        }
+        return false;
+    }
+
+    public void e() {
+        this.a = null;
+        this.g = null;
+        this.e = null;
+        this.f = null;
+        this.c = null;
+        this.i = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.k = null;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = 0;
+        this.p = null;
+        this.s = null;
+        this.n = null;
+        this.o = null;
+        this.r = null;
+        this.A = null;
+        this.z = null;
     }
 }

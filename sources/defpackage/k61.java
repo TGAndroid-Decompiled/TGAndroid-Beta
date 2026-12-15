@@ -9,7 +9,7 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.view.MotionEvent;
-public class k61 extends fd6 {
+public class k61 extends gd6 {
     private final Path M;
     public final RectF N;
     public l61 O;
@@ -101,8 +101,8 @@ public class k61 extends fd6 {
         return true;
     }
 
-    public k61(Context context, yxb yxbVar) {
-        super(context, yxbVar);
+    public k61(Context context, ayb aybVar) {
+        super(context, aybVar);
         this.M = new Path();
         this.N = new RectF();
     }

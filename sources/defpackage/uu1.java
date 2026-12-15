@@ -21,7 +21,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.l;
 import org.telegram.ui.Components.r;
-public final class uu1 extends mwa {
+public final class uu1 extends nwa {
     public int U;
     public int V;
     public int W;
@@ -41,15 +41,15 @@ public final class uu1 extends mwa {
     public ColorDrawable n0;
     public final gw1 o0;
 
-    public uu1(gw1 gw1Var, Context context, fr5 fr5Var) {
-        super(context, fr5Var);
+    public uu1(gw1 gw1Var, Context context, gr5 gr5Var) {
+        super(context, gr5Var);
         this.o0 = gw1Var;
         this.U = 0;
         this.a0 = new ArrayList();
         this.b0 = new ArrayList();
         this.c0 = new ArrayList();
         this.d0 = new ArrayList();
-        this.g0 = new hp5(this) {
+        this.g0 = new ip5(this) {
             public final uu1 b;
 
             {
@@ -57,9 +57,9 @@ public final class uu1 extends mwa {
             }
 
             @Override
-            public final void a(sob sobVar, RectF rectF) {
+            public final void a(vob vobVar, RectF rectF) {
                 byte b = r2;
-                sobVar.b = true;
+                vobVar.b = true;
             }
 
             @Override
@@ -130,7 +130,7 @@ public final class uu1 extends mwa {
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, cyb.j0(cyb.p1(f * 0.85f, gw1Var3.getThemedColor(cyb.X5))));
+                                canvas.drawRect(rectF2, eyb.j0(eyb.p1(f * 0.85f, gw1Var3.getThemedColor(eyb.X5))));
                             }
                             em0.b(uu1Var.g0, canvas, rectF, gw1Var3.A0, uu1Var, i2);
                             cv cvVar = gw1Var3.a4;
@@ -155,7 +155,7 @@ public final class uu1 extends mwa {
                 }
             }
         };
-        this.h0 = new hp5(this) {
+        this.h0 = new ip5(this) {
             public final uu1 b;
 
             {
@@ -163,9 +163,9 @@ public final class uu1 extends mwa {
             }
 
             @Override
-            public final void a(sob sobVar, RectF rectF) {
+            public final void a(vob vobVar, RectF rectF) {
                 byte b = r2;
-                sobVar.b = true;
+                vobVar.b = true;
             }
 
             @Override
@@ -236,7 +236,7 @@ public final class uu1 extends mwa {
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, cyb.j0(cyb.p1(f * 0.85f, gw1Var3.getThemedColor(cyb.X5))));
+                                canvas.drawRect(rectF2, eyb.j0(eyb.p1(f * 0.85f, gw1Var3.getThemedColor(eyb.X5))));
                             }
                             em0.b(uu1Var.g0, canvas, rectF, gw1Var3.A0, uu1Var, i2);
                             cv cvVar = gw1Var3.a4;
@@ -282,13 +282,13 @@ public final class uu1 extends mwa {
             }
             nt1Var.setTranslationY(i);
         }
-        um5 um5Var = gw1Var.L1;
-        if (um5Var != null) {
-            um5Var.setTranslationY(0.0f);
+        vm5 vm5Var = gw1Var.L1;
+        if (vm5Var != null) {
+            vm5Var.setTranslationY(0.0f);
         }
-        um5 um5Var2 = gw1Var.K1;
-        if (um5Var2 != null) {
-            um5Var2.setTranslationY(0.0f);
+        vm5 vm5Var2 = gw1Var.K1;
+        if (vm5Var2 != null) {
+            vm5Var2.setTranslationY(0.0f);
         }
         gw1Var.f1.setTranslationY(0.0f);
         gw1Var.R.setTranslationY(0.0f);
@@ -334,10 +334,10 @@ public final class uu1 extends mwa {
         boolean z;
         boolean z2;
         gw1 gw1Var = this.o0;
-        y5d y5dVar = gw1Var.Y;
-        d55 c = y5dVar.c(drawable);
-        float B = bm.B(y5dVar.b(c));
-        float B2 = bm.B(y5dVar.a(c));
+        a6d a6dVar = gw1Var.Y;
+        e55 c = a6dVar.c(drawable);
+        float B = bm.B(a6dVar.b(c));
+        float B2 = bm.B(a6dVar.a(c));
         int i = 0;
         if (B <= 0.721f) {
             z = true;
@@ -352,9 +352,9 @@ public final class uu1 extends mwa {
         }
         gw1Var.Fc = z2;
         gw1Var.N.a = c;
-        m55 m55Var = gw1Var.J;
-        if (m55Var != null) {
-            Iterator it = m55Var.w.iterator();
+        n55 n55Var = gw1Var.J;
+        if (n55Var != null) {
+            Iterator it = n55Var.w.iterator();
             while (it.hasNext()) {
                 pm0 pm0Var = ((rm0) it.next()).j0;
                 if (pm0Var != null) {
@@ -362,9 +362,9 @@ public final class uu1 extends mwa {
                 }
             }
         }
-        m55 m55Var2 = gw1Var.K;
-        if (m55Var2 != null) {
-            Iterator it2 = m55Var2.w.iterator();
+        n55 n55Var2 = gw1Var.K;
+        if (n55Var2 != null) {
+            Iterator it2 = n55Var2.w.iterator();
             while (it2.hasNext()) {
                 pm0 pm0Var2 = ((rm0) it2.next()).j0;
                 if (pm0Var2 != null) {
@@ -375,7 +375,7 @@ public final class uu1 extends mwa {
         q02 q02Var = gw1Var.Z;
         if (q02Var != null) {
             if (gw1Var.Q7()) {
-                i = gw1Var.getThemedColor(cyb.pa);
+                i = gw1Var.getThemedColor(eyb.pa);
             }
             q02Var.setOverlayColor(i);
             gw1Var.Z.invalidate();
@@ -446,7 +446,7 @@ public final class uu1 extends mwa {
     public final boolean U(View view) {
         if (view != this.M) {
             gw1 gw1Var = this.o0;
-            if (view != gw1Var.N2 && view != gw1Var.F1 && view != gw1Var.L9 && view != gw1Var.Z && view != gw1Var.Z3 && view != gw1Var.n0 && !(view instanceof kva)) {
+            if (view != gw1Var.N2 && view != gw1Var.F1 && view != gw1Var.L9 && view != gw1Var.Z && view != gw1Var.Z3 && view != gw1Var.n0 && !(view instanceof lva)) {
                 return false;
             }
             return true;
@@ -523,9 +523,9 @@ public final class uu1 extends mwa {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         float f;
         gw1 gw1Var = this.o0;
-        sac sacVar = gw1Var.n0;
-        if (view != sacVar && ((view == null || (view != this.M && view != this.N)) && view != gw1Var.Z && !(view instanceof kva) && sacVar != null)) {
-            f = sacVar.getProgress() * gw1Var.n0.getContentWidth();
+        uac uacVar = gw1Var.n0;
+        if (view != uacVar && ((view == null || (view != this.M && view != this.N)) && view != gw1Var.Z && !(view instanceof lva) && uacVar != null)) {
+            f = uacVar.getProgress() * gw1Var.n0.getContentWidth();
         } else {
             f = 0.0f;
         }
@@ -544,7 +544,7 @@ public final class uu1 extends mwa {
     }
 
     public Drawable getCompactBackground() {
-        int themedColor = this.o0.getThemedColor(cyb.oa);
+        int themedColor = this.o0.getThemedColor(eyb.oa);
         ColorDrawable colorDrawable = this.n0;
         if (colorDrawable == null || colorDrawable.getColor() != themedColor) {
             this.n0 = new ColorDrawable(themedColor);
@@ -588,20 +588,20 @@ public final class uu1 extends mwa {
 
     @Override
     public final void onAttachedToWindow() {
-        fr5 fr5Var;
-        fr5 fr5Var2;
-        fr5 fr5Var3;
+        gr5 gr5Var;
+        gr5 gr5Var2;
+        gr5 gr5Var3;
         es1 es1Var;
         super.onAttachedToWindow();
         gw1 gw1Var = this.o0;
         if (!gw1Var.rb) {
-            fr5Var = ((e) gw1Var).parentLayout;
-            if (fr5Var != null) {
-                fr5Var2 = ((e) gw1Var).parentLayout;
-                if (((ActionBarLayout) fr5Var2).b) {
+            gr5Var = ((e) gw1Var).parentLayout;
+            if (gr5Var != null) {
+                gr5Var2 = ((e) gw1Var).parentLayout;
+                if (((ActionBarLayout) gr5Var2).b) {
                     kb kbVar = this.I;
-                    fr5Var3 = ((e) gw1Var).parentLayout;
-                    kbVar.b = (FrameLayout) fr5Var3.getView().getParent().getParent().getParent().getParent();
+                    gr5Var3 = ((e) gw1Var).parentLayout;
+                    kbVar.b = (FrameLayout) gr5Var3.getView().getParent().getParent().getParent().getParent();
                 }
             }
         } else {
@@ -609,8 +609,8 @@ public final class uu1 extends mwa {
         }
         this.I.c();
         gw1Var.a0.setAdjustPanLayoutHelper(this.I);
-        ab7 ab7Var = MediaController.y().v0;
-        if (ab7Var != null && ((ab7Var.i4() || ab7.N4(ab7Var.k)) && ab7Var.T == 0 && ab7.B0(ab7Var.k) == gw1Var.l6)) {
+        bb7 bb7Var = MediaController.y().v0;
+        if (bb7Var != null && ((bb7Var.i4() || bb7.N4(bb7Var.k)) && bb7Var.T == 0 && bb7.B0(bb7Var.k) == gw1Var.l6)) {
             MediaController.y().o0(gw1Var.d6(false), gw1Var.M8, gw1Var.K8, true);
         }
         hf2 hf2Var = gw1Var.ra;
@@ -620,7 +620,7 @@ public final class uu1 extends mwa {
             if (qmVar != null && (es1Var = hf2Var.b0) != null) {
                 qmVar.b(es1Var);
             }
-            rv7.f(hf2Var.f0).b(hf2Var, 2);
+            sv7.f(hf2Var.f0).b(hf2Var, 2);
         }
         gw1Var.Za.i();
     }
@@ -633,7 +633,7 @@ public final class uu1 extends mwa {
         gw1 gw1Var = this.o0;
         hf2 hf2Var = gw1Var.ra;
         if (hf2Var != null) {
-            rv7.f(hf2Var.f0).n(hf2Var, 2);
+            sv7.f(hf2Var.f0).n(hf2Var, 2);
             hf2Var.G.K();
             qm qmVar = hf2Var.m0;
             if (qmVar != null && (es1Var = hf2Var.b0) != null) {

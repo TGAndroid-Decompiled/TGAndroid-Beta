@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.graphics.Canvas;
-public final class vab extends vbb {
+public final class vab extends ebb {
     @Override
     public final void onDraw(Canvas canvas) {
         if (getTranslationY() != 0.0f) {
-            canvas.drawColor(cyb.v0(null, cyb.X5, false));
+            canvas.drawColor(eyb.v0(null, eyb.X5, false));
         }
         super.onDraw(canvas);
     }

@@ -1,10 +1,15 @@
 package defpackage;
-public final class m1c {
-    public final Object[] a;
-    public final zz2[] b;
+public abstract class m1c {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    public m1c(int i, d03 d03Var) {
-        this.a = new Object[i];
-        this.b = new zz2[i];
+    public static y74 a() {
+        ThreadLocal threadLocal = a;
+        y74 y74Var = (y74) threadLocal.get();
+        if (y74Var == null) {
+            am0 am0Var = new am0(Thread.currentThread());
+            threadLocal.set(am0Var);
+            return am0Var;
+        }
+        return y74Var;
     }
 }

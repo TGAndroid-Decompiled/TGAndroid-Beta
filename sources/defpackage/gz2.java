@@ -15,9 +15,9 @@ public interface gz2 {
 
     boolean F();
 
-    s06 G(ViewGroup viewGroup);
+    t06 G(ViewGroup viewGroup);
 
-    void J(jga jgaVar);
+    void J(kga kgaVar);
 
     void K(Object obj, Object obj2);
 
@@ -83,7 +83,7 @@ public interface gz2 {
 
     void w(String str);
 
-    ab7 x();
+    bb7 x();
 
     boolean y();
 

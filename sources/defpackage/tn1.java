@@ -19,7 +19,7 @@ public final class tn1 implements View.OnClickListener {
             case 0:
                 gw1 gw1Var = this.b;
                 if (gw1Var.getParentActivity() != null && gw1Var.getParentActivity() != null) {
-                    new l14(gw1Var, gw1Var.getParentActivity(), gw1Var.Ga, this.c).show();
+                    new m14(gw1Var, gw1Var.getParentActivity(), gw1Var.Ga, this.c).show();
                     gw1Var.L5(true);
                     return;
                 }

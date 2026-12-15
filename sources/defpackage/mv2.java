@@ -11,7 +11,7 @@ public final class mv2 extends c4 {
     public final String d;
     public final Integer e;
     public static final mv2 f = new mv2(0, null, null);
-    public static final Parcelable.Creator<mv2> CREATOR = new mkd((byte) 2);
+    public static final Parcelable.Creator<mv2> CREATOR = new okd((byte) 2);
 
     public mv2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
         this.a = i;
@@ -115,7 +115,7 @@ public final class mv2 extends c4 {
             return false;
         }
         mv2 mv2Var = (mv2) obj;
-        if (this.b == mv2Var.b && h6f.a(this.c, mv2Var.c) && h6f.a(this.d, mv2Var.d) && h6f.a(this.e, mv2Var.e)) {
+        if (this.b == mv2Var.b && j6f.a(this.c, mv2Var.c) && j6f.a(this.d, mv2Var.d) && j6f.a(this.e, mv2Var.e)) {
             return true;
         }
         return false;
@@ -126,25 +126,25 @@ public final class mv2 extends c4 {
     }
 
     public final String toString() {
-        xt4 xt4Var = new xt4(this);
-        xt4Var.e(d(this.b), "statusCode");
-        xt4Var.e(this.c, "resolution");
-        xt4Var.e(this.d, "message");
-        xt4Var.e(this.e, "clientMethodKey");
-        return xt4Var.toString();
+        yt4 yt4Var = new yt4(this);
+        yt4Var.e(d(this.b), "statusCode");
+        yt4Var.e(this.c, "resolution");
+        yt4Var.e(this.d, "message");
+        yt4Var.e(this.e, "clientMethodKey");
+        return yt4Var.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        m9f.q(parcel, 2, 4);
+        o9f.q(parcel, 2, 4);
         parcel.writeInt(this.b);
-        m9f.k(parcel, 3, this.c, i);
-        m9f.l(parcel, 4, this.d);
-        m9f.i(parcel, 5, this.e);
-        m9f.s(parcel, r);
+        o9f.k(parcel, 3, this.c, i);
+        o9f.l(parcel, 4, this.d);
+        o9f.i(parcel, 5, this.e);
+        o9f.s(parcel, r);
     }
 
     public mv2(int i, PendingIntent pendingIntent, String str) {

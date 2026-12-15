@@ -1,7 +1,21 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class evf extends Binder implements fvf, IInterface {
-    public static final int a = 0;
+import java.io.Serializable;
+public enum evf {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(ptf.class, ptf.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    evf(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

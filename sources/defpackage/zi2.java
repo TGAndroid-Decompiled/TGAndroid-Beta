@@ -196,98 +196,98 @@ public final class zi2 extends AnimatorListenerAdapter {
                 }
                 return;
             case 16:
-                lx3 lx3Var = (lx3) obj;
-                lx3Var.O = false;
-                lx3Var.d.setTranslationY(0.0f);
-                lx3Var.d.setAlpha(0.0f);
-                lx3Var.c();
-                lx3Var.V = 0.0f;
-                lx3Var.k();
+                mx3 mx3Var = (mx3) obj;
+                mx3Var.O = false;
+                mx3Var.d.setTranslationY(0.0f);
+                mx3Var.d.setAlpha(0.0f);
+                mx3Var.c();
+                mx3Var.V = 0.0f;
+                mx3Var.k();
                 return;
             case 17:
-                ((gy3) obj).a.E1 = false;
+                ((hy3) obj).a.E1 = false;
                 return;
             case 18:
                 super.onAnimationEnd(animator);
-                ((e14) obj).d = null;
+                ((f14) obj).d = null;
                 return;
             case 19:
-                ((o54) obj).a0 = null;
+                ((p54) obj).a0 = null;
                 return;
             case 20:
                 super.onAnimationEnd(animator);
-                ((x44) obj).n = null;
+                ((y44) obj).n = null;
                 return;
             case 21:
-                g64 g64Var = (g64) obj;
-                if (g64Var.w == animator) {
-                    g64Var.w = null;
+                h64 h64Var = (h64) obj;
+                if (h64Var.w == animator) {
+                    h64Var.w = null;
                     return;
                 }
                 return;
             case 22:
-                ed4 ed4Var = (ed4) obj;
-                if (ed4Var.m0 == animator) {
-                    ed4Var.m0 = null;
-                    ed4Var.l0 = 1.0f;
-                    ed4Var.w0 = false;
-                    ed4Var.z0 = false;
-                    ed4Var.w();
-                    ed4Var.requestLayout();
-                    ed4Var.invalidate();
+                fd4 fd4Var = (fd4) obj;
+                if (fd4Var.m0 == animator) {
+                    fd4Var.m0 = null;
+                    fd4Var.l0 = 1.0f;
+                    fd4Var.w0 = false;
+                    fd4Var.z0 = false;
+                    fd4Var.w();
+                    fd4Var.requestLayout();
+                    fd4Var.invalidate();
                     return;
                 }
                 return;
             case 23:
-                ((z24) obj).run();
+                ((a34) obj).run();
                 return;
             case 24:
-                ud4 ud4Var = (ud4) ((nd4) obj).d;
-                ud4Var.H = -1;
-                ud4Var.I = 1.0f;
-                while (i < ud4Var.getChildCount()) {
-                    ud4Var.getChildAt(i).setAlpha(1.0f);
-                    ud4Var.getChildAt(i).setTranslationY(0.0f);
+                vd4 vd4Var = (vd4) ((od4) obj).d;
+                vd4Var.H = -1;
+                vd4Var.I = 1.0f;
+                while (i < vd4Var.getChildCount()) {
+                    vd4Var.getChildAt(i).setAlpha(1.0f);
+                    vd4Var.getChildAt(i).setTranslationY(0.0f);
                     i++;
                 }
-                ud4Var.requestLayout();
+                vd4Var.requestLayout();
                 return;
             case 25:
-                ud4 ud4Var2 = (ud4) obj;
-                ud4Var2.H = -1;
-                ud4Var2.I = 1.0f;
-                ArrayList arrayList = ud4Var2.d;
+                vd4 vd4Var2 = (vd4) obj;
+                vd4Var2.H = -1;
+                vd4Var2.I = 1.0f;
+                ArrayList arrayList = vd4Var2.d;
                 int size = arrayList.size();
                 while (i < size) {
                     Object obj2 = arrayList.get(i);
                     i++;
-                    ((pd4) obj2).setAlpha(1.0f);
+                    ((qd4) obj2).setAlpha(1.0f);
                 }
-                ud4Var2.requestLayout();
+                vd4Var2.requestLayout();
                 return;
             case 26:
-                zh4 zh4Var = (zh4) obj;
-                FrameLayout frameLayout = zh4Var.b;
-                n91 n91Var = (n91) zh4Var.c;
+                ai4 ai4Var = (ai4) obj;
+                FrameLayout frameLayout = ai4Var.b;
+                n91 n91Var = (n91) ai4Var.c;
                 if (n91Var.getParent() != null) {
                     frameLayout.removeView(n91Var);
                 }
-                frameLayout.getViewTreeObserver().removeOnPreDrawListener((jb) zh4Var.d);
+                frameLayout.getViewTreeObserver().removeOnPreDrawListener((jb) ai4Var.d);
                 return;
             case 27:
-                ((dk4) obj).a();
+                ((ek4) obj).a();
                 return;
             case 28:
-                ir4 ir4Var = (ir4) obj;
-                ir4Var.w = 1.0f;
-                ir4Var.invalidate();
+                jr4 jr4Var = (jr4) obj;
+                jr4Var.w = 1.0f;
+                jr4Var.invalidate();
                 return;
             default:
                 super.onAnimationEnd(animator);
-                gx4 gx4Var = ((bx4) obj).b;
-                gx4Var.b.d = 0.0f;
-                gx4Var.e0 = null;
-                gx4Var.j(gx4Var.M);
+                hx4 hx4Var = ((cx4) obj).b;
+                hx4Var.b.d = 0.0f;
+                hx4Var.e0 = null;
+                hx4Var.j(hx4Var.M);
                 return;
         }
     }

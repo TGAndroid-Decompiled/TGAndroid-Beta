@@ -1,11 +1,6 @@
 package defpackage;
+public abstract class q96 {
+    public abstract void a(x96 x96Var);
 
-import android.app.Activity;
-public final class q96 {
-    public final Activity a;
-
-    public q96(Activity activity) {
-        j7f.i(activity, "Activity must not be null");
-        this.a = activity;
-    }
+    public abstract void b(x96 x96Var);
 }

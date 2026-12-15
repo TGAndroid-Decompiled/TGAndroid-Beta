@@ -14,25 +14,25 @@ public final class q22 extends s22 {
         setWillNotDraw(false);
         setFocusable(true);
         setFocusableInTouchMode(true);
-        yxb yxbVar = b32Var.a;
-        p55 p55Var = new p55(context);
-        p55Var.d = yxbVar;
-        p55Var.U = true;
-        TextView textView = p55Var.a;
+        ayb aybVar = b32Var.a;
+        q55 q55Var = new q55(context);
+        q55Var.d = aybVar;
+        q55Var.U = true;
+        TextView textView = q55Var.a;
         textView.setTextSize(1, 11.0f);
         textView.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        p55Var.b.setVisibility(8);
-        p55Var.b(false);
+        q55Var.b.setVisibility(8);
+        q55Var.b(false);
         mf0 mf0Var = new mf0(context);
-        p55Var.c = mf0Var;
-        p55Var.addView(mf0Var, h3f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        p55Var.x = cyb.u0(cyb.Ll, yxbVar);
-        p55Var.s = cyb.u0(cyb.Jl, yxbVar);
-        p55Var.w = cyb.u0(cyb.Kl, yxbVar);
-        p55Var.a();
-        this.a = p55Var;
-        p55Var.getBackupImageView().a.h1 = new ao0((byte) 29);
-        addView(this.a, h3f.c(-1.0f, -1));
+        q55Var.c = mf0Var;
+        q55Var.addView(mf0Var, j3f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        q55Var.x = eyb.u0(eyb.Ll, aybVar);
+        q55Var.s = eyb.u0(eyb.Jl, aybVar);
+        q55Var.w = eyb.u0(eyb.Kl, aybVar);
+        q55Var.a();
+        this.a = q55Var;
+        q55Var.getBackupImageView().a.h1 = new ao0((byte) 29);
+        addView(this.a, j3f.c(-1.0f, -1));
     }
 
     public final void a(boolean z) {
@@ -43,7 +43,7 @@ public final class q22 extends s22 {
             z2 = false;
         }
         this.a.f(z2, z);
-        db9 y = this.a.getBackupImageView().getImageReceiver().y();
+        eb9 y = this.a.getBackupImageView().getImageReceiver().y();
         if (z) {
             if (z2 && y != null) {
                 y.G(0);

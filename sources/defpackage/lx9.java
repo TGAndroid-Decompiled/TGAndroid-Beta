@@ -1,36 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.CameraView;
-public final class lx9 extends CameraView {
-    private final Path a;
-    public final mx9 b;
+public final class lx9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final nx9 a;
 
-    public lx9(mx9 mx9Var, Context context) {
-        super(context, true, false);
-        this.b = mx9Var;
-        this.a = new Path();
+    public lx9(nx9 nx9Var) {
+        this.a = nx9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final void onCameraInit() {
+        nx9 nx9Var = this.a;
+        mx9 mx9Var = nx9Var.a;
+        if (nx9Var.c > 0) {
+            return;
+        }
+        CameraController.getInstance().recordVideo(mx9Var.getCameraSessionObject(), nx9Var.b, false, new lx9(nx9Var), new kx9(nx9Var, (byte) 1), mx9Var, true);
     }
 
     @Override
-    public final void receivedAmplitude(double d) {
-        ((kd1) this.b).G.setAmplitude(d);
-    }
-
-    @Override
-    public final boolean square() {
-        return true;
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        nx9 nx9Var = this.a;
+        nx9Var.d = currentTimeMillis;
+        bm.r(nx9Var.h);
+        if (!nx9Var.y) {
+            if (j > 1000) {
+                nx9Var.a.destroy(true, null);
+                zp0 zp0Var = nx9Var.n;
+                if (zp0Var != null) {
+                    zp0Var.a(nx9Var.b, str, Long.valueOf(j));
+                    return;
+                }
+                return;
+            }
+            nx9Var.a(false);
+        }
     }
 }

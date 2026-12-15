@@ -48,23 +48,23 @@ public final class ap3 implements Runnable {
                 final boolean z3 = this.b;
                 jp3 jp3Var2 = this.c;
                 DictationAsr.u().mkdirs();
-                if (nq3.d() && (e = nq3.e()) != null) {
+                if (oq3.d() && (e = oq3.e()) != null) {
                     try {
                         e.await(20000L, TimeUnit.MILLISECONDS);
                     } catch (InterruptedException unused) {
                     }
                 }
-                final ArrayList a = nq3.a();
+                final ArrayList a = oq3.a();
                 Future submit = DictationAsr.g.submit(new Callable() {
                     @Override
                     public final Object call() {
                         ArrayList arrayList2 = a;
                         boolean z4 = z3;
                         jp3[] jp3VarArr2 = DictationAsr.a;
-                        return Integer.valueOf(DictationAsr.x("silero_vad.onnx", nq3.f(arrayList2, "silero-vad"), null, z4));
+                        return Integer.valueOf(DictationAsr.x("silero_vad.onnx", oq3.f(arrayList2, "silero-vad"), null, z4));
                     }
                 });
-                int x = DictationAsr.x(jp3Var2.b(), nq3.f(a, jp3Var2.c), jp3Var2, z3);
+                int x = DictationAsr.x(jp3Var2.b(), oq3.f(a, jp3Var2.c), jp3Var2, z3);
                 try {
                     i = ((Integer) submit.get()).intValue();
                 } catch (Exception unused2) {
@@ -84,19 +84,19 @@ public final class ap3 implements Runnable {
                 }
                 jp3Var2.m = false;
                 if (z4) {
-                    lj7.e1().edit().putLong("tinyasr_checked_" + jp3Var2.a, System.currentTimeMillis()).apply();
+                    mj7.e1().edit().putLong("tinyasr_checked_" + jp3Var2.a, System.currentTimeMillis()).apply();
                 }
-                boolean C = DictationAsr.C(jp3Var2);
+                boolean D = DictationAsr.D(jp3Var2);
                 synchronized (jp3Var2.p) {
-                    if (C) {
+                    if (D) {
                         Iterator it = jp3Var2.p.iterator();
                         while (it.hasNext()) {
-                            DictationAsr.U((String) it.next());
+                            DictationAsr.V((String) it.next());
                         }
                     }
                     jp3Var2.p.clear();
                 }
-                if (C) {
+                if (D) {
                     if (z5 || jp3Var2.f == 0) {
                         jp3Var2.l = true;
                         DictationAsr.e.execute(new xo3(jp3Var2, (byte) 0));

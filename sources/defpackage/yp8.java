@@ -1,110 +1,47 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class yp8 extends tp8 implements Drawable.Callback, pb4 {
-    public final String b;
-    public final Drawable d;
-    public final nk2 f;
-    public sp8 h;
-    public TLRPC.WebPage n;
-    public final on0 r;
-    public final on0 s;
-    public final kq c = new kq((byte) 11, false);
-    public final Paint e = new Paint(1);
+public final class yp8 extends up8 {
+    public final uu6 b;
+    public final qga c;
 
-    public yp8(String str) {
-        nk2 nk2Var = new nk2(-1);
-        this.f = nk2Var;
-        f73 f73Var = f73.h;
-        this.r = new on0(0, this, f73Var, 320L, false);
-        this.s = new on0(0, this, f73Var, 320L, false);
-        this.b = str;
+    public yp8(qga qgaVar) {
+        tt5 tt5Var;
+        this.c = qgaVar;
+        uu6 uu6Var = qgaVar.y;
+        this.b = uu6Var;
         this.a.q0(bm.M(7.0f));
-        this.d = o40.e(a.b, 2131231753);
-        nk2Var.setCallback(this);
-        nk2Var.b(cyb.v0(null, cyb.i7, false));
-        nk2Var.a = bm.M(15.0f);
-    }
-
-    @Override
-    public final void a(View view) {
-        super.a(view);
-        this.h = (sp8) view;
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.h = null;
-    }
-
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        float f = i;
-        float f2 = i2;
         ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, f, f2);
-        imageReceiver.h(canvas, null);
-        nk2 nk2Var = this.f;
-        nk2Var.setBounds(0, 0, i, i2);
-        int v0 = cyb.v0(null, cyb.U6, false);
-        on0 on0Var = this.s;
-        int f3 = hp2.f(on0Var.e, v0, 1073741824);
-        Paint paint = this.e;
-        paint.setColor(f3);
-        canvas.drawRoundRect(0.0f, 0.0f, f, f2, bm.M(7.0f), bm.M(7.0f), paint);
-        int f4 = hp2.f(on0Var.e, cyb.v0(null, cyb.i7, false), -1);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        kq kqVar = this.c;
-        kqVar.getClass();
-        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) kqVar.c;
-        if (porterDuffColorFilter == null || kqVar.b != f4 || ((PorterDuff.Mode) kqVar.d) != mode) {
-            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
-            kqVar.c = porterDuffColorFilter;
-            kqVar.b = f4;
-            kqVar.d = mode;
+        imageReceiver.o0(0, 0, true);
+        String str = uu6Var.g;
+        int i = uu6Var.C;
+        if (str != null) {
+            tt5Var = tt5.g(str);
+        } else {
+            String str2 = uu6Var.c;
+            if (str2 != null) {
+                tt5Var = tt5.g(str2);
+            } else if (uu6Var.I != null) {
+                if (uu6Var.b && !uu6Var.d()) {
+                    StringBuilder l = qs9.l(i, "vthumb://", ":");
+                    l.append(uu6Var.I);
+                    tt5Var = tt5.g(l.toString());
+                } else {
+                    StringBuilder l2 = qs9.l(i, "thumb://", ":");
+                    l2.append(uu6Var.I);
+                    tt5Var = tt5.g(l2.toString());
+                    imageReceiver.o0(uu6Var.J, uu6Var.K, true);
+                }
+            } else {
+                imageReceiver.f();
+                tt5Var = null;
+            }
         }
-        Drawable drawable = this.d;
-        drawable.setColorFilter(porterDuffColorFilter);
-        au3.e(this.d, f / 2.0f, f2 / 2.0f, bm.M(24.0f), bm.M(24.0f), 17);
-        on0 on0Var2 = this.r;
-        au3.b(canvas, drawable, 1.0f - on0Var2.e);
-        au3.b(canvas, nk2Var, on0Var2.e);
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        sp8 sp8Var = this.h;
-        if (sp8Var != null) {
-            sp8Var.invalidate();
+        tt5 tt5Var2 = tt5Var;
+        if (tt5Var2 != null) {
+            imageReceiver.d0(tt5Var2, null, null, null, null, 0);
+        } else {
+            imageReceiver.f();
         }
-    }
-
-    @Override
-    public final void u(int i, float f, float f2, qb4 qb4Var) {
-        sp8 sp8Var = this.h;
-        if (sp8Var != null) {
-            sp8Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void E(float f, int i) {
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

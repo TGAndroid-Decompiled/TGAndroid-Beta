@@ -1,20 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-public final class psa {
-    public final int a;
-    public final int b;
-    public final osa c;
-    public final nsa d;
-    public final qsa e;
+public final class psa extends osa {
+    public final qsa H;
 
     public psa(qsa qsaVar, Context context, int i) {
-        this.e = qsaVar;
-        this.b = i;
-        int i2 = qsaVar.t2;
-        qsaVar.t2 = i2 + 1;
-        this.a = (i2 & 65535) | 65536;
-        this.c = new osa(this, context, i);
-        this.d = new nsa(qsaVar, context, i, false);
+        super(qsaVar.e, context, i, false);
+        this.H = qsaVar;
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        super.f();
+        qsa qsaVar = this.H;
+        rsa rsaVar = qsaVar.e;
+        int i = qsaVar.a;
+        int[] iArr = rsa.y2;
+        lra R = rsaVar.R(i);
+        if (R != null && R.n.getVisibility() == 0) {
+            qsaVar.d.f();
+        }
+        if (R != null) {
+            gqa gqaVar = R.w;
+            vfb vfbVar = this.s;
+            if (vfbVar != null && (vfbVar.k() || (rsaVar.f0() && this.s.g() > 0))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            gqaVar.e(z, true);
+        }
     }
 }

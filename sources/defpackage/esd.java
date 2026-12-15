@@ -1,46 +1,23 @@
 package defpackage;
-public final class esd extends hsd {
-    public final transient int h;
-    public final transient int n;
-    public final hsd r;
 
-    public esd(hsd hsdVar, int i, int i2) {
-        super((byte) 1);
-        this.r = hsdVar;
-        this.h = i;
-        this.n = i2;
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+public abstract class esd {
+    public static final uuf a = new uuf((byte) 23);
+
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
+        }
     }
 
-    @Override
-    public final Object get(int i) {
-        mlf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final hsd subList(int i, int i2) {
-        mlf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.s39 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.esd.b(android.content.Context, java.util.concurrent.Executor, s39, boolean):void");
     }
 }

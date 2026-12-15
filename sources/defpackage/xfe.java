@@ -1,17 +1,53 @@
 package defpackage;
-public final class xfe implements fz7 {
-    public static final xfe a = new Object();
+public abstract class xfe implements Cloneable {
+    public final vhe a;
+    public vhe b;
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
+    public xfe(vhe vheVar) {
+        this.a = vheVar;
+        if (!vheVar.m()) {
+            this.b = (vhe) vheVar.d(4);
+        } else {
+            hi6.j("Default instance must be immutable.");
             throw null;
         }
-        throw new ClassCastException();
+    }
+
+    public final vhe a() {
+        boolean m = this.b.m();
+        vhe vheVar = this.b;
+        if (m) {
+            vheVar.getClass();
+            bqe.c.a(vheVar.getClass()).zzf(vheVar);
+            vheVar.j();
+            vheVar = this.b;
+        }
+        vheVar.getClass();
+        if (vhe.c(vheVar, true)) {
+            return vheVar;
+        }
+        throw new nte();
+    }
+
+    public final void b() {
+        if (!this.b.m()) {
+            vhe vheVar = (vhe) this.a.d(4);
+            bqe.c.a(vheVar.getClass()).zzg(vheVar, this.b);
+            this.b = vheVar;
+        }
+    }
+
+    public final Object clone() {
+        xfe xfeVar = (xfe) this.a.d(5);
+        boolean m = this.b.m();
+        vhe vheVar = this.b;
+        if (m) {
+            vheVar.getClass();
+            bqe.c.a(vheVar.getClass()).zzf(vheVar);
+            vheVar.j();
+            vheVar = this.b;
+        }
+        xfeVar.b = vheVar;
+        return xfeVar;
     }
 }

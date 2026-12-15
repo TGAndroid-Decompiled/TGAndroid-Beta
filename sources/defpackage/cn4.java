@@ -1,51 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-public abstract class cn4 {
-    public static ym4 a;
+import android.os.Bundle;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.CancellationException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class cn4 implements a53 {
+    public final CancellationToken a;
+    public final TaskCompletionSource b;
+    public final a86 c;
+    public final int d;
+    public final Runnable[] e;
 
-    public static defpackage.vi0 a(android.content.Context r8, defpackage.doc r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn4.a(android.content.Context, doc):vi0");
+    public cn4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, a86 a86Var, int i, Runnable[] runnableArr) {
+        this.a = cancellationToken;
+        this.b = taskCompletionSource;
+        this.c = a86Var;
+        this.d = i;
+        this.e = runnableArr;
     }
 
-    public static int b(Context context, int i) {
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
+    @Override
+    public final void M(Object obj) {
+        pz4 pz4Var = (pz4) obj;
+        if (this.a.isCancellationRequested()) {
+            return;
+        }
+        boolean z = pz4Var instanceof wu7;
+        TaskCompletionSource taskCompletionSource = this.b;
+        if (z) {
+            taskCompletionSource.trySetException(new Exception("EMPTY"));
+        } else if (!(pz4Var instanceof mz4) && !(pz4Var instanceof qz4)) {
+            taskCompletionSource.trySetException(pz4Var);
+        } else {
+            taskCompletionSource.trySetException(new CancellationException());
+        }
+    }
+
+    @Override
+    public final void onResult(Object obj) {
+        sz4 sz4Var = (sz4) obj;
+        TaskCompletionSource taskCompletionSource = this.b;
+        CancellationToken cancellationToken = this.a;
+        if (!cancellationToken.isCancellationRequested()) {
+            try {
+                String string = new JSONObject(((Bundle) sz4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
+                this.c.run();
+                TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
+                tL_auth_finishFirebasePnvLogin.google_token = string;
+                int i = this.d;
+                qv2 qv2Var = new qv2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new tc((byte) 0), new xg2(cancellationToken, taskCompletionSource, (byte) 12), 8), (byte) 3);
+                Runnable[] runnableArr = this.e;
+                runnableArr[0] = qv2Var;
+                if (cancellationToken.isCancellationRequested()) {
+                    runnableArr[0].run();
+                }
+            } catch (Exception e) {
+                taskCompletionSource.trySetException(e);
             }
-            boolean z = false;
-            SubscriptionInfo subscriptionInfo = null;
-            int[] iArr = null;
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                if (subscriptionManager != null) {
-                    iArr = subscriptionManager.getSubscriptionIds(i);
-                }
-                if (iArr != null && iArr.length > 0) {
-                    return iArr[0];
-                }
-            } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    z = true;
-                }
-                if (z) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager2 != null) {
-                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
-                    }
-                    if (subscriptionInfo != null) {
-                        return subscriptionInfo.getSubscriptionId();
-                    }
-                }
-            }
-            return -1;
-        } catch (Exception e) {
-            bg4.g(e, true);
-            return -1;
         }
     }
 }

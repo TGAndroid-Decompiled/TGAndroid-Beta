@@ -13,13 +13,13 @@ public class KeepAliveJob extends JobIntentService {
         synchronized (c) {
             if (a != null) {
                 if (o21.a) {
-                    bg4.b("finish keep-alive job");
+                    cg4.b("finish keep-alive job");
                 }
                 a.countDown();
             }
             if (b) {
                 if (o21.a) {
-                    bg4.b("finish queued keep-alive job");
+                    cg4.b("finish queued keep-alive job");
                 }
                 b = false;
             }
@@ -34,7 +34,7 @@ public class KeepAliveJob extends JobIntentService {
             }
             a = new CountDownLatch(1);
             if (o21.a) {
-                bg4.b("started keep-alive job");
+                cg4.b("started keep-alive job");
             }
             Utilities.e.c(d, 60000L);
             try {
@@ -46,7 +46,7 @@ public class KeepAliveJob extends JobIntentService {
                 a = null;
             }
             if (o21.a) {
-                bg4.b("ended keep-alive job");
+                cg4.b("ended keep-alive job");
             }
         }
     }

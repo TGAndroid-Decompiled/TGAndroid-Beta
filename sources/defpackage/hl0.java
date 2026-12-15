@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Point;
 import java.io.IOException;
 import java.nio.ByteBuffer;
-public final class hl0 extends pva {
+public final class hl0 extends qva {
     public final Context r;
     public final int s;
 
@@ -30,28 +30,28 @@ public final class hl0 extends pva {
         fl0 fl0Var = (fl0) pc3Var;
         ByteBuffer byteBuffer = nc3Var.c;
         byteBuffer.getClass();
-        k7f.p(byteBuffer.hasArray());
+        m7f.p(byteBuffer.hasArray());
         if (byteBuffer.arrayOffset() == 0) {
             z2 = true;
         } else {
             z2 = false;
         }
-        k7f.f(z2);
+        m7f.f(z2);
         try {
             int i = this.s;
             if (i == -1) {
                 Context context = this.r;
                 if (context != null) {
-                    Point y = nmc.y(context);
+                    Point y = pmc.y(context);
                     int i2 = y.x;
                     int i3 = y.y;
-                    hs4 hs4Var = nc3Var.a;
-                    if (hs4Var != null) {
-                        int i4 = hs4Var.V;
+                    is4 is4Var = nc3Var.a;
+                    if (is4Var != null) {
+                        int i4 = is4Var.V;
                         if (i4 != -1) {
                             i2 *= i4;
                         }
-                        int i5 = hs4Var.W;
+                        int i5 = is4Var.W;
                         if (i5 != -1) {
                             i3 *= i5;
                         }
@@ -64,7 +64,7 @@ public final class hl0 extends pva {
             fl0Var.a = fz.h(byteBuffer.remaining(), i, byteBuffer.array());
             fl0Var.timeUs = nc3Var.e;
             return null;
-        } catch (v68 e) {
+        } catch (w68 e) {
             return new Exception("Could not decode image data with BitmapFactory.", e);
         } catch (IOException e2) {
             return new Exception(e2);

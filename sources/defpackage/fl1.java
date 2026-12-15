@@ -5,24 +5,24 @@ public final class fl1 implements dl1 {
     public final long a;
     public final long b;
     public final boolean c;
-    public final k56 d;
+    public final l56 d;
 
-    public fl1(long j, long j2, boolean z, k56 k56Var) {
+    public fl1(long j, long j2, boolean z, l56 l56Var) {
         boolean z2;
         if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
             z2 = false;
         } else {
             z2 = true;
         }
-        k7f.f(z2);
+        m7f.f(z2);
         this.a = j;
         this.b = j2;
         this.c = z;
-        this.d = k56Var;
+        this.d = l56Var;
     }
 
     @Override
-    public final hs4 a() {
+    public final is4 a() {
         return null;
     }
 
@@ -47,10 +47,10 @@ public final class fl1 implements dl1 {
 
     public final int hashCode() {
         int i;
-        int b = (((d4f.b(this.b) + ((d4f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        k56 k56Var = this.d;
-        if (k56Var != null) {
-            i = k56Var.hashCode();
+        int b = (((f4f.b(this.b) + ((f4f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        l56 l56Var = this.d;
+        if (l56Var != null) {
+            i = l56Var.hashCode();
         } else {
             i = 0;
         }
@@ -74,7 +74,7 @@ public final class fl1 implements dl1 {
         if (j2 == -9223372036854775807L) {
             n = "";
         } else {
-            n = d37.n(j2, ", endTimeMs=");
+            n = e37.n(j2, ", endTimeMs=");
         }
         sb.append(n);
         if (!this.c) {
@@ -83,15 +83,15 @@ public final class fl1 implements dl1 {
             str = ", hidden";
         }
         sb.append(str);
-        k56 k56Var = this.d;
-        if (k56Var != null) {
-            str2 = ", title=" + k56Var;
+        l56 l56Var = this.d;
+        if (l56Var != null) {
+            str2 = ", title=" + l56Var;
         }
         sb.append(str2);
         return sb.toString();
     }
 
     @Override
-    public final void b(qz6 qz6Var) {
+    public final void b(rz6 rz6Var) {
     }
 }

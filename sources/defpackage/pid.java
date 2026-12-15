@@ -1,38 +1,23 @@
 package defpackage;
 
+import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class pid extends pgd {
-    public final byte c;
-    public final TaskCompletionSource d;
+public abstract class pid {
+    public final byte a;
 
-    public pid(pe4 pe4Var, TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public pid(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void T(Status status, kn7 kn7Var) {
-        switch (this.c) {
-            case 0:
-                dbf.b(status, kn7Var, this.d);
-                return;
-            default:
-                super.T(status, kn7Var);
-                return;
-        }
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
 
-    @Override
-    public final void V(Status status, mn7 mn7Var) {
-        switch (this.c) {
-            case 1:
-                dbf.b(status, mn7Var, this.d);
-                return;
-            default:
-                super.V(status, mn7Var);
-                return;
-        }
-    }
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(sgc sgcVar, boolean z);
+
+    public abstract void d(mhd mhdVar);
 }

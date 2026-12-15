@@ -1,21 +1,21 @@
 package defpackage;
-public final class o70 implements fz7 {
+public final class o70 implements gz7 {
     public static final o70 a = new Object();
-    public static final re4 b = re4.c("type");
-    public static final re4 c = re4.c("reason");
-    public static final re4 d = re4.c("frames");
-    public static final re4 e = re4.c("causedBy");
-    public static final re4 f = re4.c("overflowCount");
+    public static final se4 b = se4.c("type");
+    public static final se4 c = se4.c("reason");
+    public static final se4 d = se4.c("frames");
+    public static final se4 e = se4.c("causedBy");
+    public static final se4 f = se4.c("overflowCount");
 
     @Override
     public final void a(Object obj, Object obj2) {
         c23 c23Var = (c23) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, ((ha0) c23Var).a);
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, ((ha0) c23Var).a);
         ha0 ha0Var = (ha0) c23Var;
-        gz7Var.a(c, ha0Var.b);
-        gz7Var.a(d, ha0Var.c);
-        gz7Var.a(e, ha0Var.d);
-        gz7Var.e(f, ha0Var.e);
+        hz7Var.a(c, ha0Var.b);
+        hz7Var.a(d, ha0Var.c);
+        hz7Var.a(e, ha0Var.d);
+        hz7Var.e(f, ha0Var.e);
     }
 }

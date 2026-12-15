@@ -1,60 +1,16 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class tid implements Handler.Callback {
-    public final kx8 a;
-    public final ai9 n;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public volatile boolean e = false;
-    public final AtomicInteger f = new AtomicInteger(0);
-    public boolean h = false;
-    public final Object r = new Object();
+import android.os.Build;
+public abstract class tid {
+    public static final int a;
 
-    public tid(Looper looper, kx8 kx8Var) {
-        this.a = kx8Var;
-        this.n = new ai9(looper, this);
-    }
-
-    public final void a(g65 g65Var) {
-        j7f.h(g65Var);
-        synchronized (this.r) {
-            ArrayList arrayList = this.d;
-            if (arrayList.contains(g65Var)) {
-                String valueOf = String.valueOf(g65Var);
-                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
-                sb.append("registerConnectionFailedListener(): listener ");
-                sb.append(valueOf);
-                sb.append(" is already registered");
-                Log.w("GmsClientEvents", sb.toString());
-            } else {
-                arrayList.add(g65Var);
-            }
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
         }
-    }
-
-    @Override
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        if (i == 1) {
-            f65 f65Var = (f65) message.obj;
-            synchronized (this.r) {
-                if (this.e && this.a.P() && this.b.contains(f65Var)) {
-                    f65Var.onConnected(null);
-                }
-            }
-            return true;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-        sb.append("Don't know how to handle message: ");
-        sb.append(i);
-        Log.wtf("GmsClientEvents", sb.toString(), new Exception());
-        return false;
+        a = i;
     }
 }

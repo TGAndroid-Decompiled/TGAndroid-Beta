@@ -1,207 +1,54 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.Locale;
-import org.telegram.ui.PhotoViewer;
-public final class dm8 extends FrameLayout {
-    public float a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public int h;
-    public final uo4 n;
-    public final mza r;
-    public final PhotoViewer s;
+public final class dm8 extends eg9 {
+    public final Drawable g3;
+    public final Paint h3;
+    public final RectF i3;
 
-    public dm8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = 1.0f;
-        this.c = true;
-        uo4 uo4Var = new uo4(0.0f);
-        this.n = uo4Var;
-        mza mzaVar = new mza(uo4Var);
-        mzaVar.m = ds1.n(0.0f, 750.0f, 1.0f);
-        mzaVar.b(new p20(this, (byte) 12));
-        this.r = mzaVar;
+    public dm8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.h3 = paint;
+        this.i3 = new RectF();
         setWillNotDraw(false);
-    }
-
-    public final void a(float f) {
-        PhotoViewer photoViewer = this.s;
-        photoViewer.o3.setAlpha(f);
-        photoViewer.p3.setAlpha(f);
-        if (this.b) {
-            vva vvaVar = photoViewer.o3;
-            vvaVar.setPivotX(vvaVar.getWidth());
-            vva vvaVar2 = photoViewer.o3;
-            vvaVar2.setPivotY(vvaVar2.getHeight());
-            float f2 = 1.0f - f;
-            float f3 = 1.0f - (0.1f * f2);
-            photoViewer.o3.setScaleX(f3);
-            photoViewer.o3.setScaleY(f3);
-            cqc cqcVar = photoViewer.q3;
-            if (cqcVar.y != f2) {
-                cqcVar.y = f2;
-                cqcVar.v.invalidate();
-                return;
-            }
-            return;
-        }
-        if (this.c) {
-            setTranslationY((1.0f - f) * bm.O(24.0f));
-        }
-        photoViewer.r3.setAlpha(f);
-    }
-
-    public final void b(float f) {
-        if (this.a != f) {
-            this.a = f;
-            a(f);
-        }
-    }
-
-    public final void c(boolean z) {
-        if (this.b != z) {
-            this.b = z;
-            PhotoViewer photoViewer = this.s;
-            if (z) {
-                setTranslationY(0.0f);
-                photoViewer.r3.setAlpha(1.0f);
-            } else {
-                photoViewer.o3.setScaleX(1.0f);
-                photoViewer.o3.setScaleY(1.0f);
-                cqc cqcVar = photoViewer.q3;
-                if (cqcVar.y != 0.0f) {
-                    cqcVar.y = 0.0f;
-                    cqcVar.v.invalidate();
-                }
-            }
-            a(this.a);
-        }
+        setClipToPadding(false);
+        setTranslationY(-bm.M(10.0f));
+        cm8 cm8Var = new cm8(this);
+        setItemAnimator(cm8Var);
+        cm8Var.C = false;
+        cm8Var.m = false;
+        setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(6.0f));
+        paint.setColor(2130706432);
+        this.g3 = context.getResources().getDrawable(2131232555).mutate();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.n.a = 0.0f;
-        this.h = 0;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float f;
-        super.onLayout(z, i, i2, i3, i4);
-        PhotoViewer photoViewer = this.s;
-        tpc tpcVar = photoViewer.G2;
-        if (tpcVar != null) {
-            f = ((float) tpcVar.S()) / ((float) photoViewer.G2.U());
-        } else {
-            f = 0.0f;
-        }
-        if (photoViewer.W2) {
-            photoViewer.q3.h(false, f);
-        }
-        photoViewer.Z7.setProgress(f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        Locale locale;
-        String format;
-        this.d = true;
-        PhotoViewer photoViewer = this.s;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) photoViewer.o3.getLayoutParams();
-        int i4 = this.e;
-        int i5 = this.f;
-        ImageView imageView = photoViewer.p3;
-        if (i4 > i5) {
-            if (imageView.getVisibility() != 0) {
-                photoViewer.p3.setVisibility(0);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            int measuredWidth = getMeasuredWidth() - bm.M(87.0f);
+            Drawable drawable = this.g3;
+            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, bm.M(6.0f));
+            drawable.draw(canvas);
+            int i = Integer.MIN_VALUE;
+            int i2 = Integer.MAX_VALUE;
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = getChildAt(i3);
+                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
+                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
             }
-            i3 = bm.M(48.0f);
-            layoutParams.rightMargin = bm.M(47.0f);
-        } else {
-            if (imageView.getVisibility() != 4) {
-                photoViewer.p3.setVisibility(4);
-            }
-            layoutParams.rightMargin = bm.M(12.0f);
-            i3 = 0;
-        }
-        this.d = false;
-        super.onMeasure(i, i2);
-        tpc tpcVar = photoViewer.G2;
-        long j = 0;
-        if (tpcVar != null) {
-            long U = tpcVar.U();
-            if (U != -9223372036854775807L) {
-                j = U;
-            }
-        } else {
-            fl8 fl8Var = photoViewer.g0;
-            if (fl8Var != null && fl8Var.y) {
-                j = fl8Var.getVideoDuration();
+            if (i2 != Integer.MAX_VALUE && i != Integer.MIN_VALUE) {
+                RectF rectF = this.i3;
+                rectF.set(i2 - bm.M(6.0f), bm.M(6.0f), bm.M(6.0f) + i, bm.M(103.0f));
+                canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.h3);
             }
         }
-        long j2 = j / 1000;
-        long j3 = j2 / 60;
-        if (j3 > 60) {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
-        } else {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
-        }
-        int ceil = (int) Math.ceil(photoViewer.o3.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
-        mza mzaVar = this.r;
-        mzaVar.d();
-        int i6 = this.h;
-        uo4 uo4Var = this.n;
-        if (i6 != 0) {
-            float f = ceil;
-            if (uo4Var.a != f) {
-                mzaVar.m.i = f;
-                mzaVar.h();
-                this.h = ceil;
-            }
-        }
-        cqc cqcVar = photoViewer.q3;
-        int measuredHeight = getMeasuredHeight();
-        cqcVar.h = ((getMeasuredWidth() - bm.M(16.0f)) - ceil) - i3;
-        cqcVar.i = measuredHeight;
-        View view = cqcVar.v;
-        if (view != null) {
-            view.invalidate();
-        }
-        uo4Var.a = ceil;
-        this.h = ceil;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.a < 1.0f) {
-            return false;
-        }
-        PhotoViewer photoViewer = this.s;
-        if (photoViewer.q3.e(motionEvent.getX() - bm.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            photoViewer.r3.invalidate();
-        }
-        return true;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
     }
 }

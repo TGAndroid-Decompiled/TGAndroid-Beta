@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class ch3 implements anc, sf9, tl7 {
+public final class ch3 implements cnc, tf9, ul7 {
     public final byte a;
     public final hh3 b;
 
@@ -24,7 +24,7 @@ public final class ch3 implements anc, sf9, tl7 {
         boolean z;
         boolean[] zArr;
         hh3 hh3Var = this.b;
-        gic G = hh3Var.O1.G(i - 1);
+        iic G = hh3Var.O1.G(i - 1);
         if (G != null) {
             gh3 gh3Var = hh3Var.b2;
             gh3 gh3Var2 = hh3Var.a2;
@@ -35,7 +35,7 @@ public final class ch3 implements anc, sf9, tl7 {
             if (i2 == 103) {
                 boolean z2 = !hh3Var.g2;
                 hh3Var.g2 = z2;
-                ((zub) view).setChecked(z2);
+                ((bvb) view).setChecked(z2);
                 return;
             }
             int i3 = G.a;
@@ -57,11 +57,11 @@ public final class ch3 implements anc, sf9, tl7 {
                 if (i3 == 39) {
                     if (G.u) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(hh3Var.getContext());
-                        String M0 = hi6.M0(2131743277, null);
+                        String M0 = ii6.M0(2131743277, null);
                         de deVar = alertDialog$Builder.a;
                         deVar.S = M0;
-                        deVar.U = hi6.M0(2131743276, null);
-                        alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                        deVar.U = ii6.M0(2131743276, null);
+                        alertDialog$Builder.j(ii6.M0(2131747473, null), null);
                         deVar.show();
                         return;
                     }
@@ -125,11 +125,11 @@ public final class ch3 implements anc, sf9, tl7 {
             } else if (i3 == 35) {
                 if (G.u) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(hh3Var.getContext());
-                    String M02 = hi6.M0(2131743277, null);
+                    String M02 = ii6.M0(2131743277, null);
                     de deVar2 = alertDialog$Builder2.a;
                     deVar2.S = M02;
-                    deVar2.U = hi6.M0(2131743276, null);
-                    alertDialog$Builder2.j(hi6.M0(2131747473, null), null);
+                    deVar2.U = ii6.M0(2131743276, null);
+                    alertDialog$Builder2.j(ii6.M0(2131747473, null), null);
                     deVar2.show();
                     return;
                 }
@@ -175,9 +175,9 @@ public final class ch3 implements anc, sf9, tl7 {
                                     if (i6 >= hh3Var.O1.E.size()) {
                                         break;
                                     }
-                                    gic G2 = hh3Var.O1.G(i6);
+                                    iic G2 = hh3Var.O1.G(i6);
                                     if (G2.a == 39 && G2.d == 0) {
-                                        eh9 M = hh3Var.j1.M(i6 + 1);
+                                        fh9 M = hh3Var.j1.M(i6 + 1);
                                         if (M != null) {
                                             View view2 = M.a;
                                             float f3 = -hh3Var.w2;

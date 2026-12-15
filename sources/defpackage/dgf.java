@@ -1,21 +1,12 @@
 package defpackage;
-
-import java.util.Iterator;
-import java.util.Map;
 public abstract class dgf {
-    public static final void a(StringBuilder sb, Iterator it, bsd bsdVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(bsd.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(bsd.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(bsd.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(bsd.a(entry2.getValue()));
-            }
+    public static int a(Object obj) {
+        int hashCode;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
+        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
     }
 }

@@ -17,7 +17,7 @@ public final class ia3 {
     public final byte h;
 
     static {
-        lz6.a("media3.datasource");
+        mz6.a("media3.datasource");
     }
 
     public ia3(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
@@ -29,14 +29,14 @@ public final class ia3 {
         } else {
             z = false;
         }
-        k7f.f(z);
+        m7f.f(z);
         if (j >= 0) {
             z2 = true;
         } else {
             z2 = false;
         }
-        k7f.f(z2);
-        k7f.f((j2 > 0 || j2 == -1) ? true : z3);
+        m7f.f(z2);
+        m7f.f((j2 > 0 || j2 == -1) ? true : z3);
         uri.getClass();
         this.a = uri;
         this.b = i2;
@@ -85,7 +85,7 @@ public final class ia3 {
                 if (b == 3) {
                     str = "HEAD";
                 } else {
-                    prb.a();
+                    trb.a();
                     return null;
                 }
             } else {
@@ -104,7 +104,7 @@ public final class ia3 {
         sb.append(", ");
         sb.append(this.g);
         sb.append(", ");
-        return ps9.k(sb, this.h, "]");
+        return qs9.k(sb, this.h, "]");
     }
 
     public ia3(long j, Uri uri) {

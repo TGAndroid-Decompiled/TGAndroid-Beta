@@ -1,21 +1,105 @@
 package defpackage;
-public final class er4 implements xmc {
-    public final byte a = 0;
-    public final ux1 b;
-    public final fr5 c;
 
-    public er4(ux1 ux1Var, fr5 fr5Var) {
-        this.b = ux1Var;
-        this.c = fr5Var;
+import java.util.List;
+public final class er4 implements cb4 {
+    public final t68 a = new t68(4);
+    public final t68 b = new t68(9);
+    public final t68 c = new t68(11);
+    public final t68 d = new t68();
+    public final l3a e;
+    public eb4 f;
+    public byte g;
+    public boolean h;
+    public long i;
+    public int j;
+    public short k;
+    public int l;
+    public long m;
+    public boolean n;
+    public i50 o;
+    public tqc p;
+
+    public er4() {
+        ?? x43Var = new x43(new pr3());
+        x43Var.b = -9223372036854775807L;
+        x43Var.c = new long[0];
+        x43Var.d = new long[0];
+        this.e = x43Var;
+        this.g = (byte) 1;
     }
 
     @Override
-    public final void a(java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.er4.a(java.lang.Object):void");
+    public final int b(defpackage.db4 r34, defpackage.e31 r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.er4.b(db4, e31):int");
     }
 
-    public er4(fr5 fr5Var, ux1 ux1Var) {
-        this.c = fr5Var;
-        this.b = ux1Var;
+    @Override
+    public final boolean c(db4 db4Var) {
+        t68 t68Var = this.a;
+        yd3 yd3Var = (yd3) db4Var;
+        yd3Var.f(t68Var.a, 0, 3, false);
+        t68Var.N(0);
+        if (t68Var.D() == 4607062) {
+            yd3Var.f(t68Var.a, 0, 2, false);
+            t68Var.N(0);
+            if ((t68Var.H() & 250) == 0) {
+                yd3Var.f(t68Var.a, 0, 4, false);
+                t68Var.N(0);
+                int m = t68Var.m();
+                yd3Var.f = 0;
+                yd3Var.a(m, false);
+                yd3Var.f(t68Var.a, 0, 4, false);
+                t68Var.N(0);
+                if (t68Var.m() == 0) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.g = (byte) 1;
+            this.h = false;
+        } else {
+            this.g = (byte) 3;
+        }
+        this.j = 0;
+    }
+
+    @Override
+    public final List e() {
+        xu5 xu5Var = zu5.b;
+        return ji9.e;
+    }
+
+    @Override
+    public final void f(eb4 eb4Var) {
+        this.f = eb4Var;
+    }
+
+    public final t68 g(yd3 yd3Var) {
+        int i = this.l;
+        t68 t68Var = this.d;
+        byte[] bArr = t68Var.a;
+        if (i > bArr.length) {
+            t68Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
+        } else {
+            t68Var.N(0);
+        }
+        t68Var.M(this.l);
+        yd3Var.d(t68Var.a, 0, this.l, false);
+        return t68Var;
+    }
+
+    @Override
+    public final cb4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

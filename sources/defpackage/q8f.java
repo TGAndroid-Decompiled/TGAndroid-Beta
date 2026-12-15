@@ -1,129 +1,62 @@
 package defpackage;
+public enum q8f implements szd {
+    NO_ERROR(0),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(1),
+    INCOMPATIBLE_OUTPUT(2),
+    INCOMPATIBLE_TFLITE_VERSION(3),
+    MISSING_OP(4),
+    DATA_TYPE_ERROR(6),
+    TFLITE_INTERNAL_ERROR(7),
+    TFLITE_UNKNOWN_ERROR(8),
+    REMOTE_MODEL_INVALID(9),
+    TIME_OUT_FETCHING_MODEL_METADATA(5),
+    MODEL_NOT_DOWNLOADED(100),
+    URI_EXPIRED(101),
+    NO_NETWORK_CONNECTION(102),
+    METERED_NETWORK(103),
+    DOWNLOAD_FAILED(104),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(105),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(106),
+    REMOTE_MODEL_INVALID(107),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(108),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(109),
+    REMOTE_MODEL_INVALID(110),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(111),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(112),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(113),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(114),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(115),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(116),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(201),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(202),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(203),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(204),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(205),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(206),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(207),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(301),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(302),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(303),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(304),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(305),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(400),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(401),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(402),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(403),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(404),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(405),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(406),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(407),
+    UNKNOWN_ERROR(9999);
+    
+    public final short a;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class q8f extends LinkedHashMap {
-    public static final q8f b;
-    public boolean a = true;
-
-    static {
-        q8f q8fVar = new q8f();
-        b = q8fVar;
-        q8fVar.a = false;
-    }
-
-    public static int b(Object obj) {
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length;
-            Charset charset = w3f.a;
-            int i = length;
-            for (byte b2 : bArr) {
-                i = (i * 31) + b2;
-            }
-            if (i == 0) {
-                return 1;
-            }
-            return i;
-        } else if (!(obj instanceof r3f)) {
-            return obj.hashCode();
-        } else {
-            xad.b();
-            return 0;
-        }
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        xad.b();
-    }
-
-    @Override
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
+    q8f(int i) {
+        this.a = i;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
-        }
-        return i;
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = w3f.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = w3f.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
+    public final int zza() {
+        return this.a;
     }
 }

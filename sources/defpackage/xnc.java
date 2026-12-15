@@ -1,37 +1,45 @@
 package defpackage;
+public abstract class xnc extends wnc {
+    public ha8[] a;
+    public String b;
+    public int c;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-public final class xnc extends Drawable.ConstantState {
-    public int a;
-    public wnc b;
-    public ColorStateList c;
-    public PorterDuff.Mode d;
-    public boolean e;
-    public Bitmap f;
-    public ColorStateList g;
-    public PorterDuff.Mode h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public Paint l;
+    public xnc(xnc xncVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = xncVar.b;
+        this.a = x6f.e(xncVar.a);
+    }
 
-    @Override
-    public int getChangingConfigurations() {
+    public ha8[] getPathData() {
         return this.a;
     }
 
-    @Override
-    public final Drawable newDrawable() {
-        return new znc(this);
+    public String getPathName() {
+        return this.b;
     }
 
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        return new znc(this);
+    public void setPathData(ha8[] ha8VarArr) {
+        if (!x6f.a(this.a, ha8VarArr)) {
+            this.a = x6f.e(ha8VarArr);
+            return;
+        }
+        ha8[] ha8VarArr2 = this.a;
+        for (int i = 0; i < ha8VarArr.length; i++) {
+            ha8VarArr2[i].a = ha8VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = ha8VarArr[i].b;
+                if (i2 < fArr.length) {
+                    ha8VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
+    }
+
+    public xnc() {
+        this.a = null;
+        this.c = 0;
     }
 }

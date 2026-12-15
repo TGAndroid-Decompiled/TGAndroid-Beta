@@ -1,83 +1,48 @@
 package defpackage;
+public final class uvd implements zxd {
+    public final short a;
 
-import java.util.ListIterator;
-public final class uvd extends bkc implements ListIterator {
-    public final int b;
-    public int c;
-    public final oxd d;
+    public uvd(int i) {
+        this.a = i;
+    }
 
-    public uvd(oxd oxdVar, int i) {
-        super((byte) 10);
-        int size = oxdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = oxdVar;
-            return;
+    @Override
+    public final Class annotationType() {
+        return zxd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof zxd) {
+                zxd zxdVar = (zxd) obj;
+                if (this.a == zxdVar.zza() && txd.a.equals(zxdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        vu3.g(kgf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+        return true;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (txd.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + txd.a + ')';
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final int zza() {
+        return this.a;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        g95.p();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        g95.p();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final txd zzb() {
+        return txd.a;
     }
 }

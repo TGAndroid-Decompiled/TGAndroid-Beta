@@ -4,12 +4,12 @@ import android.view.ContextThemeWrapper;
 import org.telegram.ui.PhotoViewer;
 public final class w20 extends ye1 {
     public final byte b;
-    public final nv7 c;
+    public final ov7 c;
 
-    public w20(nv7 nv7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
+    public w20(ov7 ov7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
         super(contextThemeWrapper);
         this.b = b;
-        this.c = nv7Var;
+        this.c = ov7Var;
     }
 
     @Override
@@ -17,10 +17,10 @@ public final class w20 extends ye1 {
         boolean z2;
         int i;
         byte b = this.b;
-        nv7 nv7Var = this.c;
+        ov7 ov7Var = this.c;
         switch (b) {
             case 0:
-                p30 p30Var = (p30) nv7Var;
+                p30 p30Var = (p30) ov7Var;
                 p30Var.updateColors();
                 oj2 oj2Var = p30Var.D1;
                 if (oj2Var != null) {
@@ -29,7 +29,7 @@ public final class w20 extends ye1 {
                 }
                 return;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) nv7Var;
+                PhotoViewer photoViewer = (PhotoViewer) ov7Var;
                 c8 c8Var = photoViewer.G0;
                 if (c8Var != null) {
                     c8Var.g(z);
@@ -41,14 +41,14 @@ public final class w20 extends ye1 {
                     }
                     c8Var2.setSelectorColor(i);
                 }
-                tpc tpcVar = photoViewer.G2;
-                if (tpcVar != null) {
+                vpc vpcVar = photoViewer.G2;
+                if (vpcVar != null) {
                     if (!gp.w() && !photoViewer.r) {
                         z2 = false;
                     } else {
                         z2 = true;
                     }
-                    tpcVar.s0(z2);
+                    vpcVar.s0(z2);
                 }
                 oj2 oj2Var2 = photoViewer.x0;
                 if (oj2Var2 != null) {

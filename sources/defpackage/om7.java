@@ -1,3 +1,3 @@
 package defpackage;
-public final class om7 extends asb {
+public final class om7 extends esb {
 }

@@ -1,53 +1,24 @@
 package defpackage;
 
 import java.util.concurrent.CancellationException;
-public final class s16 extends CancellationException {
-    public final transient r16 a;
+public interface s16 extends b03 {
+    hj2 attachChild(kj2 kj2Var);
 
-    public s16(String str, Throwable th, r16 r16Var) {
-        super(str);
-        this.a = r16Var;
-        if (th != null) {
-            initCause(th);
-        }
-    }
+    void cancel(CancellationException cancellationException);
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof s16) {
-                s16 s16Var = (s16) obj;
-                if (!dy5.a(s16Var.getMessage(), getMessage()) || !dy5.a(s16Var.a, this.a) || !dy5.a(s16Var.getCause(), getCause())) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
+    CancellationException getCancellationException();
 
-    @Override
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
+    gha getChildren();
 
-    public final int hashCode() {
-        int i;
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        if (cause != null) {
-            i = cause.hashCode();
-        } else {
-            i = 0;
-        }
-        return hashCode + i;
-    }
+    es3 invokeOnCompletion(tv4 tv4Var);
 
-    @Override
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
-    }
+    es3 invokeOnCompletion(boolean z, boolean z2, tv4 tv4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(qz2 qz2Var);
+
+    boolean start();
 }

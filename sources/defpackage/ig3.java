@@ -5,11 +5,11 @@ import java.util.Iterator;
 import java.util.Set;
 public final class ig3 {
     public final String a;
-    public final r55 b;
+    public final s55 b;
 
-    public ig3(Set set, r55 r55Var) {
+    public ig3(Set set, s55 s55Var) {
         this.a = b(set);
-        this.b = r55Var;
+        this.b = s55Var;
     }
 
     public static String b(Set set) {
@@ -29,15 +29,15 @@ public final class ig3 {
 
     public final String a() {
         Set unmodifiableSet;
-        r55 r55Var = this.b;
-        synchronized (r55Var.a) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet(r55Var.a);
+        s55 s55Var = this.b;
+        synchronized (s55Var.a) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(s55Var.a);
         }
         boolean isEmpty = unmodifiableSet.isEmpty();
         String str = this.a;
         if (isEmpty) {
             return str;
         }
-        return str + ' ' + b(r55Var.b());
+        return str + ' ' + b(s55Var.b());
     }
 }

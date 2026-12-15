@@ -7,28 +7,28 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 public final class y43 extends FrameLayout {
-    public final vva a;
+    public final wva a;
     public final ImageView b;
     public boolean c;
     public byte d;
 
-    public y43(int i, yxb yxbVar, Context context) {
+    public y43(int i, ayb aybVar, Context context) {
         super(context);
         int i2;
         this.d = i;
-        vva vvaVar = new vva(context);
-        this.a = vvaVar;
-        vvaVar.setTextSize(16);
-        if (hi6.a0) {
+        wva wvaVar = new wva(context);
+        this.a = wvaVar;
+        wvaVar.setTextSize(16);
+        if (ii6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        vvaVar.setGravity(i2);
-        int i3 = cyb.i6;
-        ezb.W(vvaVar, i3, yxbVar);
-        vvaVar.setTag(Integer.valueOf(i3));
-        addView(vvaVar);
+        wvaVar.setGravity(i2);
+        int i3 = eyb.i6;
+        gzb.W(wvaVar, i3, aybVar);
+        wvaVar.setTag(Integer.valueOf(i3));
+        addView(wvaVar);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -40,7 +40,7 @@ public final class y43 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.c) {
-            canvas.drawLine(bm.M(this.d), getMeasuredHeight() - 1, bm.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), cyb.h0);
+            canvas.drawLine(bm.M(this.d), getMeasuredHeight() - 1, bm.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), eyb.h0);
         }
     }
 
@@ -51,12 +51,12 @@ public final class y43 extends FrameLayout {
         int measuredWidth;
         float f2;
         int i5 = i3 - i;
-        vva vvaVar = this.a;
-        int textHeight = ((i4 - i2) - vvaVar.getTextHeight()) / 2;
-        boolean z2 = hi6.a0;
+        wva wvaVar = this.a;
+        int textHeight = ((i4 - i2) - wvaVar.getTextHeight()) / 2;
+        boolean z2 = ii6.a0;
         ImageView imageView = this.b;
         if (z2) {
-            int measuredWidth2 = getMeasuredWidth() - vvaVar.getMeasuredWidth();
+            int measuredWidth2 = getMeasuredWidth() - wvaVar.getMeasuredWidth();
             if (imageView.getVisibility() == 0) {
                 f2 = this.d;
             } else {
@@ -71,8 +71,8 @@ public final class y43 extends FrameLayout {
             }
             M = bm.M(f);
         }
-        vvaVar.layout(M, textHeight, vvaVar.getMeasuredWidth() + M, vvaVar.getMeasuredHeight() + textHeight);
-        if (!hi6.a0) {
+        wvaVar.layout(M, textHeight, wvaVar.getMeasuredWidth() + M, wvaVar.getMeasuredHeight() + textHeight);
+        if (!ii6.a0) {
             measuredWidth = (bm.M(this.d) - imageView.getMeasuredWidth()) / 2;
         } else {
             measuredWidth = (i5 - imageView.getMeasuredWidth()) - bm.M(25.0f);
@@ -84,7 +84,7 @@ public final class y43 extends FrameLayout {
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
         Typeface typeface = bm.a;
-        this.a.measure(ct8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), 1073741824));
+        this.a.measure(dt8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), 1073741824));
         this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
         setMeasuredDimension(size, bm.M(50.0f));
     }

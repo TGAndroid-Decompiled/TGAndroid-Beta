@@ -1,20 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-public final class qba extends zba {
-    public final rba L;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+public final class qba implements zmc {
+    public final byte a;
+    public final sba b;
+    public final boolean c;
 
-    public qba(rba rbaVar, Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        this.L = rbaVar;
+    public qba(sba sbaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = sbaVar;
+        this.c = z;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int measuredHeight = getMeasuredHeight();
-        rba rbaVar = this.L;
-        rbaVar.g2 = bm.M(78.0f) + measuredHeight;
-        rbaVar.f2.G();
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        sba sbaVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = sbaVar.X1;
+                if (z) {
+                    sbaVar.Y1.addAll(list);
+                }
+                if (sbaVar.i2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    sbaVar.d1(true, true);
+                    sbaVar.Z0(true);
+                    return;
+                }
+                return;
+            default:
+                sbaVar.U0(z, (Pair) obj);
+                return;
+        }
     }
 }

@@ -10,7 +10,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class l5 extends FrameLayout {
-    public final vva a;
+    public final wva a;
     public final TextView b;
     public final mf0 c;
     public final ImageView d;
@@ -20,43 +20,43 @@ public final class l5 extends FrameLayout {
     public l5(Activity activity, boolean z) {
         super(activity);
         setMinimumWidth(bm.M(196.0f));
-        ad0 ad0Var = new ad0((yxb) null);
+        ad0 ad0Var = new ad0((ayb) null);
         this.e = ad0Var;
         ad0Var.s(bm.M(12.0f));
         mf0 mf0Var = new mf0(activity);
         this.c = mf0Var;
         mf0Var.setRoundRadius(bm.M(18.0f));
-        addView(mf0Var, h3f.d(36, 36.0f, 51, 10.0f, 10.0f, 0.0f, 0.0f));
-        vva vvaVar = new vva(activity);
-        this.a = vvaVar;
-        vvaVar.setTextSize(15);
-        vvaVar.setTypeface(bm.o());
-        vvaVar.setEllipsizeByGradient(true);
-        vvaVar.setMaxLines(1);
-        vvaVar.setGravity(19);
+        addView(mf0Var, j3f.d(36, 36.0f, 51, 10.0f, 10.0f, 0.0f, 0.0f));
+        wva wvaVar = new wva(activity);
+        this.a = wvaVar;
+        wvaVar.setTextSize(15);
+        wvaVar.setTypeface(bm.o());
+        wvaVar.setEllipsizeByGradient(true);
+        wvaVar.setMaxLines(1);
+        wvaVar.setGravity(19);
         if (z) {
-            addView(vvaVar, h3f.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
-            ezb.W(vvaVar, cyb.Wg, null);
-            vvaVar.l(hi6.M0(2131742940, null), false);
+            addView(wvaVar, j3f.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
+            gzb.W(wvaVar, eyb.Wg, null);
+            wvaVar.l(ii6.M0(2131742940, null), false);
             TextView textView = new TextView(activity);
             this.b = textView;
-            ezb.X(textView, cyb.Xg, null);
-            ct8.x(textView, 1, 15.0f, 1, 1);
+            gzb.X(textView, eyb.Xg, null);
+            dt8.x(textView, 1, 15.0f, 1, 1);
             textView.setSingleLine(true);
             textView.setMaxWidth(bm.M(320.0f));
             textView.setGravity(51);
             textView.setEllipsize(TextUtils.TruncateAt.END);
-            addView(textView, h3f.d(-2, -2.0f, 51, 61.0f, 27.0f, 8.0f, 0.0f));
+            addView(textView, j3f.d(-2, -2.0f, 51, 61.0f, 27.0f, 8.0f, 0.0f));
             return;
         }
-        addView(vvaVar, h3f.d(-1, -1.0f, 51, 61.0f, 0.0f, 52.0f, 0.0f));
-        ezb.W(vvaVar, cyb.y8, null);
+        addView(wvaVar, j3f.d(-1, -1.0f, 51, 61.0f, 0.0f, 52.0f, 0.0f));
+        gzb.W(wvaVar, eyb.y8, null);
         ImageView imageView = new ImageView(activity);
         this.d = imageView;
         imageView.setImageResource(2131230862);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ezb.s(imageView, cyb.B9, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, h3f.d(40, -1.0f, 53, 0.0f, 0.0f, 6.0f, 0.0f));
+        gzb.s(imageView, eyb.B9, null, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, j3f.d(40, -1.0f, 53, 0.0f, 0.0f, 6.0f, 0.0f));
     }
 
     public int getAccountNumber() {
@@ -67,7 +67,7 @@ public final class l5 extends FrameLayout {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.b == null) {
-            ezb.W(this.a, cyb.A9, null);
+            gzb.W(this.a, eyb.A9, null);
         }
     }
 
@@ -86,8 +86,8 @@ public final class l5 extends FrameLayout {
                     i3 = 0;
                 }
                 float M2 = bm.M(i3 + 69);
-                vva vvaVar = this.a;
-                float measureText = vvaVar.getTextPaint().measureText(vvaVar.getText().toString());
+                wva wvaVar = this.a;
+                float measureText = wvaVar.getTextPaint().measureText(wvaVar.getText().toString());
                 if (textView != null) {
                     f = textView.getPaint().measureText(textView.getText().toString());
                 } else {

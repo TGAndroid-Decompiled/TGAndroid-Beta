@@ -1,17 +1,33 @@
 package defpackage;
-public final class c3f implements fz7 {
-    public static final c3f a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, new svd(1)));
+import org.telegram.messenger.a;
+public abstract class c3f {
+    public static void a(String str, s56 s56Var, r56 r56Var) {
+        b(str, s56Var, r56Var, false);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static void b(String str, s56 s56Var, r56 r56Var, boolean z) {
+        if (z) {
+            try {
+                an7.d(a.b);
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, s56Var, r56Var, true);
+                    return;
+                }
+                r56Var.k(e);
+                cg4.g(e, false);
+                return;
+            } catch (Exception e2) {
+                r56Var.k(e2);
+                cg4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                r56Var.k(null);
+                cg4.g(th, false);
+                return;
+            }
         }
-        throw new ClassCastException();
+        d3f.a().c(str).addOnSuccessListener(new a65(s56Var, (byte) 20)).addOnFailureListener(new a65(r56Var, (byte) 21));
     }
 }

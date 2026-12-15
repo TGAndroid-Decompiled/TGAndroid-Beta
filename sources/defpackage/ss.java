@@ -25,11 +25,11 @@ public final class ss extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    wf4.K.b(new clc((byte) 17, wf4.H(i), p));
+                    xf4.K.b(new elc((byte) 17, xf4.H(i), p));
                 }
                 return;
             case 1:
-                ye6.h(intent);
+                ze6.h(intent);
                 return;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
@@ -40,21 +40,21 @@ public final class ss extends BroadcastReceiver {
             case 3:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (o21.a) {
-                        bg4.b("screen off");
+                        cg4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(dlc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(glc.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (o21.a) {
-                        bg4.b("screen on");
+                        cg4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(dlc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(glc.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                rv7.e().k(293, new Object[0]);
+                sv7.e().k(293, new Object[0]);
                 return;
             default:
-                Utilities.d.b(new kn6((byte) 29));
+                Utilities.d.b(new ln6((byte) 29));
                 return;
         }
     }

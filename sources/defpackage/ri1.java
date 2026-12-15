@@ -1,5 +1,5 @@
 package defpackage;
-public final class ri1 extends baa {
+public final class ri1 extends caa {
     public final ij1 e;
 
     public ri1(ij1 ij1Var, qi1 qi1Var) {

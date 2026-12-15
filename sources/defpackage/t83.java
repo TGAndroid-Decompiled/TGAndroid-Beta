@@ -1,5 +1,5 @@
 package defpackage;
-public final class t83 extends ia8 {
+public final class t83 extends ja8 {
     public final byte c;
     public final float d;
 

@@ -1,10 +1,22 @@
 package defpackage;
-public interface db4 {
-    public static final yhf v = new yhf((byte) 19);
+public interface db4 extends u93 {
+    void b(int i, int i2, byte[] bArr);
 
-    void C();
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    dcc m0(int i, int i2);
+    boolean f(byte[] bArr, int i, int i2, boolean z);
 
-    void w0(x7a x7aVar);
+    long g();
+
+    long getLength();
+
+    long getPosition();
+
+    void h(int i);
+
+    void i();
+
+    void o(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

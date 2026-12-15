@@ -1,70 +1,81 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class nhc implements RequestDelegate {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class nhc implements Runnable {
     public final byte a;
-    public final thc b;
+    public final vhc b;
 
-    public nhc(thc thcVar, byte b) {
+    public nhc(vhc vhcVar, byte b) {
         this.a = b;
-        this.b = thcVar;
+        this.b = vhcVar;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final thc thcVar = this.b;
+        int i = 0;
+        vhc vhcVar = this.b;
         switch (b) {
             case 0:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        thc thcVar2 = thcVar;
-                        switch (b2) {
-                            case 0:
-                                thcVar2.k0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                thcVar2.l0(tLObject2, tL_error2);
-                                return;
-                        }
+                EditTextBoldCursor editTextBoldCursor = vhcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() != 0) {
+                        vhcVar.c0[2].L(49);
+                        vhcVar.c0[2].P(false, 0.0f);
+                        vhcVar.a.d();
+                        return;
                     }
-                });
+                    vhcVar.G0(true);
+                    return;
+                }
                 return;
             case 1:
-                bm.f3(new phc(thcVar, tL_error, (byte) 1));
+                EditTextBoldCursor editTextBoldCursor2 = vhcVar.n;
+                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
+                    vhcVar.n.requestFocus();
+                    bm.H3(vhcVar.n);
+                    return;
+                }
                 return;
             case 2:
-                bm.f3(new phc(thcVar, tL_error, (byte) 0));
+                wl6 wl6Var = vhcVar.s;
+                if (wl6Var != null && wl6Var.getVisibility() == 0) {
+                    vhcVar.s.f[0].requestFocus();
+                    return;
+                }
                 return;
             case 3:
-                bm.f3(new phc(thcVar, tL_error, (byte) 3));
+                if (vhcVar.d0 != null) {
+                    vhcVar.G0(false);
+                    return;
+                }
                 return;
-            default:
-                thcVar.getClass();
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        thc thcVar2 = thcVar;
-                        switch (b2) {
-                            case 0:
-                                thcVar2.k0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                thcVar2.l0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+            case 4:
+                vhcVar.q0();
                 return;
+            case 5:
+                bm.g3(new nhc(vhcVar, (byte) 7), 150L);
+                return;
+            case 6:
+                vhcVar.J0();
+                return;
+            case 7:
+                zm2[] zm2VarArr = vhcVar.s.f;
+                int length = zm2VarArr.length;
+                while (i < length) {
+                    zm2VarArr[i].B(0.0f);
+                    i++;
+                }
+                return;
+        }
+        while (true) {
+            zm2[] zm2VarArr2 = vhcVar.s.f;
+            if (i < zm2VarArr2.length) {
+                zm2VarArr2[i].B(0.0f);
+                i++;
+            } else {
+                return;
+            }
         }
     }
 }

@@ -1,27 +1,17 @@
 package defpackage;
+public final class ise implements gz7 {
+    public static final ise a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ise extends c4 {
-    public static final Parcelable.Creator<ise> CREATOR = new hee((byte) 26);
-    public final int a;
-    public final int b;
-    public final byte[] c;
-
-    public ise(int i, int i2, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = bArr;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        m9f.c(parcel, 3, this.c);
-        m9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

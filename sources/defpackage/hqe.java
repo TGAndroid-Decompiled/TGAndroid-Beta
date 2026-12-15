@@ -1,56 +1,123 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public abstract class hqe {
-    public static w33 a(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        try {
-            int hashCode = str.hashCode();
-            if (hashCode != -1678407252) {
-                if (hashCode != -543568185) {
-                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
-                            string.getClass();
-                            return new n43(string, bundle);
-                        } catch (Exception unused) {
-                            throw new Exception();
-                        }
-                    }
-                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                    return new w33("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                }
-                throw new Exception();
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
+public final class hqe extends v7e implements RandomAccess {
+    public static final Object[] d;
+    public static final hqe e;
+    public Object[] b;
+    public int c;
+
+    static {
+        Object[] objArr = new Object[0];
+        d = objArr;
+        e = new hqe(objArr, 0, false);
+    }
+
+    public hqe(Object[] objArr, int i, boolean z) {
+        super(z);
+        this.b = objArr;
+        this.c = i;
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i >= 0 && i <= (i2 = this.c)) {
+            int i3 = i + 1;
+            Object[] objArr = this.b;
+            int length = objArr.length;
+            if (i2 < length) {
+                System.arraycopy(objArr, i, objArr, i3, i2 - i);
+            } else {
+                Object[] objArr2 = new Object[Math.max(((length * 3) / 2) + 1, 10)];
+                System.arraycopy(this.b, 0, objArr2, 0, i);
+                System.arraycopy(this.b, i, objArr2, i3, this.c - i);
+                this.b = objArr2;
             }
-            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                try {
-                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
-                    string2.getClass();
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
-                    w33 w33Var = new w33("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
-                    if (string2.length() != 0) {
-                        try {
-                            new JSONObject(string2);
-                            return w33Var;
-                        } catch (Exception unused2) {
-                        }
-                    }
-                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
-                } catch (Exception unused3) {
-                    throw new Exception();
-                }
-            }
-            throw new Exception();
-        } catch (lv4 unused4) {
-            w33 w33Var2 = new w33(str, bundle);
-            if (str.length() > 0) {
-                return w33Var2;
-            }
-            gi6.j("type should not be empty");
-            return null;
+            this.b[i] = obj;
+            this.c++;
+            ((AbstractList) this).modCount++;
+            return;
         }
+        wu3.g(o40.i(i, this.c, "Index:", ", Size:"));
+    }
+
+    @Override
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i >= 0 && i < this.c) {
+            return;
+        }
+        wu3.g(o40.i(i, this.c, "Index:", ", Size:"));
+    }
+
+    @Override
+    public final Object remove(int i) {
+        int i2;
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.c;
+    }
+
+    @Override
+    public final tie zzd(int i) {
+        Object[] copyOf;
+        if (i >= this.c) {
+            if (i == 0) {
+                copyOf = d;
+            } else {
+                copyOf = Arrays.copyOf(this.b, i);
+            }
+            return new hqe(copyOf, this.c, true);
+        }
+        jd8.h();
+        return null;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        int length = objArr.length;
+        if (i == length) {
+            objArr = Arrays.copyOf(this.b, Math.max(((length * 3) / 2) + 1, 10));
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

@@ -1,263 +1,300 @@
 package defpackage;
+public final class ic5 {
+    public float A;
+    public float B;
+    public boolean f;
+    public boolean g;
+    public int h;
+    public int i;
+    public int j;
+    public boolean k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
+    public int p;
+    public float q;
+    public float s;
+    public float t;
+    public int u;
+    public int v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
+    public int r = -1;
+    public final int[] a = new int[7];
+    public final int[] b = new int[7];
+    public final int[] c = new int[7];
+    public final int[] d = new int[7];
+    public final int[] e = new int[7];
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.media.projection.MediaProjectionManager;
-import android.text.Editable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class ic5 implements View.OnClickListener {
-    public final byte a;
-    public final uf5 b;
-
-    public ic5(uf5 uf5Var, byte b) {
-        this.a = b;
-        this.b = uf5Var;
+    public static float g(float f, float f2, float f3) {
+        return jo4.z(f2, f, f3, f);
     }
 
-    @Override
-    public final void onClick(View view) {
-        String M0;
-        byte b = this.a;
-        int i = 2;
-        uf5 uf5Var = this.b;
-        switch (b) {
-            case 0:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    if (sharedInstance.getVideoState(true) == 2) {
-                        sharedInstance.stopScreenCapture();
-                        return;
-                    }
-                    LaunchActivity launchActivity = uf5Var.X1;
-                    if (launchActivity != null) {
-                        uf5Var.X1.startActivityForResult(((MediaProjectionManager) launchActivity.getSystemService("media_projection")).createScreenCaptureIntent(), 520);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                uf5Var.X2.p();
-                uf5Var.X1.t0(new lya());
-                uf5Var.dismiss();
-                return;
-            case 2:
-                ze2 ze2Var = uf5Var.P2;
-                if (ze2Var != null && ze2Var.w) {
-                    uf5Var.w1(uf5Var.D1.getTitleTextView());
-                    return;
-                }
-                return;
-            case 3:
-                ae5 ae5Var = uf5Var.w1;
-                if (ae5Var.o()) {
-                    ae5Var.k();
-                    return;
-                } else {
-                    ae5Var.l();
-                    return;
-                }
-            case 4:
-                Editable text = uf5Var.w1.getText();
-                TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                tL_textWithEntities.text = text.toString();
-                tL_textWithEntities.entities = py6.d0(uf5Var.a).Y(new CharSequence[]{text}, true, true);
-                uf5Var.o1(tL_textWithEntities);
-                return;
-            case 5:
-                int A0 = uf5Var.A0();
-                if (A0 > 0 && A0 != Integer.MAX_VALUE) {
-                    uf5Var.F1.B0(0, A0, null);
-                }
-                ae5 ae5Var2 = uf5Var.w1;
-                ex3 ex3Var = ae5Var2.a;
-                ex3Var.requestFocus();
-                kx3 kx3Var = ae5Var2.Q;
-                if (kx3Var != null) {
-                    ((b32) ((akd) kx3Var).a).w(ex3Var);
-                    return;
-                } else {
-                    bm.H3(ex3Var);
-                    return;
-                }
-            case 6:
-                ze2 ze2Var2 = uf5Var.P2;
-                if (ze2Var2 != null && !ze2Var2.k()) {
-                    if (VoIPService.getSharedInstance() != null) {
-                        VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(uf5Var.getContext(), false);
-                        return;
-                    }
-                    return;
-                }
-                uf5Var.V0(false);
-                return;
-            case 7:
-                ze2 ze2Var3 = uf5Var.P2;
-                if (ze2Var3 != null && ze2Var3.w) {
-                    uf5Var.w1(uf5Var.D1.getTitleTextView());
-                    return;
-                }
-                return;
-            case 8:
-                ze2 ze2Var4 = uf5Var.P2;
-                if (ze2Var4 != null && ze2Var4.w) {
-                    uf5Var.w1(uf5Var.D1.getTitleTextView());
-                    return;
-                }
-                return;
-            case 9:
-                ArrayList arrayList = uf5Var.N3;
-                db9 db9Var = uf5Var.s4;
-                qd5 qd5Var = uf5Var.P3;
-                dx3 dx3Var = qd5Var.i0;
-                if (qd5Var.h0) {
-                    bm.r(dx3Var);
-                }
-                bm.g3(dx3Var, 3000L);
-                qd5Var.h0 = true;
-                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-                if (sharedInstance2 != null && sharedInstance2.getVideoState(false) == 2) {
-                    sharedInstance2.switchCamera();
-                    if (uf5Var.t4 == 18) {
-                        uf5Var.t4 = (byte) 39;
-                        db9Var.L(39);
-                        db9Var.start();
-                    } else {
-                        db9Var.J(0, false, false);
-                        uf5Var.t4 = (byte) 18;
-                        db9Var.L(18);
-                        db9Var.start();
-                    }
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        vg5 vg5Var = (vg5) arrayList.get(i2);
-                        af2 af2Var = vg5Var.x;
-                        if (af2Var.a.self && !af2Var.b) {
-                            rg5 rg5Var = vg5Var.a;
-                            if (vg5Var.H0 == null) {
-                                vg5Var.I0 = false;
-                                ImageView imageView = vg5Var.x0;
-                                if (imageView == null) {
-                                    vg5Var.x0 = new ImageView(vg5Var.getContext());
-                                } else {
-                                    imageView.animate().cancel();
-                                }
-                                if (rg5Var.d.c.P) {
-                                    Bitmap bitmap = rg5Var.e.getBitmap(100, 100);
-                                    if (bitmap != null) {
-                                        Utilities.blurBitmap(bitmap, 3);
-                                        vg5Var.x0.setBackground(new BitmapDrawable(bitmap));
-                                    }
-                                    vg5Var.x0.setAlpha(0.0f);
-                                } else {
-                                    vg5Var.x0.setAlpha(1.0f);
-                                }
-                                if (vg5Var.x0.getParent() == null) {
-                                    rg5Var.addView(vg5Var.x0);
-                                }
-                                ((FrameLayout.LayoutParams) vg5Var.x0.getLayoutParams()).gravity = 17;
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                                vg5Var.H0 = ofFloat;
-                                ofFloat.addUpdateListener(new pg5(vg5Var, (byte) 1));
-                                vg5Var.H0.addListener(new tg5(vg5Var, (byte) 2));
-                                vg5Var.H0.setDuration(400L);
-                                vg5Var.H0.setInterpolator(f73.f);
-                                vg5Var.H0.start();
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 10:
-                if (uf5Var.T0() != 1) {
-                    i = 1;
-                } else {
-                    VoIPService sharedInstance3 = VoIPService.getSharedInstance();
-                    if (sharedInstance3 == null || !sharedInstance3.isBluetoothHeadsetConnected()) {
-                        i = 0;
-                    }
-                }
-                uf5Var.j5 = Integer.valueOf(i);
-                uf5Var.G1(true, true);
-                uf5Var.j5 = null;
-                bm.f3(new ox1(uf5Var, i, (byte) 1));
-                return;
-            case 11:
-                t7 t7Var = uf5Var.X2;
-                c8 c8Var = uf5Var.l3;
-                c8 c8Var2 = uf5Var.m3;
-                c8 c8Var3 = uf5Var.c3;
-                ze2 ze2Var5 = uf5Var.P2;
-                if (ze2Var5 != null && !uf5Var.P3.b) {
-                    if (ze2Var5.b.join_muted) {
-                        int i3 = cyb.Qg;
-                        c8Var.d(cyb.v0(null, i3, false), cyb.v0(null, i3, false));
-                        c8Var.setChecked(false);
-                        int i4 = cyb.fh;
-                        c8Var2.d(cyb.v0(null, i4, false), cyb.v0(null, i4, false));
-                        c8Var2.setChecked(true);
-                    } else {
-                        int i5 = cyb.fh;
-                        c8Var.d(cyb.v0(null, i5, false), cyb.v0(null, i5, false));
-                        c8Var.setChecked(true);
-                        int i6 = cyb.Qg;
-                        c8Var2.d(cyb.v0(null, i6, false), cyb.v0(null, i6, false));
-                        c8Var2.setChecked(false);
-                    }
-                    uf5Var.a2 = false;
-                    t7Var.u(1);
-                    t7Var.u(2);
-                    if (VoIPService.getSharedInstance() != null && (VoIPService.getSharedInstance().hasEarpiece() || VoIPService.getSharedInstance().isBluetoothHeadsetConnected())) {
-                        int currentAudioRoute = VoIPService.getSharedInstance().getCurrentAudioRoute();
-                        if (currentAudioRoute == 2) {
-                            c8Var3.setIcon(2131232435);
-                            if (VoIPService.getSharedInstance().currentBluetoothDeviceName != null) {
-                                M0 = VoIPService.getSharedInstance().currentBluetoothDeviceName;
-                            } else {
-                                M0 = hi6.M0(2131743057, null);
-                            }
-                            c8Var3.setSubtext(M0);
-                        } else {
-                            int i7 = 2131743054;
-                            int i8 = 2131232438;
-                            if (currentAudioRoute == 0) {
-                                if (VoIPService.getSharedInstance().isHeadsetPlugged()) {
-                                    i8 = 2131232436;
-                                }
-                                c8Var3.setIcon(i8);
-                                if (VoIPService.getSharedInstance().isHeadsetPlugged()) {
-                                    i7 = 2131743055;
-                                }
-                                c8Var3.setSubtext(hi6.M0(i7, null));
-                            } else if (currentAudioRoute == 1) {
-                                if (VoipAudioManager.get().isSpeakerphoneOn()) {
-                                    c8Var3.setIcon(2131232440);
-                                    c8Var3.setSubtext(hi6.M0(2131743053, null));
-                                } else {
-                                    c8Var3.setIcon(2131232438);
-                                    c8Var3.setSubtext(hi6.M0(2131743054, null));
-                                }
-                            }
-                        }
-                    }
-                    uf5Var.z1();
-                    t7Var.U(null, null);
-                    return;
-                }
-                return;
-            default:
-                ch5.g0 = false;
-                uf5Var.dismiss();
-                return;
+    public final float a(int i) {
+        float f = this.B;
+        if (i == 0) {
+            return (this.u * this.y) + f;
         }
+        return f;
+    }
+
+    public final float b(float f, int i) {
+        int i2;
+        float f2 = this.m;
+        if (i < 1) {
+            i2 = 0;
+        } else {
+            boolean z = this.g;
+            i2 = ((((n(i) ? 1 : 0) + (((z ? 1 : 0) + this.h) + (this.f ? 1 : 0))) + i) - 1) / i;
+        }
+        float j = f2 - (((j(i) * i2) + this.e[i]) + this.j);
+        if (f < j) {
+            f = j;
+        }
+        float f3 = this.l;
+        if (f > f3) {
+            return f3;
+        }
+        return f;
+    }
+
+    public final int c(int i) {
+        int i2 = this.r;
+        if (i == 0) {
+            return i2;
+        }
+        return i2 + 1;
+    }
+
+    public final int d(int r7, int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ic5.d(int, int):int");
+    }
+
+    public final float e() {
+        int i = this.r;
+        int[] iArr = this.c;
+        return g(iArr[i], iArr[i + 1], this.z);
+    }
+
+    public final boolean f(float r13, int[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ic5.f(float, int[]):boolean");
+    }
+
+    public final int h(float f) {
+        float f2 = Float.MAX_VALUE;
+        int i = 2;
+        for (int i2 = 2; i2 <= 6; i2++) {
+            float abs = Math.abs((float) Math.log(f / this.a[i2]));
+            if (abs < f2) {
+                i = i2;
+                f2 = abs;
+            }
+        }
+        return i;
+    }
+
+    public final int i(int i, int i2) {
+        boolean z = this.g;
+        int max = Math.max(0, Math.min(((n(i) ? 1 : 0) + (((z ? 1 : 0) + this.h) + (this.f ? 1 : 0))) - 1, i2));
+        if (n(i)) {
+            if (max == i) {
+                return 0;
+            }
+            if (max > i) {
+                return max - 1;
+            }
+            return max;
+        }
+        return max;
+    }
+
+    public final float j(int i) {
+        return this.a[i] + this.b[i];
+    }
+
+    public final boolean k(int i, int i2, float[] fArr) {
+        int i3;
+        int i4;
+        int i5 = 0;
+        if (i2 == -2) {
+            if (this.i <= 0) {
+                return false;
+            }
+            fArr[0] = e();
+            float f = this.B;
+            if (i == 0) {
+                i5 = this.u;
+            }
+            fArr[1] = ((i5 * this.y) + f) - this.i;
+            return true;
+        }
+        int c = c(i);
+        int l = l(c, i2);
+        if (l < 0) {
+            return false;
+        }
+        int i6 = l / c;
+        int i7 = l % c;
+        if (i == 0) {
+            i3 = this.u;
+            i4 = this.v;
+        } else {
+            i3 = 0;
+            i4 = 0;
+        }
+        float f2 = this.A;
+        float f3 = this.y;
+        fArr[0] = ((i7 + i4) * f3) + f2;
+        fArr[1] = ((i6 + i3) * f3) + this.B;
+        return true;
+    }
+
+    public final int l(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ic5.l(int, int):int");
+    }
+
+    public final void m(float f) {
+        float f2;
+        int[] iArr;
+        float f3;
+        int i;
+        float f4;
+        int i2;
+        int i3;
+        int i4;
+        int round;
+        int i5;
+        int i6;
+        float b;
+        float f5;
+        int[] iArr2 = this.a;
+        int i7 = 6;
+        float max = Math.max(iArr2[6], Math.min(iArr2[2], f));
+        this.w = max;
+        while (true) {
+            int i8 = this.r;
+            int[] iArr3 = this.c;
+            if (i8 < 0) {
+                int i9 = this.p;
+                if (max <= iArr2[i9] && i9 != i7) {
+                    i3 = i9;
+                } else {
+                    i3 = i9 - 1;
+                }
+                this.r = i3;
+                int i10 = i3 + 1;
+                if (i9 == i3) {
+                    i4 = i10;
+                } else {
+                    i4 = i3;
+                }
+                if (this.f) {
+                    round = 0;
+                } else {
+                    round = Math.round(Math.max(0.0f, Math.min(1.0f, (this.n - iArr3[i3]) / Math.max(1, this.d[i3]))));
+                }
+                this.v = round;
+                if (this.k) {
+                    this.u = 0;
+                    b = this.q;
+                    f2 = max;
+                    iArr = iArr3;
+                } else {
+                    float j = j(this.p);
+                    float B = zu2.B(this.o, this.q, j, 0.0f);
+                    iArr = iArr3;
+                    int floor = (int) Math.floor(B);
+                    int i11 = this.p;
+                    float f6 = (this.n - iArr[i11]) / j;
+                    f2 = max;
+                    int max2 = Math.max(0, Math.min(i11 - 1, (int) Math.floor(f6)));
+                    int i12 = this.p;
+                    int i13 = i(i12, (floor * i12) + max2);
+                    if (n(i4) && i13 >= i4) {
+                        i13++;
+                    }
+                    int i14 = i13 / i4;
+                    if (this.p == i3) {
+                        i6 = i14;
+                        i5 = floor;
+                    } else {
+                        i5 = i14;
+                        i6 = floor;
+                    }
+                    this.u = i6 - i5;
+                    float j2 = this.o - (j(i4) * ((B - floor) + i14));
+                    b = b(j2, i4);
+                    if (b != j2) {
+                        int i15 = this.p;
+                        float f7 = this.q;
+                        if (i15 == i3) {
+                            f5 = f7;
+                            f7 = b;
+                        } else {
+                            f5 = b;
+                        }
+                        this.u = Math.round(((f5 - f7) * 2.0f) / (j(i10) + j(i3)));
+                    }
+                }
+                if (this.p == i3) {
+                    this.s = this.q;
+                    this.t = b;
+                } else {
+                    this.s = b;
+                    this.t = this.q;
+                }
+            } else {
+                f2 = max;
+                iArr = iArr3;
+            }
+            int i16 = this.r;
+            f3 = iArr2[i16];
+            if (f2 > f3 && i16 > 2) {
+                this.p = i16;
+                this.q = this.s;
+                this.r = -1;
+                max = f2;
+                i7 = 6;
+            } else {
+                int i17 = i16 + 1;
+                i = iArr2[i17];
+                if (f2 >= i || i17 >= 6) {
+                    break;
+                }
+                this.p = i17;
+                this.q = this.t;
+                this.r = -1;
+                i7 = 6;
+                max = f2;
+            }
+        }
+        float f8 = i;
+        if (f3 > f8) {
+            f4 = Math.max(0.0f, Math.min(1.0f, (f3 - f2) / (f3 - f8)));
+        } else {
+            f4 = 0.0f;
+        }
+        this.z = f4;
+        int i18 = this.r;
+        int[] iArr4 = this.b;
+        float g = g(iArr4[i18], iArr4[i18 + 1], f4);
+        this.x = g;
+        this.y = f2 + g;
+        this.A = g(iArr[i2] - (j(this.r) * this.v), iArr[this.r + 1], this.z);
+        this.B = g(this.s - (j(this.r) * this.u), this.t, this.z);
+    }
+
+    public final boolean n(int i) {
+        if (this.f) {
+            boolean z = this.g;
+            if ((z ? 1 : 0) + this.h + 1 > i) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

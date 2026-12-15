@@ -19,12 +19,12 @@ public final class zo3 implements Runnable {
                 jp3[] jp3VarArr = DictationAsr.a;
                 jp3 jp3Var = (jp3) lp3Var.b;
                 if (DictationAsr.i(jp3Var) != 0) {
-                    DictationAsr.g0(jp3Var);
+                    DictationAsr.h0(jp3Var);
                     return;
                 }
                 return;
             default:
-                DictationAsr.B0((jp3) lp3Var.b, false, new Object());
+                DictationAsr.C0((jp3) lp3Var.b, false, new Object());
                 return;
         }
     }

@@ -1,26 +1,46 @@
 package defpackage;
+public final class x46 implements u58 {
+    public final byte a;
+    public final yvb b;
+    public final float c;
 
-import android.content.Context;
-public final class x46 extends a04 {
-    public final j56 z1;
-
-    public x46(j56 j56Var, Context context, k46 k46Var) {
-        super(k46Var, context, false, false);
-        this.z1 = j56Var;
+    public x46(yvb yvbVar, float f, byte b) {
+        this.a = b;
+        this.b = yvbVar;
+        this.c = f;
     }
 
     @Override
-    public final boolean z0(Integer num) {
-        if (num.intValue() == 6) {
-            td1 td1Var = this.z1.A1;
-            if (td1Var != null && td1Var.c()) {
-                return true;
-            }
-            return false;
-        } else if (num.intValue() == 2) {
-            return true;
-        } else {
-            return false;
+    public final void K1(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        yvb yvbVar = this.b;
+        switch (b) {
+            case 0:
+                yvbVar.B0 = true;
+                yvbVar.setBaseFontSize((int) (f2 * f));
+                return;
+            default:
+                yvbVar.B0 = true;
+                yvbVar.setBaseFontSize((int) (f2 * f));
+                return;
         }
+    }
+
+    @Override
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

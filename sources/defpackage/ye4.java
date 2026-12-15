@@ -1,36 +1,48 @@
 package defpackage;
+
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public final class ye4 implements Runnable {
     public final byte a;
-    public final gf4 b;
-    public final int c;
+    public final hf4 b;
+    public final if4 c;
 
-    public ye4(gf4 gf4Var, int i, byte b) {
+    public ye4(hf4 hf4Var, if4 if4Var, byte b) {
         this.a = b;
-        this.b = gf4Var;
-        this.c = i;
+        this.b = hf4Var;
+        this.c = if4Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        gf4 gf4Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                uf4 uf4Var = gf4Var.g0;
-                if (uf4Var != null) {
-                    uf4Var.b(gf4Var, i);
+                hf4 hf4Var = this.b;
+                if4 if4Var = this.c;
+                ArrayList arrayList = hf4Var.m;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                    hf4Var.m = arrayList;
                 }
-                gf4Var.g();
-                return;
-            case 1:
-                gf4Var.F0.add(Integer.valueOf(i));
-                return;
-            case 2:
-                gf4Var.F0.remove(Integer.valueOf(i));
+                if (if4Var != null && !arrayList.contains(if4Var)) {
+                    hf4Var.m.add(if4Var);
+                }
+                if (!hf4Var.m.isEmpty()) {
+                    Utilities.d.a(hf4Var.f1);
+                }
+                if (if4Var != null && hf4Var.Y != 1 && hf4Var.Y != 0) {
+                    if4Var.a();
+                    return;
+                }
                 return;
             default:
-                gf4Var.F0.remove(Integer.valueOf(i));
+                hf4 hf4Var2 = this.b;
+                if4 if4Var2 = this.c;
+                if (hf4Var2.m != null) {
+                    cg4.d("FileLoadOperation " + hf4Var2.r + " removing stream listener " + if4Var2);
+                    hf4Var2.m.remove(if4Var2);
+                    return;
+                }
                 return;
         }
     }

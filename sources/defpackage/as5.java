@@ -1,65 +1,107 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.CharacterCodingException;
-import java.nio.charset.CharsetDecoder;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class as5 extends iaf {
-    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
-    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
-    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
+import android.net.Uri;
+import java.util.Map;
+public final class as5 implements ca3 {
+    public final ca3 a;
+    public final int b;
+    public final f59 c;
+    public final byte[] d;
+    public int e;
+
+    public as5(ca3 ca3Var, int i, f59 f59Var) {
+        boolean z;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m7f.f(z);
+        this.a = ca3Var;
+        this.b = i;
+        this.c = f59Var;
+        this.d = new byte[1];
+        this.e = i;
+    }
 
     @Override
-    public final km7 b(mm7 mm7Var, ByteBuffer byteBuffer) {
-        String str;
-        CharsetDecoder charsetDecoder = this.b;
-        CharsetDecoder charsetDecoder2 = this.a;
-        String str2 = null;
-        try {
-            str = charsetDecoder2.decode(byteBuffer).toString();
-        } catch (CharacterCodingException unused) {
-            try {
-                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = charBuffer;
-            } catch (CharacterCodingException unused2) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = null;
-            } catch (Throwable th) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                throw th;
-            }
-        } finally {
-            charsetDecoder2.reset();
-            byteBuffer.rewind();
-        }
-        byte[] bArr = new byte[byteBuffer.limit()];
-        byteBuffer.get(bArr);
-        if (str == null) {
-            return new km7(new cs5(bArr, null, null));
-        }
-        Matcher matcher = c.matcher(str);
-        String str3 = null;
-        for (int i = 0; matcher.find(i); i = matcher.end()) {
-            String group = matcher.group(1);
-            String group2 = matcher.group(2);
-            if (group != null) {
-                String c2 = p2e.c(group);
-                c2.getClass();
-                if (!c2.equals("streamurl")) {
-                    if (c2.equals("streamtitle")) {
-                        str2 = group2;
+    public final void addTransferListener(ddc ddcVar) {
+        ddcVar.getClass();
+        this.a.addTransferListener(ddcVar);
+    }
+
+    @Override
+    public final void close() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(ia3 ia3Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long max;
+        int i3 = this.e;
+        ca3 ca3Var = this.a;
+        if (i3 == 0) {
+            byte[] bArr2 = this.d;
+            int i4 = 0;
+            if (ca3Var.read(bArr2, 0, 1) != -1) {
+                int i5 = (bArr2[0] & 255) << 4;
+                if (i5 != 0) {
+                    byte[] bArr3 = new byte[i5];
+                    int i6 = i5;
+                    while (i6 > 0) {
+                        int read = ca3Var.read(bArr3, i4, i6);
+                        if (read != -1) {
+                            i4 += read;
+                            i6 -= read;
+                        }
                     }
-                } else {
-                    str3 = group2;
+                    while (true) {
+                        if (i5 <= 0) {
+                            break;
+                        } else if (bArr3[i5 - 1] == 0) {
+                            i5--;
+                        } else {
+                            t68 t68Var = new t68(i5, bArr3);
+                            f59 f59Var = this.c;
+                            if (!f59Var.y) {
+                                max = f59Var.s;
+                            } else {
+                                max = Math.max(f59Var.E.o(true), f59Var.s);
+                            }
+                            long j = max;
+                            int a = t68Var.a();
+                            fcc fccVar = f59Var.x;
+                            fccVar.getClass();
+                            fccVar.e(a, t68Var);
+                            fccVar.a(j, 1, a, 0, null);
+                            f59Var.y = true;
+                        }
+                    }
                 }
+                i3 = this.b;
+                this.e = i3;
             }
+            return -1;
         }
-        return new km7(new cs5(bArr, str2, str3));
+        int read2 = ca3Var.read(bArr, i, Math.min(i3, i2));
+        if (read2 != -1) {
+            this.e -= read2;
+        }
+        return read2;
     }
 }

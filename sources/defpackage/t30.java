@@ -6,7 +6,7 @@ import android.util.Log;
 import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
-public final class t30 implements guf {
+public final class t30 implements iuf {
     public long a;
     public Object b;
     public Object c;
@@ -55,13 +55,13 @@ public final class t30 implements guf {
     public final u30 a() {
         Object obj;
         boolean z;
-        if (!((h2c) this.b).p() && (obj = this.c) != null) {
-            if (((h2c) this.b).b(obj) != -1) {
+        if (!((j2c) this.b).p() && (obj = this.c) != null) {
+            if (((j2c) this.b).b(obj) != -1) {
                 z = true;
             } else {
                 z = false;
             }
-            k7f.f(z);
+            m7f.f(z);
         }
         return new u30(this);
     }
@@ -70,18 +70,18 @@ public final class t30 implements guf {
     public final oy zza() {
         long j = this.a;
         ?? obj = new Object();
-        obj.c = lkf.TYPE_THIN;
-        zxd zxdVar = new zxd((byte) 13);
-        zxdVar.d = ((l2f) this.b).e.a();
-        zxdVar.b = (clf) this.c;
-        zxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        obj.e = new crf(zxdVar);
-        return new oy((gh4) obj, 0);
+        obj.c = nkf.TYPE_THIN;
+        byd bydVar = new byd((byte) 13);
+        bydVar.d = ((n2f) this.b).e.a();
+        bydVar.b = (elf) this.c;
+        bydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        obj.e = new erf(bydVar);
+        return new oy((hh4) obj, 0);
     }
 
     public t30() {
         this.a = 0L;
-        this.b = h2c.a;
+        this.b = j2c.a;
         this.c = null;
     }
 

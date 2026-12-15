@@ -1,14 +1,6 @@
 package defpackage;
-
-import android.view.View;
-public final class ct4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+public final class ct4 implements v96 {
+    @Override
+    public final void b(y96 y96Var, o96 o96Var) {
+    }
 }

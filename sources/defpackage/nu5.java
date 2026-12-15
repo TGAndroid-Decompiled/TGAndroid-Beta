@@ -1,36 +1,56 @@
 package defpackage;
 
-import java.util.Set;
-public final class nu5 extends kq {
-    public final hi9 C() {
-        if (this.b == 0) {
-            return hi9.r;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class nu5 implements oe6 {
+    public static final nu5 b = new nu5(null);
+    public static final z86 c = new z86(nu5.class, (byte) 0);
+    public final Object a;
+
+    public nu5(Object obj) {
+        this.a = obj;
+    }
+
+    @Override
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            Logger a = c.a();
+            Level level = Level.SEVERE;
+            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
         }
-        return new hi9(this.b, (Object[]) this.c);
-    }
-
-    public final void D(zbc zbcVar, String str) {
-        super.w(zbcVar, str);
-    }
-
-    public final void E(Set set) {
-        super.x(set);
     }
 
     @Override
-    public final cv5 f() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
+    public final boolean cancel(boolean z) {
+        return false;
     }
 
     @Override
-    public final kq w(Object obj, Object obj2) {
-        super.w(obj, obj2);
-        return this;
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
     }
 
     @Override
-    public final kq x(Set set) {
-        super.x(set);
-        return this;
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
+    }
+
+    @Override
+    public final Object get() {
+        return this.a;
     }
 }

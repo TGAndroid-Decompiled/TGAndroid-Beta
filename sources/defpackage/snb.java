@@ -1,28 +1,10 @@
 package defpackage;
+public final class snb {
+    public final cn9 a;
+    public final vnb b;
 
-import java.io.IOException;
-public abstract class snb extends Exception {
-    public final String a;
-
-    public snb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
-    }
-
-    @Override
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = o40.j("; request-id: ", str2);
-        } else {
-            str = "";
-        }
-        return o40.l(new StringBuilder(), super.toString(), str);
-    }
-
-    public snb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
+    public snb(cn9 cn9Var, vnb vnbVar) {
+        this.b = vnbVar;
+        this.a = cn9Var;
     }
 }

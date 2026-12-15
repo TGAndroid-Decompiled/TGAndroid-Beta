@@ -1,13 +1,22 @@
 package defpackage;
-public final class vpa extends rl8 {
-    public final qsa a;
+public final class vpa extends bc5 {
+    public final rsa Q;
 
-    public vpa(qsa qsaVar) {
-        this.a = qsaVar;
+    public vpa(rsa rsaVar) {
+        super(3);
+        this.Q = rsaVar;
     }
 
     @Override
-    public final defpackage.yl8 M(defpackage.ab7 r18, org.telegram.tgnet.TLRPC.FileLocation r19, int r20, boolean r21, boolean r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vpa.M(ab7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):yl8");
+    public final int n0(int i, yj2 yj2Var, ch9 ch9Var) {
+        if (this.Q.r1) {
+            i = 0;
+        }
+        return super.n0(i, yj2Var, ch9Var);
+    }
+
+    @Override
+    public final boolean x0() {
+        return false;
     }
 }

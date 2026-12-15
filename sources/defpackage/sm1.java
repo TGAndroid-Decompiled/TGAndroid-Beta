@@ -21,7 +21,7 @@ public final class sm1 implements Runnable {
         int i2;
         int i3;
         yd2 yd2Var;
-        ab7 messageObject;
+        bb7 messageObject;
         byte b = this.a;
         boolean z = this.c;
         gw1 gw1Var = this.b;

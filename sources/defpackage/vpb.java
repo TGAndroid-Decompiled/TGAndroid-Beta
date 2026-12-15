@@ -1,49 +1,37 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
-public interface vpb extends MenuItem {
-    vpb a(p87 p87Var);
-
-    p87 b();
-
-    @Override
-    int getAlphabeticModifiers();
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+public class vpb extends pi3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
     @Override
-    CharSequence getContentDescription();
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog == null) {
+            this.s0 = false;
+            AlertDialog alertDialog2 = this.D0;
+            if (alertDialog2 == null) {
+                Context n = n();
+                l7f.h(n);
+                AlertDialog create = new AlertDialog.Builder(n).create();
+                this.D0 = create;
+                return create;
+            }
+            return alertDialog2;
+        }
+        return alertDialog;
+    }
 
     @Override
-    ColorStateList getIconTintList();
-
-    @Override
-    PorterDuff.Mode getIconTintMode();
-
-    @Override
-    int getNumericModifiers();
-
-    @Override
-    CharSequence getTooltipText();
-
-    @Override
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override
-    vpb setContentDescription(CharSequence charSequence);
-
-    @Override
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override
-    vpb setTooltipText(CharSequence charSequence);
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
+    }
 }

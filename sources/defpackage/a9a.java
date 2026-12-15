@@ -1,23 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class a9a extends iaa {
-    public final View R;
-    public final TL_stars.TL_starGiftUnique S;
-    public final b9a T;
+import androidx.recyclerview.widget.RecyclerView;
+public final class a9a extends bc5 {
+    public final byte Q;
+    public final naa R;
 
-    public a9a(b9a b9aVar, Context context, aaa aaaVar, View view, u9a u9aVar, yxb yxbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(b9aVar.e, context, aaaVar, view, u9aVar, yxbVar);
-        this.T = b9aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
+    public a9a(naa naaVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = naaVar;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+        switch (this.Q) {
+            case 0:
+                try {
+                    dz3 dz3Var = new dz3((byte) 3, recyclerView.getContext(), this);
+                    dz3Var.a = i;
+                    v0(dz3Var);
+                    return;
+                } catch (Exception e) {
+                    cg4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    dz3 dz3Var2 = new dz3((byte) 5, recyclerView.getContext(), this);
+                    dz3Var2.a = i;
+                    v0(dz3Var2);
+                    return;
+                } catch (Exception e2) {
+                    cg4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

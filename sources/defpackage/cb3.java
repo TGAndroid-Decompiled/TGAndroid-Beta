@@ -1,5 +1,5 @@
 package defpackage;
-public final class cb3 extends zpb implements sv4 {
+public final class cb3 extends dqb implements tv4 {
     public Throwable a;
     public byte b;
     public final jb3 c;
@@ -16,7 +16,7 @@ public final class cb3 extends zpb implements sv4 {
 
     @Override
     public final Object invoke(Object obj) {
-        return ((cb3) create((qz2) obj)).invokeSuspend(mjc.a);
+        return ((cb3) create((qz2) obj)).invokeSuspend(ojc.a);
     }
 
     @Override

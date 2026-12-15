@@ -1,3 +1,19 @@
 package defpackage;
-public final class to5 extends uo5 {
+
+import java.util.Map;
+public abstract class to5 {
+    public final String a;
+    public final int b;
+    public final Map c;
+    public int d = -1;
+
+    public to5(int i, String str, Map map) {
+        this.a = str;
+        this.b = i;
+        this.c = map;
+    }
+
+    public Map a() {
+        return this.c;
+    }
 }

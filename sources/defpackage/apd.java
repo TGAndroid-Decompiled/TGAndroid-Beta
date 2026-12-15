@@ -1,5 +1,4 @@
 package defpackage;
-public abstract class apd {
-    private static boolean zzey = false;
-    protected int zzex;
+public abstract class apd extends ved implements jpd {
+    public static final int b = 0;
 }

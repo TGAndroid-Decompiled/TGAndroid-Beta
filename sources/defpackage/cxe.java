@@ -1,17 +1,47 @@
 package defpackage;
-public final class cxe implements fz7 {
-    public static final cxe a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
+import java.util.Arrays;
+public abstract class cxe {
+    public static lm7 a(yd3 yd3Var, boolean z, boolean z2) {
+        h95 h95Var;
+        if (!z) {
+            h95Var = gs5.b;
+        } else if (z2) {
+            h95Var = gs5.c;
+        } else {
+            h95Var = null;
+        }
+        lm7 p0 = new w64((byte) 10).p0(yd3Var, h95Var, 0);
+        if (p0 == null || p0.a.length == 0) {
+            return null;
+        }
+        return p0;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static v37 b(t68 t68Var) {
+        t68Var.O(1);
+        int D = t68Var.D();
+        long j = t68Var.b + D;
+        int i = D / 18;
+        long[] jArr = new long[i];
+        long[] jArr2 = new long[i];
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                break;
+            }
+            long u = t68Var.u();
+            if (u == -1) {
+                jArr = Arrays.copyOf(jArr, i2);
+                jArr2 = Arrays.copyOf(jArr2, i2);
+                break;
+            }
+            jArr[i2] = u;
+            jArr2[i2] = t68Var.u();
+            t68Var.O(2);
+            i2++;
         }
-        throw new ClassCastException();
+        t68Var.O((int) (j - t68Var.b));
+        return new v37(jArr, jArr2, false, (byte) 27);
     }
 }

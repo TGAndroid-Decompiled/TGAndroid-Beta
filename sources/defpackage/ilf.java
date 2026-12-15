@@ -1,18 +1,25 @@
 package defpackage;
-public final class ilf extends luf {
+public final class ilf extends nuf {
     private static final ilf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
+    private long zzf;
+    private long zzg;
+    private int zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zze = "";
+    private vuf zzh = jwf.d;
+    private String zzk = "";
 
     static {
-        ?? lufVar = new luf();
-        zzb = lufVar;
-        luf.e(ilf.class, lufVar);
+        ilf ilfVar = new ilf();
+        zzb = ilfVar;
+        nuf.e(ilf.class, ilfVar);
     }
 
     @Override
-    public final Object h(int i, luf lufVar) {
+    public final Object h(int i, nuf nufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -23,11 +30,11 @@ public final class ilf extends luf {
                         }
                         return zzb;
                     }
-                    return new kuf(zzb);
+                    return new muf(zzb);
                 }
-                return new luf();
+                return new ilf();
             }
-            return new iwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", yhf.r, "zzf", ule.h});
+            return new kwf(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", flf.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
         }
         return (byte) 1;
     }

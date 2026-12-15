@@ -1,65 +1,139 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashMap;
-public final class x18 implements View.OnClickListener {
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class x18 {
     public final byte a;
-    public final a28 b;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public x18(a28 a28Var, byte b) {
-        this.a = b;
-        this.b = a28Var;
+    public x18(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    @Override
-    public final void onClick(View view) {
-        boolean z;
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
+    }
+
+    public static defpackage.x18 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x18.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):x18");
+    }
+
+    public static x18 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4;
+        long j5 = wallettransaction.amount;
+        if (j5 != 0) {
+            j4 = Math.abs(j5);
+        } else {
+            j4 = j;
+        }
+        return new x18(i, 2131232877, true, 0, j4, j2, 0L, j3, 0, str, 2131742573);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return k9b.c1(true, ii6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
         byte b = this.a;
-        a28 a28Var = this.b;
+        long j = this.e;
+        long j2 = this.f;
         switch (b) {
             case 0:
-                TextView textView = a28Var.q1;
-                s06 I = s06.I(a28Var.c, a28Var.H0, textView);
-                int[] iArr = a28.v1;
-                for (int i = 0; i < 6; i++) {
-                    int i2 = iArr[i];
-                    if (i2 == a28Var.t1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    I.h(new ji7(a28Var, i2, (byte) 8), hi6.G(i2 / 3600, "GiftOfferHours", new Object[0]), z);
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
                 }
-                I.Y(5);
-                a28Var.w0(textView, I, true);
-                return;
+                return f(2131742613, j2);
             case 1:
-                a28 a28Var2 = this.b;
-                o61 o61Var = a28Var2.r1;
-                if (o61Var.e0 && !o61Var.R) {
-                    if (lj7.s1(a28Var2.a).x2()) {
-                        i5.b(a28Var2.a);
-                        return;
-                    }
-                    bm.w1(a28Var2.n1);
-                    long j = a28Var2.s1;
-                    int i3 = a28Var2.t1;
-                    o61Var.setLoading(true);
-                    int i4 = a28Var2.a;
-                    String str = a28Var2.h1.slug;
-                    qt7 qt7Var = new qt7(a28Var2, j, i3, (byte) 1);
-                    HashMap hashMap = d18.a;
-                    qga.B(i4);
-                    long D = qga.D();
-                    zl7 a0 = zl7.a0(i4);
-                    a0.a.b(new le2(a0, D, str, j, i3, qt7Var));
-                    return;
+                if (j != 0) {
+                    j2 = Math.abs(j);
                 }
-                return;
+                return f(2131742602, j2);
+            case 2:
+                return f(2131742612, Math.abs(j));
+            case 3:
+                if (j2 != 0) {
+                    return f(2131742606, j2);
+                }
+                return ii6.M0(2131742607, null);
+            case 4:
+                return ii6.M0(2131742605, null);
+            case 5:
+                return ii6.M0(2131742608, null);
+            case 6:
+                return ii6.M0(2131742611, null);
+            case 7:
+                return ii6.M0(2131742610, null);
+            case 8:
+                return ii6.M0(2131742609, null);
+            case 9:
+                return f(2131742604, j2);
             default:
-                i1d.P0(a28Var.a, a28Var.H0, a28Var.getContext());
-                return;
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return ii6.M0(2131742599, null);
+            case 1:
+                return ii6.M0(2131742596, null);
+            case 2:
+                return ii6.M0(2131742601, null);
+            case 3:
+                return ii6.M0(2131742598, null);
+            case 4:
+                return ii6.M0(2131742597, null);
+            case 5:
+                return ii6.M0(2131742608, null);
+            case 6:
+                return ii6.M0(2131742611, null);
+            case 7:
+                return ii6.M0(2131742610, null);
+            case 8:
+                return ii6.M0(2131742609, null);
+            case 9:
+                return ii6.M0(2131742600, null);
+            default:
+                return "";
         }
     }
 }

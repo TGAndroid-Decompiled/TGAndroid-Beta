@@ -1,17 +1,28 @@
 package defpackage;
-public final class scf implements fz7 {
-    public static final scf a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+public abstract class scf {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            w7c.a(view, charSequence);
+            return;
         }
-        throw new ClassCastException();
+        y7c y7cVar = y7c.w;
+        if (y7cVar != null && y7cVar.a == view) {
+            y7c.b(null);
+        }
+        if (TextUtils.isEmpty(charSequence)) {
+            y7c y7cVar2 = y7c.x;
+            if (y7cVar2 != null && y7cVar2.a == view) {
+                y7cVar2.a();
+            }
+            view.setOnLongClickListener(null);
+            view.setLongClickable(false);
+            view.setOnHoverListener(null);
+            return;
+        }
+        new y7c(view, charSequence);
     }
 }

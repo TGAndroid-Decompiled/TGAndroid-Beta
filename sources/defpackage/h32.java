@@ -8,8 +8,8 @@ public final class h32 extends FragmentContextView {
     public final FrameLayout X0;
     public final l32 Y0;
 
-    public h32(l32 l32Var, Context context, e eVar, FrameLayout frameLayout, yxb yxbVar, FrameLayout frameLayout2) {
-        super(context, eVar, frameLayout, false, yxbVar);
+    public h32(l32 l32Var, Context context, e eVar, FrameLayout frameLayout, ayb aybVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, aybVar);
         this.Y0 = l32Var;
         this.X0 = frameLayout2;
     }

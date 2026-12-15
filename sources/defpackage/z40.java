@@ -12,14 +12,14 @@ public final class z40 extends d4 {
         writableByteChannel.write(d());
         ByteBuffer allocate = ByteBuffer.allocate(28);
         allocate.position(6);
-        h1f.d(1, allocate);
-        h1f.d(0, allocate);
-        h1f.d(0, allocate);
+        j1f.d(1, allocate);
+        j1f.d(0, allocate);
+        j1f.d(0, allocate);
         allocate.putInt(0);
-        h1f.d(this.f, allocate);
-        h1f.d(this.h, allocate);
-        h1f.d(0, allocate);
-        h1f.d(0, allocate);
+        j1f.d(this.f, allocate);
+        j1f.d(this.h, allocate);
+        j1f.d(0, allocate);
+        j1f.d(0, allocate);
         boolean equals = this.e.equals("mlpa");
         long j = this.n;
         if (equals) {

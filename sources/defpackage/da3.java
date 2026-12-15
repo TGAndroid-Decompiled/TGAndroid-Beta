@@ -73,7 +73,7 @@ public final class da3 implements Callable {
             default:
                 Context context = (Context) this.b;
                 Intent intent = (Intent) this.c;
-                zha E = zha.E();
+                aia E = aia.E();
                 if (Log.isLoggable("FirebaseMessaging", 3)) {
                     Log.d("FirebaseMessaging", "Starting service");
                 }
@@ -111,7 +111,7 @@ public final class da3 implements Callable {
                 }
                 try {
                     if (E.K(context)) {
-                        startService = htd.d(context, intent2);
+                        startService = jtd.d(context, intent2);
                     } else {
                         startService = context.startService(intent2);
                         Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");

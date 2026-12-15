@@ -1,49 +1,17 @@
 package defpackage;
+public final class b7e implements gz7 {
+    public static final b7e a = new Object();
 
-import android.view.View;
-public abstract class b7e {
-    public static ab7 a(View view) {
-        if (view instanceof yd2) {
-            return ((yd2) view).getMessageObject();
-        }
-        if (view instanceof lm1) {
-            return ((lm1) view).getMessageObject();
-        }
-        return null;
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static ab7 b(View view) {
-        if (view instanceof yd2) {
-            return ((yd2) view).getPrimaryMessageObject();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        if (view instanceof lm1) {
-            return ((lm1) view).getMessageObject();
-        }
-        return null;
-    }
-
-    public static boolean c(View view) {
-        if (!(view instanceof yd2) && !(view instanceof lm1)) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean d(View view) {
-        if (view instanceof yd2) {
-            if (((yd2) view).getCurrentMessagesGroup() == null) {
-                return true;
-            }
-            return false;
-        }
-        return view instanceof lm1;
-    }
-
-    public static void e(View view, boolean z) {
-        if (view instanceof yd2) {
-            ((yd2) view).setShowTopic(z);
-        } else if (view instanceof lm1) {
-            ((lm1) view).setShowTopic(z);
-        }
+        throw new ClassCastException();
     }
 }

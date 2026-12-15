@@ -1,25 +1,55 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class p5e {
-    public static c5e a(Object obj, Object obj2) {
-        c5e c5eVar = (c5e) obj;
-        c5e c5eVar2 = (c5e) obj2;
-        if (!c5eVar2.isEmpty()) {
-            if (!c5eVar.a) {
-                if (c5eVar.isEmpty()) {
-                    c5eVar = new c5e();
+import java.util.concurrent.locks.LockSupport;
+public abstract class p5e {
+    public static Object a(hw4 hw4Var) {
+        long j;
+        js2 js2Var;
+        Thread currentThread = Thread.currentThread();
+        bm2 bm2Var = bm2.b;
+        y74 a = m1c.a();
+        d03 a2 = fpe.a(v54.a, a, true);
+        mf3 mf3Var = bs3.a;
+        if (a2 != mf3Var && a2.get(bm2Var) == null) {
+            a2 = a2.plus(mf3Var);
+        }
+        zl0 zl0Var = new zl0(a2, currentThread, a);
+        zl0Var.R(o03.a, zl0Var, hw4Var);
+        y74 y74Var = zl0Var.f;
+        if (y74Var != null) {
+            int i = y74.f;
+            y74Var.g(false);
+        }
+        while (!Thread.interrupted()) {
+            try {
+                if (y74Var != null) {
+                    j = y74Var.h();
                 } else {
-                    ?? linkedHashMap = new LinkedHashMap(c5eVar);
-                    linkedHashMap.a = true;
-                    c5eVar = linkedHashMap;
+                    j = Long.MAX_VALUE;
+                }
+                if (zl0Var.v() instanceof rv5) {
+                    LockSupport.parkNanos(zl0Var, j);
+                } else {
+                    Object a3 = gqd.a(zl0Var.v());
+                    if (a3 instanceof js2) {
+                        js2Var = (js2) a3;
+                    } else {
+                        js2Var = null;
+                    }
+                    if (js2Var == null) {
+                        return a3;
+                    }
+                    throw js2Var.a;
+                }
+            } finally {
+                if (y74Var != null) {
+                    int i2 = y74.f;
+                    y74Var.f(false);
                 }
             }
-            c5eVar.b();
-            if (!c5eVar2.isEmpty()) {
-                c5eVar.putAll(c5eVar2);
-            }
         }
-        return c5eVar;
+        InterruptedException interruptedException = new InterruptedException();
+        zl0Var.i(interruptedException);
+        throw interruptedException;
     }
 }

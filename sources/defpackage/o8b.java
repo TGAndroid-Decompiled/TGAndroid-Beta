@@ -1,95 +1,98 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class o8b extends z4b {
-    public Paint[] r;
-    public final short s;
-    public final byte w;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.UsersSelectActivity;
+import org.telegram.ui.WallpapersListActivity;
+public final class o8b extends vg9 {
+    public final byte a;
+    public final Object b;
 
-    public o8b(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public o8b(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a() {
-        int i;
-        int f;
-        float f2;
-        int i2;
-        int i3;
-        y4b y4bVar = new y4b(this.s);
-        this.a = y4bVar;
-        y4bVar.N = 105;
-        int i4 = 0;
-        y4bVar.L = false;
-        y4bVar.G = false;
-        y4bVar.J = true;
-        y4bVar.H = true;
-        y4bVar.I = false;
-        y4bVar.m = true;
-        y4bVar.h = true;
-        byte b = this.w;
-        if (b == 1) {
-            y4bVar.k = bm.M(24.0f);
-        }
-        if (b == 2) {
-            i = 40;
-        } else {
-            i = 20;
-        }
-        this.r = new Paint[i];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i4 >= paintArr.length) {
-                break;
-            }
-            paintArr[i4] = new Paint(1);
-            if (b == 2) {
-                if (i4 >= 20) {
-                    f2 = (i4 - 20) / 19.0f;
-                    i2 = -1005568;
-                    i3 = -2062336;
-                } else if (i4 % 5 == 0) {
-                    f = -2340;
-                } else {
-                    f2 = i4 / 19.0f;
-                    i2 = -10645;
-                    i3 = -20165;
+    public final void a(RecyclerView recyclerView, int i) {
+        of9 of9Var;
+        e4d e4dVar;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.b;
+        switch (b) {
+            case 5:
+                if (i == 0) {
+                    ((y0c) obj).t0 = false;
+                    return;
                 }
-                f = hp2.f(f2, i2, i3);
-            } else {
-                f = hp2.f(i4 / (this.r.length - 1), -371690, -14281);
-            }
-            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-            i4++;
+                return;
+            case 6:
+                if (i == 1) {
+                    bm.w1(((g3c) obj).getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 7:
+                if (i == 1) {
+                    bm.w1(((l7c) obj).getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 8:
+            case 12:
+            case 14:
+            case 15:
+            default:
+                return;
+            case 9:
+                if (i == 1) {
+                    bm.w1(((amc) obj).Q1.getEditText());
+                    return;
+                }
+                return;
+            case 10:
+                gmc gmcVar = (gmc) obj;
+                xc9 xc9Var = gmcVar.j1;
+                if (i == 0 && gmcVar.w1) {
+                    if (bm.M(13.0f) + gmcVar.t1 + gmcVar.r0 < (bm.m << 1) && xc9Var.canScrollVertically(1) && (of9Var = (of9) xc9Var.M(0)) != null) {
+                        View view = of9Var.a;
+                        if (view.getTop() > 0) {
+                            xc9Var.B0(0, view.getTop(), null);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 11:
+                if (i == 1) {
+                    bm.w1(((UsersSelectActivity) obj).c);
+                    return;
+                }
+                return;
+            case 13:
+                if (i == 1 && (e4dVar = ((k1d) obj).o0) != null) {
+                    e4dVar.a();
+                    return;
+                }
+                return;
+            case 16:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                if (i == 1) {
+                    bm.w1(wallpapersListActivity.getParentActivity().getCurrentFocus());
+                }
+                if (i != 0) {
+                    z = true;
+                }
+                wallpapersListActivity.g0 = z;
+                return;
         }
-        y4b y4bVar2 = this.a;
-        y4bVar2.l = new d32(this, (byte) 10);
-        y4bVar2.r = (byte) 17;
-        y4bVar2.s = (byte) 18;
-        y4bVar2.t = (byte) 19;
-        if (b == 2) {
-            y4bVar2.M = true;
-            y4bVar2.r = (byte) 9;
-            y4bVar2.s = (byte) 11;
-            y4bVar2.t = (byte) 13;
-            y4bVar2.o = 1.6f;
-            y4bVar2.x = (short) 1400;
-            y4bVar2.y = (short) 1600;
-            y4bVar2.K = true;
-        }
-        y4bVar2.P = cyb.A6;
-        y4bVar2.c();
     }
 
     @Override
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o8b.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
     }
 }

@@ -1,30 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-public final class kz5 extends mvb {
-    public final lz5 E;
-    public final dx3 x;
-    public boolean y;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class kz5 extends clc {
+    public final TextView c0;
+    public final TextView d0;
 
-    public kz5(lz5 lz5Var, Context context) {
-        super(context);
-        this.E = lz5Var;
-        this.x = new dx3(this, (byte) 18);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dx3 dx3Var = this.x;
-        bm.r(dx3Var);
-        if (this.y) {
-            bm.g3(dx3Var, 500L);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bm.r(this.x);
+    public kz5(Context context) {
+        super(context, 6, 0, true);
+        LinearLayout i = qs9.i(context, 1);
+        TextView textView = new TextView(context);
+        this.c0 = textView;
+        zu2.s(textView, eyb.A6, null, 1, 16.0f);
+        i.addView(textView, j3f.r(-2, -2, 5));
+        TextView textView2 = new TextView(context);
+        this.d0 = textView2;
+        gzb.X(textView2, eyb.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        i.addView(textView2, j3f.t(-2, -2, 5, 0, 1, 0, 0));
+        addView(i, j3f.d(-2, -2.0f, (ii6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
     }
 }

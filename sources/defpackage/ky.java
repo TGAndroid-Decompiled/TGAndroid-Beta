@@ -1,4 +1,4 @@
 package defpackage;
 public interface ky {
-    ne6 apply(Object obj);
+    oe6 apply(Object obj);
 }

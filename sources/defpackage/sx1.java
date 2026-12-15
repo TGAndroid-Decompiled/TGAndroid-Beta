@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class sx1 implements umc {
+public final class sx1 implements wmc {
     public final byte a;
     public final ChatActivityEnterView b;
     public final long c;

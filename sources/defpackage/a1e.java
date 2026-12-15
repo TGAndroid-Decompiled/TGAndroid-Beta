@@ -1,13 +1,21 @@
 package defpackage;
-public abstract class a1e {
-    public static void a(int i, int i2, int i3) {
-        if (i >= 0 && i2 <= i3) {
-            if (i <= i2) {
-                return;
-            }
-            gi6.j(o40.i(i, i2, "fromIndex: ", " > toIndex: "));
-            return;
-        }
-        gi6.h(i3, zu2.n("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+
+import java.io.Serializable;
+public enum a1e {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(ysd.class, ysd.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    a1e(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

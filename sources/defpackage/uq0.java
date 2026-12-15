@@ -29,13 +29,13 @@ public final class uq0 {
         this.n = vq0Var;
         this.b = str;
         this.c = str2;
-        TLRPC.User X1 = lj7.s1(vq0Var.b).X1(Long.valueOf(vq0Var.c));
+        TLRPC.User X1 = mj7.s1(vq0Var.b).X1(Long.valueOf(vq0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(rlc.r(X1));
+        request.setTitle(tlc.r(X1));
         if (TextUtils.isEmpty(str2)) {
             x = "Downloading file...";
         } else {
-            x = io4.x("Downloading ", str2, "...");
+            x = jo4.x("Downloading ", str2, "...");
         }
         request.setDescription(x);
         request.setNotificationVisibility(0);

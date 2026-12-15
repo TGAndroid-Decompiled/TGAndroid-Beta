@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.KeyEvent;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class mx1 implements ur0, vd, vw3, m8 {
+public final class mx1 implements ur0, vd, ww3, m8 {
     public final ChatActivityEnterView a;
 
     public mx1(ChatActivityEnterView chatActivityEnterView) {

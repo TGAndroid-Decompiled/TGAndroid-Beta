@@ -1,92 +1,131 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-public final class d9d implements Runnable {
-    public final byte a;
-    public final k9d b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class d9d extends FrameLayout {
+    public static final int f = 0;
+    public final ayb a;
+    public final ak9 b;
+    public final RectF c;
+    public final RectF d;
+    private final Path e;
 
-    public d9d(k9d k9dVar, byte b) {
-        this.a = b;
-        this.b = k9dVar;
+    public d9d(Context context, ayb aybVar) {
+        super(context);
+        ak9 ak9Var = new ak9(this);
+        this.b = ak9Var;
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new Path();
+        setWillNotDraw(false);
+        this.a = aybVar;
+        int u0 = eyb.u0(eyb.Rl, aybVar);
+        ak9Var.B = u0;
+        ak9Var.A = u0;
+        ak9Var.z = u0;
+        ak9Var.x = eyb.p1(0.1f, u0);
+        ak9Var.j = false;
+        ak9Var.i = false;
+        ak9Var.k();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        k9d k9dVar = this.b;
-        switch (b) {
-            case 0:
-                g9d g9dVar = k9dVar.g0;
-                tpc tpcVar = k9dVar.a;
-                if (tpcVar != null && tpcVar.c0()) {
-                    g9dVar.c((int) (tpcVar.S() / 1000));
-                    g9dVar.x = (int) (tpcVar.N() / 1000);
-                    g9dVar.invalidate();
-                    bm.g3(k9dVar.j0, 1000L);
-                    return;
-                }
-                return;
-            default:
-                g9d g9dVar2 = k9dVar.g0;
-                ImageView imageView = k9dVar.e;
-                TextureView textureView = k9dVar.d;
-                k9dVar.a0 = false;
-                Bitmap bitmap = k9dVar.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    k9dVar.h = null;
-                }
-                k9dVar.T = true;
-                if (imageView != null) {
-                    try {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a = zd1.a(width, height);
-                        k9dVar.h = a;
-                        textureView.getBitmap(a);
-                    } catch (Throwable th) {
-                        Bitmap bitmap2 = k9dVar.h;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                            k9dVar.h = null;
-                        }
-                        bg4.g(th, true);
-                    }
-                    if (k9dVar.h != null) {
-                        imageView.setVisibility(0);
-                        imageView.setImageBitmap(k9dVar.h);
-                    } else {
-                        imageView.setImageDrawable(null);
-                    }
-                }
-                k9dVar.V = true;
-                k9dVar.n();
-                k9dVar.o();
-                k9dVar.k();
-                k9dVar.m();
-                ViewGroup viewGroup = (ViewGroup) g9dVar2.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(g9dVar2);
-                }
-                h9d h9dVar = k9dVar.w;
-                g9d g9dVar3 = k9dVar.g0;
-                boolean z = k9dVar.V;
-                int i = k9dVar.h0;
-                int i2 = k9dVar.i0;
-                k9dVar.c.getVideoRotation();
-                TextureView f = h9dVar.f(g9dVar3, z, i, i2, k9dVar.J);
-                k9dVar.n = f;
-                f.setVisibility(4);
-                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
-                if (viewGroup2 != null) {
-                    viewGroup2.removeView(textureView);
-                }
-                g9dVar2.d(false, false);
-                return;
+    public final void onDraw(Canvas canvas) {
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        ak9 ak9Var = this.b;
+        float[] fArr = ak9Var.e;
+        float M = bm.M(10.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        float[] fArr2 = ak9Var.e;
+        float M2 = bm.M(10.0f);
+        fArr2[5] = M2;
+        fArr2[4] = M2;
+        fArr2[3] = M2;
+        fArr2[2] = M2;
+        this.e.rewind();
+        this.e.addRoundRect(rectF, fArr2, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.e);
+        this.b.e(canvas, rectF, 1.0f, false, false);
+        RectF rectF2 = this.d;
+        rectF2.set(0.0f, 0.0f, bm.M(3.0f), getHeight());
+        ak9Var.f(canvas, rectF2, 1.0f);
+        canvas.restore();
+    }
+
+    public void setWebPage(TLRPC.WebPage webPage) {
+        boolean z;
+        float f2;
+        removeAllViews();
+        if (webPage.photo != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        String str = webPage.site_name;
+        ayb aybVar = this.a;
+        if (str != null) {
+            TextView textView = new TextView(getContext());
+            textView.setTypeface(bm.o());
+            textView.setText(webPage.site_name);
+            textView.setTextSize(1, 14.0f);
+            gzb.X(textView, eyb.Rl, aybVar);
+            textView.setSingleLine(true);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView, j3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        }
+        if (webPage.title != null) {
+            TextView textView2 = new TextView(getContext());
+            textView2.setTypeface(bm.o());
+            textView2.setText(webPage.title);
+            textView2.setTextSize(1, 14.0f);
+            gzb.X(textView2, eyb.d5, aybVar);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView2, j3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        }
+        if (webPage.description != null) {
+            TextView textView3 = new TextView(getContext());
+            textView3.setText(webPage.description);
+            textView3.setTextSize(1, 13.0f);
+            gzb.X(textView3, eyb.d5, aybVar);
+            textView3.setMaxLines(4);
+            textView3.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView3, j3f.o(-1, -2));
+        }
+        if (z) {
+            f2 = 56.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(linearLayout, j3f.d(-1, -2.0f, 51, 0.0f, 0.0f, f2, 0.0f));
+        if (z) {
+            mf0 mf0Var = new mf0(getContext());
+            mf0Var.setRoundRadius(bm.M(6.0f));
+            int M = bm.M(6.0f);
+            int i = eyb.d5;
+            ShapeDrawable Y = eyb.Y(M, eyb.p1(0.08f, eyb.u0(i, aybVar)));
+            czb K = gzb.K(0.08f, i);
+            mf0Var.setBackground(Y);
+            gzb.j(mf0Var, Y, K, null, aybVar);
+            addView(mf0Var, j3f.d(48, 48.0f, 53, 0.0f, 5.0f, 0.0f, 1.0f));
+            TLRPC.PhotoSize x = xf4.x(webPage.photo.sizes, 40, false, null, false);
+            mf0Var.h(1, 0L, tt5.f(xf4.x(webPage.photo.sizes, bm.M(36.0f), false, x, true), webPage.photo), tt5.f(x, webPage.photo), webPage, "48_48", "48_48_b", null);
+        }
+        setPadding(bm.M(10.0f), bm.M(2.0f), bm.M(7.0f), bm.M(6.0f));
     }
 }

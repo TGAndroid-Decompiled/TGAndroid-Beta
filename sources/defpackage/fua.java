@@ -1,11 +1,8 @@
 package defpackage;
-
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 public interface fua {
-    float d(RecyclerView recyclerView);
+    float B();
 
-    RecyclerView h(View view);
+    int D();
 
-    void r(RecyclerView recyclerView);
+    void q(boolean z);
 }

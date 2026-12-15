@@ -7,7 +7,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
-public final class qa1 extends bj5 {
+public final class qa1 extends cj5 {
     public final int w0;
     public final e x0;
 
@@ -22,19 +22,19 @@ public final class qa1 extends bj5 {
         int size = hashSet.size();
         int i = this.w0;
         if (size == 1) {
-            TLRPC.User X1 = lj7.s1(i).X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = lj7.s1(i).Y1(X1.id);
+            TLRPC.User X1 = mj7.s1(i).X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = mj7.s1(i).Y1(X1.id);
             if (Y1 == null) {
                 TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = lj7.s1(i).o1(X1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new wh7(this, i, X1, (byte) 2));
+                tL_users_getFullUser.id = mj7.s1(i).o1(X1.id);
+                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new xh7(this, i, X1, (byte) 2));
                 return;
             }
-            hvc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
+            jvc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
         } else {
             TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
             createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new wh7(i, hashSet, this.x0, (byte) 3));
+            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new xh7(i, hashSet, this.x0, (byte) 3));
         }
         finishFragment();
     }

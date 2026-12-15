@@ -1,215 +1,24 @@
 package defpackage;
+public final class e1d implements Runnable {
+    public final byte a;
+    public final f1d b;
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.Scroller;
-public final class e1d extends sg9 {
-    public za a;
-    public za c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public final i1d j;
-    public final e72 b = new e72(this);
-    public final roc i = new roc(this, (byte) 26);
-
-    public e1d(i1d i1dVar) {
-        this.j = i1dVar;
-    }
-
-    public static int d(nb6 nb6Var, int i) {
-        View m = nb6Var.m(i);
-        if (m != null) {
-            return new int[]{0, pg9.y(m) - nb6Var.E()}[1];
-        }
-        if (i < nb6Var.K0()) {
-            return -1073741824;
-        }
-        return 1073741823;
+    public e1d(f1d f1dVar, byte b) {
+        this.a = b;
+        this.b = f1dVar;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        int minFlingVelocity;
-        int i3;
-        int i4;
-        boolean z = this.f;
-        if (z) {
-            if (z) {
-                this.d = true;
-            }
-            pg9 layoutManager = this.a.getLayoutManager();
-            if (layoutManager != null && this.a.getAdapter() != null && ((Math.abs(i2) > (minFlingVelocity = this.a.getMinFlingVelocity()) || Math.abs(i) > minFlingVelocity) && (layoutManager instanceof nb6))) {
-                jxa jxaVar = new jxa(this, this.a.getContext());
-                if (this.c != null && this.f && Math.abs(i2) >= bm.M(600.0f)) {
-                    i1d i1dVar = this.j;
-                    if (i1dVar.u0()) {
-                        if (i2 > 0) {
-                            i4 = 1;
-                        } else {
-                            i4 = -1;
-                        }
-                        wjc s0 = i1dVar.s0();
-                        if (this.c.canScrollVertically(i4) && (i4 >= 0 || s0 == null || !s0.canScrollVertically(-1))) {
-                            int[] h = h(layoutManager);
-                            if (i4 > 0) {
-                                int length = h.length;
-                                for (int i5 = 0; i5 < length; i5++) {
-                                    i3 = h[i5];
-                                    if (d((nb6) layoutManager, i3) > bm.M(2.0f)) {
-                                        break;
-                                    }
-                                }
-                            } else {
-                                for (int length2 = h.length - 1; length2 >= 0; length2--) {
-                                    if (d((nb6) layoutManager, h[length2]) < (-bm.M(2.0f))) {
-                                        i3 = h[length2];
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                i3 = -1;
-                if (i3 != -1) {
-                    jxaVar.a = i3;
-                    layoutManager.v0(jxaVar);
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void b(za zaVar) {
-        za zaVar2 = this.c;
-        if (zaVar2 != null) {
-            zaVar2.removeCallbacks(this.i);
-        }
-        this.c = zaVar;
-        za zaVar3 = this.a;
-        if (zaVar3 != zaVar) {
-            e72 e72Var = this.b;
-            if (zaVar3 != null) {
-                zaVar3.v0(e72Var);
-                this.a.setOnFlingListener(null);
-            }
-            this.a = zaVar;
-            if (zaVar != null) {
-                if (zaVar.getOnFlingListener() == null) {
-                    this.a.k(e72Var);
-                    this.a.setOnFlingListener(this);
-                    new Scroller(this.a.getContext(), new DecelerateInterpolator());
-                    g();
-                    return;
-                }
-                prb.b("An instance of OnFlingListener already set.");
-            }
-        }
-    }
-
-    public final void c() {
-        this.e = false;
-        this.f = false;
-        this.d = false;
-        za zaVar = this.c;
-        if (zaVar != null) {
-            zaVar.removeCallbacks(this.i);
-        }
-    }
-
-    public final View e(pg9 pg9Var) {
-        za zaVar;
-        i1d i1dVar;
-        wjc s0;
-        int abs;
-        View view = null;
-        if (!this.e && (zaVar = this.c) != null && zaVar.getScrollState() == 0 && (((s0 = (i1dVar = this.j).s0()) == null || s0.getScrollState() == 0) && this.d)) {
-            this.d = false;
-            if (i1dVar.u0()) {
-                int i = Integer.MAX_VALUE;
-                for (int i2 : h(pg9Var)) {
-                    View m = pg9Var.m(i2);
-                    if (m != null && (abs = Math.abs(new int[]{0, pg9.y(m) - pg9Var.E()}[1])) < i) {
-                        view = m;
-                        i = abs;
-                    }
-                }
-            }
-        }
-        return view;
-    }
-
-    public final void f(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            c();
-            this.e = true;
-            this.g = motionEvent.getX();
-            this.h = motionEvent.getY();
-        } else if (actionMasked == 3) {
-            c();
-        } else if (actionMasked == 2 || actionMasked == 1) {
-            float abs = Math.abs(motionEvent.getX() - this.g);
-            float abs2 = Math.abs(motionEvent.getY() - this.h);
-            if (abs2 > ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop() && abs2 > abs * 1.5f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.f = z;
-            if (!z) {
-                this.d = false;
-            }
-            if (actionMasked == 1) {
-                this.e = false;
-            }
-        }
-    }
-
-    public final void g() {
-        pg9 layoutManager;
-        View e;
-        za zaVar = this.a;
-        if (zaVar != null && (layoutManager = zaVar.getLayoutManager()) != null && (e = e(layoutManager)) != null) {
-            int[] iArr = {0, pg9.y(e) - layoutManager.E()};
-            int i = iArr[0];
-            if (i == 0 && iArr[1] == 0) {
+    public final void run() {
+        byte b = this.a;
+        f1d f1dVar = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new e1d(f1dVar, (byte) 1));
                 return;
-            }
-            this.a.B0(i, iArr[1], null);
+            default:
+                f1dVar.a();
+                return;
         }
-    }
-
-    public final int[] h(pg9 pg9Var) {
-        za zaVar;
-        int A = pg9Var.A() - 1;
-        i1d i1dVar = this.j;
-        int i = -1;
-        if (i1dVar.d0 && i1dVar.c0 != null && (zaVar = this.c) != null && zaVar.h3 != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < this.c.h3.E.size()) {
-                    gic G = this.c.h3.G(i2);
-                    if (G != null && G.c == i1dVar.c0) {
-                        i = i2;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-        }
-        if (i > 0 && i < A) {
-            return new int[]{0, i, A};
-        }
-        return new int[]{0, A};
     }
 }

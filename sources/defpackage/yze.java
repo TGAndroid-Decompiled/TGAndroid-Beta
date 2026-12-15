@@ -1,17 +1,21 @@
 package defpackage;
-public final class yze implements fz7 {
-    public static final yze a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, new svd(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class yze {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(0);
     }
 }

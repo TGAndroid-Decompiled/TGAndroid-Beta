@@ -1,44 +1,28 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.AbstractMap;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_ephemeral;
-public final class l74 extends k74 {
-    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            TLRPC.TL_message b = n74.b((TL_ephemeral.EphemeralMessage) obj);
-            int i4 = i;
-            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
-            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
-            ab7 ab7Var = new ab7(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
-            long B0 = ab7.B0(b);
-            if (i2 != 0) {
-                b.edit_date = i2;
-                b.flags |= 32768;
-            }
-            to6 to6Var = this.b;
-            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) to6Var.f(B0);
-            if (tL_messages_messages == null) {
-                tL_messages_messages = new TLRPC.TL_messages_messages();
-                to6Var.k(B0, tL_messages_messages);
-            }
-            tL_messages_messages.messages.add(b);
-            to6 to6Var2 = this.c;
-            ArrayList arrayList2 = (ArrayList) to6Var2.f(B0);
-            if (arrayList2 == null) {
-                arrayList2 = io4.s(to6Var2, B0);
-            }
-            arrayList2.add(ab7Var);
-            i = i4;
-            concurrentHashMap = concurrentHashMap3;
-            concurrentHashMap2 = concurrentHashMap4;
+public class l74 {
+    public final ArrayList a = new ArrayList();
+    public final uo6 b = new uo6();
+    public final uo6 c = new uo6();
+
+    public final void a(TL_ephemeral.EphemeralMessage ephemeralMessage, TLRPC.TL_message tL_message, bb7 bb7Var) {
+        long B0 = bb7.B0(tL_message);
+        this.a.add(ephemeralMessage);
+        uo6 uo6Var = this.b;
+        TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) uo6Var.f(B0);
+        if (tL_messages_messages == null) {
+            tL_messages_messages = new TLRPC.TL_messages_messages();
+            uo6Var.k(B0, tL_messages_messages);
         }
+        tL_messages_messages.messages.add(tL_message);
+        uo6 uo6Var2 = this.c;
+        ArrayList arrayList = (ArrayList) uo6Var2.f(B0);
+        if (arrayList == null) {
+            arrayList = jo4.s(uo6Var2, B0);
+        }
+        arrayList.add(bb7Var);
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class p0f implements fz7 {
-    public static final p0f a = new Object();
+public final class p0f {
+    public final Long a;
+    public final g0f b;
+    public final fze c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-    static {
-        j4c.y(j4c.p(xxd.class, new svd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public p0f(it2 it2Var) {
+        this.a = (Long) it2Var.a;
+        this.b = (g0f) it2Var.b;
+        this.c = (fze) it2Var.c;
+        this.d = (Integer) it2Var.d;
+        this.e = (Integer) it2Var.e;
+        this.f = (Integer) it2Var.f;
+        this.g = (Integer) it2Var.h;
     }
 }

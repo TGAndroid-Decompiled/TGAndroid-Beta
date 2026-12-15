@@ -1,19 +1,6 @@
 package defpackage;
-
-import java.util.Map;
-public abstract class so5 {
-    public final String a;
-    public final int b;
-    public final Map c;
-    public int d = -1;
-
-    public so5(int i, String str, Map map) {
-        this.a = str;
-        this.b = i;
-        this.c = map;
-    }
-
-    public Map a() {
-        return this.c;
+public final class so5 extends to5 {
+    public final String toString() {
+        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
     }
 }

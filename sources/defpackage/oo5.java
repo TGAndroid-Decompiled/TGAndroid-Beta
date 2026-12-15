@@ -1,51 +1,9 @@
 package defpackage;
-
-import java.util.regex.Pattern;
-public final class oo5 extends y1 {
-    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
-    public final Pattern b;
-    public final no5 a = new rp6();
-    public boolean c = false;
-    public qd d = new qd((byte) 1);
-
-    public oo5(Pattern pattern) {
-        this.b = pattern;
-    }
+public final class oo5 extends rl0 {
+    public String g;
 
     @Override
-    public final void a(CharSequence charSequence) {
-        qd qdVar = this.d;
-        StringBuilder sb = (StringBuilder) qdVar.c;
-        if (qdVar.b != 0) {
-            sb.append('\n');
-        }
-        sb.append(charSequence);
-        qdVar.b++;
-        Pattern pattern = this.b;
-        if (pattern != null && pattern.matcher(charSequence).find()) {
-            this.c = true;
-        }
-    }
-
-    @Override
-    public final void d() {
-        this.a.g = ((StringBuilder) this.d.c).toString();
-        this.d = null;
-    }
-
-    @Override
-    public final rl0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final cn2 h(ls3 ls3Var) {
-        if (!this.c) {
-            if (ls3Var.h && this.b == null) {
-                return null;
-            }
-            return cn2.a(ls3Var.b);
-        }
-        return null;
+    public final void a(l1e l1eVar) {
+        l1eVar.h(this);
     }
 }

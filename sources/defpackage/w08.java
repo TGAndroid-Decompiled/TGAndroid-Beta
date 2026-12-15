@@ -1,35 +1,34 @@
 package defpackage;
 
-import org.telegram.messenger.PushListenerController;
-public final class w08 implements Runnable {
-    public final byte a = 0;
-    public final String b;
+import android.content.Context;
+public final class w08 implements zmc {
+    public final byte a;
+    public final Context b;
     public final int c;
+    public final ayb d;
+    public final v08 e;
 
-    public w08(int i, String str) {
+    public w08(Context context, int i, ayb aybVar, v08 v08Var, byte b) {
+        this.a = b;
+        this.b = context;
         this.c = i;
-        this.b = str;
+        this.d = aybVar;
+        this.e = v08Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = this.c;
-        String str = this.b;
+        v08 v08Var = this.e;
         switch (b) {
             case 0:
-                e41 t = d18.h().t(hi6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
+                m41 j = v08Var.j();
+                w18.v(this.b, this.c, this.d, j, (String) obj, null);
                 return;
             default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                m41 j2 = v08Var.j();
+                w18.v(this.b, this.c, this.d, j2, (String) obj, null);
                 return;
         }
-    }
-
-    public w08(String str, int i) {
-        this.b = str;
-        this.c = i;
     }
 }

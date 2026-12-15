@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class qv0 implements xmc {
+public final class qv0 implements zmc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -23,9 +23,9 @@ public final class qv0 implements xmc {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.qv0.a(java.lang.Object):void");
     }
 
-    public qv0(n44 n44Var, String str, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+    public qv0(o44 o44Var, String str, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
         this.a = (byte) 6;
-        this.b = n44Var;
+        this.b = o44Var;
         this.c = str;
         this.e = arrayList;
         this.d = arrayList2;

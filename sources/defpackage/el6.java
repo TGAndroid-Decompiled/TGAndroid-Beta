@@ -1,28 +1,36 @@
 package defpackage;
-public final class el6 implements vd {
-    public final byte a;
-    public final ko6 b;
 
-    public el6(ko6 ko6Var, byte b) {
+import android.animation.ValueAnimator;
+public final class el6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final lo6 b;
+
+    public el6(lo6 lo6Var, byte b) {
         this.a = b;
-        this.b = ko6Var;
+        this.b = lo6Var;
     }
 
     @Override
-    public final void o(de deVar, int i) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ko6 ko6Var = this.b;
+        lo6 lo6Var = this.b;
         switch (b) {
             case 0:
-                ko6Var.b[ko6Var.a].d();
-                ko6Var.z1(true, true);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lo6Var.c.setAlpha(floatValue);
+                lo6Var.c.setTranslationY((1.0f - floatValue) * bm.M(230.0f));
+                return;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lo6Var.c.setAlpha(floatValue2);
+                lo6Var.c.setTranslationY((1.0f - floatValue2) * bm.M(230.0f));
                 return;
             default:
-                ko6Var.o0 = true;
-                if (ko6Var.a != 0) {
-                    ko6Var.L1(0, true, null, true);
-                    return;
-                }
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                lo6Var.W.setScaleX(f);
+                lo6Var.W.setScaleY(f);
+                lo6Var.W.setAlpha(floatValue3);
                 return;
         }
     }

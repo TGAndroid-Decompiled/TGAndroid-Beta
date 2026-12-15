@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class v9f {
-    public static final f8a a(Object obj) {
-        if (obj != pg3.a) {
-            return (f8a) obj;
-        }
-        prb.b("Does not contain segment");
-        return null;
+public final class v9f implements gz7 {
+    public static final v9f a = new Object();
+
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static final boolean b(Object obj) {
-        if (obj == pg3.a) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

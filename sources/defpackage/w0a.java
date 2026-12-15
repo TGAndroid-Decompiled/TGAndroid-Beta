@@ -1,24 +1,29 @@
 package defpackage;
 
-import java.security.SecureRandom;
-import java.util.List;
-public abstract class w0a {
-    public static final int a = 0;
+import java.nio.ByteBuffer;
+public final class w0a extends bh0 {
+    public int d;
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = xm7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    @Override
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = i1f.a(byteBuffer.get());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && w0a.class == obj.getClass() && this.d == ((w0a) obj).d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.d;
+    }
+
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

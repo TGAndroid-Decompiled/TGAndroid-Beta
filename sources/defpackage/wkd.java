@@ -1,82 +1,56 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-public final class wkd extends lka {
-    public final wr2 b;
-    public final cnd c;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class wkd {
+    public static final cl6 a = new cl6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
 
-    public wkd(cnd cndVar, wr2 wr2Var) {
-        super((byte) 2);
-        this.c = cndVar;
-        wr2Var.getClass();
-        this.b = wr2Var;
+    static {
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    @Override
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (d3Var.hasNext()) {
-                d3Var.next();
-                d3Var.remove();
-            } else {
-                return;
+    public static java.util.Calendar a(java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wkd.a(java.lang.String):java.util.Calendar");
+    }
+
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            o8d o8dVar = (o8d) obj;
+            o8dVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", o8dVar.b.toString());
+                jSONObject.put("width", o8dVar.c);
+                jSONObject.put("height", o8dVar.d);
+            } catch (JSONException unused) {
             }
+            jSONArray.put(jSONObject);
         }
+        return jSONArray;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj && !this.b.keySet().equals(obj)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            this.c.d -= size;
-            if (size > 0) {
-                return true;
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+        try {
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new o8d(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
             }
-            return false;
+        } catch (JSONException unused2) {
         }
-        return false;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
     }
 }

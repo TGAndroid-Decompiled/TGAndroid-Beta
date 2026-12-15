@@ -1,9 +1,17 @@
 package defpackage;
+public final class e2e implements gz7 {
+    public static final e2e a = new Object();
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-public abstract class e2e {
-    public static Drawable a(Context context, int i) {
-        return pm9.d().g(context, i);
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

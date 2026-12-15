@@ -1,17 +1,34 @@
 package defpackage;
-public final class c7f implements fz7 {
-    public static final c7f a = new Object();
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
+import j$.util.Objects;
+public abstract class c7f {
+    public static boolean a(sf8 sf8Var, sf8 sf8Var2) {
+        if (sf8Var == null) {
+            if (sf8Var2 == null) {
+                return true;
+            }
+        } else if (sf8Var2 != null) {
+            String str = sf8Var.d;
+            String str2 = sf8Var2.d;
+            if (str == null && str2 == null) {
+                if (!Objects.equals(Objects.toString(sf8Var.a), Objects.toString(sf8Var2.a)) || !Objects.equals(sf8Var.c, sf8Var2.c) || !Boolean.valueOf(sf8Var.e).equals(Boolean.valueOf(sf8Var2.e)) || !Boolean.valueOf(sf8Var.f).equals(Boolean.valueOf(sf8Var2.f))) {
+                    return false;
+                }
+                return true;
+            }
+            return Objects.equals(str, str2);
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static int b(sf8 sf8Var) {
+        if (sf8Var == null) {
+            return 0;
         }
-        throw new ClassCastException();
+        String str = sf8Var.d;
+        if (str != null) {
+            return str.hashCode();
+        }
+        return Objects.hash(sf8Var.a, sf8Var.c, Boolean.valueOf(sf8Var.e), Boolean.valueOf(sf8Var.f));
     }
 }

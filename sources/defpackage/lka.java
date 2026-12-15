@@ -1,60 +1,54 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Collection;
+import java.util.Comparator;
 import java.util.Iterator;
-import java.util.Set;
-public abstract class lka extends AbstractSet {
-    public final byte a;
+import java.util.SortedSet;
+public final class lka extends kka implements SortedSet {
+    @Override
+    public final Comparator comparator() {
+        return ((SortedSet) this.a).comparator();
+    }
 
     @Override
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                if (collection instanceof iv5) {
-                    oi9 oi9Var = (oi9) ((iv5) collection);
-                    hv5 hv5Var = oi9Var.h;
-                    if (hv5Var == null) {
-                        hv5Var = new hv5(oi9Var, (byte) 1);
-                        oi9Var.h = hv5Var;
-                    }
-                    collection = hv5Var;
-                }
-                boolean z = false;
-                if ((collection instanceof Set) && collection.size() > size()) {
-                    Iterator<E> it = iterator();
-                    while (it.hasNext()) {
-                        if (collection.contains(it.next())) {
-                            it.remove();
-                            z = true;
-                        }
-                    }
-                } else {
-                    for (Object obj : collection) {
-                        z |= remove(obj);
-                    }
-                }
-                return z;
-            case 1:
-                return ogf.a(this, collection);
-            default:
-                return wgf.a(this, collection);
+    public final Object first() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        ks8 ks8Var = this.b;
+        ks8Var.getClass();
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (ks8Var.apply(next)) {
+                return next;
+            }
+        }
+        h95.p();
+        return null;
+    }
+
+    @Override
+    public final SortedSet headSet(Object obj) {
+        return new kka(((SortedSet) this.a).headSet(obj), this.b);
+    }
+
+    @Override
+    public final Object last() {
+        SortedSet sortedSet = (SortedSet) this.a;
+        while (true) {
+            Object last = sortedSet.last();
+            if (this.b.apply(last)) {
+                return last;
+            }
+            sortedSet = sortedSet.headSet(last);
         }
     }
 
     @Override
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                return super.retainAll(collection);
-            case 1:
-                collection.getClass();
-                return super.retainAll(collection);
-            default:
-                collection.getClass();
-                return super.retainAll(collection);
-        }
+    public final SortedSet subSet(Object obj, Object obj2) {
+        return new kka(((SortedSet) this.a).subSet(obj, obj2), this.b);
+    }
+
+    @Override
+    public final SortedSet tailSet(Object obj) {
+        return new kka(((SortedSet) this.a).tailSet(obj), this.b);
     }
 }

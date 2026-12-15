@@ -1,3 +1,3 @@
 package defpackage;
-public interface mua {
+public abstract class mua {
 }

@@ -1,36 +1,32 @@
 package defpackage;
+public final class ko7 implements y7a {
+    public final long a;
+    public final lo7[] b;
+    public final int c;
 
-import j$.util.Objects;
-public final class ko7 {
-    public final vbc a;
-    public final ecc b;
-    public final dcc c;
-    public final ngc d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public hs4 h;
+    public ko7(long j, lo7[] lo7VarArr, int i) {
+        this.a = j;
+        this.b = lo7VarArr;
+        this.c = i;
+    }
 
-    public ko7(vbc vbcVar, ecc eccVar, dcc dccVar) {
-        boolean z;
-        ngc ngcVar;
-        this.a = vbcVar;
-        this.b = eccVar;
-        this.c = dccVar;
-        int i = vbcVar.b;
-        hs4 hs4Var = vbcVar.g;
-        if (i == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.e = z;
-        this.f = Objects.equals(hs4Var.t, "application/x-itut-t35");
-        if ("audio/true-hd".equals(hs4Var.t)) {
-            ngcVar = new ngc();
-        } else {
-            ngcVar = null;
-        }
-        this.d = ngcVar;
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final defpackage.x7a f(long r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ko7.f(long):x7a");
+    }
+
+    @Override
+    public final long h() {
+        return this.a;
     }
 }

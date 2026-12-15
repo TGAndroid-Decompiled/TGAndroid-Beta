@@ -1,42 +1,22 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class u97 extends CharacterStyle {
-    public final byte a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+public final class u97 extends bn {
+    public final w97 a;
 
-    public u97(v97 v97Var) {
-        this.a = (byte) 0;
+    public u97(w97 w97Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = w97Var;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setTypeface(bm.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(cyb.v0(null, cyb.h6, false));
-                textPaint.setAlpha(alpha);
-                return;
-            case 1:
-                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
-                textPaint.setColor(cyb.N2.getColor());
-                return;
-            case 2:
-                textPaint.setColor(cyb.i2.linkColor);
-                return;
-            case 3:
-                return;
-            default:
-                textPaint.setAlpha(128);
-                return;
-        }
-    }
-
-    public u97(byte b) {
-        this.a = b;
-    }
-
-    private final void a(TextPaint textPaint) {
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        w97 w97Var = this.a;
+        int i6 = w97Var.E;
+        int i7 = i5 + i3;
+        int i8 = this.measuredSize;
+        w97Var.c.set((int) f, dt8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
     }
 }

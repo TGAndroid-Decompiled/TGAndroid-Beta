@@ -1,62 +1,159 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class au9 implements Runnable {
-    public final byte a = 0;
-    public final bu9 b;
-    public final cu9 c;
-    public final View d;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
+public final class au9 extends MetricAffectingSpan {
+    public final du9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    public au9(bu9 bu9Var, cu9 cu9Var, View view) {
-        this.b = bu9Var;
-        this.c = cu9Var;
-        this.d = view;
+    public au9(du9 du9Var, int i, boolean z) {
+        this.a = du9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        cu9 cu9Var = this.c;
-        bu9 bu9Var = this.b;
-        switch (b) {
-            case 0:
-                bu9Var.getClass();
-                if (view != null) {
-                    view.post(new au9(bu9Var, cu9Var, view));
-                    return;
-                }
-                return;
-            default:
-                if (cu9Var != null) {
-                    bu9Var.getClass();
-                    ab7 ab7Var = cu9Var.b;
-                    if (ab7Var != null) {
-                        ab7Var.N0 = true;
-                    }
-                    ArrayList arrayList = cu9Var.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        pwb pwbVar = (pwb) obj;
-                        if (pwbVar instanceof bu9) {
-                            ((bu9) pwbVar).x.clear();
-                        }
-                    }
+    public final void a(TextPaint textPaint) {
+        boolean z;
+        Typeface typeface;
+        int M;
+        int i;
+        int u0;
+        int i2;
+        int i3;
+        int i4 = this.b;
+        int i5 = i4 & 15;
+        if (i5 == 8) {
+            typeface = Typeface.MONOSPACE;
+        } else if (i5 == 11) {
+            typeface = bm.o();
+        } else if (i5 >= 1 && i5 <= 6) {
+            if (TLObject.hasFlag(i4, 32)) {
+                typeface = bm.q1("fonts/rmediumitalic.ttf");
+            } else {
+                typeface = bm.o();
+            }
+        } else if (TLObject.hasFlag(i4, 256)) {
+            typeface = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i4, 16);
+            if (!TLObject.hasFlag(i4, 32) && i5 != 12) {
+                z = false;
+            } else {
+                z = true;
+            }
+            if (hasFlag) {
+                if (z) {
+                    typeface = bm.q1("fonts/rmediumitalic.ttf");
                 } else {
-                    bu9Var.x.clear();
+                    typeface = bm.o();
                 }
-                view.invalidate();
-                return;
+            } else if (z) {
+                typeface = bm.q1("fonts/ritalic.ttf");
+            } else {
+                typeface = null;
+            }
+        }
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i6 = hoa.S0;
+        if (i5 == 14 && this.d) {
+            M = bm.M(i6);
+        } else {
+            switch (i5) {
+                case 1:
+                    M = bm.M(i6 + 4);
+                    break;
+                case 2:
+                    M = bm.M(i6 + 2);
+                    break;
+                case 3:
+                    M = bm.M(i6 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = bm.M(i6);
+                    break;
+                case 7:
+                case 13:
+                    M = bm.M(i6 - 2);
+                    break;
+                case 8:
+                    int i7 = i6 - 2;
+                    M = bm.M(Math.max(Math.min(10, i7), i7 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = bm.M(i6 - 2);
+                    break;
+                case 10:
+                    M = bm.M(i6 - 2);
+                    break;
+                case 14:
+                    M = bm.M(Math.max(8, i6 - 2));
+                    break;
+                case 15:
+                    M = bm.M(i6 - 2);
+                    break;
+                default:
+                    M = bm.M(i6);
+                    break;
+            }
+        }
+        if (TLObject.hasFlag(i4, 6144)) {
+            M -= bm.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i4, 64)), 16, TLObject.hasFlag(i4, 128)));
+            if (i5 != 8) {
+                du9 du9Var = this.a;
+                if (i5 == 11) {
+                    if (du9Var.D()) {
+                        i3 = eyb.Nb;
+                    } else {
+                        i3 = eyb.Hd;
+                    }
+                    u0 = eyb.u0(i3, du9Var.D);
+                } else if (i5 == 10) {
+                    if (du9Var.D()) {
+                        i2 = eyb.Qc;
+                    } else {
+                        i2 = eyb.Pc;
+                    }
+                    u0 = eyb.p1(0.5f, eyb.u0(i2, du9Var.D));
+                } else {
+                    if (du9Var.D()) {
+                        i = eyb.Qc;
+                    } else {
+                        i = eyb.Pc;
+                    }
+                    u0 = eyb.u0(i, du9Var.D);
+                }
+                textPaint.setColor(u0);
+            }
+        }
+        if (TLObject.hasFlag(i4, 4096)) {
+            textPaint.baselineShift -= bm.M(6.0f);
+        } else if (TLObject.hasFlag(i4, 2048)) {
+            textPaint.baselineShift = bm.M(2.0f) + textPaint.baselineShift;
         }
     }
 
-    public au9(bu9 bu9Var, View view, cu9 cu9Var) {
-        this.b = bu9Var;
-        this.d = view;
-        this.c = cu9Var;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

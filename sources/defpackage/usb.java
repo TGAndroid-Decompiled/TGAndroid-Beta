@@ -1,19 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public interface usb extends pwb {
-    int b();
+import android.util.Pair;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+public final class usb extends ArrayList {
+    public final Class a;
+    public final Class b;
 
-    void d(Canvas canvas, View view);
+    public usb(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
+    }
 
-    void h(View view);
-
-    void i(int i);
-
-    void j(int i);
-
-    void k(View view);
-
-    void l(int i);
+    public final cn9 h() {
+        int size = size();
+        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
+        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
+        for (int i = 0; i < size; i++) {
+            objArr[i] = ((Pair) get(i)).first;
+            objArr2[i] = ((Pair) get(i)).second;
+        }
+        return new cn9(objArr, objArr2);
+    }
 }

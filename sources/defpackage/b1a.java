@@ -1,100 +1,146 @@
 package defpackage;
 
-import java.math.BigInteger;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public abstract class b1a {
-    public static byte[] a(BigInteger bigInteger) {
-        byte[] byteArray = bigInteger.toByteArray();
-        if (byteArray.length > 256) {
-            byte[] bArr = new byte[256];
-            System.arraycopy(byteArray, 1, bArr, 0, 256);
-            return bArr;
-        } else if (byteArray.length < 256) {
-            byte[] bArr2 = new byte[256];
-            System.arraycopy(byteArray, 0, bArr2, 256 - byteArray.length, byteArray.length);
-            for (int i = 0; i < 256 - byteArray.length; i++) {
-                bArr2[i] = 0;
-            }
-            return bArr2;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteDatabaseLockedException;
+import android.os.SystemClock;
+import android.util.Base64;
+import j$.util.Objects;
+import java.io.Closeable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class b1a implements Closeable {
+    public static final o64 f = new o64("proto");
+    public final f3a a;
+    public final zl2 b;
+    public final zl2 c;
+    public final bb0 d;
+    public final a69 e;
+
+    public b1a(zl2 zl2Var, zl2 zl2Var2, bb0 bb0Var, f3a f3aVar, a69 a69Var) {
+        this.a = f3aVar;
+        this.b = zl2Var;
+        this.c = zl2Var2;
+        this.d = bb0Var;
+        this.e = a69Var;
+    }
+
+    public static Long b(SQLiteDatabase sQLiteDatabase, cc0 cc0Var) {
+        Long valueOf;
+        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
+        ArrayList arrayList = new ArrayList(Arrays.asList(cc0Var.a, String.valueOf(ov8.a(cc0Var.c))));
+        byte[] bArr = cc0Var.b;
+        if (bArr != null) {
+            sb.append(" and extras = ?");
+            arrayList.add(Base64.encodeToString(bArr, 0));
         } else {
-            return byteArray;
+            sb.append(" and extras is null");
         }
-    }
-
-    public static byte[] b(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
-        int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
-        Pattern pattern = Utilities.a;
-        if (!ConnectionsManager.native_isGoodPrime(bArr2, i)) {
-            return null;
-        }
-        BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
-        a(valueOf);
-        return a(valueOf.modPow(new BigInteger(1, c(bArr, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)), new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p)));
-    }
-
-    public static byte[] c(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1;
-        byte[] q = Utilities.q(bArr2, bArr, bArr2);
-        byte[] bArr3 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
-        byte[] m = Utilities.m(Utilities.q(bArr3, q, bArr3), tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1);
-        byte[] bArr4 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
-        return Utilities.q(bArr4, m, bArr4);
-    }
-
-    public static TLRPC.TL_inputCheckPasswordSRP d(byte[] bArr, long j, byte[] bArr2, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-        byte[] a;
-        byte[] bArr3;
-        byte[] bArr4;
-        byte[] bArr5;
-        if (bArr != null && bArr2 != null && bArr2.length != 0) {
-            byte[] bArr6 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
-            int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
-            Pattern pattern = Utilities.a;
-            if (ConnectionsManager.native_isGoodPrime(bArr6, i)) {
-                BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
-                byte[] a2 = a(valueOf);
-                BigInteger bigInteger = new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
-                BigInteger bigInteger2 = new BigInteger(1, Utilities.q(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p, a2));
-                BigInteger bigInteger3 = new BigInteger(1, bArr);
-                byte[] bArr7 = new byte[256];
-                Utilities.b.nextBytes(bArr7);
-                BigInteger bigInteger4 = new BigInteger(1, bArr7);
-                byte[] a3 = a(valueOf.modPow(bigInteger4, bigInteger));
-                BigInteger bigInteger5 = new BigInteger(1, bArr2);
-                BigInteger bigInteger6 = BigInteger.ZERO;
-                if (bigInteger5.compareTo(bigInteger6) > 0 && bigInteger5.compareTo(bigInteger) < 0) {
-                    byte[] a4 = a(bigInteger5);
-                    BigInteger bigInteger7 = new BigInteger(1, Utilities.q(a3, a4));
-                    if (bigInteger7.compareTo(bigInteger6) != 0) {
-                        BigInteger subtract = bigInteger5.subtract(bigInteger2.multiply(valueOf.modPow(bigInteger3, bigInteger)).mod(bigInteger));
-                        if (subtract.compareTo(bigInteger6) < 0) {
-                            subtract = subtract.add(bigInteger);
-                        }
-                        if (Utilities.w(subtract, bigInteger)) {
-                            byte[] o = Utilities.o(a.length, a(subtract.modPow(bigInteger4.add(bigInteger7.multiply(bigInteger3)), bigInteger)));
-                            byte[] o2 = Utilities.o(bArr3.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
-                            byte[] o3 = Utilities.o(a2.length, a2);
-                            for (int i2 = 0; i2 < o2.length; i2++) {
-                                o2[i2] = (byte) (o3[i2] ^ o2[i2]);
-                            }
-                            TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = new TLRPC.TL_inputCheckPasswordSRP();
-                            tL_inputCheckPasswordSRP.M1 = Utilities.q(o2, Utilities.o(bArr4.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1), Utilities.o(bArr5.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2), a3, a4, o);
-                            tL_inputCheckPasswordSRP.A = a3;
-                            tL_inputCheckPasswordSRP.srp_id = j;
-                            return tL_inputCheckPasswordSRP;
-                        }
-                        return null;
-                    }
-                    return null;
-                }
-                return null;
+        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
+        try {
+            if (!query.moveToNext()) {
+                valueOf = null;
+            } else {
+                valueOf = Long.valueOf(query.getLong(0));
             }
-            return null;
+            return valueOf;
+        } finally {
+            query.close();
         }
-        return null;
+    }
+
+    public static String g(Iterable iterable) {
+        StringBuilder sb = new StringBuilder("(");
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            sb.append(((pb0) it.next()).a);
+            if (it.hasNext()) {
+                sb.append(',');
+            }
+        }
+        sb.append(')');
+        return sb.toString();
+    }
+
+    public static Object h(Cursor cursor, z0a z0aVar) {
+        try {
+            return z0aVar.apply(cursor);
+        } finally {
+            cursor.close();
+        }
+    }
+
+    public final SQLiteDatabase a() {
+        f3a f3aVar = this.a;
+        Objects.requireNonNull(f3aVar);
+        zl2 zl2Var = this.c;
+        long c = zl2Var.c();
+        while (true) {
+            try {
+                return f3aVar.getWritableDatabase();
+            } catch (SQLiteDatabaseLockedException e) {
+                if (zl2Var.c() < this.d.c + c) {
+                    SystemClock.sleep(50L);
+                } else {
+                    throw new RuntimeException("Timed out while trying to open db.", e);
+                }
+            }
+        }
+    }
+
+    public final Object c(z0a z0aVar) {
+        SQLiteDatabase a = a();
+        a.beginTransaction();
+        try {
+            Object apply = z0aVar.apply(a);
+            a.setTransactionSuccessful();
+            return apply;
+        } finally {
+            a.endTransaction();
+        }
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
+    }
+
+    public final ArrayList d(SQLiteDatabase sQLiteDatabase, cc0 cc0Var, int i) {
+        ArrayList arrayList = new ArrayList();
+        Long b = b(sQLiteDatabase, cc0Var);
+        if (b == null) {
+            return arrayList;
+        }
+        h(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new fd8(this, arrayList, cc0Var, (byte) 9));
+        return arrayList;
+    }
+
+    public final void e(long j, wk6 wk6Var, String str) {
+        c(new yt0(str, wk6Var, j, (byte) 8));
+    }
+
+    public final Object f(xqb xqbVar) {
+        SQLiteDatabase a = a();
+        zl2 zl2Var = this.c;
+        long c = zl2Var.c();
+        while (true) {
+            try {
+                a.beginTransaction();
+                try {
+                    Object m = xqbVar.m();
+                    a.setTransactionSuccessful();
+                    return m;
+                } finally {
+                    a.endTransaction();
+                }
+            } catch (SQLiteDatabaseLockedException e) {
+                if (zl2Var.c() < this.d.c + c) {
+                    SystemClock.sleep(50L);
+                } else {
+                    throw new RuntimeException("Timed out while trying to acquire the lock.", e);
+                }
+            }
+        }
     }
 }

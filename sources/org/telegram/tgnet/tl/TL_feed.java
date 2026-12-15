@@ -212,9 +212,9 @@ public class TL_feed {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.items = Vector.deserialize(inputSerializedData, new nrb((byte) 10), z);
-            this.chats = Vector.deserialize(inputSerializedData, new grb((byte) 6), z);
-            this.users = Vector.deserialize(inputSerializedData, new grb((byte) 0), z);
+            this.items = Vector.deserialize(inputSerializedData, new rrb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new krb((byte) 6), z);
+            this.users = Vector.deserialize(inputSerializedData, new krb((byte) 0), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.recommendation_id = inputSerializedData.readInt64(z);
             }
@@ -283,9 +283,9 @@ public class TL_feed {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.items = Vector.deserialize(inputSerializedData, new nrb((byte) 11), z);
-            this.chats = Vector.deserialize(inputSerializedData, new grb((byte) 6), z);
-            this.users = Vector.deserialize(inputSerializedData, new grb((byte) 0), z);
+            this.items = Vector.deserialize(inputSerializedData, new rrb((byte) 11), z);
+            this.chats = Vector.deserialize(inputSerializedData, new krb((byte) 6), z);
+            this.users = Vector.deserialize(inputSerializedData, new krb((byte) 0), z);
             this.next_offset = inputSerializedData.readString(z);
         }
 
@@ -411,7 +411,7 @@ public class TL_feed {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.messages = Vector.deserialize(inputSerializedData, new jrb((byte) 27), z);
+            this.messages = Vector.deserialize(inputSerializedData, new nrb((byte) 27), z);
         }
 
         @Override
@@ -445,9 +445,9 @@ public class TL_feed {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.read_max_position = FeedPosition.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.messages = Vector.deserialize(inputSerializedData, new jrb((byte) 27), z);
-            this.chats = Vector.deserialize(inputSerializedData, new grb((byte) 6), z);
-            this.users = Vector.deserialize(inputSerializedData, new grb((byte) 0), z);
+            this.messages = Vector.deserialize(inputSerializedData, new nrb((byte) 27), z);
+            this.chats = Vector.deserialize(inputSerializedData, new krb((byte) 6), z);
+            this.users = Vector.deserialize(inputSerializedData, new krb((byte) 0), z);
         }
 
         @Override
@@ -540,7 +540,7 @@ public class TL_feed {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.categories = Vector.deserialize(inputSerializedData, new nrb((byte) 12), z);
+            this.categories = Vector.deserialize(inputSerializedData, new rrb((byte) 12), z);
             this.selected = Vector.deserializeInt(inputSerializedData, z);
         }
 

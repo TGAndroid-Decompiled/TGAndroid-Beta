@@ -1,17 +1,12 @@
 package defpackage;
-public final class cle implements fz7 {
-    public static final cle a = new Object();
+
+import java.nio.charset.Charset;
+public abstract class cle {
+    public static final Object a;
 
     static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        a = new Object();
     }
 }

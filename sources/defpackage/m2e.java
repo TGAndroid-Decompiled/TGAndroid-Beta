@@ -1,17 +1,31 @@
 package defpackage;
-public final class m2e implements fz7 {
-    public static final m2e a = new Object();
-
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+public abstract class m2e {
+    public static final int a(rt rtVar, Object obj, int i) {
+        int i2 = rtVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw new ClassCastException();
+        try {
+            int a = pt3.a(i2, i, rtVar.a);
+            if (a < 0 || ey5.a(obj, rtVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && rtVar.a[i3] == i) {
+                if (ey5.a(obj, rtVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && rtVar.a[i4] == i; i4--) {
+                if (ey5.a(obj, rtVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            vg.b();
+            return 0;
+        }
     }
 }

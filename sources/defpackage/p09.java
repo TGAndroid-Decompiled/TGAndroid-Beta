@@ -1,25 +1,3 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-public final class p09 extends URLSpan {
-    public final String a;
-    public final y09 b;
-
-    public p09(y09 y09Var, String str, String str2) {
-        super(str);
-        this.b = y09Var;
-        this.a = str2;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        v11.u(this.b.f.getParentActivity(), this.a);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(true);
-    }
+public final class p09 extends a29 {
 }

@@ -1,37 +1,71 @@
 package defpackage;
 
-import android.net.Uri;
 import java.util.ArrayList;
-public final class uk9 extends vk9 {
-    public final pb9 f;
-    public final iv8 h;
+public final class uk9 extends wk9 implements e93 {
+    public final h8a f;
 
-    public uk9(hs4 hs4Var, yu5 yu5Var, k8a k8aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(hs4Var, yu5Var, k8aVar, arrayList, arrayList2, arrayList3);
-        pb9 pb9Var;
-        Uri.parse(((gi0) yu5Var.get(0)).a);
-        long j = k8aVar.e;
-        if (j <= 0) {
-            pb9Var = null;
-        } else {
-            pb9Var = new pb9(k8aVar.d, j, null);
-        }
-        this.f = pb9Var;
-        this.h = pb9Var == null ? new iv8(new pb9(0L, -1L, null), (byte) 16) : null;
+    public uk9(is4 is4Var, zu5 zu5Var, h8a h8aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(is4Var, zu5Var, h8aVar, arrayList, arrayList2, arrayList3);
+        this.f = h8aVar;
     }
 
     @Override
-    public final String a() {
-        return null;
+    public final long A0(long j, long j2) {
+        return this.f.g(j, j2);
+    }
+
+    @Override
+    public final long F(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override
+    public final long P1() {
+        return this.f.d;
+    }
+
+    @Override
+    public final long T(long j, long j2) {
+        h8a h8aVar = this.f;
+        if (h8aVar.f != null) {
+            return -9223372036854775807L;
+        }
+        long c = h8aVar.c(j, j2) + h8aVar.d(j, j2);
+        return (h8aVar.f(c, j) + h8aVar.h(c)) - h8aVar.i;
+    }
+
+    @Override
+    public final qb9 V(long j) {
+        return this.f.i(this, j);
+    }
+
+    @Override
+    public final long Z1(long j) {
+        return this.f.e(j);
+    }
+
+    @Override
+    public final long c(long j) {
+        return this.f.h(j);
+    }
+
+    @Override
+    public final long g2(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override
+    public final boolean i1() {
+        return this.f.j();
+    }
+
+    @Override
+    public final long y(long j, long j2) {
+        return this.f.f(j, j2);
     }
 
     @Override
     public final e93 b() {
-        return this.h;
-    }
-
-    @Override
-    public final pb9 d() {
-        return this.f;
+        return this;
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class pg2 implements o0c {
+public final class pg2 implements q0c {
     public final vg2 a;
 
     public pg2(vg2 vg2Var) {
@@ -23,13 +23,13 @@ public final class pg2 implements o0c {
                 wallPaper = vg2Var.n1.g;
             }
             TLRPC.WallPaper wallPaper2 = wallPaper;
-            e24 e24Var = vg2Var.B1.a;
-            boolean z2 = e24Var.a;
+            f24 f24Var = vg2Var.B1.a;
+            boolean z2 = f24Var.a;
             ew1 ew1Var = vg2Var.n1;
             if (z2) {
                 ew1Var.r(null, wallPaper2, z, Boolean.valueOf(vg2Var.C1), false);
             } else {
-                ew1Var.r(e24Var, wallPaper2, z, Boolean.valueOf(vg2Var.C1), false);
+                ew1Var.r(f24Var, wallPaper2, z, Boolean.valueOf(vg2Var.C1), false);
             }
             gw1Var.w7 = false;
         }

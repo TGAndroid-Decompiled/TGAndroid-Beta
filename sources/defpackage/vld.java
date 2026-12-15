@@ -1,19 +1,18 @@
 package defpackage;
-public final class vld extends ymd {
-    public final transient Object[] e;
 
-    public vld(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
-    }
+import java.util.concurrent.atomic.AtomicInteger;
+public final class vld {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
 
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vld.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public vld(l10 l10Var) {
+        this.e = l10Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

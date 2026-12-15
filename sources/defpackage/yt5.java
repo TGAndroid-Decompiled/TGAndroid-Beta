@@ -1,5 +1,11 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-public final class yt5 extends BitmapDrawable {
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public interface yt5 {
+    void q(ImageReceiver imageReceiver);
+
+    void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
+
+    void x(int i, Drawable drawable);
 }

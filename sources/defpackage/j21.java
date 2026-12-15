@@ -1,6 +1,6 @@
 package defpackage;
-public final class j21 extends sw4 implements gw4 {
-    public static final j21 a = new sw4(2, k21.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
+public final class j21 extends tw4 implements hw4 {
+    public static final j21 a = new tw4(2, k21.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
     @Override
     public final Object invoke(Object obj, Object obj2) {

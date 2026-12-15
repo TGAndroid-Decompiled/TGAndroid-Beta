@@ -1,26 +1,34 @@
 package defpackage;
-public final class q1b implements vd {
-    public final byte a;
-    public final s4b b;
 
-    public q1b(s4b s4bVar, byte b) {
+import org.telegram.tgnet.tl.TL_stars;
+public final class q1b implements Runnable {
+    public final byte a;
+    public final w6b b;
+    public final TL_stars.TL_starGiftUnique c;
+
+    public q1b(w6b w6bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = s4bVar;
+        this.b = w6bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
-    public final void o(de deVar, int i) {
+    public final void run() {
         byte b = this.a;
-        s4b s4bVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        w6b w6bVar = this.b;
         switch (b) {
             case 0:
-                s4bVar.U1();
-                return;
-            case 1:
-                i1d.P0(s4bVar.a, s4bVar.H0, s4bVar.getContext());
+                if (w6bVar instanceof yl9) {
+                    ((yl9) w6bVar).s(tL_starGiftUnique);
+                    return;
+                }
                 return;
             default:
-                s4bVar.U1();
+                if (w6bVar instanceof yl9) {
+                    ((yl9) w6bVar).s(tL_starGiftUnique);
+                    return;
+                }
                 return;
         }
     }

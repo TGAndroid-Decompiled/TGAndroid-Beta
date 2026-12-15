@@ -1,6 +1,25 @@
 package defpackage;
 public final class is6 {
-    public int a;
-    public int b = 5;
-    public long c;
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
+
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j != -1 && j != 0) {
+            qo7 qo7Var = (qo7) this.d;
+            long j2 = j * qo7Var.g;
+            int i2 = this.b;
+            if (i2 != -1 && (i = this.c) != -1) {
+                j2 -= i2 + i;
+            }
+            if (j2 > 0) {
+                return pmc.Z(qo7Var.d, j2 - 1);
+            }
+            return -9223372036854775807L;
+        }
+        return -9223372036854775807L;
+    }
 }

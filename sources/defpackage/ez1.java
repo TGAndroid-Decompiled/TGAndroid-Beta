@@ -48,7 +48,7 @@ public final class ez1 implements TextWatcher {
             ChatActivityEnterView chatActivityEnterView = this.f;
             tz1 tz1Var = chatActivityEnterView.V0;
             if (tz1Var == null) {
-                currentPage = lj7.d1().getInt("selected_page", 0);
+                currentPage = mj7.d1().getInt("selected_page", 0);
             } else {
                 currentPage = tz1Var.getCurrentPage();
             }

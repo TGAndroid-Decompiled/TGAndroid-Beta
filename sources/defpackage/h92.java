@@ -34,7 +34,7 @@ public final class h92 implements g62, i32 {
     @Override
     public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
         if (!arrayList.isEmpty()) {
-            this.a.K.d2((ab7) arrayList.get(0));
+            this.a.K.d2((bb7) arrayList.get(0));
         }
         this.b.W(true);
     }

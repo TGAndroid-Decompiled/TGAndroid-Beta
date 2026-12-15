@@ -1,87 +1,91 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.a;
-public final class jta implements Runnable {
-    public final byte a;
-    public final FrameLayout b;
-    public final double c;
-    public final double d;
+import android.util.Log;
+import java.util.Map;
+public final class jta {
+    public final ika a;
+    public final fja b;
+    public final eja c;
+    public final b2c d;
+    public final ja3 e;
+    public final gx8 f;
+    public final d03 g;
+    public uia h;
+    public boolean i;
+    public boolean j;
+    public String k;
 
-    public jta(FrameLayout frameLayout, double d, double d2, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = d;
-        this.d = d2;
+    public jta(ika ikaVar, fja fjaVar, eja ejaVar, b2c b2cVar, ja3 ja3Var, gx8 gx8Var, d03 d03Var) {
+        ikaVar.getClass();
+        fjaVar.getClass();
+        ejaVar.getClass();
+        b2cVar.getClass();
+        ja3Var.getClass();
+        gx8Var.getClass();
+        d03Var.getClass();
+        this.a = ikaVar;
+        this.b = fjaVar;
+        this.c = ejaVar;
+        this.d = b2cVar;
+        this.e = ja3Var;
+        this.f = gx8Var;
+        this.g = d03Var;
+        this.k = "";
+        u5e.b(xpe.a(d03Var), new fta(this, null, (byte) 0));
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                kta ktaVar = (kta) this.b;
-                double d = this.c;
-                double d2 = this.d;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, hi6.D0().y).getFromLocation(d, d2, 1);
-                    if (fromLocation.isEmpty()) {
-                        String c = bk6.c(d2, d);
-                        ktaVar.L = c;
-                        if (c == null) {
-                            ktaVar.L = "";
-                        } else {
-                            ktaVar.L = "🌊 " + ((Object) ktaVar.L);
-                        }
-                    } else {
-                        Address address = fromLocation.get(0);
-                        StringBuilder sb = new StringBuilder();
-                        HashSet hashSet = new HashSet();
-                        hashSet.add(address.getSubAdminArea());
-                        hashSet.add(address.getAdminArea());
-                        hashSet.add(address.getLocality());
-                        hashSet.add(address.getCountryName());
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            String str = (String) it.next();
-                            if (!TextUtils.isEmpty(str)) {
-                                if (sb.length() > 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(str);
-                            }
-                        }
-                        ktaVar.L = sb.toString();
-                        String b = bk6.b(address.getCountryCode());
-                        if (b != null && qy3.g(b) != null) {
-                            ktaVar.L = b + " " + ((Object) ktaVar.L);
-                        }
-                    }
-                } catch (Exception unused) {
-                }
-                bm.f3(new jta(ktaVar, d, d2, (byte) 1));
-                return;
-            case 1:
-                kta ktaVar2 = (kta) this.b;
-                double d3 = this.c;
-                double d4 = this.d;
-                ktaVar2.I = d3;
-                ktaVar2.J = d4;
-                ktaVar2.H = false;
-                CharSequence charSequence = ktaVar2.L;
-                vva vvaVar = ktaVar2.d;
-                CharSequence m = qy3.m(charSequence, vvaVar.getPaint().getFontMetricsInt(), false, null, 0);
-                ktaVar2.L = m;
-                vvaVar.l(m, false);
-                return;
-            default:
-                ((i62) this.b).w0(this.c, this.d);
-                return;
+    public final void a() {
+        this.i = false;
+        if (this.h == null) {
+            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
+            return;
         }
+        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
+        u5e.b(xpe.a(this.g), new fta(this, null, (byte) 1));
+    }
+
+    public final void b() {
+        this.i = true;
+        uia uiaVar = this.h;
+        if (uiaVar == null) {
+            this.j = true;
+            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
+        } else if (uiaVar != null) {
+            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
+            if (!d(uiaVar) && !c(uiaVar)) {
+                return;
+            }
+            u5e.b(xpe.a(this.g), new fn4(this, uiaVar, null, (byte) 1));
+        } else {
+            ey5.e("localSessionData");
+            throw null;
+        }
+    }
+
+    public final boolean c(uia uiaVar) {
+        Map map = uiaVar.c;
+        boolean z = true;
+        gx8 gx8Var = this.f;
+        if (map != null) {
+            gx8Var.getClass();
+            ex8 ex8Var = (ex8) map.get(gx8Var.a());
+            if (ex8Var != null && ex8Var.a == gx8Var.c && ey5.a(ex8Var.b, (String) gx8Var.d.getValue())) {
+                z = false;
+            }
+            if (z) {
+                Log.d("FirebaseSessions", "Process " + gx8Var.a() + " is stale");
+            }
+            return z;
+        }
+        Log.d("FirebaseSessions", "No process data for " + gx8Var.a());
+        return true;
+    }
+
+    public final boolean d(defpackage.uia r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jta.d(uia):boolean");
+    }
+
+    public final java.lang.Object e(java.lang.String r6, defpackage.gta r7, defpackage.qz2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jta.e(java.lang.String, gta, qz2):java.lang.Object");
     }
 }

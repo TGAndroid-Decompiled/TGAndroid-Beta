@@ -1,38 +1,41 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class wba implements View.OnKeyListener {
-    public boolean a;
-    public final HashSet b;
-    public final Runnable c;
-    public final zba d;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class wba extends FrameLayout {
+    public final ayb a;
+    public final TextView b;
 
-    public wba(zba zbaVar, HashSet hashSet, Runnable runnable) {
-        this.d = zbaVar;
-        this.b = hashSet;
-        this.c = runnable;
+    public wba(Context context, ayb aybVar) {
+        super(context);
+        int i;
+        this.a = aybVar;
+        gzb.h(eyb.Y6, aybVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        zu2.r(textView, 1, 14.0f);
+        gzb.X(textView, eyb.Z6, aybVar);
+        if (ii6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, j3f.d(-1, -1.0f, (ii6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        zba zbaVar = this.d;
-        ArrayList arrayList = zbaVar.e;
-        if (i == 67) {
-            boolean z = true;
-            if (keyEvent.getAction() == 0) {
-                if (zbaVar.b.length() != 0) {
-                    z = false;
-                }
-                this.a = z;
-                return false;
-            } else if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
-                zbaVar.a((ij5) o40.h(1, arrayList), this.b, this.c);
-                return true;
-            }
-        }
-        return false;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        gzb.X(this.b, i, this.a);
     }
 }

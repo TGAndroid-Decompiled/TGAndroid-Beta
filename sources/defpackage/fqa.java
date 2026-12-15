@@ -1,17 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-public final class fqa extends wcb {
-    public final qsa L;
-
-    public fqa(qsa qsaVar, Context context, dqa dqaVar, yxb yxbVar) {
-        super(context, dqaVar, 1, yxbVar);
-        this.L = qsaVar;
-    }
-
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class fqa extends ViewOutlineProvider {
     @Override
-    public final void a() {
-        invalidate();
-        this.L.O0();
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(16.0f));
     }
 }

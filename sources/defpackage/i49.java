@@ -1,15 +1,27 @@
 package defpackage;
 public final class i49 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final m49 b;
+    public final int c;
 
-    public i49(Object obj, byte b) {
+    public i49(m49 m49Var, int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = m49Var;
+        this.c = i;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i49.run():void");
+        byte b = this.a;
+        int i = this.c;
+        m49 m49Var = this.b;
+        switch (b) {
+            case 0:
+                m49Var.b.f(i, m49Var.d.i(i));
+                return;
+            default:
+                m49Var.b.f(i, m49Var.d.i(i));
+                return;
+        }
     }
 }

@@ -1,30 +1,32 @@
 package defpackage;
-public final class qvf implements tvf {
-    public final tvf[] a;
 
-    public qvf(tvf... tvfVarArr) {
-        this.a = tvfVarArr;
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class qvf {
+    public static final mvf a = new Object();
+    public static final ovf b = new Object();
 
-    @Override
-    public final iwf zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            tvf tvfVar = this.a[i];
-            if (tvfVar.zzc(cls)) {
-                return tvfVar.zzb(cls);
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) ywf.g(obj, j);
+        if (list instanceof kvf) {
+            unmodifiableList = ((kvf) list).zzd();
+        } else if (!mvf.c.isAssignableFrom(list.getClass())) {
+            if ((list instanceof hwf) && (list instanceof vuf)) {
+                dtf dtfVar = (dtf) ((vuf) list);
+                boolean z = dtfVar.a;
+                if (z && z) {
+                    dtfVar.a = false;
+                    return;
+                }
+                return;
             }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } else {
+            return;
         }
-        nfc.g("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+        ywf.i(obj, j, unmodifiableList);
     }
 
-    @Override
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    public abstract void b(long j, Object obj, Object obj2);
 }

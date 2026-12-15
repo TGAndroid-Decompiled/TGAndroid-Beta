@@ -55,11 +55,11 @@ public abstract class lu2 {
                 hashMap.put(str2, ou2Var);
                 return;
             } else {
-                g95.q(ou2Var.e(), "Config storage key used twice: ");
+                h95.q(ou2Var.e(), "Config storage key used twice: ");
                 return;
             }
         }
-        prb.b(o40.j("Config key registered twice: ", str2));
+        trb.b(o40.j("Config key registered twice: ", str2));
     }
 
     public final void r(boolean z, Number number) {
@@ -75,7 +75,7 @@ public abstract class lu2 {
         if (str != null && !str.isEmpty()) {
             return (String) this.b;
         }
-        prb.b("Config key without a name");
+        trb.b("Config key without a name");
         return null;
     }
 

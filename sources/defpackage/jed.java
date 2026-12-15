@@ -1,12 +1,29 @@
 package defpackage;
-public final class jed {
-    public final int a;
-    public final byte[] b;
-    public final boolean c;
 
-    public jed(int i, boolean z, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = z;
+import android.content.Context;
+public final class jed {
+    public static final jed b;
+    public q53 a;
+
+    static {
+        ?? obj = new Object();
+        obj.a = null;
+        b = obj;
+    }
+
+    public static q53 a(Context context) {
+        q53 q53Var;
+        jed jedVar = b;
+        synchronized (jedVar) {
+            q53Var = jedVar.a;
+            if (q53Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                q53Var = new q53(context, (byte) 1);
+                jedVar.a = q53Var;
+            }
+        }
+        return q53Var;
     }
 }

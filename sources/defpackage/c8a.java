@@ -1,10 +1,22 @@
 package defpackage;
-public interface c8a extends x7a {
-    long a();
+public final class c8a extends zd0 implements d8a {
+    @Override
+    public final long a() {
+        return -1L;
+    }
 
-    long b();
+    @Override
+    public final long b() {
+        return 0L;
+    }
 
-    long c(long j);
+    @Override
+    public final long c(long j) {
+        return 0L;
+    }
 
-    int g();
+    @Override
+    public final int g() {
+        return -2147483647;
+    }
 }

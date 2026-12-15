@@ -6,17 +6,17 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class re3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final eh9 b;
+    public final fh9 b;
     public final int c;
     public final View d;
     public final int e;
     public final ViewPropertyAnimator f;
-    public final tva h;
+    public final uva h;
 
-    public re3(tva tvaVar, eh9 eh9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+    public re3(uva uvaVar, fh9 fh9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
         this.a = b;
-        this.h = tvaVar;
-        this.b = eh9Var;
+        this.h = uvaVar;
+        this.b = fh9Var;
         this.c = i;
         this.d = view;
         this.e = i2;
@@ -62,26 +62,26 @@ public final class re3 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        eh9 eh9Var = this.b;
-        tva tvaVar = this.h;
+        fh9 fh9Var = this.b;
+        uva uvaVar = this.h;
         ViewPropertyAnimator viewPropertyAnimator = this.f;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                ve3 ve3Var = (ve3) tvaVar;
-                ve3Var.P(eh9Var);
-                ve3Var.v(eh9Var);
-                ve3Var.z.remove(eh9Var);
+                ve3 ve3Var = (ve3) uvaVar;
+                ve3Var.P(fh9Var);
+                ve3Var.v(fh9Var);
+                ve3Var.z.remove(fh9Var);
                 ve3Var.G();
-                ve3Var.z(eh9Var);
+                ve3Var.z(fh9Var);
                 return;
             default:
                 viewPropertyAnimator.setListener(null);
-                nk3 nk3Var = (nk3) tvaVar;
-                nk3Var.v(eh9Var);
-                nk3Var.w.remove(eh9Var);
+                nk3 nk3Var = (nk3) uvaVar;
+                nk3Var.v(fh9Var);
+                nk3Var.w.remove(fh9Var);
                 nk3Var.A();
-                View view = eh9Var.a;
+                View view = fh9Var.a;
                 if (view instanceof ki3) {
                     ((ki3) view).setMoving(false);
                 } else if (view instanceof xm3) {

@@ -1,17 +1,6 @@
 package defpackage;
-public final class uxe implements fz7 {
-    public static final uxe a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class uxe {
+    public static final java.lang.Object a(defpackage.lq4 r8, defpackage.ox8 r9, boolean r10, defpackage.rz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uxe.a(lq4, ox8, boolean, rz2):java.lang.Object");
     }
 }

@@ -10,13 +10,13 @@ public final class nr1 extends AnimatorListenerAdapter {
     public final boolean b;
     public int c;
     public final Object d;
-    public final nv7 e;
+    public final ov7 e;
 
-    public nr1(qsa qsaVar, boolean z, int i, kra kraVar) {
-        this.e = qsaVar;
+    public nr1(rsa rsaVar, boolean z, int i, lra lraVar) {
+        this.e = rsaVar;
         this.b = z;
         this.c = i;
-        this.d = kraVar;
+        this.d = lraVar;
     }
 
     @Override
@@ -24,14 +24,14 @@ public final class nr1 extends AnimatorListenerAdapter {
         a aVar;
         View m;
         int i;
-        ig9 adapter;
+        jg9 adapter;
         byte b = this.a;
         Object obj = this.d;
         boolean z = this.b;
-        nv7 nv7Var = this.e;
+        ov7 ov7Var = this.e;
         switch (b) {
             case 0:
-                gw1 gw1Var = (gw1) nv7Var;
+                gw1 gw1Var = (gw1) ov7Var;
                 gw1Var.g6 = true;
                 ((e) gw1Var).fragmentBeginToShow = true;
                 gw1Var.xa = null;
@@ -46,51 +46,51 @@ public final class nr1 extends AnimatorListenerAdapter {
                 return;
             default:
                 int i2 = this.c;
-                qsa qsaVar = (qsa) nv7Var;
-                int[] iArr = qsaVar.p1;
-                kra[] kraVarArr = qsaVar.n0;
-                qsaVar.r1 = false;
+                rsa rsaVar = (rsa) ov7Var;
+                int[] iArr = rsaVar.p1;
+                lra[] lraVarArr = rsaVar.n0;
+                rsaVar.r1 = false;
                 if (z) {
-                    int i3 = qsaVar.t1;
+                    int i3 = rsaVar.t1;
                     iArr[i2] = i3;
                     if (i2 == 0) {
-                        goa.A(i3);
-                    } else if (qsaVar.Y(((kra) obj).F) >= 5) {
-                        goa.E(qsaVar.t1);
+                        hoa.A(i3);
+                    } else if (rsaVar.Y(((lra) obj).F) >= 5) {
+                        hoa.E(rsaVar.t1);
                     }
                 }
-                for (int i4 = 0; i4 < kraVarArr.length; i4++) {
-                    kra kraVar = kraVarArr[i4];
-                    if (kraVar != null && kraVar.h != null && (((i = kraVar.F) == 0 || qsa.m0(i)) && (adapter = kraVarArr[i4].h.getAdapter()) != null)) {
+                for (int i4 = 0; i4 < lraVarArr.length; i4++) {
+                    lra lraVar = lraVarArr[i4];
+                    if (lraVar != null && lraVar.h != null && (((i = lraVar.F) == 0 || rsa.m0(i)) && (adapter = lraVarArr[i4].h.getAdapter()) != null)) {
                         int b2 = adapter.b();
                         if (i4 == 0) {
-                            qsaVar.w1[0].g(false);
+                            rsaVar.w1[0].g(false);
                         }
                         if (z) {
-                            kraVarArr[i4].x.x1(iArr[i2]);
-                            kraVarArr[i4].h.d0();
+                            lraVarArr[i4].x.x1(iArr[i2]);
+                            lraVarArr[i4].h.d0();
                             if (adapter.b() == b2) {
-                                bm.Y3(kraVarArr[i4].h);
+                                bm.Y3(lraVarArr[i4].h);
                             } else {
                                 adapter.f();
                             }
                         }
-                        kraVarArr[i4].n.setVisibility(8);
+                        lraVarArr[i4].n.setVisibility(8);
                     }
                 }
-                if (qsaVar.s >= 0) {
-                    for (int i5 = 0; i5 < kraVarArr.length; i5++) {
-                        kra kraVar2 = kraVarArr[i5];
-                        if (kraVar2.F == qsaVar.s1) {
-                            if (z && (m = kraVar2.r.m(qsaVar.s)) != null) {
-                                qsaVar.w = m.getTop();
+                if (rsaVar.s >= 0) {
+                    for (int i5 = 0; i5 < lraVarArr.length; i5++) {
+                        lra lraVar2 = lraVarArr[i5];
+                        if (lraVar2.F == rsaVar.s1) {
+                            if (z && (m = lraVar2.r.m(rsaVar.s)) != null) {
+                                rsaVar.w = m.getTop();
                             }
-                            kra kraVar3 = kraVarArr[i5];
-                            kraVar3.x.g1(qsaVar.s, (-kraVar3.h.getPaddingTop()) + qsaVar.w);
+                            lra lraVar3 = lraVarArr[i5];
+                            lraVar3.x.g1(rsaVar.s, (-lraVar3.h.getPaddingTop()) + rsaVar.w);
                         }
                     }
                 } else {
-                    qsaVar.i1();
+                    rsaVar.i1();
                 }
                 super.onAnimationEnd(animator);
                 return;
@@ -104,7 +104,7 @@ public final class nr1 extends AnimatorListenerAdapter {
             case 0:
                 super.onAnimationStart(animator);
                 i = ((e) ((gw1) this.e)).currentAccount;
-                this.c = rv7.f(i).p(null, this.c, true);
+                this.c = sv7.f(i).p(null, this.c, true);
                 return;
             default:
                 super.onAnimationStart(animator);

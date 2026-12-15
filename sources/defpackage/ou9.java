@@ -3,19 +3,17 @@ package defpackage;
 import android.graphics.Rect;
 import android.text.Layout;
 import org.telegram.tgnet.tl.TL_iv;
-public final class ou9 implements pwb {
+public final class ou9 implements rwb {
     public final Layout a;
     public final int b;
     public final int c;
-    public final int d;
-    public final TL_iv.pageTableCell e;
+    public final tu9 d;
 
-    public ou9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+    public ou9(tu9 tu9Var, Layout layout, int i, int i2) {
+        this.d = tu9Var;
         this.a = layout;
         this.b = i;
         this.c = i2;
-        this.d = i3;
-        this.e = pagetablecell;
     }
 
     @Override
@@ -35,12 +33,21 @@ public final class ou9 implements pwb {
 
     @Override
     public final int getRow() {
-        return this.d;
+        return 0;
     }
 
     @Override
     public final CharSequence getText() {
-        return dtb.h(this.e);
+        TL_iv.RichText richText;
+        wl0 wl0Var = this.d.a;
+        if (wl0Var != null) {
+            TL_iv.PageBlock pageBlock = wl0Var.b;
+            if ((pageBlock instanceof TL_iv.pageBlockTable) && (richText = ((TL_iv.pageBlockTable) pageBlock).title) != null) {
+                return iv9.r(richText, null, true);
+            }
+            return "";
+        }
+        return "";
     }
 
     @Override

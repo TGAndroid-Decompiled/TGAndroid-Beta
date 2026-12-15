@@ -1,62 +1,75 @@
 package defpackage;
 
 import java.io.Serializable;
-public final class av5 implements Serializable {
-    public static final av5 c = new av5(0, new long[0]);
-    public final long[] a;
-    public final int b;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public class av5 extends sh0 implements Serializable {
+    public final transient oi9 e;
+    public final transient int f;
 
-    public av5(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
+    public av5(oi9 oi9Var, int i) {
+        this.e = oi9Var;
+        this.f = i;
     }
 
-    public final long a(int i) {
-        k7f.j(i, this.b);
-        return this.a[i];
+    @Override
+    public final boolean c(Object obj) {
+        if (obj != null && super.c(obj)) {
+            return true;
+        }
+        return false;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof av5) {
-                av5 av5Var = (av5) obj;
-                int i = av5Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (a(i3) == av5Var.a(i3)) {
-                        }
-                    }
-                    return true;
-                }
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final Collection e() {
+        return new fv5(this);
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + d4f.b(this.a[i2]);
-        }
-        return i;
+    @Override
+    public final Collection g() {
+        return (tu5) super.g();
     }
 
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
+    @Override
+    public final Iterator h() {
+        return new ev5(this);
+    }
+
+    @Override
+    public final Collection i(Object obj) {
+        zu5 zu5Var = (zu5) this.e.get(obj);
+        if (zu5Var == null) {
+            xu5 xu5Var = zu5.b;
+            return ji9.e;
         }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
+        return zu5Var;
+    }
+
+    @Override
+    public final Set j() {
+        oi9 oi9Var = this.e;
+        lv5 lv5Var = oi9Var.b;
+        if (lv5Var == null) {
+            mi9 d = oi9Var.d();
+            oi9Var.b = d;
+            return d;
         }
-        sb.append(']');
-        return sb.toString();
+        return lv5Var;
+    }
+
+    @Override
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int l() {
+        return this.f;
+    }
+
+    @Override
+    public dv5 a() {
+        return this.e;
     }
 }

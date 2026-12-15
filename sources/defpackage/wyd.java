@@ -1,45 +1,48 @@
 package defpackage;
+public final class wyd implements e0e {
+    public final byte a;
 
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class wyd {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+    public wyd(int i) {
+        this.a = i;
+    }
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length >= 0) {
-                if ((0 - 0) + length <= Integer.MAX_VALUE) {
-                    return;
+    @Override
+    public final Class annotationType() {
+        return e0e.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof e0e) {
+                e0e e0eVar = (e0e) obj;
+                if (this.a == e0eVar.zza() && yzd.a.equals(e0eVar.zzb())) {
+                    return true;
                 }
-                throw n0e.a();
+                return false;
             }
-            throw new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-        } catch (n0e e) {
-            throw new IllegalArgumentException(e);
+            return false;
         }
+        return true;
     }
 
-    public static nyd a(Object obj, Object obj2) {
-        nyd nydVar = (nyd) ((apd) obj);
-        lyd lydVar = (lyd) nydVar.a(5);
-        lydVar.a(nydVar);
-        apd apdVar = (apd) obj2;
-        if (lydVar.a.getClass().isInstance(apdVar)) {
-            lydVar.a((nyd) apdVar);
-            return lydVar.c();
-        }
-        gi6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (yzd.a.hashCode() ^ 2041407134);
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + yzd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final yzd zzb() {
+        return yzd.a;
     }
 }

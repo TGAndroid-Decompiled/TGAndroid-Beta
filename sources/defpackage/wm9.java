@@ -1,3 +1,3 @@
 package defpackage;
-public final class wm9 implements h79 {
+public abstract class wm9 extends z55 {
 }

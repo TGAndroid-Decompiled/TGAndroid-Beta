@@ -1,74 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class j86 implements zi7 {
-    public final z76 a;
-    public final String b;
-    public final e c;
+public final class j86 implements Runnable {
+    public final byte a;
+    public final k86 b;
+    public final k5 c;
     public final long d;
-    public final Integer e;
-    public final Bundle f;
-    public final LaunchActivity h;
+    public final e e;
 
-    public j86(LaunchActivity launchActivity, z76 z76Var, String str, e eVar, long j, Integer num, Bundle bundle) {
-        this.h = launchActivity;
-        this.a = z76Var;
-        this.b = str;
-        this.c = eVar;
+    public j86(k86 k86Var, k5 k5Var, long j, e eVar, byte b) {
+        this.a = b;
+        this.b = k86Var;
+        this.c = k5Var;
         this.d = j;
-        this.e = num;
-        this.f = bundle;
+        this.e = eVar;
     }
 
     @Override
-    public final void a() {
-        LaunchActivity launchActivity = this.h;
-        if (!launchActivity.isFinishing()) {
-            dk.r0((e) o40.h(1, launchActivity.e0), null, hi6.M0(2131748796, null), null);
-        }
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void m(boolean z) {
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
-        LaunchActivity launchActivity = this.h;
-        if (!launchActivity.isFinishing()) {
-            String str = this.b;
-            long j = this.d;
-            e eVar = this.c;
-            if (str == null || !(eVar instanceof gw1) || ((gw1) eVar).a() != j) {
-                if (eVar instanceof gw1) {
-                    gw1 gw1Var = (gw1) eVar;
-                    if (gw1Var.a() == j && this.e == null) {
-                        bm.D3(5.0f, gw1Var.A0, null);
-                        gy0.APP_ERROR.a();
-                        ws1 ws1Var = gw1Var.a0;
-                        for (int i = 0; i < ws1Var.getChildCount(); i++) {
-                            bm.D3(5.0f, ws1Var.getChildAt(i), null);
-                        }
-                        a actionBar = gw1Var.getActionBar();
-                        for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
-                            bm.D3(5.0f, actionBar.getChildAt(i2), null);
-                        }
-                    }
-                }
-                eVar = new gw1(this.f);
-                ((ActionBarLayout) launchActivity.N()).R(eVar);
-            }
-            bm.g3(new rg7(this, this.b, this.d, eVar, (byte) 13), 150L);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                bm.f3(new j86(this.b, this.c, this.d, this.e, (byte) 1));
+                return;
+            default:
+                k5 k5Var = this.c;
+                int i = k5Var.a;
+                mj7 s1 = mj7.s1(i);
+                long j = this.d;
+                long j2 = -j;
+                boolean z = false;
+                ze2 g1 = s1.g1(j2, false, null);
+                TLRPC.Chat M0 = mj7.s1(i).M0(Long.valueOf(j2));
+                mj7.s1(i).j1(j);
+                jvc.l(M0, null, false, Boolean.valueOf((g1 == null || !g1.b.rtmp_stream) ? true : true), this.b.h, this.e, k5Var);
+                return;
         }
     }
 }

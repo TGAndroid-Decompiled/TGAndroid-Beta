@@ -1,3 +1,4 @@
 package defpackage;
-public interface tv4 extends hw4 {
+public interface tv4 extends iw4 {
+    Object invoke(Object obj);
 }

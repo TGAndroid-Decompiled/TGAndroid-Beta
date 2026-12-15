@@ -1,10 +1,25 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class teb extends EditTextBoldCursor {
+import org.telegram.tgnet.TLObject;
+public final class teb implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public teb(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.teb.run():void");
+    }
+
+    public teb(Object obj, TLObject tLObject, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = tLObject;
     }
 }

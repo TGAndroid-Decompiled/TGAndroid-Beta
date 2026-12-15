@@ -29,24 +29,24 @@ public final class ko implements Drawable.Callback {
             case 4:
                 return;
             case 5:
-                ((u35) this.b).c.invalidate();
+                ((v35) this.b).c.invalidate();
                 return;
             case 6:
-                ((w35) this.b).c.invalidate();
+                ((x35) this.b).c.invalidate();
                 return;
             case 7:
-                lm1 lm1Var = ((k19) this.b).g;
+                lm1 lm1Var = ((l19) this.b).g;
                 if (lm1Var != null) {
                     lm1Var.invalidate();
                     return;
                 }
                 return;
             case 8:
-                vd9 vd9Var = (vd9) this.b;
-                View view = vd9Var.V;
+                wd9 wd9Var = (wd9) this.b;
+                View view = wd9Var.V;
                 if (view != null) {
                     view.invalidate();
-                    if (vd9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
+                    if (wd9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
                         ((View) view.getParent().getParent()).invalidate();
                         return;
                     }
@@ -54,16 +54,16 @@ public final class ko implements Drawable.Callback {
                 }
                 return;
             case 9:
-                ((lo9) this.b).b.invalidate();
+                ((mo9) this.b).b.invalidate();
                 return;
             case 10:
-                ((a8a) this.b).b.run();
+                ((b8a) this.b).b.run();
                 return;
             case 11:
-                ((f4b) this.b).h.invalidate();
+                ((g4b) this.b).h.invalidate();
                 return;
             default:
-                ((zcc) this.b).invalidateSelf();
+                ((bdc) this.b).invalidateSelf();
                 return;
         }
     }
@@ -91,15 +91,15 @@ public final class ko implements Drawable.Callback {
                 }
                 return;
             case 5:
-                ((u35) this.b).c.invalidate();
+                ((v35) this.b).c.invalidate();
                 return;
             case 6:
-                ((w35) this.b).c.invalidate();
+                ((x35) this.b).c.invalidate();
                 return;
             case 7:
                 return;
             case 8:
-                View view = ((vd9) this.b).V;
+                View view = ((wd9) this.b).V;
                 if (view != null) {
                     view.scheduleDrawable(drawable, runnable, j);
                     return;
@@ -136,15 +136,15 @@ public final class ko implements Drawable.Callback {
                 }
                 return;
             case 5:
-                ((u35) this.b).c.invalidate();
+                ((v35) this.b).c.invalidate();
                 return;
             case 6:
-                ((w35) this.b).c.invalidate();
+                ((x35) this.b).c.invalidate();
                 return;
             case 7:
                 return;
             case 8:
-                View view = ((vd9) this.b).V;
+                View view = ((wd9) this.b).V;
                 if (view != null) {
                     view.unscheduleDrawable(drawable, runnable);
                     return;

@@ -1,63 +1,53 @@
 package defpackage;
-public final class i64 {
-    public static final i64 E;
-    public static final i64[] F;
-    public static final i64 a;
-    public static final i64 b;
-    public static final i64 c;
-    public static final i64 d;
-    public static final i64 e;
-    public static final i64 f;
-    public static final i64 h;
-    public static final i64 n;
-    public static final i64 r;
-    public static final i64 s;
-    public static final i64 w;
-    public static final i64 x;
-    public static final i64 y;
 
-    static {
-        ?? r0 = new Enum("ERROR_CORRECTION", 0);
-        a = r0;
-        ?? r1 = new Enum("CHARACTER_SET", 1);
-        b = r1;
-        Enum r3 = new Enum("DATA_MATRIX_SHAPE", 2);
-        Enum r5 = new Enum("DATA_MATRIX_COMPACT", 3);
-        Enum r7 = new Enum("MIN_SIZE", 4);
-        Enum r9 = new Enum("MAX_SIZE", 5);
-        ?? r11 = new Enum("MARGIN", 6);
-        c = r11;
-        ?? r13 = new Enum("PDF417_COMPACT", 7);
-        d = r13;
-        ?? r15 = new Enum("PDF417_COMPACTION", 8);
-        e = r15;
-        ?? r2 = new Enum("PDF417_DIMENSIONS", 9);
-        f = r2;
-        ?? r4 = new Enum("PDF417_AUTO_ECI", 10);
-        h = r4;
-        ?? r6 = new Enum("AZTEC_LAYERS", 11);
-        n = r6;
-        ?? r8 = new Enum("QR_VERSION", 12);
-        r = r8;
-        ?? r10 = new Enum("QR_MASK_PATTERN", 13);
-        s = r10;
-        ?? r12 = new Enum("QR_COMPACT", 14);
-        w = r12;
-        ?? r14 = new Enum("GS1_FORMAT", 15);
-        x = r14;
-        ?? r02 = new Enum("FORCE_CODE_SET", 16);
-        y = r02;
-        Enum r16 = new Enum("FORCE_C40", 17);
-        ?? r22 = new Enum("CODE128_COMPACT", 18);
-        E = r22;
-        F = new i64[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22};
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class i64 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public e64 f;
+    public zp0 h;
+
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 15));
+        this.simpleActionBar.setTitle(ii6.M0(2131743539, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        e64 e64Var = new e64(this, new la2(this, (byte) 27), new hx3(this, (byte) 7), null);
+        this.f = e64Var;
+        e64Var.y1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, j3f.e(-1, -1, 119));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    public static i64 valueOf(String str) {
-        return (i64) Enum.valueOf(i64.class, str);
+    @Override
+    public final eg9 getListViewForSimpleGlass() {
+        return this.f;
     }
 
-    public static i64[] values() {
-        return (i64[]) F.clone();
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().M0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

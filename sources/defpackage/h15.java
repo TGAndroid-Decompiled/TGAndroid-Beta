@@ -1,70 +1,106 @@
 package defpackage;
 
-import android.graphics.Color;
-public final class h15 implements jm0 {
-    public float a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public final class h15 extends FrameLayout {
+    public final byte a = 0;
+    public float b;
+    public final KeyEvent.Callback c;
 
-    public h15(xm0 xm0Var) {
-        this.a = 1.0f;
-        this.b = xm0Var;
+    public h15(Context context, LinearLayout linearLayout) {
+        super(context);
+        this.b = 1.0f;
+        this.c = linearLayout;
+        addView(linearLayout);
+    }
+
+    public final void a(float f) {
+        this.b = f;
+        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
+        requestLayout();
+        invalidate();
     }
 
     @Override
-    public final int A0() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.d);
-    }
-
-    @Override
-    public final float J0() {
-        return ((xm0) this.b).r;
-    }
-
-    @Override
-    public final float K0() {
-        return ((xm0) this.b).n;
-    }
-
-    @Override
-    public final int K1() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.e);
-    }
-
-    @Override
-    public final int M() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.c);
-    }
-
-    @Override
-    public final float c1() {
-        return 0.0f;
-    }
-
-    @Override
-    public final int g1() {
-        return 0;
-    }
-
-    @Override
-    public final int h1() {
-        xm0 xm0Var = (xm0) this.b;
-        int a = xm0Var.a(xm0Var.b);
-        if (this.a >= 1.0f) {
-            return a;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                float f = this.b;
+                if (f >= 1.0f) {
+                    return super.drawChild(canvas, view, j);
+                }
+                float max = Math.max(0.01f, f);
+                canvas.save();
+                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        return hp2.o(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
     }
 
     @Override
-    public final int j0() {
-        return 0;
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                super.onAttachedToWindow();
+                e41.a(((ccb) this.c).c, new dz(this, (byte) 21));
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
     }
 
-    public h15(jq5 jq5Var, float f) {
-        this.b = jq5Var;
-        this.a = f;
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                super.onDetachedFromWindow();
+                e41.h(((ccb) this.c).c);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                int round = Math.round(bm.M(4.0f) * this.b);
+                LinearLayout linearLayout = (LinearLayout) this.c;
+                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                LinearLayout linearLayout = (LinearLayout) this.c;
+                linearLayout.measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                setMeasuredDimension(Math.round((bm.M(4.0f) + linearLayout.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public h15(ccb ccbVar, Context context, float f) {
+        super(context);
+        this.c = ccbVar;
+        this.b = f;
     }
 }

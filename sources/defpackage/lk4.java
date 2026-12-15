@@ -1,25 +1,133 @@
 package defpackage;
 
-import android.content.Context;
-public final class lk4 extends qo4 {
-    public final byte V;
-    public final Object W;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class lk4 extends sl8 {
+    public final zk4 a;
 
-    public lk4(byte b, Context context, Object obj) {
-        super(context, null);
-        this.V = b;
-        this.W = obj;
+    public lk4(zk4 zk4Var) {
+        this.a = zk4Var;
     }
 
     @Override
-    public final int getColumnsCount() {
-        byte b = this.V;
-        Object obj = this.W;
-        switch (b) {
-            case 0:
-                return ((yk4) obj).s;
-            default:
-                return ((wk4) obj).d.s;
+    public final CharSequence B(int i) {
+        return ii6.s(((bb7) this.a.f.get(i)).k.date, false);
+    }
+
+    @Override
+    public final zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver photoImage;
+        View pinnedHeader;
+        int i2;
+        bb7 bb7Var2;
+        mf0 mf0Var;
+        if (bb7Var != null) {
+            cv cvVar = this.a.b;
+            int childCount = cvVar.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = cvVar.getChildAt(i3);
+                int[] iArr = new int[2];
+                if (childAt instanceof vsa) {
+                    vsa vsaVar = (vsa) childAt;
+                    photoImage = null;
+                    for (int i4 = 0; i4 < 6; i4++) {
+                        if (i4 >= vsaVar.e) {
+                            bb7Var2 = null;
+                        } else {
+                            bb7Var2 = vsaVar.b[i4];
+                        }
+                        if (bb7Var2 == null) {
+                            break;
+                        }
+                        if (bb7Var2.f1() == bb7Var.f1()) {
+                            if (i4 >= vsaVar.e) {
+                                mf0Var = null;
+                            } else {
+                                mf0Var = vsaVar.a[i4].a;
+                            }
+                            ImageReceiver imageReceiver = mf0Var.getImageReceiver();
+                            mf0Var.getLocationInWindow(iArr);
+                            photoImage = imageReceiver;
+                        }
+                    }
+                } else if (childAt instanceof joa) {
+                    joa joaVar = (joa) childAt;
+                    if (joaVar.getMessage().f1() == bb7Var.f1()) {
+                        mf0 imageView = joaVar.getImageView();
+                        ImageReceiver imageReceiver2 = imageView.getImageReceiver();
+                        imageView.getLocationInWindow(iArr);
+                        photoImage = imageReceiver2;
+                    }
+                    photoImage = null;
+                } else {
+                    if (childAt instanceof mz2) {
+                        mz2 mz2Var = (mz2) childAt;
+                        bb7 bb7Var3 = (bb7) mz2Var.getParentObject();
+                        if (bb7Var3 != null && bb7Var3.f1() == bb7Var.f1()) {
+                            photoImage = mz2Var.getPhotoImage();
+                            mz2Var.getLocationInWindow(iArr);
+                        }
+                    }
+                    photoImage = null;
+                }
+                if (photoImage != null) {
+                    zl8 zl8Var = new zl8();
+                    zl8Var.b = iArr[0];
+                    zl8Var.c = iArr[1];
+                    zl8Var.d = cvVar;
+                    cvVar.getLocationInWindow(iArr);
+                    zl8Var.n = -iArr[1];
+                    zl8Var.a = photoImage;
+                    zl8Var.o = false;
+                    zl8Var.h = photoImage.z();
+                    zl8Var.e = zl8Var.a.p();
+                    zl8Var.d.getLocationInWindow(iArr);
+                    zl8Var.j = 0;
+                    if (PhotoViewer.P0(bb7Var) && (pinnedHeader = cvVar.getPinnedHeader()) != null) {
+                        if (childAt instanceof joa) {
+                            i2 = bm.M(8.0f);
+                        } else {
+                            i2 = 0;
+                        }
+                        int i5 = i2 - zl8Var.c;
+                        if (i5 > childAt.getHeight()) {
+                            cvVar.scrollBy(0, -(pinnedHeader.getHeight() + i5));
+                            return zl8Var;
+                        }
+                        int height = zl8Var.c - cvVar.getHeight();
+                        if (childAt instanceof joa) {
+                            height -= bm.M(8.0f);
+                        }
+                        if (height >= 0) {
+                            cvVar.scrollBy(0, childAt.getHeight() + height);
+                        }
+                    }
+                    return zl8Var;
+                }
+            }
         }
+        return null;
+    }
+
+    @Override
+    public final boolean a0() {
+        zk4 zk4Var = this.a;
+        if (!zk4Var.O) {
+            zk4Var.h(zk4Var.F, zk4Var.G, zk4Var.I, zk4Var.H, zk4Var.E, zk4Var.K, zk4Var.x, false);
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final CharSequence d0(int i) {
+        return zk4.c((bb7) this.a.f.get(i), true, 0, null);
+    }
+
+    @Override
+    public final int x() {
+        return this.a.P;
     }
 }

@@ -1,35 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
+import android.os.Parcel;
+import android.os.RemoteException;
 import android.util.Log;
-public final class pwf {
-    public final Context a;
-    public int b;
-    public byte c = 0;
+import java.util.ArrayList;
+public abstract class pwf {
+    public static final cl6 a = new cl6("MediaSessionUtils", null);
 
-    public pwf(Context context) {
-        this.a = context;
-    }
-
-    public final synchronized int a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pwf.a():int");
-    }
-
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = hed.a(this.a).b(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
-            }
+    public static ArrayList a(x8e x8eVar) {
+        try {
+            Parcel T = x8eVar.T(x8eVar.R(), 3);
+            ArrayList createTypedArrayList = T.createTypedArrayList(ev7.CREATOR);
+            T.recycle();
+            return createTypedArrayList;
+        } catch (RemoteException e) {
+            Object[] objArr = {"getNotificationActions", x8e.class.getSimpleName()};
+            cl6 cl6Var = a;
+            Log.e(cl6Var.a, cl6Var.d("Unable to call %s on %s.", objArr), e);
+            return null;
         }
-        return this.b;
+    }
+
+    public static int[] b(x8e x8eVar) {
+        try {
+            Parcel T = x8eVar.T(x8eVar.R(), 4);
+            int[] createIntArray = T.createIntArray();
+            T.recycle();
+            return createIntArray;
+        } catch (RemoteException e) {
+            Object[] objArr = {"getCompactViewActionIndices", x8e.class.getSimpleName()};
+            cl6 cl6Var = a;
+            Log.e(cl6Var.a, cl6Var.d("Unable to call %s on %s.", objArr), e);
+            return null;
+        }
     }
 }

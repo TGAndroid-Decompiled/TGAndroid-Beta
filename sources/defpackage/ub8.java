@@ -1,36 +1,20 @@
 package defpackage;
-public final class ub8 implements xmc {
-    public final byte a;
-    public final xc8 b;
 
-    public ub8(xc8 xc8Var, byte b) {
-        this.a = b;
-        this.b = xc8Var;
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ub8 extends c4 {
+    public static final Parcelable.Creator<ub8> CREATOR = new okd((byte) 15);
+    public int a;
+    public Bundle b;
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        xc8 xc8Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                rs1 rs1Var = xc8Var.J;
-                if (rs1Var != null) {
-                    rs1Var.E(num.intValue());
-                    return;
-                }
-                return;
-            default:
-                xc8Var.r = false;
-                xc8Var.R.setLoading(false);
-                if (((Boolean) obj).booleanValue()) {
-                    xc8Var.B0();
-                    xc8Var.finishFragment();
-                    xc8Var.J0();
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        int i2 = this.a;
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        o9f.b(parcel, 3, this.b);
+        o9f.s(parcel, r);
     }
 }

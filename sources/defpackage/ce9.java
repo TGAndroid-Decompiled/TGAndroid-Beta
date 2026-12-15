@@ -1,21 +1,10 @@
 package defpackage;
-public abstract class ce9 extends Exception {
-    public static final boolean a;
-    public static final StackTraceElement[] b;
+public final class ce9 extends fab {
+    public final Throwable b;
 
-    static {
-        boolean z;
-        if (System.getProperty("surefire.test.class.path") != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        a = z;
-        b = new StackTraceElement[0];
-    }
-
-    @Override
-    public final synchronized Throwable fillInStackTrace() {
-        return null;
+    public ce9(int i, Throwable th) {
+        super(i);
+        th.getClass();
+        this.b = th;
     }
 }

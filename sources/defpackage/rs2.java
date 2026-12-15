@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.UUID;
-public final class rs2 implements qv4 {
+public final class rs2 implements rv4 {
     public final byte a;
     public final Object b;
 
@@ -19,10 +19,10 @@ public final class rs2 implements qv4 {
                 ((at2) obj).reportFullyDrawn();
                 return null;
             case 1:
-                ((jn4) obj).a.await();
-                return mjc.a;
+                ((kn4) obj).a.await();
+                return ojc.a;
             default:
-                ((dnc) obj).getClass();
+                ((fnc) obj).getClass();
                 UUID randomUUID = UUID.randomUUID();
                 randomUUID.getClass();
                 String uuid = randomUUID.toString();

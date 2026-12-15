@@ -8,11 +8,11 @@ public final class tf3 implements View.OnClickListener {
     public final Object b;
     public final Object c;
 
-    public tf3(s7c s7cVar) {
+    public tf3(u7c u7cVar) {
         this.a = (byte) 2;
-        this.c = s7cVar;
-        Context context = s7cVar.a.getContext();
-        CharSequence charSequence = s7cVar.h;
+        this.c = u7cVar;
+        Context context = u7cVar.a.getContext();
+        CharSequence charSequence = u7cVar.h;
         ?? obj = new Object();
         obj.e = 4096;
         obj.g = 4096;

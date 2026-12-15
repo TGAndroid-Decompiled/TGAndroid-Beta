@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class c42 extends ob6 {
+public final class c42 extends pb6 {
     public final d42 r;
 
     public c42(d42 d42Var, Context context) {
@@ -14,7 +14,7 @@ public final class c42 extends ob6 {
     public final int k(int i, View view) {
         int k = super.k(i, view);
         o42 o42Var = (o42) this.r.V;
-        return ps9.f(8.0f, o42Var.L.getPaddingTop() - o42Var.d.T.c, k);
+        return qs9.f(8.0f, o42Var.L.getPaddingTop() - o42Var.d.T.c, k);
     }
 
     @Override

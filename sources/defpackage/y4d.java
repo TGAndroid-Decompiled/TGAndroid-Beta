@@ -1,24 +1,62 @@
 package defpackage;
-public final class y4d implements Runnable {
-    public final byte a;
-    public final b5d b;
 
-    public y4d(b5d b5dVar, byte b) {
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
+public final class y4d implements View.OnClickListener {
+    public final byte a;
+    public final d5d b;
+
+    public y4d(d5d d5dVar, byte b) {
         this.a = b;
-        this.b = b5dVar;
+        this.b = d5dVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        b5d b5dVar = this.b;
+        d5d d5dVar = this.b;
         switch (b) {
             case 0:
-                b5dVar.e0 = null;
+                if (d5dVar.y != null) {
+                    bm.w1(d5dVar.O);
+                    d5dVar.n0(d5dVar.y, null);
+                    return;
+                }
+                return;
+            case 1:
+                if (d5dVar.y != null) {
+                    bm.w1(d5dVar.O);
+                    d5dVar.n0(d5dVar.y, null);
+                    return;
+                }
+                return;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) d5dVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(d5dVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            d5dVar.O.setText(coerceToText.toString().trim());
+                            n7 n7Var = d5dVar.O;
+                            n7Var.setSelection(n7Var.length());
+                            return;
+                        }
+                        d5dVar.T = false;
+                        d5dVar.q0(true);
+                        return;
+                    }
+                    d5dVar.T = false;
+                    d5dVar.q0(true);
+                    return;
+                }
+                d5dVar.T = false;
+                d5dVar.q0(true);
                 return;
             default:
-                b5dVar.getClass();
-                m41.b0(b5dVar).N(hi6.M0(2131745501, null), hi6.M0(2131751064, null)).j();
+                d5dVar.j0();
                 return;
         }
     }

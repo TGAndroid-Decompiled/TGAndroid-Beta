@@ -63,63 +63,63 @@ public final class v7 extends AnimatorListenerAdapter {
                 }
                 return;
             case 4:
-                as8 as8Var = (as8) obj;
-                as8Var.I.e();
-                as8Var.b = f;
+                bs8 bs8Var = (bs8) obj;
+                bs8Var.I.e();
+                bs8Var.b = f;
                 if (f <= 0.0f) {
-                    as8Var.H = -1;
+                    bs8Var.H = -1;
                 }
-                as8Var.c(true);
-                as8Var.f = false;
-                if (as8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
-                    as8Var.Q.run();
+                bs8Var.c(true);
+                bs8Var.f = false;
+                if (bs8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
+                    bs8Var.Q.run();
                     return;
                 }
                 return;
             case 5:
-                x49 x49Var = (x49) obj;
-                u1d u1dVar = x49Var.r;
-                u1dVar.getClass();
-                u1dVar.setLayerType(0, null);
+                y49 y49Var = (y49) obj;
+                w1d w1dVar = y49Var.r;
+                w1dVar.getClass();
+                w1dVar.setLayerType(0, null);
                 if (f == 0.0f) {
-                    x49Var.b();
+                    y49Var.b();
                     return;
-                } else if (!x49Var.S) {
-                    ValueAnimator valueAnimator = x49Var.Q;
+                } else if (!y49Var.S) {
+                    ValueAnimator valueAnimator = y49Var.Q;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(x49Var.R, 1.0f);
-                    x49Var.Q = ofFloat2;
+                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(y49Var.R, 1.0f);
+                    y49Var.Q = ofFloat2;
                     ofFloat2.setDuration(320L);
-                    x49Var.Q.setInterpolator(f73.g);
-                    x49Var.Q.addUpdateListener(new s49(x49Var, (byte) 0));
-                    x49Var.Q.start();
+                    y49Var.Q.setInterpolator(f73.g);
+                    y49Var.Q.addUpdateListener(new t49(y49Var, (byte) 0));
+                    y49Var.Q.start();
                     return;
                 } else {
                     return;
                 }
             case 6:
-                fc9 fc9Var = (fc9) obj;
-                fc9Var.G = f;
-                fc9Var.invalidate();
+                gc9 gc9Var = (gc9) obj;
+                gc9Var.G = f;
+                gc9Var.invalidate();
                 return;
             case 7:
                 ColorMatrix colorMatrix = new ColorMatrix();
-                rwa rwaVar = (rwa) obj;
-                rwaVar.w = f;
+                swa swaVar = (swa) obj;
+                swaVar.w = f;
                 colorMatrix.setSaturation(f);
-                if (cyb.I.o()) {
-                    bm.h(colorMatrix, (1.0f - rwaVar.w) * (-0.3f));
+                if (eyb.I.o()) {
+                    bm.h(colorMatrix, (1.0f - swaVar.w) * (-0.3f));
                 }
-                rwaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                swaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 return;
             default:
-                i1d i1dVar = (i1d) obj;
-                if (i1dVar.s0 == animator) {
-                    i1dVar.s0 = null;
-                    i1dVar.T0(f);
-                    i1dVar.x0.m(false);
+                k1d k1dVar = (k1d) obj;
+                if (k1dVar.s0 == animator) {
+                    k1dVar.s0 = null;
+                    k1dVar.T0(f);
+                    k1dVar.x0.m(false);
                     return;
                 }
                 return;
@@ -130,9 +130,9 @@ public final class v7 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 4:
-                as8 as8Var = (as8) this.c;
-                as8Var.f = true;
-                as8Var.c = this.b;
+                bs8 bs8Var = (bs8) this.c;
+                bs8Var.f = true;
+                bs8Var.c = this.b;
                 return;
             default:
                 super.onAnimationStart(animator);

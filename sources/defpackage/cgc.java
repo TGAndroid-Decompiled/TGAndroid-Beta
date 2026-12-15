@@ -1,30 +1,52 @@
 package defpackage;
 
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-public final class cgc extends yp {
-    public final kgc c;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class cgc extends eg9 {
+    public final jgc g3;
+    public final mgc h3;
 
-    public cgc(kgc kgcVar) {
-        this.c = kgcVar;
+    public cgc(mgc mgcVar, Context context, jgc jgcVar) {
+        super(context, null);
+        this.h3 = mgcVar;
+        this.g3 = jgcVar;
     }
 
     @Override
-    public final int i(int i) {
-        kgc kgcVar = this.c;
-        ig9 adapter = kgcVar.n.getAdapter();
-        jgc jgcVar = kgcVar.s;
-        if (adapter == jgcVar) {
-            if ((jgcVar.d.get(i) instanceof Integer) || i >= jgcVar.x) {
-                return jgcVar.w;
-            }
-            return 1;
+    public final boolean K0(float f) {
+        if (f >= bm.M(58.0f) + this.h3.F) {
+            return true;
         }
-        xeb xebVar = kgcVar.w;
-        SparseArray sparseArray = xebVar.s;
-        if (i != xebVar.E && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
-            return 1;
+        return false;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.h3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        boolean d = this.g3.d(this, motionEvent);
+        if (!super.onInterceptTouchEvent(motionEvent) && !d) {
+            return false;
         }
-        return xebVar.e.a();
+        return true;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.h3.M != null) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (!this.h3.I) {
+            super.requestLayout();
+        }
     }
 }

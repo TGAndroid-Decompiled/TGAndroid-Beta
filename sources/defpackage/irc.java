@@ -2,36 +2,44 @@ package defpackage;
 
 import android.os.Build;
 import android.view.View;
-import android.view.WindowInsets;
+import android.view.ViewTreeObserver;
+import java.util.Map;
 import java.util.WeakHashMap;
-public final class irc implements View.OnApplyWindowInsetsListener {
-    public ndd a = null;
-    public final View b;
-    public final vz7 c;
+public final class irc implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
+    public final WeakHashMap a = new WeakHashMap();
 
-    public irc(View view, vz7 vz7Var) {
-        this.b = view;
-        this.c = vz7Var;
+    @Override
+    public final void onGlobalLayout() {
+        boolean z;
+        int i;
+        if (Build.VERSION.SDK_INT < 28) {
+            for (Map.Entry entry : this.a.entrySet()) {
+                View view = (View) entry.getKey();
+                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
+                if (view.isShown() && view.getWindowVisibility() == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (booleanValue != z) {
+                    if (z) {
+                        i = 16;
+                    } else {
+                        i = 32;
+                    }
+                    trc.h(i, view);
+                    entry.setValue(Boolean.valueOf(z));
+                }
+            }
+        }
     }
 
     @Override
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        ndd h = ndd.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        vz7 vz7Var = this.c;
-        if (i < 30) {
-            jrc.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return vz7Var.r1(view, h).g();
-            }
-        }
-        this.a = h;
-        ndd r1 = vz7Var.r1(view, h);
-        if (i >= 30) {
-            return r1.g();
-        }
-        WeakHashMap weakHashMap = rrc.a;
-        hrc.c(view);
-        return r1.g();
+    public final void onViewAttachedToWindow(View view) {
+        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
     }
 }

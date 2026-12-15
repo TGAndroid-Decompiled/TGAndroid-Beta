@@ -1,121 +1,50 @@
 package defpackage;
 
 import android.os.Bundle;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public final class q66 implements Runnable {
-    public final Object E;
     public final byte a = 1;
     public final LaunchActivity b;
-    public final Bundle c;
-    public final Long d;
-    public final z76 e;
-    public final boolean f;
-    public final u11 h;
-    public final Long n;
-    public final Integer r;
-    public final Integer s;
-    public final byte[] w;
-    public final e x;
-    public final int y;
+    public final byte[] c;
+    public final int d;
+    public final Integer e;
+    public final String f;
+    public final int h;
+    public final long n;
+    public final Object r;
+    public final Object s;
+    public final Object w;
 
-    public q66(LaunchActivity launchActivity, z76 z76Var, TLObject tLObject, boolean z, Long l, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+    public q66(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, su suVar, e eVar) {
         this.b = launchActivity;
-        this.e = z76Var;
-        this.E = tLObject;
-        this.f = z;
-        this.d = l;
-        this.h = u11Var;
-        this.n = l2;
-        this.r = num;
-        this.s = num2;
-        this.w = bArr;
-        this.x = eVar;
-        this.y = i;
-        this.c = bundle;
+        this.r = bundle;
+        this.c = bArr;
+        this.d = i;
+        this.e = num;
+        this.f = str;
+        this.h = i2;
+        this.n = j;
+        this.s = suVar;
+        this.w = eVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        Object obj = this.E;
-        switch (b) {
-            case 0:
-                z76 z76Var = this.e;
-                TLObject tLObject = (TLObject) obj;
-                String str = LaunchActivity.D1;
-                try {
-                    z76Var.run();
-                } catch (Exception e) {
-                    bg4.g(e, true);
-                }
-                boolean z = tLObject instanceof TLRPC.TL_messages_chats;
-                LaunchActivity launchActivity = this.b;
-                if (z) {
-                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
-                    if (!tL_messages_chats.chats.isEmpty()) {
-                        lj7.s1(launchActivity.P).d4(tL_messages_chats.chats, false);
-                        TLRPC.Chat chat = tL_messages_chats.chats.get(0);
-                        Long l = this.d;
-                        if (chat != null && this.f && bf2.R(chat)) {
-                            launchActivity.w0(Long.valueOf(-l.longValue()), null, this.h, null);
-                        } else if (chat != null && chat.forum) {
-                            Long l2 = this.n;
-                            Integer num = this.s;
-                            byte[] bArr = this.w;
-                            if (l2 != null) {
-                                launchActivity.l0(-l.longValue(), this.r, null, num, bArr, null, 0, -1);
-                            } else {
-                                launchActivity.l0(-l.longValue(), null, null, num, bArr, null, 0, -1);
-                            }
-                        }
-                        e eVar = this.x;
-                        Bundle bundle = this.c;
-                        if (eVar == null || lj7.s1(this.y).C(bundle, eVar, null, null)) {
-                            ((ActionBarLayout) launchActivity.N()).R(new gw1(bundle));
-                            return;
-                        }
-                        return;
-                    }
-                }
-                launchActivity.F0(dk.E(launchActivity, hi6.M0(2131751413, null), hi6.M0(2131748613, null)));
-                return;
-            default:
-                int[] iArr = (int[]) obj;
-                String str2 = LaunchActivity.D1;
-                LaunchActivity launchActivity2 = this.b;
-                fr5 N = launchActivity2.N();
-                Bundle bundle2 = this.c;
-                if (!((ActionBarLayout) N).R(new gw1(bundle2))) {
-                    TLRPC.TL_channels_getChannels tL_channels_getChannels = new TLRPC.TL_channels_getChannels();
-                    TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
-                    Long l3 = this.d;
-                    tL_inputChannel.channel_id = l3.longValue();
-                    tL_channels_getChannels.id.add(tL_inputChannel);
-                    iArr[0] = ConnectionsManager.getInstance(launchActivity2.P).sendRequest(tL_channels_getChannels, new mx2(launchActivity2, this.e, this.f, l3, this.h, this.n, this.r, this.s, this.w, this.x, this.y, bundle2));
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q66.run():void");
     }
 
-    public q66(LaunchActivity launchActivity, Bundle bundle, Long l, int[] iArr, z76 z76Var, boolean z, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i) {
+    public q66(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
         this.b = launchActivity;
-        this.c = bundle;
-        this.d = l;
-        this.E = iArr;
-        this.e = z76Var;
-        this.f = z;
-        this.h = u11Var;
-        this.n = l2;
-        this.r = num;
+        this.r = tLObject;
+        this.e = num;
         this.s = num2;
-        this.w = bArr;
-        this.x = eVar;
-        this.y = i;
+        this.c = bArr;
+        this.n = j;
+        this.w = runnable;
+        this.f = str;
+        this.d = i;
+        this.h = i2;
     }
 }

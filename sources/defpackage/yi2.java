@@ -13,9 +13,9 @@ public class yi2 extends View {
     public Drawable b;
     public int c;
 
-    public yi2(int i, yxb yxbVar, Context context) {
+    public yi2(int i, ayb aybVar, Context context) {
         super(context);
-        this.a = new CheckBoxBase(i, yxbVar, this);
+        this.a = new CheckBoxBase(i, aybVar, this);
     }
 
     public final void a(boolean z, boolean z2) {
@@ -61,7 +61,7 @@ public class yi2 extends View {
             Paint paint = new Paint();
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(bm.M(1.2f));
-            paint.setColor(cyb.v0(null, cyb.O6, false));
+            paint.setColor(eyb.v0(null, eyb.O6, false));
             canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - bm.M(1.5f), paint);
             return;
         }
@@ -82,12 +82,12 @@ public class yi2 extends View {
         this.a.e(0, 0, i3 - i, i4 - i2);
     }
 
-    public void setCirclePaintProvider(dz4 dz4Var) {
+    public void setCirclePaintProvider(ez4 ez4Var) {
         CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.G == dz4Var) {
+        if (checkBoxBase.G == ez4Var) {
             return;
         }
-        checkBoxBase.G = dz4Var;
+        checkBoxBase.G = ez4Var;
         checkBoxBase.b();
     }
 
@@ -131,7 +131,7 @@ public class yi2 extends View {
             }
             Drawable mutate = getContext().getDrawable(i).mutate();
             this.b = mutate;
-            ezb.x(this, mutate, cyb.O6, null, PorterDuff.Mode.MULTIPLY);
+            gzb.x(this, mutate, eyb.O6, null, PorterDuff.Mode.MULTIPLY);
         }
     }
 

@@ -4,13 +4,13 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.view.View;
 import java.util.ArrayList;
-public final class ob2 extends mvb {
+public final class ob2 extends ovb {
     public final ub2 E;
     public ValueAnimator x;
     public int y;
 
-    public ob2(ub2 ub2Var, Context context, yxb yxbVar) {
-        super(12, yxbVar, context);
+    public ob2(ub2 ub2Var, Context context, ayb aybVar) {
+        super(12, aybVar, context);
         this.E = ub2Var;
         this.y = -1;
     }
@@ -56,18 +56,18 @@ public final class ob2 extends mvb {
             ub2 ub2Var = this.E;
             if (indexOf >= 0) {
                 charSequence.replace(indexOf, indexOf + 1, " ");
-                charSequence.setSpan(new es4(cyb.j7, ub2.a0(ub2Var)), 0, indexOf, 33);
+                charSequence.setSpan(new fs4(eyb.j7, ub2.a0(ub2Var)), 0, indexOf, 33);
             }
-            dic[] dicVarArr = (dic[]) charSequence.getSpans(0, charSequence.length(), dic.class);
+            fic[] ficVarArr = (fic[]) charSequence.getSpans(0, charSequence.length(), fic.class);
             n7 n7Var = ub2Var.b;
             if (n7Var != null && n7Var.getText() != null) {
                 str = ub2Var.b.getText().toString();
             } else {
                 str = "";
             }
-            for (int i = 0; i < dicVarArr.length; i++) {
-                charSequence.setSpan(new r1((Object) this, str, (byte) 4), charSequence.getSpanStart(dicVarArr[i]), charSequence.getSpanEnd(dicVarArr[i]), 33);
-                charSequence.removeSpan(dicVarArr[i]);
+            for (int i = 0; i < ficVarArr.length; i++) {
+                charSequence.setSpan(new r1((Object) this, str, (byte) 4), charSequence.getSpanStart(ficVarArr[i]), charSequence.getSpanEnd(ficVarArr[i]), 33);
+                charSequence.removeSpan(ficVarArr[i]);
             }
         }
         super.setText(charSequence);

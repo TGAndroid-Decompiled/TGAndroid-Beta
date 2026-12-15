@@ -3,5 +3,5 @@ package defpackage;
 import java.util.Arrays;
 import java.util.HashSet;
 public abstract class cp {
-    public static final HashSet a = new HashSet(Arrays.asList(fad.a.M0()));
+    public static final HashSet a = new HashSet(Arrays.asList(had.a.M0()));
 }

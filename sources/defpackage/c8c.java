@@ -1,18 +1,27 @@
 package defpackage;
-public final class c8c extends mwa {
-    public boolean U;
+
+import org.telegram.ui.ActionBar.e;
+public final class c8c implements Runnable {
+    public final byte a;
+    public final h8c b;
+
+    public c8c(h8c h8cVar, byte b) {
+        this.a = b;
+        this.b = h8cVar;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        J();
-        if (getKeyboardHeight() == 0 && !this.U) {
-            int i3 = lj7.d1().getInt("kbd_height", bm.M(200.0f));
-            this.f = i3;
-            setPadding(0, 0, 0, i3);
-        } else {
-            this.U = true;
-            setPadding(0, 0, 0, 0);
+    public final void run() {
+        byte b = this.a;
+        h8c h8cVar = this.b;
+        switch (b) {
+            case 0:
+                new st8((e) h8cVar, 11, false).show();
+                return;
+            default:
+                h8cVar.e.requestFocus();
+                bm.H3(h8cVar.e);
+                return;
         }
-        super.onMeasure(i, i2);
     }
 }

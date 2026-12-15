@@ -7,7 +7,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-public final class z42 extends cg9 {
+public final class z42 extends dg9 {
     public final byte c;
     public final Context d;
     public ArrayList e;
@@ -28,10 +28,10 @@ public final class z42 extends cg9 {
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
+    public final boolean D(fh9 fh9Var) {
         switch (this.c) {
             case 0:
-                if (eh9Var.f == 1) {
+                if (fh9Var.f == 1) {
                     return true;
                 }
                 return false;
@@ -107,7 +107,7 @@ public final class z42 extends cg9 {
     }
 
     @Override
-    public final void t(eh9 eh9Var, int i) {
+    public final void t(fh9 fh9Var, int i) {
         boolean z;
         byte b = this.c;
         Object obj = this.n;
@@ -115,12 +115,12 @@ public final class z42 extends cg9 {
         switch (b) {
             case 0:
                 h52 h52Var = (h52) obj;
-                int i2 = eh9Var.f;
-                View view = eh9Var.a;
+                int i2 = fh9Var.f;
+                View view = fh9Var.a;
                 if (i2 != 0) {
                     if (i2 == 1) {
                         a52 E = E(i);
-                        ioa ioaVar = (ioa) view;
+                        joa joaVar = (joa) view;
                         int i3 = E.a;
                         if (i3 != 0) {
                             String str2 = E.b;
@@ -130,66 +130,66 @@ public final class z42 extends cg9 {
                             } else {
                                 z = false;
                             }
-                            ioaVar.d(str2, str3, null, null, i3, z);
+                            joaVar.d(str2, str3, null, null, i3, z);
                         } else {
-                            ioaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
+                            joaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
                         }
                         File file = E.f;
                         if (file != null) {
-                            ioaVar.b(h52Var.g0.containsKey(file.toString()), !h52Var.j0);
+                            joaVar.b(h52Var.g0.containsKey(file.toString()), !h52Var.j0);
                             return;
                         } else {
-                            ioaVar.b(false, !h52Var.j0);
+                            joaVar.b(false, !h52Var.j0);
                             return;
                         }
                     }
                     return;
                 }
-                vl5 vl5Var = (vl5) view;
+                wl5 wl5Var = (wl5) view;
                 if (h52Var.q0) {
-                    vl5Var.setText(hi6.M0(2131746009, null));
+                    wl5Var.setText(ii6.M0(2131746009, null));
                     return;
                 } else {
-                    vl5Var.setText(hi6.M0(2131746010, null));
+                    wl5Var.setText(ii6.M0(2131746010, null));
                     return;
                 }
             default:
                 x03 x03Var = (x03) this.e.get(i);
-                uwb uwbVar = (uwb) eh9Var.a;
-                CharSequence m = qy3.m(b13.b0(x03Var), uwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+                wwb wwbVar = (wwb) fh9Var.a;
+                CharSequence m = ry3.m(b13.b0(x03Var), wwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
                 if (((b13) obj).h) {
                     str = "+" + x03Var.c;
                 }
-                uwbVar.c(m, str, false, false);
+                wwbVar.c(m, str, false, false);
                 return;
         }
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        View vl5Var;
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        View wl5Var;
         byte b = this.c;
         Context context = this.d;
         switch (b) {
             case 0:
-                yxb yxbVar = ((h52) this.n).c;
+                ayb aybVar = ((h52) this.n).c;
                 if (i != 0) {
                     if (i != 1) {
                         if (i != 2) {
-                            vl5Var = new View(context);
-                            vl5Var.setTag(-33024);
+                            wl5Var = new View(context);
+                            wl5Var.setTag(-33024);
                         } else {
-                            vl5Var = new zla(context, (ps9) null);
+                            wl5Var = new ama(context, (qs9) null);
                         }
                     } else {
-                        vl5Var = new ioa(1, yxbVar, context);
+                        wl5Var = new joa(1, aybVar, context);
                     }
                 } else {
-                    vl5Var = new vl5(context, yxbVar);
+                    wl5Var = new wl5(context, aybVar);
                 }
-                return new eh9(vl5Var);
+                return new fh9(wl5Var);
             default:
-                return new eh9(b13.a0(context));
+                return new fh9(b13.a0(context));
         }
     }
 

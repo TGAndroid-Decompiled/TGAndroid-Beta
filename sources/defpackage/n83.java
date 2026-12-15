@@ -1,10 +1,10 @@
 package defpackage;
 public final class n83 {
-    public final m99 a;
+    public final n99 a;
     public final boolean b;
 
-    public n83(m99 m99Var, boolean z) {
-        this.a = m99Var;
+    public n83(n99 n99Var, boolean z) {
+        this.a = n99Var;
         this.b = z;
     }
 

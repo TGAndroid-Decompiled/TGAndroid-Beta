@@ -1,42 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class y46 extends gw1 {
-    public final j56 Yd;
+import android.content.Context;
+public final class y46 extends b04 {
+    public final k56 z1;
 
-    public y46(j56 j56Var) {
-        super(null);
-        this.Yd = j56Var;
+    public y46(k56 k56Var, Context context, l46 l46Var) {
+        super(l46Var, context, false, false);
+        this.z1 = k56Var;
     }
 
     @Override
-    public final boolean U7() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        return bm.X(this.Yd.getContext());
-    }
-
-    @Override
-    public final yxb getResourceProvider() {
-        return this.Yd.r1;
-    }
-
-    @Override
-    public final TLRPC.User h() {
-        return dlc.h(this.currentAccount).f();
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        return false;
+    public final boolean z0(Integer num) {
+        if (num.intValue() == 6) {
+            td1 td1Var = this.z1.A1;
+            if (td1Var != null && td1Var.c()) {
+                return true;
+            }
+            return false;
+        } else if (num.intValue() == 2) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

@@ -1,19 +1,8 @@
 package defpackage;
 
-import android.graphics.Rect;
 import android.text.Layout;
-public interface pwb {
-    Layout a();
-
-    Rect c();
-
-    CharSequence getPrefix();
-
-    int getRow();
+public interface pwb extends owb {
+    Layout getStaticTextLayout();
 
     CharSequence getText();
-
-    int getX();
-
-    int getY();
 }

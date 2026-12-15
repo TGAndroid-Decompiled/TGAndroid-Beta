@@ -1,11 +1,9 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class cfc {
-    public ifb a;
-    public String d;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public int e = 80;
-    public int f = -1;
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.TL_textWithEntities d;
 }

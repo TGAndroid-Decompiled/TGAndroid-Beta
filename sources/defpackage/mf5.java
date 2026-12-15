@@ -1,22 +1,7 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class mf5 extends ji5 {
-    public final pf5 h0;
-
-    public mf5(pf5 pf5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.h0 = pf5Var;
-    }
-
-    @Override
-    public final void d(ji5 ji5Var) {
-        uf5 uf5Var = this.h0.N;
-        uf5 uf5Var2 = uf5.o5;
-        uf5Var.v1(ji5Var);
-    }
-
+public final class mf5 extends ei5 {
     @Override
     public final void onMeasure(int i, int i2) {
         if (bm.R1()) {

@@ -1,48 +1,44 @@
 package defpackage;
-public final class sw8 implements lsc {
-    public int a = 0;
-    public byte b;
-    public final uw8 c;
+public final class sw8 extends sya {
+    public final byte a;
+    public final long b;
+    public final long c;
 
-    public sw8(uw8 uw8Var) {
-        this.c = uw8Var;
-    }
-
-    @Override
-    public final void a(int i) {
-        int i2 = this.a;
-        uw8 uw8Var = this.c;
-        ?? r2 = uw8Var.E;
-        if (i2 == 0) {
-            if (i <= r2) {
-                uw8Var.n = (byte) 1;
-            } else {
-                uw8Var.n = (byte) 2;
-            }
-            uw8Var.b();
-        } else if (i <= r2) {
-            this.b = (byte) 1;
-        } else {
-            this.b = (byte) 2;
+    public sw8(long j, long j2, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = j;
+                this.c = j2;
+                return;
+            default:
+                this.b = j2;
+                this.c = j;
+                return;
         }
     }
 
-    @Override
-    public final void b(float f, int i, int i2) {
-        uw8 uw8Var = this.c;
-        uw8Var.y = i;
-        uw8Var.x = f;
-        uw8Var.d();
+    public static long d(long j, t68 t68Var) {
+        long A = t68Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | t68Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
     }
 
     @Override
-    public final void c(int i) {
-        this.a = i;
-        if (i == 0) {
-            byte b = this.b;
-            uw8 uw8Var = this.c;
-            uw8Var.n = b;
-            uw8Var.b();
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return e37.p(sb, this.c, " }");
+            default:
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return e37.p(sb2, this.c, " }");
         }
     }
 }

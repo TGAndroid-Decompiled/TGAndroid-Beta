@@ -5,22 +5,22 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
-public class q32 extends View implements vxb {
-    public final sva a;
+public class q32 extends View implements xxb {
+    public final tva a;
     public final Paint b;
     public float c;
-    public mza d;
-    public final yxb e;
+    public nza d;
+    public final ayb e;
 
-    public q32(Context context, yxb yxbVar) {
+    public q32(Context context, ayb aybVar) {
         super(context);
-        sva svaVar = new sva(new p32((byte) 0), new p32((byte) 1));
-        svaVar.c = 100.0f;
-        this.a = svaVar;
+        tva tvaVar = new tva(new p32((byte) 0), new p32((byte) 1));
+        tvaVar.c = 100.0f;
+        this.a = tvaVar;
         Paint paint = new Paint(1);
         this.b = paint;
-        this.e = yxbVar;
-        paint.setColor(cyb.u0(cyb.xi, yxbVar));
+        this.e = aybVar;
+        paint.setColor(eyb.u0(eyb.xi, aybVar));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -39,12 +39,12 @@ public class q32 extends View implements vxb {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        mza mzaVar = new mza(this, this.a);
-        nza nzaVar = new nza();
-        nzaVar.b(400.0f);
-        nzaVar.a(1.0f);
-        mzaVar.m = nzaVar;
-        this.d = mzaVar;
+        nza nzaVar = new nza(this, this.a);
+        oza ozaVar = new oza();
+        ozaVar.b(400.0f);
+        ozaVar.a(1.0f);
+        nzaVar.m = ozaVar;
+        this.d = nzaVar;
     }
 
     @Override
@@ -60,22 +60,22 @@ public class q32 extends View implements vxb {
     }
 
     public void setLoadProgressAnimated(float f) {
-        mza mzaVar = this.d;
-        if (mzaVar == null) {
+        nza nzaVar = this.d;
+        if (nzaVar == null) {
             setLoadProgress(f);
             return;
         }
-        mzaVar.m.i = f * 100.0f;
-        mzaVar.h();
+        nzaVar.m.i = f * 100.0f;
+        nzaVar.h();
     }
 
     @Override
     public final void updateColors() {
         try {
-            this.b.setColor(cyb.u0(cyb.xi, this.e));
+            this.b.setColor(eyb.u0(eyb.xi, this.e));
             invalidate();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 

@@ -1,20 +1,13 @@
 package defpackage;
+public final class du4 implements mu4 {
+    public final et4 a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class du4 implements Parcelable {
-    public static final Parcelable.Creator<du4> CREATOR = new p41((byte) 18);
-    public String a;
-    public int b;
-
-    @Override
-    public final int describeContents() {
-        return 0;
+    public du4(et4 et4Var) {
+        this.a = et4Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeInt(this.b);
+    public final void a() {
+        this.a.getClass();
     }
 }

@@ -2,94 +2,190 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class uzb extends FrameLayout {
-    public LinearGradient a;
-    public int b;
-    public final Paint c;
-    public final Paint d;
-    public final xha e;
-    public final boolean f;
-    public final w0c h;
+import org.telegram.messenger.ImageReceiver;
+public final class uzb extends eg9 {
+    public boolean g3;
+    public float h3;
+    public final y0c i3;
 
-    public uzb(w0c w0cVar, Context context, boolean z) {
-        super(context);
-        this.h = w0cVar;
-        this.f = z;
-        Paint paint = new Paint(3);
-        this.c = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        Paint paint2 = new Paint(3);
-        this.d = paint2;
-        ColorMatrix colorMatrix = new ColorMatrix();
-        bm.i(colorMatrix, 0.4f);
-        bm.o2(colorMatrix, 0.65f);
-        paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        this.e = new xha(w0cVar.a);
+    public uzb(y0c y0cVar, Context context) {
+        super(context, null);
+        this.i3 = y0cVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.f) {
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            w0c w0cVar = this.h;
-            m0c m0cVar = w0cVar.z0;
-            xha xhaVar = this.e;
-            cyb.G1(this, m0cVar, xhaVar);
-            m0c m0cVar2 = w0cVar.z0;
-            float f = 1.0f;
-            if (m0cVar2 != null && (m0cVar2.getBackground() instanceof xn7) && w0cVar.n1 < 0.0f) {
-                f = 0.33f;
+    public final boolean L0(View view) {
+        fh9 V;
+        uzb uzbVar = this.i3.w0;
+        View H = uzbVar.H(view);
+        if (H == null) {
+            V = null;
+        } else {
+            V = uzbVar.V(H);
+        }
+        if (V != null) {
+            int i = V.f;
+            bc2 bc2Var = bc2.a;
+            if (i == 10) {
+                return false;
             }
-            Paint paint = this.d;
-            xhaVar.a(paint, f);
-            canvas2.drawRect(rectF, paint);
-            if (w0cVar.O1) {
-                float f2 = w0cVar.p1;
-                if (f2 > 0.0f) {
-                    canvas2.drawColor(hp2.o(-16777216, (int) (f2 * 255.0f * w0cVar.q1)));
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        fh9 V;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view instanceof yd2) {
+            yd2 yd2Var = (yd2) view;
+            yd2Var.getMessageObject();
+            ImageReceiver avatarImage = yd2Var.getAvatarImage();
+            if (avatarImage != null) {
+                int top = view.getTop();
+                boolean L2 = yd2Var.L2();
+                y0c y0cVar = this.i3;
+                if (L2 && (V = y0cVar.w0.V(view)) != null) {
+                    if (y0cVar.w0.M(V.b() - 1) != null) {
+                        avatarImage.M0 = -bm.M(1000.0f);
+                        avatarImage.h(canvas, null);
+                        return drawChild;
+                    }
+                }
+                float translationX = yd2Var.getTranslationX();
+                int layoutHeight = yd2Var.getLayoutHeight() + view.getTop();
+                int measuredHeight = y0cVar.w0.getMeasuredHeight() - y0cVar.w0.getPaddingBottom();
+                if (layoutHeight > measuredHeight) {
+                    layoutHeight = measuredHeight;
+                }
+                if (yd2Var.M2() && (r11 = y0cVar.w0.V(view)) != null) {
+                    int i = 0;
+                    while (i < 20) {
+                        i++;
+                        fh9 V2 = y0cVar.w0.M(V2.b() + 1);
+                        if (V2 == null) {
+                            break;
+                        }
+                        View view2 = V2.a;
+                        int top2 = view2.getTop();
+                        if (layoutHeight - bm.M(48.0f) < view2.getBottom()) {
+                            translationX = Math.min(view2.getTranslationX(), translationX);
+                        }
+                        if ((view2 instanceof yd2) && ((yd2) view2).M2()) {
+                            top = top2;
+                        } else {
+                            top = top2;
+                            break;
+                        }
+                    }
+                }
+                if (layoutHeight - bm.M(48.0f) < top) {
+                    layoutHeight = bm.M(48.0f) + top;
+                }
+                int i2 = (translationX > 0.0f ? 1 : (translationX == 0.0f ? 0 : -1));
+                if (i2 != 0) {
+                    canvas.save();
+                    canvas.translate(translationX, 0.0f);
+                }
+                avatarImage.M0 = layoutHeight - bm.M(44.0f);
+                avatarImage.h(canvas, null);
+                if (i2 != 0) {
+                    canvas.restore();
                 }
             }
-            canvas2.save();
-            LinearGradient linearGradient = this.a;
-            Paint paint2 = this.c;
-            if (linearGradient == null || this.b != getHeight()) {
-                int height = getHeight();
-                this.b = height;
-                LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                this.a = linearGradient2;
-                paint2.setShader(linearGradient2);
-            }
-            canvas2.drawRect(rectF, paint2);
-            canvas2.restore();
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
         }
-        super.dispatchDraw(canvas2);
+        return drawChild;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt.getMeasuredWidth() > bm.M(420.0f)) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(bm.M(420.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), 1073741824));
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.i3.Y0();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        y0c y0cVar = this.i3;
+        if (action == 1) {
+            if (!y0cVar.t0 && (y0cVar.D1 instanceof b7d) && y0cVar.N0[0].getVisibility() == 0) {
+                y0cVar.l1(0, false, true);
             }
+            y0cVar.t0 = false;
+        }
+        if (y0cVar.c2) {
+            if (motionEvent.getAction() == 0) {
+                this.h3 = motionEvent.getX();
+                motionEvent.getY();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                this.g3 = true;
+            } else if (motionEvent.getAction() == 2) {
+                if (!this.g3 && Math.abs(this.h3 - motionEvent.getX()) > bm.e) {
+                    if (getParent() != null) {
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    this.g3 = true;
+                }
+            } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.g3 = false;
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            y0cVar.U1.a(motionEvent);
+        }
+        if (!this.g3 && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void r1(View view, float f, float f2, boolean z) {
+        if (z && (view instanceof yd2) && !((yd2) view).E2(f)) {
+            return;
+        }
+        super.r1(view, f, f2, z);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        y0c y0cVar = this.i3;
+        int i = 0;
+        if (y0cVar.L0 != null) {
+            int i2 = 0;
+            while (true) {
+                e6d[] e6dVarArr = y0cVar.L0;
+                if (i2 >= e6dVarArr.length) {
+                    break;
+                }
+                e6dVarArr[i2].invalidate();
+                i2++;
+            }
+        }
+        if (y0cVar.M0 != null) {
+            while (true) {
+                e6d[] e6dVarArr2 = y0cVar.M0;
+                if (i >= e6dVarArr2.length) {
+                    break;
+                }
+                e6dVarArr2[i].invalidate();
+                i++;
+            }
+        }
+        yzb yzbVar = y0cVar.F0;
+        if (yzbVar != null) {
+            yzbVar.invalidate();
+        }
+        yzb yzbVar2 = y0cVar.G0;
+        if (yzbVar2 != null) {
+            yzbVar2.invalidate();
         }
     }
 }

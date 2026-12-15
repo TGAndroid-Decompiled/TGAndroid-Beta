@@ -1,85 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class kg8 extends mwa {
-    public int U;
-    public boolean V;
-    public final mg8 W;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class kg8 implements yh8 {
+    public final byte a;
+    public final HashMap b;
+    public final ArrayList c;
+    public final ng8 d;
 
-    public kg8(mg8 mg8Var, Context context) {
-        super(context, null);
-        this.W = mg8Var;
+    public kg8(ng8 ng8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = ng8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg8.onLayout(boolean, int, int, int, int):void");
+    public final boolean e() {
+        byte b = this.a;
+        return true;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        kg8 kg8Var;
-        int i3;
-        float f;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int M = bm.M(20.0f);
-        int i4 = 0;
-        mg8 mg8Var = this.W;
-        if (M >= 0) {
-            if (!bm.E) {
-                size2 -= mg8Var.P.getEmojiPadding();
-                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
-            }
-        } else {
-            this.V = true;
-            mg8Var.P.k();
-            this.V = false;
+    public final void h() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void i(Editable editable) {
+        byte b = this.a;
+        ng8 ng8Var = this.d;
+        switch (b) {
+            case 0:
+                mx3 mx3Var = ng8Var.P;
+                ng8Var.a = editable;
+                mx3Var.setText(editable);
+                return;
+            default:
+                mx3 mx3Var2 = ng8Var.P;
+                ng8Var.a = editable;
+                mx3Var2.setText(editable);
+                return;
         }
-        int i5 = i2;
-        int childCount = getChildCount();
-        while (i4 < childCount) {
-            View childAt = this.getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                lx3 lx3Var = mg8Var.P;
-                if (lx3Var != null && lx3Var.n(childAt)) {
-                    if (!bm.E && !bm.R1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (bm.R1()) {
-                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                        if (bm.R1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(f), this.getPaddingTop() + (size2 - bm.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - bm.m), 1073741824));
-                    }
-                } else {
-                    kg8Var = this;
-                    i3 = i;
-                    kg8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
-                    i4++;
-                    this = kg8Var;
-                    i = i3;
+    }
+
+    @Override
+    public final void j() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void l(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        ng8 ng8Var = this.d;
+        switch (b) {
+            case 0:
+                ng8Var.removeSelfFromStack();
+                if (!z) {
+                    ng8Var.b0(hashMap, arrayList, z2, i);
+                    return;
                 }
-            }
-            kg8Var = this;
-            i3 = i;
-            i4++;
-            this = kg8Var;
-            i = i3;
+                return;
+            default:
+                ng8Var.removeSelfFromStack();
+                if (!z) {
+                    ng8Var.b0(hashMap, arrayList, z2, i);
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void requestLayout() {
-        if (this.V) {
-            return;
-        }
-        super.requestLayout();
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

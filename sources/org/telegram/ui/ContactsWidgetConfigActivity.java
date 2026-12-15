@@ -16,15 +16,15 @@ public class ContactsWidgetConfigActivity extends ExternalActionActivity {
             this.F = extras.getInt("appWidgetId", 0);
         }
         if (this.F != 0) {
-            io4.j(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
-            tx3 tx3Var = new tx3(1, this.F);
-            tx3Var.E = new ow2(this, (byte) 1);
+            jo4.j(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
+            ux3 ux3Var = new ux3(1, this.F);
+            ux3Var.E = new ow2(this, (byte) 1);
             if (bm.R1()) {
                 if (this.d.getFragmentStack().isEmpty()) {
-                    this.d.b(-1, tx3Var);
+                    this.d.b(-1, ux3Var);
                 }
             } else if (this.c.getFragmentStack().isEmpty()) {
-                this.c.b(-1, tx3Var);
+                this.c.b(-1, ux3Var);
             }
             if (!bm.R1()) {
                 this.e.setVisibility(8);

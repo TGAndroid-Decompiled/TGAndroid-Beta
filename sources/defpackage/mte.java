@@ -1,28 +1,17 @@
 package defpackage;
+public final class mte implements gz7 {
+    public static final mte a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class mte extends c4 {
-    public static final Parcelable.Creator<mte> CREATOR = new hee((byte) 28);
-    public final int a;
-    public final long b;
-    public final ArrayList c;
-
-    public mte(int i, long j, ArrayList arrayList) {
-        this.a = i;
-        this.b = j;
-        this.c = arrayList;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m9f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        m9f.p(parcel, 4, this.c);
-        m9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

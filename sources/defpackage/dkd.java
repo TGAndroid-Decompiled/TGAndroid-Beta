@@ -1,3 +1,3 @@
 package defpackage;
-public final class dkd extends ued {
+public final class dkd extends wed {
 }

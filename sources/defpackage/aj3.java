@@ -19,9 +19,9 @@ public final class aj3 implements Runnable {
                 lj3Var.p(true, false);
                 return;
             case 1:
-                um5 um5Var = lj3Var.K;
-                if (um5Var != null) {
-                    um5Var.f(true);
+                vm5 vm5Var = lj3Var.K;
+                if (vm5Var != null) {
+                    vm5Var.f(true);
                 }
                 lj3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;

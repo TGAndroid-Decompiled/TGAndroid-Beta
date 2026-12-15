@@ -1,32 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-public final class jpa extends nsa {
-    public final qsa H;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+public final class jpa implements Runnable {
+    public final byte a;
+    public final de[] b;
+    public final int c;
+    public final int d;
 
-    public jpa(qsa qsaVar, Context context) {
-        super(qsaVar, context, 0, true);
-        this.H = qsaVar;
+    public jpa(de[] deVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = deVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        qsa qsaVar = this.H;
-        kra R = qsaVar.R(9);
-        if (R != null && R.n.getVisibility() == 0) {
-            qsaVar.i0.f();
-        }
-        if (R != null) {
-            fqa fqaVar = R.w;
-            ufb ufbVar = this.s;
-            if (ufbVar != null && (ufbVar.k() || (qsaVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            fqaVar.e(z, true);
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        de[] deVarArr = this.b;
+        switch (b) {
+            case 0:
+                de deVar = deVarArr[0];
+                if (deVar != null) {
+                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    deVarArr[0].show();
+                    return;
+                }
+                return;
+            default:
+                de deVar2 = deVarArr[0];
+                if (deVar2 != null) {
+                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    deVarArr[0].show();
+                    return;
+                }
+                return;
         }
     }
 }

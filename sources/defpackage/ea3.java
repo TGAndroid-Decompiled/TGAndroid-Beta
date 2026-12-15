@@ -3,26 +3,26 @@ package defpackage;
 import android.content.Context;
 import android.net.Uri;
 public final class ea3 implements il0 {
-    public static final npb d = xaf.a(new u50((byte) 1));
-    public final pn7 a;
-    public final u37 b;
+    public static final rpb d = zaf.a(new u50((byte) 1));
+    public final qn7 a;
+    public final v37 b;
     public final int c;
 
     public ea3(qd qdVar) {
-        this.b = new u37((Context) qdVar.c, (byte) 19);
-        pn7 pn7Var = (pn7) d.get();
-        pn7Var.getClass();
-        this.a = pn7Var;
+        this.b = new v37((Context) qdVar.c, (byte) 19);
+        qn7 qn7Var = (qn7) d.get();
+        qn7Var.getClass();
+        this.a = qn7Var;
         this.c = qdVar.b;
     }
 
     @Override
-    public final ne6 H(sz6 sz6Var) {
-        byte[] bArr = sz6Var.k;
+    public final oe6 H(tz6 tz6Var) {
+        byte[] bArr = tz6Var.k;
         if (bArr != null) {
             return N(bArr);
         }
-        Uri uri = sz6Var.n;
+        Uri uri = tz6Var.n;
         if (uri != null) {
             return this.a.a(new da3(this, uri, (byte) 1));
         }
@@ -30,7 +30,7 @@ public final class ea3 implements il0 {
     }
 
     @Override
-    public final ne6 N(byte[] bArr) {
+    public final oe6 N(byte[] bArr) {
         return this.a.a(new da3(this, bArr, (byte) 0));
     }
 }

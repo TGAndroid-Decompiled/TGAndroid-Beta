@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.support.v4.media.session.c;
-public class hv6 extends c {
+public abstract class hv6 {
 }

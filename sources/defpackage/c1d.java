@@ -1,24 +1,31 @@
 package defpackage;
-public final class c1d implements Runnable {
-    public final byte a;
-    public final d1d b;
 
-    public c1d(d1d d1dVar, byte b) {
-        this.a = b;
-        this.b = d1dVar;
+import android.content.Context;
+import android.view.View;
+public final class c1d extends hic {
+    public static final int b = 0;
+
+    static {
+        hic.h(new hic());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        d1d d1dVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new c1d(d1dVar, (byte) 1));
-                return;
-            default:
-                d1dVar.a();
-                return;
-        }
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        ((d1d) view).a(iicVar.k, iicVar.m, iicVar.n);
+    }
+
+    @Override
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new d1d(context, aybVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
     }
 }

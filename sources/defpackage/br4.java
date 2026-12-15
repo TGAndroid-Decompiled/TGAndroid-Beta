@@ -1,7 +1,7 @@
 package defpackage;
 public final class br4 extends rz2 {
-    public oh9 a;
-    public zq4 b;
+    public ph9 a;
+    public ar4 b;
     public Object c;
     public int d;
 
@@ -9,6 +9,6 @@ public final class br4 extends rz2 {
     public final Object invokeSuspend(Object obj) {
         this.c = obj;
         this.d |= Integer.MIN_VALUE;
-        return eye.b(null, this);
+        return gye.a(null, this);
     }
 }

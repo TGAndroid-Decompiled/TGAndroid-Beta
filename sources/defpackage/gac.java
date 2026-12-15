@@ -1,50 +1,30 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class gac implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final sac b;
+import org.telegram.tgnet.TLRPC;
+public final class gac extends na {
+    public final TLRPC.TL_forumTopic c;
 
-    public gac(sac sacVar, byte b) {
-        this.a = b;
-        this.b = sacVar;
+    public gac(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        sac sacVar = this.b;
-        switch (b) {
-            case 0:
-                sacVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sacVar.a0 = floatValue;
-                syb sybVar = sacVar.S;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                sybVar.setVisibility(i);
-                sybVar.setAlpha(floatValue);
-                sybVar.setTranslationY((1.0f - floatValue) * (-bm.M(8.0f)));
-                sacVar.b(floatValue);
-                int M = bm.M(100.0f) + bm.m + ((int) (bm.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) sacVar.r.getLayoutParams()).topMargin = M;
-                View view = sacVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                sacVar.h.requestLayout();
-                return;
-            default:
-                sacVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || gac.class != obj.getClass()) {
+            return false;
+        }
+        gac gacVar = (gac) obj;
+        if (this.a != gacVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = gacVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
+        }
+        return false;
     }
 }

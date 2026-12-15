@@ -17,16 +17,16 @@ public abstract class l01 extends FrameLayout {
         super(context);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
-        addView(imageView, h3f.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        addView(imageView, j3f.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
         k01 k01Var = new k01(context, true, null, (byte) 0);
         this.d = k01Var;
         k01Var.setReportChanges(true);
-        k01Var.setDelegate(new xi9(this));
+        k01Var.setDelegate(new yi9(this));
         k01Var.setImportantForAccessibility(2);
-        addView(k01Var, h3f.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        addView(k01Var, j3f.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
-        addView(imageView2, h3f.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        addView(imageView2, j3f.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
         imageView.setImageResource(2131232085);
         imageView2.setImageResource(2131232084);
         this.a = (byte) 48;
@@ -35,10 +35,10 @@ public abstract class l01 extends FrameLayout {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        int i = cyb.g6;
+        int i = eyb.g6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        ezb.s(this.b, i, null, mode);
-        ezb.s(this.c, i, null, mode);
+        gzb.s(this.b, i, null, mode);
+        gzb.s(this.c, i, null, mode);
     }
 
     @Override

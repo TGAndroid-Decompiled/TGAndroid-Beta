@@ -1,116 +1,58 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.p;
-public final class fb8 implements TextWatcher {
-    public final byte a;
-    public final p b;
+public final class fb8 extends d6 {
+    public final p a;
 
-    public fb8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public fb8(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        String str2;
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
-                    pVar.H0(false);
-                    return;
-                }
-                return;
-            default:
-                HashMap hashMap = pVar.c;
-                if (!pVar.n0) {
-                    pVar.n0 = true;
-                    String i = vf8.i(pVar.f[8].getText().toString(), false);
-                    pVar.f[8].setText(i);
-                    pm5 pm5Var = (pm5) pVar.f[9];
-                    if (i.length() == 0) {
-                        pm5Var.setHintText((String) null);
-                        pm5Var.setHint(hi6.M0(2131747014, null));
-                    } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        pVar.f[8].setText(substring);
-                                        str = i.substring(i2) + pVar.f[9].getText().toString();
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
+    public final void b(int i) {
+        p pVar = this.a;
+        if (i == -1) {
+            if (!pVar.Q0) {
+                pVar.finishFragment();
+            }
+        } else if (i == 1 && !pVar.Q0) {
+            if (pVar.v0 != 3) {
+                bm.w1(pVar.getParentActivity().getCurrentFocus());
+            }
+            byte b = pVar.v0;
+            if (b != 0) {
+                int i2 = 0;
+                if (b != 1) {
+                    if (b != 2) {
+                        if (b != 3) {
+                            if (b == 6) {
+                                pVar.H0(false);
+                                return;
                             }
-                            if (!z) {
-                                str = i.substring(1) + pVar.f[9].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
+                            return;
                         }
-                        String str3 = (String) hashMap.get(i);
-                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(i)) != null) {
-                            pm5Var.setHintText(str2.replace('X', (char) 8211));
-                            pm5Var.setHint((CharSequence) null);
-                        } else {
-                            pm5Var.setHintText((String) null);
-                            pm5Var.setHint(hi6.M0(2131747014, null));
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            pm5Var.requestFocus();
-                            pm5Var.setText(str);
-                            pm5Var.setSelection(pm5Var.length());
-                        }
+                        pVar.b0();
+                        return;
                     }
-                    pVar.n0 = false;
+                    pVar.E0();
                     return;
                 }
+                while (true) {
+                    lb9[] lb9VarArr = pVar.h;
+                    if (i2 >= lb9VarArr.length) {
+                        break;
+                    } else if (lb9VarArr[i2].b.f) {
+                        pVar.H0 = pVar.F0.shipping_options.get(i2);
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                pVar.j0();
                 return;
+            }
+            pVar.K0(true);
+            pVar.G0();
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

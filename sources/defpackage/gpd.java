@@ -1,47 +1,83 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class gpd extends c4 {
-    public static final Parcelable.Creator<gpd> CREATOR = new dpd((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
+import java.util.ListIterator;
+public final class gpd extends dkc implements ListIterator {
+    public final int b;
+    public int c;
+    public final wpd d;
 
-    public gpd(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public gpd(wpd wpdVar, int i) {
+        super((byte) 7);
+        int size = wpdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = wpdVar;
+            return;
+        }
+        wu3.g(xif.c(i, size, "index"));
+        throw null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof gpd)) {
-            return false;
-        }
-        gpd gpdVar = (gpd) obj;
-        if (this.a == gpdVar.a && this.b == gpdVar.b && this.c == gpdVar.c) {
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        m9f.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        m9f.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        m9f.s(parcel, r);
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        h95.p();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        h95.p();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,17 +1,22 @@
 package defpackage;
-public final class tyd implements fz7 {
-    public static final tyd a = new Object();
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class tyd extends qxd {
+    public final zyd r;
+
+    public tyd(zyd zydVar) {
+        super((byte) 4);
+        this.r = zydVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        hzd hzdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(hzdVar.c.x.get(i), hzdVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

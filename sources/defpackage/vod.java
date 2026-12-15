@@ -1,20 +1,5 @@
 package defpackage;
-
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
 public abstract class vod {
-    public static final int a = 0;
-
-    static {
-        vod.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
+    public static final zk9 a = new zk9("REMOVED_TASK", (byte) 1);
+    public static final zk9 b = new zk9("CLOSED_EMPTY", (byte) 1);
 }

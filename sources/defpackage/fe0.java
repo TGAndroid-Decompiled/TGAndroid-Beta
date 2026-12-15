@@ -2,11 +2,11 @@ package defpackage;
 
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-public final class fe0 extends v16 {
+public final class fe0 extends w16 {
     public static final long n = cy.a.objectFieldOffset(fe0.class.getDeclaredField("_disposer$volatile"));
     private volatile Object _disposer$volatile;
     public final jc1 e;
-    public ds3 f;
+    public es3 f;
     public final he0 h;
 
     public fe0(he0 he0Var, jc1 jc1Var) {
@@ -18,7 +18,7 @@ public final class fe0 extends v16 {
     public final void l(Throwable th) {
         jc1 jc1Var = this.e;
         if (th != null) {
-            yk9 E = jc1Var.E(new js2(th, false), null);
+            zk9 E = jc1Var.E(new js2(th, false), null);
             if (E != null) {
                 jc1Var.e(E);
                 ge0 ge0Var = (ge0) cy.a.getObjectVolatile(this, n);

@@ -1,59 +1,25 @@
 package defpackage;
+public final class qw3 extends io {
+    public final byte e0;
+    public final yw3 f0;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class qw3 extends ShapeDrawable {
-    public final byte a = 1;
-    public final EditTextBoldCursor b;
-
-    public qw3(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
+    public qw3(yw3 yw3Var, byte b) {
+        super(false, false, false);
+        this.e0 = b;
+        this.f0 = yw3Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        yw3 yw3Var = this.f0;
         switch (b) {
             case 0:
-                super.draw(canvas);
-                editTextBoldCursor.H0 = true;
+                yw3Var.invalidate();
                 return;
             default:
-                if (editTextBoldCursor.e1) {
-                    editTextBoldCursor.H0 = true;
-                    return;
-                } else {
-                    super.draw(canvas);
-                    return;
-                }
+                yw3Var.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return bm.M(this.b.j0 + 20);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return bm.M(this.b.F0);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    public qw3(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
     }
 }

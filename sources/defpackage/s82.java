@@ -7,25 +7,25 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Arrays;
-public final class s82 extends tq8 {
+public final class s82 extends uq8 {
     public final t82 G;
 
-    public s82(t82 t82Var, Context context, int i, o82 o82Var, yxb yxbVar) {
-        super(context, i, o82Var, yxbVar);
+    public s82(t82 t82Var, Context context, int i, o82 o82Var, ayb aybVar) {
+        super(context, i, o82Var, aybVar);
         this.G = t82Var;
         ((v82) t82Var.e).L.getChildCount();
     }
 
     @Override
     public final boolean f() {
-        eh9 V;
+        fh9 V;
         v82 v82Var = (v82) this.G.e;
-        syb sybVar = v82Var.L;
-        View H = sybVar.H(this);
+        uyb uybVar = v82Var.L;
+        View H = uybVar.H(this);
         if (H == null) {
             V = null;
         } else {
-            V = sybVar.V(H);
+            V = uybVar.V(H);
         }
         if (V != null) {
             int b = V.b();
@@ -38,16 +38,16 @@ public final class s82 extends tq8 {
     }
 
     @Override
-    public final boolean g(tq8 tq8Var) {
-        eh9 V;
+    public final boolean g(uq8 uq8Var) {
+        fh9 V;
         int b;
         v82 v82Var = (v82) this.G.e;
-        syb sybVar = v82Var.L;
-        View H = sybVar.H(tq8Var);
+        uyb uybVar = v82Var.L;
+        View H = uybVar.H(uq8Var);
         if (H == null) {
             V = null;
         } else {
-            V = sybVar.V(H);
+            V = uybVar.V(H);
         }
         if (V != null && (b = V.b()) != -1) {
             return v82Var.a0[b - v82Var.F0];
@@ -67,29 +67,29 @@ public final class s82 extends tq8 {
     }
 
     @Override
-    public final void i(tq8 tq8Var, boolean z) {
-        eh9 V;
+    public final void i(uq8 uq8Var, boolean z) {
+        fh9 V;
         int b;
         v82 v82Var = (v82) this.G.e;
         if (z && v82Var.o0 && !v82Var.n0) {
             Arrays.fill(v82Var.a0, false);
             for (int i = v82Var.F0; i < v82Var.F0 + v82Var.b0; i++) {
-                eh9 M = v82Var.L.M(i);
+                fh9 M = v82Var.L.M(i);
                 if (M != null) {
                     View view = M.a;
-                    if (view instanceof tq8) {
-                        ((tq8) view).r.a(false, true);
+                    if (view instanceof uq8) {
+                        ((uq8) view).r.a(false, true);
                     }
                 }
             }
         }
-        super.i(tq8Var, z);
-        syb sybVar = v82Var.L;
-        View H = sybVar.H(tq8Var);
+        super.i(uq8Var, z);
+        uyb uybVar = v82Var.L;
+        View H = uybVar.H(uq8Var);
         if (H == null) {
             V = null;
         } else {
-            V = sybVar.V(H);
+            V = uybVar.V(H);
         }
         if (V != null && (b = V.b()) != -1) {
             v82Var.a0[b - v82Var.F0] = z;
@@ -104,9 +104,9 @@ public final class s82 extends tq8 {
     }
 
     @Override
-    public final void k(tq8 tq8Var) {
+    public final void k(uq8 uq8Var) {
         f73 f73Var = v82.E1;
-        ((v82) this.G.e).r0(tq8Var);
+        ((v82) this.G.e).r0(uq8Var);
     }
 
     @Override

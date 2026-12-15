@@ -1,70 +1,63 @@
 package defpackage;
 
-import android.os.IBinder;
 import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.maps.model.LatLng;
-public final class wr6 extends c4 {
-    public static final Parcelable.Creator<wr6> CREATOR = new hxe((byte) 0);
-    public float E;
-    public LatLng a;
-    public String b;
-    public String c;
-    public el0 d;
-    public float e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import android.os.RemoteException;
+public final class wr6 {
+    public final dld a;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        IBinder asBinder;
-        int r = m9f.r(parcel, 20293);
-        m9f.k(parcel, 2, this.a, i);
-        m9f.l(parcel, 3, this.b);
-        m9f.l(parcel, 4, this.c);
-        el0 el0Var = this.d;
-        if (el0Var == null) {
-            asBinder = null;
-        } else {
-            asBinder = el0Var.a.asBinder();
+    public wr6(dld dldVar) {
+        l7f.h(dldVar);
+        this.a = dldVar;
+    }
+
+    public final void a(el0 el0Var) {
+        dld dldVar = this.a;
+        try {
+            kr5 kr5Var = el0Var.a;
+            jxf jxfVar = (jxf) dldVar;
+            Parcel R = jxfVar.R();
+            lwd.c(R, kr5Var);
+            jxfVar.V(R, 18);
+        } catch (RemoteException e) {
+            zad.g(e);
         }
-        m9f.f(parcel, 5, asBinder);
-        float f = this.e;
-        m9f.q(parcel, 6, 4);
-        parcel.writeFloat(f);
-        float f2 = this.f;
-        m9f.q(parcel, 7, 4);
-        parcel.writeFloat(f2);
-        boolean z = this.h;
-        m9f.q(parcel, 8, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.n;
-        m9f.q(parcel, 9, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        boolean z3 = this.r;
-        m9f.q(parcel, 10, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        float f3 = this.s;
-        m9f.q(parcel, 11, 4);
-        parcel.writeFloat(f3);
-        float f4 = this.w;
-        m9f.q(parcel, 12, 4);
-        parcel.writeFloat(f4);
-        float f5 = this.x;
-        m9f.q(parcel, 13, 4);
-        parcel.writeFloat(f5);
-        float f6 = this.y;
-        m9f.q(parcel, 14, 4);
-        parcel.writeFloat(f6);
-        float f7 = this.E;
-        m9f.q(parcel, 15, 4);
-        parcel.writeFloat(f7);
-        m9f.s(parcel, r);
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (!(obj instanceof wr6)) {
+            return false;
+        }
+        try {
+            dld dldVar = this.a;
+            dld dldVar2 = ((wr6) obj).a;
+            jxf jxfVar = (jxf) dldVar;
+            Parcel R = jxfVar.R();
+            lwd.c(R, dldVar2);
+            Parcel Q = jxfVar.Q(R, 16);
+            if (Q.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            zad.g(e);
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        try {
+            jxf jxfVar = (jxf) this.a;
+            Parcel Q = jxfVar.Q(jxfVar.R(), 17);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            zad.g(e);
+            return 0;
+        }
     }
 }

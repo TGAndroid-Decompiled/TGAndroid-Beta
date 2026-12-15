@@ -1,15 +1,31 @@
 package defpackage;
-public final class wr3 implements Runnable {
-    public final boolean a;
-    public final gt5 b;
 
-    public wr3(int i, gt5 gt5Var) {
-        this.a = i;
-        this.b = gt5Var;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class wr3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final jz2 a;
+
+    public wr3(jz2 jz2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = jz2Var;
     }
 
     @Override
-    public final void run() {
-        this.b.run();
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                cg4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final void close() {
+        a3.d(this);
     }
 }

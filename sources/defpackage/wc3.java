@@ -1,23 +1,23 @@
 package defpackage;
 
 import android.view.View;
-public final class wc3 implements re6, tf9, of9 {
+public final class wc3 implements se6, uf9, pf9 {
     public final byte a;
     public final Object b;
 
-    public wc3(ok okVar, int i, wo8 wo8Var, wo8 wo8Var2) {
+    public wc3(ok okVar, int i, xo8 xo8Var, xo8 xo8Var2) {
         this.b = okVar;
         this.a = i;
     }
 
     @Override
     public final boolean c(int i, View view) {
-        id9 id9Var;
-        jd9 jd9Var = (jd9) this.b;
-        if (this.a == 5 || (id9Var = jd9Var.h0) == null || !(view instanceof hd9)) {
+        jd9 jd9Var;
+        kd9 kd9Var = (kd9) this.b;
+        if (this.a == 5 || (jd9Var = kd9Var.h0) == null || !(view instanceof id9)) {
             return false;
         }
-        id9Var.m(jd9Var, ((hd9) view).e, true, false);
+        jd9Var.m(kd9Var, ((id9) view).e, true, false);
         return true;
     }
 
@@ -30,7 +30,7 @@ public final class wc3 implements re6, tf9, of9 {
 
     @Override
     public final int run() {
-        return ((lya) this.b).a.H1(this.a);
+        return ((mya) this.b).a.H1(this.a);
     }
 
     public wc3(Object obj, int i) {

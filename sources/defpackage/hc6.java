@@ -1,29 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
-public final class hc6 extends EditText {
-    public final byte a;
+import android.graphics.Canvas;
+public final class hc6 extends u1 {
+    public final byte b = 1;
 
-    public hc6(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public hc6(Context context) {
+        super(context, (byte) 9);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.b) {
             case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+                super.dispatchDraw(canvas);
+                return;
             default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+                super.dispatchDraw(canvas);
+                invalidate();
+                return;
         }
+    }
+
+    public hc6(nc6 nc6Var, Context context) {
+        super(context, (byte) 9);
     }
 }

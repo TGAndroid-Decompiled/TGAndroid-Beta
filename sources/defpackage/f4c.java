@@ -1,11 +1,24 @@
 package defpackage;
-public abstract class f4c {
-    public static final wva b = new wva(null, 0, 0);
-    public final f4c a;
-
-    public f4c(f4c f4cVar) {
-        this.a = f4cVar;
+public final class f4c extends g4c {
+    @Override
+    public final g4c B() {
+        super.s();
+        this.m = new pz();
+        return this;
     }
 
-    public abstract void a(al0 al0Var, byte[] bArr);
+    @Override
+    public final w06 s() {
+        B();
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        pz pzVar = this.m;
+        if (pzVar != null && pzVar.a > 0) {
+            return "<" + z() + " " + this.m.toString() + ">";
+        }
+        return "<" + z() + ">";
+    }
 }

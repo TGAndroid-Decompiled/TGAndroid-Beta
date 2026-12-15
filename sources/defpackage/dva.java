@@ -5,9 +5,9 @@ public final class dva {
     public static final dva[] c;
 
     static {
-        ?? r0 = new Enum("GLASS", 0);
+        ?? r0 = new Enum("ICON", 0);
         a = r0;
-        ?? r1 = new Enum("ACCENT", 1);
+        ?? r1 = new Enum("TEXT", 1);
         b = r1;
         c = new dva[]{r0, r1};
     }

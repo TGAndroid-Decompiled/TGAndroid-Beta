@@ -1,60 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class t34 extends x14 {
-    public final o54 g0;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
+public final class t34 extends o54 {
+    public final p54 d;
 
-    public t34(o54 o54Var, Context context, yxb yxbVar, boolean z, g24 g24Var, boolean z2) {
-        super(context, yxbVar, true, false, true, z, 0, g24Var, cyb.u0(cyb.p6, yxbVar), z2);
-        this.g0 = o54Var;
+    public t34(p54 p54Var) {
+        super(p54Var, 1);
+        this.d = p54Var;
     }
 
     @Override
-    public final boolean d() {
-        return this.g0.V0;
-    }
-
-    @Override
-    public final void e() {
-        o54 o54Var = this.g0;
-        ArrayList arrayList = o54Var.o1;
-        if (arrayList.size() > 0 && ((TLRPC.StickerSetCovered) arrayList.get(0)).set != null && lj7.s1(o54Var.d1).b4.getLong("emoji_featured_hidden", 0L) != ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
-            dlc.h(dlc.t0);
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 0) {
+            this.d.g0 = false;
         }
+        super.a(recyclerView, i);
     }
 
     @Override
-    public final boolean g(c44 c44Var) {
-        if (!c44Var.f && !this.g0.q1.contains(Long.valueOf(c44Var.b.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final ColorFilter getEmojiColorFilter() {
-        return this.g0.f2;
-    }
-
-    @Override
-    public final boolean h(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t34.h(int):boolean");
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            o54 o54Var = this.g0;
-            View view = o54Var.P;
-            if (view != null) {
-                view.setTranslationY(f);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        p54 p54Var = this.d;
+        q34 q34Var = p54Var.R;
+        p54Var.V(q34Var.H0());
+        super.b(recyclerView, i, i2);
+        p44 p44Var = p54Var.T;
+        if (p44Var != null && p54Var.Q.getAdapter() == p44Var) {
+            p44 p44Var2 = p44Var.y.a;
+            if (!p44Var2.G.W.G && !p44Var2.F) {
+                if (q34Var.M0() + 20 > p44Var.b()) {
+                    o44 o44Var = p44Var.y;
+                    Objects.requireNonNull(o44Var);
+                    bm.f3(new wy3(o44Var, (byte) 7));
+                }
             }
-            o54Var.K.invalidate();
         }
     }
 }

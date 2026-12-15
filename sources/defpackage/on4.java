@@ -1,23 +1,18 @@
 package defpackage;
-
-import java.io.Serializable;
 public final class on4 {
-    public long a;
-    public Object b;
-    public Serializable c;
-    public Object d;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public int j;
+    public final pn4 k;
 
-    public final void a(e46 e46Var, boolean z) {
-        wb5 wb5Var = (wb5) this.d;
-        if (((e46) this.c) != e46Var) {
-            bm.r(wb5Var);
-            this.c = e46Var;
-            if (z) {
-                ((q3d) this.b).a(e46Var);
-            }
-            if (e46Var == e46.b || e46Var == e46.c) {
-                bm.g3(wb5Var, this.a);
-            }
-        }
+    public on4(pn4 pn4Var) {
+        this.k = pn4Var;
     }
 }

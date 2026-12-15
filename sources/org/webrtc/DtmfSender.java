@@ -49,7 +49,7 @@ public class DtmfSender {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new vu3((byte) 0));
+        this.lifecycleLock.dispose(new wu3((byte) 0));
     }
 
     public int duration() {
@@ -57,11 +57,11 @@ public class DtmfSender {
     }
 
     public boolean insertDtmf(String str, int i, int i2) {
-        return ((Boolean) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new wu3(i, i2, str))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new xu3(i, i2, str))).booleanValue();
     }
 
     public int interToneGap() {
-        return ((Integer) this.lifecycleLock.call(new vu3((byte) 1))).intValue();
+        return ((Integer) this.lifecycleLock.call(new wu3((byte) 1))).intValue();
     }
 
     public String tones() {

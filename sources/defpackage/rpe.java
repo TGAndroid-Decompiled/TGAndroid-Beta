@@ -1,17 +1,44 @@
 package defpackage;
-public final class rpe implements fz7 {
-    public static final rpe a = new Object();
+public final class rpe extends iqe {
+    public final int d;
+    public final int e;
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)));
+    public rpe(byte[] bArr, int i, int i2) {
+        super(bArr);
+        iqe.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public final byte h(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(qs9.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
         }
-        throw new ClassCastException();
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.e;
+    }
+
+    @Override
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

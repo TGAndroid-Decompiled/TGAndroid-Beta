@@ -1,33 +1,33 @@
 package defpackage;
 
 import java.util.List;
-public final class h4 implements bb4 {
+public final class h4 implements cb4 {
     public final g4 a = new g4(null, 0, "audio/ac4", (byte) 1);
-    public final s68 b = new s68(16384);
+    public final t68 b = new t68(16384);
     public boolean c;
 
     @Override
-    public final int b(cb4 cb4Var, e31 e31Var) {
-        s68 s68Var = this.b;
-        int read = ((yd3) cb4Var).read(s68Var.a, 0, 16384);
+    public final int b(db4 db4Var, e31 e31Var) {
+        t68 t68Var = this.b;
+        int read = ((yd3) db4Var).read(t68Var.a, 0, 16384);
         if (read == -1) {
             return -1;
         }
-        s68Var.N(0);
-        s68Var.M(read);
+        t68Var.N(0);
+        t68Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.b(s68Var);
+        g4Var.b(t68Var);
         return 0;
     }
 
     @Override
-    public final boolean c(defpackage.cb4 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h4.c(cb4):boolean");
+    public final boolean c(defpackage.db4 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h4.c(db4):boolean");
     }
 
     @Override
@@ -38,19 +38,19 @@ public final class h4 implements bb4 {
 
     @Override
     public final List e() {
-        wu5 wu5Var = yu5.b;
-        return ii9.e;
+        xu5 xu5Var = zu5.b;
+        return ji9.e;
     }
 
     @Override
-    public final void f(db4 db4Var) {
-        this.a.h(db4Var, new tgc(0, 1));
-        db4Var.C();
-        db4Var.w0(new zd0(-9223372036854775807L));
+    public final void f(eb4 eb4Var) {
+        this.a.h(eb4Var, new vgc(0, 1));
+        eb4Var.C();
+        eb4Var.w0(new zd0(-9223372036854775807L));
     }
 
     @Override
-    public final bb4 a() {
+    public final cb4 a() {
         return this;
     }
 

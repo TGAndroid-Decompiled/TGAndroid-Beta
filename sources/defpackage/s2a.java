@@ -1,4 +1,6 @@
 package defpackage;
-public interface s2a extends x96 {
-    op g();
+
+import android.os.Bundle;
+public interface s2a {
+    Bundle c();
 }

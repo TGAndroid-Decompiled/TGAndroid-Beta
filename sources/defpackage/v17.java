@@ -1,12 +1,12 @@
 package defpackage;
 
-import android.view.View;
 import android.widget.TextView;
-public final class v17 extends eh9 {
-    public final TextView v;
+public final class v17 extends t17 {
+    public final int A;
+    public final z17 B;
+    public final TextView z;
 
-    public v17(View view) {
-        super(view);
-        this.v = (TextView) view.findViewById(2131296525);
+    public v17(defpackage.z17 r4, android.view.View r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v17.<init>(z17, android.view.View):void");
     }
 }

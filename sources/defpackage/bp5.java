@@ -1,54 +1,70 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Iterator;
-public abstract class bp5 extends FrameLayout {
-    public static final HashSet b = new HashSet();
-    public static boolean c = false;
-    public final boolean a;
+import java.util.concurrent.CountDownLatch;
+public abstract class bp5 {
+    public static Runnable c;
+    public static Boolean h;
+    public static final HashSet a = new HashSet();
+    public static volatile boolean b = false;
+    public static boolean d = true;
+    public static boolean e = false;
+    public static boolean f = false;
+    public static boolean g = false;
 
-    public bp5(Context context) {
-        super(context);
-        boolean z;
-        if (goa.o() == 2) {
-            z = true;
-        } else {
-            z = false;
+    public static void a() {
+        jz2 jz2Var = st5.z().p;
+        CountDownLatch countDownLatch = (CountDownLatch) jz2Var.c;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            jz2Var.c = null;
         }
-        this.a = z;
-    }
-
-    public final void a(boolean z) {
-        c = false;
-        if (z) {
-            setLayerType(0, null);
-        }
-        HashSet hashSet = b;
-        Iterator it = hashSet.iterator();
+        b = false;
+        e = false;
+        g = false;
+        c = null;
+        Iterator it = a.iterator();
         while (it.hasNext()) {
             ((View) it.next()).invalidate();
         }
-        hashSet.clear();
+        a.clear();
     }
 
-    @Override
-    public final void invalidate() {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate();
+    public static boolean b(View view) {
+        if (b) {
+            a.add(view);
         }
+        return b;
     }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    public static boolean c(View... viewArr) {
+        boolean z;
+        Boolean bool = h;
+        if (bool == null) {
+            if (hoa.o() != 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            bool = Boolean.valueOf(z);
+            h = bool;
         }
+        if (!bool.booleanValue()) {
+            return false;
+        }
+        if (b) {
+            a.addAll(Arrays.asList(viewArr));
+        }
+        return b;
+    }
+
+    public static boolean d() {
+        if (!b && !e && !g) {
+            return false;
+        }
+        return true;
     }
 }

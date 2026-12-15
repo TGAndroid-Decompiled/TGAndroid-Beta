@@ -1,26 +1,9 @@
 package defpackage;
-
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class kda extends f8a {
-    public final AtomicReferenceArray g;
-
-    public kda(long j, kda kdaVar, int i) {
-        super(j, kdaVar, i);
-        this.g = new AtomicReferenceArray(jda.f);
-    }
-
-    @Override
-    public final int g() {
-        return jda.f;
-    }
-
-    @Override
-    public final void h(int i, d03 d03Var) {
-        this.g.set(i, jda.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
-    }
+public abstract class kda {
+    public static final int a = bbf.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
+    public static final zk9 b = new zk9("PERMIT", (byte) 1);
+    public static final zk9 c = new zk9("TAKEN", (byte) 1);
+    public static final zk9 d = new zk9("BROKEN", (byte) 1);
+    public static final zk9 e = new zk9("CANCELLED", (byte) 1);
+    public static final int f = bbf.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
 }

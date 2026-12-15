@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-public final class pwc extends fxb {
-    public final qwc M;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class pwc extends AnimatorListenerAdapter {
+    public final byte a;
+    public final qwc b;
 
-    public pwc(qwc qwcVar, Context context) {
-        super(context);
-        this.M = qwcVar;
+    public pwc(qwc qwcVar, byte b) {
+        this.a = b;
+        this.b = qwcVar;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.M.b();
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qwc qwcVar = this.b;
+        switch (b) {
+            case 0:
+                qwcVar.b.setVisibility(8);
+                return;
+            default:
+                qwcVar.c.setVisibility(8);
+                return;
+        }
     }
 }

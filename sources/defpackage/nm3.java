@@ -4,7 +4,7 @@ import android.content.Context;
 import android.widget.FrameLayout;
 public final class nm3 extends FrameLayout {
     public static final int M = 0;
-    public hf9 E;
+    public if9 E;
     public boolean F;
     public el3 G;
     public ym3 H;
@@ -16,14 +16,14 @@ public final class nm3 extends FrameLayout {
     public kq b;
     public pk3 c;
     public tk3 d;
-    public y06 e;
+    public z06 e;
     public mm3 f;
     public int h;
     public sk3 n;
-    public k27 r;
+    public l27 r;
     public int s;
     public byte w;
-    public qo4 x;
+    public ro4 x;
     public nk3 y;
 
     public nm3(om3 om3Var, Context context) {

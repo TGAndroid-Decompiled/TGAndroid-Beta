@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ContactsActivity;
-public final class uw2 implements sl7 {
+public final class uw2 implements tl7 {
     public final byte a;
     public final ContactsActivity b;
 

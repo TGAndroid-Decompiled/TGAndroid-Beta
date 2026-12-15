@@ -1,34 +1,80 @@
 package defpackage;
-public final class uma extends yp {
-    public final byte c;
-    public final tna d;
 
-    public uma(tna tnaVar, byte b) {
-        this.c = b;
-        this.d = tnaVar;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class uma extends eg9 {
+    public final byte g3;
+    public final una h3;
+
+    public uma(una unaVar, Context context, ayb aybVar, byte b) {
+        super(context, aybVar);
+        this.g3 = b;
+        this.h3 = unaVar;
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        tna tnaVar = this.d;
+    public final boolean K0(float f) {
+        byte b = this.g3;
+        float f2 = 58.0f;
+        una unaVar = this.h3;
         switch (b) {
             case 0:
-                if (i != 0) {
-                    return 1;
+                if (unaVar.Y1 && unaVar.f2[1] != null) {
+                    f2 = 111.0f;
                 }
-                return tnaVar.y1.J;
-            case 1:
-                qna qnaVar = tnaVar.D1;
-                if (i != qnaVar.x && i != qnaVar.y && i != qnaVar.E && i != qnaVar.G && qnaVar.d(i) != 0) {
-                    return 1;
+                if (f < bm.M(f2) + unaVar.x2.b) {
+                    return false;
                 }
-                return 4;
+                return true;
             default:
-                if (i != 0) {
-                    return 1;
+                if (unaVar.Y1 && unaVar.f2[1] != null) {
+                    f2 = 111.0f;
                 }
-                return tnaVar.z1.J;
+                if (f < bm.M(f2) + unaVar.x2.b) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        byte b = this.g3;
+        float f = 58.0f;
+        una unaVar = this.h3;
+        switch (b) {
+            case 0:
+                eg9 eg9Var = unaVar.v1;
+                if (eg9Var.getVisibility() != 8) {
+                    canvas.save();
+                    int i = unaVar.g2;
+                    if (unaVar.Y1 && unaVar.f2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, bm.M(f) + i, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (eg9Var.getVisibility() != 8) {
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                eg9 eg9Var2 = unaVar.v1;
+                if (eg9Var2.getVisibility() != 8) {
+                    canvas.save();
+                    int i2 = unaVar.g2;
+                    if (unaVar.Y1 && unaVar.f2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, bm.M(f) + i2, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (eg9Var2.getVisibility() != 8) {
+                    canvas.restore();
+                    return;
+                }
+                return;
         }
     }
 }

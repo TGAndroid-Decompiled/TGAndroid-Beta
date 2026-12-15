@@ -194,7 +194,7 @@ public final class jy2 extends ah0 {
                 }
             }
             FileInputStream fileInputStream = this.d;
-            String str = nmc.a;
+            String str = pmc.a;
             int read = fileInputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.e;

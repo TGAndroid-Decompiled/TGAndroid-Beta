@@ -1,32 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stories;
-public abstract class xhb {
-    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
-        }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new whb(storyItem).readParams(nativeByteBuffer, true);
-        } else {
-            km4.j(ps9.j(readInt32, "(story) can't read params version = "));
-        }
+import org.telegram.tgnet.TLRPC;
+public final class xhb implements zmc {
+    public final byte a;
+    public final yhb b;
+
+    public xhb(yhb yhbVar, byte b) {
+        this.a = b;
+        this.b = yhbVar;
     }
 
-    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
-        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
-            return null;
-        }
-        whb whbVar = new whb(storyItem);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(whbVar.getObjectSize());
-            whbVar.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        yhb yhbVar = this.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+        switch (b) {
+            case 0:
+                yhbVar.d(tL_messages_stickerSet);
+                return;
+            default:
+                yhbVar.b(tL_messages_stickerSet);
+                return;
         }
     }
 }

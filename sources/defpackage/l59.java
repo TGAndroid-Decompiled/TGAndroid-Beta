@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class l59 implements ke1 {
+public abstract class l59 implements ie1 {
 }

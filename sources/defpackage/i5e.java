@@ -1,83 +1,56 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.maps.model.LatLngBounds;
-public final class i5e implements Parcelable.Creator {
-    public final byte a;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public abstract class i5e {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
 
-    public i5e(byte b) {
-        this.a = b;
+    public static ArrayList a(zmc zmcVar) {
+        boolean z;
+        if (zmcVar != null && !b) {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(zmcVar);
+            z = true;
+        } else {
+            z = false;
+        }
+        b();
+        if (z) {
+            return null;
+        }
+        return c;
     }
 
-    @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i5e.createFromParcel(android.os.Parcel):java.lang.Object");
+    public static void b() {
+        if (!a && !b) {
+            a = true;
+            c = new ArrayList();
+            d = new LongSparseArray();
+            Utilities.e.b(new vc((byte) 12));
+        }
     }
 
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new b5e[i];
-            case 1:
-                return new u5e[i];
-            case 2:
-                return new f6e[i];
-            case 3:
-                return new q6e[i];
-            case 4:
-                return new nja[i];
-            case 5:
-                return new c7e[i];
-            case 6:
-                return new xwb[i];
-            case 7:
-                return new lnc[i];
-            case 8:
-                return new o7e[i];
-            case 9:
-                return new kpc[i];
-            case 10:
-                return new a8e[i];
-            case 11:
-                return new l8e[i];
-            case 12:
-                return new j9e[i];
-            case 13:
-                return new i60[i];
-            case 14:
-                return new t2e[i];
-            case 15:
-                return new x2e[i];
-            case 16:
-                return new zf0[i];
-            case 17:
-                return new jee[i];
-            case 18:
-                return new pe1[i];
-            case 19:
-                return new Status[i];
-            case 20:
-                return new p9e[i];
-            case 21:
-                return new cae[i];
-            case 22:
-                return new lae[i];
-            case 23:
-                return new wae[i];
-            case 24:
-                return new fbe[i];
-            case 25:
-                return new obe[i];
-            case 26:
-                return new ybe[i];
-            case 27:
-                return new hce[i];
-            case 28:
-                return new rce[i];
-            default:
-                return new LatLngBounds[i];
+    public static void c(w11 w11Var) {
+        if (w11Var != null && w11Var.d != null) {
+            b();
+            w11 w11Var2 = (w11) d.get(w11Var.a);
+            if (w11Var2 != null) {
+                w11Var2.d = w11Var.d;
+            } else {
+                c.add(w11Var);
+                d.put(w11Var.a, w11Var);
+            }
+            bm.r(new vc((byte) 11));
+            bm.g3(new vc((byte) 11), 1000L);
         }
     }
 }

@@ -12,7 +12,7 @@ public final class hj3 extends oa {
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
+    public final boolean D(fh9 fh9Var) {
         return false;
     }
 
@@ -30,8 +30,8 @@ public final class hj3 extends oa {
     }
 
     @Override
-    public final void t(eh9 eh9Var, int i) {
-        kj3 kj3Var = (kj3) eh9Var.a;
+    public final void t(fh9 fh9Var, int i) {
+        kj3 kj3Var = (kj3) fh9Var.a;
         kj3Var.b = i;
         boolean z = this.d;
         dl3 dl3Var = this.e;
@@ -43,13 +43,13 @@ public final class hj3 extends oa {
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    public final fh9 x(ViewGroup viewGroup, int i) {
         kj3 kj3Var = new kj3(this.e, viewGroup.getContext());
         boolean z = this.d;
         kj3Var.O = z;
         if (z) {
             kj3Var.d(1.0f, 1.0f, 0.0f, false);
         }
-        return new eh9(kj3Var);
+        return new fh9(kj3Var);
     }
 }

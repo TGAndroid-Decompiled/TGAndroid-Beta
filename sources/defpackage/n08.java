@@ -1,4 +1,8 @@
 package defpackage;
-public interface n08 {
-    ry2 a(ry2 ry2Var);
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface n08 {
+    o96 value();
 }

@@ -3,62 +3,27 @@ package defpackage;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
-public final class z8e extends ued {
-    public final brd Z() {
-        brd uedVar;
-        Parcel Q = Q(R(), 4);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            uedVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
-            if (queryLocalInterface instanceof brd) {
-                uedVar = (brd) queryLocalInterface;
-            } else {
-                uedVar = new ued(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
-            }
-        }
-        Q.recycle();
-        return uedVar;
-    }
-
-    public final acf a0(hz7 hz7Var) {
-        acf uedVar;
+public final class z8e extends wed implements rle {
+    public final w2e Z(iz7 iz7Var, i2f i2fVar) {
+        w2e wedVar;
         Parcel R = R();
-        jwd.c(R, hz7Var);
-        R.writeInt(0);
-        Parcel Q = Q(R, 3);
-        IBinder readStrongBinder = Q.readStrongBinder();
+        int i = owd.a;
+        R.writeStrongBinder(iz7Var);
+        R.writeInt(1);
+        i2fVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
         if (readStrongBinder == null) {
-            uedVar = 0;
+            wedVar = 0;
         } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
-            if (queryLocalInterface instanceof acf) {
-                uedVar = (acf) queryLocalInterface;
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            if (queryLocalInterface instanceof w2e) {
+                wedVar = (w2e) queryLocalInterface;
             } else {
-                uedVar = new ued(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
+                wedVar = new wed(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
             }
         }
-        Q.recycle();
-        return uedVar;
-    }
-
-    public final fxe b0() {
-        fxe uedVar;
-        Parcel Q = Q(R(), 5);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        int i = sre.b;
-        if (readStrongBinder == null) {
-            uedVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
-            if (queryLocalInterface instanceof fxe) {
-                uedVar = (fxe) queryLocalInterface;
-            } else {
-                uedVar = new ued(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
-            }
-        }
-        Q.recycle();
-        return uedVar;
+        T.recycle();
+        return wedVar;
     }
 }

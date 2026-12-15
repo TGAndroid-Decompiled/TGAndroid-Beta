@@ -1,22 +1,17 @@
 package defpackage;
-public final class azd {
-    public static final azd c;
-    public static final azd d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class azd implements gz7 {
+    public static final azd a = new Object();
 
     static {
-        if (szd.f) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new azd(false, null);
-        c = new azd(true, null);
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
     }
 
-    public azd(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

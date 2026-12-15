@@ -1,11 +1,17 @@
 package defpackage;
-public final class dye {
-    public static final vid a;
+public final class dye implements gz7 {
+    public static final dye a = new Object();
 
     static {
-        int i = eyd.r;
-        Object[] objArr = n1e.F;
-        new r2e("FIDO");
-        a = new vid(Boolean.FALSE, (byte) 3);
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

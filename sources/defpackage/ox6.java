@@ -1,64 +1,30 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class ox6 implements RequestDelegate {
+public final class ox6 implements zmc {
     public final byte a;
-    public final py6 b;
-    public final byte c;
+    public final qy6 b;
+    public final TLRPC.StickerSet c;
 
-    public ox6(py6 py6Var, int i, byte b) {
+    public ox6(qy6 qy6Var, TLRPC.StickerSet stickerSet, byte b) {
         this.a = b;
-        this.b = py6Var;
-        this.c = i;
+        this.b = qy6Var;
+        this.c = stickerSet;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        ArrayList<TLRPC.Document> arrayList = null;
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        qy6 qy6Var = this.b;
+        ArrayList arrayList = (ArrayList) obj;
+        switch (b) {
             case 0:
-                py6 py6Var = this.b;
-                Long[] lArr = py6Var.G0;
-                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
-                byte b = this.c;
-                lArr[b] = valueOf;
-                if (tLObject instanceof TL_account.TL_emojiStatusesNotModified) {
-                    py6Var.I0[b] = false;
-                    return;
-                } else if (tLObject instanceof TL_account.TL_emojiStatuses) {
-                    TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
-                    py6Var.E0[b] = tL_emojiStatuses.hash;
-                    py6Var.F0[b] = tL_emojiStatuses.statuses;
-                    py6Var.getMessagesStorage().a.b(new rf4(py6Var, b, tL_emojiStatuses, (byte) 7));
-                    bm.f3(new ov6(py6Var, (byte) 2));
-                    return;
-                } else {
-                    return;
-                }
-            case 1:
-                if (tLObject instanceof TLRPC.TL_messages_savedGifs) {
-                    arrayList = ((TLRPC.TL_messages_savedGifs) tLObject).gifs;
-                }
-                this.b.A1(this.c, arrayList, true, 0, true);
+                qy6Var.h1(stickerSet.id, false);
                 return;
             default:
-                byte b2 = this.c;
-                if (b2 != 3 && b2 != 7) {
-                    if (b2 == 2) {
-                        if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
-                            arrayList = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
-                        }
-                    } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
-                        arrayList = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
-                    }
-                } else if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                    arrayList = ((TLRPC.TL_messages_stickers) tLObject).stickers;
-                }
-                this.b.A1(b2, arrayList, false, 0, true);
+                qy6Var.i1(stickerSet.id, false);
                 return;
         }
     }

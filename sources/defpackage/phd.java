@@ -1,19 +1,8 @@
 package defpackage;
+public final class phd extends i65 {
+    public final d65 b;
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-public interface phd {
-    void a();
-
-    boolean b(njd njdVar);
-
-    void c();
-
-    void d(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void e();
-
-    boolean f();
-
-    th0 g(th0 th0Var);
+    public phd(d65 d65Var) {
+        this.b = d65Var;
+    }
 }

@@ -1,37 +1,12 @@
 package defpackage;
-public final class ns5 extends rp6 {
-    public final byte g;
-    public final String h;
-    public final String i;
+public final class ns5 {
+    public static final us8 c = new us8("|S||P|");
+    public static final us8 d = new us8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final o16 a;
+    public final String b;
 
-    public ns5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
-    }
-
-    @Override
-    public final void a(j1e j1eVar) {
-        switch (this.g) {
-            case 0:
-                j1eVar.i(this);
-                return;
-            default:
-                j1eVar.s(this);
-                return;
-        }
-    }
-
-    @Override
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+    public ns5(defpackage.jm4 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ns5.<init>(jm4):void");
     }
 }

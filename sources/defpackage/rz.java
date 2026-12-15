@@ -1,5 +1,5 @@
 package defpackage;
-public final class rz implements pb4, r03 {
+public final class rz implements qb4, r03 {
     public final e00 a;
 
     @Override
@@ -9,7 +9,7 @@ public final class rz implements pb4, r03 {
     }
 
     @Override
-    public final void u(int i, float f, float f2, qb4 qb4Var) {
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
         this.a.Z0();
     }
 

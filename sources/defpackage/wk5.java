@@ -1,36 +1,35 @@
 package defpackage;
 
+import android.os.Build;
+import android.os.Handler;
 import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-public final class wk5 implements Executor {
-    public final byte a;
-    public final Object b;
+import android.view.Choreographer;
+public abstract class wk5 {
+    private static volatile Choreographer choreographer;
 
-    public wk5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new ai9(looper, (byte) 4);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ai9) obj).post(runnable);
-                return;
-            case 1:
-                ((ExecutorService) obj).execute(new m1a(runnable, (byte) 0));
-                return;
-            default:
-                ((ai9) obj).post(runnable);
-                return;
+    static {
+        Object bn9Var;
+        try {
+            bn9Var = new vk5(a(Looper.getMainLooper()), false);
+        } catch (Throwable th) {
+            bn9Var = new bn9(th);
         }
+        if (bn9Var instanceof bn9) {
+            bn9Var = null;
+        }
+        vk5 vk5Var = (vk5) bn9Var;
     }
 
-    public wk5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static final Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+            invoke.getClass();
+            return (Handler) invoke;
+        }
+        try {
+            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+        } catch (NoSuchMethodException unused) {
+            return new Handler(looper);
+        }
     }
 }

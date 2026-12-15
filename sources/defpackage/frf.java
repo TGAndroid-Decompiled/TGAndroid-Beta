@@ -1,19 +1,22 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
 public final class frf {
-    public static final frf d = new frf();
-    public final Runnable a;
-    public final Executor b;
-    public frf c;
+    public static final frf c;
+    public static final frf d;
+    public final boolean a;
+    public final RuntimeException b;
 
-    public frf() {
-        this.a = null;
-        this.b = null;
+    static {
+        if (nrf.d) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new frf(false, null);
+        c = new frf(true, null);
     }
 
-    public frf(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    public frf(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

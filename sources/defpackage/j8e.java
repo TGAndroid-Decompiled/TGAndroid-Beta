@@ -1,12 +1,17 @@
 package defpackage;
-public final class j8e {
-    public final z7e a;
-    public final Integer b;
-    public final tif c;
+public final class j8e implements gz7 {
+    public static final j8e a = new Object();
 
-    public j8e(zxd zxdVar) {
-        this.a = (z7e) zxdVar.b;
-        this.b = (Integer) zxdVar.c;
-        this.c = (tif) zxdVar.d;
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

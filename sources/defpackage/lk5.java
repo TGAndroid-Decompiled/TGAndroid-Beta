@@ -1,84 +1,52 @@
 package defpackage;
-public final class lk5 implements by3 {
-    public static final float[] l = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 1.0f};
-    public final m8a a;
-    public final s68 b;
-    public final boolean[] c = new boolean[4];
-    public final jk5 d;
-    public final kq7 e;
-    public kk5 f;
+public final class lk5 {
+    public final fcc a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
     public long g;
-    public String h;
-    public dcc i;
-    public boolean j;
-    public long k;
+    public long h;
 
-    public lk5(m8a m8aVar) {
-        this.a = m8aVar;
-        ?? obj = new Object();
-        obj.e = new byte[128];
-        this.d = obj;
-        this.k = -9223372036854775807L;
-        this.e = new kq7(178);
-        this.b = new s68();
+    public lk5(fcc fccVar) {
+        this.a = fccVar;
     }
 
-    @Override
-    public final void b(defpackage.s68 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lk5.b(s68):void");
-    }
-
-    @Override
-    public final void d() {
-        tqd.a(this.c);
-        jk5 jk5Var = this.d;
-        jk5Var.c = false;
-        jk5Var.a = 0;
-        jk5Var.d = (byte) 0;
-        kk5 kk5Var = this.f;
-        if (kk5Var != null) {
-            kk5Var.b = false;
-            kk5Var.c = false;
-            kk5Var.d = false;
-            kk5Var.e = -1;
+    public final void a(int i, int i2, byte[] bArr) {
+        boolean z;
+        if (this.c) {
+            int i3 = this.f;
+            int i4 = (i + 1) - i3;
+            if (i4 < i2) {
+                if (((bArr[i4] & 192) >> 6) == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                this.d = z;
+                this.c = false;
+                return;
+            }
+            this.f = (i2 - i) + i3;
         }
-        kq7 kq7Var = this.e;
-        if (kq7Var != null) {
-            kq7Var.c();
+    }
+
+    public final void b(int i, long j, boolean z) {
+        boolean z2;
+        if (this.h != -9223372036854775807L) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        this.g = 0L;
-        this.k = -9223372036854775807L;
-    }
-
-    @Override
-    public final void f() {
-        this.f.getClass();
-        this.f.b(0, this.g, this.j);
-        kk5 kk5Var = this.f;
-        kk5Var.b = false;
-        kk5Var.c = false;
-        kk5Var.d = false;
-        kk5Var.e = -1;
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        this.k = j;
-    }
-
-    @Override
-    public final void h(db4 db4Var, tgc tgcVar) {
-        tgcVar.a();
-        tgcVar.b();
-        this.h = tgcVar.e;
-        tgcVar.b();
-        dcc m0 = db4Var.m0(tgcVar.d, 2);
-        this.i = m0;
-        this.f = new kk5(m0);
-        this.a.b(db4Var, tgcVar);
-    }
-
-    @Override
-    public final void e() {
+        m7f.p(z2);
+        if (this.e == 182 && z && this.b) {
+            boolean z3 = this.d;
+            long j2 = this.h;
+            this.a.a(j2, z3 ? 1 : 0, (int) (j - this.g), i, null);
+        }
+        if (this.e != 179) {
+            this.g = j;
+        }
     }
 }

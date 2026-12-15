@@ -9,9 +9,9 @@ import android.webkit.CookieManager;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-public final class j extends FrameLayout implements ewb {
+public final class j extends FrameLayout implements gwb {
     public final i a;
-    public final k9d b;
+    public final m9d b;
     public yw c;
     public yw d;
     public int e;
@@ -30,9 +30,9 @@ public final class j extends FrameLayout implements ewb {
         this.x = ayVar;
         setWillNotDraw(false);
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            k9d k9dVar = new k9d(activity, false, new nv(this));
-            this.b = k9dVar;
-            addView(k9dVar);
+            m9d m9dVar = new m9d(activity, false, new nv(this));
+            this.b = m9dVar;
+            addView(m9dVar);
             oVar.O.add(this);
             i iVar = new i(this, activity);
             this.a = iVar;
@@ -62,13 +62,13 @@ public final class j extends FrameLayout implements ewb {
                     iVar.destroy();
                 }
             } catch (Exception e) {
-                bg4.g(e, true);
+                cg4.g(e, true);
             }
         }
         this.w = null;
-        k9d k9dVar = this.b;
-        if (k9dVar != null) {
-            k9dVar.b();
+        m9d m9dVar = this.b;
+        if (m9dVar != null) {
+            m9dVar.b();
         }
     }
 
@@ -141,7 +141,7 @@ public final class j extends FrameLayout implements ewb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(hi6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(ii6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -160,10 +160,10 @@ public final class j extends FrameLayout implements ewb {
             int i5 = this.n;
             iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
         }
-        k9d k9dVar = this.b;
-        if (k9dVar != null && k9dVar.getParent() == this) {
+        m9d m9dVar = this.b;
+        if (m9dVar != null && m9dVar.getParent() == this) {
             int i6 = this.n;
-            k9dVar.layout(i6, 0, k9dVar.getMeasuredWidth() + i6, k9dVar.getMeasuredHeight());
+            m9dVar.layout(i6, 0, m9dVar.getMeasuredWidth() + i6, m9dVar.getMeasuredHeight());
         }
     }
 

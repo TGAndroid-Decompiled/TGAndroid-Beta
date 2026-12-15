@@ -66,20 +66,20 @@ public abstract class yg0 implements qz2, n03, Serializable {
             if (i >= 0) {
                 i3 = bc3Var.l()[i];
             }
-            nn7 nn7Var = oqd.b;
-            nn7 nn7Var2 = oqd.a;
-            if (nn7Var == null) {
+            on7 on7Var = qqd.b;
+            on7 on7Var2 = qqd.a;
+            if (on7Var == null) {
                 try {
-                    nn7 nn7Var3 = new nn7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                    oqd.b = nn7Var3;
-                    nn7Var = nn7Var3;
+                    on7 on7Var3 = new on7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
+                    qqd.b = on7Var3;
+                    on7Var = on7Var3;
                 } catch (Exception unused2) {
-                    oqd.b = nn7Var2;
-                    nn7Var = nn7Var2;
+                    qqd.b = on7Var2;
+                    on7Var = on7Var2;
                 }
             }
-            if (nn7Var != nn7Var2 && (method = nn7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = nn7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
-                Method method3 = nn7Var.c;
+            if (on7Var != on7Var2 && (method = on7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = on7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
+                Method method3 = on7Var.c;
                 if (method3 != null) {
                     obj = method3.invoke(invoke2, null);
                 } else {
@@ -100,8 +100,8 @@ public abstract class yg0 implements qz2, n03, Serializable {
     }
 
     public Object invokeSuspend(Object obj) {
-        a9f.b(obj);
-        return mjc.a;
+        c9f.b(obj);
+        return ojc.a;
     }
 
     @Override
@@ -116,7 +116,7 @@ public abstract class yg0 implements qz2, n03, Serializable {
                     return;
                 }
             } catch (Throwable th) {
-                obj = new an9(th);
+                obj = new bn9(th);
             }
             yg0Var.releaseIntercepted();
             if (qz2Var instanceof yg0) {

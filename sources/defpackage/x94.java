@@ -1,24 +1,14 @@
 package defpackage;
 public final class x94 {
-    public boolean a;
-    public ho8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final aua d;
 
-    public x94(ho8 ho8Var) {
-        this.b = ho8Var;
-    }
-
-    public final void a(int i) {
-        boolean z;
-        boolean z2 = this.a;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a = z2 | z;
-        this.c += i;
+    public x94(int i, int i2, int i3, aua auaVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = auaVar;
     }
 }

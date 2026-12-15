@@ -1,4 +1,12 @@
 package defpackage;
-public interface sj9 {
-    void u(long j, s68 s68Var);
+
+import java.util.ArrayList;
+public final class sj9 implements Comparable {
+    public long b = -9223372036854775807L;
+    public final ArrayList a = new ArrayList();
+
+    @Override
+    public final int compareTo(Object obj) {
+        return Long.compare(this.b, ((sj9) obj).b);
+    }
 }

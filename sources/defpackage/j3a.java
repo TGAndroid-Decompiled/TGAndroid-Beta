@@ -1,164 +1,95 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-public final class j3a extends Dialog {
-    public static final int P = 0;
-    public ViewGroup E;
-    public Drawable F;
-    public rm0 G;
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public boolean M;
-    public boolean N;
-    public ValueAnimator O;
-    public final Context a;
-    public final yxb b;
-    public Bitmap c;
-    public BitmapShader d;
-    public Paint e;
-    public Matrix f;
-    public final h55 h;
-    public final tm0 n;
-    public float r;
-    public final s86 s;
-    public final mwa w;
-    public s06 x;
-    public FrameLayout y;
+import android.text.StaticLayout;
+public final class j3a extends Drawable {
+    public int a = 255;
+    public final wc6 b;
+    public final int[] c;
+    public final yd2 d;
+    public final int[] e;
+    public final Bitmap f;
+    public final RectF g;
+    public final Paint h;
+    public final Paint i;
+    public final StaticLayout j;
 
-    public j3a(Context context, yxb yxbVar) {
-        super(context, 2131755352);
-        this.K = 1.0f;
-        this.L = 1.0f;
-        this.N = false;
-        this.a = context;
-        this.b = yxbVar;
-        s86 s86Var = new s86((byte) 18, context, this);
-        this.s = s86Var;
-        s86Var.setOnClickListener(new pu8(this, (byte) 15));
-        mwa mwaVar = new mwa(context, null);
-        this.w = mwaVar;
-        mwaVar.setClipToPadding(false);
-        s86Var.addView(mwaVar, h3f.e(-1, -1, 119));
-        h55 h55Var = new h55();
-        this.h = h55Var;
-        tm0 tm0Var = new tm0(h55Var, h55Var, h55Var);
-        this.n = tm0Var;
-        tm0Var.h = new gtc(s86Var);
-        tm0Var.i = s86Var;
-        iv8 iv8Var = new iv8(this, (byte) 11);
-        WeakHashMap weakHashMap = rrc.a;
-        jrc.i(s86Var, iv8Var);
+    public j3a(wc6 wc6Var, int[] iArr, yd2 yd2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
+        this.b = wc6Var;
+        this.c = iArr;
+        this.d = yd2Var;
+        this.e = iArr2;
+        this.f = bitmap;
+        this.g = rectF;
+        this.h = paint;
+        this.i = paint2;
+        this.j = staticLayout;
     }
 
-    public static void d(qmc qmcVar) {
-        bm.m2(new hp9(qmcVar, (byte) 3), 15.0f);
-    }
-
-    public final void a(Runnable runnable, boolean z) {
-        float f;
-        ValueAnimator valueAnimator = this.O;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.a <= 0) {
+            return;
         }
-        float f2 = this.r;
-        if (z) {
-            f = 1.0f;
+        RectF rectF = bm.P;
+        rectF.set(getBounds());
+        float f = rectF.left;
+        CornerPathEffect cornerPathEffect = wc6.w;
+        rectF.left = f - (bm.M(5.0f) / 2.0f);
+        canvas.save();
+        canvas.saveLayerAlpha(rectF, this.a, 31);
+        int[] iArr = this.c;
+        canvas.translate(iArr[0], iArr[1]);
+        wc6 wc6Var = this.b;
+        yd2 yd2Var = this.d;
+        if (yd2Var != null && yd2Var.K0()) {
+            aa7 aa7Var = yd2Var.Q6;
+            if (aa7Var != null && aa7Var.c != null) {
+                canvas.save();
+                yd2Var.setBackgroundTopY(true);
+                canvas.translate(0.0f, -yd2Var.Q6.r);
+                canvas.drawPaint(yd2Var.Q6.c);
+                canvas.restore();
+            } else {
+                canvas.translate(-iArr[0], -iArr[1]);
+                int[] iArr2 = this.e;
+                canvas.translate(iArr2[0], yd2Var.getPaddingTop() + iArr2[1]);
+                yd2Var.L0(canvas, true, false);
+                canvas.translate(-iArr2[0], (-iArr2[1]) - yd2Var.getPaddingTop());
+                canvas.translate(iArr[0], iArr[1]);
+            }
+            Bitmap bitmap = this.f;
+            if (bitmap != null) {
+                canvas.save();
+                RectF rectF2 = this.g;
+                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
+                canvas.restore();
+            }
         } else {
-            f = 0.0f;
+            canvas.drawPath(wc6Var, this.i);
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.O = ofFloat;
-        ofFloat.addUpdateListener(new e29(this, (byte) 19));
-        this.O.addListener(new nx(this, z, runnable, (byte) 11));
-        this.O.setInterpolator(f73.h);
-        this.O.setDuration(350L);
-        this.O.start();
-    }
-
-    public final void b() {
-        super.dismiss();
-    }
-
-    public final void c() {
-        super.dismiss();
+        canvas.clipPath(wc6Var);
+        this.j.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void dismiss() {
-        if (this.N) {
-            return;
-        }
-        this.N = true;
-        a(new ln1(this, (byte) 3), false);
-        this.s.invalidate();
-    }
-
-    public final void e(s06 s06Var) {
-        int i = cyb.y8;
-        yxb yxbVar = this.b;
-        s06Var.W(cyb.p1(0.06f, cyb.u0(i, yxbVar)));
-        s06Var.T(this.n, q4e.k(yxbVar), false);
-        this.x = s06Var;
-        this.E = s06Var.H;
-        FrameLayout frameLayout = new FrameLayout(this.a);
-        this.y = frameLayout;
-        frameLayout.addView(this.E, h3f.c(-2.0f, -2));
-        this.w.addView(this.y, h3f.c(-2.0f, -2));
-    }
-
-    public final void f(defpackage.yd2 r29, android.text.style.CharacterStyle r30, android.text.SpannableString r31, boolean r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j3a.f(yd2, android.text.style.CharacterStyle, android.text.SpannableString, boolean):void");
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final boolean isShowing() {
-        return !this.N;
+    public final void setAlpha(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(2131755178);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        s86 s86Var = this.s;
-        setContentView(s86Var, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = 119;
-        attributes.dimAmount = 0.0f;
-        attributes.softInputMode = 16;
-        attributes.flags = (attributes.flags & (-3)) | (-1945959040);
-        bm.m(attributes);
-        window.setAttributes(attributes);
-        s86Var.setSystemUiVisibility(256);
-        bm.m3(s86Var, !cyb.I.o());
-    }
-
-    @Override
-    public final void show() {
-        if (!bm.N1(getContext())) {
-            return;
-        }
-        super.show();
-        d(new fr8(this, (byte) 16));
-        a(null, true);
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -9,14 +9,14 @@ public final class ws0 {
     }
 
     public final void a() {
-        l45 l45Var;
+        m45 m45Var;
         zs0 zs0Var = this.a;
         us0 us0Var = zs0Var.n;
-        l45Var = ((e) zs0Var).glassEngine;
-        l45Var.g();
-        m7a m7aVar = zs0Var.c;
-        if (m7aVar != null) {
-            m7aVar.invalidate();
+        m45Var = ((e) zs0Var).glassEngine;
+        m45Var.g();
+        n7a n7aVar = zs0Var.c;
+        if (n7aVar != null) {
+            n7aVar.invalidate();
         }
         if (zs0Var.s == null) {
             bm.r(us0Var);

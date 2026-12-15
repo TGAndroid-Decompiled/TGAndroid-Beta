@@ -1,14 +1,26 @@
 package defpackage;
-public abstract class fuf {
-    public static final euf a = new Object();
-    public static final euf b;
 
-    static {
-        euf eufVar = null;
-        try {
-            eufVar = (euf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import android.content.Context;
+import java.util.ArrayList;
+public final class fuf implements euf {
+    public final ArrayList a;
+
+    public fuf(Context context, ytf ytfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ytfVar.getClass();
+        arrayList.add(new puf(context, ytfVar));
+    }
+
+    @Override
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((euf) obj).a(oyVar);
         }
-        b = eufVar;
     }
 }

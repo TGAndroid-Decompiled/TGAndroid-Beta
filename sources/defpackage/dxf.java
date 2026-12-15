@@ -1,54 +1,88 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
-public final class dxf extends c4 {
-    public static final Parcelable.Creator<dxf> CREATOR = new nvf((byte) 14);
-    public final lxe a;
-    public final long b;
-    public final int c;
-    public final String d;
-    public final mle e;
-    public final boolean f;
-    public final int h;
-    public final int n;
-    public final String r;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.RemoteException;
+import com.google.android.gms.cast.CastDevice;
+public final class dxf extends z55 {
+    public static final cl6 I = new cl6("CastClientImplCxless", null);
+    public final CastDevice F;
+    public final Bundle G;
+    public final String H;
 
-    public dxf(lxe lxeVar, long j, int i, String str, mle mleVar, boolean z, int i2, int i3, String str2) {
-        this.a = lxeVar;
-        this.b = j;
-        this.c = i;
-        this.d = str;
-        this.e = mleVar;
-        this.f = z;
-        this.h = i2;
-        this.n = i3;
-        this.r = str2;
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
+    public dxf(Context context, Looper looper, hh4 hh4Var, CastDevice castDevice, Bundle bundle, String str, g65 g65Var, h65 h65Var) {
+        super(10, hh4Var, g65Var, h65Var, context, looper);
+        this.F = castDevice;
+        this.G = bundle;
+        this.H = str;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.k(parcel, 1, this.a, i);
-        m9f.q(parcel, 2, 8);
-        parcel.writeLong(this.b);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        m9f.l(parcel, 4, this.d);
-        m9f.k(parcel, 5, this.e, i);
-        m9f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        m9f.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        m9f.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        m9f.l(parcel, 9, this.r);
-        m9f.s(parcel, r);
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
+        if (queryLocalInterface instanceof smd) {
+            return (smd) queryLocalInterface;
+        }
+        return new smd(iBinder);
+    }
+
+    @Override
+    public final void c() {
+        try {
+            try {
+                ((smd) k()).Z();
+            } finally {
+                super.c();
+            }
+        } catch (RemoteException | IllegalStateException e) {
+            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
+        }
+    }
+
+    @Override
+    public final yb4[] f() {
+        return fud.e;
+    }
+
+    @Override
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        I.b("getRemoteService()", new Object[0]);
+        CastDevice castDevice = this.F;
+        castDevice.getClass();
+        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
+        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
+        bundle.putString("connectionless_client_record_id", this.H);
+        Bundle bundle2 = this.G;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 19390000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastDeviceController";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

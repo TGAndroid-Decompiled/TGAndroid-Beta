@@ -46,10 +46,10 @@ public final class h51 {
         c(null);
     }
 
-    public final void c(xmc xmcVar) {
+    public final void c(zmc zmcVar) {
         boolean z;
-        if (xmcVar != null) {
-            this.d.add(xmcVar);
+        if (zmcVar != null) {
+            this.d.add(zmcVar);
         }
         if (!this.e) {
             if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
@@ -70,12 +70,12 @@ public final class h51 {
             ArrayList arrayList = this.d;
             if (i < arrayList.size()) {
                 if (arrayList.get(i) != null) {
-                    ((xmc) arrayList.get(i)).a(this.c);
+                    ((zmc) arrayList.get(i)).a(this.c);
                 }
                 i++;
             } else {
                 arrayList.clear();
-                rv7.f(this.a).k(rv7.d4, new Object[0]);
+                sv7.f(this.a).k(sv7.d4, new Object[0]);
                 return;
             }
         }

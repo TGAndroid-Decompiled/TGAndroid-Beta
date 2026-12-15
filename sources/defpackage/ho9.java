@@ -1,10 +1,4 @@
 package defpackage;
-public final class ho9 {
-    public static long a = 1;
-
-    public static long a() {
-        long j = a;
-        a = 1 + j;
-        return j;
-    }
+public interface ho9 {
+    t06 d(zo9 zo9Var);
 }

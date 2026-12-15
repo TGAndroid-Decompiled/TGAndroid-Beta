@@ -2,31 +2,48 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.ArrayList;
 import java.util.Arrays;
 public final class c79 extends c4 {
-    public static final Parcelable.Creator<c79> CREATOR = new mkd((byte) 28);
-    public final f79 a;
-    public final f71 b;
+    public static final Parcelable.Creator<c79> CREATOR;
+    public final g79 a;
+    public final iqe b;
+    public final ArrayList c;
 
-    public c79(String str, int i) {
-        j7f.h(str);
+    static {
+        gyd.y(2, tzd.a, tzd.b);
+        CREATOR = new okd((byte) 27);
+    }
+
+    public c79(String str, byte[] bArr, ArrayList arrayList) {
+        iqe iqeVar = iqe.c;
+        iqe o = iqe.o(bArr.length, bArr);
+        l7f.h(str);
         try {
-            this.a = f79.a(str);
-            try {
-                this.b = f71.a(i);
-            } catch (e71 e) {
-                throw new IllegalArgumentException(e);
-            }
-        } catch (e79 e2) {
-            throw new IllegalArgumentException(e2);
+            this.a = g79.a(str);
+            this.b = o;
+            this.c = arrayList;
+        } catch (f79 e) {
+            throw new IllegalArgumentException(e);
         }
     }
 
     public final boolean equals(Object obj) {
         if (obj instanceof c79) {
             c79 c79Var = (c79) obj;
-            if (this.a.equals(c79Var.a) && this.b.equals(c79Var.b)) {
-                return true;
+            ArrayList arrayList = c79Var.c;
+            if (this.a.equals(c79Var.a) && j6f.a(this.b, c79Var.b)) {
+                ArrayList arrayList2 = this.c;
+                if (arrayList2 == null) {
+                    if (arrayList == null) {
+                        return true;
+                    }
+                    return false;
+                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                    return true;
+                } else {
+                    return false;
+                }
             }
             return false;
         }
@@ -34,19 +51,22 @@ public final class c79 extends c4 {
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
     }
 
     public final String toString() {
-        return o40.k("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+        String valueOf = String.valueOf(this.a);
+        String b = u3e.b(this.b.p());
+        return o40.l(l4c.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
+        int r = o9f.r(parcel, 20293);
         this.a.getClass();
-        m9f.l(parcel, 2, "public-key");
-        m9f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
-        m9f.s(parcel, r);
+        o9f.l(parcel, 2, "public-key");
+        o9f.c(parcel, 3, this.b.p());
+        o9f.p(parcel, 4, this.c);
+        o9f.s(parcel, r);
     }
 }

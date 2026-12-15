@@ -1,19 +1,33 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class xk7 implements Runnable {
     public final byte a;
-    public final zl7 b;
-    public final long c;
-    public final boolean d;
+    public final am7 b;
+    public final TLRPC.TL_chatFull c;
 
-    public xk7(zl7 zl7Var, long j, boolean z, byte b) {
+    public xk7(am7 am7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
         this.a = b;
-        this.b = zl7Var;
-        this.c = j;
-        this.d = z;
+        this.b = am7Var;
+        this.c = tL_chatFull;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xk7.run():void");
+        byte b = this.a;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        am7 am7Var = this.b;
+        switch (b) {
+            case 0:
+                sv7 notificationCenter = am7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
+                return;
+            default:
+                sv7 notificationCenter2 = am7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
+                return;
+        }
     }
 }

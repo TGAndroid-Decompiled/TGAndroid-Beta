@@ -1,30 +1,40 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class nkb implements DialogInterface.OnDismissListener {
+import android.animation.ValueAnimator;
+public final class nkb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final ulb b;
+    public final xlb b;
 
-    public nkb(ulb ulbVar, byte b) {
+    public nkb(xlb xlbVar, byte b) {
         this.a = b;
-        this.b = ulbVar;
+        this.b = xlbVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ulb ulbVar = this.b;
+        xlb xlbVar = this.b;
         switch (b) {
             case 0:
-                ulbVar.Y0.x(3, false);
-                ulbVar.r0 = null;
+                xlbVar.N0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                xlbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 2:
+                xlbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 3:
+                xlbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 4:
+                xlbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                jlb jlbVar = ulbVar.Y0;
-                if (jlbVar != null) {
-                    jlbVar.x(4, false);
-                    return;
-                }
+                xlbVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xlbVar.m();
+                xlbVar.r.invalidate();
+                xlbVar.n.invalidate();
                 return;
         }
     }

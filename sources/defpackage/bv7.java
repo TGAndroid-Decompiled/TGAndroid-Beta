@@ -1,11 +1,17 @@
 package defpackage;
+public final class bv7 extends de9 {
+    public static final bv7 c;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class bv7 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(de9.b);
+    }
+
+    public static bv7 a() {
+        if (de9.a) {
+            return new Exception();
+        }
+        return c;
+    }
 }

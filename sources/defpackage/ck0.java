@@ -15,14 +15,14 @@ public final class ck0 implements Runnable {
         switch (b) {
             case 0:
                 wk0 wk0Var = lk0Var.m0;
-                e4e e4eVar = wk0Var.c;
-                e4e e4eVar2 = e4eVar;
-                if (e4eVar == null) {
+                g4e g4eVar = wk0Var.c;
+                g4e g4eVar2 = g4eVar;
+                if (g4eVar == null) {
                     ?? obj = new Object();
                     wk0Var.c = obj;
-                    e4eVar2 = obj;
+                    g4eVar2 = obj;
                 }
-                e4eVar2.b();
+                g4eVar2.b();
                 return;
             default:
                 lk0Var.m0.u = false;

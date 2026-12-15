@@ -90,11 +90,11 @@ public abstract class up2 {
             if (nf1Var.b() >= 24) {
                 return nf1Var.f(24);
             }
-            throw v68.a("AAC header insufficient data", null);
+            throw w68.a("AAC header insufficient data", null);
         } else if (f < 13) {
             return b[f];
         } else {
-            throw v68.a("AAC header wrong Sampling Frequency Index", null);
+            throw w68.a("AAC header wrong Sampling Frequency Index", null);
         }
     }
 
@@ -141,7 +141,7 @@ public abstract class up2 {
         }
         int f2 = f(nf1Var);
         int f3 = nf1Var.f(4);
-        String j = ps9.j(f, "mp4a.40.");
+        String j = qs9.j(f, "mp4a.40.");
         if (f == 5 || f == 29) {
             f2 = f(nf1Var);
             int f4 = nf1Var.f(5);
@@ -163,11 +163,11 @@ public abstract class up2 {
                     case 23:
                         break;
                     default:
-                        throw v68.d("Unsupported audio object type: " + f);
+                        throw w68.d("Unsupported audio object type: " + f);
                 }
             }
             if (nf1Var.e()) {
-                jqd.f("AacUtil", "Unexpected frameLengthFlag = 1");
+                lqd.f("AacUtil", "Unexpected frameLengthFlag = 1");
             }
             if (nf1Var.e()) {
                 nf1Var.n(14);
@@ -195,11 +195,11 @@ public abstract class up2 {
                     case 23:
                         int f5 = nf1Var.f(2);
                         if (f5 == 2 || f5 == 3) {
-                            throw v68.d("Unsupported epConfig: " + f5);
+                            throw w68.d("Unsupported epConfig: " + f5);
                         }
                 }
             } else {
-                xad.b();
+                zad.b();
                 return null;
             }
         }
@@ -211,7 +211,7 @@ public abstract class up2 {
             obj.c = j;
             return obj;
         }
-        throw v68.a(null, null);
+        throw w68.a(null, null);
     }
 
     public static String k(String str) {

@@ -1,90 +1,68 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.WeakHashMap;
-public final class ja4 extends xi9 {
-    public final ka4 e;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class ja4 extends LinearLayout {
+    public final ImageView a;
+    public final gd6 b;
+    public final gd6 c;
 
-    public ja4(ka4 ka4Var) {
-        super((byte) 3);
-        this.e = ka4Var;
-    }
-
-    @Override
-    public final v4 H(int i) {
-        return new v4(AccessibilityNodeInfo.obtain(this.e.j(i).a));
-    }
-
-    @Override
-    public final v4 N(int i) {
-        int i2;
-        ka4 ka4Var = this.e;
-        if (i == 2) {
-            i2 = ka4Var.k;
+    public ja4(int i, ayb aybVar, Context context) {
+        super(context);
+        float f;
+        float f2;
+        setOrientation(0);
+        if (i == 1) {
+            f = 11.0f;
         } else {
-            i2 = ka4Var.l;
+            f = 32.0f;
         }
-        if (i2 == Integer.MIN_VALUE) {
-            return null;
+        int M = bm.M(f);
+        int M2 = bm.M(i == 1 ? 11.0f : 32.0f);
+        if (i == 1) {
+            f2 = 8.0f;
+        } else {
+            f2 = 12.0f;
         }
-        return H(i2);
+        setPadding(M, 0, M2, bm.M(f2));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        int i2 = eyb.A6;
+        gzb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, j3f.t(24, 24, 51, 0, 6, 16, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        gd6 gd6Var = new gd6(context, null);
+        this.b = gd6Var;
+        gd6Var.setTypeface(bm.o());
+        gd6Var.setTextSize(1, 14.0f);
+        gzb.X(gd6Var, i2, aybVar);
+        int i3 = eyb.Rc;
+        gzb.G(gd6Var, i3, aybVar);
+        linearLayout.addView(gd6Var, j3f.t(-1, -2, 7, 0, 0, 0, 3));
+        gd6 gd6Var2 = new gd6(context, null);
+        this.c = gd6Var2;
+        gd6Var2.setTextSize(1, 14.0f);
+        gzb.X(gd6Var2, eyb.t6, aybVar);
+        gzb.G(gd6Var2, i3, aybVar);
+        linearLayout.addView(gd6Var2, j3f.r(-1, -2, 7));
+        addView(linearLayout, j3f.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
     }
 
-    @Override
-    public final boolean Q(int i, int i2, Bundle bundle) {
-        int i3;
-        int i4;
-        ka4 ka4Var = this.e;
-        View view = ka4Var.i;
-        if (i != -1) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 != 64) {
-                        if (i2 != 128) {
-                            return ka4Var.k(i, i2);
-                        }
-                        if (ka4Var.k != i) {
-                            return false;
-                        }
-                        ka4Var.k = Integer.MIN_VALUE;
-                        view.invalidate();
-                        ka4Var.m(i, 65536);
-                        return true;
-                    }
-                    AccessibilityManager accessibilityManager = ka4Var.h;
-                    if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = ka4Var.k) != i) {
-                        if (i4 != Integer.MIN_VALUE) {
-                            ka4Var.k = Integer.MIN_VALUE;
-                            view.invalidate();
-                            ka4Var.m(i4, 65536);
-                        }
-                        ka4Var.k = i;
-                        view.invalidate();
-                        ka4Var.m(i, 32768);
-                        return true;
-                    }
-                } else if (ka4Var.l != i) {
-                    return false;
-                } else {
-                    ka4Var.l = Integer.MIN_VALUE;
-                    ka4Var.m(i, 8);
-                    return true;
-                }
-            } else if ((view.isFocused() || view.requestFocus()) && (i3 = ka4Var.l) != i) {
-                if (i3 != Integer.MIN_VALUE) {
-                    ka4Var.l = Integer.MIN_VALUE;
-                    ka4Var.m(i3, 8);
-                }
-                ka4Var.l = i;
-                ka4Var.m(i, 8);
-                return true;
-            }
-            return false;
-        }
-        WeakHashMap weakHashMap = rrc.a;
-        return view.performAccessibilityAction(i2, bundle);
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.a.setImageResource(i);
+        this.b.setText(charSequence);
+        this.c.setText(charSequence2);
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

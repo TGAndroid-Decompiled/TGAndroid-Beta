@@ -1,34 +1,31 @@
 package defpackage;
-public abstract class dqd {
-    public static final Class a;
-    public static final boolean b;
 
-    static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class dqd extends c4 {
+    public static final Parcelable.Creator<dqd> CREATOR = new fpd((byte) 7);
+    public final String a;
+
+    public dqd(String str) {
+        this.a = str;
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof dqd)) {
+            return false;
         }
-        return false;
+        return j6f.a(this.a, ((dqd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 1, this.a);
+        o9f.s(parcel, r);
     }
 }

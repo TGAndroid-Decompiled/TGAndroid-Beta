@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-public final class vz1 implements xl8 {
+public final class vz1 implements yl8 {
     public boolean a;
     public final Object b;
     public final Object c;
-    public final tu6 d;
+    public final uu6 d;
     public final xz1 e;
 
-    public vz1(xz1 xz1Var, Object obj, Object obj2, tu6 tu6Var) {
+    public vz1(xz1 xz1Var, Object obj, Object obj2, uu6 uu6Var) {
         this.e = xz1Var;
         this.b = obj;
         this.c = obj2;
-        this.d = tu6Var;
+        this.d = uu6Var;
     }
 
     @Override
@@ -24,7 +24,7 @@ public final class vz1 implements xl8 {
     }
 
     @Override
-    public final int D(int i, xoc xocVar) {
+    public final int D(int i, zoc zocVar) {
         return 0;
     }
 
@@ -54,12 +54,12 @@ public final class vz1 implements xl8 {
     }
 
     @Override
-    public final void L(int i, xoc xocVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, zoc zocVar, boolean z, int i2, int i3, boolean z2) {
         this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
     }
 
     @Override
-    public final yl8 M(ab7 ab7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         return null;
     }
 
@@ -104,7 +104,7 @@ public final class vz1 implements xl8 {
     }
 
     @Override
-    public final ab7 V() {
+    public final bb7 V() {
         return null;
     }
 
@@ -143,13 +143,13 @@ public final class vz1 implements xl8 {
         xc1 xc1Var;
         hd1 d0 = PhotoViewer.r0().d0();
         if (d0 != null && (xc1Var = d0.f) != null) {
-            ex3 ex3Var = xc1Var.a;
-            ex3Var.requestFocus();
-            kx3 kx3Var = xc1Var.Q;
-            if (kx3Var != null) {
-                ((b32) ((akd) kx3Var).a).w(ex3Var);
+            fx3 fx3Var = xc1Var.a;
+            fx3Var.requestFocus();
+            lx3 lx3Var = xc1Var.Q;
+            if (lx3Var != null) {
+                ((b32) ((ckd) lx3Var).a).w(fx3Var);
             } else {
-                bm.H3(ex3Var);
+                bm.H3(fx3Var);
             }
         }
     }
@@ -165,7 +165,7 @@ public final class vz1 implements xl8 {
     }
 
     @Override
-    public final vt5 k(int i) {
+    public final wt5 k(int i) {
         return null;
     }
 
@@ -266,7 +266,7 @@ public final class vz1 implements xl8 {
     }
 
     @Override
-    public final void c(xoc xocVar) {
+    public final void c(zoc zocVar) {
     }
 
     @Override

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class m68 {
+public interface m68 {
 }

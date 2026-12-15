@@ -3,49 +3,65 @@ package defpackage;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.RectF;
-public final class gt9 extends ys9 {
+public final class gt9 extends zs9 {
     public final Paint Z;
 
-    public gt9(cu9 cu9Var, Rect rect, int i) {
-        super(cu9Var, rect, i);
+    public gt9(du9 du9Var, Rect rect, int i) {
+        super(du9Var, rect, i);
         this.Z = new Paint(1);
     }
 
     @Override
     public final int J() {
         Rect rect = this.b;
-        return bm.M(12.0f) + rect.top + rect.bottom;
+        return qs9.v(6.0f, rect.top, 1) + rect.bottom;
     }
 
     @Override
     public final int L() {
-        return bm.M(32.0f);
+        Rect rect = this.b;
+        return bm.M(32.0f) + rect.left + rect.right;
     }
 
     @Override
     public final void X(Canvas canvas) {
         int i;
-        cu9 cu9Var = this.a;
-        int i2 = cu9Var.C;
-        int i3 = cu9Var.S;
-        int i4 = i2 + i3 + cu9Var.T;
-        Rect rect = this.b;
-        int i5 = rect.left;
-        int i6 = (i4 - i5) - rect.right;
-        int i7 = i6 / 2;
-        float f = (((i6 - i7) / 2.0f) - i3) + i5;
-        float M = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
-        if (cu9Var.D()) {
-            i = cyb.fl;
+        int i2;
+        float f;
+        du9 du9Var = this.a;
+        if (du9Var.D()) {
+            i = eyb.pl;
         } else {
-            i = cyb.el;
+            i = eyb.ol;
         }
-        int u0 = cyb.u0(i, cu9Var.D);
+        int u0 = eyb.u0(i, du9Var.D);
         Paint paint = this.Z;
         paint.setColor(u0);
-        RectF rectF = bm.P;
-        rectF.set(f, M, i7 + f, bm.M(1.0f) + M);
-        canvas.drawRoundRect(rectF, bm.M(0.5f), bm.M(0.5f), paint);
+        float f2 = -du9Var.S;
+        int i3 = du9Var.C + du9Var.T;
+        Rect rect = this.b;
+        float f3 = (i3 - rect.left) - rect.right;
+        float f4 = 0.0f;
+        if (du9Var.s) {
+            if (this.U) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            if (this.T) {
+                f4 = 1.0f;
+            }
+            f4 = bm.U1(f, f4, du9Var.t);
+        } else if (this.T) {
+            f4 = 1.0f;
+        }
+        ft9 ft9Var = this.O;
+        if (ft9Var != null) {
+            i2 = ft9Var.b.bottom;
+        } else {
+            i2 = 0;
+        }
+        float U1 = bm.U1((-1.0f) - i2, bm.M(6.0f), f4);
+        canvas.drawRect(f2, U1, f3, U1 + 1.0f, paint);
     }
 }

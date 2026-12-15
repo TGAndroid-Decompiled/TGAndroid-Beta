@@ -1,23 +1,29 @@
 package defpackage;
+public final class mi9 extends lv5 {
+    public final transient dv5 d;
+    public final transient ni9 e;
 
-import j$.util.Objects;
-public final class mi9 extends yu5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    public mi9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public mi9(dv5 dv5Var, ni9 ni9Var) {
+        this.d = dv5Var;
+        this.e = ni9Var;
     }
 
     @Override
-    public final Object get(int i) {
-        k7f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final boolean contains(Object obj) {
+        if (this.d.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final zu5 h() {
+        return this.e;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return this.e.i(i, objArr);
     }
 
     @Override
@@ -26,7 +32,12 @@ public final class mi9 extends yu5 {
     }
 
     @Override
+    public final dkc iterator() {
+        return this.e.listIterator(0);
+    }
+
+    @Override
     public final int size() {
-        return this.e;
+        return this.d.size();
     }
 }

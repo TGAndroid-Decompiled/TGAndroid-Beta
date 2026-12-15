@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class bt1 extends ekc {
+public final class bt1 extends gkc {
     public final gw1 d0;
 
     public bt1(gw1 gw1Var, Context context) {
@@ -10,7 +10,7 @@ public final class bt1 extends ekc {
     }
 
     @Override
-    public final yxb getResourceProvider() {
+    public final ayb getResourceProvider() {
         return this.d0.Ga;
     }
 }

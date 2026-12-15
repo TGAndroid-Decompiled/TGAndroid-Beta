@@ -1,85 +1,152 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class b9b extends LinearLayout {
-    public final int a;
-    public final yxb b;
-    public final mf0 c;
-    public final vva d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final TextView n;
-    public boolean r;
-    public boolean s;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class b9b extends hic {
+    public static final int b = 0;
 
-    public b9b(int i, yxb yxbVar, Context context) {
-        super(context);
-        this.a = i;
-        this.b = yxbVar;
-        setOrientation(0);
-        mf0 mf0Var = new mf0(context);
-        this.c = mf0Var;
-        mf0Var.setRoundRadius(bm.M(46.0f));
-        addView(mf0Var, h3f.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, h3f.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
-        vva vvaVar = new vva(context);
-        this.d = vvaVar;
-        int i2 = cyb.A6;
-        ezb.W(vvaVar, i2, yxbVar);
-        vvaVar.setTextSize(16);
-        vvaVar.setTypeface(bm.o());
-        rv7.i(vvaVar);
-        linearLayout.addView(vvaVar, h3f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        ezb.X(textView, i2, yxbVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setVisibility(8);
-        TextView m = ct8.m(linearLayout, textView, h3f.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
-        this.f = m;
-        int i3 = cyb.t6;
-        ezb.X(m, i3, yxbVar);
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, h3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        addView(linearLayout2, h3f.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        zu2.s(textView2, i2, yxbVar, 1, 16.0f);
-        textView2.setGravity(5);
-        TextView m2 = ct8.m(linearLayout2, textView2, h3f.t(-1, -2, 5, 0, 0, 0, 1), context);
-        this.n = m2;
-        ezb.X(m2, i3, yxbVar);
-        m2.setTextSize(1, 13.0f);
-        m2.setGravity(5);
-        linearLayout2.addView(m2, h3f.t(-1, -2, 5, 0, 0, 0, 0));
+    static {
+        hic.h(new hic());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), cyb.h0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        String r;
+        boolean z2;
+        boolean z3;
+        long j;
         float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.r) {
-            f = 68.0f;
+        int i;
+        c9b c9bVar = (c9b) view;
+        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) iicVar.H;
+        wva wvaVar = c9bVar.d;
+        mf0 mf0Var = c9bVar.c;
+        ayb aybVar = c9bVar.b;
+        TextView textView = c9bVar.f;
+        TextView textView2 = c9bVar.e;
+        TextView textView3 = c9bVar.h;
+        TextView textView4 = c9bVar.n;
+        long n = si3.n(starsSubscription.peer);
+        c9bVar.r = !TextUtils.isEmpty(starsSubscription.title);
+        int i2 = (n > 0L ? 1 : (n == 0L ? 0 : -1));
+        int i3 = c9bVar.a;
+        if (i2 < 0) {
+            TLRPC.Chat M0 = mj7.s1(i3).M0(Long.valueOf(-n));
+            ad0 ad0Var = new ad0((ayb) null);
+            ad0Var.p(M0);
+            mf0Var.g(M0, ad0Var);
+            if (M0 != null) {
+                r = M0.title;
+            } else {
+                r = null;
+            }
+            z2 = false;
         } else {
-            f = 58.0f;
+            TLRPC.User X1 = mj7.s1(i3).X1(Long.valueOf(n));
+            ad0 ad0Var2 = new ad0((ayb) null);
+            ad0Var2.q(X1);
+            mf0Var.g(X1, ad0Var2);
+            r = tlc.r(X1);
+            z2 = !tlc.v(X1);
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(bm.M(f), 1073741824));
+        long currentTime = ConnectionsManager.getInstance(i3).getCurrentTime();
+        wvaVar.l(o40.f(wvaVar, r, false, null, 0), false);
+        if (!TextUtils.isEmpty(starsSubscription.title)) {
+            textView2.setVisibility(0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            if (starsSubscription.photo != null) {
+                bu5 bu5Var = new bu5(14.0f, i3, textView2);
+                bu5Var.a(4.0f);
+                bu5Var.f = false;
+                SpannableString spannableString = new SpannableString("x");
+                z3 = z2;
+                j = currentTime;
+                spannableString.setSpan(bu5Var, 0, 1, 33);
+                bu5Var.b.d0(tt5.p(n8d.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
+                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
+            } else {
+                z3 = z2;
+                j = currentTime;
+            }
+            spannableStringBuilder.append(o40.f(wvaVar, starsSubscription.title, false, null, 0));
+            textView2.setText(spannableStringBuilder);
+        } else {
+            z3 = z2;
+            j = currentTime;
+            textView2.setVisibility(8);
+        }
+        if (c9bVar.r) {
+            f = 13.0f;
+        } else {
+            f = 14.0f;
+        }
+        textView.setTextSize(1, f);
+        int i4 = 2131744550;
+        if (!starsSubscription.canceled && !starsSubscription.bot_canceled) {
+            long j2 = starsSubscription.until_date;
+            if (j2 < j) {
+                textView.setText(ii6.a0(null, null, 2131744550, ii6.u(j2, false)));
+                textView3.setVisibility(8);
+                dt8.y(textView4, eyb.fk, aybVar, null, 2131744532);
+            } else {
+                textView.setText(ii6.a0(null, null, 2131744537, ii6.u(j2, false)));
+                textView3.setVisibility(0);
+                textView3.setText(k9b.c1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
+                gzb.X(textView4, eyb.t6, aybVar);
+                int i5 = starsSubscription.pricing.period;
+                if (i5 == 2592000) {
+                    textView4.setText(ii6.M0(2131744616, null));
+                } else if (i5 == 60) {
+                    textView4.setText("per minute");
+                } else if (i5 == 300) {
+                    textView4.setText("per 5 minutes");
+                }
+            }
+        } else {
+            long j3 = starsSubscription.until_date;
+            if (j3 >= j) {
+                i4 = 2131744544;
+            }
+            textView.setText(ii6.a0(null, null, i4, ii6.u(j3, false)));
+            textView3.setVisibility(8);
+            gzb.X(textView4, eyb.fk, aybVar);
+            if (starsSubscription.bot_canceled) {
+                if (z3) {
+                    i = 2131744535;
+                } else {
+                    i = 2131744534;
+                }
+            } else {
+                i = 2131744533;
+            }
+            textView4.setText(ii6.M0(i, null));
+        }
+        c9bVar.s = z;
+        c9bVar.setWillNotDraw(!z);
+    }
+
+    @Override
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new c9b(i, aybVar, context);
+    }
+
+    @Override
+    public final boolean e(iic iicVar, iic iicVar2) {
+        Object obj = iicVar.H;
+        if (obj instanceof TL_stars.StarsSubscription) {
+            Object obj2 = iicVar2.H;
+            if (obj2 instanceof TL_stars.StarsSubscription) {
+                return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
+            }
+            return false;
+        }
+        return false;
     }
 }

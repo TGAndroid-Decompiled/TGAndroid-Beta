@@ -6,11 +6,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class sb3 extends dg9 {
+public final class sb3 extends eg9 {
     public static final int y3 = 0;
     public boolean g3;
     public int h3;
-    public final nb6 i3;
+    public final ob6 i3;
     public final qb3 j3;
     public final ArrayList k3;
     public final ArrayList l3;
@@ -29,7 +29,7 @@ public final class sb3 extends dg9 {
 
     public sb3(vb3 vb3Var, Activity activity) {
         super(activity, null);
-        l45 l45Var;
+        m45 m45Var;
         this.x3 = vb3Var;
         this.g3 = false;
         this.h3 = 0;
@@ -39,13 +39,13 @@ public final class sb3 extends dg9 {
         this.n3 = new int[7];
         this.o3 = new ArrayList();
         this.r3 = new boolean[7];
-        l45Var = ((e) vb3Var).glassEngine;
-        l45Var.b(this);
+        m45Var = ((e) vb3Var).glassEngine;
+        m45Var.b(this);
         setClipToPadding(false);
         setCaptureSectionsDecoratorAllowed(true);
-        nb6 nb6Var = new nb6();
-        this.i3 = nb6Var;
-        setLayoutManager(nb6Var);
+        ob6 ob6Var = new ob6();
+        this.i3 = ob6Var;
+        setLayoutManager(ob6Var);
         qb3 qb3Var = new qb3(this, (byte) 0);
         this.j3 = qb3Var;
         setAdapter(qb3Var);
@@ -69,13 +69,13 @@ public final class sb3 extends dg9 {
         vb3 vb3Var = this.x3;
         if (i6 == 1 || i6 == 2 || i6 == 3) {
             i2 = ((e) vb3Var).currentAccount;
-            return wbb.c(i2).d(this.h3 - 1, i);
+            return xbb.c(i2).d(this.h3 - 1, i);
         }
         i3 = ((e) vb3Var).currentAccount;
-        long d = wbb.c(i3).d(0, i);
+        long d = xbb.c(i3).d(0, i);
         i4 = ((e) vb3Var).currentAccount;
         i5 = ((e) vb3Var).currentAccount;
-        return wbb.c(i5).d(2, i) + wbb.c(i4).d(1, i) + d;
+        return xbb.c(i5).d(2, i) + xbb.c(i4).d(1, i) + d;
     }
 
     public final long H1() {
@@ -87,14 +87,14 @@ public final class sb3 extends dg9 {
         vb3 vb3Var = this.x3;
         if (i5 == 1 || i5 == 2 || i5 == 3) {
             i = ((e) vb3Var).currentAccount;
-            return wbb.c(i).h[this.h3 - 1];
+            return xbb.c(i).h[this.h3 - 1];
         }
         i2 = ((e) vb3Var).currentAccount;
-        long j = wbb.c(i2).h[0];
+        long j = xbb.c(i2).h[0];
         i3 = ((e) vb3Var).currentAccount;
-        long j2 = wbb.c(i3).h[1];
+        long j2 = xbb.c(i3).h[1];
         i4 = ((e) vb3Var).currentAccount;
-        long[] jArr = {j, j2, wbb.c(i4).h[2]};
+        long[] jArr = {j, j2, xbb.c(i4).h[2]};
         long j3 = Long.MAX_VALUE;
         for (int i6 = 0; i6 < 3; i6++) {
             long j4 = jArr[i6];
@@ -114,13 +114,13 @@ public final class sb3 extends dg9 {
         vb3 vb3Var = this.x3;
         if (i6 == 1 || i6 == 2 || i6 == 3) {
             i2 = ((e) vb3Var).currentAccount;
-            return wbb.c(i2).e(this.h3 - 1, i);
+            return xbb.c(i2).e(this.h3 - 1, i);
         }
         i3 = ((e) vb3Var).currentAccount;
-        long e = wbb.c(i3).e(0, i);
+        long e = xbb.c(i3).e(0, i);
         i4 = ((e) vb3Var).currentAccount;
         i5 = ((e) vb3Var).currentAccount;
-        return wbb.c(i5).e(2, i) + wbb.c(i4).e(1, i) + e;
+        return xbb.c(i5).e(2, i) + xbb.c(i4).e(1, i) + e;
     }
 
     public final void J1() {
@@ -165,23 +165,23 @@ public final class sb3 extends dg9 {
                     i = 2;
                     if (i17 != 3) {
                         i11 = ((e) vb3Var).currentAccount;
-                        int i18 = wbb.c(i11).f[0][i16];
+                        int i18 = xbb.c(i11).f[0][i16];
                         i12 = ((e) vb3Var).currentAccount;
-                        int i19 = wbb.c(i12).f[1][i16] + i18;
+                        int i19 = xbb.c(i12).f[1][i16] + i18;
                         i13 = ((e) vb3Var).currentAccount;
-                        i3 = wbb.c(i13).f[2][i16] + i19;
+                        i3 = xbb.c(i13).f[2][i16] + i19;
                         i4 = iArr[i14];
                         i5 = this.h3;
                         if (i5 != 1 || i5 == i || i5 == 3) {
                             i6 = ((e) vb3Var).currentAccount;
-                            i7 = wbb.c(i6).e[this.h3 - 1][i4];
+                            i7 = xbb.c(i6).e[this.h3 - 1][i4];
                         } else {
                             i8 = ((e) vb3Var).currentAccount;
-                            int i20 = wbb.c(i8).e[0][i4];
+                            int i20 = xbb.c(i8).e[0][i4];
                             i9 = ((e) vb3Var).currentAccount;
-                            int i21 = wbb.c(i9).e[1][i4] + i20;
+                            int i21 = xbb.c(i9).e[1][i4] + i20;
                             i10 = ((e) vb3Var).currentAccount;
-                            i7 = wbb.c(i10).e[2][i4] + i21;
+                            i7 = xbb.c(i10).e[2][i4] + i21;
                         }
                         ?? obj = new Object();
                         obj.d = i14;
@@ -200,13 +200,13 @@ public final class sb3 extends dg9 {
                     i = 2;
                 }
                 i2 = ((e) vb3Var).currentAccount;
-                i3 = wbb.c(i2).f[this.h3 - 1][i16];
+                i3 = xbb.c(i2).f[this.h3 - 1][i16];
                 i4 = iArr[i14];
                 i5 = this.h3;
                 if (i5 != 1) {
                 }
                 i6 = ((e) vb3Var).currentAccount;
-                i7 = wbb.c(i6).e[this.h3 - 1][i4];
+                i7 = xbb.c(i6).e[this.h3 - 1][i4];
                 ?? obj2 = new Object();
                 obj2.d = i14;
                 obj2.c = G1;

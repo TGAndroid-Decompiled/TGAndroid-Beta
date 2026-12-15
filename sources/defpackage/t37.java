@@ -4,35 +4,20 @@ import android.media.session.MediaSession;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class t37 implements Parcelable {
-    public static final Parcelable.Creator<t37> CREATOR = new q37((byte) 2);
-    public final MediaSession.Token b;
-    public wq5 c;
-    public final Object a = new Object();
-    public ioc d = null;
+    public static final Parcelable.Creator<t37> CREATOR = new r37((byte) 0);
+    public final ty6 a;
+    public final long b;
+    public MediaSession.QueueItem c;
 
-    public t37(MediaSession.Token token, j37 j37Var) {
-        this.b = token;
-        this.c = j37Var;
-    }
-
-    public final wq5 a() {
-        wq5 wq5Var;
-        synchronized (this.a) {
-            wq5Var = this.c;
+    public t37(ty6 ty6Var, long j) {
+        if (j != -1) {
+            this.a = ty6Var;
+            this.b = j;
+            this.c = null;
+            return;
         }
-        return wq5Var;
-    }
-
-    public final void b(wq5 wq5Var) {
-        synchronized (this.a) {
-            this.c = wq5Var;
-        }
-    }
-
-    public final void c(ioc iocVar) {
-        synchronized (this.a) {
-            this.d = iocVar;
-        }
+        hi6.j("Id cannot be QueueItem.UNKNOWN_ID");
+        throw null;
     }
 
     @Override
@@ -40,22 +25,21 @@ public final class t37 implements Parcelable {
         return 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof t37)) {
-            return false;
-        }
-        return this.b.equals(((t37) obj).b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
+        sb.append(this.a);
+        sb.append(", Id=");
+        return e37.p(sb, this.b, " }");
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeParcelable(this.b, i);
+        this.a.writeToParcel(parcel, i);
+        parcel.writeLong(this.b);
+    }
+
+    public t37(Parcel parcel) {
+        this.a = ty6.CREATOR.createFromParcel(parcel);
+        this.b = parcel.readLong();
     }
 }

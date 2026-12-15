@@ -1,5 +1,5 @@
 package defpackage;
-public final class va implements xmc {
+public final class va implements zmc {
     public final byte a;
     public final boolean b;
     public final Object c;

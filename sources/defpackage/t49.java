@@ -1,43 +1,28 @@
 package defpackage;
-public final class t49 implements Runnable {
-    public final byte a;
-    public final x49 b;
 
-    public t49(x49 x49Var, byte b) {
+import android.animation.ValueAnimator;
+public final class t49 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final y49 b;
+
+    public t49(y49 y49Var, byte b) {
         this.a = b;
-        this.b = x49Var;
+        this.b = y49Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        x49 x49Var = this.b;
+        y49 y49Var = this.b;
         switch (b) {
             case 0:
-                if (!x49Var.T && !x49Var.S) {
-                    x49Var.a(1.0f);
-                    return;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y49Var.R = floatValue;
+                y49Var.r.setUseGyroscope(floatValue);
                 return;
             default:
-                if (!x49Var.T && !x49Var.S) {
-                    em0.d(x49Var.F, x49Var.h);
-                    x49Var.G.d();
-                    u1d u1dVar = x49Var.r;
-                    t49 t49Var = new t49(x49Var, (byte) 0);
-                    o1d o1dVar = u1dVar.E;
-                    if (o1dVar != null) {
-                        if (o1dVar.b != null) {
-                            t49Var.run();
-                            return;
-                        } else {
-                            o1dVar.d = t49Var;
-                            return;
-                        }
-                    }
-                    t49Var.run();
-                    return;
-                }
+                y49Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y49Var.e();
                 return;
         }
     }

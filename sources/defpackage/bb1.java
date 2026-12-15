@@ -34,12 +34,12 @@ public final class bb1 implements VideoSink {
                 }
                 return;
             default:
-                ((lh5) this.b).s = SystemClock.elapsedRealtime();
-                ((lh5) this.b).w = videoFrame.getRotatedWidth();
-                ((lh5) this.b).x = videoFrame.getRotatedHeight();
-                qwc qwcVar = ((lh5) this.b).c;
-                if (qwcVar != null) {
-                    qwcVar.d.onFrame(videoFrame);
+                ((mh5) this.b).s = SystemClock.elapsedRealtime();
+                ((mh5) this.b).w = videoFrame.getRotatedWidth();
+                ((mh5) this.b).x = videoFrame.getRotatedHeight();
+                twc twcVar = ((mh5) this.b).c;
+                if (twcVar != null) {
+                    twcVar.d.onFrame(videoFrame);
                     return;
                 }
                 return;

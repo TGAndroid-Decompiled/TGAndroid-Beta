@@ -1,9 +1,9 @@
 package defpackage;
 public abstract class hif {
-    public static String a(qae qaeVar) {
-        StringBuilder sb = new StringBuilder(qaeVar.j());
-        for (int i = 0; i < qaeVar.j(); i++) {
-            byte h = qaeVar.h(i);
+    public static String a(iqe iqeVar) {
+        StringBuilder sb = new StringBuilder(iqeVar.k());
+        for (int i = 0; i < iqeVar.k(); i++) {
+            byte h = iqeVar.h(i);
             if (h != 34) {
                 if (h != 39) {
                     if (h != 92) {

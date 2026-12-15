@@ -1,239 +1,76 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class iif {
-    public static int a(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class iif extends nuf {
+    private static final ruf zzb = new Object();
+    private static final iif zzd;
+    private int zze;
+    private bjf zzf;
+    private wnf zzg;
+    private vuf zzh = jwf.d;
+    private quf zzi = ouf.d;
+
+    static {
+        iif iifVar = new iif();
+        zzd = iifVar;
+        nuf.e(iif.class, iifVar);
     }
 
-    public static int b(int i, byte[] bArr, int i2, int i3, a5f a5fVar, mqd mqdVar) {
-        m3f m3fVar = (m3f) a5fVar;
-        int h = h(bArr, i2, mqdVar);
-        m3fVar.i(mqdVar.a);
-        while (h < i3) {
-            int h2 = h(bArr, h, mqdVar);
-            if (i != mqdVar.a) {
-                break;
+    public static fif l() {
+        return (fif) zzd.j();
+    }
+
+    public static void m(iif iifVar, bjf bjfVar) {
+        iifVar.zzf = bjfVar;
+        iifVar.zze |= 1;
+    }
+
+    public static void n(iif iifVar, ArrayList arrayList) {
+        int i;
+        quf qufVar = iifVar.zzi;
+        if (!((dtf) qufVar).a) {
+            int size = qufVar.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
             }
-            h = h(bArr, h2, mqdVar);
-            m3fVar.i(mqdVar.a);
+            ouf oufVar = (ouf) qufVar;
+            if (i >= oufVar.c) {
+                iifVar.zzi = new ouf(Arrays.copyOf(oufVar.b, i), oufVar.c, true);
+            } else {
+                jd8.h();
+                return;
+            }
         }
-        return h;
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((ouf) iifVar.zzi).zzh(((chf) obj).a);
+        }
     }
 
-    public static int c(int i, byte[] bArr, int i2, int i3, gff gffVar, mqd mqdVar) {
-        if ((i >>> 3) != 0) {
-            int i4 = i & 7;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        if (i4 != 3) {
-                            if (i4 == 5) {
-                                gffVar.a(i, Integer.valueOf(a(i2, bArr)));
-                                return i2 + 4;
-                            }
-                            throw new IOException("Protocol message contained an invalid tag (zero).");
+    @Override
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                        gff b = gff.b();
-                        int i5 = (i & (-8)) | 4;
-                        int i6 = 0;
-                        while (true) {
-                            if (i2 >= i3) {
-                                break;
-                            }
-                            int h = h(bArr, i2, mqdVar);
-                            int i7 = mqdVar.a;
-                            if (i7 != i5) {
-                                i2 = c(i7, bArr, h, i3, b, mqdVar);
-                                i6 = i7;
-                            } else {
-                                i6 = i7;
-                                i2 = h;
-                                break;
-                            }
-                        }
-                        if (i2 <= i3 && i6 == i5) {
-                            gffVar.a(i, b);
-                            return i2;
-                        }
-                        throw new IOException("Failed to parse the message.");
+                        return zzd;
                     }
-                    int h2 = h(bArr, i2, mqdVar);
-                    int i8 = mqdVar.a;
-                    if (i8 >= 0) {
-                        if (i8 <= bArr.length - h2) {
-                            if (i8 == 0) {
-                                gffVar.a(i, iye.c);
-                            } else {
-                                gffVar.a(i, iye.j(h2, i8, bArr));
-                            }
-                            return h2 + i8;
-                        }
-                        throw v4f.a();
-                    }
-                    throw v4f.b();
+                    return new muf(zzd);
                 }
-                gffVar.a(i, Long.valueOf(j(i2, bArr)));
-                return i2 + 8;
+                return new iif();
             }
-            int i9 = i(bArr, i2, mqdVar);
-            gffVar.a(i, Long.valueOf(mqdVar.b));
-            return i9;
+            return new kwf(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", qnf.class, "zzi", aff.E});
         }
-        throw new IOException("Protocol message contained an invalid tag (zero).");
-    }
-
-    public static int d(int i, byte[] bArr, int i2, mqd mqdVar) {
-        int i3 = i & 127;
-        int i4 = i2 + 1;
-        byte b = bArr[i2];
-        if (b >= 0) {
-            mqdVar.a = i3 | (b << 7);
-            return i4;
-        }
-        int i5 = i3 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i4];
-        if (b2 >= 0) {
-            mqdVar.a = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            mqdVar.a = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            mqdVar.a = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] >= 0) {
-                mqdVar.a = i11;
-                return i12;
-            }
-            i10 = i12;
-        }
-    }
-
-    public static int e(ncf ncfVar, int i, byte[] bArr, int i2, int i3, a5f a5fVar, mqd mqdVar) {
-        int g = g(ncfVar, bArr, i2, i3, mqdVar);
-        a5fVar.add(mqdVar.c);
-        while (g < i3) {
-            int h = h(bArr, g, mqdVar);
-            if (i != mqdVar.a) {
-                break;
-            }
-            g = g(ncfVar, bArr, h, i3, mqdVar);
-            a5fVar.add(mqdVar.c);
-        }
-        return g;
-    }
-
-    public static int f(ncf ncfVar, byte[] bArr, int i, int i2, int i3, mqd mqdVar) {
-        haf hafVar = (haf) ncfVar;
-        Object zza = hafVar.zza();
-        int j = hafVar.j(zza, bArr, i, i2, i3, mqdVar);
-        hafVar.b(zza);
-        mqdVar.c = zza;
-        return j;
-    }
-
-    public static int g(ncf ncfVar, byte[] bArr, int i, int i2, mqd mqdVar) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = d(i4, bArr, i3, mqdVar);
-            i4 = mqdVar.a;
-        }
-        int i5 = i3;
-        if (i4 >= 0 && i4 <= i2 - i5) {
-            Object zza = ncfVar.zza();
-            int i6 = i5 + i4;
-            ncfVar.c(zza, bArr, i5, i6, mqdVar);
-            ncfVar.b(zza);
-            mqdVar.c = zza;
-            return i6;
-        }
-        throw v4f.a();
-    }
-
-    public static int h(byte[] bArr, int i, mqd mqdVar) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b >= 0) {
-            mqdVar.a = b;
-            return i2;
-        }
-        return d(b, bArr, i2, mqdVar);
-    }
-
-    public static int i(byte[] bArr, int i, mqd mqdVar) {
-        byte b;
-        int i2 = i + 1;
-        long j = bArr[i];
-        if (j >= 0) {
-            mqdVar.b = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b2 = bArr[i2];
-        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b2 < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (b & Byte.MAX_VALUE) << i4;
-            b2 = bArr[i3];
-            i3 = i5;
-        }
-        mqdVar.b = j2;
-        return i3;
-    }
-
-    public static long j(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
-
-    public static int k(byte[] bArr, int i, mqd mqdVar) {
-        int h = h(bArr, i, mqdVar);
-        int i2 = mqdVar.a;
-        if (i2 >= 0) {
-            if (i2 == 0) {
-                mqdVar.c = "";
-                return h;
-            }
-            mqdVar.c = new String(bArr, h, i2, w3f.a);
-            return h + i2;
-        }
-        throw v4f.b();
-    }
-
-    public static int l(byte[] r17, int r18, defpackage.mqd r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iif.l(byte[], int, mqd):int");
-    }
-
-    public static int m(byte[] bArr, int i, mqd mqdVar) {
-        int h = h(bArr, i, mqdVar);
-        int i2 = mqdVar.a;
-        if (i2 >= 0) {
-            if (i2 <= bArr.length - h) {
-                if (i2 == 0) {
-                    mqdVar.c = iye.c;
-                    return h;
-                }
-                mqdVar.c = iye.j(h, i2, bArr);
-                return h + i2;
-            }
-            throw v4f.a();
-        }
-        throw v4f.b();
+        return (byte) 1;
     }
 }

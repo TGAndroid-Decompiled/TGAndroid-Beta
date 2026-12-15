@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 public final class de2 {
     public final yd2 a;
     public rd0 b;
-    public tub c;
+    public vub c;
     public int d;
     public Drawable e;
 
@@ -33,12 +33,12 @@ public final class de2 {
         int i5;
         yd2 yd2Var = this.a;
         boolean L4 = yd2Var.T5.L4();
-        ab7 ab7Var = yd2Var.T5;
-        if (ab7Var.k.action instanceof TLRPC.TL_messageActionConferenceCall) {
-            if (ab7Var.Q3()) {
-                drawable = cyb.I4;
+        bb7 bb7Var = yd2Var.T5;
+        if (bb7Var.k.action instanceof TLRPC.TL_messageActionConferenceCall) {
+            if (bb7Var.Q3()) {
+                drawable = eyb.I4;
             } else {
-                drawable = cyb.J4;
+                drawable = eyb.J4;
             }
             if (this.e == null) {
                 Resources resources = yd2Var.getContext().getResources();
@@ -50,19 +50,19 @@ public final class de2 {
                 this.e = resources.getDrawable(i5).mutate();
             }
             if (yd2Var.T5.Q3()) {
-                i4 = cyb.Gb;
+                i4 = eyb.Gb;
             } else {
-                i4 = cyb.od;
+                i4 = eyb.od;
             }
-            int u0 = cyb.u0(i4, yd2Var.ic);
+            int u0 = eyb.u0(i4, yd2Var.ic);
             if (this.d != u0) {
                 Drawable drawable3 = this.e;
                 this.d = u0;
                 drawable3.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
             }
             drawable2 = this.e;
-        } else if (ab7Var.Q3()) {
-            drawable = cyb.I4;
+        } else if (bb7Var.Q3()) {
+            drawable = eyb.I4;
             if (yd2Var.T5.L4()) {
                 yd2Var.A2();
                 drawable2 = yd2Var.b2("drawableMsgOutCallVideo");
@@ -77,36 +77,36 @@ public final class de2 {
         } else {
             TLRPC.PhoneCallDiscardReason phoneCallDiscardReason = yd2Var.T5.k.action.reason;
             if (!(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonMissed) && !(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonBusy)) {
-                drawable = cyb.K4;
+                drawable = eyb.K4;
             } else {
-                drawable = cyb.J4;
+                drawable = eyb.J4;
             }
             if (yd2Var.A2()) {
-                drawable2 = cyb.B4[L4 ? 1 : 0];
+                drawable2 = eyb.B4[L4 ? 1 : 0];
             } else {
-                drawable2 = cyb.A4[L4 ? 1 : 0];
+                drawable2 = eyb.A4[L4 ? 1 : 0];
             }
         }
         Drawable drawable4 = drawable;
         Drawable drawable5 = drawable2;
         if (yd2Var.T5.Q3()) {
-            cyb.I2.setColor(cyb.u0(cyb.Qc, yd2Var.ic));
-            TextPaint textPaint = cyb.M2;
+            eyb.I2.setColor(eyb.u0(eyb.Qc, yd2Var.ic));
+            TextPaint textPaint = eyb.M2;
             if (yd2Var.A2()) {
-                i3 = cyb.Yb;
+                i3 = eyb.Yb;
             } else {
-                i3 = cyb.dc;
+                i3 = eyb.dc;
             }
-            textPaint.setColor(cyb.u0(i3, yd2Var.ic));
+            textPaint.setColor(eyb.u0(i3, yd2Var.ic));
         } else {
-            cyb.I2.setColor(cyb.u0(cyb.Pc, yd2Var.ic));
-            TextPaint textPaint2 = cyb.M2;
+            eyb.I2.setColor(eyb.u0(eyb.Pc, yd2Var.ic));
+            TextPaint textPaint2 = eyb.M2;
             if (yd2Var.A2()) {
-                i = cyb.Zd;
+                i = eyb.Zd;
             } else {
-                i = cyb.Yd;
+                i = eyb.Yd;
             }
-            textPaint2.setColor(cyb.u0(i, yd2Var.ic));
+            textPaint2.setColor(eyb.u0(i, yd2Var.ic));
         }
         yd2Var.Y9 = true;
         if (yd2Var.T5.Q3()) {
@@ -117,8 +117,8 @@ public final class de2 {
             M = bm.M(25.0f);
         }
         yd2Var.V3 = M;
-        if (hi6.a0) {
-            M = ps9.v(12.0f, drawable5.getIntrinsicWidth(), M);
+        if (ii6.a0) {
+            M = qs9.v(12.0f, drawable5.getIntrinsicWidth(), M);
         }
         int i6 = M;
         if (yd2Var.o2 != null) {
@@ -130,7 +130,7 @@ public final class de2 {
         float f2 = -19.0f;
         if (yd2Var.h3 != null) {
             canvas.save();
-            if (hi6.a0) {
+            if (ii6.a0) {
                 f = -19.0f;
             } else {
                 f = 19.0f;
@@ -141,17 +141,17 @@ public final class de2 {
         }
         if (this.c != null && this.b != null) {
             canvas.save();
-            if (!hi6.a0) {
+            if (!ii6.a0) {
                 f2 = 19.0f;
             }
             canvas.translate(bm.M(6.0f) + bm.M(f2) + i6 + yd2Var.i3, bm.M(36.0f) + yd2Var.mb);
             this.b.g(canvas);
             canvas.translate(this.b.A + bm.M(5.0f), bm.M(8.0f));
-            this.c.c(0.0f, 0.0f, 1.0f, cyb.M2.getColor(), canvas);
+            this.c.c(0.0f, 0.0f, 1.0f, eyb.M2.getColor(), canvas);
             canvas.restore();
         }
         int i7 = 0;
-        if (hi6.a0 && (staticLayout = yd2Var.h3) != null) {
+        if (ii6.a0 && (staticLayout = yd2Var.h3) != null) {
             i2 = staticLayout.getWidth() - drawable4.getIntrinsicWidth();
         } else {
             i2 = 0;
@@ -176,14 +176,14 @@ public final class de2 {
             yd2Var.W3 = bm.M(19.0f);
         }
         int i8 = yd2Var.V3;
-        if (!hi6.a0) {
+        if (!ii6.a0) {
             i7 = yd2Var.g7 - bm.M(70.0f);
         }
         rg0.r(bm.M(!L4 ? 1 : 0) + i8 + i7, yd2Var.W3, drawable5);
         drawable5.draw(canvas);
     }
 
-    public final void b(defpackage.ab7 r31, boolean r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.de2.b(ab7, boolean):void");
+    public final void b(defpackage.bb7 r31, boolean r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.de2.b(bb7, boolean):void");
     }
 }

@@ -1,53 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
+import android.os.Bundle;
 import org.telegram.tgnet.tl.TL_stars;
-public final class kl9 extends fic {
-    public static final int b = 0;
+public final class kl9 extends gw1 {
+    public boolean Yd;
+    public final TL_stars.TL_starGiftUnique Zd;
+    public final long ae;
 
-    static {
-        fic.h(new fic());
+    public kl9(Bundle bundle, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        super(bundle);
+        this.Zd = tL_starGiftUnique;
+        this.ae = j;
+        this.Yd = false;
     }
 
     @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        ll9 ll9Var = (ll9) view;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) gicVar.H;
-        int i = gicVar.A;
-        String str = (String) gicVar.m;
-        boolean z2 = gicVar.e;
-        ll9Var.getClass();
-        ShapeDrawable H = cyb.H(bm.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
-        SpannableStringBuilder spannableStringBuilder = stargiftattributebackdrop.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = bm.x1(spannableStringBuilder, str, ll9Var.P);
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.Yd) {
+            this.Yd = true;
+            e41 O = m41.b0(this).O(this.Zd.getDocument(), ii6.M0(2131752860, null), ii6.a0(null, null, 2131752861, si3.r(this.currentAccount, this.ae)));
+            O.s = false;
+            O.j();
+            rn4 rn4Var = this.L9;
+            if (rn4Var != null) {
+                rn4Var.c(true);
+            }
         }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new dic(bm.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        ll9Var.k(spannableStringBuilder, 0, H);
-        ll9Var.setChecked(z2);
-    }
-
-    @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        c8 c8Var = new c8(0, yxbVar, context, false, false);
-        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        c8Var.c(cyb.y8, cyb.z8);
-        c8Var.h(-1, PorterDuff.Mode.MULTIPLY);
-        c8Var.c.setTranslationX(bm.M(2.0f));
-        c8Var.a(2);
-        c8Var.setBackground(null);
-        return c8Var;
     }
 }

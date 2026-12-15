@@ -12,7 +12,7 @@ public final class p33 extends c4 {
         this.a = pendingIntent;
         this.b = v33Var;
         if (pendingIntent == null && v33Var == null) {
-            gi6.j("pendingIntent or createCredentialResponse must be specified.");
+            hi6.j("pendingIntent or createCredentialResponse must be specified.");
             throw null;
         }
     }
@@ -20,9 +20,9 @@ public final class p33 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = m9f.r(parcel, 20293);
-        m9f.k(parcel, 1, this.a, i);
-        m9f.k(parcel, 2, this.b, i);
-        m9f.s(parcel, r);
+        int r = o9f.r(parcel, 20293);
+        o9f.k(parcel, 1, this.a, i);
+        o9f.k(parcel, 2, this.b, i);
+        o9f.s(parcel, r);
     }
 }

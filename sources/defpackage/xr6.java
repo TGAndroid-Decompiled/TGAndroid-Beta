@@ -1,71 +1,70 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-public final class xr6 {
-    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
-    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
-    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
-    public final ArrayList a = new ArrayList(0);
-    public qo5 b = new qo5("", 0, Collections.EMPTY_MAP, null);
-    public boolean c;
-    public boolean d;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+public final class xr6 extends c4 {
+    public static final Parcelable.Creator<xr6> CREATOR = new jxe((byte) 0);
+    public float E;
+    public LatLng a;
+    public String b;
+    public String c;
+    public el0 d;
+    public float e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public xr6(elf elfVar, bm2 bm2Var) {
-    }
-
-    public static Map a(d4c d4cVar) {
-        boolean z;
-        pz pzVar = d4cVar.m;
-        int i = pzVar.a;
-        if (i > 0) {
-            HashMap hashMap = new HashMap(i);
-            int i2 = 0;
-            while (true) {
-                if (i2 < pzVar.a) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    String str = pzVar.c[i2];
-                    String str2 = pzVar.b[i2];
-                    if (str == null) {
-                        str = "";
-                    }
-                    ?? obj = new Object();
-                    if (str2 != null) {
-                        obj.a = str2.trim();
-                        if (str2.length() != 0) {
-                            obj.b = str;
-                            obj.c = pzVar;
-                            i2++;
-                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
-                        } else {
-                            gi6.j("String must not be empty");
-                            return null;
-                        }
-                    } else {
-                        gi6.j("Object must not be null");
-                        return null;
-                    }
-                } else {
-                    return DesugarCollections.unmodifiableMap(hashMap);
-                }
-            }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        IBinder asBinder;
+        int r = o9f.r(parcel, 20293);
+        o9f.k(parcel, 2, this.a, i);
+        o9f.l(parcel, 3, this.b);
+        o9f.l(parcel, 4, this.c);
+        el0 el0Var = this.d;
+        if (el0Var == null) {
+            asBinder = null;
         } else {
-            return Collections.EMPTY_MAP;
+            asBinder = el0Var.a.asBinder();
         }
-    }
-
-    public final void b(java.lang.Appendable r17, java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xr6.b(java.lang.Appendable, java.lang.String):void");
+        o9f.f(parcel, 5, asBinder);
+        float f = this.e;
+        o9f.q(parcel, 6, 4);
+        parcel.writeFloat(f);
+        float f2 = this.f;
+        o9f.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        o9f.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        o9f.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        boolean z3 = this.r;
+        o9f.q(parcel, 10, 4);
+        parcel.writeInt(z3 ? 1 : 0);
+        float f3 = this.s;
+        o9f.q(parcel, 11, 4);
+        parcel.writeFloat(f3);
+        float f4 = this.w;
+        o9f.q(parcel, 12, 4);
+        parcel.writeFloat(f4);
+        float f5 = this.x;
+        o9f.q(parcel, 13, 4);
+        parcel.writeFloat(f5);
+        float f6 = this.y;
+        o9f.q(parcel, 14, 4);
+        parcel.writeFloat(f6);
+        float f7 = this.E;
+        o9f.q(parcel, 15, 4);
+        parcel.writeFloat(f7);
+        o9f.s(parcel, r);
     }
 }

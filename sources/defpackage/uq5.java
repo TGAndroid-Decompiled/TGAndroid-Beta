@@ -1,11 +1,11 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class uq5 implements wq5 {
-    public IBinder a;
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
+public interface uq5 extends IInterface {
+    void N(PlaybackStateCompat playbackStateCompat);
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    void g(int i);
+
+    void i(int i);
 }

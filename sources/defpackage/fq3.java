@@ -36,13 +36,13 @@ public abstract class fq3 {
 
     public static void b(LinkedHashMap linkedHashMap) {
         try {
-            ei6 ei6Var = hi6.D0().B;
-            if (ei6Var != null && !TextUtils.isEmpty(ei6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(ei6Var.c.replace('_', '-')));
+            fi6 fi6Var = ii6.D0().B;
+            if (fi6Var != null && !TextUtils.isEmpty(fi6Var.c)) {
+                a(linkedHashMap, Locale.forLanguageTag(fi6Var.c.replace('_', '-')));
             }
-            a(linkedHashMap, hi6.D0().y);
+            a(linkedHashMap, ii6.D0().y);
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
@@ -61,7 +61,7 @@ public abstract class fq3 {
                 }
             }
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
@@ -70,7 +70,7 @@ public abstract class fq3 {
         kb1 e;
         ArrayList arrayList;
         try {
-            if (dlc.q(i) && (f = dlc.h(i).f()) != null && !TextUtils.isEmpty(f.phone) && (e = vf8.g().e(f.phone)) != null && (arrayList = e.a) != null) {
+            if (glc.q(i) && (f = glc.h(i).f()) != null && !TextUtils.isEmpty(f.phone) && (e = wf8.g().e(f.phone)) != null && (arrayList = e.a) != null) {
                 int size = arrayList.size();
                 int i2 = 0;
                 while (i2 < size) {
@@ -102,7 +102,7 @@ public abstract class fq3 {
                 }
             }
         } catch (Exception e2) {
-            bg4.g(e2, true);
+            cg4.g(e2, true);
         }
     }
 
@@ -116,7 +116,7 @@ public abstract class fq3 {
             }
             a(linkedHashMap, Locale.getDefault());
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
@@ -147,7 +147,7 @@ public abstract class fq3 {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         c(linkedHashMap, context);
         if (linkedHashMap.isEmpty()) {
-            int i = dlc.t0;
+            int i = glc.t0;
             e(linkedHashMap);
             b(linkedHashMap);
             d(linkedHashMap, i);

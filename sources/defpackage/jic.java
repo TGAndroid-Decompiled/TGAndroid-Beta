@@ -1,56 +1,48 @@
 package defpackage;
 
-import android.graphics.Typeface;
 import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class jic extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final vwb e;
+public final class jic extends mic {
+    public static boolean h = true;
+    public final int e;
+    public final xwb f;
 
-    public jic(CharSequence charSequence, int i, int i2, byte b, vwb vwbVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = vwbVar;
-    }
-
-    public final void a() {
-        bm.g(this.a.subSequence(this.b, this.c).toString());
+    public jic(String str, int i, xwb xwbVar) {
+        super(str, (xwb) null);
+        this.e = i;
+        this.f = xwbVar;
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(bm.M(goa.S0 - 1));
-        byte b = this.d;
-        if (b == 2) {
+        int i;
+        int i2;
+        super.updateDrawState(textPaint);
+        int i3 = this.e;
+        if (i3 == 2) {
             textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(cyb.v0(null, cyb.Qc, false));
         } else {
-            textPaint.setColor(cyb.v0(null, cyb.Pc, false));
+            boolean z = h;
+            if (i3 == 1) {
+                if (z) {
+                    i2 = eyb.Sc;
+                } else {
+                    i2 = eyb.Qc;
+                }
+                textPaint.setColor(eyb.v0(null, i2, false));
+            } else {
+                if (z) {
+                    i = eyb.Rc;
+                } else {
+                    i = eyb.Pc;
+                }
+                textPaint.setColor(eyb.v0(null, i, false));
+            }
         }
-        vwb vwbVar = this.e;
-        if (vwbVar != null) {
-            vwbVar.a(textPaint);
-            return;
-        }
-        textPaint.setTypeface(Typeface.MONOSPACE);
-        textPaint.setUnderlineText(false);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(bm.M(goa.S0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        vwb vwbVar = this.e;
-        if (vwbVar != null) {
-            vwbVar.a(textPaint);
+        xwb xwbVar = this.f;
+        if (xwbVar != null) {
+            xwbVar.a(textPaint);
         } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
+            textPaint.setUnderlineText(false);
         }
     }
 }

@@ -1,19 +1,24 @@
 package defpackage;
-public final class xq4 extends rz2 {
-    public Object a;
-    public int b;
-    public final u37 c;
-    public uq4 d;
+public final class xq4 implements lq4 {
+    public final byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final dqb d;
 
-    public xq4(u37 u37Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.c = u37Var;
+    public xq4(lq4 lq4Var, d03 d03Var) {
+        this.b = d03Var;
+        this.c = gtd.b(d03Var);
+        this.d = new uj1(lq4Var, null, (byte) 8);
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.g(null, this);
+    public final java.lang.Object c(java.lang.Object r12, defpackage.qz2 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xq4.c(java.lang.Object, qz2):java.lang.Object");
+    }
+
+    public xq4(mh9 mh9Var, lq4 lq4Var, ra3 ra3Var) {
+        this.b = mh9Var;
+        this.c = lq4Var;
+        this.d = ra3Var;
     }
 }

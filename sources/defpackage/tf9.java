@@ -2,5 +2,9 @@ package defpackage;
 
 import android.view.View;
 public interface tf9 {
-    boolean c(int i, View view);
+    void g(float f, float f2, int i, View view);
+
+    void l(View view, float f, float f2);
+
+    boolean z(View view);
 }

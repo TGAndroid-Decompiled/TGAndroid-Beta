@@ -1,20 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class p24 implements View.OnFocusChangeListener {
-    public final o54 a;
+import android.content.Context;
+public final class p24 extends d54 {
+    public final p54 I;
 
-    public p24(o54 o54Var) {
-        this.a = o54Var;
+    public p24(p54 p54Var, Context context) {
+        super(p54Var, context, 1);
+        this.I = p54Var;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        if (z) {
-            String[] G0 = bm.G0();
-            o54 o54Var = this.a;
-            o54Var.X0 = G0;
-            py6.d0(o54Var.d1).O(o54Var.X0, false);
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.I.K.invalidate();
         }
     }
 }

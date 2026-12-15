@@ -12,15 +12,15 @@ public final class cd extends Handler {
     public final byte a = 0;
     public WeakReference b;
 
-    public cd(yh9 yh9Var) {
-        this.b = new WeakReference(yh9Var);
+    public cd(zh9 zh9Var) {
+        this.b = new WeakReference(zh9Var);
     }
 
     @Override
     public final void handleMessage(Message message) {
-        i17 i17Var;
-        i17 i17Var2;
-        c27 c27Var;
+        j17 j17Var;
+        j17 j17Var2;
+        d27 d27Var;
         switch (this.a) {
             case 0:
                 int i = message.what;
@@ -34,11 +34,11 @@ public final class cd extends Handler {
                 ((DialogInterface.OnClickListener) message.obj).onClick((DialogInterface) this.b.get(), message.what);
                 return;
             default:
-                yh9 yh9Var = (yh9) this.b.get();
-                if (yh9Var != null) {
-                    SparseArray sparseArray = yh9Var.n;
-                    ei9 ei9Var = yh9Var.r;
-                    ArrayList arrayList = ei9Var.w;
+                zh9 zh9Var = (zh9) this.b.get();
+                if (zh9Var != null) {
+                    SparseArray sparseArray = zh9Var.n;
+                    fi9 fi9Var = zh9Var.r;
+                    ArrayList arrayList = fi9Var.w;
                     int i2 = message.what;
                     int i3 = message.arg1;
                     int i4 = message.arg2;
@@ -46,19 +46,19 @@ public final class cd extends Handler {
                     Bundle peekData = message.peekData();
                     int i5 = 0;
                     String str = null;
-                    zh9 zh9Var = null;
-                    zh9 zh9Var2 = null;
+                    ai9 ai9Var = null;
+                    ai9 ai9Var2 = null;
                     switch (i2) {
                         case 0:
-                            if (i3 == yh9Var.h) {
-                                yh9Var.h = 0;
-                                if (ei9Var.E == yh9Var) {
-                                    ei9Var.q();
+                            if (i3 == zh9Var.h) {
+                                zh9Var.h = 0;
+                                if (fi9Var.E == zh9Var) {
+                                    fi9Var.q();
                                 }
                             }
-                            if (((bi9) sparseArray.get(i3)) != null) {
+                            if (((ci9) sparseArray.get(i3)) != null) {
                                 sparseArray.remove(i3);
-                                bi9.a(null, null);
+                                ci9.a(null, null);
                                 return;
                             }
                             return;
@@ -67,26 +67,26 @@ public final class cd extends Handler {
                         case 2:
                             if (obj == null || (obj instanceof Bundle)) {
                                 Bundle bundle = (Bundle) obj;
-                                if (yh9Var.f == 0 && i3 == yh9Var.h && i4 >= 1) {
-                                    yh9Var.h = 0;
-                                    yh9Var.f = i4;
-                                    cs4 a = cs4.a(bundle);
-                                    if (ei9Var.E == yh9Var) {
-                                        ei9Var.g(a);
+                                if (zh9Var.f == 0 && i3 == zh9Var.h && i4 >= 1) {
+                                    zh9Var.h = 0;
+                                    zh9Var.f = i4;
+                                    ds4 a = ds4.a(bundle);
+                                    if (fi9Var.E == zh9Var) {
+                                        fi9Var.g(a);
                                     }
-                                    if (ei9Var.E == yh9Var) {
-                                        ei9Var.F = true;
+                                    if (fi9Var.E == zh9Var) {
+                                        fi9Var.F = true;
                                         int size = arrayList.size();
                                         while (i5 < size) {
-                                            ((zh9) arrayList.get(i5)).b(ei9Var.E);
+                                            ((ai9) arrayList.get(i5)).b(fi9Var.E);
                                             i5++;
                                         }
-                                        k17 k17Var = (k17) ei9Var.h;
-                                        if (k17Var != null) {
-                                            yh9 yh9Var2 = ei9Var.E;
-                                            int i6 = yh9Var2.d;
-                                            yh9Var2.d = i6 + 1;
-                                            yh9Var2.b(10, i6, 0, k17Var.a, null);
+                                        l17 l17Var = (l17) fi9Var.h;
+                                        if (l17Var != null) {
+                                            zh9 zh9Var2 = fi9Var.E;
+                                            int i6 = zh9Var2.d;
+                                            zh9Var2.d = i6 + 1;
+                                            zh9Var2.b(10, i6, 0, l17Var.a, null);
                                             return;
                                         }
                                         return;
@@ -98,10 +98,10 @@ public final class cd extends Handler {
                         case 3:
                             if (obj == null || (obj instanceof Bundle)) {
                                 Bundle bundle2 = (Bundle) obj;
-                                bi9 bi9Var = (bi9) sparseArray.get(i3);
-                                if (bi9Var != null) {
+                                ci9 ci9Var = (ci9) sparseArray.get(i3);
+                                if (ci9Var != null) {
                                     sparseArray.remove(i3);
-                                    bi9Var.b(bundle2);
+                                    ci9Var.b(bundle2);
                                     return;
                                 }
                             }
@@ -112,9 +112,9 @@ public final class cd extends Handler {
                                     str = peekData.getString("error");
                                 }
                                 Bundle bundle3 = (Bundle) obj;
-                                if (((bi9) sparseArray.get(i3)) != null) {
+                                if (((ci9) sparseArray.get(i3)) != null) {
                                     sparseArray.remove(i3);
-                                    bi9.a(str, bundle3);
+                                    ci9.a(str, bundle3);
                                     return;
                                 }
                             }
@@ -122,10 +122,10 @@ public final class cd extends Handler {
                         case 5:
                             if (obj == null || (obj instanceof Bundle)) {
                                 Bundle bundle4 = (Bundle) obj;
-                                if (yh9Var.f != 0) {
-                                    cs4 a2 = cs4.a(bundle4);
-                                    if (ei9Var.E == yh9Var) {
-                                        ei9Var.g(a2);
+                                if (zh9Var.f != 0) {
+                                    ds4 a2 = ds4.a(bundle4);
+                                    if (fi9Var.E == zh9Var) {
+                                        fi9Var.g(a2);
                                         return;
                                     }
                                     return;
@@ -135,14 +135,14 @@ public final class cd extends Handler {
                         case 6:
                             if (obj instanceof Bundle) {
                                 Bundle bundle5 = (Bundle) obj;
-                                bi9 bi9Var2 = (bi9) sparseArray.get(i3);
+                                ci9 ci9Var2 = (ci9) sparseArray.get(i3);
                                 if (bundle5.containsKey("routeId")) {
                                     sparseArray.remove(i3);
-                                    bi9Var2.b(bundle5);
+                                    ci9Var2.b(bundle5);
                                     break;
                                 } else {
-                                    bi9Var2.getClass();
-                                    bi9.a("DynamicGroupRouteController is created without valid route id.", bundle5);
+                                    ci9Var2.getClass();
+                                    ci9.a("DynamicGroupRouteController is created without valid route id.", bundle5);
                                     break;
                                 }
                             } else {
@@ -152,12 +152,12 @@ public final class cd extends Handler {
                         case 7:
                             if (obj == null || (obj instanceof Bundle)) {
                                 Bundle bundle6 = (Bundle) obj;
-                                if (yh9Var.f != 0) {
+                                if (zh9Var.f != 0) {
                                     Bundle bundle7 = (Bundle) bundle6.getParcelable("groupRoute");
                                     if (bundle7 != null) {
-                                        i17Var = new i17(bundle7);
+                                        j17Var = new j17(bundle7);
                                     } else {
-                                        i17Var = null;
+                                        j17Var = null;
                                     }
                                     ArrayList parcelableArrayList = bundle6.getParcelableArrayList("dynamicRoutes");
                                     ArrayList arrayList2 = new ArrayList();
@@ -168,32 +168,32 @@ public final class cd extends Handler {
                                         i7++;
                                         Bundle bundle8 = (Bundle) obj2;
                                         if (bundle8 == null) {
-                                            c27Var = null;
+                                            d27Var = null;
                                         } else {
                                             Bundle bundle9 = bundle8.getBundle("mrDescriptor");
                                             if (bundle9 != null) {
-                                                i17Var2 = new i17(bundle9);
+                                                j17Var2 = new j17(bundle9);
                                             } else {
-                                                i17Var2 = null;
+                                                j17Var2 = null;
                                             }
-                                            c27Var = new c27(i17Var2, bundle8.getInt("selectionState", 1), bundle8.getBoolean("isUnselectable", false), bundle8.getBoolean("isGroupable", false), bundle8.getBoolean("isTransferable", false));
+                                            d27Var = new d27(j17Var2, bundle8.getInt("selectionState", 1), bundle8.getBoolean("isUnselectable", false), bundle8.getBoolean("isGroupable", false), bundle8.getBoolean("isTransferable", false));
                                         }
-                                        arrayList2.add(c27Var);
+                                        arrayList2.add(d27Var);
                                     }
-                                    if (ei9Var.E == yh9Var) {
+                                    if (fi9Var.E == zh9Var) {
                                         int size3 = arrayList.size();
                                         while (true) {
                                             if (i5 < size3) {
                                                 Object obj3 = arrayList.get(i5);
                                                 i5++;
-                                                zh9 zh9Var3 = (zh9) obj3;
-                                                if (zh9Var3.a() == i4) {
-                                                    zh9Var2 = zh9Var3;
+                                                ai9 ai9Var3 = (ai9) obj3;
+                                                if (ai9Var3.a() == i4) {
+                                                    ai9Var2 = ai9Var3;
                                                 }
                                             }
                                         }
-                                        if (zh9Var2 instanceof ci9) {
-                                            ((ci9) zh9Var2).l(i17Var, arrayList2);
+                                        if (ai9Var2 instanceof di9) {
+                                            ((di9) ai9Var2).l(j17Var, arrayList2);
                                             return;
                                         }
                                         return;
@@ -203,34 +203,34 @@ public final class cd extends Handler {
                             }
                             break;
                         case 8:
-                            if (ei9Var.E == yh9Var) {
+                            if (fi9Var.E == zh9Var) {
                                 int size4 = arrayList.size();
                                 while (true) {
                                     if (i5 < size4) {
                                         Object obj4 = arrayList.get(i5);
                                         i5++;
-                                        zh9 zh9Var4 = (zh9) obj4;
-                                        if (zh9Var4.a() == i4) {
-                                            zh9Var = zh9Var4;
+                                        ai9 ai9Var4 = (ai9) obj4;
+                                        if (ai9Var4.a() == i4) {
+                                            ai9Var = ai9Var4;
                                         }
                                     }
                                 }
-                                x78 x78Var = ei9Var.G;
-                                if (x78Var != null && (zh9Var instanceof e27)) {
-                                    e27 e27Var = (e27) zh9Var;
-                                    v55 v55Var = (v55) ((sh3) x78Var.b).c;
-                                    if (v55Var.e == e27Var) {
-                                        v55Var.i(v55Var.c(), 2);
+                                y78 y78Var = fi9Var.G;
+                                if (y78Var != null && (ai9Var instanceof f27)) {
+                                    f27 f27Var = (f27) ai9Var;
+                                    w55 w55Var = (w55) ((sh3) y78Var.b).c;
+                                    if (w55Var.e == f27Var) {
+                                        w55Var.i(w55Var.c(), 2);
                                     }
                                 }
-                                arrayList.remove(zh9Var);
-                                zh9Var.c();
-                                ei9Var.r();
+                                arrayList.remove(ai9Var);
+                                ai9Var.c();
+                                fi9Var.r();
                                 break;
                             }
                             break;
                     }
-                    int i8 = ei9.H;
+                    int i8 = fi9.H;
                     return;
                 }
                 return;

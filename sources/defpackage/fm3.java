@@ -5,7 +5,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class fm3 implements ak4 {
+public final class fm3 implements bk4 {
     public final Context a;
     public final om3 b;
 
@@ -43,7 +43,7 @@ public final class fm3 implements ak4 {
             }
             ArrayList T0 = om3Var.getMessagesController().T0();
             if (i >= 0 && i < T0.size()) {
-                return ((qi7) om3Var.getMessagesController().T0().get(i)).d;
+                return ((ri7) om3Var.getMessagesController().T0().get(i)).d;
             }
             return 0;
         }
@@ -51,31 +51,31 @@ public final class fm3 implements ak4 {
     }
 
     @Override
-    public final void O(bk4 bk4Var, boolean z) {
+    public final void O(ck4 ck4Var, boolean z) {
         int i;
         int i2;
         om3 om3Var = this.b;
         int i3 = om3Var.f0[0].h;
-        int i4 = bk4Var.a;
+        int i4 = ck4Var.a;
         if (i3 != i4) {
-            if (bk4Var.f) {
+            if (ck4Var.f) {
                 om3Var.A0.n(i4);
                 i2 = ((e) om3Var).currentAccount;
-                om3Var.showDialog(new bb6(3, i2, null, this.a, om3Var));
+                om3Var.showDialog(new cb6(3, i2, null, this.a, om3Var));
                 return;
             }
             ArrayList T0 = om3Var.getMessagesController().T0();
-            if (!bk4Var.e && ((i = bk4Var.a) < 0 || i >= T0.size())) {
+            if (!ck4Var.e && ((i = ck4Var.a) < 0 || i >= T0.size())) {
                 return;
             }
             nm3 nm3Var = om3Var.f0[1];
-            nm3Var.h = bk4Var.a;
+            nm3Var.h = ck4Var.a;
             nm3Var.setVisibility(0);
             nm3[] nm3VarArr = om3Var.f0;
             nm3VarArr[1].setTranslationX(nm3VarArr[0].getMeasuredWidth());
             om3Var.k5(false);
             om3Var.o5(true);
-            om3Var.G5(bk4Var.a, true);
+            om3Var.G5(ck4Var.a, true);
             om3Var.k3 = z;
         }
     }
@@ -120,24 +120,24 @@ public final class fm3 implements ak4 {
         return !this.b.l2;
     }
 
-    public final void c(qi7 qi7Var) {
-        boolean c = qi7Var.c();
+    public final void c(ri7 ri7Var) {
+        boolean c = ri7Var.c();
         om3 om3Var = this.b;
         if (c) {
-            mr4.W0(om3Var, qi7Var.a, null);
+            nr4.W0(om3Var, ri7Var.a, null);
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(om3Var.getParentActivity());
-        String M0 = hi6.M0(2131750749, null);
+        String M0 = ii6.M0(2131750749, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
-        deVar.U = hi6.M0(2131750748, null);
-        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
-        alertDialog$Builder.j(hi6.M0(2131751557, null), new l92(this, qi7Var, (byte) 27));
+        deVar.U = ii6.M0(2131750748, null);
+        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+        alertDialog$Builder.j(ii6.M0(2131751557, null), new l92(this, ri7Var, (byte) 27));
         om3Var.showDialog(deVar);
         TextView textView = (TextView) deVar.d(-1);
         if (textView != null) {
-            ezb.X(textView, cyb.k7, om3Var.getResourceProvider());
+            gzb.X(textView, eyb.k7, om3Var.getResourceProvider());
         }
     }
 
@@ -147,14 +147,14 @@ public final class fm3 implements ak4 {
     }
 
     @Override
-    public final boolean f(defpackage.dk4 r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fm3.f(dk4):boolean");
+    public final boolean f(defpackage.ek4 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fm3.f(ek4):boolean");
     }
 
     @Override
     public final boolean k() {
-        s06 s06Var = this.b.M0;
-        if (s06Var != null && s06Var.G()) {
+        t06 t06Var = this.b.M0;
+        if (t06Var != null && t06Var.G()) {
             return true;
         }
         return false;
@@ -162,6 +162,6 @@ public final class fm3 implements ak4 {
 
     @Override
     public final void v(int i) {
-        c((qi7) this.b.getMessagesController().T0().get(i));
+        c((ri7) this.b.getMessagesController().T0().get(i));
     }
 }

@@ -1,15 +1,50 @@
 package defpackage;
-public abstract class i3f {
-    public static w86 a(qv4 qv4Var) {
-        zl5 zl5Var = zl5.d;
-        ?? obj = new Object();
-        obj.a = qv4Var;
-        obj.b = zl5Var;
-        return obj;
+public final class i3f implements w9f {
+    public static final i3f b = new i3f((byte) 0);
+    public final byte a;
+
+    public i3f(byte b2) {
+        this.a = b2;
     }
 
-    public static uqb b(qv4 qv4Var) {
-        qv4Var.getClass();
-        return new uqb(qv4Var);
+    @Override
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return f3f.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final kcf zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!f3f.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (kcf) f3f.f(cls.asSubclass(f3f.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

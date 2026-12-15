@@ -10,10 +10,10 @@ public final class d1 extends Handler {
     public final byte a;
     public final Object b;
 
-    public d1(l07 l07Var) {
+    public d1(m07 m07Var) {
         super(Looper.getMainLooper());
         this.a = (byte) 6;
-        this.b = l07Var;
+        this.b = m07Var;
     }
 
     private final void a(Message message) {
@@ -28,15 +28,15 @@ public final class d1 extends Handler {
                 if (obj == od3Var.x && od3Var.k()) {
                     od3Var.x = null;
                     synchronized (od3Var.o) {
-                        xl4 xl4Var = od3Var.y;
-                        xl4Var.getClass();
+                        yl4 yl4Var = od3Var.y;
+                        yl4Var.getClass();
                         bm2Var = new bm2((byte) 21);
-                        ((vu5) xl4Var.b).f();
+                        ((wu5) yl4Var.b).f();
                         od3Var.y = null;
                     }
                     if (!(obj2 instanceof Exception) && !(obj2 instanceof NoSuchMethodError)) {
                         try {
-                            byte[] r = od3Var.b.r(od3Var.v, ((ty6) obj2).a);
+                            byte[] r = od3Var.b.r(od3Var.v, ((uy6) obj2).a);
                             if (od3Var.w != null && r != null && r.length != 0) {
                                 od3Var.w = r;
                             }
@@ -65,12 +65,12 @@ public final class d1 extends Handler {
                     return;
                 }
                 try {
-                    od3Var2.b.s(((ty6) obj2).a);
+                    od3Var2.b.s(((uy6) obj2).a);
                     vj2Var.c = null;
                     HashSet hashSet = (HashSet) vj2Var.b;
-                    yu5 q = yu5.q(hashSet);
+                    zu5 q = zu5.q(hashSet);
                     hashSet.clear();
-                    wu5 listIterator = q.listIterator(0);
+                    xu5 listIterator = q.listIterator(0);
                     while (listIterator.hasNext()) {
                         od3 od3Var3 = (od3) listIterator.next();
                         if (od3Var3.n()) {
@@ -85,37 +85,37 @@ public final class d1 extends Handler {
     }
 
     private final void b(Message message) {
+        j37 j37Var;
         i37 i37Var;
-        h37 h37Var;
         d1 d1Var;
         if (message.what == 1) {
-            synchronized (((h37) this.b).b) {
-                i37Var = (i37) ((h37) this.b).d.get();
-                h37Var = (h37) this.b;
-                d1Var = (d1) h37Var.f;
+            synchronized (((i37) this.b).b) {
+                j37Var = (j37) ((i37) this.b).d.get();
+                i37Var = (i37) this.b;
+                d1Var = (d1) i37Var.f;
             }
-            if (i37Var != null && h37Var == i37Var.b() && d1Var != null) {
-                i37Var.e((w47) message.obj);
-                ((h37) this.b).a(i37Var, d1Var);
-                i37Var.e(null);
+            if (j37Var != null && i37Var == j37Var.b() && d1Var != null) {
+                j37Var.e((x47) message.obj);
+                ((i37) this.b).a(j37Var, d1Var);
+                j37Var.e(null);
             }
         }
     }
 
     private final void c(Message message) {
-        k37 k37Var;
-        h37 h37Var;
+        l37 l37Var;
+        i37 i37Var;
         d1 d1Var;
         if (message.what == 1) {
-            synchronized (((h37) this.b).b) {
-                k37Var = (k37) ((h37) this.b).d.get();
-                h37Var = (h37) this.b;
-                d1Var = (d1) h37Var.f;
+            synchronized (((i37) this.b).b) {
+                l37Var = (l37) ((i37) this.b).d.get();
+                i37Var = (i37) this.b;
+                d1Var = (d1) i37Var.f;
             }
-            if (k37Var != null && h37Var == k37Var.b() && d1Var != null) {
-                k37Var.d((v47) message.obj);
-                ((h37) this.b).b(k37Var, d1Var);
-                k37Var.d(null);
+            if (l37Var != null && i37Var == l37Var.b() && d1Var != null) {
+                l37Var.d((w47) message.obj);
+                ((i37) this.b).b(l37Var, d1Var);
+                l37Var.d(null);
             }
         }
     }
@@ -129,7 +129,7 @@ public final class d1 extends Handler {
                     return;
                 } catch (Exception e) {
                     Logging.e("VoIPEglRenderer", "Exception on VoIPEglRenderer thread", e);
-                    ((ytc) this.b).run();
+                    ((auc) this.b).run();
                     throw e;
                 }
             default:

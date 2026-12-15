@@ -1,3 +1,5 @@
 package defpackage;
-public final class acf extends ued {
+
+import android.os.IInterface;
+public interface acf extends IInterface {
 }

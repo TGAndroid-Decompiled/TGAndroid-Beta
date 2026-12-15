@@ -1,39 +1,36 @@
 package defpackage;
-public final class gfd implements kfd {
-    public static final Object c = new Object();
-    public volatile hfd a;
-    public volatile Object b;
 
-    public static gfd b(hfd hfdVar) {
-        if (hfdVar instanceof gfd) {
-            return (gfd) hfdVar;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = hfdVar;
+import j$.util.Objects;
+public final class gfd extends ffd {
+    public static final gfd s = new gfd(new Object[0]);
+    public final transient Object[] r;
+
+    public gfd(Object[] objArr) {
+        super((byte) 0);
+        this.r = objArr;
+    }
+
+    @Override
+    public final Object get(int i) {
+        wef.a(i, 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
         return obj;
     }
 
     @Override
-    public final Object a() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.a();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
-        }
-        return obj2;
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

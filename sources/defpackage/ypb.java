@@ -1,32 +1,73 @@
 package defpackage;
 
-import org.webrtc.SurfaceTextureHelper;
-public final class ypb implements Runnable {
-    public final byte a;
-    public final SurfaceTextureHelper b;
+import android.app.Activity;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.XmlResourceParser;
+import android.util.Xml;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuInflater;
+import java.io.IOException;
+import org.xmlpull.v1.XmlPullParserException;
+public final class ypb extends MenuInflater {
+    public static final Class[] e;
+    public static final Class[] f;
+    public final Object[] a;
+    public final Object[] b;
+    public final Context c;
+    public Object d;
 
-    public ypb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
+    static {
+        Class[] clsArr = {Context.class};
+        e = clsArr;
+        f = clsArr;
+    }
+
+    public ypb(Context context) {
+        super(context);
+        this.c = context;
+        Object[] objArr = {context};
+        this.a = objArr;
+        this.b = objArr;
+    }
+
+    public static Object a(Object obj) {
+        if (obj instanceof Activity) {
+            return obj;
+        }
+        if (obj instanceof ContextWrapper) {
+            return a(((ContextWrapper) obj).getBaseContext());
+        }
+        return obj;
+    }
+
+    public final void b(android.content.res.XmlResourceParser r17, android.util.AttributeSet r18, android.view.Menu r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ypb.b(android.content.res.XmlResourceParser, android.util.AttributeSet, android.view.Menu):void");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                surfaceTextureHelper.lambda$stopListening$1();
-                return;
-            case 1:
-                surfaceTextureHelper.lambda$dispose$6();
-                return;
-            case 2:
-                surfaceTextureHelper.lambda$returnTextureFrame$5();
-                return;
-            default:
-                surfaceTextureHelper.lambda$forceFrame$3();
-                return;
+    public final void inflate(int i, Menu menu) {
+        if (!(menu instanceof l87)) {
+            super.inflate(i, menu);
+            return;
+        }
+        XmlResourceParser xmlResourceParser = null;
+        try {
+            try {
+                xmlResourceParser = this.c.getResources().getLayout(i);
+                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
+                xmlResourceParser.close();
+            } catch (IOException e2) {
+                throw new InflateException("Error inflating menu XML", e2);
+            } catch (XmlPullParserException e3) {
+                throw new InflateException("Error inflating menu XML", e3);
+            }
+        } catch (Throwable th) {
+            if (xmlResourceParser != null) {
+                xmlResourceParser.close();
+            }
+            throw th;
         }
     }
 }

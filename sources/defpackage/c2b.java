@@ -1,33 +1,34 @@
 package defpackage;
+
+import org.telegram.tgnet.tl.TL_stars;
 public final class c2b implements Runnable {
     public final byte a;
-    public final s4b b;
-    public final gw1 c;
-    public final long d;
+    public final p b;
+    public final k61[] c;
+    public final TL_stars.UniqueStarGiftValueInfo d;
+    public final String e;
 
-    public c2b(s4b s4bVar, gw1 gw1Var, long j, byte b) {
+    public c2b(p pVar, k61[] k61VarArr, TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo, String str, byte b) {
         this.a = b;
-        this.b = s4bVar;
-        this.c = gw1Var;
-        this.d = j;
+        this.b = pVar;
+        this.c = k61VarArr;
+        this.d = uniqueStarGiftValueInfo;
+        this.e = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        gw1 gw1Var = this.c;
-        s4b s4bVar = this.b;
+        String str = this.e;
+        TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo = this.d;
+        k61[] k61VarArr = this.c;
+        p pVar = this.b;
         switch (b) {
             case 0:
-                e41 I = m41.b0(gw1Var).I(2131624029, hi6.M0(2131749834, null), bm.V2(hi6.a0(null, null, 2131749835, s4bVar.o1(), si3.s(j))));
-                I.u = true;
-                I.j();
+                pVar.a(k61VarArr[0], ii6.a0(null, null, 2131749317, mj0.h().e(uniqueStarGiftValueInfo.floor_price, uniqueStarGiftValueInfo.currency), str));
                 return;
             default:
-                e41 I2 = m41.b0(gw1Var).I(2131624029, hi6.M0(2131749834, null), bm.V2(hi6.a0(null, null, 2131749835, s4bVar.o1(), si3.s(j))));
-                I2.u = true;
-                I2.j();
+                pVar.a(k61VarArr[0], ii6.a0(null, null, 2131749325, mj0.h().e(uniqueStarGiftValueInfo.average_price, uniqueStarGiftValueInfo.currency), str));
                 return;
         }
     }

@@ -3,11 +3,11 @@ package defpackage;
 import android.os.Parcel;
 import android.os.RemoteException;
 public final class hk2 {
-    public final ybf a;
+    public final acf a;
 
-    public hk2(ybf ybfVar) {
-        j7f.h(ybfVar);
-        this.a = ybfVar;
+    public hk2(acf acfVar) {
+        l7f.h(acfVar);
+        this.a = acfVar;
     }
 
     public final boolean equals(Object obj) {
@@ -16,12 +16,12 @@ public final class hk2 {
             return false;
         }
         try {
-            ybf ybfVar = this.a;
-            ybf ybfVar2 = ((hk2) obj).a;
-            e2f e2fVar = (e2f) ybfVar;
-            Parcel R = e2fVar.R();
-            jwd.c(R, ybfVar2);
-            Parcel Q = e2fVar.Q(R, 17);
+            acf acfVar = this.a;
+            acf acfVar2 = ((hk2) obj).a;
+            g2f g2fVar = (g2f) acfVar;
+            Parcel R = g2fVar.R();
+            lwd.c(R, acfVar2);
+            Parcel Q = g2fVar.Q(R, 17);
             if (Q.readInt() != 0) {
                 z = true;
             } else {
@@ -30,20 +30,20 @@ public final class hk2 {
             Q.recycle();
             return z;
         } catch (RemoteException e) {
-            xad.g(e);
+            zad.g(e);
             return false;
         }
     }
 
     public final int hashCode() {
         try {
-            e2f e2fVar = (e2f) this.a;
-            Parcel Q = e2fVar.Q(e2fVar.R(), 18);
+            g2f g2fVar = (g2f) this.a;
+            Parcel Q = g2fVar.Q(g2fVar.R(), 18);
             int readInt = Q.readInt();
             Q.recycle();
             return readInt;
         } catch (RemoteException e) {
-            xad.g(e);
+            zad.g(e);
             return 0;
         }
     }

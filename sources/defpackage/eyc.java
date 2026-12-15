@@ -1,11 +1,14 @@
 package defpackage;
-public final class eyc {
-    public String a;
-    public long b;
-    public long c = -1;
 
-    public eyc(String str, long j) {
-        this.a = str;
-        this.b = j;
-    }
+import java.util.ArrayList;
+public final class eyc {
+    public final ArrayList a = new ArrayList();
+    public long b;
+    public float c;
+    public float d;
+    public String e;
+    public String f;
+    public int g;
+    public boolean h;
+    public String i;
 }

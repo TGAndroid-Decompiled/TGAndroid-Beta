@@ -1,24 +1,31 @@
 package defpackage;
-public final class ts8 {
-    public final String a;
 
-    public ts8(String str) {
-        str.getClass();
-        this.a = str;
+import android.content.Context;
+import android.content.SharedPreferences;
+public final class ts8 extends o56 implements rv4 {
+    public final byte b;
+    public final Context c;
+    public final Object d;
+
+    public ts8(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ts8) {
-            return dy5.a(this.a, ((ts8) obj).a);
+    @Override
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                return ate.a(context, ((String) ((z86) obj).a).concat(".preferences_pb"));
+            default:
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a;
     }
 }

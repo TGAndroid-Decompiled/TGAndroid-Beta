@@ -1,109 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
 import java.util.ArrayList;
-public final class jz3 extends kz3 implements nv7 {
-    public final cv b;
-    public final hz3 c;
-    public final tz3 d;
-    public final iz3 e;
-    public final gz3 f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final a04 r;
+import org.telegram.tgnet.TLRPC;
+public final class jz3 extends pa4 {
+    public final iwa X;
+    public final kz3 Y;
 
-    public jz3(a04 a04Var, Context context) {
-        super(context);
-        this.r = a04Var;
-        this.f = new Object();
-        this.h = new ArrayList();
-        this.n = new ArrayList();
-        cv cvVar = new cv((byte) 16, context, this);
-        this.b = cvVar;
-        hz3 hz3Var = new hz3(this);
-        this.c = hz3Var;
-        cvVar.setAdapter(hz3Var);
-        iz3 iz3Var = new iz3(this);
-        this.e = iz3Var;
-        cvVar.setLayoutManager(iz3Var);
-        cvVar.i(new ks(this, (byte) 3));
-        cvVar.setClipToPadding(true);
-        cvVar.setVerticalScrollBarEnabled(false);
-        u uVar = new u(this, (byte) 22);
-        cvVar.setOnTouchListener(new h8(this, uVar, (byte) 3));
-        cvVar.setOnItemClickListener(uVar);
-        cvVar.setOnScrollListener(new br2(this, (byte) 7));
-        addView(cvVar, h3f.d(-1, -1.0f, 119, 0.0f, 58.0f, 0.0f, 40.0f));
-        int i = a04.y1;
-        tz3 tz3Var = new tz3(context, a04Var.H0);
-        this.d = tz3Var;
-        tz3Var.x = new la2(this, (byte) 22);
-        tz3Var.a(2, false);
-        addView(tz3Var, h3f.e(-1, -2, 48));
+    public jz3(kz3 kz3Var) {
+        super(100, true);
+        this.Y = kz3Var;
+        this.X = new Object();
+        this.O = new is1(this, (byte) 3);
     }
 
     @Override
-    public final void a(int i) {
-        hz3 hz3Var = this.c;
-        hz3Var.H(false);
-        if (this.n.isEmpty() && TextUtils.isEmpty(this.r.h1)) {
-            hz3Var.F();
-        }
-        hz3Var.G(null);
-    }
-
-    @Override
-    public final float b() {
-        View childAt;
-        int i = 0;
-        while (true) {
-            cv cvVar = this.b;
-            if (i < cvVar.getChildCount()) {
-                Object tag = cvVar.getChildAt(i).getTag();
-                if ((tag instanceof Integer) && ((Integer) tag).intValue() == 34) {
-                    return Math.max(0, childAt.getBottom());
-                }
-                i++;
+    public final iwa B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize x;
+        int i2;
+        int i3;
+        iwa iwaVar = this.X;
+        iwaVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList = document.attributes;
             } else {
-                return 0.0f;
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    if (webDocument2 != null) {
+                        arrayList = webDocument2.attributes;
+                    } else {
+                        arrayList = null;
+                    }
+                }
+            }
+        } else if (E instanceof TLRPC.Document) {
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
+        } else {
+            iwaVar.c = true;
+            return iwaVar;
+        }
+        iwaVar.b = 100.0f;
+        iwaVar.a = 100.0f;
+        iwaVar.c = false;
+        if (document != null && (x = xf4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+            iwaVar.a = i2;
+            iwaVar.b = i3;
+        }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    iwaVar.a = documentAttribute.w;
+                    iwaVar.b = documentAttribute.h;
+                    break;
+                }
             }
         }
+        return iwaVar;
     }
 
     @Override
-    public final void c() {
-        float max = Math.max(0.0f, b());
-        this.d.setTranslationY(bm.M(10.0f) + max);
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.Z0) {
-            this.c.H(true);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = a04.y1;
-        rv7.f(this.r.a).b(this, rv7.Z0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = a04.y1;
-        rv7.f(this.r.a).n(this, rv7.Z0);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = a04.y1;
-        int i4 = this.r.s0;
-        setPadding(i4, 0, i4, bm.n);
-        super.onMeasure(i, i2);
+    public final int z() {
+        return A();
     }
 }

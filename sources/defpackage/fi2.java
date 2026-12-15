@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
-public final class fi2 extends cg9 {
+public final class fi2 extends dg9 {
     public final Context c;
     public final ji2 d;
 
@@ -16,16 +16,16 @@ public final class fi2 extends cg9 {
     }
 
     @Override
-    public final void A(eh9 eh9Var) {
-        View view = eh9Var.a;
-        if (view instanceof eq6) {
-            ((eq6) view).a();
+    public final void A(fh9 fh9Var) {
+        View view = fh9Var.a;
+        if (view instanceof fq6) {
+            ((fq6) view).a();
         }
     }
 
     @Override
-    public final boolean D(defpackage.eh9 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fi2.D(eh9):boolean");
+    public final boolean D(defpackage.fh9 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fi2.D(fh9):boolean");
     }
 
     public final TLObject E(int i) {
@@ -117,17 +117,17 @@ public final class fi2 extends cg9 {
     }
 
     @Override
-    public final void t(defpackage.eh9 r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fi2.t(eh9, int):void");
+    public final void t(defpackage.fh9 r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fi2.t(fh9, int):void");
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    public final fh9 x(ViewGroup viewGroup, int i) {
         int i2;
         boolean z;
-        yxb yxbVar;
-        pwa pwaVar;
-        pwa pwaVar2;
+        ayb aybVar;
+        qwa qwaVar;
+        qwa qwaVar2;
         int i3 = 2;
         int i4 = 0;
         Context context = this.c;
@@ -148,110 +148,110 @@ public final class fi2 extends cg9 {
                 } else {
                     z = false;
                 }
-                eq6 eq6Var = new eq6(this.c, i2, i3, z, null);
-                eq6Var.setDelegate(new ei2(this, (byte) 0));
-                pwaVar2 = eq6Var;
-                pwaVar = pwaVar2;
+                fq6 fq6Var = new fq6(this.c, i2, i3, z, null);
+                fq6Var.setDelegate(new ei2(this, (byte) 0));
+                qwaVar2 = fq6Var;
+                qwaVar = qwaVar2;
                 break;
             case 1:
-                pwaVar = new mvb(context);
+                qwaVar = new ovb(context);
                 break;
             case 2:
-                pwaVar = new bq6(context, null);
+                qwaVar = new cq6(context, null);
                 break;
             case 3:
-                pwaVar = new zla(context, (ps9) null);
+                qwaVar = new ama(context, (qs9) null);
                 break;
             case 4:
-                mvb mvbVar = new mvb(context);
+                ovb ovbVar = new ovb(context);
                 if (ji2Var.s) {
-                    mvbVar.setText(hi6.M0(2131747884, null));
-                    pwaVar = mvbVar;
+                    ovbVar.setText(ii6.M0(2131747884, null));
+                    qwaVar = ovbVar;
                     break;
                 } else if (ji2Var.w) {
-                    mvbVar.setText(hi6.M0(2131747883, null));
-                    pwaVar = mvbVar;
+                    ovbVar.setText(ii6.M0(2131747883, null));
+                    qwaVar = ovbVar;
                     break;
                 } else {
-                    mvbVar.setText(hi6.M0(2131747882, null));
-                    pwaVar = mvbVar;
+                    ovbVar.setText(ii6.M0(2131747882, null));
+                    qwaVar = ovbVar;
                     break;
                 }
             case 5:
-                vl5 vl5Var = new vl5(this.c, cyb.F6, 21, 11, false, null);
-                vl5Var.setHeight(43);
-                pwaVar2 = vl5Var;
-                pwaVar = pwaVar2;
+                wl5 wl5Var = new wl5(this.c, eyb.F6, 21, 11, false, null);
+                wl5Var.setHeight(43);
+                qwaVar2 = wl5Var;
+                qwaVar = qwaVar2;
                 break;
             case 6:
-                pwaVar = new uwb(context);
+                qwaVar = new wwb(context);
                 break;
             case 7:
             case 14:
-                pwaVar = new zub(context);
+                qwaVar = new bvb(context);
                 break;
             case 8:
-                yxbVar = ((e) ji2Var).resourceProvider;
-                View ub5Var = new ub5(26, yxbVar, context);
-                ub5Var.setBackground(null);
-                pwaVar = ub5Var;
+                aybVar = ((e) ji2Var).resourceProvider;
+                View vb5Var = new vb5(26, aybVar, context);
+                vb5Var.setBackground(null);
+                qwaVar = vb5Var;
                 break;
             case 9:
             default:
-                pwa pwaVar3 = new pwa(context, null);
-                pwaVar3.b(ji2Var.p1, null, hi6.M0(2131744939, "SlowmodeOff"), hi6.a0(null, null, 2131744938, 5), hi6.a0(null, null, 2131744938, 10), hi6.a0(null, null, 2131744938, 30), hi6.a0(null, null, 2131744940, 1), hi6.a0(null, null, 2131744940, 5), hi6.a0(null, null, 2131744940, 15), hi6.a0(null, null, 2131744943, 1));
-                pwaVar3.setCallback(new ei2(this, (byte) 1));
-                pwaVar = pwaVar3;
+                qwa qwaVar3 = new qwa(context, null);
+                qwaVar3.b(ji2Var.p1, null, ii6.M0(2131744939, "SlowmodeOff"), ii6.a0(null, null, 2131744938, 5), ii6.a0(null, null, 2131744938, 10), ii6.a0(null, null, 2131744938, 30), ii6.a0(null, null, 2131744940, 1), ii6.a0(null, null, 2131744940, 5), ii6.a0(null, null, 2131744940, 15), ii6.a0(null, null, 2131744943, 1));
+                qwaVar3.setCallback(new ei2(this, (byte) 1));
+                qwaVar = qwaVar3;
                 break;
             case 10:
-                pwaVar = new mh6(context, bm.M(40.0f), bm.M(120.0f));
+                qwaVar = new nh6(context, bm.M(40.0f), bm.M(120.0f));
                 break;
             case 11:
-                qo4 qo4Var = new qo4(context, null);
-                qo4Var.setIsSingleCell(true);
-                qo4Var.setViewType(6);
-                qo4Var.x = false;
-                qo4Var.setUseHeaderOffset(false);
-                qo4Var.setPaddingLeft(bm.M(5.0f));
-                qg9 qg9Var = new qg9(-1, -1);
+                ro4 ro4Var = new ro4(context, null);
+                ro4Var.setIsSingleCell(true);
+                ro4Var.setViewType(6);
+                ro4Var.x = false;
+                ro4Var.setUseHeaderOffset(false);
+                ro4Var.setPaddingLeft(bm.M(5.0f));
+                rg9 rg9Var = new rg9(-1, -1);
                 int M = bm.M(12.0f);
-                ((ViewGroup.MarginLayoutParams) qg9Var).rightMargin = M;
-                ((ViewGroup.MarginLayoutParams) qg9Var).leftMargin = M;
-                ((ViewGroup.MarginLayoutParams) qg9Var).topMargin = bm.M(30.0f);
-                qo4Var.setLayoutParams(qg9Var);
-                pwaVar = qo4Var;
+                ((ViewGroup.MarginLayoutParams) rg9Var).rightMargin = M;
+                ((ViewGroup.MarginLayoutParams) rg9Var).leftMargin = M;
+                ((ViewGroup.MarginLayoutParams) rg9Var).topMargin = bm.M(30.0f);
+                ro4Var.setLayoutParams(rg9Var);
+                qwaVar = ro4Var;
                 break;
             case 12:
-                wub wubVar = new wub(23, ji2Var.getResourceProvider(), this.c, false, true);
-                wubVar.x = (byte) 50;
-                pwaVar = wubVar;
+                yub yubVar = new yub(23, ji2Var.getResourceProvider(), this.c, false, true);
+                yubVar.x = (byte) 50;
+                qwaVar = yubVar;
                 break;
             case 13:
                 dj2 dj2Var = new dj2(this.c, 4, 21, false, ji2Var.getResourceProvider());
                 dj2Var.getCheckBoxRound().setDrawBackgroundAsArc(14);
-                dj2Var.getCheckBoxRound().b(cyb.P6, cyb.a7, cyb.e7);
+                dj2Var.getCheckBoxRound().b(eyb.P6, eyb.a7, eyb.e7);
                 dj2Var.setEnabled(true);
-                pwaVar = dj2Var;
+                qwaVar = dj2Var;
                 break;
             case 15:
-                pwa pwaVar4 = new pwa(context, null);
+                qwa qwaVar4 = new qwa(context, null);
                 Drawable[] drawableArr = {ji2Var.getParentActivity().getDrawable(2131231938), ji2Var.getParentActivity().getDrawable(2131231939), ji2Var.getParentActivity().getDrawable(2131231939), ji2Var.getParentActivity().getDrawable(2131231939), ji2Var.getParentActivity().getDrawable(2131231939)};
                 int i6 = ji2Var.s1;
                 if (i6 > 0) {
                     i4 = i6 - 1;
                 }
-                pwaVar4.b(i4, drawableArr, "1", "2", "3", "4", "5");
-                pwaVar4.setCallback(new ei2(this, (byte) 2));
-                pwaVar2 = pwaVar4;
-                pwaVar = pwaVar2;
+                qwaVar4.b(i4, drawableArr, "1", "2", "3", "4", "5");
+                qwaVar4.setCallback(new ei2(this, (byte) 2));
+                qwaVar2 = qwaVar4;
+                qwaVar = qwaVar2;
                 break;
             case 16:
-                pwaVar = new avb(context, ji2Var.getResourceProvider());
+                qwaVar = new cvb(context, ji2Var.getResourceProvider());
                 break;
             case 17:
-                pwaVar = new rwa(context, ji2Var.getResourceProvider());
+                qwaVar = new swa(context, ji2Var.getResourceProvider());
                 break;
         }
-        return new eh9(pwaVar);
+        return new fh9(qwaVar);
     }
 }

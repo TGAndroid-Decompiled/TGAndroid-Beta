@@ -1,26 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-public final class m34 extends ob6 {
-    public final int r;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class m34 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final p54 c;
 
-    public m34(Context context, int i) {
-        super(context);
-        this.r = i;
+    public m34(p54 p54Var, boolean z, byte b) {
+        this.a = b;
+        this.c = p54Var;
+        this.b = z;
     }
 
     @Override
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return super.i(i, i2, i3, i4, i5) + this.r;
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 4;
-    }
-
-    @Override
-    public final int p() {
-        return -1;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p54 p54Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    p54Var.y.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    p54Var.E.setVisibility(4);
+                    return;
+                }
+                return;
+        }
     }
 }

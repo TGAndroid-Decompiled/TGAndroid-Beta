@@ -1,50 +1,81 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class o0d implements nv7 {
-    public final int a;
-    public final TL_wallet.walletTransaction[] b;
-    public final lm5 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import java.nio.charset.StandardCharsets;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class o0d extends EditTextBoldCursor {
+    public int N1;
+    public final fm O1;
+    public final io P1;
+    public final ayb Q1;
 
-    public o0d(int i, TL_wallet.walletTransaction[] wallettransactionArr, lm5 lm5Var) {
-        this.a = i;
-        this.b = wallettransactionArr;
-        this.c = lm5Var;
+    public o0d(Context context, ayb aybVar) {
+        super(context);
+        this.Q1 = aybVar;
+        this.N1 = 960;
+        this.O1 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.P1 = ioVar;
+        ioVar.n(0.2f, 160L, f73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.b = 5;
+        ioVar.setCallback(this);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == rv7.e4 || i == rv7.f4) {
-            ArrayList arrayList = c.D(this.a).H().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 < size) {
-                    Object obj = arrayList.get(i3);
-                    i3++;
-                    wallettransaction = (TL_wallet.walletTransaction) obj;
-                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                    if (wallettransaction != wallettransaction2) {
-                        if (c.A0(wallettransaction2, wallettransaction)) {
-                            break;
-                        }
-                    } else {
-                        break;
-                    }
-                } else {
-                    wallettransaction = null;
-                    break;
-                }
-            }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.N1 <= 0) {
+            i = eyb.j7;
+        } else {
+            i = eyb.J5;
         }
+        int a = this.O1.a(eyb.u0(i, this.Q1), false);
+        io ioVar = this.P1;
+        ioVar.u(a);
+        int scrollX = getScrollX();
+        int M = bm.M(48.0f) + ((getWidth() + scrollX) - getPaddingRight());
+        int height = getHeight() + getScrollY();
+        ioVar.setBounds(M - bm.M(48.0f), height - Math.min(bm.M(44.0f), getHeight()), M, height);
+        ioVar.draw(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
+        super.onDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String str;
+        super.onTextChanged(charSequence, i, i2, i3);
+        io ioVar = this.P1;
+        if (ioVar == null) {
+            return;
+        }
+        this.N1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+        ioVar.a();
+        int i4 = this.N1;
+        if (i4 <= 100) {
+            str = Integer.toString(i4);
+        } else {
+            str = "";
+        }
+        ioVar.t(str, isAttachedToWindow(), true);
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

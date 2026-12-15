@@ -1,17 +1,38 @@
 package defpackage;
-public final class i4f implements fz7 {
-    public static final i4f a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+public abstract class i4f {
+    public static int a(cl0 cl0Var, boolean z) {
+        byte b;
+        int i = cl0Var.b;
+        int i2 = cl0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
         }
-        throw new ClassCastException();
+        byte[][] bArr = (byte[][]) cl0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b2 = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                if (z) {
+                    b = bArr[i4][i6];
+                } else {
+                    b = bArr[i6][i4];
+                }
+                if (b == b2) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b2 = b;
+                }
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
+            }
+        }
+        return i3;
     }
 }

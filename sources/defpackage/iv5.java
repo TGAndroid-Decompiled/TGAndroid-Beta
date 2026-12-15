@@ -1,80 +1,83 @@
 package defpackage;
+public final class iv5 extends lv5 {
+    public final byte d;
+    public final jv5 e;
 
-import j$.util.Collection;
-import java.util.Arrays;
-public abstract class iv5 extends su5 implements Collection, java.util.Collection {
-    public static final int d = 0;
-    public transient ii9 b;
-    public transient kv5 c;
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof iv5) {
-                iv5 iv5Var = (iv5) obj;
-                oi9 oi9Var = (oi9) this;
-                if (oi9Var.size() == iv5Var.size() && o().size() == iv5Var.o().size()) {
-                    for (bz7 bz7Var : iv5Var.o()) {
-                        if (oi9Var.e.b(bz7Var.a) != bz7Var.a()) {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    public iv5(jv5 jv5Var, byte b) {
+        this.d = b;
+        this.e = jv5Var;
     }
 
     @Override
-    public final yu5 h() {
-        ii9 ii9Var = this.b;
-        if (ii9Var == null) {
-            yu5 h = super.h();
-            this.b = (ii9) h;
-            return h;
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        jv5 jv5Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof cz7) {
+                    cz7 cz7Var = (cz7) obj;
+                    if (cz7Var.a() > 0) {
+                        if (((pi9) jv5Var).e.b(cz7Var.a) == cz7Var.a()) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return ((pi9) jv5Var).contains(obj);
         }
-        return ii9Var;
     }
 
     @Override
     public final int hashCode() {
-        return z9f.c(o());
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
+        }
     }
 
     @Override
     public final int i(int i, Object[] objArr) {
-        bkc n = o().n();
-        while (n.hasNext()) {
-            bz7 bz7Var = (bz7) n.next();
-            Arrays.fill(objArr, i, bz7Var.a() + i, bz7Var.a);
-            i += bz7Var.a();
-        }
-        return i;
+        return h().i(i, objArr);
     }
 
     @Override
-    public final bkc iterator() {
-        return new fv5(o().n());
-    }
-
-    public final kv5 o() {
-        kv5 kv5Var = this.c;
-        if (kv5Var == null) {
-            if (isEmpty()) {
-                kv5Var = pi9.s;
-            } else {
-                kv5Var = new hv5(this, (byte) 0);
-            }
-            this.c = kv5Var;
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
         }
-        return kv5Var;
     }
 
     @Override
-    public final String toString() {
-        return o().toString();
+    public final dkc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final zu5 r() {
+        return new xv5(this);
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.d;
+        jv5 jv5Var = this.e;
+        switch (b) {
+            case 0:
+                pi9 pi9Var = (pi9) jv5Var;
+                iv5 iv5Var = pi9Var.h;
+                if (iv5Var == null) {
+                    iv5Var = new iv5(pi9Var, (byte) 1);
+                    pi9Var.h = iv5Var;
+                }
+                return iv5Var.size();
+            default:
+                return ((pi9) jv5Var).e.c;
+        }
     }
 }

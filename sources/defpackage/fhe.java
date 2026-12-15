@@ -1,79 +1,56 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class fhe extends d3f {
-    private static final fhe zzg;
-    private static volatile tbf zzh;
+public final class fhe extends f3f {
+    private static final fhe zzj;
+    private static volatile vbf zzk;
     private int zzc;
-    private ihe zzd;
-    private khe zze;
-    private a5f zzf = kcf.d;
+    private float zzd;
+    private float zze;
+    private float zzf;
+    private float zzg;
+    private float zzh;
+    private float zzi;
 
     static {
-        fhe fheVar = new fhe();
-        zzg = fheVar;
-        d3f.g(fhe.class, fheVar);
-    }
-
-    public static ehe l() {
-        return (ehe) ((z2f) zzg.d(5));
+        ?? f3fVar = new f3f();
+        zzj = f3fVar;
+        f3f.g(fhe.class, f3fVar);
     }
 
     @Override
     public final Object d(int i) {
-        tbf tbfVar;
-        switch (cie.a[i - 1]) {
+        vbf vbfVar;
+        switch (eie.a[i - 1]) {
             case 1:
-                return new fhe();
+                return new f3f();
             case 2:
-                return new z2f(zzg);
+                return new b3f(zzj);
             case 3:
-                return new icf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", yge.class});
+                return new kcf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
             case 4:
-                return zzg;
+                return zzj;
             case 5:
-                tbf tbfVar2 = zzh;
-                if (tbfVar2 == null) {
+                vbf vbfVar2 = zzk;
+                if (vbfVar2 == null) {
                     synchronized (fhe.class) {
-                        tbf tbfVar3 = zzh;
-                        tbfVar = tbfVar3;
-                        if (tbfVar3 == null) {
+                        vbf vbfVar3 = zzk;
+                        vbfVar = vbfVar3;
+                        if (vbfVar3 == null) {
                             ?? obj = new Object();
-                            zzh = obj;
-                            tbfVar = obj;
+                            zzk = obj;
+                            vbfVar = obj;
                         }
                     }
-                    return tbfVar;
+                    return vbfVar;
                 }
-                return tbfVar2;
+                return vbfVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                xad.b();
+                zad.b();
                 break;
         }
         return null;
-    }
-
-    public final void j(ihe iheVar) {
-        this.zzd = iheVar;
-        this.zzc |= 1;
-    }
-
-    public final void k(ArrayList arrayList) {
-        int i;
-        a5f a5fVar = this.zzf;
-        if (!a5fVar.zza()) {
-            int size = a5fVar.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
-            }
-            this.zzf = a5fVar.zza(i);
-        }
-        gte.a(arrayList, this.zzf);
     }
 }

@@ -1,37 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class ub7 extends yd2 {
-    public final js je;
+import android.view.View;
+public final class ub7 implements sf9 {
+    public final xb7 a;
 
-    public ub7(js jsVar, Context context, int i, v37 v37Var, yxb yxbVar) {
-        super(context, i, false, v37Var, yxbVar);
-        this.je = jsVar;
+    public ub7(xb7 xb7Var) {
+        this.a = xb7Var;
     }
 
     @Override
-    public final void B3(ab7 ab7Var, va7 va7Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        super.B3(ab7Var, va7Var, z, z2, z3, z4);
-        int i = wb7.e0;
-        ((wb7) this.je.d).h(this);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        ((wb7) this.je.d).f.invalidate();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = wb7.e0;
-        ((wb7) this.je.d).h(this);
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        ((wb7) this.je.d).f.invalidate();
+    public final void c(int i, View view) {
+        xb7 xb7Var = this.a;
+        if (xb7Var.a == 1 && xb7Var.r.f.size() > 1) {
+            int f1 = ((bb7) xb7Var.r.f.get(i)).f1();
+            boolean z = xb7Var.r.g.get(f1, false);
+            boolean z2 = !z;
+            if (xb7Var.r.g.size() != 1 || !z) {
+                db7 db7Var = xb7Var.r;
+                if (z) {
+                    db7Var.g.delete(f1);
+                } else {
+                    db7Var.g.put(f1, z2);
+                }
+                if (view instanceof yd2) {
+                    ((yd2) view).q3(z2, z2, true);
+                }
+                xb7Var.l(true);
+            }
+        }
     }
 }

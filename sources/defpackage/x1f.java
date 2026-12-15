@@ -1,17 +1,12 @@
 package defpackage;
-public final class x1f implements fz7 {
-    public static final x1f a = new Object();
+public final class x1f {
+    public final hcf a;
+    public final m1f b;
+    public final p0f c;
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public x1f(byd bydVar) {
+        this.a = (hcf) bydVar.b;
+        this.b = (m1f) bydVar.c;
+        this.c = (p0f) bydVar.d;
     }
 }

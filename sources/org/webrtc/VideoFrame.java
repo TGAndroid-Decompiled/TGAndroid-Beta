@@ -80,10 +80,10 @@ public class VideoFrame implements RefCounted {
                 this.timestampNs = j;
                 return;
             }
-            gi6.j("rotation must be a multiple of 90");
+            hi6.j("rotation must be a multiple of 90");
             throw null;
         }
-        gi6.j("buffer not allowed to be null");
+        hi6.j("buffer not allowed to be null");
         throw null;
     }
 

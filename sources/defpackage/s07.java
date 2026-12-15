@@ -1,21 +1,57 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class s07 implements Comparator {
-    public static final s07 b = new s07((byte) 0);
-    public static final s07 c = new s07((byte) 1);
-    public static final s07 d = new s07((byte) 2);
-    public static final s07 e = new s07((byte) 3);
-    public static final s07 f = new s07((byte) 12);
-    public static final s07 h = new s07((byte) 13);
-    public final byte a;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import java.util.ArrayList;
+public final class s07 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public s07(byte b2) {
-        this.a = b2;
+    public s07(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
+        this.b = g2e.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = g2e.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = g2e.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = g2e.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
     @Override
-    public final int compare(java.lang.Object r6, java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s07.compare(java.lang.Object, java.lang.Object):int");
+    public final boolean areAllItemsEnabled() {
+        return false;
+    }
+
+    @Override
+    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s07.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
+    }
+
+    @Override
+    public final boolean isEnabled(int i) {
+        return ((n27) getItem(i)).g;
+    }
+
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        n27 n27Var = (n27) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(2131296543);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
+        }
+        n27Var.l();
     }
 }

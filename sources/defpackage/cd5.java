@@ -1,15 +1,17 @@
 package defpackage;
+public final class cd5 extends ve3 {
+    public final vf5 F;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class cd5 extends ug9 {
-    public final uf5 a;
-
-    public cd5(uf5 uf5Var) {
-        this.a = uf5Var;
+    public cd5(vf5 vf5Var) {
+        this.F = vf5Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    public final void P(fh9 fh9Var) {
+        vf5 vf5Var = this.F;
+        vf5Var.F1.invalidate();
+        vf5Var.P3.invalidate();
+        vf5Var.b.invalidate();
+        vf5Var.A1();
     }
 }

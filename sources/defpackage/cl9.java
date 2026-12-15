@@ -1,44 +1,45 @@
 package defpackage;
-
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-public abstract class cl9 {
-    public static final long[] a;
+public final class cl9 {
+    public static final Throwable a;
+    public static final cl9 b;
 
     static {
         try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 == 0) {
-                    int i = available / 8;
-                    long[] jArr = new long[i];
-                    SerializedData serializedData = new SerializedData(bufferedInputStream);
-                    for (int i2 = 0; i2 < i; i2++) {
-                        jArr[i2] = serializedData.readInt64(true);
-                    }
-                    bufferedInputStream.close();
-                    a = jArr;
-                    return;
-                }
-                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } catch (IOException e) {
-            nfc.h("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (o21.a) {
-                bg4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
+            b = new Object();
+        } catch (Throwable th) {
+            a = th;
         }
+    }
+
+    public static cl9 a() {
+        String stringBuffer;
+        cl9 cl9Var = b;
+        if (cl9Var == null) {
+            Throwable th = a;
+            if (th == null) {
+                stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
+            } else {
+                StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
+                stringBuffer2.append(th);
+                stringBuffer = stringBuffer2.toString();
+            }
+            ?? runtimeException = new RuntimeException(stringBuffer);
+            runtimeException.a = th;
+            throw runtimeException;
+        }
+        return cl9Var;
+    }
+
+    public static void b(aia aiaVar) {
+        Object obj = aiaVar.c;
+        if (obj instanceof z1) {
+            if (!((z1) obj).isParsed()) {
+                ((z1) obj).parseDetails();
+                return;
+            }
+            return;
+        }
+        String name = z1.class.getName();
+        throw new RuntimeException("Only methods in subclasses of " + name + " can  be annotated with ParseDetail");
     }
 }

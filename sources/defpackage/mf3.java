@@ -1,13 +1,13 @@
 package defpackage;
-public final class mf3 extends m84 {
+public final class mf3 extends n84 {
     public static final mf3 d;
     public k03 c;
 
     static {
-        int i = aub.c;
-        int i2 = aub.d;
-        long j = aub.e;
-        String str = aub.a;
+        int i = dub.c;
+        int i2 = dub.d;
+        long j = dub.e;
+        String str = dub.a;
         ?? g03Var = new g03();
         g03Var.c = new k03(i, j, str, i2);
         d = g03Var;

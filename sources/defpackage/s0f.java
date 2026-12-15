@@ -1,14 +1,7 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class s0f {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
-        }
-        parcel.writeInt(0);
+public final class s0f extends xfe {
+    public final void c() {
+        b();
+        d1f.s((d1f) this.b);
     }
 }

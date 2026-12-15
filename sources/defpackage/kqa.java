@@ -1,31 +1,63 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class kqa implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final kra b;
-    public final qsa c;
+import android.view.ViewGroup;
+public final class kqa extends yp {
+    public final byte c;
+    public final Object d;
+    public final ViewGroup e;
 
-    public kqa(qsa qsaVar, kra kraVar, byte b) {
-        this.a = b;
-        this.c = qsaVar;
-        this.b = kraVar;
+    public kqa(ViewGroup viewGroup, Object obj, byte b) {
+        this.c = b;
+        this.e = viewGroup;
+        this.d = obj;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        kra kraVar = this.b;
-        qsa qsaVar = this.c;
+    public final int i(int i) {
+        int i2;
+        int i3;
+        byte b = this.c;
+        ViewGroup viewGroup = this.e;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                qsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kraVar.h.invalidate();
-                return;
+                lra lraVar = (lra) obj;
+                jg9 adapter = lraVar.n.getAdapter();
+                rsa rsaVar = (rsa) viewGroup;
+                lsa lsaVar = rsaVar.L;
+                if (adapter == lsaVar) {
+                    if (lsaVar.d(i) != 2) {
+                        return 1;
+                    }
+                    return lraVar.r.J;
+                } else if (rsaVar.D1(adapter) == -1) {
+                    return 1;
+                } else {
+                    ((osa) adapter).getClass();
+                    return 1;
+                }
+            case 1:
+                wjc wjcVar = (wjc) obj;
+                tjc tjcVar = ((yjc) viewGroup).h3;
+                if (tjcVar == null) {
+                    return wjcVar.J;
+                }
+                iic G = tjcVar.G(i);
+                if (G != null && (i2 = G.v) != -1) {
+                    return i2;
+                }
+                return wjcVar.J;
             default:
-                qsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kraVar.h.invalidate();
-                return;
+                wjc wjcVar2 = (wjc) obj;
+                tjc tjcVar2 = ((yjc) viewGroup).h3;
+                if (tjcVar2 == null) {
+                    return wjcVar2.J;
+                }
+                iic G2 = tjcVar2.G(i);
+                if (G2 != null && (i3 = G2.v) != -1) {
+                    return i3;
+                }
+                return wjcVar2.J;
         }
     }
 }

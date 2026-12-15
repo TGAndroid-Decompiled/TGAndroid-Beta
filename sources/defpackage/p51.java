@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class p51 extends tjc implements nv7 {
+public final class p51 extends vjc implements ov7 {
     public String E;
     public TLRPC.InputDocument F;
     public boolean G;
@@ -24,10 +24,10 @@ public final class p51 extends tjc implements nv7 {
     public boolean K;
     public boolean L;
     public o51 M;
-    public eva f;
+    public fva f;
     public l51 h;
     public k51 n;
-    public h3a r;
+    public i3a r;
     public n51 s;
     public n51 w;
     public TLRPC.Document y;
@@ -35,7 +35,7 @@ public final class p51 extends tjc implements nv7 {
     public boolean x = true;
 
     public p51() {
-        py6 mediaDataController = getMediaDataController();
+        qy6 mediaDataController = getMediaDataController();
         TLRPC.Document document = mediaDataController.z0;
         mediaDataController.p1();
         this.y = document;
@@ -51,61 +51,61 @@ public final class p51 extends tjc implements nv7 {
     }
 
     @Override
-    public final void a0(ArrayList arrayList, rjc rjcVar) {
-        arrayList.add(gic.k(this.h));
-        arrayList.add(gic.v(hi6.M0(2131752699, null)));
-        arrayList.add(gic.k(this.s));
-        arrayList.add(gic.k(this.w));
+    public final void a0(ArrayList arrayList, tjc tjcVar) {
+        arrayList.add(iic.k(this.h));
+        arrayList.add(iic.v(ii6.M0(2131752699, null)));
+        arrayList.add(iic.k(this.s));
+        arrayList.add(iic.k(this.w));
         if (this.x) {
-            arrayList.add(gic.f(hi6.M0(2131752695, null), hi6.M0(2131752694, null), 1));
+            arrayList.add(iic.f(ii6.M0(2131752695, null), ii6.M0(2131752694, null), 1));
         } else if (this.E != null) {
-            String M0 = hi6.M0(2131752695, null);
+            String M0 = ii6.M0(2131752695, null);
             String str = this.E;
-            gic gicVar = new gic(3);
-            gicVar.d = 1;
-            gicVar.m = M0;
-            gicVar.H = str;
-            arrayList.add(gicVar);
+            iic iicVar = new iic(3);
+            iicVar.d = 1;
+            iicVar.m = M0;
+            iicVar.H = str;
+            arrayList.add(iicVar);
         } else {
-            String M02 = hi6.M0(2131752695, null);
+            String M02 = ii6.M0(2131752695, null);
             TLRPC.Document document = this.y;
-            gic gicVar2 = new gic(3);
-            gicVar2.d = 1;
-            gicVar2.m = M02;
-            gicVar2.H = document;
-            arrayList.add(gicVar2);
+            iic iicVar2 = new iic(3);
+            iicVar2.d = 1;
+            iicVar2.m = M02;
+            iicVar2.H = document;
+            arrayList.add(iicVar2);
         }
-        arrayList.add(gic.E(hi6.M0(2131752698, null)));
+        arrayList.add(iic.E(ii6.M0(2131752698, null)));
         boolean j0 = j0();
         this.L = !j0;
         if (!j0) {
-            arrayList.add(gic.E(null));
-            gic e = gic.e(2, hi6.M0(2131752696, null));
+            arrayList.add(iic.E(null));
+            iic e = iic.e(2, ii6.M0(2131752696, null));
             e.s = true;
             arrayList.add(e);
         }
-        gic gicVar3 = new gic(8);
-        gicVar3.m = null;
-        arrayList.add(gicVar3);
+        iic iicVar3 = new iic(8);
+        iicVar3.m = null;
+        arrayList.add(iicVar3);
     }
 
     @Override
-    public final void c0(gic gicVar, View view) {
+    public final void c0(iic iicVar, View view) {
         View[] viewPages;
-        int i = gicVar.d;
+        int i = iicVar.d;
         if (i == 1) {
-            a04 a04Var = new a04(getResourceProvider(), getParentActivity(), true, true);
-            a04Var.u1 = new q11(this, view, (byte) 1);
-            a04Var.v1 = new i51(this, (byte) 0);
-            for (View view2 : a04Var.l1.getViewPages()) {
-                if (view2 instanceof pz3) {
-                    oz3 oz3Var = ((pz3) view2).c;
-                    if (oz3Var.I == null) {
-                        oz3Var.D(null);
+            b04 b04Var = new b04(getResourceProvider(), getParentActivity(), true, true);
+            b04Var.u1 = new q11(this, view, (byte) 1);
+            b04Var.v1 = new i51(this, (byte) 0);
+            for (View view2 : b04Var.l1.getViewPages()) {
+                if (view2 instanceof qz3) {
+                    pz3 pz3Var = ((qz3) view2).c;
+                    if (pz3Var.I == null) {
+                        pz3Var.D(null);
                     }
                 }
             }
-            showDialog(a04Var);
+            showDialog(b04Var);
         } else if (i == 2) {
             this.s.setText("");
             this.w.setText("");
@@ -114,7 +114,7 @@ public final class p51 extends tjc implements nv7 {
             this.x = true;
             this.n.c("", "");
             k51 k51Var = this.n;
-            py6 d0 = py6.d0(this.currentAccount);
+            qy6 d0 = qy6.d0(this.currentAccount);
             TLRPC.Document document = d0.z0;
             d0.p1();
             this.y = document;
@@ -135,28 +135,28 @@ public final class p51 extends tjc implements nv7 {
         l51 l51Var = new l51(this, context);
         this.h = l51Var;
         l51Var.setWillNotDraw(false);
-        this.r = cyb.e0(bm.M(16.0f), this.n, this.h, getResourceProvider());
+        this.r = eyb.e0(bm.M(16.0f), this.n, this.h, getResourceProvider());
         this.n.setBackground(new ColorDrawable(0));
         m51 m51Var = new m51(context, (byte) 0);
         m51Var.setScaleType(ImageView.ScaleType.MATRIX);
-        m51Var.setImageDrawable(jv8.d(null, this.currentAccount, getUserConfig().e(), cyb.I.o()));
-        this.h.addView(m51Var, h3f.e(-1, -1, 119));
-        this.h.addView(this.n, h3f.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
-        n51 n51Var = new n51(this, context, hi6.M0(2131752693, null), getMessagesController().n4.t2.f(), this.resourceProvider, (byte) 0);
+        m51Var.setImageDrawable(kv8.d(null, this.currentAccount, getUserConfig().e(), eyb.I.o()));
+        this.h.addView(m51Var, j3f.e(-1, -1, 119));
+        this.h.addView(this.n, j3f.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
+        n51 n51Var = new n51(this, context, ii6.M0(2131752693, null), getMessagesController().n4.t2.f(), this.resourceProvider, (byte) 0);
         this.s = n51Var;
         n51Var.r = true;
         n51Var.setShowLimitOnFocus(true);
         n51 n51Var2 = this.s;
-        int i = cyb.X5;
-        ezb.h(i, getResourceProvider(), n51Var2);
+        int i = eyb.X5;
+        gzb.h(i, getResourceProvider(), n51Var2);
         this.s.setDivider(true);
         n51 n51Var3 = this.s;
         n51Var3.getClass();
         n51Var3.d(new e92(n51Var3, (byte) 1));
-        n51 n51Var4 = new n51(this, context, hi6.M0(2131752697, null), getMessagesController().n4.u2.f(), this.resourceProvider, (byte) 1);
+        n51 n51Var4 = new n51(this, context, ii6.M0(2131752697, null), getMessagesController().n4.u2.f(), this.resourceProvider, (byte) 1);
         this.w = n51Var4;
         n51Var4.setShowLimitOnFocus(true);
-        ezb.h(i, getResourceProvider(), this.w);
+        gzb.h(i, getResourceProvider(), this.w);
         this.w.setDivider(true);
         n51 n51Var5 = this.w;
         n51Var5.getClass();
@@ -168,7 +168,7 @@ public final class p51 extends tjc implements nv7 {
         this.a.setSectionsDrawBackground(true);
         this.a.h3.r = false;
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 13));
-        this.f = this.simpleActionBar.C(1, hi6.M0(2131745586, null), null, null);
+        this.f = this.simpleActionBar.C(1, ii6.M0(2131745586, null), null, null);
         h0(false);
         this.a.addOnLayoutChangeListener(new rx0(this, (byte) 1));
         this.a.k(new y(this, (byte) 10));
@@ -180,19 +180,19 @@ public final class p51 extends tjc implements nv7 {
             ((ViewGroup) view).setClipChildren(false);
         }
         m0();
-        new d46(this.fragmentView, false, new ah2(this, (byte) 10));
+        new e46(this.fragmentView, false, new ah2(this, (byte) 10));
         return this.fragmentView;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.G0) {
+        if (i == sv7.G0) {
             m0();
         }
     }
 
     @Override
-    public final dg9 getListViewForSimpleGlass() {
+    public final eg9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -296,7 +296,7 @@ public final class p51 extends tjc implements nv7 {
             p51Var = this;
             o51 o51Var = new o51(p51Var, getParentActivity(), this, this.resourceProvider, (byte) 0);
             p51Var.M = o51Var;
-            o51Var.d3 = new akd(p51Var);
+            o51Var.d3 = new ckd(p51Var);
         } else {
             p51Var = this;
         }
@@ -318,11 +318,11 @@ public final class p51 extends tjc implements nv7 {
 
     public final void l0() {
         TLRPC.Document document;
-        eva evaVar = this.f;
-        if (evaVar.y.f) {
+        fva fvaVar = this.f;
+        if (fvaVar.y.f) {
             return;
         }
-        evaVar.b(true);
+        fvaVar.b(true);
         TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
         TL_account.updateBusinessIntro updatebusinessintro = new TL_account.updateBusinessIntro();
         TLRPC.TL_inputDocument tL_inputDocument = null;
@@ -339,7 +339,7 @@ public final class p51 extends tjc implements nv7 {
                 if (inputDocument != null) {
                     tL_inputBusinessIntro2.sticker = inputDocument;
                 } else {
-                    lj7 messagesController = getMessagesController();
+                    mj7 messagesController = getMessagesController();
                     TLRPC.Document document2 = this.y;
                     messagesController.getClass();
                     if (document2 != null) {
@@ -379,7 +379,7 @@ public final class p51 extends tjc implements nv7 {
         TLRPC.Document document;
         long j;
         boolean z;
-        rjc rjcVar;
+        tjc tjcVar;
         if (this.K) {
             return;
         }
@@ -428,7 +428,7 @@ public final class p51 extends tjc implements nv7 {
             k51 k51Var2 = this.n;
             TLRPC.Document document2 = this.y;
             if (document2 == null || this.x) {
-                py6 d0 = py6.d0(this.currentAccount);
+                qy6 d0 = qy6.d0(this.currentAccount);
                 TLRPC.Document document3 = d0.z0;
                 d0.p1();
                 document2 = document3;
@@ -441,8 +441,8 @@ public final class p51 extends tjc implements nv7 {
             bm.g3(i51Var, 5000L);
         }
         za zaVar = this.a;
-        if (zaVar != null && (rjcVar = zaVar.h3) != null) {
-            rjcVar.O(true);
+        if (zaVar != null && (tjcVar = zaVar.h3) != null) {
+            tjcVar.O(true);
         }
         this.K = true;
     }
@@ -464,7 +464,7 @@ public final class p51 extends tjc implements nv7 {
         k51 k51Var = this.n;
         if (k51Var != null && k51Var.isAttachedToWindow() && this.x) {
             k51 k51Var2 = this.n;
-            py6 d0 = py6.d0(this.currentAccount);
+            qy6 d0 = qy6.d0(this.currentAccount);
             TLRPC.Document document = d0.z0;
             d0.p1();
             i51 i51Var = new i51(this, (byte) 2);
@@ -477,11 +477,11 @@ public final class p51 extends tjc implements nv7 {
                 animatorSet.cancel();
             }
             k51Var2.n.getImageReceiver().h1 = new xb2(k51Var2, i51Var);
-            hqb f = ks3.f(document, cyb.Wc, 1.0f, null);
+            lqb f = ls3.f(document, eyb.Wc, 1.0f, null);
             if (f != null) {
-                k51Var2.n.q(st5.b(document), zb2.a(document), f, document);
+                k51Var2.n.q(tt5.b(document), zb2.a(document), f, document);
             } else {
-                k51Var2.n.j(st5.b(document), zb2.a(document), st5.c(wf4.x(document.thumbs, 90, false, null, false), document), null, 0, document);
+                k51Var2.n.j(tt5.b(document), zb2.a(document), tt5.c(xf4.x(document.thumbs, 90, false, null, false), document), null, 0, document);
             }
             k51Var2.n.setOnClickListener(new fd1(k51Var2, document, (byte) 18));
         }
@@ -492,11 +492,11 @@ public final class p51 extends tjc implements nv7 {
         if (i0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = hi6.M0(2131743393, null);
+                String M0 = ii6.M0(2131743393, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = hi6.M0(2131752692, null);
-                alertDialog$Builder.j(hi6.M0(2131754201, null), new vd(this) {
+                deVar.U = ii6.M0(2131752692, null);
+                alertDialog$Builder.j(ii6.M0(2131754201, null), new vd(this) {
                     public final p51 b;
 
                     {
@@ -517,7 +517,7 @@ public final class p51 extends tjc implements nv7 {
                         }
                     }
                 });
-                alertDialog$Builder.g(hi6.M0(2131747222, null), new vd(this) {
+                alertDialog$Builder.g(ii6.M0(2131747222, null), new vd(this) {
                     public final p51 b;
 
                     {
@@ -547,16 +547,16 @@ public final class p51 extends tjc implements nv7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, rv7.G0);
-        py6.d0(this.currentAccount).D(0);
-        py6.d0(this.currentAccount).Y0(false, true, false, 0);
-        py6.d0(this.currentAccount).Y0(false, true, false, 2);
+        getNotificationCenter().b(this, sv7.G0);
+        qy6.d0(this.currentAccount).D(0);
+        qy6.d0(this.currentAccount).Y0(false, true, false, 0);
+        qy6.d0(this.currentAccount).Y0(false, true, false, 2);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, rv7.G0);
+        getNotificationCenter().n(this, sv7.G0);
         super.onFragmentDestroy();
     }
 

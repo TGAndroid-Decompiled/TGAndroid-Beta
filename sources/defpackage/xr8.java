@@ -1,29 +1,45 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xr8 implements ValueAnimator.AnimatorUpdateListener {
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PopupNotificationActivity;
+public final class xr8 implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
-    public final as8 b;
+    public final PopupNotificationActivity b;
 
-    public xr8(as8 as8Var, byte b) {
+    public xr8(PopupNotificationActivity popupNotificationActivity, byte b) {
         this.a = b;
-        this.b = as8Var;
+        this.b = popupNotificationActivity;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final boolean onPreDraw() {
         byte b = this.a;
-        as8 as8Var = this.b;
+        PopupNotificationActivity popupNotificationActivity = this.b;
         switch (b) {
             case 0:
-                as8Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                as8Var.c(true);
-                return;
+                FrameLayout frameLayout = popupNotificationActivity.f;
+                if (frameLayout != null) {
+                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                int E = dt8.E(48.0f, a.getCurrentActionBarHeight(), 2);
+                FrameLayout frameLayout2 = popupNotificationActivity.f;
+                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), E, popupNotificationActivity.f.getPaddingRight(), E);
+                return true;
             default:
-                as8Var.getClass();
-                as8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                as8Var.c(true);
-                return;
+                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (!popupNotificationActivity.c() && !popupNotificationActivity.Y) {
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
+                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
+                    marginLayoutParams.bottomMargin = bm.M(48.0f);
+                    marginLayoutParams.width = -1;
+                    marginLayoutParams.height = -1;
+                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
+                    popupNotificationActivity.a(0);
+                }
+                return true;
         }
     }
 }

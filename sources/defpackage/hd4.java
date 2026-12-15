@@ -1,91 +1,26 @@
 package defpackage;
+public final class hd4 implements Runnable {
+    public final byte a;
+    public final md4 b;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class hd4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final um2 a;
-    public final boolean b;
-    public final boolean c;
-    public final xa7 d;
-
-    public hd4(um2 um2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
-        xa7 xa7Var = new xa7();
-        this.d = xa7Var;
-        this.a = um2Var;
-        this.b = z;
-        this.c = z2;
-        xa7Var.p(um2Var.a, z3);
-        TextPaint textPaint2 = new TextPaint(textPaint);
-        a(textPaint2);
-        xa7Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, bm.M(100.0f)).setIncludePad(false).build();
+    public hd4(md4 md4Var, byte b) {
+        this.a = b;
+        this.b = md4Var;
     }
 
-    public final void a(TextPaint textPaint) {
-        textPaint.setTextSize(bm.M(goa.S0 - this.a.c));
-        textPaint.setTypeface(Typeface.MONOSPACE);
-    }
-
-    public final int b() {
-        int M;
-        int M2 = bm.M(12.0f);
-        if (this.c) {
-            M = 0;
-        } else {
-            M = bm.M(8.0f);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        md4 md4Var = this.b;
+        switch (b) {
+            case 0:
+                md4Var.U = false;
+                md4Var.T = true;
+                md4Var.g();
+                return;
+            default:
+                md4Var.post(new hd4(md4Var, (byte) 0));
+                return;
         }
-        return M2 + M;
-    }
-
-    public final int c() {
-        int M;
-        int i = this.d.i();
-        if (this.b) {
-            M = 0;
-        } else {
-            M = bm.M(8.0f);
-        }
-        return i + M;
-    }
-
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= c();
-                fontMetricsInt.top -= c();
-            }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = b() + fontMetricsInt.descent;
-                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
-            }
-        }
-    }
-
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return bm.M(14.0f);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

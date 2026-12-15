@@ -1,73 +1,101 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.XmlResourceParser;
-import android.util.Xml;
-import android.view.InflateException;
+import android.view.ActionMode;
 import android.view.Menu;
 import android.view.MenuInflater;
-import java.io.IOException;
-import org.xmlpull.v1.XmlPullParserException;
-public final class upb extends MenuInflater {
-    public static final Class[] e;
-    public static final Class[] f;
-    public final Object[] a;
-    public final Object[] b;
-    public final Context c;
-    public Object d;
+import android.view.View;
+public final class upb extends ActionMode {
+    public final Context a;
+    public final i9 b;
 
-    static {
-        Class[] clsArr = {Context.class};
-        e = clsArr;
-        f = clsArr;
-    }
-
-    public upb(Context context) {
-        super(context);
-        this.c = context;
-        Object[] objArr = {context};
-        this.a = objArr;
-        this.b = objArr;
-    }
-
-    public static Object a(Object obj) {
-        if (obj instanceof Activity) {
-            return obj;
-        }
-        if (obj instanceof ContextWrapper) {
-            return a(((ContextWrapper) obj).getBaseContext());
-        }
-        return obj;
-    }
-
-    public final void b(android.content.res.XmlResourceParser r17, android.util.AttributeSet r18, android.view.Menu r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.upb.b(android.content.res.XmlResourceParser, android.util.AttributeSet, android.view.Menu):void");
+    public upb(Context context, i9 i9Var) {
+        this.a = context;
+        this.b = i9Var;
     }
 
     @Override
-    public final void inflate(int i, Menu menu) {
-        if (!(menu instanceof k87)) {
-            super.inflate(i, menu);
-            return;
-        }
-        XmlResourceParser xmlResourceParser = null;
-        try {
-            try {
-                xmlResourceParser = this.c.getResources().getLayout(i);
-                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
-                xmlResourceParser.close();
-            } catch (IOException e2) {
-                throw new InflateException("Error inflating menu XML", e2);
-            } catch (XmlPullParserException e3) {
-                throw new InflateException("Error inflating menu XML", e3);
-            }
-        } catch (Throwable th) {
-            if (xmlResourceParser != null) {
-                xmlResourceParser.close();
-            }
-            throw th;
-        }
+    public final void finish() {
+        this.b.b();
+    }
+
+    @Override
+    public final View getCustomView() {
+        return this.b.c();
+    }
+
+    @Override
+    public final Menu getMenu() {
+        return new j97(this.a, this.b.d());
+    }
+
+    @Override
+    public final MenuInflater getMenuInflater() {
+        return this.b.e();
+    }
+
+    @Override
+    public final CharSequence getSubtitle() {
+        return this.b.f();
+    }
+
+    @Override
+    public final Object getTag() {
+        return this.b.b;
+    }
+
+    @Override
+    public final CharSequence getTitle() {
+        return this.b.g();
+    }
+
+    @Override
+    public final boolean getTitleOptionalHint() {
+        return this.b.a;
+    }
+
+    @Override
+    public final void invalidate() {
+        this.b.h();
+    }
+
+    @Override
+    public final boolean isTitleOptional() {
+        return this.b.i();
+    }
+
+    @Override
+    public final void setCustomView(View view) {
+        this.b.l(view);
+    }
+
+    @Override
+    public final void setSubtitle(CharSequence charSequence) {
+        this.b.n(charSequence);
+    }
+
+    @Override
+    public final void setTag(Object obj) {
+        this.b.b = obj;
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.b.p(charSequence);
+    }
+
+    @Override
+    public final void setTitleOptionalHint(boolean z) {
+        this.b.q(z);
+    }
+
+    @Override
+    public final void setSubtitle(int i) {
+        this.b.m(i);
+    }
+
+    @Override
+    public final void setTitle(int i) {
+        this.b.o(i);
     }
 }

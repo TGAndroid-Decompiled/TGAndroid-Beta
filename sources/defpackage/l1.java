@@ -64,18 +64,18 @@ public final class l1 implements ValueAnimator.AnimatorUpdateListener {
                 break;
             default:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((HorizontalScrollView) frameLayout).setScrollX((int) io4.z(f, f2, floatValue, f2));
-                ((sc9) obj2).setOutlineProgress(1.0f - floatValue);
-                ((sc9) obj).setOutlineProgress(floatValue);
+                ((HorizontalScrollView) frameLayout).setScrollX((int) jo4.z(f, f2, floatValue, f2));
+                ((tc9) obj2).setOutlineProgress(1.0f - floatValue);
+                ((tc9) obj).setOutlineProgress(floatValue);
                 return;
         }
     }
 
-    public l1(HorizontalScrollView horizontalScrollView, float f, float f2, sc9 sc9Var, sc9 sc9Var2) {
+    public l1(HorizontalScrollView horizontalScrollView, float f, float f2, tc9 tc9Var, tc9 tc9Var2) {
         this.d = horizontalScrollView;
         this.b = f;
         this.c = f2;
-        this.e = sc9Var;
-        this.f = sc9Var2;
+        this.e = tc9Var;
+        this.f = tc9Var2;
     }
 }

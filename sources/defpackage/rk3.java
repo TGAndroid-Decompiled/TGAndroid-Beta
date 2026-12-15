@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class rk3 extends ug9 {
+public final class rk3 extends vg9 {
     public boolean a;
     public final nm3 b;
     public final om3 c;
@@ -64,7 +64,7 @@ public final class rk3 extends ug9 {
     @Override
     public final void b(RecyclerView recyclerView, int i, int i2) {
         int i3;
-        st3 st3Var;
+        tt3 tt3Var;
         km3 km3Var;
         a aVar;
         a aVar2;
@@ -81,14 +81,14 @@ public final class rk3 extends ug9 {
         if (!arrayList2.isEmpty()) {
             int size = arrayList2.size();
             for (int i6 = 0; i6 < size; i6++) {
-                View view = ((eh9) arrayList2.get(i6)).a;
+                View view = ((fh9) arrayList2.get(i6)).a;
                 view.setTranslationY(view.getTranslationY() + i5);
             }
         }
         if (!arrayList.isEmpty()) {
             int size2 = arrayList.size();
             for (int i7 = 0; i7 < size2; i7++) {
-                View view2 = ((eh9) arrayList.get(i7)).a;
+                View view2 = ((fh9) arrayList.get(i7)).a;
                 view2.setTranslationY(view2.getTranslationY() + i5);
             }
         }
@@ -113,7 +113,7 @@ public final class rk3 extends ug9 {
             view3.invalidate();
         }
         if (om3Var.T0 != 10 && this.a && recyclerView.getChildCount() > 0 && i9 != -1) {
-            eh9 M = recyclerView.M(i9);
+            fh9 M = recyclerView.M(i9);
             if (!om3Var.y3() || (M != null && M.b() >= 0)) {
                 if (M != null) {
                     i4 = M.a.getTop();
@@ -191,8 +191,8 @@ public final class rk3 extends ug9 {
             i3 = 0;
         }
         om3Var.e.a((i9 > y3 || (i3 - om3Var.O) + bm.M(5.0f) < nm3Var.a.getPaddingTop()) ? true : true, true);
-        if (i2 != 0 && (st3Var = om3Var.r4) != null && Build.VERSION.SDK_INT >= 31) {
-            st3Var.f(i, i2);
+        if (i2 != 0 && (tt3Var = om3Var.r4) != null && Build.VERSION.SDK_INT >= 31) {
+            tt3Var.f(i, i2);
         }
     }
 }

@@ -1,5 +1,10 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface rqf extends IInterface {
+import java.util.logging.Logger;
+public abstract class rqf {
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(rqf.class.getName());
+    }
 }

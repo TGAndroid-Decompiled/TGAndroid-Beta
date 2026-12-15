@@ -1,15 +1,11 @@
 package defpackage;
-public final class rad implements Comparable {
-    public final int a;
-    public final nad b;
+public final class rad {
+    public static final ona c = new ona((byte) 19);
+    public final sad a;
+    public final int b;
 
-    public rad(int i, nad nadVar) {
-        this.a = i;
-        this.b = nadVar;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.a, ((rad) obj).a);
+    public rad(sad sadVar, int i) {
+        this.a = sadVar;
+        this.b = i;
     }
 }

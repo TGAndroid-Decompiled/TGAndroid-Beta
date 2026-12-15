@@ -1,7 +1,12 @@
 package defpackage;
-public final class q0f extends vfe {
-    public final void c() {
-        b();
-        b1f.s((b1f) this.b);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class q0f {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 }

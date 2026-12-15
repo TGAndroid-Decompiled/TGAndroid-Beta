@@ -3,19 +3,41 @@ package defpackage;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.TwoStepVerificationActivity;
 public final class lfb implements RequestDelegate {
-    public final long a;
-    public final e86 b;
-    public final bgb c;
+    public final byte a = 0;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
 
-    public lfb(bgb bgbVar, long j, e86 e86Var) {
-        this.c = bgbVar;
-        this.a = j;
-        this.b = e86Var;
+    public lfb(cgb cgbVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
+        this.d = cgbVar;
+        this.b = z;
+        this.e = tL_stories_getAllStories;
+        this.c = z2;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new ba9(this, tLObject, this.a, this.b, (byte) 11));
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                bm.f3(new s47((cgb) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
+                return;
+            default:
+                bm.f3(new kh7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                return;
+        }
+    }
+
+    public lfb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+        this.c = z2;
+        this.e = runnable;
     }
 }

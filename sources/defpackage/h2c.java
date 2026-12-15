@@ -1,243 +1,182 @@
 package defpackage;
 
-import android.util.Pair;
-public abstract class h2c {
-    public static final d2c a = new Object();
-    public static final String b;
-    public static final String c;
-    public static final String d;
+import j$.util.Objects;
+import java.util.HashMap;
+public final class h2c extends j2c {
+    public final ji9 e;
+    public final ji9 f;
+    public final int[] g;
+    public final int[] h;
+    public final dv5 i;
 
-    static {
-        String str = nmc.a;
-        b = "0";
-        c = "1";
-        d = "2";
+    public h2c(ji9 ji9Var, ji9 ji9Var2, int[] iArr) {
+        boolean z;
+        int i;
+        int i2;
+        ji9 ji9Var3 = ji9Var;
+        int i3 = ji9Var3.d;
+        int i4 = ji9Var3.d;
+        int i5 = 1;
+        if (i3 == iArr.length) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m7f.f(z);
+        this.g = iArr;
+        this.h = new int[iArr.length];
+        for (int i6 = 0; i6 < iArr.length; i6++) {
+            this.h[iArr[i6]] = i6;
+        }
+        wu5 p = zu5.p();
+        int i7 = 0;
+        while (i7 < i4) {
+            i2c i2cVar = (i2c) ji9Var3.get(i7);
+            if (i4 > i5 && Objects.equals(i2cVar.a, i2c.p)) {
+                i2c i2cVar2 = new i2c();
+                i = i7;
+                i2 = i4;
+                i2cVar2.b(new Object(), i2cVar.b, i2cVar.c, i2cVar.d, i2cVar.e, i2cVar.f, i2cVar.g, i2cVar.h, i2cVar.i, i2cVar.k, i2cVar.l, i2cVar.m, i2cVar.n, i2cVar.o);
+                i2cVar2.j = i2cVar.j;
+                i2cVar = i2cVar2;
+            } else {
+                i = i7;
+                i2 = i4;
+            }
+            p.c(i2cVar);
+            i7 = i + 1;
+            ji9Var3 = ji9Var;
+            i4 = i2;
+            i5 = 1;
+        }
+        this.e = p.f();
+        wu5 p2 = zu5.p();
+        HashMap hashMap = new HashMap(g4f.a(ji9Var2.d));
+        for (int i8 = 0; i8 < ji9Var2.d; i8++) {
+            g2c g2cVar = (g2c) ji9Var2.get(i8);
+            if (g2cVar.b == null) {
+                g2c g2cVar2 = new g2c();
+                Object obj = g2cVar.a;
+                Object obj2 = new Object();
+                int i9 = g2cVar.c;
+                long j = g2cVar.d;
+                long j2 = g2cVar.e;
+                ha haVar = ha.c;
+                g2cVar2.h(obj, obj2, i9, j, j2, g2cVar.f);
+                g2cVar = g2cVar2;
+            }
+            p2.c(g2cVar);
+            Object obj3 = g2cVar.b;
+            obj3.getClass();
+            if (!hashMap.containsKey(obj3)) {
+                hashMap.put(obj3, Integer.valueOf(i8));
+            }
+        }
+        this.f = p2.f();
+        this.i = dv5.b(hashMap);
     }
 
-    public int a(boolean z) {
+    @Override
+    public final int a(boolean z) {
         if (p()) {
             return -1;
         }
-        return 0;
-    }
-
-    public int b(Object obj) {
-        if (obj == cs6.h) {
+        if (!z) {
             return 0;
         }
-        return -1;
+        return this.g[0];
     }
 
-    public int c(boolean z) {
+    @Override
+    public final int b(Object obj) {
+        Integer num = (Integer) this.i.get(obj);
+        if (num == null) {
+            return -1;
+        }
+        return num.intValue();
+    }
+
+    @Override
+    public final int c(boolean z) {
         if (p()) {
             return -1;
         }
-        return o() - 1;
-    }
-
-    public final int d(int i, e2c e2cVar, g2c g2cVar, int i2, boolean z) {
-        int i3 = f(i, e2cVar, false).c;
-        if (m(i3, g2cVar, 0L).n == i) {
-            int e = e(i3, i2, z);
-            if (e == -1) {
-                return -1;
-            }
-            return m(e, g2cVar, 0L).m;
-        }
-        return i + 1;
-    }
-
-    public int e(int i, int i2, boolean z) {
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    if (i == c(z)) {
-                        return a(z);
-                    }
-                } else {
-                    prb.a();
-                    return 0;
-                }
-            } else {
-                return i;
-            }
-        } else if (i == c(z)) {
-            return -1;
-        }
-        return i + 1;
-    }
-
-    public final boolean equals(Object obj) {
-        int c2;
-        if (this != obj) {
-            if (obj instanceof h2c) {
-                h2c h2cVar = (h2c) obj;
-                if (h2cVar.o() == o() && h2cVar.h() == h()) {
-                    g2c g2cVar = new g2c();
-                    e2c e2cVar = new e2c();
-                    g2c g2cVar2 = new g2c();
-                    e2c e2cVar2 = new e2c();
-                    int i = 0;
-                    while (true) {
-                        if (i < o()) {
-                            if (!m(i, g2cVar, 0L).equals(h2cVar.m(i, g2cVar2, 0L))) {
-                                break;
-                            }
-                            i++;
-                        } else {
-                            int i2 = 0;
-                            while (true) {
-                                if (i2 < h()) {
-                                    if (!f(i2, e2cVar, true).equals(h2cVar.f(i2, e2cVar2, true))) {
-                                        break;
-                                    }
-                                    i2++;
-                                } else {
-                                    int a2 = a(true);
-                                    if (a2 == h2cVar.a(true) && (c2 = c(true)) == h2cVar.c(true)) {
-                                        while (a2 != c2) {
-                                            int e = e(a2, 0, true);
-                                            if (e == h2cVar.e(a2, 0, true)) {
-                                                a2 = e;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public e2c f(int i, e2c e2cVar, boolean z) {
-        Integer num;
-        Object obj;
+        ji9 ji9Var = this.e;
         if (z) {
-            num = 0;
-            obj = cs6.h;
-        } else {
-            num = null;
-            obj = null;
+            return this.g[ji9Var.d - 1];
         }
-        ha haVar = ha.c;
-        e2cVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
-        return e2cVar;
+        return ji9Var.d - 1;
     }
 
-    public e2c g(Object obj, e2c e2cVar) {
-        return f(b(obj), e2cVar, true);
-    }
-
-    public int h() {
-        return 1;
-    }
-
-    public final int hashCode() {
-        int i;
-        g2c g2cVar = new g2c();
-        e2c e2cVar = new e2c();
-        int o = o() + 217;
-        int i2 = 0;
-        while (true) {
-            i = o * 31;
-            if (i2 >= o()) {
-                break;
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == c(z)) {
+            if (i2 == 2) {
+                return a(z);
             }
-            o = i + m(i2, g2cVar, 0L).hashCode();
-            i2++;
-        }
-        int h = h() + i;
-        for (int i3 = 0; i3 < h(); i3++) {
-            h = (h * 31) + f(i3, e2cVar, true).hashCode();
-        }
-        int a2 = a(true);
-        while (a2 != -1) {
-            h = (h * 31) + a2;
-            a2 = e(a2, 0, true);
-        }
-        return h;
-    }
-
-    public final Pair i(g2c g2cVar, e2c e2cVar, int i, long j) {
-        Pair j2 = j(g2cVar, e2cVar, i, j, 0L);
-        j2.getClass();
-        return j2;
-    }
-
-    public final Pair j(g2c g2cVar, e2c e2cVar, int i, long j, long j2) {
-        k7f.j(i, o());
-        m(i, g2cVar, j2);
-        if (j == -9223372036854775807L) {
-            j = g2cVar.k;
-            if (j == -9223372036854775807L) {
-                return null;
-            }
-        }
-        int i2 = g2cVar.m;
-        f(i2, e2cVar, false);
-        while (i2 < g2cVar.n && e2cVar.e != j) {
-            int i3 = i2 + 1;
-            if (f(i3, e2cVar, false).e > j) {
-                break;
-            }
-            i2 = i3;
-        }
-        f(i2, e2cVar, true);
-        long j3 = j - e2cVar.e;
-        long j4 = e2cVar.d;
-        if (j4 != -9223372036854775807L) {
-            j3 = Math.min(j3, j4 - 1);
-        }
-        long max = Math.max(0L, j3);
-        Object obj = e2cVar.b;
-        obj.getClass();
-        return Pair.create(obj, Long.valueOf(max));
-    }
-
-    public int k(int i, int i2, boolean z) {
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    if (i == a(z)) {
-                        return c(z);
-                    }
-                } else {
-                    prb.a();
-                    return 0;
-                }
-            } else {
-                return i;
-            }
-        } else if (i == a(z)) {
             return -1;
+        } else if (z) {
+            return this.g[this.h[i] + 1];
+        } else {
+            return i + 1;
         }
-        return i - 1;
     }
 
-    public Object l(int i) {
-        return cs6.h;
+    @Override
+    public final g2c f(int i, g2c g2cVar, boolean z) {
+        g2c g2cVar2 = (g2c) this.f.get(i);
+        Object obj = g2cVar2.a;
+        Object obj2 = g2cVar2.b;
+        int i2 = g2cVar2.c;
+        long j = g2cVar2.d;
+        long j2 = g2cVar2.e;
+        ha haVar = ha.c;
+        g2cVar.h(obj, obj2, i2, j, j2, g2cVar2.f);
+        return g2cVar;
     }
 
-    public g2c m(int i, g2c g2cVar, long j) {
-        throw new IndexOutOfBoundsException();
+    @Override
+    public final int h() {
+        return this.f.d;
     }
 
-    public final void n(int i, g2c g2cVar) {
-        m(i, g2cVar, 0L);
-    }
-
-    public int o() {
-        return 1;
-    }
-
-    public final boolean p() {
-        if (o() == 0) {
-            return true;
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
         }
-        return false;
+        if (i == a(z)) {
+            if (i2 == 2) {
+                return c(z);
+            }
+            return -1;
+        } else if (z) {
+            return this.g[this.h[i] - 1];
+        } else {
+            return i - 1;
+        }
+    }
+
+    @Override
+    public final Object l(int i) {
+        Object obj = ((g2c) this.f.get(i)).b;
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final i2c m(int i, i2c i2cVar, long j) {
+        i2c i2cVar2 = (i2c) this.e.get(i);
+        i2cVar.b(i2cVar2.a, i2cVar2.b, i2cVar2.c, i2cVar2.d, i2cVar2.e, i2cVar2.f, i2cVar2.g, i2cVar2.h, i2cVar2.i, i2cVar2.k, i2cVar2.l, i2cVar2.m, i2cVar2.n, i2cVar2.o);
+        i2cVar.j = i2cVar2.j;
+        return i2cVar;
+    }
+
+    @Override
+    public final int o() {
+        return this.e.d;
     }
 }

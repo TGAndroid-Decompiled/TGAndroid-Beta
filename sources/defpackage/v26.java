@@ -1,69 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.TextView;
+import android.app.Activity;
+import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadialProgressView;
-public final class v26 extends vy0 {
-    public static final int p1 = 0;
-    public int h1;
-    public final String i1;
-    public final e j1;
-    public final TLRPC.ChatInvite k1;
-    public final TLRPC.Chat l1;
-    public final TextView m1;
-    public final RadialProgressView n1;
-    public m41 o1;
+public final class v26 extends gw1 {
+    public boolean Yd;
+    public final boolean Zd;
+    public final long ae;
+    public final w26 be;
 
-    public v26(android.content.Context r29, org.telegram.tgnet.TLObject r30, java.lang.String r31, org.telegram.ui.ActionBar.e r32, defpackage.yxb r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v26.<init>(android.content.Context, org.telegram.tgnet.TLObject, java.lang.String, org.telegram.ui.ActionBar.e, yxb):void");
+    public v26(w26 w26Var, Bundle bundle, boolean z, long j) {
+        super(bundle);
+        this.be = w26Var;
+        this.Zd = z;
+        this.ae = j;
+        this.Yd = false;
     }
 
-    public static CharSequence y0(TextView textView, TLRPC.ChatInvite chatInvite, int i) {
-        String str = chatInvite.participants.get(i).first_name;
-        if (str == null) {
-            str = "";
-        }
-        return TextUtils.ellipsize(str.trim(), textView.getPaint(), bm.M(120.0f), TextUtils.TruncateAt.END);
-    }
-
-    public static void z0(Context context, e eVar, m41 m41Var, boolean z) {
-        String M0;
-        if (context == null) {
-            if (eVar != null) {
-                eVar.getContext();
-                return;
-            }
+    public final void Id(long j, TLRPC.Chat chat) {
+        boolean z;
+        if (!bm.F1(getParentActivity())) {
             return;
         }
-        if (m41Var == null) {
-            m41Var = m41.b0(eVar);
-        }
-        b41 b41Var = new b41(context, eVar.getResourceProvider());
-        b41Var.a.f(2131624290, 28, 28, null);
-        b41Var.b.setText(hi6.M0(2131745801, null));
-        if (z) {
-            M0 = hi6.M0(2131745811, null);
+        Activity parentActivity = getParentActivity();
+        int i = this.currentAccount;
+        long j2 = -j;
+        TLRPC.User f = getUserConfig().f();
+        if (chat.admin_rights != null) {
+            z = true;
         } else {
-            M0 = hi6.M0(2131745807, null);
+            z = false;
         }
-        b41Var.c.setText(M0);
-        m41Var.b(b41Var, 2750).j();
+        wtb.c(parentActivity, i, j2, f, null, z, chat.creator, this.be.H0);
     }
 
     @Override
-    public final void l0() {
-        int u0;
-        super.l0();
-        try {
-            if (this.F0 == this.h1 && (u0 = cyb.u0(cyb.X5, this.H0)) != this.F0) {
-                H(u0);
-                this.h1 = this.F0;
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.Yd && this.Zd) {
+            this.Yd = true;
+            mj7 messagesController = getMessagesController();
+            long j = this.ae;
+            TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
+            if (bf2.h(M0)) {
+                e41 K = m41.b0(this).K(2131623990, ii6.M0(2131748792, null), ii6.M0(2131748791, null), new bh2(this, j, M0, (byte) 25));
+                K.s = false;
+                K.k(true);
+                return;
             }
-        } catch (Exception e) {
-            bg4.g(e, true);
+            e41 Q = m41.b0(this).Q(2131623990, 36, ii6.M0(2131748792, null));
+            Q.s = false;
+            Q.k(true);
         }
     }
 }

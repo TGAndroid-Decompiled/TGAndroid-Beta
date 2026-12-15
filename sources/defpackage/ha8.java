@@ -1,161 +1,125 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class ha8 extends mf0 implements it3 {
-    public RectF H;
-    public RadialProgress2 I;
-    public TLRPC.TL_wallPaper J;
-    public int K;
-    public LinearGradient L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public Paint R;
-    public xn7 S;
-    public int T;
-    public t0c U;
-    public int V;
+import android.graphics.Path;
+import android.util.Log;
+public final class ha8 {
+    public char a;
+    public final float[] b;
 
-    @Override
-    public final void C(boolean z) {
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
-            if (z) {
-                this.I.setIcon(4, false, true);
-            } else {
-                v(tL_wallPaper2, true, z);
-            }
-        }
+    public ha8(ha8 ha8Var) {
+        this.a = ha8Var.a;
+        float[] fArr = ha8Var.b;
+        this.b = x6f.b(fArr.length, fArr);
     }
 
-    @Override
-    public final void O(String str) {
-        this.I.n(true, 1.0f);
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
-            v(tL_wallPaper2, false, true);
-        }
-    }
-
-    @Override
-    public int getObserverTag() {
-        return this.T;
-    }
-
-    @Override
-    public final void i(long j, long j2) {
-        RadialProgress2 radialProgress2 = this.I;
-        radialProgress2.n(true, Math.min(1.0f, ((float) j) / ((float) j2)));
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if (((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) && radialProgress2.i.q != 10) {
-            v(tL_wallPaper2, false, true);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        w(false);
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ha8.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(100.0f), bm.M(100.0f));
-    }
-
-    public void setPattern(TLRPC.TL_wallPaper tL_wallPaper) {
-        ha8 ha8Var;
-        this.J = tL_wallPaper;
-        if (tL_wallPaper != null) {
-            ha8Var = this;
-            ha8Var.h(1, 0L, st5.c(wf4.x(tL_wallPaper.document.thumbs, bm.M(100.0f), false, null, false), tL_wallPaper.document), null, tL_wallPaper, "100_100", null, "png");
-        } else {
-            ha8Var = this;
-            ha8Var.setImageDrawable(null);
-        }
-        ha8Var.w(false);
-    }
-
-    public final void v(Object obj, boolean z, boolean z2) {
-        File L;
-        String str;
-        int i = this.K;
-        RadialProgress2 radialProgress2 = this.I;
-        if (!(obj instanceof TLRPC.TL_wallPaper)) {
-            if (obj instanceof xu6) {
-                xu6 xu6Var = (xu6) obj;
-                TLRPC.Photo photo = xu6Var.K;
-                if (photo != null) {
-                    TLRPC.PhotoSize x = wf4.x(photo.sizes, this.V, true, null, false);
-                    wf4.H(i);
-                    L = wf4.L(x, null, true, true);
-                    str = wf4.s(null, x);
-                } else {
-                    L = rt5.w(xu6Var.C);
-                    str = L.getName();
-                }
-                if (TextUtils.isEmpty(str)) {
-                    return;
-                }
-            } else {
-                radialProgress2.setIcon(6, z, z2);
-                return;
-            }
-        } else {
-            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
-            String s = wf4.s(null, tL_wallPaper.document);
-            if (TextUtils.isEmpty(s)) {
-                return;
-            }
-            wf4.H(i);
-            L = wf4.L(tL_wallPaper.document, null, true, true);
-            str = s;
-        }
-        if (L.exists()) {
-            kt3.q(i).v(this);
-            radialProgress2.n(z2, 1.0f);
-            radialProgress2.setIcon(6, z, z2);
+    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
+        double d;
+        double d2;
+        boolean z3;
+        double radians = Math.toRadians(f7);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+        double d3 = f;
+        double d4 = f2;
+        double d5 = f5;
+        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
+        double d7 = f6;
+        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
+        double d9 = f4;
+        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
+        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
+        double d12 = d6 - d10;
+        double d13 = d8 - d11;
+        double d14 = (d6 + d10) / 2.0d;
+        double d15 = (d8 + d11) / 2.0d;
+        double d16 = (d13 * d13) + (d12 * d12);
+        if (d16 == 0.0d) {
+            Log.w("PathParser", " Points are coincident");
             return;
         }
-        kt3.q(i).a(str, null, this);
-        wf4.H(i).U(str);
-        Float s2 = rt5.z().s(str);
-        if (s2 != null) {
-            radialProgress2.n(z2, s2.floatValue());
-        } else {
-            radialProgress2.n(z2, 0.0f);
+        double d17 = (1.0d / d16) - 0.25d;
+        if (d17 < 0.0d) {
+            Log.w("PathParser", "Points are too far apart " + d16);
+            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
+            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
+            return;
         }
-        radialProgress2.setIcon(10, z, z2);
+        double sqrt2 = Math.sqrt(d17);
+        double d18 = sqrt2 * d12;
+        double d19 = sqrt2 * d13;
+        if (z == z2) {
+            d = d14 - d19;
+            d2 = d15 + d18;
+        } else {
+            d = d14 + d19;
+            d2 = d15 - d18;
+        }
+        double atan2 = Math.atan2(d8 - d2, d6 - d);
+        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
+        int i = (atan22 > 0.0d ? 1 : (atan22 == 0.0d ? 0 : -1));
+        if (i >= 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (z2 != z3) {
+            if (i > 0) {
+                atan22 -= 6.283185307179586d;
+            } else {
+                atan22 += 6.283185307179586d;
+            }
+        }
+        double d20 = d * d5;
+        double d21 = d2 * d7;
+        double d22 = (d20 * cos) - (d21 * sin);
+        double d23 = (d21 * cos) + (d20 * sin);
+        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
+        double cos2 = Math.cos(radians);
+        double sin2 = Math.sin(radians);
+        double cos3 = Math.cos(atan2);
+        double sin3 = Math.sin(atan2);
+        double d24 = -d5;
+        double d25 = d24 * cos2;
+        double d26 = d7 * sin2;
+        double d27 = (d25 * sin3) - (d26 * cos3);
+        double d28 = d24 * sin2;
+        double d29 = d7 * cos2;
+        double d30 = atan22 / ceil;
+        double d31 = (cos3 * d29) + (sin3 * d28);
+        double d32 = d3;
+        double d33 = d4;
+        int i2 = 0;
+        double d34 = atan2;
+        while (i2 < ceil) {
+            double d35 = d34 + d30;
+            double sin4 = Math.sin(d35);
+            double cos4 = Math.cos(d35);
+            int i3 = ceil;
+            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
+            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
+            double d38 = (d25 * sin4) - (d26 * cos4);
+            double d39 = (cos4 * d29) + (sin4 * d28);
+            double d40 = d35 - d34;
+            double tan = Math.tan(d40 / 2.0d);
+            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
+            double d41 = (d31 * sqrt3) + d33;
+            path.rLineTo(0.0f, 0.0f);
+            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) d41, (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
+            i2++;
+            d33 = d37;
+            cos2 = cos2;
+            d28 = d28;
+            d34 = d35;
+            d31 = d39;
+            d32 = d36;
+            ceil = i3;
+            d27 = d38;
+            d30 = d30;
+        }
     }
 
-    public final void w(boolean z) {
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
-            v(tL_wallPaper, false, z);
-        } else {
-            this.I.setIcon(4, false, z);
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void m(long j, long j2) {
+    public ha8(char c, float[] fArr) {
+        this.a = c;
+        this.b = fArr;
     }
 }

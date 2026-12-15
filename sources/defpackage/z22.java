@@ -6,13 +6,13 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 public final class z22 extends View {
-    public final r45 a;
+    public final s45 a;
     public final y22 b;
 
     public z22(Context context, b32 b32Var, y22 y22Var) {
         super(context);
         this.b = y22Var;
-        r45 a = oh0.a(b32Var.e, b32Var.I4, b32Var.J4, this);
+        s45 a = oh0.a(b32Var.e, b32Var.I4, b32Var.J4, this);
         this.a = a;
         a.setCallback(this);
         a.setAlpha(0);
@@ -28,20 +28,20 @@ public final class z22 extends View {
     @Override
     public final void onDraw(Canvas canvas) {
         int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + bm.M(5.33f)));
-        r45 r45Var = this.a;
-        Rect bounds = r45Var.getBounds();
+        s45 s45Var = this.a;
+        Rect bounds = s45Var.getBounds();
         if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
-            r45Var.setBounds(0, 0, getWidth(), min);
+            s45Var.setBounds(0, 0, getWidth(), min);
         }
-        r45Var.draw(canvas);
+        s45Var.draw(canvas);
     }
 
     public void setFadeAlpha(float f) {
         int i;
         int i2 = (int) (f * 255.0f);
-        r45 r45Var = this.a;
-        if (r45Var.c != i2) {
-            r45Var.setAlpha(i2);
+        s45 s45Var = this.a;
+        if (s45Var.c != i2) {
+            s45Var.setAlpha(i2);
         }
         if (i2 > 0) {
             i = 0;

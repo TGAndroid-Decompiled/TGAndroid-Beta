@@ -1,11 +1,17 @@
 package defpackage;
+public final class aef implements gz7 {
+    public static final aef a = new Object();
 
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class aef {
-    public static boolean a() {
-        if (lj7.e1().getBoolean("asr_live_text", true) && DictationAsr.P()) {
-            return true;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

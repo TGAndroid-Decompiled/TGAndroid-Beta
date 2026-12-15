@@ -1,17 +1,14 @@
 package defpackage;
-public final class mvd implements fz7 {
-    public static final mvd a = new Object();
+public abstract class mvd {
+    public static final dvd a = new Object();
+    public static final dvd b;
 
     static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+        dvd dvdVar = null;
+        try {
+            dvdVar = (dvd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = dvdVar;
     }
 }

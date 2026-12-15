@@ -1,61 +1,60 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class q44 extends fic {
-    public static final int b = 0;
+public interface q44 {
+    boolean A();
 
-    static {
-        fic.h(new fic());
-    }
+    long a();
 
-    public static gic i(TLRPC.StickerSetCovered stickerSetCovered, h44 h44Var, boolean z) {
-        gic M = gic.M(q44.class);
-        long j = stickerSetCovered.set.id;
-        long j2 = 1 + j;
-        M.d = (int) (j2 ^ (j2 >>> 32));
-        M.C = j;
-        M.H = stickerSetCovered;
-        M.I = h44Var;
-        M.e = z;
-        return M;
-    }
+    boolean b();
 
-    @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        xs4 xs4Var = (xs4) view;
-        Object obj = gicVar.H;
-        if (obj instanceof TLRPC.TL_messages_stickerSet) {
-            xs4Var.setPack((TLRPC.TL_messages_stickerSet) obj);
-        } else if (obj instanceof TLRPC.StickerSetCovered) {
-            TLRPC.Document document = ((h44) gicVar.I).e;
-            xs4Var.d.setText(((TLRPC.StickerSetCovered) obj).set.short_name);
-            xs4Var.c.d(document, null, null, null, false, false);
-        }
-        xs4Var.a(gicVar.e, false);
-    }
+    boolean c();
 
-    @Override
-    public final boolean c(gic gicVar, gic gicVar2) {
-        if (gicVar.C == gicVar2.C && gicVar.e == gicVar2.e) {
-            return true;
-        }
-        return false;
-    }
+    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
 
-    @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        xs4 xs4Var = new xs4(context, yxbVar);
-        xs4Var.setLayoutParams(new qg9(bm.M(64.0f), -1));
-        return xs4Var;
-    }
+    void e(Object obj, Object obj2);
 
-    @Override
-    public final boolean e(gic gicVar, gic gicVar2) {
-        if (gicVar.C == gicVar2.C) {
-            return true;
-        }
-        return false;
-    }
+    int f();
+
+    void g(mgc mgcVar);
+
+    boolean h();
+
+    void i(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void j(int i);
+
+    boolean k();
+
+    boolean l();
+
+    void m(String str);
+
+    void n();
+
+    float o();
+
+    void p();
+
+    void q(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void r(int i);
+
+    void s(ArrayList arrayList);
+
+    void t();
+
+    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
+
+    void v();
+
+    void w(long j, TLRPC.Document document, String str, boolean z);
+
+    void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i);
+
+    void y(long j);
+
+    boolean z();
 }

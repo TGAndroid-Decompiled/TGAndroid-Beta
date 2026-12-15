@@ -1,12 +1,17 @@
 package defpackage;
-public final class ms5 {
-    public static final ts8 c = new ts8("|S||P|");
-    public static final ts8 d = new ts8("|S|id");
-    public static final String[] e = {"*", "FCM", "GCM", ""};
-    public final n16 a;
-    public final String b;
+public final class ms5 extends z55 {
+    @Override
+    public final yb4[] f() {
+        return kud.c;
+    }
 
-    public ms5(defpackage.im4 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ms5.<init>(im4):void");
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

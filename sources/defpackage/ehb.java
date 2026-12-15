@@ -3,390 +3,317 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
-import android.text.style.CharacterStyle;
-import android.text.style.URLSpan;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.OverScroller;
-import androidx.core.widget.NestedScrollView;
-import java.lang.reflect.Field;
+import java.util.regex.Pattern;
 import org.telegram.messenger.Utilities;
-public class ehb extends NestedScrollView implements r06 {
-    public final owb W;
-    public final mza a0;
-    public final dhb b0;
-    public boolean c0;
-    public float d0;
-    public float e0;
-    public float f0;
-    public float g0;
-    public float h0;
-    public float i0;
-    public float j0;
-    public final OverScroller k0;
-    public boolean l0;
-    public int m0;
-    public int n0;
-    public int o0;
-    public int p0;
-    public int q0;
-    public final FrameLayout r0;
-    public boolean s0;
-    public boolean t0;
-    public int u0;
-    public boolean v0;
-    public boolean w0;
+public final class ehb extends View implements pwb {
+    private Path E;
+    public final boolean F;
+    public int G;
+    public int H;
+    public float I;
+    public boolean J;
+    public ValueAnimator K;
+    public final fhb L;
+    public final PorterDuffColorFilter a;
+    public boolean b;
+    public final TextPaint c;
+    public final TextPaint d;
+    public final Paint e;
+    public final Paint f;
+    public float h;
+    public float n;
+    public final dhb[] r;
+    public int s;
+    public StaticLayout w;
+    public float x;
+    public boolean y;
 
-    public ehb(Context context, s83 s83Var) {
+    public ehb(fhb fhbVar, Context context) {
         super(context);
-        Paint paint = new Paint(1);
-        this.q0 = -1;
-        new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, hp2.o(-16777216, 51)});
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.r0 = frameLayout;
-        setClipChildren(false);
-        setOverScrollMode(2);
-        rv7.i(this);
-        dhb dhbVar = new dhb(this, getContext());
-        this.b0 = dhbVar;
-        owb owbVar = new owb(dhbVar, s83Var);
-        this.W = owbVar;
-        owbVar.h0 = false;
-        frameLayout.addView(dhbVar, -1, -2);
-        addView(frameLayout, new ViewGroup.LayoutParams(-1, -2));
+        this.L = fhbVar;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.d = textPaint2;
+        Paint paint = new Paint();
+        this.e = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        this.r = r7;
+        this.s = 0;
+        this.E = new Path();
+        this.F = true;
+        this.J = false;
+        dhb[] dhbVarArr = {new dhb(this), null};
+        textPaint.setColor(-1);
+        textPaint.linkColor = -1;
+        textPaint.setTextSize(bm.M(15.0f));
+        textPaint2.setColor(-1);
+        textPaint2.setTypeface(bm.o());
+        textPaint2.setTextSize(bm.M(16.0f));
         paint.setColor(-16777216);
-        setFadingEdgeLength(bm.M(12.0f));
-        setVerticalFadingEdgeEnabled(true);
-        setWillNotDraw(false);
-        mza mzaVar = new mza((Object) dhbVar, (so4) mza.p, 0.0f);
-        this.a0 = mzaVar;
-        mzaVar.m.b(100.0f);
-        mzaVar.f(1.0f);
-        mzaVar.b(new p20(this, (byte) 17));
-        mzaVar.m.a(1.0f);
-        try {
-            NestedScrollView.class.getDeclaredMethod("a", null).setAccessible(true);
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
-        try {
-            Field declaredField = NestedScrollView.class.getDeclaredField("d");
-            declaredField.setAccessible(true);
-            this.k0 = (OverScroller) declaredField.get(this);
-        } catch (Exception e2) {
-            this.k0 = null;
-            bg4.g(e2, true);
-        }
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, bm.M(16.0f), 0.0f, new int[]{0, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override
-    public final boolean A(int i, int i2) {
-        if (i2 == 0) {
-            this.a0.d();
-            this.c0 = true;
-            this.d0 = this.b0.getTranslationY();
-        }
-        return true;
-    }
-
-    @Override
-    public final void C(int i) {
-        OverScroller overScroller;
-        if (this.c0 && i == 0) {
-            this.c0 = false;
-            if (this.d0 != 0.0f && (overScroller = this.k0) != null && overScroller.isFinished()) {
-                K(this.f0);
-            }
-        }
-    }
-
-    public final void D() {
-        if (!this.v0) {
-            return;
-        }
-        this.v0 = false;
-        float f = this.b0.x;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new xgb(this, getScrollY(), f, (byte) 0));
-        ofFloat.setDuration(250L);
-        ofFloat.setInterpolator(f73.f);
-        ofFloat.start();
-    }
-
-    public final void E(boolean z) {
-        if (this.v0 && !z) {
-            return;
-        }
-        this.v0 = true;
-        float f = this.b0.x;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new xgb(this, getScrollY(), f, (byte) 1));
-        ofFloat.setDuration(250L);
-        ofFloat.setInterpolator(f73.f);
-        ofFloat.start();
-    }
-
-    public final void J() {
-        scrollTo(0, 0);
-        this.v0 = false;
-        dhb dhbVar = this.b0;
-        dhbVar.x = 0.0f;
-        dhbVar.invalidate();
-    }
-
-    public final void K(float f) {
-        mza mzaVar = this.a0;
-        if (!mzaVar.f) {
-            mzaVar.a = f;
-            mzaVar.h();
-        }
-        if (getScrollY() < bm.M(2.0f)) {
-            D();
-        }
-    }
-
-    public final void L(int r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ehb.L(int, int):void");
-    }
-
-    @Override
-    public final void computeScroll() {
-        OverScroller overScroller;
-        super.computeScroll();
-        if (!this.c0 && this.d0 != 0.0f && (overScroller = this.k0) != null && overScroller.isFinished()) {
-            K(0.0f);
-        }
-    }
-
-    @Override
-    public final void d(RectF rectF) {
-        chb chbVar;
-        dhb dhbVar = this.b0;
-        chb[] chbVarArr = dhbVar.r;
-        if (chbVarArr != null && (chbVar = chbVarArr[0]) != null && chbVar.p != null) {
-            int i = dhbVar.H;
-            int i2 = chbVar.m;
-            int i3 = chbVar.l;
-            int i4 = dhbVar.H;
-            chb chbVar2 = dhbVar.r[0];
-            rectF.set(dhbVar.G, (bm.X1(dhbVar.x, i2, i3) + i) - dhbVar.r[0].p.b(), getWidth() - dhbVar.G, bm.X1(dhbVar.x, chbVar2.m, chbVar2.l) + i4);
-            float x = dhbVar.getX() - getScrollX();
-            FrameLayout frameLayout = this.r0;
-            rectF.offset(frameLayout.getX() + x, frameLayout.getY() + (dhbVar.getY() - getScrollY()));
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.t0) {
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        int scrollY = getScrollY();
-        int save = canvas.save();
-        int i = height + scrollY;
-        canvas.clipRect(0, scrollY, width, this.u0 + i);
-        canvas.clipRect(0, scrollY, width, i);
-        super.draw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override
-    public final void e(Canvas canvas, float f) {
-        chb chbVar;
-        dhb dhbVar = this.b0;
-        chb[] chbVarArr = dhbVar.r;
-        chb[] chbVarArr2 = dhbVar.r;
-        if (chbVarArr != null && (chbVar = chbVarArr[0]) != null && chbVar.p != null) {
-            canvas.save();
-            float x = dhbVar.getX() - getScrollX();
-            FrameLayout frameLayout = this.r0;
-            float x2 = frameLayout.getX() + x + dhbVar.G;
-            float y = frameLayout.getY() + (dhbVar.getY() - getScrollY()) + dhbVar.H;
-            chb chbVar2 = chbVarArr2[0];
-            canvas.translate(x2, (y + bm.X1(dhbVar.x, chbVar2.m, chbVar2.l)) - chbVarArr2[0].p.b());
-            zgb zgbVar = chbVarArr2[0].p;
-            int width = getWidth();
-            int i = dhbVar.G;
-            zgbVar.a(canvas, (width - i) - i);
-            canvas.restore();
-            return;
-        }
-        draw(canvas);
-    }
-
-    @Override
-    public final boolean f(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        iArr[1] = 0;
-        if (this.c0) {
-            float f = this.d0;
-            float f2 = 0.0f;
-            int i4 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-            if ((i4 > 0 && i2 > 0) || (f < 0.0f && i2 < 0)) {
-                float f3 = i2;
-                float f4 = f - f3;
-                if (i4 > 0) {
-                    if (f4 < 0.0f) {
-                        this.d0 = 0.0f;
-                        iArr[1] = (int) (f3 + f4 + 0.0f);
-                    } else {
-                        this.d0 = f4;
-                        iArr[1] = i2;
-                        f2 = f4;
-                    }
-                } else if (f4 > 0.0f) {
-                    this.d0 = 0.0f;
-                    iArr[1] = (int) (f3 + f4 + 0.0f);
+    public static StaticLayout a(int i, TextPaint textPaint, CharSequence charSequence) {
+        Layout.Alignment alignment;
+        if (Build.VERSION.SDK_INT >= 24) {
+            StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setBreakStrategy(0).setHyphenationFrequency(0);
+            if (ii6.a0) {
+                alignment = lab.a();
+            } else {
+                Layout.Alignment[] alignmentArr = lab.a;
+                if (alignmentArr.length >= 5) {
+                    alignment = alignmentArr[3];
                 } else {
-                    this.d0 = f4;
-                    iArr[1] = i2;
-                    f2 = f4;
-                }
-                this.b0.setTranslationY(f2);
-                this.W.v();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void g(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
-        float f;
-        float f2;
-        float f3;
-        if (i4 != 0) {
-            int round = Math.round((1.0f - Math.abs((-this.d0) / this.r0.getTop())) * i4);
-            if (round != 0) {
-                boolean z = this.c0;
-                dhb dhbVar = this.b0;
-                if (!z) {
-                    if (!this.a0.f) {
-                        OverScroller overScroller = this.k0;
-                        if (overScroller != null) {
-                            f = overScroller.getCurrVelocity();
-                        } else {
-                            f = Float.NaN;
-                        }
-                        if (!Float.isNaN(f)) {
-                            Point point = bm.q;
-                            if (point.x > point.y) {
-                                f3 = 3000.0f;
-                            } else {
-                                f3 = 5000.0f;
-                            }
-                            float min = Math.min(f3, f);
-                            round = (int) ((round * min) / f);
-                            f2 = min * (-this.e0);
-                        } else {
-                            f2 = 0.0f;
-                        }
-                        if (round != 0) {
-                            float f4 = this.d0 - round;
-                            this.d0 = f4;
-                            dhbVar.setTranslationY(f4);
-                        }
-                        K(f2);
-                    }
-                } else {
-                    float f5 = this.d0 - round;
-                    this.d0 = f5;
-                    dhbVar.setTranslationY(f5);
+                    alignment = Layout.Alignment.ALIGN_NORMAL;
                 }
             }
+            return hyphenationFrequency.setAlignment(alignment).build();
         }
-        this.W.v();
+        return new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
     }
 
-    @Override
-    public float getBottomFadingEdgeStrength() {
-        return 1.0f;
-    }
-
-    public float getMaxTop() {
-        FrameLayout frameLayout = this.r0;
-        return frameLayout.getTop() - (frameLayout.getBottom() - getMeasuredHeight());
-    }
-
-    public int getPendingMarginTopDiff() {
-        int i = this.q0;
-        if (i >= 0) {
-            return i - ((ViewGroup.MarginLayoutParams) this.r0.getLayoutParams()).topMargin;
+    public final void b(CharSequence charSequence, ahb ahbVar, ahb ahbVar2, boolean z, boolean z2) {
+        boolean z3;
+        if (charSequence == null) {
+            charSequence = "";
         }
-        return 0;
-    }
-
-    public float getProgressToBlackout() {
-        return Utilities.i((getScrollY() - this.b0.getTranslationY()) / Math.min(this.p0, bm.M(40.0f)), 1.0f, 0.0f);
-    }
-
-    public float getTextTop() {
-        return (this.b0.getTranslationY() + this.r0.getTop()) - getScrollY();
-    }
-
-    @Override
-    public float getTopFadingEdgeStrength() {
-        return 1.0f;
-    }
-
-    @Override
-    public final void i(int i) {
-        super.i(i);
-        this.e0 = Math.signum(i);
-        this.f0 = 0.0f;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        if (getParent() != null) {
-            ((View) getParent()).invalidate();
+        dhb[] dhbVarArr = this.r;
+        CharSequence charSequence2 = dhbVarArr[0].n;
+        Pattern pattern = qy6.U1;
+        if (charSequence2 == null || !TextUtils.equals(charSequence2, charSequence)) {
+            z3 = false;
+        } else {
+            z3 = qy6.M(qy6.d0(glc.t0).Y(new CharSequence[]{new SpannableStringBuilder(charSequence2)}, true, true), qy6.d0(glc.t0).Y(new CharSequence[]{new SpannableStringBuilder(charSequence)}, true, true));
         }
-        this.W.v();
+        if (z3) {
+            dhb dhbVar = dhbVarArr[0];
+            if (dhbVar.o == ahbVar && dhbVar.p == ahbVar2) {
+                dhbVar.q = z;
+                invalidate();
+                return;
+            }
+        }
+        this.y = false;
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.J = false;
+        if (z2) {
+            if (dhbVarArr[1] == null) {
+                dhbVarArr[1] = new dhb(this);
+            }
+            dhb dhbVar2 = dhbVarArr[1];
+            dhb dhbVar3 = dhbVarArr[0];
+            dhbVar2.g(dhbVar3.n, dhbVar3.o, dhbVar3.p);
+            dhb dhbVar4 = dhbVarArr[1];
+            dhb dhbVar5 = dhbVarArr[0];
+            dhbVar4.q = dhbVar5.q;
+            dhbVar4.r.e(true, dhbVar5.r.c);
+            dhbVarArr[0].g(charSequence, ahbVar, ahbVar2);
+            dhb dhbVar6 = dhbVarArr[0];
+            dhbVar6.q = z;
+            dhbVar6.r.e(true, 0.0f);
+            this.I = 1.0f;
+            ValueAnimator valueAnimator2 = this.K;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            this.J = true;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.I, 0.0f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new eaa(this, (byte) 26));
+            this.K.addListener(new icb(this, (byte) 5));
+            this.K.setDuration(180L);
+            this.K.setInterpolator(f73.g);
+            this.K.start();
+            return;
+        }
+        dhbVarArr[0].g(charSequence, ahbVar, ahbVar2);
+        dhbVarArr[0].q = z;
+        invalidate();
+        this.I = 0.0f;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(android.view.MotionEvent r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ehb.onInterceptTouchEvent(android.view.MotionEvent):boolean");
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ehb.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public float getAnimatedHeight() {
+        int i = this.H << 1;
+        dhb[] dhbVarArr = this.r;
+        int i2 = 0;
+        int i3 = dhbVarArr[0].l;
+        dhb dhbVar = dhbVarArr[1];
+        if (dhbVar != null) {
+            i2 = dhbVar.l;
+        }
+        return bm.X1(this.I, i3, i2) + i;
+    }
+
+    public Paint getPaint() {
+        return this.c;
+    }
+
+    @Override
+    public Layout getStaticTextLayout() {
+        return this.r[0].e;
+    }
+
+    @Override
+    public CharSequence getText() {
+        return this.r[0].n;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = 0;
+        dhb dhbVar = this.r[0];
+        ehb ehbVar = dhbVar.v;
+        bn.release(ehbVar, dhbVar.d);
+        bn.release(ehbVar, dhbVar.f);
+        if (dhbVar.h == null) {
+            return;
+        }
+        while (true) {
+            bhb[] bhbVarArr = dhbVar.h;
+            if (i < bhbVarArr.length) {
+                bhb bhbVar = bhbVarArr[i];
+                if (bhbVar != null) {
+                    bn.release(ehbVar, bhbVar.a);
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.w != null) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.save();
+        }
+        dhb[] dhbVarArr = this.r;
+        dhbVarArr[0].b(canvas2, 1.0f - this.I);
+        dhb dhbVar = dhbVarArr[1];
+        if (dhbVar != null) {
+            dhbVar.b(canvas2, this.I);
+        }
+        if (this.w != null) {
+            float scrollY = this.h + this.L.getScrollY();
+            int i = (int) ((1.0f - Utilities.i(this.x / 0.5f, 1.0f, 0.0f)) * 255.0f);
+            Paint paint = this.f;
+            paint.setAlpha(i);
+            Paint paint2 = this.e;
+            paint2.setAlpha(i);
+            this.d.setAlpha(i);
+            canvas2.save();
+            canvas2.translate(this.n - bm.M(32.0f), scrollY);
+            canvas2.drawRect(0.0f, 0.0f, bm.M(32.0f), this.w.getHeight() + this.H, paint);
+            canvas2.restore();
+            canvas2.drawRect(this.n - bm.M(16.0f), scrollY, getMeasuredWidth(), this.w.getHeight() + scrollY + this.H, paint2);
+            canvas2.save();
+            canvas2.translate(this.n, scrollY);
+            this.w.draw(canvas2);
+            canvas2.restore();
+        }
+        canvas2.restore();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        L(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        super.onMeasure(i, i2);
+        int i3 = (i2 + i) << 16;
+        this.G = bm.M(16.0f);
+        this.H = bm.M(8.0f);
+        int i4 = this.s;
+        dhb[] dhbVarArr = this.r;
+        int i5 = 0;
+        if (i4 != i3) {
+            this.s = i3;
+            int max = Math.max(0, View.MeasureSpec.getSize(i) - (this.G << 1));
+            dhbVarArr[0].e(max);
+            dhb dhbVar = dhbVarArr[1];
+            if (dhbVar != null) {
+                dhbVar.e(max);
+            }
+        }
+        int i6 = this.H << 1;
+        int i7 = dhbVarArr[0].l;
+        dhb dhbVar2 = dhbVarArr[1];
+        if (dhbVar2 != null) {
+            i5 = dhbVar2.l;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.X1(this.I, i7, i5) + i6, 1073741824));
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r6) {
+    public final boolean onTouchEvent(android.view.MotionEvent r20) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ehb.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
     @Override
-    public final void scrollBy(int i, int i2) {
-        super.scrollBy(i, i2);
-        invalidate();
+    public void setPressed(boolean z) {
+        boolean z2;
+        if (z != isPressed()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        super.setPressed(z);
+        if (z2) {
+            invalidate();
+        }
     }
 
     @Override
-    public void setScrimHidden(boolean z) {
-        io4.a(this, z);
+    public void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.L.invalidate();
+        }
     }
 
-    public void F(bn bnVar) {
-    }
-
-    public void I(zgb zgbVar) {
-    }
-
-    public void G(CharacterStyle characterStyle, View view) {
-    }
-
-    public void H(URLSpan uRLSpan, View view, x8b x8bVar) {
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        dhb dhbVar;
+        ahb ahbVar;
+        ahb ahbVar2;
+        ahb ahbVar3;
+        ahb ahbVar4;
+        dhb[] dhbVarArr = this.r;
+        dhb dhbVar2 = dhbVarArr[0];
+        if ((dhbVar2 != null && (dhbVar2.s == drawable || (((ahbVar3 = dhbVar2.o) != null && ahbVar3.j == drawable) || ((ahbVar4 = dhbVar2.p) != null && ahbVar4.j == drawable)))) || ((dhbVar = dhbVarArr[1]) != null && (dhbVar.s == drawable || (((ahbVar = dhbVar.o) != null && ahbVar.j == drawable) || ((ahbVar2 = dhbVar.p) != null && ahbVar2.j == drawable))))) {
+            return true;
+        }
+        return super.verifyDrawable(drawable);
     }
 }

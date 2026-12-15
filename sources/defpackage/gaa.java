@@ -1,61 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class gaa extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final faa b;
-    public final boolean[] c;
-    public final boolean d;
-    public final faa e;
-    public final iaa f;
+import android.view.View;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+public final class gaa implements Runnable {
+    public final byte a;
+    public final jaa b;
+    public final Integer c;
 
-    public gaa(iaa iaaVar, boolean z, faa faaVar, boolean[] zArr, boolean z2, faa faaVar2) {
-        this.f = iaaVar;
-        this.a = z;
-        this.b = faaVar;
-        this.c = zArr;
-        this.d = z2;
-        this.e = faaVar2;
+    public gaa(jaa jaaVar, Integer num, byte b) {
+        this.a = b;
+        this.b = jaaVar;
+        this.c = num;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        faa faaVar;
-        iaa iaaVar = this.f;
-        s86 s86Var = iaaVar.s;
-        boolean z = this.a;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        iaaVar.J = f;
-        bm.Z1(iaaVar.c, iaaVar.d, f, iaaVar.e);
-        s86Var.invalidate();
-        if (!z) {
-            iaaVar.w.setAlpha(iaaVar.J);
-        }
-        if (iaaVar.J < 0.5f && !z && (faaVar = this.b) != null) {
-            boolean[] zArr = this.c;
-            if (!zArr[0]) {
-                zArr[0] = true;
-                faaVar.run();
-            }
-        }
-        if (!z) {
-            if (this.d) {
-                iaaVar.a.b = false;
-                iaaVar.Q.i0.invalidate();
-            }
-            rv7.e().k(rv7.m1, 4);
-        }
-        iaaVar.L = null;
-        s86Var.invalidate();
-        faa faaVar2 = this.e;
-        if (faaVar2 != null) {
-            faaVar2.run();
+    public final void run() {
+        byte b = this.a;
+        jaa jaaVar = this.b;
+        switch (b) {
+            case 0:
+                jaaVar.d(this.c);
+                return;
+            default:
+                Integer num = this.c;
+                if (num != null) {
+                    try {
+                        jaaVar.Q.performHapticFeedback(0, 1);
+                    } catch (Exception unused) {
+                    }
+                    b9a b9aVar = (b9a) jaaVar;
+                    naa naaVar = b9aVar.T.e;
+                    List list = naa.b2;
+                    naaVar.k();
+                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                    View view = b9aVar.R;
+                    long j = ((v9a) view).e.documentId;
+                    tL_emojiStatus.document_id = j;
+                    naaVar.o(view, Long.valueOf(j), ((v9a) b9aVar.R).e.document, b9aVar.S, num);
+                    if (b9aVar.S == null) {
+                        qy6.d0(naaVar.W).F1(tL_emojiStatus);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

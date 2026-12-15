@@ -1,29 +1,43 @@
 package defpackage;
+public final class q68 extends y1 {
+    public final p68 a = new sp6();
+    public final ad6 b = new ad6();
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import androidx.versionedparcelable.ParcelImpl;
-public abstract class q68 {
-    public static final s07 a = new s07((byte) 5);
-
-    public static defpackage.mp2 a(defpackage.bue r28, boolean r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q68.a(bue, boolean):mp2");
+    @Override
+    public final void a(java.lang.CharSequence r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q68.a(java.lang.CharSequence):void");
     }
 
-    public static ioc b(Bundle bundle) {
-        try {
-            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
-            if (bundle2 != null) {
-                bundle2.setClassLoader(q68.class.getClassLoader());
-                Parcelable parcelable = bundle2.getParcelable("a");
-                if (parcelable instanceof ParcelImpl) {
-                    return ((ParcelImpl) parcelable).a;
-                }
-                throw new IllegalArgumentException("Invalid parcel");
-            }
-            return null;
-        } catch (RuntimeException unused) {
-            return null;
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        if (this.b.b.length() == 0) {
+            this.a.g();
         }
+    }
+
+    @Override
+    public final rl0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final void g(dw5 dw5Var) {
+        StringBuilder sb = this.b.b;
+        if (sb.length() > 0) {
+            dw5Var.a(sb.toString(), this.a);
+        }
+    }
+
+    @Override
+    public final cn2 h(ms3 ms3Var) {
+        if (!ms3Var.h) {
+            return cn2.a(ms3Var.b);
+        }
+        return null;
     }
 }

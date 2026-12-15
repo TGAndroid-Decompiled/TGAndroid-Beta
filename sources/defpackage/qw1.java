@@ -6,10 +6,10 @@ public final class qw1 {
     public int d;
     public boolean e;
 
-    public final boolean a(ab7 ab7Var) {
-        if (ab7Var != null) {
-            if (ab7Var.f1() != this.b) {
-                if (this.c != 0 && ab7Var.d1() == this.c) {
+    public final boolean a(bb7 bb7Var) {
+        if (bb7Var != null) {
+            if (bb7Var.f1() != this.b) {
+                if (this.c != 0 && bb7Var.d1() == this.c) {
                     return true;
                 }
                 return false;

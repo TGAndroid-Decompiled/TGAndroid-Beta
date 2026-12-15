@@ -4,8 +4,8 @@ import android.content.Context;
 public final class fo3 extends ki3 {
     public final byte a5;
 
-    public fo3(om3 om3Var, Context context, boolean z, int i, yxb yxbVar) {
-        super(om3Var, context, z, i, yxbVar);
+    public fo3(om3 om3Var, Context context, boolean z, int i, ayb aybVar) {
+        super(om3Var, context, z, i, aybVar);
         this.a5 = (byte) 2;
     }
 

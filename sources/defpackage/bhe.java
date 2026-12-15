@@ -1,9 +1,8 @@
 package defpackage;
-public enum bhe implements r3f {
-    MODE_UNKNOWN(0),
-    MODE_ACCURATE(1),
-    MODE_FAST(2),
-    MODE_SELFIE(3);
+public enum bhe implements t3f {
+    CLASSIFICATION_UNKNOWN(0),
+    CLASSIFICATION_NONE(1),
+    CLASSIFICATION_ALL(2);
     
     public final byte a;
 

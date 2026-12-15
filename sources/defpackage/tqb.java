@@ -1,4 +1,9 @@
 package defpackage;
-public interface tqb {
-    Object m();
+public final class tqb extends cvb {
+    public static final int M = 0;
+    public byte L;
+
+    public int getType() {
+        return this.L;
+    }
 }

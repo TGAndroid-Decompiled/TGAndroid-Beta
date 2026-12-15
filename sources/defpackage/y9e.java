@@ -1,17 +1,10 @@
 package defpackage;
-public final class y9e implements fz7 {
-    public static final y9e a = new Object();
+public final class y9e {
+    public final pyd a;
+    public final z9e b;
 
-    static {
-        j4c.y(j4c.o(bod.class, new umd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public y9e(pyd pydVar, String str, Object[] objArr) {
+        this.a = pydVar;
+        this.b = new z9e(pydVar.getClass(), str, objArr);
     }
 }

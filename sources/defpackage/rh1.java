@@ -12,16 +12,16 @@ public final class rh1 implements View.OnClickListener {
     public final byte a = 1;
     public final int b;
     public final Object c;
-    public final yxb d;
+    public final ayb d;
     public final long e;
     public final Context f;
     public final Object h;
     public final Object n;
 
-    public rh1(int i, vy0 vy0Var, yxb yxbVar, LinearLayout linearLayout, long j, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
+    public rh1(int i, vy0 vy0Var, ayb aybVar, LinearLayout linearLayout, long j, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
         this.b = i;
         this.c = vy0Var;
-        this.d = yxbVar;
+        this.d = aybVar;
         this.n = linearLayout;
         this.e = j;
         this.f = context;
@@ -41,17 +41,17 @@ public final class rh1 implements View.OnClickListener {
             case 0:
                 TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj3;
                 vy0 vy0Var = (vy0) obj2;
-                bg7 bg7Var = (bg7) obj;
+                cg7 cg7Var = (cg7) obj;
                 if (connectedbotstarref.revoked) {
                     int i = this.b;
-                    TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(connectedbotstarref.bot_id));
+                    TLRPC.User X1 = mj7.s1(i).X1(Long.valueOf(connectedbotstarref.bot_id));
                     if (X1 != null) {
-                        lj7.s1(i).f3(X1, 0, true, new nh1(vy0Var, this.f, i, this.e, this.d, (byte) 0));
+                        mj7.s1(i).f3(X1, 0, true, new nh1(vy0Var, this.f, i, this.e, this.d, (byte) 0));
                         return;
                     }
                     return;
                 }
-                bg7Var.run();
+                cg7Var.run();
                 return;
             case 1:
                 vy0 vy0Var2 = (vy0) obj2;
@@ -70,10 +70,10 @@ public final class rh1 implements View.OnClickListener {
                 if (arrayList3 != null) {
                     arrayList.addAll(arrayList3);
                 }
-                arrayList.add(0, dlc.h(i2).f());
+                arrayList.add(0, glc.h(i2).f());
                 ViewGroup viewGroup = vy0Var2.b;
-                yxb yxbVar = this.d;
-                s06 s06Var = new s06(viewGroup, yxbVar, linearLayout, false, false, true);
+                ayb aybVar = this.d;
+                t06 t06Var = new t06(viewGroup, aybVar, linearLayout, false, false, true);
                 int size = arrayList.size();
                 int i3 = 0;
                 while (i3 < size) {
@@ -96,65 +96,65 @@ public final class rh1 implements View.OnClickListener {
                         z = false;
                     }
                     boolean z2 = z;
-                    yxb yxbVar2 = yxbVar;
+                    ayb aybVar2 = aybVar;
                     TL_payments.connectedBotStarRef connectedbotstarref3 = connectedbotstarref2;
-                    s06Var.f(tLObject, z2, new bf(i2, j, vy0Var2, yxbVar2, this.f, connectedbotstarref3));
+                    t06Var.f(tLObject, z2, new bf(i2, j, vy0Var2, aybVar2, this.f, connectedbotstarref3));
                     connectedbotstarref2 = connectedbotstarref3;
                     i3 = i4;
-                    yxbVar = yxbVar2;
+                    aybVar = aybVar2;
                 }
-                s06Var.t = false;
-                s06Var.s = (short) 0;
-                s06Var.Y(5);
-                s06Var.d0(bm.M(24.0f), 0.0f);
-                s06Var.c0();
+                t06Var.t = false;
+                t06Var.s = (short) 0;
+                t06Var.Y(5);
+                t06Var.d0(bm.M(24.0f), 0.0f);
+                t06Var.c0();
                 return;
             default:
-                od7 od7Var = (od7) obj3;
-                xmc xmcVar = (xmc) obj;
-                if (((gw1) obj2) != null && od7Var.n1.e0) {
+                pd7 pd7Var = (pd7) obj3;
+                zmc zmcVar = (zmc) obj;
+                if (((gw1) obj2) != null && pd7Var.n1.e0) {
                     int i5 = this.b;
-                    if (lj7.s1(i5).x2()) {
+                    if (mj7.s1(i5).x2()) {
                         i5.b(i5);
                         return;
                     }
-                    d7b v = d7b.v(i5, false);
+                    e7b v = e7b.v(i5, false);
                     if (v.e) {
                         ikVar = ik.m(v.m());
                     } else {
                         ikVar = null;
                     }
-                    if (!od7Var.i1 && (ikVar == null || ikVar.b < od7Var.r1.b)) {
-                        long a = od7Var.r1.a();
+                    if (!pd7Var.i1 && (ikVar == null || ikVar.b < pd7Var.r1.b)) {
+                        long a = pd7Var.r1.a();
                         long j2 = this.e;
-                        new y8b(this.f, this.d, a, 13, os4.h(i5, j2), null, j2).show();
+                        new z8b(this.f, this.d, a, 13, ps4.h(i5, j2), null, j2).show();
                         return;
                     }
-                    xmcVar.a(new pd7(od7Var.r1, od7Var.s1));
-                    od7Var.dismiss();
+                    zmcVar.a(new qd7(pd7Var.r1, pd7Var.s1));
+                    pd7Var.dismiss();
                     return;
                 }
                 return;
         }
     }
 
-    public rh1(od7 od7Var, gw1 gw1Var, int i, Context context, yxb yxbVar, long j, xmc xmcVar) {
-        this.h = od7Var;
+    public rh1(pd7 pd7Var, gw1 gw1Var, int i, Context context, ayb aybVar, long j, zmc zmcVar) {
+        this.h = pd7Var;
         this.c = gw1Var;
         this.b = i;
         this.f = context;
-        this.d = yxbVar;
+        this.d = aybVar;
         this.e = j;
-        this.n = xmcVar;
+        this.n = zmcVar;
     }
 
-    public rh1(TL_payments.connectedBotStarRef connectedbotstarref, int i, vy0 vy0Var, Context context, long j, yxb yxbVar, bg7 bg7Var) {
+    public rh1(TL_payments.connectedBotStarRef connectedbotstarref, int i, vy0 vy0Var, Context context, long j, ayb aybVar, cg7 cg7Var) {
         this.h = connectedbotstarref;
         this.b = i;
         this.c = vy0Var;
         this.f = context;
         this.e = j;
-        this.d = yxbVar;
-        this.n = bg7Var;
+        this.d = aybVar;
+        this.n = cg7Var;
     }
 }

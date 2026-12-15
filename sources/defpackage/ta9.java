@@ -1,232 +1,75 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Editable;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
 import android.text.style.MetricAffectingSpan;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.TreeSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class ta9 implements LeadingMarginSpan {
-    public final float[] E;
-    private final Path F;
-    public final Paint G;
-    public final float[] H;
-    private final Path I;
-    public int J;
-    public yf4 K;
-    public SpannableString L;
-    public final boolean a;
-    public boolean b = true;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final sa9 s;
-    public tl w;
-    public final Drawable x;
-    public final Paint y;
+public final class ta9 extends MetricAffectingSpan implements LineHeightSpan {
+    public ua9 a;
 
-    public ta9(boolean z, boolean z2, sa9 sa9Var) {
-        Paint paint = new Paint(1);
-        this.y = paint;
-        this.E = new float[8];
-        this.F = new Path();
-        Paint paint2 = new Paint(1);
-        this.G = paint2;
-        this.H = new float[8];
-        this.I = new Path();
-        this.J = -1;
-        this.a = z;
-        this.s = sa9Var;
-        this.e = z2;
-        this.x = o40.e(a.b, 2131231975);
-        paint2.setColor(this.J);
-        paint.setColor(hp2.o(this.J, 30));
-    }
-
-    public static void c(SpannableStringBuilder spannableStringBuilder) {
-        int i;
-        int i2;
-        int i3;
-        TreeSet treeSet = new TreeSet();
-        HashMap hashMap = new HashMap();
-        sa9[] sa9VarArr = (sa9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), sa9.class);
-        int i4 = 0;
-        while (true) {
-            int i5 = 1;
-            if (i4 >= sa9VarArr.length) {
-                break;
-            }
-            sa9 sa9Var = sa9VarArr[i4];
-            int spanStart = spannableStringBuilder.getSpanStart(sa9Var);
-            int spanEnd = spannableStringBuilder.getSpanEnd(sa9Var);
-            treeSet.add(Integer.valueOf(spanStart));
-            Integer valueOf = Integer.valueOf(spanStart);
-            if (hashMap.containsKey(Integer.valueOf(spanStart))) {
-                i2 = ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue();
+    @Override
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        int i5;
+        int i6;
+        ua9 ua9Var = this.a;
+        if (ua9Var.b) {
+            int i7 = 2;
+            if (ua9Var.f) {
+                i5 = 7;
             } else {
-                i2 = 0;
+                i5 = 2;
             }
-            if (sa9Var.a.e) {
-                i5 = 16;
-            }
-            hashMap.put(valueOf, Integer.valueOf(i2 | i5));
-            treeSet.add(Integer.valueOf(spanEnd));
-            Integer valueOf2 = Integer.valueOf(spanEnd);
-            if (hashMap.containsKey(Integer.valueOf(spanEnd))) {
-                i3 = ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue();
-            } else {
-                i3 = 0;
-            }
-            hashMap.put(valueOf2, Integer.valueOf(i3 | 2));
-            spannableStringBuilder.removeSpan(sa9Var);
-            spannableStringBuilder.removeSpan(sa9Var.a);
-            i4++;
-        }
-        Iterator it = treeSet.iterator();
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (it.hasNext()) {
-            Integer num = (Integer) it.next();
-            int intValue = num.intValue();
-            int intValue2 = ((Integer) hashMap.get(num)).intValue();
-            if (i6 != intValue) {
-                int i8 = intValue - 1;
-                if (i8 >= 0 && i8 < spannableStringBuilder.length() && spannableStringBuilder.charAt(i8) == '\n') {
-                    i = intValue - 1;
+            if (i <= ua9Var.c) {
+                int i8 = fontMetricsInt.ascent;
+                if (ua9Var.n) {
+                    i6 = 2;
                 } else {
-                    i = intValue;
+                    i6 = 0;
                 }
-                if (i7 > 0) {
-                    e(spannableStringBuilder, i6, i, z);
+                fontMetricsInt.ascent = i8 - bm.M(i6 + i5);
+                int i9 = fontMetricsInt.top;
+                if (!this.a.n) {
+                    i7 = 0;
                 }
-                i6 = intValue + 1;
-                if (i6 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
-                    i6 = intValue;
-                }
+                fontMetricsInt.top = i9 - bm.M(i7 + i5);
             }
-            if ((intValue2 & 2) != 0) {
-                i7--;
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = bm.M(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = bm.M(f) + fontMetricsInt.bottom;
             }
-            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
-                i7++;
-                if ((intValue2 & 16) != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-        }
-        if (i6 < spannableStringBuilder.length() && i7 > 0) {
-            e(spannableStringBuilder, i6, spannableStringBuilder.length(), z);
         }
     }
 
-    public static void d(Spannable spannable, int i, int i2, boolean z) {
-        ta9[] ta9VarArr = (ta9[]) spannable.getSpans(i, i2, ta9.class);
-        if (ta9VarArr != null && ta9VarArr.length > 0) {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        float f;
+        if (textPaint == null) {
             return;
         }
-        int j = Utilities.j(i, spannable.length(), 0);
-        int j2 = Utilities.j(i2, spannable.length(), 0);
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        ta9 ta9Var = new ta9(false, z, metricAffectingSpan);
-        metricAffectingSpan.a = ta9Var;
-        ta9Var.c = j;
-        ta9Var.d = j2;
-        spannable.setSpan(metricAffectingSpan, j, j2, 33);
-        spannable.setSpan(ta9Var, j, j2, 33);
-    }
-
-    public static int e(Editable editable, int i, int i2, boolean z) {
-        if (editable == 0) {
-            return -1;
-        }
-        int j = Utilities.j(i, editable.length(), 0);
-        int j2 = Utilities.j(i2, editable.length(), 0);
-        if (j > 0 && editable.charAt(j - 1) != '\n') {
-            editable.insert(j, "\n");
-            j++;
-            j2++;
-        }
-        int i3 = j2 + 1;
-        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
-            editable.insert(j2, "\n");
-        }
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        ta9 ta9Var = new ta9(true, z, metricAffectingSpan);
-        metricAffectingSpan.a = ta9Var;
-        ta9Var.c = j;
-        ta9Var.d = j2;
-        editable.setSpan(ta9Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.setSpan(metricAffectingSpan, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
-        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
-        return i3;
-    }
-
-    public static java.util.ArrayList f(defpackage.bx3 r20, android.text.Layout r21, java.util.ArrayList r22, boolean[] r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ta9.f(bx3, android.text.Layout, java.util.ArrayList, boolean[]):java.util.ArrayList");
-    }
-
-    public static ArrayList g(Layout layout, ArrayList arrayList) {
-        ta9[] ta9VarArr;
-        if (layout == null) {
-            if (arrayList != null) {
-                arrayList.clear();
-                return arrayList;
-            }
+        if (this.a.a) {
+            f = 16.0f;
         } else {
-            CharSequence text = layout.getText();
-            if (text != null && (text instanceof Spanned)) {
-                Spanned spanned = (Spanned) text;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                for (ta9 ta9Var : (ta9[]) spanned.getSpans(0, spanned.length(), ta9.class)) {
-                    boolean z = ta9Var.n;
-                    pa9 pa9Var = new pa9(null, layout, spanned, ta9Var);
-                    if (arrayList == null) {
-                        arrayList = new ArrayList();
-                    }
-                    arrayList.add(pa9Var);
-                }
-                return arrayList;
-            } else if (arrayList != null) {
-                arrayList.clear();
-            }
+            f = hoa.S0 - 2;
         }
-        return arrayList;
+        textPaint.setTextSize(bm.M(f));
     }
 
     @Override
-    public final int getLeadingMargin(boolean z) {
+    public final void updateMeasureState(TextPaint textPaint) {
         float f;
-        if (this.b) {
-            f = 8.0f;
+        float f2;
+        if (this.a.a) {
+            f = 16.0f;
         } else {
-            f = 10.0f;
+            f = hoa.S0 - 2;
         }
-        return bm.M(f);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+        textPaint.setTextSize(bm.M(f));
+        if (this.a.a) {
+            f2 = 1.1f;
+        } else {
+            f2 = 1.0f;
+        }
+        textPaint.setTextScaleX(f2);
     }
 }

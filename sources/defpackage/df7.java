@@ -1,35 +1,39 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class df7 implements RequestDelegate {
+import org.telegram.tgnet.tl.TL_account;
+public final class df7 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
+    public final mj7 b;
+    public final TL_account.TL_webBrowserSettings c;
 
-    public df7(b7b b7bVar, lj7 lj7Var, long j) {
-        this.a = (byte) 18;
-        this.d = b7bVar;
-        this.b = lj7Var;
-        this.c = j;
+    public df7(mj7 mj7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
+        this.a = b;
+        this.b = mj7Var;
+        this.c = tL_webBrowserSettings;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r24, org.telegram.tgnet.TLRPC.TL_error r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.df7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
-    }
-
-    public df7(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = j;
-        this.d = obj2;
-    }
-
-    public df7(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = j;
+    public final void run() {
+        byte b = this.a;
+        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
+        mj7 mj7Var = this.b;
+        switch (b) {
+            case 0:
+                ye7 ye7Var = mj7Var.r5;
+                if (tL_webBrowserSettings != null) {
+                    mj7Var.s5 = tL_webBrowserSettings;
+                    mj7Var.getNotificationCenter().k(352, new Object[0]);
+                }
+                bm.r(ye7Var);
+                bm.g3(ye7Var, 3600010L);
+                return;
+            default:
+                if (tL_webBrowserSettings != null) {
+                    mj7Var.s5 = tL_webBrowserSettings;
+                    mj7Var.getNotificationCenter().k(352, new Object[0]);
+                    return;
+                }
+                return;
+        }
     }
 }

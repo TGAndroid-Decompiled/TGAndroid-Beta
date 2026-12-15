@@ -2,19 +2,19 @@ package defpackage;
 
 import android.view.View;
 import android.view.animation.Interpolator;
-public final class on0 implements pb4 {
+public final class on0 implements qb4 {
     public final int a;
-    public final pb4 b;
+    public final qb4 b;
     public Interpolator c;
     public long d;
     public float e;
     public boolean f;
-    public qb4 h;
+    public rb4 h;
 
-    public on0(int i, pb4 pb4Var, Interpolator interpolator, long j, boolean z) {
+    public on0(int i, qb4 qb4Var, Interpolator interpolator, long j, boolean z) {
         float f;
         this.a = i;
-        this.b = pb4Var;
+        this.b = qb4Var;
         this.c = interpolator;
         this.d = j;
         this.f = z;
@@ -40,43 +40,43 @@ public final class on0 implements pb4 {
             } else {
                 f = 0.0f;
             }
-            qb4 qb4Var = this.h;
+            rb4 rb4Var = this.h;
             if (z2) {
-                if (qb4Var == null) {
-                    qb4 qb4Var2 = new qb4(0, this, this.c, this.d, this.e);
-                    this.h = qb4Var2;
-                    qb4Var = qb4Var2;
+                if (rb4Var == null) {
+                    rb4 rb4Var2 = new rb4(0, this, this.c, this.d, this.e);
+                    this.h = rb4Var2;
+                    rb4Var = rb4Var2;
                 }
-                qb4Var.a(f);
+                rb4Var.a(f);
                 return;
             }
-            if (qb4Var != null) {
-                qb4Var.c(f);
+            if (rb4Var != null) {
+                rb4Var.c(f);
             }
             float f2 = this.e;
             if (f2 != f) {
                 int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
                 int i2 = this.a;
-                pb4 pb4Var = this.b;
+                qb4 qb4Var = this.b;
                 if (i != 0) {
                     this.e = f;
-                    pb4Var.u(i2, f, -1.0f, null);
+                    qb4Var.u(i2, f, -1.0f, null);
                 }
-                pb4Var.E(f, i2);
+                qb4Var.E(f, i2);
             }
         }
     }
 
     @Override
-    public final void u(int i, float f, float f2, qb4 qb4Var) {
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
         if (this.e != f) {
             this.e = f;
             this.b.u(this.a, f, -1.0f, null);
         }
     }
 
-    public on0(int i, pb4 pb4Var, f73 f73Var, long j) {
-        this(i, pb4Var, f73Var, j, false);
+    public on0(int i, qb4 qb4Var, f73 f73Var, long j) {
+        this(i, qb4Var, f73Var, j, false);
     }
 
     public on0(long j, View view, Interpolator interpolator) {

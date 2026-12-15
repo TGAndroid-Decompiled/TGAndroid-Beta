@@ -1,69 +1,97 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public final class j79 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+import android.animation.ValueAnimator;
+public final class j79 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final l79 b;
 
-    public j79() {
-        a();
-    }
-
-    public final void a() {
-        int M = bm.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, bm.O(4.98f));
-        this.a.lineTo(bm.O(4.95f), bm.O(9.0f));
-        this.a.lineTo(M - bm.O(4.95f), bm.O(9.0f));
-        this.a.lineTo(f, bm.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.O(1.0f));
-        this.c = bm.p;
+    public j79(l79 l79Var, byte b) {
+        this.a = b;
+        this.b = l79Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c != bm.p) {
-            a();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        l79 l79Var = this.b;
+        switch (b) {
+            case 0:
+                l79Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ki3 ki3Var = l79Var.H;
+                if (ki3Var != null) {
+                    ki3Var.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                l79Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ki3 ki3Var2 = l79Var.H;
+                if (ki3Var2 != null) {
+                    ki3Var2.invalidate();
+                    return;
+                }
+                return;
+            case 2:
+                l79Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ki3 ki3Var3 = l79Var.H;
+                if (ki3Var3 != null) {
+                    ki3Var3.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                l79Var.getClass();
+                l79Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ki3 ki3Var4 = l79Var.H;
+                if (ki3Var4 != null) {
+                    ki3Var4.invalidate();
+                    return;
+                }
+                return;
+            case 4:
+                l79Var.getClass();
+                l79Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l79Var.F = true;
+                ki3 ki3Var5 = l79Var.H;
+                if (ki3Var5 != null) {
+                    ki3Var5.invalidate();
+                    return;
+                }
+                return;
+            case 5:
+                l79Var.getClass();
+                l79Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l79Var.F = false;
+                ki3 ki3Var6 = l79Var.H;
+                if (ki3Var6 != null) {
+                    ki3Var6.invalidate();
+                    return;
+                }
+                return;
+            case 6:
+                l79Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ki3 ki3Var7 = l79Var.H;
+                if (ki3Var7 != null) {
+                    ki3Var7.invalidate();
+                }
+                bn0 bn0Var = l79Var.I;
+                if (bn0Var != null) {
+                    bn0Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                l79Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ki3 ki3Var8 = l79Var.H;
+                if (ki3Var8 != null) {
+                    ki3Var8.invalidate();
+                }
+                bn0 bn0Var2 = l79Var.I;
+                if (bn0Var2 != null) {
+                    bn0Var2.invalidate();
+                    return;
+                }
+                return;
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(bm.O(7.56f), bm.O(8.0f), bm.M(18.0f) - bm.O(7.56f), bm.O(11.1f), paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

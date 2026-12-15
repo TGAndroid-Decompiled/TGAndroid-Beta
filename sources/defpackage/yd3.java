@@ -3,7 +3,7 @@ package defpackage;
 import java.io.EOFException;
 import java.io.InterruptedIOException;
 import java.util.Arrays;
-public final class yd3 implements cb4 {
+public final class yd3 implements db4 {
     public final u93 b;
     public final long c;
     public long d;
@@ -13,7 +13,7 @@ public final class yd3 implements cb4 {
     public final byte[] a = new byte[4096];
 
     static {
-        lz6.a("media3.extractor");
+        mz6.a("media3.extractor");
     }
 
     public yd3(u93 u93Var, long j, long j2) {
@@ -51,7 +51,7 @@ public final class yd3 implements cb4 {
         int i2 = this.f + i;
         byte[] bArr = this.e;
         if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, nmc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
+            this.e = Arrays.copyOf(this.e, pmc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
         }
     }
 

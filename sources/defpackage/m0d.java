@@ -1,81 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class m0d extends EditTextBoldCursor {
-    public int N1;
-    public final fm O1;
-    public final io P1;
-    public final yxb Q1;
+import android.view.View;
+import android.view.ViewGroup;
+public final class m0d extends yr7 {
+    public final ViewGroup S1;
+    public final View[] T1;
+    public final Context U1;
 
-    public m0d(Context context, yxb yxbVar) {
-        super(context);
-        this.Q1 = yxbVar;
-        this.N1 = 960;
-        this.O1 = new fm(this);
-        io ioVar = new io(false, true, true);
-        this.P1 = ioVar;
-        ioVar.n(0.2f, 160L, f73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.b = 5;
-        ioVar.setCallback(this);
+    public m0d(Context context, ViewGroup viewGroup, ayb aybVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, aybVar);
+        this.S1 = viewGroup2;
+        this.T1 = viewArr;
+        this.U1 = context2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.N1 <= 0) {
-            i = cyb.j7;
-        } else {
-            i = cyb.J5;
+    public final void J0(float f) {
+        super.J0(f);
+        if (this.S1 instanceof ftc) {
+            this.q0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
         }
-        int a = this.O1.a(cyb.u0(i, this.Q1), false);
-        io ioVar = this.P1;
-        ioVar.u(a);
-        int scrollX = getScrollX();
-        int M = bm.M(48.0f) + ((getWidth() + scrollX) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        ioVar.setBounds(M - bm.M(48.0f), height - Math.min(bm.M(44.0f), getHeight()), M, height);
-        ioVar.draw(canvas);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
+    public final boolean P0() {
+        return !(this.S1 instanceof ftc);
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String str;
-        super.onTextChanged(charSequence, i, i2, i3);
-        io ioVar = this.P1;
-        if (ioVar == null) {
-            return;
-        }
-        this.N1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        ioVar.a();
-        int i4 = this.N1;
-        if (i4 <= 100) {
-            str = Integer.toString(i4);
-        } else {
-            str = "";
-        }
-        ioVar.t(str, isAttachedToWindow(), true);
-        invalidate();
+    public final int T0() {
+        return eyb.u0(eyb.X5, this.H0);
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void show() {
+        super.show();
+        if (this.S1 instanceof ftc) {
+            View[] viewArr = this.T1;
+            if (viewArr[0] == null) {
+                mda mdaVar = new mda(this, this.U1);
+                viewArr[0] = mdaVar;
+                this.b.addView(mdaVar, 0, j3f.e(-1, 50, 80));
+            }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.j1.setPadding(0, 0, 0, 0);
         }
-        return true;
     }
 }

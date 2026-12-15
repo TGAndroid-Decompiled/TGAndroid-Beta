@@ -1,36 +1,46 @@
 package defpackage;
+public final class efd extends ffd {
+    public final transient int r;
+    public final transient int s;
+    public final ffd w;
 
-import j$.util.Objects;
-public final class efd extends dfd {
-    public static final efd s = new efd(new Object[0]);
-    public final transient Object[] r;
-
-    public efd(Object[] objArr) {
+    public efd(ffd ffdVar, int i, int i2) {
         super((byte) 0);
-        this.r = objArr;
+        this.w = ffdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
     public final Object get(int i) {
-        uef.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+        wef.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    public final int i() {
+        return this.w.j() + this.r + this.s;
+    }
+
+    @Override
+    public final int j() {
+        return this.w.j() + this.r;
     }
 
     @Override
     public final Object[] k() {
-        return this.r;
+        return this.w.k();
     }
 
     @Override
     public final int size() {
-        return 0;
+        return this.s;
+    }
+
+    @Override
+    public final ffd subList(int i, int i2) {
+        wef.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

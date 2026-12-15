@@ -1,17 +1,66 @@
 package defpackage;
 
 import android.text.InputFilter;
+import android.text.Selection;
+import android.text.Spannable;
 import android.widget.TextView;
-public final class o04 implements InputFilter {
-    public final TextView a;
-    public n04 b;
+import java.lang.ref.WeakReference;
+public final class o04 extends f04 {
+    public final WeakReference a;
+    public final WeakReference b;
 
-    public o04(TextView textView) {
-        this.a = textView;
+    public o04(TextView textView, p04 p04Var) {
+        this.a = new WeakReference(textView);
+        this.b = new WeakReference(p04Var);
     }
 
     @Override
-    public final java.lang.CharSequence filter(java.lang.CharSequence r4, int r5, int r6, android.text.Spanned r7, int r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o04.filter(java.lang.CharSequence, int, int, android.text.Spanned, int, int):java.lang.CharSequence");
+    public final void a() {
+        InputFilter[] filters;
+        int length;
+        TextView textView = (TextView) this.a.get();
+        InputFilter inputFilter = (InputFilter) this.b.get();
+        if (inputFilter != null && textView != null && (filters = textView.getFilters()) != null) {
+            for (InputFilter inputFilter2 : filters) {
+                if (inputFilter2 == inputFilter) {
+                    if (textView.isAttachedToWindow()) {
+                        CharSequence text = textView.getText();
+                        i04 a = i04.a();
+                        if (text == null) {
+                            length = 0;
+                        } else {
+                            a.getClass();
+                            length = text.length();
+                        }
+                        CharSequence e = a.e(0, length, text);
+                        if (text != e) {
+                            int selectionStart = Selection.getSelectionStart(e);
+                            int selectionEnd = Selection.getSelectionEnd(e);
+                            textView.setText(e);
+                            if (e instanceof Spannable) {
+                                Spannable spannable = (Spannable) e;
+                                if (selectionStart >= 0) {
+                                    if (selectionEnd >= 0) {
+                                        Selection.setSelection(spannable, selectionStart, selectionEnd);
+                                        return;
+                                    } else {
+                                        Selection.setSelection(spannable, selectionStart);
+                                        return;
+                                    }
+                                } else if (selectionEnd >= 0) {
+                                    Selection.setSelection(spannable, selectionEnd);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+            }
+        }
     }
 }

@@ -6,52 +6,52 @@ import android.view.View;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class wi1 extends FrameLayout implements vxb {
-    public vva a;
-    public tub b;
+public final class wi1 extends FrameLayout implements xxb {
+    public wva a;
+    public vub b;
     public om c;
-    public yxb d;
+    public ayb d;
     public boolean e;
     public int f;
 
     public final void a(int i, int i2, boolean z) {
-        bj7 bj7Var;
-        aj7 aj7Var = null;
+        cj7 cj7Var;
+        bj7 bj7Var = null;
         if (i2 < 0) {
             b(null);
         } else if (i2 < 7) {
-            this.f = cyb.u0(cyb.l8[i2], this.d);
+            this.f = eyb.u0(eyb.l8[i2], this.d);
         } else {
-            lj7 s1 = lj7.s1(i);
+            mj7 s1 = mj7.s1(i);
             if (z) {
-                bj7Var = s1.H3;
+                cj7Var = s1.H3;
             } else {
-                bj7Var = s1.I3;
+                cj7Var = s1.I3;
             }
-            if (bj7Var != null) {
-                aj7Var = bj7Var.d(i2);
+            if (cj7Var != null) {
+                bj7Var = cj7Var.d(i2);
             }
-            b(aj7Var);
+            b(bj7Var);
         }
         invalidate();
     }
 
-    public final void b(aj7 aj7Var) {
-        yxb yxbVar = this.d;
-        if (aj7Var == null) {
-            int i = cyb.m8;
-            if (bm.B(cyb.u0(i, yxbVar)) > 0.8f) {
-                this.f = cyb.u0(cyb.h6, yxbVar);
+    public final void b(bj7 bj7Var) {
+        ayb aybVar = this.d;
+        if (bj7Var == null) {
+            int i = eyb.m8;
+            if (bm.B(eyb.u0(i, aybVar)) > 0.8f) {
+                this.f = eyb.u0(eyb.h6, aybVar);
                 return;
-            } else if (bm.B(cyb.u0(i, yxbVar)) < 0.2f) {
-                this.f = cyb.p1(0.5f, cyb.u0(cyb.u8, yxbVar));
+            } else if (bm.B(eyb.u0(i, aybVar)) < 0.2f) {
+                this.f = eyb.p1(0.5f, eyb.u0(eyb.u8, aybVar));
                 return;
             } else {
-                this.f = cyb.s(cyb.u0(cyb.X5, yxbVar), cyb.p1(0.7f, xc8.A0(cyb.u0(i, yxbVar))));
+                this.f = eyb.s(eyb.u0(eyb.X5, aybVar), eyb.p1(0.7f, yc8.A0(eyb.u0(i, aybVar))));
                 return;
             }
         }
-        this.f = aj7Var.e(0, yxbVar);
+        this.f = bj7Var.e(0, aybVar);
     }
 
     public final void c(long j, boolean z, boolean z2) {
@@ -60,7 +60,7 @@ public final class wi1 extends FrameLayout implements vxb {
         if (i == 0) {
             omVar.g(null, z2);
             if (this.b == null) {
-                this.b = new tub(hi6.M0(2131752271, null), 16.0f, null);
+                this.b = new vub(ii6.M0(2131752271, null), 16.0f, null);
             }
         } else {
             omVar.j(j, z2);
@@ -74,7 +74,7 @@ public final class wi1 extends FrameLayout implements vxb {
         if (document == null) {
             omVar.g(null, false);
             if (this.b == null) {
-                this.b = new tub(hi6.M0(2131752271, null), 16.0f, null);
+                this.b = new vub(ii6.M0(2131752271, null), 16.0f, null);
             }
         } else {
             omVar.i(document, false);
@@ -89,28 +89,28 @@ public final class wi1 extends FrameLayout implements vxb {
         Paint paint;
         float M;
         int i;
-        yxb yxbVar = this.d;
+        ayb aybVar = this.d;
         super.dispatchDraw(canvas);
         f();
         om omVar = this.c;
         omVar.k(Integer.valueOf(this.f));
-        tub tubVar = this.b;
-        if (tubVar != null) {
+        vub vubVar = this.b;
+        if (vubVar != null) {
             canvas2 = canvas;
-            tubVar.c((getMeasuredWidth() - this.b.j()) - bm.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, cyb.u0(cyb.k6, yxbVar), canvas2);
+            vubVar.c((getMeasuredWidth() - this.b.j()) - bm.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, eyb.u0(eyb.k6, aybVar), canvas2);
         } else {
             canvas2 = canvas;
             omVar.draw(canvas2);
         }
         if (this.e) {
-            if (yxbVar != null) {
-                paint = yxbVar.c("paintDivider");
+            if (aybVar != null) {
+                paint = aybVar.c("paintDivider");
             } else {
-                paint = cyb.h0;
+                paint = eyb.h0;
             }
             Paint paint2 = paint;
             if (paint2 != null) {
-                if (hi6.a0) {
+                if (ii6.a0) {
                     M = 0.0f;
                 } else {
                     M = bm.M(23.0f);
@@ -118,7 +118,7 @@ public final class wi1 extends FrameLayout implements vxb {
                 float f = M;
                 float measuredHeight = getMeasuredHeight() - 1;
                 int measuredWidth = getMeasuredWidth();
-                if (hi6.a0) {
+                if (ii6.a0) {
                     i = bm.M(23.0f);
                 } else {
                     i = 0;
@@ -129,13 +129,13 @@ public final class wi1 extends FrameLayout implements vxb {
     }
 
     public final void e(int i) {
-        vva vvaVar = this.a;
+        wva wvaVar = this.a;
         if (i <= 0) {
-            vvaVar.i(null);
+            wvaVar.i(null);
             return;
         }
-        vvaVar.i(new sc(i, this.d, getContext(), false));
-        vvaVar.setDrawablePadding(bm.M(6.0f));
+        wvaVar.i(new sc(i, this.d, getContext(), false));
+        wvaVar.setDrawablePadding(bm.M(6.0f));
     }
 
     public final void f() {
@@ -162,9 +162,9 @@ public final class wi1 extends FrameLayout implements vxb {
 
     @Override
     public final void updateColors() {
-        vva vvaVar = this.a;
-        if (vvaVar != null) {
-            vvaVar.setTextColor(cyb.u0(cyb.A6, this.d));
+        wva wvaVar = this.a;
+        if (wvaVar != null) {
+            wvaVar.setTextColor(eyb.u0(eyb.A6, this.d));
         }
     }
 

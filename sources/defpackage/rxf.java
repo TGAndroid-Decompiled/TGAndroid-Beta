@@ -1,47 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class rxf extends c4 {
-    public static final Parcelable.Creator<rxf> CREATOR = new mkd((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+import java.util.AbstractMap;
+public final class rxf extends bvf {
+    public final xkd h;
 
-    public rxf(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rxf)) {
-            return false;
-        }
-        rxf rxfVar = (rxf) obj;
-        if (this.a == rxfVar.a && this.b == rxfVar.b && this.c == rxfVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
+    public rxf(xkd xkdVar) {
+        super((byte) 3);
+        this.h = xkdVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        m9f.s(parcel, r);
+    public final Object get(int i) {
+        xkd xkdVar = this.h;
+        ljf.a(i, xkdVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = xkdVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

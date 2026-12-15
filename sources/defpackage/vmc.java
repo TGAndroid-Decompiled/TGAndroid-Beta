@@ -1,6 +1,6 @@
 package defpackage;
 
-import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
 public interface vmc {
-    void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2);
+    void h(Object obj, TLRPC.Document document, Boolean bool);
 }

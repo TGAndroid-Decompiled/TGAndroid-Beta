@@ -1,17 +1,24 @@
 package defpackage;
-public final class h6e implements fz7 {
-    public static final h6e a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class h6e extends c4 {
+    public static final Parcelable.Creator<h6e> CREATOR = new k5e((byte) 2);
+    public final int a;
+    public final ArrayList b;
+
+    public h6e(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        o9f.p(parcel, 3, this.b);
+        o9f.s(parcel, r);
     }
 }

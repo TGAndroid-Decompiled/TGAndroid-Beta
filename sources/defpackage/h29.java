@@ -1,6 +1,10 @@
 package defpackage;
-public final class h29 {
-    public boolean a;
-    public i29 b;
-    public f29 c;
+public interface h29 {
+    void a();
+
+    void b(boolean z);
+
+    void c();
+
+    void d();
 }

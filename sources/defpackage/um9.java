@@ -1,5 +1,8 @@
 package defpackage;
 
-import android.content.res.Resources;
-public abstract class um9 extends Resources {
+import android.util.LongSparseArray;
+public abstract class um9 {
+    public static void a(LongSparseArray longSparseArray) {
+        longSparseArray.clear();
+    }
 }

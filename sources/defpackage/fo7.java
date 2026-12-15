@@ -1,61 +1,47 @@
 package defpackage;
+public final class fo7 {
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-import j$.util.Objects;
-public final class fo7 implements im7 {
-    public final float a;
-    public final eo7 b;
-    public final eo7 c;
-
-    public fo7(float f, eo7 eo7Var, eo7 eo7Var2) {
-        this.a = f;
-        this.b = eo7Var;
-        this.c = eo7Var2;
+    public fo7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override
-    public final hs4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
+    public static fo7 a(int i) {
+        int i2;
+        int i3 = (i >> 13) & 7;
+        if (i3 == 0) {
+            return null;
+        }
+        int i4 = (i >> 10) & 7;
+        int i5 = i & 511;
+        if ((i & 512) != 0) {
+            i2 = -1;
+        } else {
+            i2 = 1;
+        }
+        return new fo7((i5 * i2) / 10.0f, i3, i4);
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof fo7)) {
+        if (obj instanceof fo7) {
+            fo7 fo7Var = (fo7) obj;
+            if (this.a == fo7Var.a && this.b == fo7Var.b && Float.compare(this.c, fo7Var.c) == 0) {
+                return true;
+            }
             return false;
         }
-        fo7 fo7Var = (fo7) obj;
-        if (Float.compare(this.a, fo7Var.a) != 0 || !Objects.equals(this.b, fo7Var.b) || !Objects.equals(this.c, fo7Var.c)) {
-            return false;
-        }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        int i;
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        int i2 = 0;
-        eo7 eo7Var = this.b;
-        if (eo7Var != null) {
-            i = eo7Var.hashCode();
-        } else {
-            i = 0;
-        }
-        int i3 = (floatToIntBits + i) * 31;
-        eo7 eo7Var2 = this.c;
-        if (eo7Var2 != null) {
-            i2 = eo7Var2.hashCode();
-        }
-        return i3 + i2;
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
     }
 
     public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
-    }
-
-    @Override
-    public final void b(qz6 qz6Var) {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

@@ -8,7 +8,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.view.View;
 import java.util.HashSet;
-public final class q02 extends View implements vxb {
+public final class q02 extends View implements xxb {
     public LinearGradient E;
     public int F;
     public int G;
@@ -19,13 +19,13 @@ public final class q02 extends View implements vxb {
     public an0 b;
     public int c;
     public int d;
-    public i55 e;
+    public j55 e;
     public int f;
     public int h;
     public final Paint n;
     public LinearGradient r;
     public LinearGradient s;
-    public yxb w;
+    public ayb w;
     public final Paint x;
     public LinearGradient y;
 
@@ -75,9 +75,9 @@ public final class q02 extends View implements vxb {
         Canvas canvas2;
         Paint paint;
         super.onDraw(canvas);
-        if (cyb.g1(this.w)) {
-            int v0 = cyb.v0(null, cyb.wa, false);
-            int v02 = cyb.v0(null, cyb.xa, false);
+        if (eyb.g1(this.w)) {
+            int v0 = eyb.v0(null, eyb.wa, false);
+            int v02 = eyb.v0(null, eyb.xa, false);
             int measuredHeight = getMeasuredHeight();
             if (this.y == null || this.G != v0 || this.F != v02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
                 this.G = v0;
@@ -191,8 +191,8 @@ public final class q02 extends View implements vxb {
         }
     }
 
-    public void setResourcesProvider(yxb yxbVar) {
-        this.w = yxbVar;
+    public void setResourcesProvider(ayb aybVar) {
+        this.w = aybVar;
     }
 
     public void setup(tm0 tm0Var) {
@@ -202,20 +202,20 @@ public final class q02 extends View implements vxb {
     public void setupColorKey(int i) {
         this.f = i;
         if (this.e == null) {
-            i55 i55Var = new i55();
-            this.e = i55Var;
-            i55Var.a(cyb.v0(null, i, false));
-            i55 i55Var2 = this.e;
-            setup(new tm0(i55Var2, i55Var2, i55Var2));
+            j55 j55Var = new j55();
+            this.e = j55Var;
+            j55Var.a(eyb.v0(null, i, false));
+            j55 j55Var2 = this.e;
+            setup(new tm0(j55Var2, j55Var2, j55Var2));
         }
     }
 
     @Override
     public final void updateColors() {
         int i;
-        i55 i55Var = this.e;
-        if (i55Var != null && (i = this.f) != -1) {
-            i55Var.a(cyb.v0(null, i, false));
+        j55 j55Var = this.e;
+        if (j55Var != null && (i = this.f) != -1) {
+            j55Var.a(eyb.v0(null, i, false));
             invalidate();
         }
     }

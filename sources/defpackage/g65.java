@@ -1,4 +1,8 @@
 package defpackage;
+
+import android.os.Bundle;
 public interface g65 {
-    void onConnectionFailed(mv2 mv2Var);
+    void onConnected(Bundle bundle);
+
+    void onConnectionSuspended(int i);
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class ua3 implements kq4 {
+public final class ua3 implements lq4 {
     public final byte a;
     public final Object b;
 

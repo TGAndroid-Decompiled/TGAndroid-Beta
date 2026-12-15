@@ -1,37 +1,38 @@
 package defpackage;
 
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 public final class r2d implements Runnable {
     public final byte a;
     public final WalletEngine2 b;
-    public final byte[] c;
-    public final db5 d;
+    public final smc c;
+    public final TL_wallet.sendTransfer d;
     public final String e;
-    public final qmc f;
 
-    public r2d(WalletEngine2 walletEngine2, byte[] bArr, db5 db5Var, String str, qmc qmcVar, byte b) {
+    public r2d(WalletEngine2 walletEngine2, smc smcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
         this.a = b;
         this.b = walletEngine2;
-        this.c = bArr;
-        this.d = db5Var;
+        this.c = smcVar;
+        this.d = sendtransfer;
         this.e = str;
-        this.f = qmcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        qmc qmcVar = this.f;
         String str = this.e;
-        db5 db5Var = this.d;
-        byte[] bArr = this.c;
+        TL_wallet.sendTransfer sendtransfer = this.d;
+        smc smcVar = this.c;
         WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$signMessage$14(bArr, db5Var, str, qmcVar);
+                walletEngine2.lambda$prepareTonConnectTransfer$4(smcVar, sendtransfer, str);
+                return;
+            case 1:
+                walletEngine2.lambda$prepareTonConnectTransferPair$7(smcVar, sendtransfer, str);
                 return;
             default:
-                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, db5Var, str, qmcVar);
+                walletEngine2.lambda$prepareSendNFT$28(smcVar, sendtransfer, str);
                 return;
         }
     }

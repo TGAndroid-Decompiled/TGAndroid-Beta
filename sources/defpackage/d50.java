@@ -1,6 +1,6 @@
 package defpackage;
 public interface d50 {
-    void C(zl5 zl5Var);
+    void C(am5 am5Var);
 
     void F1();
 
@@ -18,7 +18,7 @@ public interface d50 {
 
     void p(long j);
 
-    void v0(zl5 zl5Var);
+    void v0(am5 am5Var);
 
     void x1(Exception exc);
 

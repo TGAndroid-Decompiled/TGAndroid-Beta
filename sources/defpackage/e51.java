@@ -76,16 +76,16 @@ public abstract class e51 {
                 try {
                     return g(Class.forName(string2), "valueOf", c51Var).invoke(null, string);
                 } catch (ClassNotFoundException e) {
-                    throw new d51(io4.x("Enum class [", string2, "] not found"), c51Var, e);
+                    throw new d51(jo4.x("Enum class [", string2, "] not found"), c51Var, e);
                 } catch (IllegalArgumentException e2) {
                     throw new d51(o40.k("Enum value [", string, "] does not exist in enum class [", string2, "]"), c51Var, e2);
                 } catch (ReflectiveOperationException e3) {
-                    throw new d51(io4.x("Enum of class [", string2, "] missing valueOf method"), c51Var, e3);
+                    throw new d51(jo4.x("Enum of class [", string2, "] missing valueOf method"), c51Var, e3);
                 }
             }
-            throw new d51(io4.x("Missing enum className [", string2, "]"), c51Var);
+            throw new d51(jo4.x("Missing enum className [", string2, "]"), c51Var);
         }
-        throw new d51(io4.x("Missing enum name [", string, "]"), c51Var);
+        throw new d51(jo4.x("Missing enum name [", string, "]"), c51Var);
     }
 
     public static Object c(Bundle bundle, c51 c51Var) {
@@ -260,7 +260,7 @@ public abstract class e51 {
                     c51Var2.close();
                     return obj;
                 case 10:
-                    obj = rf8.a(bundle);
+                    obj = sf8.a(bundle);
                     c51Var2.close();
                     return obj;
                 default:
@@ -481,8 +481,8 @@ public abstract class e51 {
                             bundle.putInt("tag_class_type", 8);
                             bundle.putString("tag_value", ((Class) obj).getName());
                         } else if (!obj.getClass().isArray()) {
-                            if (obj instanceof rf8) {
-                                n = ((rf8) obj).b();
+                            if (obj instanceof sf8) {
+                                n = ((sf8) obj).b();
                                 n.putInt("tag_class_type", 10);
                             } else {
                                 n = m(obj, c51Var2);

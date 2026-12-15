@@ -1,42 +1,67 @@
 package defpackage;
+public final class js3 extends y1 {
+    public final byte a;
+    public final rl0 b;
 
-import org.telegram.tgnet.TLRPC;
-public final class js3 extends TLRPC.TL_document {
-    public final TLRPC.ThemeSettings a;
-    public final TLRPC.Document b;
-    public final byb c;
-    public final ayb d;
-
-    public js3(TLRPC.ThemeSettings themeSettings) {
-        this.a = themeSettings;
-        byb O0 = cyb.O0(cyb.o0(themeSettings));
-        this.c = O0;
-        O0.getClass();
-        ayb aybVar = new ayb();
-        byb.g(aybVar, themeSettings);
-        aybVar.b = O0;
-        this.d = aybVar;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper instanceof TLRPC.TL_wallPaper) {
-            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
-            this.b = document;
-            this.id = document.id;
-            this.access_hash = document.access_hash;
-            this.file_reference = document.file_reference;
-            this.user_id = document.user_id;
-            this.date = document.date;
-            this.file_name = document.file_name;
-            this.mime_type = document.mime_type;
-            this.size = document.size;
-            this.thumbs = document.thumbs;
-            this.version = document.version;
-            this.dc_id = document.dc_id;
-            this.key = document.key;
-            this.iv = document.iv;
-            this.attributes = document.attributes;
-            return;
+    public js3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new sp6();
+                return;
+            default:
+                this.b = new sp6();
+                return;
         }
-        this.id = -2147483648L;
-        this.dc_id = Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final void a(CharSequence charSequence) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean b(rl0 rl0Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.b(rl0Var);
+        }
+    }
+
+    @Override
+    public final rl0 e() {
+        byte b = this.a;
+        rl0 rl0Var = this.b;
+        switch (b) {
+            case 0:
+                return (is3) rl0Var;
+            default:
+                return (oxb) rl0Var;
+        }
+    }
+
+    @Override
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
+        }
+    }
+
+    @Override
+    public final cn2 h(ms3 ms3Var) {
+        switch (this.a) {
+            case 0:
+                return cn2.a(ms3Var.b);
+            default:
+                return null;
+        }
+    }
+
+    private final void i(CharSequence charSequence) {
     }
 }

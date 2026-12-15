@@ -1,75 +1,38 @@
 package defpackage;
 
-import android.util.Pair;
-public final class dn7 implements c8a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+import java.util.Arrays;
+public final class dn7 extends hs5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
 
-    public dn7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? nmc.T(jArr2[jArr2.length - 1]) : j;
+    public dn7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        double d;
-        int f = nmc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && dn7.class == obj.getClass()) {
+                dn7 dn7Var = (dn7) obj;
+                if (this.b == dn7Var.b && this.c == dn7Var.c && this.d == dn7Var.d && Arrays.equals(this.e, dn7Var.e) && Arrays.equals(this.f, dn7Var.f)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        long j4 = jArr[i];
-        long j5 = jArr2[i];
-        if (j4 == j2) {
-            d = 0.0d;
-        } else {
-            d = (j - j2) / (j4 - j2);
-        }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
-    }
-
-    @Override
-    public final long a() {
-        return -1L;
-    }
-
-    @Override
-    public final long b() {
-        return 0L;
-    }
-
-    @Override
-    public final long c(long j) {
-        return nmc.T(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override
-    public final boolean d() {
         return true;
     }
 
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final w7a f(long j) {
-        Pair i = i(nmc.i0(nmc.j(j, 0L, this.c)), this.b, this.a);
-        z7a z7aVar = new z7a(nmc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new w7a(z7aVar, z7aVar);
-    }
-
-    @Override
-    public final int g() {
-        return -2147483647;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.e);
+        return Arrays.hashCode(this.f) + ((hashCode + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

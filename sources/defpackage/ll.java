@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-public final class ll implements pmc {
+public final class ll implements rmc {
     public final SpannableStringBuilder a;
     public final byte b;
     public final boolean c;
@@ -49,7 +49,7 @@ public final class ll implements pmc {
                         break;
                     }
                     URLSpan uRLSpan = uRLSpanArr[length];
-                    if (!(uRLSpan instanceof mic) || z3) {
+                    if (!(uRLSpan instanceof oic) || z3) {
                         spannableStringBuilder2.removeSpan(uRLSpan);
                     }
                     length--;
@@ -60,7 +60,7 @@ public final class ll implements pmc {
                 if (!z6 && (this.b & 4) != 0) {
                     Linkify.addLinks(spannableStringBuilder2, 4);
                 }
-                Pattern pattern = ld6.a;
+                Pattern pattern = md6.a;
                 String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
                 cl clVar = bm.d0;
                 if (TextUtils.indexOf((CharSequence) spannableStringBuilder2, (char) 9472) >= 0) {
@@ -156,7 +156,7 @@ public final class ll implements pmc {
                             for (int i16 = i9; i16 < uRLSpanArr2.length; i16++) {
                                 URLSpan uRLSpan2 = uRLSpanArr2[i16];
                                 spannableStringBuilder2.removeSpan(uRLSpan2);
-                                if (!(uRLSpan2 instanceof mic) || z3) {
+                                if (!(uRLSpan2 instanceof oic) || z3) {
                                     spannableStringBuilder2.removeSpan(uRLSpan2);
                                 }
                             }

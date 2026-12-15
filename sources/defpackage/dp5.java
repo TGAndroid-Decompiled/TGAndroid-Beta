@@ -1,11 +1,9 @@
 package defpackage;
-
-import android.view.TextureView;
-public abstract class dp5 extends TextureView {
+public abstract class dp5 extends wgb {
     @Override
-    public void invalidate() {
-        if (bp5.c) {
-            bp5.b.add(this);
+    public final void invalidate() {
+        if (cp5.c) {
+            cp5.b.add(this);
         } else {
             super.invalidate();
         }
@@ -13,8 +11,8 @@ public abstract class dp5 extends TextureView {
 
     @Override
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (bp5.c) {
-            bp5.b.add(this);
+        if (cp5.c) {
+            cp5.b.add(this);
         } else {
             super.invalidate(i, i2, i3, i4);
         }

@@ -1,99 +1,41 @@
 package defpackage;
-public final class x59 implements hnc {
-    public final byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public re4 d;
-    public final gz7 e;
 
-    public x59(gz7 gz7Var, byte b) {
-        this.a = b;
-        this.e = gz7Var;
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
+public final class x59 implements n64 {
+    public final HashMap a;
+    public final HashMap b;
+
+    public x59() {
+        this.a = new HashMap();
+        this.b = new HashMap();
     }
 
     @Override
-    public final hnc b(String str) {
-        byte b = this.a;
-        gz7 gz7Var = this.e;
-        switch (b) {
-            case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((v59) gz7Var).i(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((rnd) gz7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((hod) gz7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((hyd) gz7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            default:
-                if (!this.b) {
-                    this.b = true;
-                    ((l0e) gz7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-        }
+    public final n64 a(Class cls, gz7 gz7Var) {
+        this.a.put(cls, gz7Var);
+        this.b.remove(cls);
+        return this;
     }
 
-    @Override
-    public final hnc c(boolean z) {
-        byte b = this.a;
-        gz7 gz7Var = this.e;
-        switch (b) {
-            case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((v59) gz7Var).c(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((rnd) gz7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((hod) gz7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((hyd) gz7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            default:
-                if (!this.b) {
-                    this.b = true;
-                    ((l0e) gz7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.b;
+        HashMap hashMap2 = this.a;
+        w59 w59Var = new w59(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
         }
+        gz7 gz7Var = (gz7) hashMap2.get(obj.getClass());
+        if (gz7Var != null) {
+            gz7Var.a(obj, w59Var);
+            return;
+        }
+        Class<?> cls = obj.getClass();
+        throw new RuntimeException("No encoder for " + cls);
+    }
+
+    public x59(HashMap hashMap, HashMap hashMap2) {
+        this.a = hashMap;
+        this.b = hashMap2;
     }
 }

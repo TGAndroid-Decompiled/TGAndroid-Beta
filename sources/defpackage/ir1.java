@@ -18,9 +18,9 @@ public final class ir1 implements Runnable {
     public final Object d;
     public final Object e;
 
-    public ir1(rv7 rv7Var, int i, Object[] objArr, int i2) {
+    public ir1(sv7 sv7Var, int i, Object[] objArr, int i2) {
         this.a = (byte) 11;
-        this.d = rv7Var;
+        this.d = sv7Var;
         this.b = i;
         this.e = objArr;
         this.c = i2;
@@ -30,7 +30,7 @@ public final class ir1 implements Runnable {
     public final void run() {
         int i;
         int[] iArr;
-        um5 um5Var;
+        vm5 vm5Var;
         int i2;
         int i3;
         float f;
@@ -47,10 +47,10 @@ public final class ir1 implements Runnable {
                 ((gw1) obj2).didReceivedNotification(i7, i8, (Object[]) obj);
                 return;
             case 1:
-                ab7 messageObject = ((lm1) obj).getMessageObject();
+                bb7 messageObject = ((lm1) obj).getMessageObject();
                 gw1 gw1Var = ((ku1) obj2).a.R;
                 int f1 = messageObject.f1();
-                if (ab7.B0(messageObject.k) == gw1Var.d7) {
+                if (bb7.B0(messageObject.k) == gw1Var.d7) {
                     i = 1;
                 } else {
                     i = 0;
@@ -62,7 +62,7 @@ public final class ir1 implements Runnable {
                 gw1 gw1Var2 = ((qv1) obj2).a;
                 if (gw1Var2.P1 != null) {
                     yd2Var.getLocationInWindow(new int[2]);
-                    gw1Var2.P1.setTranslationY(ds1.k(520.0f, iArr[1] - um5Var.getTop(), i7));
+                    gw1Var2.P1.setTranslationY(ds1.k(520.0f, iArr[1] - vm5Var.getTop(), i7));
                     gw1Var2.P1.p(0.0f, (-bm.M(16.0f)) + iArr[0] + i8);
                     gw1Var2.P1.w();
                     return;
@@ -92,7 +92,7 @@ public final class ir1 implements Runnable {
                         nm3Var.b(true);
                         return;
                     }
-                    lj7 messagesController = om3Var.getMessagesController();
+                    mj7 messagesController = om3Var.getMessagesController();
                     long j = dialog.id;
                     if (om3Var.Y2 == 0) {
                         i2 = 1;
@@ -106,11 +106,11 @@ public final class ir1 implements Runnable {
                     }
                     if (om3Var.Y2 == 0) {
                         if (b2 == 2) {
-                            boolean z = goa.m1;
+                            boolean z = hoa.m1;
                             if (z) {
-                                goa.m1 = !z;
-                                SharedPreferences.Editor edit = lj7.e1().edit();
-                                edit.putBoolean("archiveHidden", goa.m1);
+                                hoa.m1 = !z;
+                                SharedPreferences.Editor edit = mj7.e1().edit();
+                                edit.putBoolean("archiveHidden", hoa.m1);
                                 edit.apply();
                             }
                             nm3Var.y.D();
@@ -120,10 +120,10 @@ public final class ir1 implements Runnable {
                                 om3Var.I2();
                             } else {
                                 nm3Var.b(true);
-                                if (!goa.m1 && nm3Var.c.K0() == 0) {
+                                if (!hoa.m1 && nm3Var.c.K0() == 0) {
                                     om3Var.g2 = true;
                                     km3 km3Var = nm3Var.a;
-                                    if (goa.l1) {
+                                    if (hoa.l1) {
                                         f = 76.0f;
                                     } else {
                                         f = 70.0f;
@@ -150,7 +150,7 @@ public final class ir1 implements Runnable {
                                 }
                             }, 300L);
                         } else if (b2 == 1) {
-                            eh9 M = nm3Var.a.M(0);
+                            fh9 M = nm3Var.a.M(0);
                             if (M != null) {
                                 View view = M.a;
                                 if (view instanceof ki3) {
@@ -158,8 +158,8 @@ public final class ir1 implements Runnable {
                                     if (ki3Var.a2.n == 2) {
                                         ki3Var.b2 = true;
                                         ki3Var.c2 = 0.0f;
-                                        cyb.s1.P(true, 0.0f);
-                                        cyb.s1.start();
+                                        eyb.s1.P(true, 0.0f);
+                                        eyb.s1.start();
                                         ki3Var.invalidate();
                                     }
                                 }
@@ -180,8 +180,8 @@ public final class ir1 implements Runnable {
                                 }
                             }, 300L);
                         }
-                        SharedPreferences e1 = lj7.e1();
-                        if (e1.getBoolean("archivehint_l", false) || goa.m1) {
+                        SharedPreferences e1 = mj7.e1();
+                        if (e1.getBoolean("archivehint_l", false) || hoa.m1) {
                             i6 = 1;
                         }
                         if (i6 == 0) {
@@ -195,7 +195,7 @@ public final class ir1 implements Runnable {
                             } else {
                                 i3 = 3;
                             }
-                            w3.l(j2, i3, null, new pl7(mm3Var, dialog, i9, (byte) 19));
+                            w3.l(j2, i3, null, new ql7(mm3Var, dialog, i9, (byte) 19));
                         }
                     }
                     if (om3Var.Y2 != 0 && om3Var.T1.isEmpty()) {
@@ -207,41 +207,41 @@ public final class ir1 implements Runnable {
                 }
                 return;
             case 5:
-                q94 q94Var = ((l94) obj2).a;
+                r94 r94Var = ((m94) obj2).a;
                 Surface surface = new Surface((SurfaceTexture) obj);
-                q94Var.q1(surface);
-                q94Var.U = surface;
-                q94Var.f1(i7, i8);
+                r94Var.q1(surface);
+                r94Var.U = surface;
+                r94Var.f1(i7, i8);
                 return;
             case 6:
                 String str = (String) obj;
-                rt5 rt5Var = ((bt5) obj2).b;
+                st5 st5Var = ((ct5) obj2).b;
                 if (i7 != 1) {
-                    rt5Var.s.b(new vs5(rt5Var, str, (byte) 2));
+                    st5Var.s.b(new ws5(st5Var, str, (byte) 2));
                 }
-                rv7.f(i8).k(146, str, Integer.valueOf(i7));
+                sv7.f(i8).k(146, str, Integer.valueOf(i7));
                 return;
             case 7:
-                lj7 lj7Var = (lj7) obj2;
-                lj7Var.k1.clear();
-                lj7Var.r1.clear();
-                zl7 messagesStorage = lj7Var.getMessagesStorage();
+                mj7 mj7Var = (mj7) obj2;
+                mj7Var.k1.clear();
+                mj7Var.r1.clear();
+                am7 messagesStorage = mj7Var.getMessagesStorage();
                 messagesStorage.I();
-                lj7Var.B4(true, messagesStorage.w, ((TLRPC.updates_Difference) obj).pts, this.b, this.c);
-                lj7Var.O1().p();
+                mj7Var.B4(true, messagesStorage.w, ((TLRPC.updates_Difference) obj).pts, this.b, this.c);
+                mj7Var.O1().p();
                 return;
             case 8:
-                ti7 ti7Var = (ti7) obj2;
+                ui7 ui7Var = (ui7) obj2;
                 TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) obj;
-                ti7Var.h.k4(photos_photos.users, false);
-                ti7Var.d(i7, i8, photos_photos);
+                ui7Var.h.k4(photos_photos.users, false);
+                ui7Var.d(i7, i8, photos_photos);
                 return;
             case 9:
-                ti7 ti7Var2 = (ti7) obj2;
+                ui7 ui7Var2 = (ui7) obj2;
                 TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) obj;
-                lj7 lj7Var2 = ti7Var2.h;
-                lj7Var2.k4(messages_messages.users, false);
-                lj7Var2.d4(messages_messages.chats, false);
+                mj7 mj7Var2 = ui7Var2.h;
+                mj7Var2.k4(messages_messages.users, false);
+                mj7Var2.d4(messages_messages.chats, false);
                 TLRPC.TL_photos_photos tL_photos_photos = new TLRPC.TL_photos_photos();
                 tL_photos_photos.count = messages_messages.count;
                 int i10 = 0;
@@ -260,13 +260,13 @@ public final class ir1 implements Runnable {
                 if (i7 == 0 && messages_messages.messages.size() >= messages_messages.count) {
                     tL_photos_photos.count -= i10;
                 }
-                ti7Var2.d(i7, i8, tL_photos_photos);
+                ui7Var2.d(i7, i8, tL_photos_photos);
                 return;
             case 10:
-                zl7 zl7Var = (zl7) obj2;
+                am7 am7Var = (am7) obj2;
                 byte[] bArr = (byte[]) obj;
                 try {
-                    SQLitePreparedStatement executeFast = zl7Var.b.executeFast("UPDATE params SET lsv = ?, sg = ?, pbytes = ? WHERE id = 1");
+                    SQLitePreparedStatement executeFast = am7Var.b.executeFast("UPDATE params SET lsv = ?, sg = ?, pbytes = ? WHERE id = 1");
                     executeFast.bindInteger(1, i7);
                     executeFast.bindInteger(2, i8);
                     if (bArr != null) {
@@ -284,13 +284,13 @@ public final class ir1 implements Runnable {
                     nativeByteBuffer.reuse();
                     return;
                 } catch (Exception e) {
-                    zl7Var.p(e, true);
+                    am7Var.p(e, true);
                     return;
                 }
             default:
-                rv7 rv7Var = (rv7) obj2;
-                rv7Var.l((Object[]) obj, i7, false);
-                rv7Var.q.remove(i8);
+                sv7 sv7Var = (sv7) obj2;
+                sv7Var.l((Object[]) obj, i7, false);
+                sv7Var.q.remove(i8);
                 return;
         }
     }

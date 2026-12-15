@@ -6,24 +6,24 @@ import android.graphics.Typeface;
 import android.widget.ImageView;
 public class w31 extends z21 {
     public final ImageView a;
-    public final fd6 b;
+    public final gd6 b;
 
-    public w31(Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        int i = cyb.qj;
+    public w31(Context context, ayb aybVar) {
+        super(context, aybVar);
+        int i = eyb.qj;
         getThemedColor(i);
         ImageView imageView = new ImageView(context);
         this.a = imageView;
-        ezb.s(imageView, i, yxbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, h3f.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
-        fd6 fd6Var = new fd6(context, null);
-        this.b = fd6Var;
-        fd6Var.setDisablePaddingsOffsetY(true);
-        fd6Var.setSingleLine();
-        ezb.X(fd6Var, i, yxbVar);
-        fd6Var.setTypeface(Typeface.SANS_SERIF);
-        fd6Var.setTextSize(1, 15.0f);
-        addView(fd6Var, h3f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        gzb.s(imageView, i, aybVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, j3f.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        gd6 gd6Var = new gd6(context, null);
+        this.b = gd6Var;
+        gd6Var.setDisablePaddingsOffsetY(true);
+        gd6Var.setSingleLine();
+        gzb.X(gd6Var, i, aybVar);
+        gd6Var.setTypeface(Typeface.SANS_SERIF);
+        gd6Var.setTextSize(1, 15.0f);
+        addView(gd6Var, j3f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override

@@ -3,25 +3,25 @@ package defpackage;
 import android.text.TextUtils;
 public final class rc3 {
     public final String a;
-    public final hs4 b;
-    public final hs4 c;
+    public final is4 b;
+    public final is4 c;
     public final byte d;
     public final int e;
 
-    public rc3(String str, hs4 hs4Var, hs4 hs4Var2, int i, int i2) {
+    public rc3(String str, is4 is4Var, is4 is4Var2, int i, int i2) {
         boolean z;
         if (i != 0 && i2 != 0) {
             z = false;
         } else {
             z = true;
         }
-        k7f.f(z);
-        k7f.f(!TextUtils.isEmpty(str));
+        m7f.f(z);
+        m7f.f(!TextUtils.isEmpty(str));
         this.a = str;
-        hs4Var.getClass();
-        this.b = hs4Var;
-        hs4Var2.getClass();
-        this.c = hs4Var2;
+        is4Var.getClass();
+        this.b = is4Var;
+        is4Var2.getClass();
+        this.c = is4Var2;
         this.d = i;
         this.e = i2;
     }

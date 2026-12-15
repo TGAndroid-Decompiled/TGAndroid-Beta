@@ -1,261 +1,235 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import android.widget.Toast;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class iw8 extends cg9 {
-    public final Context c;
-    public final PrivacyControlActivity d;
+import org.telegram.ui.PrivacySettingsActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class iw8 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public iw8(PrivacyControlActivity privacyControlActivity, Context context) {
-        this.d = privacyControlActivity;
-        this.c = context;
+    public iw8(boolean[] zArr, hv0 hv0Var, TLRPC.UserFull userFull) {
+        this.a = (byte) 15;
+        this.b = zArr;
+        this.d = hv0Var;
+        this.c = userFull;
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int b = eh9Var.b();
-        PrivacyControlActivity privacyControlActivity = this.d;
-        if (b == privacyControlActivity.d0) {
-            i7 = ((e) privacyControlActivity).currentAccount;
-            if (!by2.r(i7).t(3)) {
-                return true;
-            }
-        }
-        i = privacyControlActivity.currentPhotoForRestRow;
-        if (b != i && b != privacyControlActivity.b0) {
-            i2 = privacyControlActivity.photoForRestRow;
-            if (b != i2) {
-                i3 = privacyControlActivity.readRow;
-                if (b != i3) {
-                    i4 = privacyControlActivity.showGiftIconRow;
-                    if (b != i4 && b != privacyControlActivity.g0 && b != privacyControlActivity.p0 && b != privacyControlActivity.q0 && b != privacyControlActivity.r0 && b != privacyControlActivity.o0 && b != privacyControlActivity.n0) {
-                        if (privacyControlActivity.E != 12 || !privacyControlActivity.z0()) {
-                            i5 = privacyControlActivity.nobodyRow;
-                            if (b != i5 && b != privacyControlActivity.Q && b != privacyControlActivity.i0) {
-                                i6 = privacyControlActivity.everybodyRow;
-                                if (b != i6 && b != privacyControlActivity.V && b != privacyControlActivity.U) {
-                                    return false;
-                                }
-                                return true;
-                            }
-                            return true;
-                        }
-                        return false;
-                    }
-                    return true;
-                }
-                return true;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final int E(ArrayList arrayList) {
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            long longValue = ((Long) arrayList.get(i2)).longValue();
-            if (longValue > 0) {
-                i++;
-            } else {
-                TLRPC.Chat M0 = this.d.getMessagesController().M0(Long.valueOf(-longValue));
-                if (M0 != null) {
-                    i += M0.participants_count;
-                }
-            }
-        }
-        return i;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.t0;
-    }
-
-    @Override
-    public final int d(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        PrivacyControlActivity privacyControlActivity = this.d;
-        if (i != privacyControlActivity.U && i != privacyControlActivity.V && i != privacyControlActivity.d0 && i != privacyControlActivity.g0) {
-            if (i != privacyControlActivity.W && i != privacyControlActivity.R && i != privacyControlActivity.S && i != privacyControlActivity.l0 && i != privacyControlActivity.e0 && i != privacyControlActivity.b0 && i != privacyControlActivity.f0 && i != privacyControlActivity.h0) {
-                i2 = privacyControlActivity.setBirthdayRow;
-                if (i != i2 && i != privacyControlActivity.m0 && i != privacyControlActivity.s0) {
-                    if (i != privacyControlActivity.P && i != privacyControlActivity.j0 && i != privacyControlActivity.T && i != privacyControlActivity.c0 && i != privacyControlActivity.X) {
-                        i3 = privacyControlActivity.giftTypesHeaderRow;
-                        if (i != i3) {
-                            i4 = privacyControlActivity.everybodyRow;
-                            if (i != i4 && i != privacyControlActivity.Q) {
-                                i5 = privacyControlActivity.nobodyRow;
-                                if (i != i5 && i != privacyControlActivity.i0 && i != privacyControlActivity.Y && i != privacyControlActivity.Z) {
-                                    if (i == privacyControlActivity.O) {
-                                        return 4;
-                                    }
-                                    if (i != privacyControlActivity.a0) {
-                                        i6 = privacyControlActivity.photoForRestRow;
-                                        if (i != i6) {
-                                            i7 = privacyControlActivity.currentPhotoForRestRow;
-                                            if (i != i7) {
-                                                i8 = privacyControlActivity.readRow;
-                                                if (i != i8) {
-                                                    i9 = privacyControlActivity.showGiftIconRow;
-                                                    if (i != i9 && i != privacyControlActivity.p0 && i != privacyControlActivity.q0 && i != privacyControlActivity.r0 && i != privacyControlActivity.n0 && i != privacyControlActivity.o0) {
-                                                        i10 = privacyControlActivity.priceRow;
-                                                        if (i == i10) {
-                                                            return 9;
-                                                        }
-                                                        if (i == privacyControlActivity.k0) {
-                                                            return 10;
-                                                        }
-                                                        return 0;
-                                                    }
-                                                    return 8;
-                                                }
-                                                return 8;
-                                            }
-                                            return 7;
-                                        }
-                                        return 6;
-                                    }
-                                    return 5;
-                                }
-                                return 3;
-                            }
-                            return 3;
-                        }
-                        return 2;
-                    }
-                    return 2;
-                }
-                return 1;
-            }
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.eh9 r17, int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iw8.t(eh9, int):void");
-    }
-
-    @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        int i2;
-        int i3;
-        yxb yxbVar;
-        yxb yxbVar2;
-        yxb yxbVar3;
-        View view;
-        Context context = this.c;
-        PrivacyControlActivity privacyControlActivity = this.d;
-        switch (i) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bb7 bb7Var = null;
+        r1 = null;
+        r1 = null;
+        am1 am1Var = null;
+        bb7Var = null;
+        boolean z = true;
+        switch (this.a) {
             case 0:
-                uwb uwbVar = new uwb(context);
-                uwbVar.setCanDisable(true);
-                view = uwbVar;
-                break;
+                bm.f3(new c98((Object) ((jw8) this.b), tLObject, (Object) ((TLRPC.UserFull) this.c), (Object) ((TL_account.TL_birthday) this.d), tL_error, (byte) 8));
+                return;
             case 1:
-                view = new mvb(context);
-                break;
+                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) this.b;
+                privacySettingsActivity.getClass();
+                bm.f3(new y37(privacySettingsActivity, (de) this.c, tLObject, (TL_account.setAccountTTL) this.d, (byte) 28));
+                return;
             case 2:
-                view = new vl5(context);
-                break;
+                yz8 yz8Var = (yz8) this.d;
+                RectF rectF = ProfileActivity.s7;
+                bm.f3(new c98((Object) ((ProfileActivity) this.b), tLObject, (Object) ((TLRPC.TL_username) this.c), (Object) yz8Var, tL_error, (byte) 11));
+                return;
             case 3:
-                view = new kb9(context, null);
-                break;
+                TLRPC.User user = (TLRPC.User) this.d;
+                RectF rectF2 = ProfileActivity.s7;
+                bm.f3(new c98((Object) ((ProfileActivity) this.b), tLObject, (Object) ((String) this.c), (Object) user, tL_error, (byte) 10));
+                return;
             case 4:
-                view = privacyControlActivity.d;
-                break;
+                TL_account.TL_birthday tL_birthday = (TL_account.TL_birthday) this.d;
+                RectF rectF3 = ProfileActivity.s7;
+                bm.f3(new c98((Object) ((ProfileActivity) this.b), tLObject, (Object) ((TLRPC.UserFull) this.c), (Object) tL_birthday, tL_error, (byte) 12));
+                return;
             case 5:
-            default:
-                view = new zla(context, (ps9) null);
-                break;
+                bm.f3(new gy8((g09) this.b, tLObject, (glc) this.c, (TLRPC.Photo) this.d, (byte) 4));
+                return;
             case 6:
-                wub wubVar = new wub(privacyControlActivity.getParentActivity());
-                privacyControlActivity.w0 = wubVar;
-                if (privacyControlActivity.z0 == null) {
-                    wubVar.o(2131232057, hi6.a0(null, null, 2131745151, new Object[0]), false);
-                } else {
-                    wubVar.o(2131232057, hi6.a0("UpdatePhotoForRest", null, 2131743375, new Object[0]), true);
-                }
-                privacyControlActivity.w0.setBackgroundDrawable(cyb.K0(false));
-                privacyControlActivity.w0.g(cyb.p6, cyb.o6);
-                privacyControlActivity.v0 = new db9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
-                privacyControlActivity.w0.e.setTranslationX(-bm.M(8.0f));
-                privacyControlActivity.w0.e.setAnimation(privacyControlActivity.v0);
-                view = privacyControlActivity.w0;
-                break;
+                bm.f3(new c98((Object) ((ea9) this.b), tLObject, (Object) ((ArrayList) this.c), (Object) ((TLRPC.TL_messages_sendQuickReplyMessages) this.d), tL_error, (byte) 15));
+                return;
             case 7:
-                privacyControlActivity.x0 = new mf0(privacyControlActivity.getParentActivity());
-                privacyControlActivity.y0 = new rw2(this, privacyControlActivity.getParentActivity());
-                TLRPC.PhotoSize photoSize = privacyControlActivity.z0;
-                if (photoSize != null) {
-                    TLRPC.Photo photo = privacyControlActivity.A0;
-                    mf0 mf0Var = privacyControlActivity.x0;
-                    if (photo != null) {
-                        st5 i4 = st5.i(photoSize, photo);
-                        i3 = ((e) privacyControlActivity).currentAccount;
-                        mf0Var.n(i4, "50_50", null, dlc.h(i3).f());
-                    } else {
-                        st5 e = st5.e(photoSize.location);
-                        i2 = ((e) privacyControlActivity).currentAccount;
-                        mf0Var.n(e, "50_50", null, dlc.h(i2).f());
+                bm.f3(new gy8(tLObject, (Object) ((HashMap) this.b), (Object) ((v05) this.c), (Object) ((z05) this.d), (byte) 12));
+                return;
+            case 8:
+                bm.f3(new c98((bba) this.b, tL_error, tLObject, (TwoStepVerificationActivity) this.c, (TLRPC.User) this.d, (byte) 19));
+                return;
+            case 9:
+                bm.f3(new c98((zda) this.b, tLObject, (TLRPC.TL_inputStorePaymentGiftPremium) this.c, tL_error, (TLRPC.TL_payments_canPurchaseStore) this.d));
+                return;
+            case 10:
+                bm.f3(new gy8((rga) this.b, tLObject, (dga) this.c, (String) this.d, (byte) 18));
+                return;
+            case 11:
+                rga rgaVar = (rga) this.b;
+                e eVar = (e) this.c;
+                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.d;
+                if (tL_error == null) {
+                    rgaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                } else {
+                    bm.f3(new zfa(rgaVar, tL_error, eVar, tL_messages_editMessage, (byte) 1));
+                    return;
+                }
+            case 12:
+                bm.f3(new wea((rga) this.b, (String) this.c, (List) this.d, (byte) 1));
+                return;
+            case 13:
+                SessionsActivity sessionsActivity = (SessionsActivity) this.b;
+                sessionsActivity.getClass();
+                bm.f3(new gy8((Object) sessionsActivity, (Object) ((de) this.c), tL_error, (Object) ((TLRPC.TL_authorization) this.d), (byte) 22));
+                return;
+            case 14:
+                SessionsActivity sessionsActivity2 = (SessionsActivity) this.b;
+                sessionsActivity2.getClass();
+                bm.f3(new gy8((Object) sessionsActivity2, (Object) ((de) this.c), tL_error, (Object) ((TLRPC.TL_webAuthorization) this.d), (byte) 21));
+                return;
+            case 15:
+                bm.f3(new gy8(tLObject, (Object) ((boolean[]) this.b), (Object) ((hv0) this.d), (Object) ((TLRPC.UserFull) this.c), (byte) 25));
+                return;
+            case 16:
+                Utilities.d.b(new c98((byte) 25, (vua) this.b, tLObject, (HashSet) this.c, (fq9) this.d, tL_error));
+                return;
+            case 17:
+                t4b t4bVar = (t4b) this.b;
+                TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) this.c;
+                de deVar = (de) this.d;
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    mj7.s1(t4bVar.a).k4(messages_messages.users, false);
+                    mj7.s1(t4bVar.a).d4(messages_messages.chats, false);
+                    int i = 0;
+                    while (true) {
+                        if (i < messages_messages.messages.size()) {
+                            TLRPC.Message message = messages_messages.messages.get(i);
+                            if (message != null && !(message instanceof TLRPC.TL_messageEmpty) && message.id == tL_messageActionStarGift.upgrade_msg_id) {
+                                bb7Var = new bb7(t4bVar.a, message, false, false);
+                                bb7Var.P5();
+                            } else {
+                                i++;
+                            }
+                        }
                     }
                 }
-                privacyControlActivity.y0.addView(privacyControlActivity.x0, h3f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-                privacyControlActivity.y0.k(hi6.M0(2131745931, null), false);
-                privacyControlActivity.y0.getImageView().setVisibility(0);
-                privacyControlActivity.y0.setBackgroundDrawable(cyb.K0(false));
-                rw2 rw2Var = privacyControlActivity.y0;
-                int i5 = cyb.j7;
-                rw2Var.g(i5, i5);
-                view = privacyControlActivity.y0;
-                break;
-            case 8:
-                yxbVar = ((e) privacyControlActivity).resourceProvider;
-                view = new avb(context, yxbVar);
-                break;
-            case 9:
-                yxbVar2 = ((e) privacyControlActivity).resourceProvider;
-                view = new rwa(context, yxbVar2);
-                break;
-            case 10:
-                FrameLayout frameLayout = new FrameLayout(context);
-                yxbVar3 = ((e) privacyControlActivity).resourceProvider;
-                o61 o61Var = new o61(yxbVar3, context, true);
-                o61Var.setRoundRadius(24);
-                ip2 ip2Var = new ip2(2131232253, 0);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(hi6.M0(2131746396, null));
-                spannableStringBuilder.append((CharSequence) " l");
-                spannableStringBuilder.setSpan(ip2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                o61Var.i(spannableStringBuilder, false, true);
-                o61Var.setOnClickListener(new pu8(this, (byte) 3));
-                frameLayout.addView(o61Var, h3f.d(-1, 48.0f, 119, 18.0f, 0.0f, 18.0f, 16.0f));
-                view = frameLayout;
-                break;
+                if (bb7Var != null) {
+                    bm.f3(new kza(t4bVar, deVar, bb7Var, (byte) 7));
+                    return;
+                } else {
+                    bm.f3(new fd(deVar, (byte) 7));
+                    return;
+                }
+            case 18:
+                t4b t4bVar2 = (t4b) this.b;
+                u11 u11Var = (u11) this.c;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.d;
+                if (tLObject instanceof TLRPC.Updates) {
+                    mj7.s1(t4bVar2.a).Z3((TLRPC.Updates) tLObject, false);
+                    bm.f3(new kza(t4bVar2, u11Var, tL_starGiftUnique, (byte) 2));
+                    return;
+                } else if (tL_error != null) {
+                    if (tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                        bm.f3(new iw6(t4bVar2, u11Var, Long.parseLong(tL_error.text.substring(26)), (byte) 26));
+                        return;
+                    } else {
+                        bm.f3(new kza(t4bVar2, u11Var, tL_error, (byte) 3));
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            case 19:
+                bm.f3(new gy8((t4b) this.b, tLObject, (TL_wallet.nftItem) this.c, (String) this.d, (byte) 27));
+                return;
+            case 20:
+                bm.f3(new o6b((e7b) this.b, tL_error, (smc) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d, (byte) 0));
+                return;
+            case 21:
+                bm.f3(new c98((e7b) this.b, tL_error, (zz4) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d, (byte) 27));
+                return;
+            case 22:
+                bm.f3(new c98((e7b) this.b, tL_error, (xg2) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d, (byte) 26));
+                return;
+            case 23:
+                ebb ebbVar = (ebb) this.b;
+                String str = (String) this.c;
+                sbb sbbVar = (sbb) this.d;
+                if (tLObject instanceof TL_stats.TL_statsGraph) {
+                    try {
+                        JSONObject jSONObject = new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data);
+                        fbb fbbVar = ebbVar.r;
+                        byte b = fbbVar.i;
+                        if (fbbVar != ebbVar.x.x) {
+                            z = false;
+                        }
+                        am1Var = tbb.g0(jSONObject, b, z);
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                    Toast.makeText(ebbVar.getContext(), ((TL_stats.TL_statsGraphError) tLObject).error, 1).show();
+                }
+                bm.f3(new b2b(ebbVar, am1Var, str, sbbVar, (byte) 3));
+                return;
+            case 24:
+                bm.f3(new o6b((Object) ((qeb) this.b), (Object) ((String) this.c), (TLObject) tL_error, tLObject, (KeyEvent.Callback) ((TextView) this.d), (byte) 3));
+                return;
+            case 25:
+                bm.f3(new o6b((vjb) this.b, (de) this.c, tLObject, (TL_phone.getGroupCallStreamRtmpUrl) this.d, tL_error));
+                return;
+            case 26:
+                bm.f3(new o6b((zob) this.b, tLObject, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.d, tL_error));
+                return;
+            case 27:
+                bm.f3(new b2b(tLObject, (cyb) this.b, (dyb) this.c, (TLRPC.TL_theme) this.d, (byte) 13));
+                return;
+            case 28:
+                bm.f3(new b2b((d8c) this.b, tLObject, (String) this.c, (de) this.d, (byte) 15));
+                return;
+            default:
+                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.b;
+                byte[] bArr = (byte[]) this.c;
+                byte[] bArr2 = (byte[]) this.d;
+                if (tL_error == null) {
+                    Utilities.e.b(new b2b(twoStepVerificationActivity, bArr, tLObject, bArr2, (byte) 19));
+                    return;
+                } else {
+                    bm.f3(new apb(twoStepVerificationActivity, tL_error, (byte) 24));
+                    return;
+                }
         }
-        return new eh9(view);
+    }
+
+    public iw8(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

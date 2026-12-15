@@ -1,34 +1,42 @@
 package defpackage;
-public final class n1f extends the {
-    private static final n1f zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
 
-    static {
-        ?? theVar = new the();
-        zzb = theVar;
-        the.k(n1f.class, theVar);
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
+public abstract class n1f {
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        if (it.hasNext()) {
+            return it.next();
+        }
+        return str;
     }
 
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new vfe(zzb);
-                }
-                return new the();
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (iterable instanceof List) {
+            List list = (List) iterable;
+            if (!list.isEmpty()) {
+                return ds1.p(1, list);
             }
-            return new lqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            h95.p();
+            return null;
         }
-        return (byte) 1;
+        Iterator it = iterable.iterator();
+        do {
+            next = it.next();
+        } while (it.hasNext());
+        return next;
+    }
+
+    public static void c(List list, ks8 ks8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (ks8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

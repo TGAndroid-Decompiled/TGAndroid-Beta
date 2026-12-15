@@ -1,27 +1,27 @@
 package defpackage;
-public final class tla implements Runnable {
-    public final byte a;
-    public final ula b;
 
-    public tla(ula ulaVar, byte b) {
-        this.a = b;
-        this.b = ulaVar;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class tla extends e {
+    @Override
+    public final Context getContext() {
+        return bm.X(LaunchActivity.I1);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ula ulaVar = this.b;
-        switch (b) {
-            case 0:
-                if (ulaVar.x) {
-                    ulaVar.d();
-                    return;
-                }
-                return;
-            default:
-                ulaVar.invalidateSelf();
-                return;
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = bm.X(a.b);
+        if (X == null) {
+            return LaunchActivity.I1;
         }
+        return X;
     }
 }

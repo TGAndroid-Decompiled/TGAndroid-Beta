@@ -1,19 +1,15 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class xaa extends ug9 {
-    public final aba a;
+import android.view.View;
+public final class xaa implements View.OnLayoutChangeListener {
+    public final bba a;
 
-    public xaa(aba abaVar) {
-        this.a = abaVar;
+    public xaa(bba bbaVar) {
+        this.a = bbaVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        aba abaVar = this.a;
-        if (abaVar.j1.J1) {
-            bm.w1(abaVar.T1);
-        }
-        abaVar.V0();
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.V0();
     }
 }

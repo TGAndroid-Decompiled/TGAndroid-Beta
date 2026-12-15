@@ -1,23 +1,44 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class y3f {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        s7e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(f1f.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw x4f.a();
+            }
+            throw x4f.b();
+        } catch (x4f e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    public static AbstractList b(List list, cw4 cw4Var) {
-        if (list instanceof RandomAccess) {
-            return new we6(list, cw4Var);
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static f3f b(Object obj, Object obj2) {
+        f3f f3fVar = (f3f) ((ite) obj);
+        b3f b3fVar = (b3f) f3fVar.d(5);
+        b3fVar.a(f3fVar);
+        ite iteVar = (ite) obj2;
+        if (b3fVar.a.getClass().isInstance(iteVar)) {
+            b3fVar.a((f3f) iteVar);
+            return b3fVar.e();
         }
-        return new xe6(list, cw4Var);
+        hi6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

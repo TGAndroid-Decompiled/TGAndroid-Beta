@@ -4,20 +4,20 @@ import android.animation.ValueAnimator;
 public final class ti1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public boolean b = false;
-    public final nv7 c;
+    public final ov7 c;
 
-    public ti1(nv7 nv7Var, byte b) {
+    public ti1(ov7 ov7Var, byte b) {
         this.a = b;
-        this.c = nv7Var;
+        this.c = ov7Var;
     }
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        nv7 nv7Var = this.c;
+        ov7 ov7Var = this.c;
         switch (b) {
             case 0:
-                ij1 ij1Var = (ij1) nv7Var;
+                ij1 ij1Var = (ij1) ov7Var;
                 ij1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 ij1Var.n0.invalidate();
                 if (!this.b && ij1Var.o0 > 0.5f) {
@@ -26,31 +26,31 @@ public final class ti1 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 1:
-                xc8 xc8Var = (xc8) nv7Var;
-                xc8Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xc8Var.Y.invalidate();
-                if (!this.b && xc8Var.Z > 0.5f) {
+                yc8 yc8Var = (yc8) ov7Var;
+                yc8Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yc8Var.Y.invalidate();
+                if (!this.b && yc8Var.Z > 0.5f) {
                     this.b = true;
                     return;
                 }
                 return;
             case 2:
-                ulb ulbVar = (ulb) nv7Var;
-                ulbVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                elb elbVar = ulbVar.E2;
-                if (elbVar != null) {
-                    elbVar.invalidate();
+                xlb xlbVar = (xlb) ov7Var;
+                xlbVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hlb hlbVar = xlbVar.E2;
+                if (hlbVar != null) {
+                    hlbVar.invalidate();
                 }
-                if (!this.b && ulbVar.F2 > 0.5f) {
+                if (!this.b && xlbVar.F2 > 0.5f) {
                     this.b = true;
                     return;
                 }
                 return;
             default:
-                w0c w0cVar = (w0c) nv7Var;
-                w0cVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w0cVar.j2.invalidate();
-                if (!this.b && w0cVar.k2 > 0.5f) {
+                y0c y0cVar = (y0c) ov7Var;
+                y0cVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y0cVar.j2.invalidate();
+                if (!this.b && y0cVar.k2 > 0.5f) {
                     this.b = true;
                     return;
                 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class see implements fz7 {
+public final class see implements gz7 {
     public static final see a = new Object();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
-    }
+    public static final se4 b = new se4("confidence", o40.o(l4c.o(dod.class, new wmd(1))));
+    public static final se4 c = new se4("languageCode", o40.o(l4c.o(dod.class, new wmd(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        w1f w1fVar = (w1f) obj;
+        hz7 hz7Var = (hz7) obj2;
+        w1fVar.getClass();
+        hz7Var.a(b, null);
+        hz7Var.a(c, w1fVar.a);
     }
 }

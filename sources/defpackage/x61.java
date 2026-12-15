@@ -15,7 +15,7 @@ public final class x61 extends z61 {
         int i2 = this.f;
         if (((i2 - (i + 1)) | i) < 0) {
             if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ps9.j(i, "Index < 0: "));
+                throw new ArrayIndexOutOfBoundsException(qs9.j(i, "Index < 0: "));
             }
             throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
         }

@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class xzd {
-    public static final xb4 a;
-    public static final xb4[] b;
+public final class xzd implements gz7 {
+    public static final xzd a = new Object();
 
     static {
-        xb4 xb4Var = new xb4("register", -1, 1L, true);
-        a = xb4Var;
-        b = new xb4[]{xb4Var, new xb4("unregister", -1, 1L, true)};
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

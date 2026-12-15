@@ -1,38 +1,6 @@
 package defpackage;
+public interface zk5 {
+    bsc c();
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class zk5 implements era {
-    @Override
-    public final boolean Y() {
-        return false;
-    }
-
-    @Override
-    public final dg9 d() {
-        return null;
-    }
-
-    @Override
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override
-    public final boolean t() {
-        return true;
-    }
-
-    @Override
-    public final void K() {
-    }
-
-    @Override
-    public final void W() {
-    }
+    bq7 d();
 }

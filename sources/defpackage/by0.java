@@ -6,8 +6,8 @@ import android.view.View;
 public final class by0 extends iq0 {
     public final fy0 s;
 
-    public by0(fy0 fy0Var, Context context, yxb yxbVar) {
-        super(context, yxbVar);
+    public by0(fy0 fy0Var, Context context, ayb aybVar) {
+        super(context, aybVar);
         this.s = fy0Var;
     }
 

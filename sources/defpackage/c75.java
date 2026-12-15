@@ -1,32 +1,49 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class c75 extends c4 {
-    public static final Parcelable.Creator<c75> CREATOR = new mkd((byte) 16);
-    public final boolean a;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.Signature;
+import android.util.Log;
+public final class c75 {
+    public static c75 b;
+    public final Context a;
 
-    public c75(boolean z) {
-        this.a = z;
+    public c75(Context context) {
+        this.a = context.getApplicationContext();
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof c75) || this.a != ((c75) obj).a) {
-            return false;
+    public static c75 a(Context context) {
+        c75 c75Var;
+        l7f.h(context);
+        synchronized (c75.class) {
+            c75Var = b;
+            if (c75Var == null) {
+                ykf.a(context);
+                c75Var = new c75(context);
+                b = c75Var;
+            }
         }
-        return true;
+        return c75Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c75.b(android.content.pm.PackageInfo, boolean):boolean");
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m9f.s(parcel, r);
+    public static o2f c(PackageInfo packageInfo, o2f... o2fVarArr) {
+        Signature[] signatureArr = packageInfo.signatures;
+        if (signatureArr != null) {
+            if (signatureArr.length != 1) {
+                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
+                return null;
+            }
+            v7f v7fVar = new v7f(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < o2fVarArr.length; i++) {
+                if (o2fVarArr[i].equals(v7fVar)) {
+                    return o2fVarArr[i];
+                }
+            }
+        }
+        return null;
     }
 }

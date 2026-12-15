@@ -1,32 +1,17 @@
 package defpackage;
+public final class t4e implements gz7 {
+    public static final t4e a = new Object();
 
-import java.util.Arrays;
-public final class t4e {
-    public final o8f a;
-    public final Boolean b;
-    public final adf c;
-
-    public t4e(zxd zxdVar) {
-        this.a = (o8f) zxdVar.b;
-        this.b = (Boolean) zxdVar.c;
-        this.c = (adf) zxdVar.d;
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        if (!(obj instanceof t4e)) {
-            return false;
-        }
-        t4e t4eVar = (t4e) obj;
-        if (h6f.a(this.a, t4eVar.a) && h6f.a(this.b, t4eVar.b) && h6f.a(null, null) && h6f.a(this.c, t4eVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw new ClassCastException();
     }
 }

@@ -1,523 +1,497 @@
 package defpackage;
 
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.media.MediaMetadata;
-import android.net.Uri;
-import android.os.Bundle;
+import android.content.SharedPreferences;
+import android.graphics.Paint;
+import android.os.HandlerThread;
 import android.os.Looper;
-import android.os.Parcel;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.a;
-import android.support.v4.media.session.f;
-import android.text.TextUtils;
+import android.text.SpannableStringBuilder;
 import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.cast.framework.ReconnectionService;
-import java.util.ArrayList;
-public final class awf {
-    public static final bl6 v = new bl6("MediaSessionManager", null);
-    public final Context a;
-    public final ze1 b;
-    public final isd c;
-    public final gja d;
-    public final xw7 e;
-    public final ComponentName f;
-    public final ComponentName g;
-    public final mo2 h;
-    public final mo2 i;
-    public final skf j;
-    public final ai9 k;
-    public final t3e l;
-    public final sqf m;
-    public ui9 n;
-    public CastDevice o;
-    public v37 p;
-    public boolean q;
-    public PlaybackStateCompat.CustomAction r;
-    public PlaybackStateCompat.CustomAction s;
-    public PlaybackStateCompat.CustomAction t;
-    public PlaybackStateCompat.CustomAction u;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+public final class awf implements wj9, OnSuccessListener {
+    public static awf e;
+    public int a;
+    public final Object b;
+    public Object c;
+    public Object d;
 
-    public awf(Context context, ze1 ze1Var, isd isdVar) {
-        gja gjaVar;
-        xw7 xw7Var;
-        String str;
-        ComponentName componentName;
-        String str2;
-        ComponentName componentName2;
-        xw7 xw7Var2;
-        int size;
-        this.a = context;
-        this.b = ze1Var;
-        this.c = isdVar;
-        bl6 bl6Var = we1.l;
-        j7f.e("Must be called from the main thread.");
-        we1 we1Var = we1.n;
-        skf skfVar = null;
-        if (we1Var != null) {
-            gjaVar = we1Var.b();
-        } else {
-            gjaVar = null;
+    public awf(byte b) {
+        switch (b) {
+            case 3:
+                io ioVar = new io(true, true, true);
+                this.d = ioVar;
+                Paint paint = new Paint(1);
+                ioVar.w(bm.M(13.0f));
+                ioVar.u(-1);
+                ioVar.x(bm.o());
+                paint.setColor(hp2.o(-16777216, 58));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                this.b = spannableStringBuilder;
+                spannableStringBuilder.append((CharSequence) " ").setSpan(new ii3(bm.M(1.0f)), 0, 1, 0);
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                this.c = spannableStringBuilder2;
+                spannableStringBuilder2.append((CharSequence) " ").setSpan(new ii3(bm.M(1.0f)), 0, 1, 0);
+                return;
+            default:
+                this.b = new Object();
+                this.c = null;
+                this.d = null;
+                this.a = 0;
+                return;
         }
-        this.d = gjaVar;
-        xe1 xe1Var = ze1Var.f;
-        if (xe1Var == null) {
-            xw7Var = null;
-        } else {
-            xw7Var = xe1Var.d;
-        }
-        this.e = xw7Var;
-        this.m = new sqf(this, (byte) 2);
-        if (xe1Var == null) {
-            str = null;
-        } else {
-            str = xe1Var.b;
-        }
-        if (!TextUtils.isEmpty(str)) {
-            componentName = new ComponentName(context, str);
-        } else {
-            componentName = null;
-        }
-        this.f = componentName;
-        if (xe1Var == null) {
-            str2 = null;
-        } else {
-            str2 = xe1Var.a;
-        }
-        if (!TextUtils.isEmpty(str2)) {
-            componentName2 = new ComponentName(context, str2);
-        } else {
-            componentName2 = null;
-        }
-        this.g = componentName2;
-        mo2 mo2Var = new mo2(context);
-        this.h = mo2Var;
-        mo2Var.f = new m1e(this);
-        mo2 mo2Var2 = new mo2(context);
-        this.i = mo2Var2;
-        mo2Var2.f = new rle(this);
-        this.k = new ai9(Looper.getMainLooper(), (byte) 3);
-        bl6 bl6Var2 = skf.u;
-        xe1 xe1Var2 = ze1Var.f;
-        if (xe1Var2 != null && (xw7Var2 = xe1Var2.d) != null) {
-            v8e v8eVar = xw7Var2.W;
-            if (v8eVar != null) {
-                ArrayList a = nwf.a(v8eVar);
-                int[] b = nwf.b(v8eVar);
-                if (a == null) {
-                    size = 0;
-                } else {
-                    size = a.size();
-                }
-                if (a != null && !a.isEmpty()) {
-                    if (a.size() > 5) {
-                        Log.e(bl6Var2.a, bl6Var2.d(ev7.class.getSimpleName().concat(" provides more than 5 actions."), new Object[0]));
-                    } else if (b != null && (r2 = b.length) != 0) {
-                        for (int i : b) {
-                            if (i < 0 || i >= size) {
-                                Log.e(bl6Var2.a, bl6Var2.d(ev7.class.getSimpleName().concat("provides a compact view action whose index is out of bounds."), new Object[0]));
-                                break;
-                            }
-                        }
-                    } else {
-                        Log.e(bl6Var2.a, bl6Var2.d(ev7.class.getSimpleName().concat(" doesn't provide any actions for compact view."), new Object[0]));
-                    }
-                } else {
-                    Log.e(bl6Var2.a, bl6Var2.d(ev7.class.getSimpleName().concat(" doesn't provide any action."), new Object[0]));
-                }
-            }
-            skfVar = new skf(context);
-        }
-        this.j = skfVar;
-        this.l = new t3e(this, (byte) 5);
     }
 
-    public final void a(ui9 ui9Var, CastDevice castDevice) {
-        xe1 xe1Var;
-        ComponentName componentName;
-        ze1 ze1Var = this.b;
-        if (ze1Var == null) {
-            xe1Var = null;
-        } else {
-            xe1Var = ze1Var.f;
-        }
-        if (!this.q && ze1Var != null && xe1Var != null && this.e != null && ui9Var != null && castDevice != null && (componentName = this.g) != null) {
-            this.n = ui9Var;
-            ui9Var.p(this.m);
-            this.o = castDevice;
-            Intent intent = new Intent("android.intent.action.MEDIA_BUTTON");
-            intent.setComponent(componentName);
-            Context context = this.a;
-            PendingIntent broadcast = PendingIntent.getBroadcast(context, 0, intent, 67108864);
-            if (xe1Var.f) {
-                v37 v37Var = new v37(context, "CastMediaSession", componentName, broadcast);
-                this.p = v37Var;
-                j(0, null);
-                CastDevice castDevice2 = this.o;
-                if (castDevice2 != null && !TextUtils.isEmpty(castDevice2.d)) {
-                    Bundle bundle = new Bundle();
-                    String string = context.getResources().getString(2131689513, this.o.d);
-                    pt ptVar = MediaMetadataCompat.d;
-                    if (ptVar.containsKey("android.media.metadata.ALBUM_ARTIST") && ((Integer) ptVar.get("android.media.metadata.ALBUM_ARTIST")).intValue() != 1) {
-                        gi6.j("The android.media.metadata.ALBUM_ARTIST key cannot be used to put a String");
-                        return;
-                    } else {
-                        bundle.putCharSequence("android.media.metadata.ALBUM_ARTIST", string);
-                        v37Var.n0(new MediaMetadataCompat(bundle));
-                    }
-                }
-                v37Var.l0(new zp7(this, (byte) 1), null);
-                v37Var.j0(true);
-                this.c.T(v37Var);
-            }
-            this.q = true;
-            b();
-            return;
-        }
-        v.b("skip attaching media session", new Object[0]);
-    }
-
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.awf.b():void");
-    }
-
-    public final long c(String str, int i, Bundle bundle) {
-        long j;
-        int hashCode = str.hashCode();
-        if (hashCode != -945151566) {
-            if (hashCode != -945080078) {
-                if (hashCode == 235550565 && str.equals("com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK")) {
-                    int i2 = 3;
-                    if (i == 3) {
-                        j = 514;
-                    } else {
-                        i2 = i;
-                        j = 512;
-                    }
-                    if (i2 != 2) {
-                        return j;
-                    }
-                    return 516L;
-                }
-            } else if (str.equals("com.google.android.gms.cast.framework.action.SKIP_PREV")) {
-                ui9 ui9Var = this.n;
-                if (ui9Var != null && ui9Var.h()) {
-                    n67 e = ui9Var.e();
-                    j7f.h(e);
-                    if ((e.n & 128) == 0 && e.G == 0) {
-                        Integer num = (Integer) e.O.get(e.c);
-                        if (num != null && num.intValue() > 0) {
-                            return 16L;
-                        }
-                    } else {
-                        return 16L;
-                    }
-                }
-                bundle.putBoolean("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
-                return 0L;
-            }
-        } else if (str.equals("com.google.android.gms.cast.framework.action.SKIP_NEXT")) {
-            ui9 ui9Var2 = this.n;
-            if (ui9Var2 != null && ui9Var2.h()) {
-                n67 e2 = ui9Var2.e();
-                j7f.h(e2);
-                if ((e2.n & 64) == 0 && e2.G == 0) {
-                    Integer num2 = (Integer) e2.O.get(e2.c);
-                    if (num2 != null && num2.intValue() < e2.H.size() - 1) {
-                        return 32L;
-                    }
-                } else {
-                    return 32L;
-                }
-            }
-            bundle.putBoolean("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
-        }
-        return 0L;
-    }
-
-    public final Uri d(rz6 rz6Var) {
-        l8d l8dVar;
-        xe1 xe1Var = this.b.f;
-        if (xe1Var != null) {
-            xe1Var.b();
-        }
-        ArrayList arrayList = rz6Var.a;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            l8dVar = (l8d) rz6Var.a.get(0);
-        } else {
-            l8dVar = null;
-        }
-        if (l8dVar == null) {
-            return null;
-        }
-        return l8dVar.b;
-    }
-
-    public final void e(int i, Bitmap bitmap) {
-        tz6 tz6Var;
-        String str;
-        MediaMetadata metadata;
-        v37 v37Var = this.p;
-        if (v37Var == null) {
-            return;
-        }
-        if (bitmap == null) {
-            bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-            bitmap.eraseColor(0);
-        }
-        v37 v37Var2 = this.p;
-        MediaMetadataCompat mediaMetadataCompat = null;
-        if (v37Var2 != null && (metadata = ((a) ((xt4) v37Var2.c).b).a.getMetadata()) != null) {
-            pt ptVar = MediaMetadataCompat.d;
-            Parcel obtain = Parcel.obtain();
-            metadata.writeToParcel(obtain, 0);
-            obtain.setDataPosition(0);
-            MediaMetadataCompat createFromParcel = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-            obtain.recycle();
-            createFromParcel.b = metadata;
-            mediaMetadataCompat = createFromParcel;
-        }
-        if (mediaMetadataCompat == null) {
-            tz6Var = new tz6();
-        } else {
-            tz6Var = new tz6(mediaMetadataCompat);
-        }
-        if (i == 0) {
-            str = "android.media.metadata.DISPLAY_ICON";
-        } else {
-            str = "android.media.metadata.ALBUM_ART";
-        }
-        tz6Var.h(str, bitmap);
-        v37Var.n0(new MediaMetadataCompat(tz6Var.a));
-    }
-
-    public final void f(android.support.v4.media.session.f r12, java.lang.String r13, defpackage.dv7 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.awf.f(android.support.v4.media.session.f, java.lang.String, dv7):void");
-    }
-
-    public final void g(boolean z) {
-        if (this.b.h) {
-            ai9 ai9Var = this.k;
-            t3e t3eVar = this.l;
-            if (t3eVar != null) {
-                ai9Var.removeCallbacks(t3eVar);
-            }
-            Context context = this.a;
-            Intent intent = new Intent(context, ReconnectionService.class);
-            intent.setPackage(context.getPackageName());
-            try {
-                context.startService(intent);
-            } catch (IllegalStateException unused) {
-                if (z) {
-                    ai9Var.postDelayed(t3eVar, 1000L);
-                }
+    public static synchronized awf t(Context context) {
+        awf awfVar;
+        synchronized (awf.class) {
+            awfVar = e;
+            if (awfVar == null) {
+                awfVar = new awf(context, Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1, new sy7("MessengerIpcClient"))));
+                e = awfVar;
             }
         }
+        return awfVar;
     }
 
-    public final void h() {
-        skf skfVar = this.j;
-        if (skfVar != null) {
-            v.b("Stopping media notification.", new Object[0]);
-            mo2 mo2Var = skfVar.i;
-            mo2Var.K();
-            mo2Var.f = null;
-            NotificationManager notificationManager = skfVar.b;
-            if (notificationManager != null) {
-                notificationManager.cancel("castMediaNotification", 1);
+    public final awf a(pha phaVar) {
+        byte b;
+        phaVar.getClass();
+        d36 d36Var = (d36) this.b;
+        med b2 = ref.b(d36Var, phaVar);
+        lcc lccVar = (lcc) this.d;
+        kq kqVar = (kq) lccVar.c;
+        int i = kqVar.b + 1;
+        kqVar.b = i;
+        Object[] objArr = (Object[]) kqVar.c;
+        if (i == objArr.length) {
+            int i2 = i << 1;
+            kqVar.c = Arrays.copyOf(objArr, i2);
+            kqVar.d = Arrays.copyOf((int[]) kqVar.d, i2);
+        }
+        ((Object[]) kqVar.c)[i] = phaVar;
+        lccVar.h(b2.a);
+        String str = (String) lccVar.f;
+        int i3 = lccVar.b;
+        while (true) {
+            int r = lccVar.r(i3);
+            b = 10;
+            if (r != -1) {
+                char charAt = str.charAt(r);
+                if (charAt != '\t' && charAt != '\n' && charAt != '\r' && charAt != ' ') {
+                    lccVar.b = r;
+                    b = z0e.a(charAt);
+                    break;
+                }
+                i3 = r + 1;
+            } else {
+                lccVar.b = r;
+                break;
             }
         }
-    }
-
-    public final void i() {
-        if (!this.b.h) {
-            return;
-        }
-        this.k.removeCallbacks(this.l);
-        Context context = this.a;
-        Intent intent = new Intent(context, ReconnectionService.class);
-        intent.setPackage(context.getPackageName());
-        context.stopService(intent);
-    }
-
-    public final void j(int i, MediaInfo mediaInfo) {
-        PlaybackStateCompat b;
-        v37 v37Var;
-        rz6 rz6Var;
-        long j;
-        MediaMetadataCompat mediaMetadataCompat;
-        tz6 tz6Var;
-        Bitmap bitmap;
-        MediaMetadata metadata;
-        PendingIntent activity;
-        long j2;
-        v8e v8eVar;
-        long j3;
-        int i2;
-        v37 v37Var2 = this.p;
-        if (v37Var2 != null) {
-            i37 i37Var = (i37) v37Var2.b;
-            Bundle bundle = new Bundle();
-            f fVar = new f();
-            ui9 ui9Var = this.n;
-            xw7 xw7Var = this.e;
-            if (ui9Var != null && this.j != null) {
-                if (ui9Var.s() != 0 && !ui9Var.j()) {
-                    j2 = ui9Var.a();
-                } else {
-                    j2 = 0;
+        if (b != 4) {
+            int ordinal = b2.ordinal();
+            if (ordinal != 1 && ordinal != 2 && ordinal != 3) {
+                if (((med) this.c) == b2) {
+                    return this;
                 }
-                fVar.c(i, j2, 1.0f);
-                if (i == 0) {
-                    b = fVar.b();
-                } else {
-                    if (xw7Var != null) {
-                        v8eVar = xw7Var.W;
-                    } else {
-                        v8eVar = null;
+                return new awf(d36Var, b2, lccVar, phaVar);
+            }
+            return new awf(d36Var, b2, lccVar, phaVar);
+        }
+        lcc.m(lccVar, "Unexpected leading comma", 0, 6);
+        throw null;
+    }
+
+    public final int b(pha phaVar) {
+        Object obj;
+        boolean z;
+        d36 d36Var = (d36) this.b;
+        lcc lccVar = (lcc) this.d;
+        phaVar.getClass();
+        med medVar = (med) this.c;
+        int ordinal = medVar.ordinal();
+        boolean z2 = false;
+        int i = -1;
+        if (ordinal != 0) {
+            if (ordinal != 2) {
+                boolean u = lccVar.u();
+                if (lccVar.e()) {
+                    int i2 = this.a;
+                    if (i2 != -1 && !u) {
+                        lcc.m(lccVar, "Expected end of the array or comma", 0, 6);
+                        throw null;
                     }
-                    ui9 ui9Var2 = this.n;
-                    if (ui9Var2 != null && !ui9Var2.j() && !this.n.n()) {
-                        j3 = 256;
-                    } else {
-                        j3 = 0;
-                    }
-                    if (v8eVar != null) {
-                        ArrayList a = nwf.a(v8eVar);
-                        if (a != null) {
-                            int size = a.size();
-                            int i3 = 0;
-                            while (i3 < size) {
-                                Object obj = a.get(i3);
-                                i3++;
-                                ArrayList arrayList = a;
-                                dv7 dv7Var = (dv7) obj;
-                                int i4 = size;
-                                String str = dv7Var.a;
-                                if (!TextUtils.equals(str, "com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK") && !TextUtils.equals(str, "com.google.android.gms.cast.framework.action.SKIP_PREV") && !TextUtils.equals(str, "com.google.android.gms.cast.framework.action.SKIP_NEXT")) {
-                                    f(fVar, str, dv7Var);
-                                } else {
-                                    j3 |= c(str, i, bundle);
-                                }
-                                size = i4;
-                                a = arrayList;
-                            }
-                        }
-                    } else if (xw7Var != null) {
-                        ArrayList arrayList2 = xw7Var.a;
-                        int size2 = arrayList2.size();
-                        int i5 = 0;
-                        while (i5 < size2) {
-                            Object obj2 = arrayList2.get(i5);
-                            i5++;
-                            ArrayList arrayList3 = arrayList2;
-                            String str2 = (String) obj2;
-                            if (!TextUtils.equals(str2, "com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK") && !TextUtils.equals(str2, "com.google.android.gms.cast.framework.action.SKIP_PREV") && !TextUtils.equals(str2, "com.google.android.gms.cast.framework.action.SKIP_NEXT")) {
-                                i2 = size2;
-                                f(fVar, str2, null);
-                            } else {
-                                i2 = size2;
-                                j3 |= c(str2, i, bundle);
-                            }
-                            size2 = i2;
-                            arrayList2 = arrayList3;
-                        }
-                    }
-                    fVar.e = j3;
-                    b = fVar.b();
+                    i = i2 + 1;
+                    this.a = i;
+                } else if (u) {
+                    y1f.a(lccVar, "array");
+                    throw null;
                 }
             } else {
-                b = fVar.b();
-            }
-            v37Var2.o0(b);
-            if (xw7Var != null && xw7Var.X) {
-                bundle.putBoolean("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
-            }
-            if (xw7Var != null && xw7Var.Y) {
-                bundle.putBoolean("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
-            }
-            if (bundle.containsKey("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS") || bundle.containsKey("android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT")) {
-                i37Var.a.setExtras(bundle);
-            }
-            if (i != 0) {
-                if (this.n != null) {
-                    ComponentName componentName = this.f;
-                    if (componentName == null) {
-                        activity = null;
-                    } else {
-                        Intent intent = new Intent();
-                        intent.setComponent(componentName);
-                        activity = PendingIntent.getActivity(this.a, 0, intent, 201326592);
+                int i3 = this.a;
+                if (i3 % 2 != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    if (i3 != -1) {
+                        z2 = lccVar.u();
                     }
-                    if (activity != null) {
-                        i37Var.a.setSessionActivity(activity);
+                } else {
+                    lccVar.h(':');
+                }
+                if (lccVar.e()) {
+                    if (z) {
+                        int i4 = this.a;
+                        int i5 = lccVar.b;
+                        if (i4 == -1) {
+                            if (z2) {
+                                lcc.m(lccVar, "Unexpected leading comma", i5, 4);
+                                throw null;
+                            }
+                        } else if (!z2) {
+                            lcc.m(lccVar, "Expected comma after the key-value pair", i5, 4);
+                            throw null;
+                        }
+                    }
+                    i = this.a + 1;
+                    this.a = i;
+                } else if (z2) {
+                    y1f.a(lccVar, "object");
+                    throw null;
+                }
+            }
+        } else {
+            boolean u2 = lccVar.u();
+            if (lccVar.e()) {
+                String g = lccVar.g();
+                lccVar.h(':');
+                phaVar.getClass();
+                g.getClass();
+                hqd.a(d36Var, phaVar);
+                int d = phaVar.d(g);
+                if (d != -3) {
+                    i = d;
+                } else {
+                    ckd ckdVar = d36Var.c;
+                    j53 j53Var = new j53(phaVar, d36Var, (byte) 2);
+                    ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ckdVar.a;
+                    Map map = (Map) concurrentHashMap.get(phaVar);
+                    am5 am5Var = hqd.a;
+                    if (map != null) {
+                        obj = map.get(am5Var);
+                    } else {
+                        obj = null;
+                    }
+                    if (obj == null) {
+                        obj = null;
+                    }
+                    if (obj == null) {
+                        obj = j53Var.invoke();
+                        Object obj2 = concurrentHashMap.get(phaVar);
+                        if (obj2 == null) {
+                            obj2 = new ConcurrentHashMap(2);
+                            concurrentHashMap.put(phaVar, obj2);
+                        }
+                        ((Map) obj2).put(am5Var, obj);
+                    }
+                    Integer num = (Integer) ((Map) obj).get(g);
+                    if (num != null) {
+                        i = num.intValue();
+                    } else {
+                        i = -3;
                     }
                 }
-                ui9 ui9Var3 = this.n;
-                if (ui9Var3 != null && (v37Var = this.p) != null && mediaInfo != null && (rz6Var = mediaInfo.d) != null) {
-                    Bundle bundle2 = rz6Var.b;
-                    if (ui9Var3.j()) {
-                        j = 0;
-                    } else {
-                        j = mediaInfo.e;
-                    }
-                    rz6.c(1, "com.google.android.gms.cast.metadata.TITLE");
-                    String string = bundle2.getString("com.google.android.gms.cast.metadata.TITLE");
-                    rz6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
-                    String string2 = bundle2.getString("com.google.android.gms.cast.metadata.SUBTITLE");
-                    v37 v37Var3 = this.p;
-                    if (v37Var3 != null && (metadata = ((a) ((xt4) v37Var3.c).b).a.getMetadata()) != null) {
-                        pt ptVar = MediaMetadataCompat.d;
-                        Parcel obtain = Parcel.obtain();
-                        metadata.writeToParcel(obtain, 0);
-                        obtain.setDataPosition(0);
-                        mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-                        obtain.recycle();
-                        mediaMetadataCompat.b = metadata;
-                    } else {
-                        mediaMetadataCompat = null;
-                    }
-                    if (mediaMetadataCompat == null) {
-                        tz6Var = new tz6();
-                    } else {
-                        tz6Var = new tz6(mediaMetadataCompat);
-                    }
-                    tz6Var.i(j);
-                    if (string != null) {
-                        tz6Var.j("android.media.metadata.TITLE", string);
-                        tz6Var.j("android.media.metadata.DISPLAY_TITLE", string);
-                    }
-                    if (string2 != null) {
-                        tz6Var.j("android.media.metadata.DISPLAY_SUBTITLE", string2);
-                    }
-                    v37Var.n0(new MediaMetadataCompat(tz6Var.a));
-                    Uri d = d(rz6Var);
-                    if (d != null) {
-                        this.h.J(d);
-                        bitmap = null;
-                    } else {
-                        bitmap = null;
-                        e(0, null);
-                    }
-                    Uri d2 = d(rz6Var);
-                    if (d2 != null) {
-                        this.i.J(d2);
-                        return;
-                    } else {
-                        e(3, bitmap);
-                        return;
-                    }
+                if (i == -3) {
+                    String obj3 = ((String) lccVar.f).subSequence(0, lccVar.b).toString();
+                    obj3.getClass();
+                    lccVar.l(obj3.lastIndexOf(g, obj3.length() - 1), "Encountered an unknown key '" + g + '\'', "Use 'ignoreUnknownKeys = true' in 'Json {}' builder to ignore unknown keys.");
+                    throw null;
                 }
+            } else if (u2) {
+                y1f.a(lccVar, "object");
+                throw null;
+            }
+        }
+        if (medVar != med.e) {
+            kq kqVar = (kq) lccVar.c;
+            ((int[]) kqVar.d)[kqVar.b] = i;
+        }
+        return i;
+    }
+
+    public final int c() {
+        lcc lccVar = (lcc) this.d;
+        long i = lccVar.i();
+        int i2 = (int) i;
+        if (i == i2) {
+            return i2;
+        }
+        lcc.m(lccVar, "Failed to parse int for input '" + i + '\'', 0, 6);
+        throw null;
+    }
+
+    @Override
+    public final void d(xj9 xj9Var) {
+        q();
+    }
+
+    @Override
+    public final void e() {
+        q();
+    }
+
+    public final int f(pha phaVar, int i) {
+        phaVar.getClass();
+        return c();
+    }
+
+    public final long g() {
+        return ((lcc) this.d).i();
+    }
+
+    public final long h(pha phaVar, int i) {
+        phaVar.getClass();
+        return g();
+    }
+
+    public final boolean i() {
+        boolean z;
+        lcc lccVar = (lcc) this.d;
+        int r = lccVar.r(lccVar.t());
+        String str = (String) lccVar.f;
+        int length = str.length() - r;
+        if (length >= 4 && r != -1) {
+            int i = 0;
+            while (true) {
+                if (i < 4) {
+                    if ("null".charAt(i) != str.charAt(r + i)) {
+                        break;
+                    }
+                    i++;
+                } else if (length <= 4 || z0e.a(str.charAt(r + 4)) != 0) {
+                    lccVar.b = r + 4;
+                    z = true;
+                }
+            }
+        }
+        z = false;
+        if (!z) {
+            return true;
+        }
+        return false;
+    }
+
+    public final Object j(pha phaVar, int i, u36 u36Var, Object obj) {
+        phaVar.getClass();
+        u36Var.getClass();
+        if (!u36Var.d().c() && !i()) {
+            return null;
+        }
+        return l(u36Var);
+    }
+
+    public final Object k(pha phaVar, int i, u36 u36Var, Object obj) {
+        boolean z;
+        kq kqVar = (kq) ((lcc) this.d).c;
+        phaVar.getClass();
+        u36Var.getClass();
+        if (((med) this.c) == med.e && (i & 1) == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            int i2 = kqVar.b;
+            if (((int[]) kqVar.d)[i2] == -2) {
+                ((Object[]) kqVar.c)[i2] = in7.c;
+            }
+        }
+        Object l = l(u36Var);
+        if (z) {
+            int[] iArr = (int[]) kqVar.d;
+            int i3 = kqVar.b;
+            if (iArr[i3] != -2) {
+                int i4 = i3 + 1;
+                kqVar.b = i4;
+                Object[] objArr = (Object[]) kqVar.c;
+                if (i4 == objArr.length) {
+                    int i5 = i4 << 1;
+                    kqVar.c = Arrays.copyOf(objArr, i5);
+                    iArr = Arrays.copyOf((int[]) kqVar.d, i5);
+                    kqVar.d = iArr;
+                }
+            }
+            int i6 = kqVar.b;
+            ((Object[]) kqVar.c)[i6] = l;
+            iArr[i6] = -2;
+        }
+        return l;
+    }
+
+    public final Object l(u36 u36Var) {
+        u36Var.getClass();
+        try {
+            return u36Var.c(this);
+        } catch (zm7 e2) {
+            String message = e2.getMessage();
+            message.getClass();
+            if (inb.f(0, 2, message, "at path") >= 0) {
+                throw e2;
+            }
+            String message2 = e2.getMessage();
+            String m = ((kq) ((lcc) this.d).c).m();
+            throw new zm7(e2.a, message2 + " at path: " + m, e2);
+        }
+    }
+
+    public final String m() {
+        return ((lcc) this.d).j();
+    }
+
+    public final String n(pha phaVar, int i) {
+        phaVar.getClass();
+        return m();
+    }
+
+    public final void o(pha phaVar) {
+        lcc lccVar = (lcc) this.d;
+        phaVar.getClass();
+        if (!lccVar.u()) {
+            lccVar.h(((med) this.c).b);
+            kq kqVar = (kq) lccVar.c;
+            int i = kqVar.b;
+            int[] iArr = (int[]) kqVar.d;
+            if (iArr[i] == -2) {
+                iArr[i] = -1;
+                i--;
+                kqVar.b = i;
+            }
+            if (i != -1) {
+                kqVar.b = i - 1;
                 return;
             }
-            v37Var2.n0(new MediaMetadataCompat(new Bundle()));
+            return;
         }
+        y1f.a(lccVar, "");
+        throw null;
+    }
+
+    @Override
+    public final void onSuccess(java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.awf.onSuccess(java.lang.Object):void");
+    }
+
+    public final Looper p() {
+        Looper looper;
+        boolean z;
+        synchronized (this.b) {
+            looper = (Looper) this.c;
+            if (looper == null) {
+                if (this.a == 0 && ((HandlerThread) this.d) == null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                m7f.p(z);
+                HandlerThread handlerThread = new HandlerThread("ExoPlayer:Playback", -16);
+                this.d = handlerThread;
+                handlerThread.start();
+                looper = ((HandlerThread) this.d).getLooper();
+                this.c = looper;
+            }
+            this.a++;
+        }
+        return looper;
+    }
+
+    public final void q() {
+        float[] fArr = (float[]) this.b;
+        Arrays.fill(fArr, 0.0f);
+        Iterator it = ((xj9) this.d).iterator();
+        while (it.hasNext()) {
+            pd6 pd6Var = (pd6) it.next();
+            fArr[((Integer) pd6Var.a).intValue()] = pd6Var.c();
+        }
+        ((on1) this.c).run();
+    }
+
+    public final void r() {
+        boolean z;
+        HandlerThread handlerThread;
+        synchronized (this.b) {
+            if (this.a > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            m7f.p(z);
+            int i = this.a - 1;
+            this.a = i;
+            if (i == 0 && (handlerThread = (HandlerThread) this.d) != null) {
+                handlerThread.quit();
+                this.d = null;
+                this.c = null;
+            }
+        }
+    }
+
+    public final void s(int i, boolean z, boolean z2) {
+        int numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(this.a);
+        int b = l4e.b(this.a, 1 << i, z);
+        this.a = b;
+        int numberOfLeadingZeros2 = 31 - Integer.numberOfLeadingZeros(b);
+        if (numberOfLeadingZeros != numberOfLeadingZeros2) {
+            ((xj9) this.d).h(Integer.valueOf(numberOfLeadingZeros2), z2);
+        }
+    }
+
+    public final synchronized Task u(wqf wqfVar) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            Log.d("MessengerIpcClient", "Queueing ".concat(wqfVar.toString()));
+        }
+        if (!((dnf) this.d).a(wqfVar)) {
+            dnf dnfVar = new dnf(this);
+            this.d = dnfVar;
+            dnfVar.a(wqfVar);
+        }
+        return wqfVar.b.getTask();
+    }
+
+    public awf(Context context, ScheduledExecutorService scheduledExecutorService) {
+        this.d = new dnf(this);
+        this.a = 1;
+        this.c = scheduledExecutorService;
+        this.b = context.getApplicationContext();
+    }
+
+    public awf(on1 on1Var) {
+        this.b = new float[32];
+        this.a = 1;
+        this.d = new xj9(this, vo.a, 240L);
+        this.c = on1Var;
+    }
+
+    public awf(d36 d36Var, med medVar, lcc lccVar, pha phaVar) {
+        phaVar.getClass();
+        this.b = d36Var;
+        this.c = medVar;
+        this.d = lccVar;
+        this.a = -1;
+    }
+
+    public awf(zle zleVar, String str, int i, SharedPreferences sharedPreferences) {
+        this.b = zleVar;
+        this.c = str;
+        this.a = i;
+        this.d = sharedPreferences;
     }
 }

@@ -1,17 +1,22 @@
 package defpackage;
-public final class o4f implements fz7 {
-    public static final o4f a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
+public abstract class o4f {
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
+        }
+        if (f > f3) {
+            return f3;
+        }
+        return f;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
         }
-        throw new ClassCastException();
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

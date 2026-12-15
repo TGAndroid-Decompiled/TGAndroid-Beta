@@ -9,13 +9,13 @@ import android.util.Log;
 public class WearAuthListenerService extends Service implements ai1 {
     public static final int r = 0;
     public ComponentName a;
-    public kif b;
-    public xkd c;
+    public mif b;
+    public zkd c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final trd n = new trd(new Object());
+    public final vrd n = new vrd(new Object());
 
     @Override
     public final android.os.IBinder onBind(android.content.Intent r4) {
@@ -36,11 +36,11 @@ public class WearAuthListenerService extends Service implements ai1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new kif(this, looper);
+        this.b = new mif(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new xkd(this);
+        this.c = new zkd(this);
     }
 
     @Override
@@ -50,10 +50,10 @@ public class WearAuthListenerService extends Service implements ai1 {
         }
         synchronized (this.f) {
             this.h = true;
-            kif kifVar = this.b;
-            if (kifVar != null) {
-                kifVar.getLooper().quit();
-                kifVar.a("quit");
+            mif mifVar = this.b;
+            if (mifVar != null) {
+                mifVar.getLooper().quit();
+                mifVar.a("quit");
             } else {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
@@ -62,18 +62,18 @@ public class WearAuthListenerService extends Service implements ai1 {
     }
 
     @Override
-    public final void a(gud gudVar) {
+    public final void a(iud iudVar) {
     }
 
     @Override
-    public final void b(gud gudVar) {
+    public final void b(iud iudVar) {
     }
 
     @Override
-    public final void c(gud gudVar) {
+    public final void c(iud iudVar) {
     }
 
     @Override
-    public final void d(gud gudVar) {
+    public final void d(iud iudVar) {
     }
 }

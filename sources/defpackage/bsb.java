@@ -1,3 +1,3 @@
 package defpackage;
-public final class bsb extends sd6 {
+public abstract class bsb {
 }

@@ -1,28 +1,48 @@
 package defpackage;
-public final class h0c implements o0c {
-    public boolean a;
-    public final gw1 b;
 
-    public h0c(gw1 gw1Var, boolean z) {
-        this.b = gw1Var;
-        this.a = z;
+import android.graphics.Point;
+public final class h0c extends t3e {
+    public final byte a;
+    public final ov7 b;
+
+    public h0c(ov7 ov7Var, byte b) {
+        this.a = b;
+        this.b = ov7Var;
     }
 
     @Override
-    public final void N(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        ew1 ew1Var = this.b.Ga;
-        ew1Var.r(ew1Var.f, ew1Var.g, z, Boolean.valueOf(z2), false);
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((yuc) this.b).w.invalidate();
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final boolean a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
+    public final void b(int i, int i2) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                Point point = bm.q;
+                boolean z2 = false;
+                if (point.x <= point.y) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i <= i2) {
+                    z2 = true;
+                }
+                if (z == z2) {
+                    ((y0c) this.b).z0.invalidate();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

@@ -1,90 +1,111 @@
 package defpackage;
-public final class kx4 {
-    public static final v23 k = new v23((byte) 21);
-    public final int a;
-    public final int b;
-    public final boolean c;
+
+import android.content.Context;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class kx4 extends LinearLayout {
+    public final o61 a;
+    public final o61 b;
+    public final o61 c;
     public final long d;
-    public final String e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final long j;
 
-    public kx4(int i, int i2, int i3, int i4, int i5, int i6, long j, long j2, String str, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = j;
-        this.e = str;
-        this.f = i3;
-        this.g = i4;
-        this.h = i5;
-        this.i = i6;
-        this.j = j2;
-    }
-
-    public static int a(kx4 kx4Var, kx4 kx4Var2) {
-        int i = (kx4Var.d > kx4Var2.d ? 1 : (kx4Var.d == kx4Var2.d ? 0 : -1));
-        if (i != 0) {
-            if (i <= 0) {
-                return 1;
-            }
-            return -1;
+    public kx4(Context context, int i) {
+        super(context);
+        int i2;
+        TLRPC.TL_emojiList a = zc0.a(i);
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setImageDrawable(new eb9(2131624320, bm.M(110.0f), bm.M(110.0f)));
+        if (!bm.R1()) {
+            addView(mf0Var, j3f.r(110, 110, 49));
         }
-        boolean z = kx4Var.c;
-        if (z != kx4Var2.c) {
-            if (z) {
-                return 1;
-            }
-            return -1;
-        }
-        return Integer.compare(kx4Var2.a, kx4Var.a);
-    }
-
-    public final long b() {
-        long j;
-        if (this.c) {
-            j = 4294967296L;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        gzb.X(textView, eyb.A6, null);
+        textView.setGravity(1);
+        textView.setText(ii6.M0(2131750434, null));
+        textView.setTypeface(bm.o());
+        addView(textView, j3f.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        gzb.X(textView2, eyb.W6, null);
+        textView2.setGravity(1);
+        if (glc.h(i).p()) {
+            i2 = 2131750429;
         } else {
-            j = 0;
+            i2 = 2131750430;
         }
-        return j | (this.a & 4294967295L);
-    }
-
-    public final boolean c(kx4 kx4Var) {
-        if (this.a == kx4Var.a && this.c == kx4Var.c && this.b == kx4Var.b && this.d == kx4Var.d && this.f == kx4Var.f && this.g == kx4Var.g && this.h == kx4Var.h && this.i == kx4Var.i && this.j == kx4Var.j) {
-            String str = kx4Var.e;
-            String str2 = this.e;
-            if (str2 == null) {
-                if (str == null) {
-                    return true;
-                }
-                return false;
-            } else if (str2.equals(str)) {
-                return true;
-            } else {
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final boolean d(kx4 kx4Var) {
-        if (this.a == kx4Var.a && this.c == kx4Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        String str;
-        if (this.c) {
-            str = "v";
+        textView2.setText(ii6.M0(i2, null));
+        textView2.setMaxWidth(bm.M(260.0f));
+        textView2.setLineSpacing(bm.M(2.0f), 1.0f);
+        addView(textView2, j3f.t(-2, -2, 49, 0, 0, 0, 14));
+        o61 o61Var = new o61(null, context, true);
+        this.a = o61Var;
+        o61Var.f();
+        o61Var.i(ii6.M0(2131750433, null), false, true);
+        addView(o61Var, j3f.r(-2, 44, 49));
+        o61 o61Var2 = new o61(null, context, false);
+        this.b = o61Var2;
+        o61Var2.f();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new ip2(2131232503, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ii6.M0(2131750431, null));
+        o61Var2.i(spannableStringBuilder, false, true);
+        addView(o61Var2, j3f.t(-2, 44, 49, 0, 8, 0, 0));
+        o61 o61Var3 = new o61(null, context, false);
+        this.c = o61Var3;
+        o61Var3.f();
+        o61Var3.setVisibility(8);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
+        ArrayList<Long> arrayList = a.document_id;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            long longValue = a.document_id.get(0).longValue();
+            this.d = longValue;
+            spannableStringBuilder2.setSpan(new bn(longValue, (Paint.FontMetricsInt) null), 0, 1, 33);
+            spannableStringBuilder2.append((CharSequence) "  ");
         } else {
-            str = "p";
+            this.d = 0L;
         }
-        return str + this.a + "@" + this.d;
+        spannableStringBuilder2.append((CharSequence) ii6.M0(2131743355, null));
+        o61Var3.i(spannableStringBuilder2, false, true);
+        addView(o61Var3, j3f.t(-2, 44, 49, 0, 1, 0, 0));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), 1073741824);
+        o61 o61Var = this.a;
+        o61Var.setUseWrapContent(true);
+        o61 o61Var2 = this.b;
+        o61Var2.setUseWrapContent(true);
+        o61 o61Var3 = this.c;
+        o61Var3.setUseWrapContent(true);
+        o61Var.measure(makeMeasureSpec, makeMeasureSpec2);
+        o61Var2.measure(makeMeasureSpec, makeMeasureSpec2);
+        o61Var3.measure(makeMeasureSpec, makeMeasureSpec2);
+        o61Var.setUseWrapContent(false);
+        o61Var2.setUseWrapContent(false);
+        o61Var3.setUseWrapContent(false);
+        int max = Math.max(Math.max(o61Var.getMeasuredWidth(), o61Var2.getMeasuredWidth()), o61Var3.getMeasuredWidth());
+        o61Var.getLayoutParams().width = bm.M(80.0f) + max;
+        o61Var2.getLayoutParams().width = bm.M(80.0f) + max;
+        o61Var3.getLayoutParams().width = bm.M(80.0f) + max;
+        super.onMeasure(i, i2);
+    }
+
+    public void setUseAnEmojiVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.c.setVisibility(i);
     }
 }

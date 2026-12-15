@@ -15,7 +15,7 @@ public final class pd2 extends OldVideoPlayerRewinder {
 
     @Override
     public final void onRewindCanceled() {
-        tp4 tp4Var;
+        up4 up4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -30,9 +30,9 @@ public final class pd2 extends OldVideoPlayerRewinder {
                 Drawable[] drawableArr = PhotoViewer.f9;
                 photoViewer.h1(obtain);
                 photoViewer.A1.d(false);
-                gn8 gn8Var = photoViewer.W8;
-                if (gn8Var != null && (tp4Var = gn8Var.e) != null) {
-                    tp4Var.I.d(false);
+                hn8 hn8Var = photoViewer.W8;
+                if (hn8Var != null && (up4Var = hn8Var.e) != null) {
+                    up4Var.I.d(false);
                     return;
                 }
                 return;
@@ -41,15 +41,15 @@ public final class pd2 extends OldVideoPlayerRewinder {
 
     @Override
     public final void onRewindStart(boolean z) {
-        tp4 tp4Var;
+        up4 up4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 yd2 yd2Var = (yd2) obj;
-                apc apcVar = yd2Var.gc;
-                apcVar.n = new yv9(this, (byte) 23);
-                apcVar.c(false);
+                cpc cpcVar = yd2Var.gc;
+                cpcVar.n = new zv9(this, (byte) 23);
+                cpcVar.c(false);
                 yd2Var.gc.b(!z);
                 yd2Var.gc.d(true);
                 yd2Var.invalidate();
@@ -61,19 +61,19 @@ public final class pd2 extends OldVideoPlayerRewinder {
                 photoViewer.A1.b(z2);
                 photoViewer.A1.d(true);
                 photoViewer.f0.invalidate();
-                gn8 gn8Var = photoViewer.W8;
-                if (gn8Var != null && (tp4Var = gn8Var.e) != null) {
-                    apc apcVar2 = tp4Var.I;
-                    apcVar2.c(false);
-                    apcVar2.b(z2);
-                    apcVar2.d(true);
-                    ls1 ls1Var = tp4Var.q;
+                hn8 hn8Var = photoViewer.W8;
+                if (hn8Var != null && (up4Var = hn8Var.e) != null) {
+                    cpc cpcVar2 = up4Var.I;
+                    cpcVar2.c(false);
+                    cpcVar2.b(z2);
+                    cpcVar2.d(true);
+                    ls1 ls1Var = up4Var.q;
                     if (ls1Var != null) {
                         ls1Var.invalidate();
                     }
-                    mp4 mp4Var = tp4Var.o;
-                    if (mp4Var != null) {
-                        mp4Var.invalidate();
+                    np4 np4Var = up4Var.o;
+                    if (np4Var != null) {
+                        np4Var.invalidate();
                         return;
                     }
                     return;
@@ -84,7 +84,7 @@ public final class pd2 extends OldVideoPlayerRewinder {
 
     @Override
     public final void updateRewindProgressUi(long j, float f, boolean z) {
-        tp4 tp4Var;
+        up4 up4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -104,18 +104,18 @@ public final class pd2 extends OldVideoPlayerRewinder {
                     photoViewer.q3.h(false, f);
                     photoViewer.r3.invalidate();
                 }
-                gn8 gn8Var = photoViewer.W8;
-                if (gn8Var != null && (tp4Var = gn8Var.e) != null) {
-                    tp4Var.I.e(0L);
+                hn8 hn8Var = photoViewer.W8;
+                if (hn8Var != null && (up4Var = hn8Var.e) != null) {
+                    up4Var.I.e(0L);
                     if (z) {
-                        tp4Var.L = f;
-                        ls1 ls1Var = tp4Var.q;
+                        up4Var.L = f;
+                        ls1 ls1Var = up4Var.q;
                         if (ls1Var != null) {
                             ls1Var.invalidate();
                         }
-                        mp4 mp4Var = tp4Var.o;
-                        if (mp4Var != null) {
-                            mp4Var.invalidate();
+                        np4 np4Var = up4Var.o;
+                        if (np4Var != null) {
+                            np4Var.invalidate();
                             return;
                         }
                         return;

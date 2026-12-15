@@ -1,18 +1,36 @@
 package defpackage;
-public final class j5f {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
 
-    public j5f(x4f x4fVar) {
-        this.a = x4fVar.a;
-        this.b = x4fVar.b;
-        this.c = x4fVar.c;
-        this.d = x4fVar.d;
-        this.e = x4fVar.e;
-        this.f = x4fVar.f;
+import j$.util.Objects;
+import java.util.ArrayList;
+public abstract class j5f {
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((gcc) obj).a.g.t;
+            if (um7.m(str2)) {
+                return "video/mp4";
+            }
+            if (um7.i(str2)) {
+                z = true;
+            } else if (um7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
+        }
+        if (z) {
+            return "audio/mp4";
+        }
+        if (str != null) {
+            return str;
+        }
+        return "application/mp4";
     }
 }

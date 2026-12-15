@@ -1,30 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class h2b implements RequestDelegate {
+public final class h2b implements Runnable {
     public final byte a;
-    public final s4b b;
-    public final TwoStepVerificationActivity c;
-    public final boolean d;
+    public final t4b b;
+    public final TLRPC.TL_payments_paymentResult c;
 
-    public h2b(s4b s4bVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+    public h2b(t4b t4bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = s4bVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+        this.b = t4bVar;
+        this.c = tL_payments_paymentResult;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        t4b t4bVar = this.b;
+        switch (b) {
             case 0:
-                bm.f3(new p2b(this.b, tLObject, this.c, this.d, tL_error));
+                mj7.s1(t4bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 return;
             default:
-                bm.f3(new p2b(this.b, tL_error, this.c, tLObject, this.d));
+                mj7.s1(t4bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 return;
         }
     }

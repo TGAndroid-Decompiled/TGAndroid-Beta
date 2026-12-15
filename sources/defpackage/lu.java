@@ -33,7 +33,7 @@ public final class lu implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                bm.f3(new du((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (ab7) obj2, this.c, (String) obj));
+                bm.f3(new du((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (bb7) obj2, this.c, (String) obj));
                 return;
             default:
                 bm.f3(new du((u11) obj4, (de[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
@@ -41,11 +41,11 @@ public final class lu implements RequestDelegate {
         }
     }
 
-    public lu(o oVar, int i, TLRPC.WebPage webPage, ab7 ab7Var, boolean z, String str) {
+    public lu(o oVar, int i, TLRPC.WebPage webPage, bb7 bb7Var, boolean z, String str) {
         this.d = oVar;
         this.b = i;
         this.e = webPage;
-        this.f = ab7Var;
+        this.f = bb7Var;
         this.c = z;
         this.g = str;
     }

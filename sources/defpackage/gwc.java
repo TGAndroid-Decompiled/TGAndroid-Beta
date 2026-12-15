@@ -1,31 +1,32 @@
 package defpackage;
 
+import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gwc implements RequestDelegate {
+public final class gwc implements Runnable {
     public final byte a;
     public final VoIPService b;
-    public final zl7 c;
+    public final HashSet c;
+    public final String d;
 
-    public gwc(VoIPService voIPService, zl7 zl7Var, byte b) {
+    public gwc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = zl7Var;
+        this.c = hashSet;
+        this.d = str;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        zl7 zl7Var = this.c;
+        String str = this.d;
+        HashSet hashSet = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startOutgoingCall$11(zl7Var, tLObject, tL_error);
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
                 return;
             default:
-                voIPService.lambda$acceptIncomingCall$100(zl7Var, tLObject, tL_error);
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
                 return;
         }
     }

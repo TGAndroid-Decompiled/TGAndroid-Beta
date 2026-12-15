@@ -1,14 +1,10 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-public final class na4 extends BitmapDrawable {
-    public final int a;
-    public final int b;
-
-    public na4(Bitmap bitmap, int i, int i2) {
-        super(bitmap);
-        this.a = i2;
-        this.b = i;
+import java.io.ByteArrayOutputStream;
+public final class na4 extends ByteArrayOutputStream {
+    public final byte[] a() {
+        byte[] bArr = ((ByteArrayOutputStream) this).buf;
+        bArr.getClass();
+        return bArr;
     }
 }

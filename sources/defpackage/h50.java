@@ -96,10 +96,10 @@ public final class h50 extends bh0 {
         hashMap2.put(41, "SMR Main");
     }
 
-    public static int c(qz7 qz7Var) {
-        int a = qz7Var.a(5);
+    public static int c(rz7 rz7Var) {
+        int a = rz7Var.a(5);
         if (a == 31) {
-            return qz7Var.a(6) + 32;
+            return rz7Var.a(6) + 32;
         }
         return a;
     }
@@ -115,15 +115,15 @@ public final class h50 extends bh0 {
         this.d = bArr;
         slice.get(bArr);
         slice.rewind();
-        qz7 qz7Var = new qz7(slice, (byte) 1);
-        this.e = c(qz7Var);
-        int a = qz7Var.a(4);
+        rz7 rz7Var = new rz7(slice, (byte) 1);
+        this.e = c(rz7Var);
+        int a = rz7Var.a(4);
         this.f = a;
         int i3 = 15;
         if (a == 15) {
-            this.g = qz7Var.a(24);
+            this.g = rz7Var.a(24);
         }
-        this.h = qz7Var.a(4);
+        this.h = rz7Var.a(4);
         int i4 = this.e;
         if (i4 != 5 && i4 != 29) {
             this.i = 0;
@@ -133,15 +133,15 @@ public final class h50 extends bh0 {
             if (i4 == 29) {
                 this.k = true;
             }
-            int a2 = qz7Var.a(4);
+            int a2 = rz7Var.a(4);
             this.l = a2;
             if (a2 == 15) {
-                this.m = qz7Var.a(24);
+                this.m = rz7Var.a(24);
             }
-            int c = c(qz7Var);
+            int c = c(rz7Var);
             this.e = c;
             if (c == 22) {
-                this.n = qz7Var.a(4);
+                this.n = rz7Var.a(4);
             }
         }
         int i5 = this.e;
@@ -159,124 +159,124 @@ public final class h50 extends bh0 {
             case 22:
             case 23:
                 int i6 = this.h;
-                this.t = qz7Var.a(1);
-                int a3 = qz7Var.a(1);
+                this.t = rz7Var.a(1);
+                int a3 = rz7Var.a(1);
                 this.u = a3;
                 if (a3 == 1) {
-                    this.v = qz7Var.a(14);
+                    this.v = rz7Var.a(14);
                 }
-                this.w = qz7Var.a(1);
+                this.w = rz7Var.a(1);
                 if (i6 != 0) {
                     if (i5 == 6 || i5 == 20) {
-                        this.x = qz7Var.a(3);
+                        this.x = rz7Var.a(3);
                     }
                     if (this.w == 1) {
                         if (i5 == 22) {
-                            this.y = qz7Var.a(5);
-                            this.z = qz7Var.a(11);
+                            this.y = rz7Var.a(5);
+                            this.z = rz7Var.a(11);
                         }
                         if (i5 == 17 || i5 == 19 || i5 == 20 || i5 == 23) {
-                            this.A = qz7Var.b();
-                            this.B = qz7Var.b();
-                            this.C = qz7Var.b();
+                            this.A = rz7Var.b();
+                            this.B = rz7Var.b();
+                            this.C = rz7Var.b();
                         }
-                        this.D = qz7Var.a(1);
+                        this.D = rz7Var.a(1);
                     }
                     this.E = true;
                     break;
                 } else {
-                    nfc.g("can't parse program_config_element yet");
+                    pfc.g("can't parse program_config_element yet");
                     return;
                 }
                 break;
             case 8:
-                nfc.g("can't parse CelpSpecificConfig yet");
+                pfc.g("can't parse CelpSpecificConfig yet");
                 return;
             case 9:
-                nfc.g("can't parse HvxcSpecificConfig yet");
+                pfc.g("can't parse HvxcSpecificConfig yet");
                 return;
             case 12:
-                nfc.g("can't parse TTSSpecificConfig yet");
+                pfc.g("can't parse TTSSpecificConfig yet");
                 return;
             case 13:
             case 14:
             case 15:
             case 16:
-                nfc.g("can't parse StructuredAudioSpecificConfig yet");
+                pfc.g("can't parse StructuredAudioSpecificConfig yet");
                 return;
             case 24:
-                nfc.g("can't parse ErrorResilientCelpSpecificConfig yet");
+                pfc.g("can't parse ErrorResilientCelpSpecificConfig yet");
                 return;
             case 25:
-                nfc.g("can't parse ErrorResilientHvxcSpecificConfig yet");
+                pfc.g("can't parse ErrorResilientHvxcSpecificConfig yet");
                 return;
             case 26:
             case 27:
-                int a4 = qz7Var.a(1);
+                int a4 = rz7Var.a(1);
                 this.F = a4;
                 if (a4 == 1) {
-                    int a5 = qz7Var.a(2);
+                    int a5 = rz7Var.a(2);
                     this.G = a5;
                     if (a5 != 1) {
-                        this.I = qz7Var.a(1);
-                        this.J = qz7Var.a(2);
-                        int a6 = qz7Var.a(1);
+                        this.I = rz7Var.a(1);
+                        this.J = rz7Var.a(2);
+                        int a6 = rz7Var.a(1);
                         this.K = a6;
                         if (a6 == 1) {
-                            this.L = qz7Var.a(1);
+                            this.L = rz7Var.a(1);
                         }
                     }
                     if (this.G != 0) {
-                        this.M = qz7Var.a(1);
-                        this.N = qz7Var.a(8);
-                        this.O = qz7Var.a(4);
-                        this.P = qz7Var.a(12);
-                        this.Q = qz7Var.a(2);
+                        this.M = rz7Var.a(1);
+                        this.N = rz7Var.a(8);
+                        this.O = rz7Var.a(4);
+                        this.P = rz7Var.a(12);
+                        this.Q = rz7Var.a(2);
                     }
-                    this.H = qz7Var.a(1);
+                    this.H = rz7Var.a(1);
                     this.T = true;
                     break;
                 } else {
-                    int a7 = qz7Var.a(1);
+                    int a7 = rz7Var.a(1);
                     this.R = a7;
                     if (a7 == 1) {
-                        this.S = qz7Var.a(2);
+                        this.S = rz7Var.a(2);
                         break;
                     }
                 }
                 break;
             case 28:
-                nfc.g("can't parse SSCSpecificConfig yet");
+                pfc.g("can't parse SSCSpecificConfig yet");
                 return;
             case 30:
-                this.o = qz7Var.a(1);
-                nfc.g("can't parse SpatialSpecificConfig yet");
+                this.o = rz7Var.a(1);
+                pfc.g("can't parse SpatialSpecificConfig yet");
                 return;
             case 32:
             case 33:
             case 34:
-                nfc.g("can't parse MPEG_1_2_SpecificConfig yet");
+                pfc.g("can't parse MPEG_1_2_SpecificConfig yet");
                 return;
             case 35:
-                nfc.g("can't parse DSTSpecificConfig yet");
+                pfc.g("can't parse DSTSpecificConfig yet");
                 return;
             case 36:
-                this.p = qz7Var.a(5);
-                nfc.g("can't parse ALSSpecificConfig yet");
+                this.p = rz7Var.a(5);
+                pfc.g("can't parse ALSSpecificConfig yet");
                 return;
             case 37:
             case 38:
-                nfc.g("can't parse SLSSpecificConfig yet");
+                pfc.g("can't parse SLSSpecificConfig yet");
                 return;
             case 39:
                 int i7 = this.h;
-                qz7Var.b();
-                qz7Var.b();
-                qz7Var.b();
-                qz7Var.b();
-                if (qz7Var.b()) {
-                    qz7Var.b();
-                    qz7Var.b();
+                rz7Var.b();
+                rz7Var.b();
+                rz7Var.b();
+                rz7Var.b();
+                if (rz7Var.b()) {
+                    rz7Var.b();
+                    rz7Var.b();
                     switch (i7) {
                         case 1:
                         case 2:
@@ -298,46 +298,46 @@ public final class h50 extends bh0 {
                             break;
                     }
                     for (int i8 = 0; i8 < i2; i8++) {
-                        qz7Var.b();
-                        qz7Var.a(4);
-                        qz7Var.a(4);
-                        qz7Var.a(3);
-                        qz7Var.a(2);
-                        boolean b = qz7Var.b();
-                        boolean b2 = qz7Var.b();
+                        rz7Var.b();
+                        rz7Var.a(4);
+                        rz7Var.a(4);
+                        rz7Var.a(3);
+                        rz7Var.a(2);
+                        boolean b = rz7Var.b();
+                        boolean b2 = rz7Var.b();
                         if (b) {
-                            qz7Var.a(2);
-                            qz7Var.b();
-                            qz7Var.a(2);
+                            rz7Var.a(2);
+                            rz7Var.b();
+                            rz7Var.a(2);
                         }
                         if (b2) {
-                            qz7Var.a(2);
-                            qz7Var.a(2);
-                            qz7Var.b();
+                            rz7Var.a(2);
+                            rz7Var.a(2);
+                            rz7Var.b();
                         }
-                        qz7Var.b();
+                        rz7Var.b();
                     }
                 }
-                while (qz7Var.a(4) != 0) {
-                    int a8 = qz7Var.a(4);
+                while (rz7Var.a(4) != 0) {
+                    int a8 = rz7Var.a(4);
                     if (a8 == i3) {
-                        i = qz7Var.a(8);
+                        i = rz7Var.a(8);
                         a8 += i;
                     } else {
                         i = 0;
                     }
                     if (i == 255) {
-                        a8 += qz7Var.a(16);
+                        a8 += rz7Var.a(16);
                     }
                     for (int i9 = 0; i9 < a8; i9++) {
-                        qz7Var.a(8);
+                        rz7Var.a(8);
                     }
                     i3 = 15;
                 }
                 break;
             case 40:
             case 41:
-                nfc.g("can't parse SymbolicMusicSpecificConfig yet");
+                pfc.g("can't parse SymbolicMusicSpecificConfig yet");
                 return;
         }
         int i10 = this.e;
@@ -354,41 +354,41 @@ public final class h50 extends bh0 {
                 case 27:
                     break;
                 default:
-                    if (this.i == 5 && (qz7Var.a.limit() << 3) - qz7Var.c >= 16) {
-                        int a9 = qz7Var.a(11);
+                    if (this.i == 5 && (rz7Var.a.limit() << 3) - rz7Var.c >= 16) {
+                        int a9 = rz7Var.a(11);
                         this.s = a9;
                         if (a9 == 695) {
-                            int c2 = c(qz7Var);
+                            int c2 = c(rz7Var);
                             this.i = c2;
                             if (c2 == 5) {
-                                boolean b3 = qz7Var.b();
+                                boolean b3 = rz7Var.b();
                                 this.j = b3;
                                 if (b3) {
-                                    int a10 = qz7Var.a(4);
+                                    int a10 = rz7Var.a(4);
                                     this.l = a10;
                                     if (a10 == 15) {
-                                        this.m = qz7Var.a(24);
+                                        this.m = rz7Var.a(24);
                                     }
-                                    if ((qz7Var.a.limit() << 3) - qz7Var.c >= 12) {
-                                        int a11 = qz7Var.a(11);
+                                    if ((rz7Var.a.limit() << 3) - rz7Var.c >= 12) {
+                                        int a11 = rz7Var.a(11);
                                         this.s = a11;
                                         if (a11 == 1352) {
-                                            this.k = qz7Var.b();
+                                            this.k = rz7Var.b();
                                         }
                                     }
                                 }
                             }
                             if (this.i == 22) {
-                                boolean b4 = qz7Var.b();
+                                boolean b4 = rz7Var.b();
                                 this.j = b4;
                                 if (b4) {
-                                    int a12 = qz7Var.a(4);
+                                    int a12 = rz7Var.a(4);
                                     this.l = a12;
                                     if (a12 == 15) {
-                                        this.m = qz7Var.a(24);
+                                        this.m = rz7Var.a(24);
                                     }
                                 }
-                                this.n = qz7Var.a(4);
+                                this.n = rz7Var.a(4);
                                 return;
                             }
                             return;
@@ -398,14 +398,14 @@ public final class h50 extends bh0 {
                     return;
             }
         }
-        int a13 = qz7Var.a(2);
+        int a13 = rz7Var.a(2);
         this.q = a13;
         if (a13 != 2 && a13 != 3) {
             if (a13 == 3) {
-                int a14 = qz7Var.a(1);
+                int a14 = rz7Var.a(1);
                 this.r = a14;
                 if (a14 == 0) {
-                    km4.j("not implemented");
+                    lm4.j("not implemented");
                     return;
                 }
             }
@@ -414,7 +414,7 @@ public final class h50 extends bh0 {
             }
             return;
         }
-        nfc.g("can't parse ErrorProtectionSpecificConfig yet");
+        pfc.g("can't parse ErrorProtectionSpecificConfig yet");
     }
 
     public final boolean equals(Object obj) {
@@ -444,7 +444,7 @@ public final class h50 extends bh0 {
 
     public final String toString() {
         StringBuilder sb = new StringBuilder("AudioSpecificConfig{configBytes=");
-        sb.append(zpd.a(0, this.d));
+        sb.append(bqd.a(0, this.d));
         sb.append(", audioObjectType=");
         sb.append(this.e);
         sb.append(" (");

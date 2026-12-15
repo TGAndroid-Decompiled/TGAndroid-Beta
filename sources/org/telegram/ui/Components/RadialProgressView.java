@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
-public class RadialProgressView extends View implements vxb {
+public class RadialProgressView extends View implements xxb {
     public float E;
     public float F;
     public int G;
@@ -17,7 +17,7 @@ public class RadialProgressView extends View implements vxb {
     public boolean I;
     public float J;
     public boolean K;
-    public final yxb L;
+    public final ayb L;
     public int M;
     public int N;
     public long a;
@@ -34,15 +34,15 @@ public class RadialProgressView extends View implements vxb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, yxb yxbVar) {
+    public RadialProgressView(Context context, ayb aybVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
-        int i = cyb.b6;
+        int i = eyb.b6;
         this.M = i;
-        this.L = yxbVar;
+        this.L = aybVar;
         this.y = bm.M(40.0f);
-        this.r = cyb.u0(i, yxbVar);
+        this.r = eyb.u0(i, aybVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements vxb {
 
     public void setProgressColorKey(int i) {
         this.M = i;
-        setProgressColor(cyb.u0(i, this.L));
+        setProgressColor(eyb.u0(i, this.L));
         this.N = this.r;
     }
 
@@ -244,7 +244,7 @@ public class RadialProgressView extends View implements vxb {
         if (paint != null) {
             try {
                 if (this.r == this.N) {
-                    int u0 = cyb.u0(this.M, this.L);
+                    int u0 = eyb.u0(this.M, this.L);
                     this.N = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements vxb {
                     }
                 }
             } catch (Exception e) {
-                bg4.g(e, true);
+                cg4.g(e, true);
             }
         }
     }

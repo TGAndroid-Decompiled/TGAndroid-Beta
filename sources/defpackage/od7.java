@@ -1,205 +1,220 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class od7 extends vy0 {
-    public final rf0 h1;
-    public final boolean i1;
-    public final boolean j1;
-    public final x28 k1;
-    public final EditTextBoldCursor l1;
-    public final gu0 m1;
-    public final o61 n1;
-    public final jo o1;
-    public final ik p1;
-    public final ik q1;
-    public ik r1;
-    public long s1;
-    public int t1;
-    public boolean u1;
-    public final ip2[] v1;
-    public boolean w1;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.f0;
+public final class od7 extends View {
+    public static final f73 M = new f73(0.25d, 0.1d, 0.25d, 1.0d);
+    public static final float[][] N = {new float[]{0.17f, 0.56f, 0.37f}, new float[]{0.14f, 0.52f, 0.36f}};
+    public static final boolean[][] O = {new boolean[]{true, false}, new boolean[]{false, false}, new boolean[]{true, true}};
+    public static final float[][] P = {new float[]{0.255f, 0.745f}, new float[]{0.3f, 0.7f}, new float[]{0.275f, 0.715f}};
+    public final float[] E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public float J;
+    public ValueAnimator K;
+    public int L;
+    public nd7 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final TextPaint e;
+    private final Path f;
+    public final RectF h;
+    public final RectF[] n;
+    public final float[] r;
+    public final String[] s;
+    public final float[] w;
+    public int x;
+    public final float[] y;
 
-    public od7(android.content.Context r39, int r40, long r41, defpackage.pd7 r43, defpackage.gw1 r44, defpackage.yxb r45, int r46, defpackage.xmc r47) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.od7.<init>(android.content.Context, int, long, pd7, gw1, yxb, int, xmc):void");
+    public od7(Context context) {
+        super(context);
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new TextPaint(1);
+        this.f = new Path();
+        this.h = new RectF();
+        this.n = new RectF[3];
+        this.r = new float[8];
+        this.s = new String[3];
+        this.w = new float[3];
+        this.y = new float[3];
+        this.E = new float[3];
+        this.J = 1.0f;
+        this.L = -1;
+        int i = 0;
+        for (int i2 = 0; i2 < 3; i2++) {
+            this.n[i2] = new RectF();
+        }
+        this.e.setTextSize(bm.M(14.0f));
+        this.e.setTypeface(bm.o());
+        Paint paint = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        this.c.setStrokeCap(Paint.Cap.ROUND);
+        this.d.setStyle(style);
+        this.d.setStrokeWidth(bm.M(2.0f));
+        this.s[0] = ii6.M0(2131748188, null);
+        this.s[1] = ii6.M0(2131748184, null);
+        this.s[2] = ii6.M0(2131748186, null);
+        if (hoa.C0) {
+            i = 1;
+        } else if (hoa.D0) {
+            i = 2;
+        }
+        this.x = i;
+        this.y[i] = 1.0f;
+        this.F = -1.0f;
+        setFocusable(true);
     }
 
-    public static String A0(long j) {
-        if (j <= 0) {
-            return hi6.M0(2131746734, null);
-        }
-        String x = hi6.x(j, true);
-        if (!x.isEmpty()) {
-            return Character.toUpperCase(x.charAt(0)) + x.substring(1);
-        }
-        return x;
+    public static float b(float f, long j, long j2) {
+        return e37.d(f - ((float) j), (float) j2, 1.0f, 0.0f);
     }
 
-    public final void B0(ik ikVar, boolean z, boolean z2, boolean z3) {
-        int i;
-        boolean z4;
-        boolean z5;
-        float f;
-        ik ikVar2 = this.r1;
-        int i2 = this.t1;
-        this.t1 = 0;
-        if (ikVar != null) {
-            this.r1 = ikVar;
-            i = 0;
-        } else {
-            ikVar = ik.j(0L, jk.a);
-            this.r1 = ikVar;
-            i = this.t1 | 1;
-            this.t1 = i;
-        }
-        if (this.q1.b < ikVar.b) {
-            this.t1 = i | 4;
-        }
-        if (!ikVar.l() && this.p1.b > this.r1.b) {
-            this.t1 |= 2;
-        }
-        if (!z2 && ikVar2.b == this.r1.b) {
-            z4 = false;
-        } else {
-            z4 = true;
-        }
-        if (!z2 && i2 == this.t1) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (z5) {
-            x28 x28Var = this.k1;
-            if (this.t1 == 0) {
-                f = 0.0f;
-            } else {
-                f = 1.0f;
-            }
-            x28Var.a(f);
-            x28 x28Var2 = this.k1;
-            int i3 = this.t1;
-            if ((i3 & 4) != 0) {
-                x28Var2.setText(hi6.a0(null, null, 2131743974, this.q1.g()));
-            } else if ((i3 & 2) != 0) {
-                x28Var2.setText(hi6.a0(null, null, 2131743973, this.p1.g()));
-            } else {
-                x28Var2.setText(hi6.M0(2131746719, null));
+    public final int a(float f) {
+        for (int i = 0; i < 3; i++) {
+            float M2 = bm.M(6.0f);
+            RectF rectF = this.n[i];
+            if (f >= rectF.left - M2 && f <= rectF.right + M2) {
+                return i;
             }
         }
-        if (z4 || z5) {
-            o61 o61Var = this.n1;
-            if (!this.j1) {
-                if (!this.r1.l()) {
-                    o61Var.i(j9b.a1(false, hi6.a0(null, null, 2131746723, hi6.E(this.r1.a(), ',')), this.v1), z3, true);
+        return -1;
+    }
+
+    public final void c(int i) {
+        int[] iArr;
+        if (i != this.x) {
+            try {
+                performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            if (i >= 0 && i < 3 && i != this.x) {
+                ValueAnimator valueAnimator = this.K;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.K = null;
+                }
+                this.x = i;
+                int i2 = (this.F > 0.0f ? 1 : (this.F == 0.0f ? 0 : -1));
+                float[] fArr = this.y;
+                if (i2 < 0) {
+                    int i3 = 0;
+                    while (true) {
+                        float f = 1.0f;
+                        if (i3 >= 3) {
+                            break;
+                        }
+                        if (i3 != i) {
+                            f = 0.0f;
+                        }
+                        fArr[i3] = f;
+                        i3++;
+                    }
+                    this.J = 1.0f;
+                    this.F = -1.0f;
+                    invalidate();
                 } else {
-                    o61Var.i(hi6.M0(2131746724, null), z3, true);
+                    System.arraycopy(fArr, 0, this.E, 0, 3);
+                    this.H = this.F;
+                    this.I = this.G;
+                    this.J = 0.0f;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    this.K = ofFloat;
+                    ofFloat.setDuration(500L);
+                    this.K.setInterpolator(null);
+                    this.K.addUpdateListener(new tf6(this, (byte) 5));
+                    this.K.start();
                 }
-            } else {
-                o61Var.i(hi6.M0(2131746725, null), z3, true);
             }
-            z0(z3);
-        }
-        if (z4) {
-            StringBuilder sb = new StringBuilder(10);
-            sb.append('~');
-            mj0.h();
-            sb.append(mj0.f("USD", 2, (long) (this.r1.c() * lj7.s1(this.a).n4.B3.i * 1.0E-5d * 100.0d), false));
-            this.o1.c(sb, z3, true);
-        }
-        if (z && z4) {
-            String b = this.r1.b();
-            this.l1.setText(b);
-            this.l1.setSelection(b.length());
+            nd7 nd7Var = this.a;
+            if (nd7Var != null) {
+                float centerX = this.n[i].centerX();
+                y0a y0aVar = (y0a) nd7Var;
+                ((od7) y0aVar.c).getLocationInWindow(new int[2]);
+                ((f0) y0aVar.b).e.D0(iArr[0] + centerX, i);
+            }
         }
     }
 
     @Override
-    public final boolean R(float f, float f2) {
-        rf0 rf0Var;
-        if (this.u1 && (rf0Var = this.h1) != null && f >= rf0Var.getX() && f <= rf0Var.getX() + rf0Var.getWidth() && f2 >= rf0Var.getY() && f2 <= rf0Var.getY() + rf0Var.getHeight()) {
-            return false;
+    public final void onDraw(android.graphics.Canvas r50) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.od7.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+        accessibilityNodeInfo.setClickable(true);
+        accessibilityNodeInfo.setText(ii6.M0(2131748189, null) + ", " + this.s[this.x]);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        float width = ((getWidth() - (bm.M(14.0f) << 1)) - (bm.M(12.0f) << 1)) / 3.0f;
+        float round = Math.round(0.66f * width);
+        for (int i5 = 0; i5 < 3; i5++) {
+            float u = qs9.u(width, bm.M(12.0f), i5, bm.M(14.0f));
+            this.n[i5].set(u, bm.M(10.0f), u + width, bm.M(10.0f) + round);
         }
-        return super.R(f, f2);
     }
 
     @Override
-    public final void a0(float f) {
-        super.a0(f);
-        y0();
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, (int) (Math.round((((size - (bm.M(14.0f) << 1)) - (bm.M(12.0f) << 1)) / 3.0f) * 0.66f) + bm.M(10.0f) + bm.M(12.0f) + bm.M(28.0f) + bm.M(14.0f)));
     }
 
     @Override
-    public final void i0() {
-        this.w1 = true;
-        y0();
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        bm.g3(new ca7(this, (byte) 3), 50L);
-    }
-
-    public final void y0() {
-        boolean z;
-        float f;
-        boolean z2 = this.w1;
-        rf0 rf0Var = this.h1;
-        if (z2 && !this.I && rf0Var != null && this.b.getY() > bm.M(32.0f)) {
-            z = true;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            int a = a(motionEvent.getX());
+            this.L = a;
+            if (a < 0) {
+                return false;
+            }
+            return true;
+        } else if (actionMasked == 1) {
+            int a2 = a(motionEvent.getX());
+            if (a2 >= 0 && a2 == this.L) {
+                c(a2);
+            }
+            this.L = -1;
+            return true;
         } else {
-            z = false;
-        }
-        if (this.u1 != z) {
-            this.u1 = z;
-            if (rf0Var != null) {
-                rf0Var.setEnabled(z);
-                rf0Var.setClickable(z);
-                ViewPropertyAnimator animate = rf0Var.animate();
-                float f2 = 0.6f;
-                float f3 = 1.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.6f;
-                }
-                ViewPropertyAnimator scaleX = animate.scaleX(f);
-                if (z) {
-                    f2 = 1.0f;
-                }
-                ViewPropertyAnimator scaleY = scaleX.scaleY(f2);
-                if (!z) {
-                    f3 = 0.0f;
-                }
-                ct8.t(scaleY, f3, 180L);
+            if (actionMasked == 3) {
+                this.L = -1;
             }
+            if (this.L < 0) {
+                return false;
+            }
+            return true;
         }
     }
 
-    public final void z0(boolean z) {
-        boolean z2;
-        if (this.t1 == 0 && (this.r1.b >= 0 || this.s1 > 0)) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        o61 o61Var = this.n1;
-        if (o61Var.e0 != z2) {
-            o61Var.setEnabled(z2);
-            o61Var.setClickable(z2);
-            float f = 0.6f;
-            if (z) {
-                ViewPropertyAnimator animate = o61Var.animate();
-                if (z2) {
-                    f = 1.0f;
-                }
-                ct8.t(animate, f, 180L);
-                return;
-            }
-            if (z2) {
-                f = 1.0f;
-            }
-            o61Var.setAlpha(f);
-        }
+    @Override
+    public final boolean performClick() {
+        super.performClick();
+        c((this.x + 1) % 3);
+        return true;
+    }
+
+    public void setDelegate(nd7 nd7Var) {
+        this.a = nd7Var;
     }
 }

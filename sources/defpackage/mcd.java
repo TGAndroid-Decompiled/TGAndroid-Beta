@@ -1,14 +1,12 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.SearchEvent;
-import android.view.Window;
-public abstract class mcd {
-    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
-        return callback.onSearchRequested(searchEvent);
-    }
+import android.view.View;
+public interface mcd {
+    void Q();
 
-    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
-        return callback.onWindowStartingActionMode(callback2, i);
-    }
+    View S();
+
+    void p(pdd pddVar);
+
+    void x();
 }

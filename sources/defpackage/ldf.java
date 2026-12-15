@@ -1,21 +1,47 @@
 package defpackage;
-public abstract class ldf {
-    public static final Object a(g3a g3aVar, g3a g3aVar2, gw4 gw4Var) {
-        Object js2Var;
-        Object C;
-        try {
-            vhc.a(2, gw4Var);
-            js2Var = gw4Var.invoke(g3aVar2, g3aVar);
-        } catch (Throwable th) {
-            js2Var = new js2(th, false);
+
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+public final class ldf {
+    public static kxf j;
+    public static final xld k;
+    public final String a;
+    public final String b;
+    public final rcf c;
+    public final wsa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new xld(objArr);
+    }
+
+    public ldf(Context context, wsa wsaVar, rcf rcfVar, String str) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = tp2.a(context);
+        this.d = wsaVar;
+        this.c = rcfVar;
+        aff.l();
+        this.g = str;
+        yi9.O();
+        this.e = yi9.T(new jn7(this, (byte) 5));
+        yi9.O();
+        wsaVar.getClass();
+        this.f = yi9.T(new adf(wsaVar, (byte) 0));
+        xld xldVar = k;
+        if (xldVar.containsKey(str)) {
+            i = wv3.d(context, (String) xldVar.get(str), false);
+        } else {
+            i = -1;
         }
-        m03 m03Var = m03.a;
-        if (js2Var != m03Var && (C = g3aVar.C(js2Var)) != eqd.b) {
-            if (!(C instanceof js2)) {
-                return eqd.a(C);
-            }
-            throw ((js2) C).a;
-        }
-        return m03Var;
+        this.h = i;
     }
 }

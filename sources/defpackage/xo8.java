@@ -1,198 +1,166 @@
 package defpackage;
 
-import android.os.Looper;
-import android.view.SurfaceHolder;
-import java.util.List;
-public interface xo8 {
-    int A();
-
-    void A0(int i, kz6 kz6Var);
-
-    qqc B();
-
-    Looper B0();
-
-    void C();
-
-    void C0();
-
-    float D();
-
-    void D0(kz6 kz6Var);
-
-    void E();
-
-    void E0();
-
-    y00 F();
-
-    boolean F0();
-
-    void G(int i, boolean z);
-
-    icc G0();
-
-    rh3 H();
-
-    long H0();
-
-    void I();
-
-    void I0(int i);
-
-    void J(int i, int i2);
-
-    void J0();
-
-    void K(int i);
-
-    void K0();
-
-    int L();
-
-    void L0();
-
-    void M(icc iccVar);
-
-    sz6 M0();
-
-    boolean N();
-
-    void N0(List list);
-
-    void O(int i);
-
-    long O0();
-
-    void P(int i, int i2);
-
-    boolean P0();
-
-    void Q(SurfaceHolder surfaceHolder);
-
-    void R(float f);
-
-    void S();
-
-    void T(List list, int i, long j);
-
-    c94 U();
-
-    void V(boolean z);
-
-    void W(int i);
-
-    long X();
-
-    long Y();
-
-    void Z(int i, List list);
-
-    void a();
-
-    void a0();
-
-    void b(io8 io8Var);
-
-    long b0();
-
-    void c(float f);
-
-    boolean c0();
-
-    boolean d();
-
-    void d0();
-
-    io8 e();
-
-    void e0(int i);
-
-    void f();
-
-    lcc f0();
-
-    void g(long j);
-
-    sz6 g0();
-
-    long getDuration();
-
-    int h();
-
-    i73 h0();
-
-    int i();
-
-    void i0(y00 y00Var, boolean z);
-
-    boolean j();
-
-    void j0(sz6 sz6Var);
-
-    boolean k();
-
-    int k0();
-
-    void l();
-
-    int l0();
-
-    long m();
-
-    boolean m0(int i);
-
-    long n();
-
-    void n0(int i);
-
-    long o();
-
-    void o0(boolean z);
-
-    void p(int i, long j);
-
-    void p0(vo8 vo8Var);
-
-    to8 q();
-
-    void q0(kz6 kz6Var);
-
-    void r(kz6 kz6Var, long j);
-
-    void r0(List list, int i, int i2);
-
-    boolean s();
-
-    void s0(int i, int i2);
-
-    void stop();
-
-    void t();
-
-    void t0(int i, int i2, int i3);
-
-    kz6 u();
-
-    boolean u0();
-
-    void v(boolean z);
-
-    int v0();
-
-    int w();
-
-    void w0(List list);
-
-    long x();
-
-    int x0();
-
-    void y(vo8 vo8Var);
-
-    h2c y0();
-
-    long z();
-
-    boolean z0();
+import android.os.Bundle;
+import j$.util.Objects;
+public final class xo8 {
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Object a;
+    public final int b;
+    public final lz6 c;
+    public final Object d;
+    public final int e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final int i;
+
+    static {
+        String str = pmc.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
+    }
+
+    public xo8(Object obj, int i, lz6 lz6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
+        boolean z;
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m7f.f(z);
+        m7f.f(i2 >= 0);
+        this.a = obj;
+        this.b = i;
+        this.c = lz6Var;
+        this.d = obj2;
+        this.e = i2;
+        this.f = j2;
+        this.g = j3;
+        this.h = i3;
+        this.i = i4;
+    }
+
+    public final boolean a(xo8 xo8Var) {
+        if (this.b == xo8Var.b && this.e == xo8Var.e && this.f == xo8Var.f && this.g == xo8Var.g && this.h == xo8Var.h && this.i == xo8Var.i && Objects.equals(this.c, xo8Var.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final xo8 b(boolean z, boolean z2) {
+        int i;
+        lz6 lz6Var;
+        long j2;
+        long j3;
+        int i2;
+        int i3;
+        if (z && z2) {
+            return this;
+        }
+        int i4 = 0;
+        if (z2) {
+            i = this.b;
+        } else {
+            i = 0;
+        }
+        if (z) {
+            lz6Var = this.c;
+        } else {
+            lz6Var = null;
+        }
+        if (z2) {
+            i4 = this.e;
+        }
+        int i5 = i4;
+        if (z) {
+            long j4 = this.f;
+            long j5 = this.g;
+            i2 = this.h;
+            i3 = this.i;
+            j3 = j5;
+            j2 = j4;
+        } else {
+            j2 = 0;
+            j3 = 0;
+            i2 = -1;
+            i3 = -1;
+        }
+        return new xo8(this.a, i, lz6Var, this.d, i5, j2, j3, i2, i3);
+    }
+
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        int i2 = this.b;
+        if (i < 3 || i2 != 0) {
+            bundle.putInt(j, i2);
+        }
+        lz6 lz6Var = this.c;
+        if (lz6Var != null) {
+            bundle.putBundle(k, lz6Var.b(i, false));
+        }
+        int i3 = this.e;
+        if (i < 3 || i3 != 0) {
+            bundle.putInt(l, i3);
+        }
+        long j2 = this.f;
+        if (i < 3 || j2 != 0) {
+            bundle.putLong(m, j2);
+        }
+        long j3 = this.g;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(n, j3);
+        }
+        int i4 = this.h;
+        if (i4 != -1) {
+            bundle.putInt(o, i4);
+        }
+        int i5 = this.i;
+        if (i5 != -1) {
+            bundle.putInt(p, i5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && xo8.class == obj.getClass()) {
+            xo8 xo8Var = (xo8) obj;
+            if (a(xo8Var) && Objects.equals(this.a, xo8Var.a) && Objects.equals(this.d, xo8Var.d)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
+    }
+
+    public final String toString() {
+        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
+        int i = this.h;
+        if (i == -1) {
+            return str;
+        }
+        StringBuilder m2 = o40.m(str, ", contentPos=");
+        m2.append(this.g);
+        m2.append(", adGroup=");
+        m2.append(i);
+        m2.append(", ad=");
+        m2.append(this.i);
+        return m2.toString();
+    }
 }

@@ -1,46 +1,63 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.view.View;
-public final class bbb {
-    public final po4 a;
-    public eb6 b;
-    public final int c;
-    public final cbb d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
+public final class bbb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final dbb b;
 
-    public bbb(cbb cbbVar, int i) {
-        this.d = cbbVar;
-        this.c = i;
-        ?? view = new View(cbbVar.getContext());
-        view.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        view.e = textPaint;
-        view.f = new Paint(1);
-        Paint paint = new Paint(1);
-        view.h = paint;
-        Paint paint2 = new Paint(1);
-        view.n = paint2;
-        view.x = bm.M(35.0f);
-        view.y = bm.M(22.0f);
-        view.E = bm.M(8.0f);
-        view.F = bm.M(3.5f);
-        view.G = new RectF();
-        view.H = 0.0f;
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(bm.O(1.5f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        this.a = view;
-        view.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        cbbVar.h.addView(view);
-        cbbVar.n.add(this);
+    public bbb(dbb dbbVar, byte b) {
+        this.a = b;
+        this.b = dbbVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dbb dbbVar = this.b;
+        switch (b) {
+            case 0:
+                xg0 xg0Var = dbbVar.b;
+                xg0Var.setVisibility(4);
+                xg0Var.K = false;
+                xg0 xg0Var2 = dbbVar.c;
+                xg0Var2.K = true;
+                xg0Var.z0 = (byte) 0;
+                xg0Var2.z0 = (byte) 0;
+                Window window = dbbVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    return;
+                }
+                return;
+            case 1:
+                xg0 xg0Var3 = dbbVar.c;
+                xg0Var3.setVisibility(4);
+                xg0 xg0Var4 = dbbVar.b;
+                xg0Var4.z0 = (byte) 0;
+                xg0Var3.z0 = (byte) 0;
+                xg0Var4.K = true;
+                xg0Var3.K = false;
+                if (!(xg0Var4 instanceof b0b)) {
+                    xg0Var4.v0 = true;
+                    xg0Var4.x((xg0Var4.H0 * xg0Var4.h0.k) - xg0.l1);
+                    xg0Var4.c(true);
+                    xg0Var4.invalidate();
+                } else {
+                    xg0Var4.v0 = false;
+                    xg0Var4.d();
+                }
+                Window window2 = dbbVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    return;
+                }
+                return;
+            default:
+                dbbVar.b.z0 = (byte) 0;
+                dbbVar.e.setVisibility(8);
+                return;
+        }
     }
 }

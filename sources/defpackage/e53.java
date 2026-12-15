@@ -8,9 +8,9 @@ public interface e53 {
 
     void onCreateCredential(Context context, u33 u33Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var);
 
-    void onGetCredential(Context context, bv8 bv8Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var);
+    void onGetCredential(Context context, cv8 cv8Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var);
 
-    void onGetCredential(Context context, qz4 qz4Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var);
+    void onGetCredential(Context context, rz4 rz4Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var);
 
-    void onPrepareCredential(qz4 qz4Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var);
+    void onPrepareCredential(rz4 rz4Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var);
 }

@@ -1,4 +1,14 @@
 package defpackage;
-public abstract class u8e {
-    public static final ap a = new ap("AppDataSearch.LIGHTWEIGHT_API", new ay5((byte) 15), new Object());
+
+import android.os.IInterface;
+public interface u8e extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
+
+    int getIntFlagValue(String str, int i, int i2);
+
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(kr5 kr5Var);
 }

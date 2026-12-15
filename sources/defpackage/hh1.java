@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.view.View;
-public final class hh1 extends s8f {
-    public ab7 a;
+public final class hh1 extends u8f {
+    public bb7 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -15,10 +15,10 @@ public final class hh1 extends s8f {
 
     @Override
     public final void a() {
-        ab7 ab7Var = this.a;
+        bb7 bb7Var = this.a;
         ih1 ih1Var = this.f;
-        if (ab7Var != null) {
-            int indexOf = ih1Var.q0.indexOf(ab7Var) + ih1Var.F.f;
+        if (bb7Var != null) {
+            int indexOf = ih1Var.q0.indexOf(bb7Var) + ih1Var.F.f;
             if (indexOf >= 0) {
                 ih1Var.y.h1(indexOf, this.e, false);
             }

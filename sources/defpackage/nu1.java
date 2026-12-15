@@ -43,7 +43,7 @@ public final class nu1 implements ViewTreeObserver.OnPreDrawListener {
                 yd2Var.setTimeAlpha(0.0f);
                 yd2Var.getLocationOnScreen(r10);
                 int[] iArr2 = {(int) ((photoImage.L0 - yd2Var.getAnimationOffsetX()) + iArr2[0]), (int) (((photoImage.M0 + yd2Var.getPaddingTop()) - yd2Var.getTranslationY()) + iArr2[1])};
-                ix5 cameraContainer = gw1Var.q3.getCameraContainer();
+                jx5 cameraContainer = gw1Var.q3.getCameraContainer();
                 cameraContainer.getLocationOnScreen(new int[2]);
                 cameraContainer.setPivotX(cameraRect.left - iArr[0]);
                 cameraContainer.setPivotY(cameraRect.top - iArr[1]);
@@ -71,15 +71,15 @@ public final class nu1 implements ViewTreeObserver.OnPreDrawListener {
             default:
                 gw1 gw1Var2 = pu1Var.R;
                 yd2Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                wa7 wa7Var = yd2Var.getMessageObject().N1;
-                if (wa7Var != null) {
+                xa7 xa7Var = yd2Var.getMessageObject().N1;
+                if (xa7Var != null) {
                     gw1Var2.F6.add(yd2Var);
                     ImageReceiver photoImage2 = yd2Var.getPhotoImage();
                     float f4 = photoImage2.N0;
-                    if (wa7Var.h) {
+                    if (xa7Var.h) {
                         f = 1.0f;
                     } else {
-                        f = wa7Var.c / f4;
+                        f = xa7Var.c / f4;
                     }
                     yd2Var.getTransitionParams().y0 = true;
                     yd2Var.getLocationInWindow(r9);
@@ -91,20 +91,20 @@ public final class nu1 implements ViewTreeObserver.OnPreDrawListener {
                     pn pnVar = new pn("p1", (byte) 8);
                     ou1 ou1Var = new ou1(this, (byte) 0);
                     AnimatorSet animatorSet4 = new AnimatorSet();
-                    animatorSet4.playTogether(ObjectAnimator.ofFloat(wa7Var, pnVar, f, 1.0f), ObjectAnimator.ofFloat(wa7Var, new ou1(this, (byte) 1), 0.0f, 1.0f));
-                    float f5 = wa7Var.a;
+                    animatorSet4.playTogether(ObjectAnimator.ofFloat(xa7Var, pnVar, f, 1.0f), ObjectAnimator.ofFloat(xa7Var, new ou1(this, (byte) 1), 0.0f, 1.0f));
+                    float f5 = xa7Var.a;
                     float f6 = iArr3[0];
-                    if (!wa7Var.h) {
+                    if (!xa7Var.h) {
                         f2 = photoImage2.r();
                     }
-                    animatorSet3.playTogether(ObjectAnimator.ofFloat(wa7Var, ou1Var, f5, f6 + f2), animatorSet4);
+                    animatorSet3.playTogether(ObjectAnimator.ofFloat(xa7Var, ou1Var, f5, f6 + f2), animatorSet4);
                     animatorSet3.setInterpolator(f73.h);
                     animatorSet3.setDuration(460L);
                     animatorSet3.addListener(new o91(this, (byte) 10));
                     animatorSet3.start();
                     ou1 ou1Var2 = new ou1(this, (byte) 2);
                     AnimatorSet animatorSet5 = new AnimatorSet();
-                    animatorSet5.playTogether(ObjectAnimator.ofFloat(wa7Var, ou1Var2, 0.0f, 1.0f));
+                    animatorSet5.playTogether(ObjectAnimator.ofFloat(xa7Var, ou1Var2, 0.0f, 1.0f));
                     animatorSet5.setDuration(100L);
                     animatorSet5.setStartDelay(150L);
                     animatorSet5.setInterpolator(new DecelerateInterpolator());

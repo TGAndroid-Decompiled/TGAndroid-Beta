@@ -1,39 +1,16 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class z8a extends ac5 {
-    public final byte Q;
-    public final maa R;
+import android.content.Context;
+public final class z8a extends o9a {
+    public final naa o3;
 
-    public z8a(maa maaVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = maaVar;
+    public z8a(naa naaVar, Context context) {
+        super(naaVar, context);
+        this.o3 = naaVar;
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, bh9 bh9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    cz3 cz3Var = new cz3((byte) 3, recyclerView.getContext(), this);
-                    cz3Var.a = i;
-                    v0(cz3Var);
-                    return;
-                } catch (Exception e) {
-                    bg4.g(e, true);
-                    return;
-                }
-            default:
-                try {
-                    cz3 cz3Var2 = new cz3((byte) 5, recyclerView.getContext(), this);
-                    cz3Var2.a = i;
-                    v0(cz3Var2);
-                    return;
-                } catch (Exception e2) {
-                    bg4.g(e2, true);
-                    return;
-                }
-        }
+    public final void p0(int i) {
+        this.o3.f();
     }
 }

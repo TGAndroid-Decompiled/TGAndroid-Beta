@@ -1,100 +1,105 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class gba extends FrameLayout {
-    public final int a;
-    public final ad0 b;
-    public final mf0 c;
-    public final TextView d;
-    public ViewPropertyAnimator e;
+import java.util.HashSet;
+public final class gba extends wz0 implements ov7 {
+    public final int O1;
+    public final v6b P1;
+    public final HashSet Q1;
+    public final pa4 R1;
+    public final FrameLayout S1;
+    public final o61 T1;
+    public t06 U1;
+    public final j55 V1;
+    public final j55 W1;
+    public tjc X1;
+    public vw5 Y1;
+    public boolean Z1;
+    public int a2;
 
-    public gba(Activity activity, int i) {
-        super(activity);
-        this.a = i;
-        this.b = new ad0((yxb) null);
-        mf0 mf0Var = new mf0(activity);
-        this.c = mf0Var;
-        mf0Var.setRoundRadius(bm.M(15.0f));
-        addView(mf0Var, h3f.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine();
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, h3f.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setTextColor(cyb.p1(0.85f, -1));
-        addView(textView2, h3f.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
-        textView2.setText(bm.I2(hi6.M0(2131748525, null), false, bm.M(2.6666667f), bm.M(0.33f), 1.0f, 2131232251));
-        set(null);
+    public gba(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.u71 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gba.<init>(org.telegram.ui.ActionBar.e, long, int, u71):void");
     }
 
-    public final void a(boolean z, boolean z2) {
-        ViewPropertyAnimator viewPropertyAnimator = this.e;
-        if (viewPropertyAnimator != null) {
-            viewPropertyAnimator.cancel();
-            this.e = null;
-        }
-        float f = 0.0f;
-        int i = 0;
-        if (z2) {
-            setVisibility(0);
-            ViewPropertyAnimator animate = animate();
-            if (z) {
-                f = 1.0f;
+    @Override
+    public final dg9 B0(eg9 eg9Var) {
+        tjc tjcVar = new tjc(eg9Var, getContext(), this.a, 0, false, new gr8(this, (byte) 20), this.H0);
+        this.X1 = tjcVar;
+        tjcVar.r = false;
+        return tjcVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return ii6.M0(2131750198, null);
+    }
+
+    public final void T0() {
+        this.j1.setPadding(bm.M(9.0f) + this.Y1.a + this.s0, 0, bm.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
+        vw5 vw5Var = this.Y1;
+        int i = vw5Var.a;
+        int i2 = this.s0;
+        int i3 = vw5Var.d;
+        this.S1.setPadding(i + i2, 0, vw5Var.c + i2, i3);
+    }
+
+    public final boolean U0() {
+        eg9 eg9Var = this.j1;
+        if (eg9Var != null && eg9Var.H) {
+            for (int i = 0; i < eg9Var.getChildCount(); i++) {
+                if (eg9Var.getChildAt(i) instanceof ro4) {
+                    return true;
+                }
             }
-            ViewPropertyAnimator duration = animate.alpha(f).setInterpolator(f73.h).withEndAction(new hc8((byte) 11, this, z)).setDuration(320L);
-            this.e = duration;
-            duration.start();
-            return;
         }
-        if (!z) {
-            i = 8;
-        }
-        setVisibility(i);
-        if (z) {
-            f = 1.0f;
-        }
-        setAlpha(f);
+        return false;
     }
 
-    public void set(TLRPC.InputPeer inputPeer) {
-        long m;
-        String str;
-        int i = this.a;
-        if (inputPeer == null) {
-            m = dlc.h(i).e();
-        } else {
-            m = si3.m(inputPeer);
+    @Override
+    public final pdd V(pdd pddVar) {
+        this.Y1 = bm.I0(pddVar, false);
+        T0();
+        return pdd.b;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        tjc tjcVar;
+        if (i == sv7.J3 && (tjcVar = this.X1) != null) {
+            tjcVar.O(true);
+            if (U0()) {
+                this.P1.a();
+            }
         }
-        int i2 = (m > 0L ? 1 : (m == 0L ? 0 : -1));
-        TextView textView = this.d;
-        mf0 mf0Var = this.c;
-        ad0 ad0Var = this.b;
-        if (i2 >= 0) {
-            TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(m));
-            ad0Var.q(X1);
-            mf0Var.g(X1, ad0Var);
-            textView.setText(rlc.r(X1));
-            return;
+    }
+
+    @Override
+    public final void dismiss() {
+        sv7.f(this.a).n(this, sv7.J3);
+        super.dismiss();
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            j55 j55Var = this.V1;
+            if (j55Var != null) {
+                j55Var.a(eyb.u0(eyb.X5, this.H0));
+            }
+            j55 j55Var2 = this.W1;
+            if (j55Var2 != null) {
+                j55Var2.a(eyb.u0(eyb.U6, this.H0));
+            }
+            int u0 = eyb.u0(eyb.U6, this.H0);
+            if (this.Z1 && u0 == this.a2) {
+                return;
+            }
+            this.Z1 = true;
+            this.a2 = u0;
+            o0(u0);
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
-        TLRPC.Chat M0 = lj7.s1(i).M0(Long.valueOf(-m));
-        ad0Var.p(M0);
-        mf0Var.g(M0, ad0Var);
-        if (M0 == null) {
-            str = "";
-        } else {
-            str = M0.title;
-        }
-        textView.setText(str);
     }
 }

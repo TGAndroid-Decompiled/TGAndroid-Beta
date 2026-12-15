@@ -1,187 +1,198 @@
 package defpackage;
-public final class dt8 extends zy4 {
-    public static final int BOOLEAN_FIELD_NUMBER = 1;
-    public static final int BYTES_FIELD_NUMBER = 8;
-    private static final dt8 DEFAULT_INSTANCE;
-    public static final int DOUBLE_FIELD_NUMBER = 7;
-    public static final int FLOAT_FIELD_NUMBER = 2;
-    public static final int INTEGER_FIELD_NUMBER = 3;
-    public static final int LONG_FIELD_NUMBER = 4;
-    private static volatile u68 PARSER = null;
-    public static final int STRING_FIELD_NUMBER = 5;
-    public static final int STRING_SET_FIELD_NUMBER = 6;
-    private int valueCase_ = 0;
-    private Object value_;
 
-    static {
-        dt8 dt8Var = new dt8();
-        DEFAULT_INSTANCE = dt8Var;
-        zy4.j(dt8.class, dt8Var);
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.Random;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public abstract class dt8 {
+    public static final int[] a = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138};
+
+    public static void A(String str, String str2, String str3, StringBuilder sb) {
+        sb.append(str);
+        sb.append(str2);
+        sb.append(str3);
     }
 
-    public static dt8 n() {
-        return DEFAULT_INSTANCE;
-    }
-
-    public static bt8 v() {
-        return (bt8) ((xy4) DEFAULT_INSTANCE.c(5));
-    }
-
-    public final void A(int i) {
-        this.valueCase_ = 3;
-        this.value_ = Integer.valueOf(i);
-    }
-
-    public final void B(long j) {
-        this.valueCase_ = 4;
-        this.value_ = Long.valueOf(j);
-    }
-
-    public final void C(String str) {
-        this.valueCase_ = 5;
-        this.value_ = str;
-    }
-
-    public final void D(at8 at8Var) {
-        this.value_ = at8Var;
-        this.valueCase_ = 6;
-    }
-
-    @Override
-    public final Object c(int i) {
-        u68 u68Var;
-        switch (ct8.F(i)) {
-            case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new xb9(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", at8.class});
-            case 3:
-                return new dt8();
-            case 4:
-                return new xy4(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                u68 u68Var2 = PARSER;
-                if (u68Var2 == null) {
-                    synchronized (dt8.class) {
-                        u68 u68Var3 = PARSER;
-                        u68Var = u68Var3;
-                        if (u68Var3 == null) {
-                            ?? obj = new Object();
-                            PARSER = obj;
-                            u68Var = obj;
-                        }
-                    }
-                    return u68Var;
-                }
-                return u68Var2;
-            default:
-                xad.b();
-                return null;
-        }
-    }
-
-    public final boolean l() {
-        if (this.valueCase_ == 1) {
-            return ((Boolean) this.value_).booleanValue();
+    public static boolean B(Object obj) {
+        if (obj != null) {
+            return true;
         }
         return false;
     }
 
-    public final z61 m() {
-        if (this.valueCase_ == 8) {
-            return (z61) this.value_;
+    public static int C(float f, int i, int i2) {
+        return i2 - (bm.M(f) + i);
+    }
+
+    public static int D(hp5 hp5Var, float f, int i) {
+        hp5Var.getClass();
+        return bm.M(f) + i;
+    }
+
+    public static int E(float f, int i, int i2) {
+        return (i - bm.M(f)) / i2;
+    }
+
+    public static int F(int i) {
+        if (i != 0) {
+            return i - 1;
         }
-        return z61.c;
+        throw null;
     }
 
-    public final double o() {
-        if (this.valueCase_ == 7) {
-            return ((Double) this.value_).doubleValue();
+    public static int[] G(int i) {
+        int[] iArr = new int[i];
+        System.arraycopy(a, 0, iArr, 0, i);
+        return iArr;
+    }
+
+    public static int a(ax axVar) {
+        int boundLeft = axVar.getBoundLeft();
+        int boundRight = axVar.getBoundRight();
+        if (boundLeft >= 0 && boundRight >= 0 && boundRight >= boundLeft) {
+            return boundRight - boundLeft;
         }
-        return 0.0d;
+        return -1;
     }
 
-    public final float p() {
-        if (this.valueCase_ == 2) {
-            return ((Float) this.value_).floatValue();
+    public static Integer b(int i) {
+        if (i == 0) {
+            return null;
         }
-        return 0.0f;
+        return Integer.valueOf(i - 1);
     }
 
-    public final int q() {
-        if (this.valueCase_ == 3) {
-            return ((Integer) this.value_).intValue();
+    public static boolean c(int i, int i2) {
+        if (i != 0) {
+            if (i == i2) {
+                return true;
+            }
+            return false;
         }
-        return 0;
+        throw null;
     }
 
-    public final long r() {
-        if (this.valueCase_ == 4) {
-            return ((Long) this.value_).longValue();
-        }
-        return 0L;
+    public static double d(double d, double d2, double d3) {
+        return (Math.cos(d) * d2) + d3;
     }
 
-    public final String s() {
-        if (this.valueCase_ == 5) {
-            return (String) this.value_;
-        }
-        return "";
+    public static float e(Random random, float f, float f2) {
+        return (random.nextFloat() * f) + f2;
     }
 
-    public final at8 t() {
-        if (this.valueCase_ == 6) {
-            return (at8) this.value_;
-        }
-        return at8.m();
+    public static int f(float f, int i, int i2) {
+        return View.MeasureSpec.makeMeasureSpec(i - bm.M(f), i2);
     }
 
-    public final int u() {
-        switch (this.valueCase_) {
-            case 0:
-                return 9;
-            case 1:
-                return 1;
-            case 2:
-                return 2;
-            case 3:
-                return 3;
-            case 4:
-                return 4;
-            case 5:
-                return 5;
-            case 6:
-                return 6;
-            case 7:
-                return 7;
-            case 8:
-                return 8;
-            default:
-                return 0;
-        }
+    public static int g(int i, int i2, int i3, int i4) {
+        return ((i - i2) / i3) + i4;
     }
 
-    public final void w(boolean z) {
-        this.valueCase_ = 1;
-        this.value_ = Boolean.valueOf(z);
+    public static int h(hp5 hp5Var, float f, int i) {
+        hp5Var.getClass();
+        return i - bm.M(f);
     }
 
-    public final void x(z61 z61Var) {
-        this.valueCase_ = 8;
-        this.value_ = z61Var;
+    public static vy0 i(Activity activity, boolean z, int i, ayb aybVar) {
+        vy0 vy0Var = new vy0(i, aybVar, activity, z);
+        vy0Var.G();
+        return vy0Var;
     }
 
-    public final void y(double d) {
-        this.valueCase_ = 7;
-        this.value_ = Double.valueOf(d);
+    public static su2 j(String str, int i, int i2, int i3, yu2 yu2Var) {
+        ru2 e = ds1.e();
+        e.b = str;
+        e.w(i);
+        e.x(i2, i3);
+        return e.v(yu2Var);
     }
 
-    public final void z(float f) {
-        this.valueCase_ = 2;
-        this.value_ = Float.valueOf(f);
+    public static su2 k(String str, String str2, int i, yu2 yu2Var) {
+        ru2 e = ds1.e();
+        e.b = str;
+        e.c = str2;
+        e.w(i);
+        return e.v(yu2Var);
+    }
+
+    public static TextView l(FrameLayout frameLayout, TextView textView, FrameLayout.LayoutParams layoutParams, Context context) {
+        frameLayout.addView(textView, layoutParams);
+        return new TextView(context);
+    }
+
+    public static TextView m(LinearLayout linearLayout, TextView textView, LinearLayout.LayoutParams layoutParams, Context context) {
+        linearLayout.addView(textView, layoutParams);
+        return new TextView(context);
+    }
+
+    public static String n(long j, String str, String str2) {
+        return str + j + str2;
+    }
+
+    public static StringBuilder o(long j, String str, String str2) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(j);
+        sb.append(str2);
+        return sb;
+    }
+
+    public static StringBuilder p(String str, String str2, String str3) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(str2);
+        sb.append(str3);
+        return sb;
+    }
+
+    public static void q(int i, String str, String str2) {
+        lqd.f(str2, str + i);
+    }
+
+    public static void r(long j, StringBuilder sb) {
+        sb.append(j);
+        cg4.b(sb.toString());
+    }
+
+    public static void s(rm0 rm0Var, float f, float f2) {
+        rm0Var.s(f);
+        rm0Var.r(bm.M(f2));
+    }
+
+    public static void t(ViewPropertyAnimator viewPropertyAnimator, float f, long j) {
+        viewPropertyAnimator.alpha(f).setDuration(j).start();
+    }
+
+    public static void u(ViewPropertyAnimator viewPropertyAnimator, f73 f73Var, long j) {
+        viewPropertyAnimator.setInterpolator(f73Var).setDuration(j).start();
+    }
+
+    public static void v(FrameLayout frameLayout, ayb aybVar, TLRPC.TL_error tL_error, boolean z) {
+        new m41(frameLayout, aybVar).g0(tL_error, z);
+    }
+
+    public static void w(TextView textView, int i, float f) {
+        textView.setTypeface(bm.o());
+        textView.setTextSize(i, f);
+    }
+
+    public static void x(TextView textView, int i, float f, int i2, int i3) {
+        textView.setTextSize(i, f);
+        textView.setLines(i2);
+        textView.setMaxLines(i3);
+    }
+
+    public static void y(TextView textView, int i, ayb aybVar, String str, int i2) {
+        gzb.X(textView, i, aybVar);
+        textView.setText(ii6.M0(i2, str));
+    }
+
+    public static void z(String str, int i, AlertDialog$Builder alertDialog$Builder, vd vdVar) {
+        alertDialog$Builder.g(ii6.M0(i, str), vdVar);
+        alertDialog$Builder.o();
     }
 }

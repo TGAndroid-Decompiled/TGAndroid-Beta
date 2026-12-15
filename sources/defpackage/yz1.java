@@ -41,33 +41,33 @@ public final class yz1 extends AnimatorListenerAdapter {
                 chatActivityEnterView.requestLayout();
                 return;
             case 1:
-                g44 g44Var = (g44) frameLayout;
-                it8 it8Var = g44Var.r;
+                h44 h44Var = (h44) frameLayout;
+                jt8 jt8Var = h44Var.r;
                 if (b2 == 1) {
                     i = 0;
                 } else {
                     i = 8;
                 }
-                it8Var.setVisibility(i);
-                TextView textView = g44Var.h;
+                jt8Var.setVisibility(i);
+                TextView textView = h44Var.h;
                 if (b2 == 2) {
                     i2 = 0;
                 } else {
                     i2 = 8;
                 }
                 textView.setVisibility(i2);
-                TextView textView2 = g44Var.n;
+                TextView textView2 = h44Var.n;
                 if (b2 != 3) {
                     i3 = 8;
                 }
                 textView2.setVisibility(i3);
                 return;
             default:
-                ji5 ji5Var = (ji5) frameLayout;
-                if (!ji5Var.c()) {
-                    ji5Var.b(b2);
+                ki5 ki5Var = (ki5) frameLayout;
+                if (!ki5Var.c()) {
+                    ki5Var.b(b2);
                 }
-                ji5Var.e0 = null;
+                ki5Var.e0 = null;
                 return;
         }
     }
@@ -76,10 +76,10 @@ public final class yz1 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 1:
-                g44 g44Var = (g44) this.c;
-                g44Var.r.setVisibility(0);
-                g44Var.h.setVisibility(0);
-                g44Var.n.setVisibility(0);
+                h44 h44Var = (h44) this.c;
+                h44Var.r.setVisibility(0);
+                h44Var.h.setVisibility(0);
+                h44Var.n.setVisibility(0);
                 return;
             default:
                 super.onAnimationStart(animator);

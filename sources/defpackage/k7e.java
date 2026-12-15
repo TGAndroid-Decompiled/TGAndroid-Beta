@@ -1,47 +1,18 @@
 package defpackage;
-public final class k7e extends e7e {
-    public static final k7e e = new k7e(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
 
-    public k7e(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-    }
-
-    @Override
-    public final Object get(int i) {
-        hhf.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+import java.io.Closeable;
+public abstract class k7e {
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                wve.a(th, th2);
+            }
+        }
     }
 }

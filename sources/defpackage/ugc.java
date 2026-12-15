@@ -1,8 +1,10 @@
 package defpackage;
-public interface ugc {
-    void a(int i, s68 s68Var);
+public final class ugc {
+    public final String a;
+    public final byte[] b;
 
-    void c(c3c c3cVar, db4 db4Var, tgc tgcVar);
-
-    void d();
+    public ugc(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+    }
 }

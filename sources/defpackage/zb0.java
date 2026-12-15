@@ -24,13 +24,13 @@ public final class zb0 {
                 if (str3 != null) {
                     return;
                 }
-                xad.f("Null modelClass");
+                zad.f("Null modelClass");
                 throw null;
             }
-            xad.f("Null manufacturer");
+            zad.f("Null manufacturer");
             throw null;
         }
-        xad.f("Null model");
+        zad.f("Null model");
         throw null;
     }
 

@@ -46,7 +46,7 @@ public final class z90 {
         if (this.i == null) {
             sb.append(" modelClass");
         }
-        prb.b(zu2.m("Missing required properties:", sb));
+        trb.b(zu2.m("Missing required properties:", sb));
         return null;
     }
 }

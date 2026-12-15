@@ -5,33 +5,33 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
 import android.view.View;
-public final class q43 extends fic {
+public final class q43 extends hic {
     public static final int b = 0;
 
     static {
-        fic.h(new fic());
+        hic.h(new hic());
     }
 
     @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        gvb gvbVar = (gvb) view;
-        gvbVar.c(gicVar.m, gicVar.o, !gicVar.j);
-        kza kzaVar = gvbVar.a;
-        if (gicVar.m instanceof SpannableStringBuilder) {
-            kzaVar.setTextSize(1, 13.0f);
-            kzaVar.setTranslationY(bm.M(2.0f));
-            kzaVar.setTypeface(bm.q1("fonts/rmono.ttf"));
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        ivb ivbVar = (ivb) view;
+        ivbVar.c(iicVar.m, iicVar.o, !iicVar.j);
+        lza lzaVar = ivbVar.a;
+        if (iicVar.m instanceof SpannableStringBuilder) {
+            lzaVar.setTextSize(1, 13.0f);
+            lzaVar.setTranslationY(bm.M(2.0f));
+            lzaVar.setTypeface(bm.q1("fonts/rmono.ttf"));
         }
     }
 
     @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        gvb gvbVar = new gvb(yxbVar, context, true);
-        ezb.h(cyb.X5, yxbVar, gvbVar);
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        ivb ivbVar = new ivb(aybVar, context, true);
+        gzb.h(eyb.X5, aybVar, ivbVar);
         Drawable mutate = context.getDrawable(2131232113).mutate();
-        ezb.x(gvbVar, mutate, cyb.F6, yxbVar, PorterDuff.Mode.MULTIPLY);
-        gvbVar.setImage(mutate);
-        gvbVar.setImageClickListener(new fd1(this, context, gvbVar));
-        return gvbVar;
+        gzb.x(ivbVar, mutate, eyb.F6, aybVar, PorterDuff.Mode.MULTIPLY);
+        ivbVar.setImage(mutate);
+        ivbVar.setImageClickListener(new fd1(this, context, ivbVar));
+        return ivbVar;
     }
 }

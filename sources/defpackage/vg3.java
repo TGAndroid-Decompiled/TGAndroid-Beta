@@ -23,7 +23,7 @@ public final class vg3 implements Callable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                return ((wg3) obj3).a.submit(new ty2((Callable) obj2, (xi9) obj, (byte) 28));
+                return ((wg3) obj3).a.submit(new ty2((Callable) obj2, (yi9) obj, (byte) 28));
             default:
                 return DictationLid.e((byte[]) obj3, (int[]) obj2, (String) obj);
         }

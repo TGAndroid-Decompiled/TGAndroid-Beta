@@ -1,60 +1,47 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Build;
-import android.widget.FrameLayout;
-import org.telegram.ui.LaunchActivity;
-public final class ce5 extends FrameLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final uf5 e;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class ce5 implements TextWatcher {
+    public final vf5 a;
 
-    public ce5(uf5 uf5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.e = uf5Var;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public ce5(vf5 vf5Var) {
+        this.a = vf5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        uf5 uf5Var = this.e;
-        de5 de5Var = uf5Var.u1;
-        float y = de5Var.getY() + de5Var.getMeasuredHeight();
-        qb4 qb4Var = uf5Var.m5;
-        RectF rectF = this.a;
-        rectF.set(0.0f, y - qb4Var.f, getMeasuredWidth(), getMeasuredHeight());
-        RectF rectF2 = this.b;
-        rectF2.set(0.0f, de5Var.getY() + de5Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        float y2 = de5Var.getY() + de5Var.getMeasuredHeight();
-        RectF rectF3 = this.c;
-        rectF3.set(0.0f, (de5Var.getY() + de5Var.getMeasuredHeight()) - qb4Var.f, getMeasuredWidth(), y2);
-        int i = Build.VERSION.SDK_INT;
-        Paint paint = this.d;
-        if (i >= 29 && uf5Var.C4 != null && canvas.isHardwareAccelerated()) {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF, paint);
-            canvas.save();
-            canvas.clipRect(rectF);
-            canvas.translate(-getX(), -getY());
-            float f = uf5Var.D4;
-            canvas.scale(f, f);
-            canvas.drawRenderNode(uf5Var.C4);
-            canvas.restore();
-            paint.setColor(234881023);
-            canvas.drawRect(rectF2, paint);
+    public final void afterTextChanged(Editable editable) {
+        String str;
+        int i;
+        vf5 vf5Var = this.a;
+        jo joVar = vf5Var.B1;
+        vf5Var.l5.a(TextUtils.isEmpty(editable), true);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        int i2 = vf5Var.S1;
+        if (codePointCount + 25 > i2) {
+            str = String.valueOf(i2 - codePointCount);
         } else {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF3, paint);
-            paint.setColor(hp2.k(234881023, -14933463));
-            canvas.drawRect(rectF2, paint);
+            str = null;
         }
-        super.dispatchDraw(canvas);
+        joVar.a();
+        joVar.setText(str);
+        if (codePointCount >= i2) {
+            i = -1280137;
+        } else {
+            i = -1;
+        }
+        joVar.setTextColor(i);
+        if (codePointCount > i2) {
+            gy0.APP_ERROR.a();
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

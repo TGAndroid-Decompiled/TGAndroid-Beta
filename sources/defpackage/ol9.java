@@ -2,35 +2,20 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class ol9 extends LinearLayout {
-    public final TextView a;
+public final class ol9 extends hic {
+    public static final int b = 0;
 
-    public ol9(Context context, yxb yxbVar) {
-        super(context);
-        setOrientation(1);
-        mf0 mf0Var = new mf0(context);
-        mf0Var.setImageDrawable(new db9(2131624318, bm.M(130.0f), bm.M(130.0f)));
-        addView(mf0Var, h3f.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ezb.X(textView, cyb.u6, yxbVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, h3f.t(-1, -2, 7, 12, 12, 12, 24));
+    static {
+        hic.h(new hic());
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = bm.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        ((pl9) view).set(iicVar.m);
     }
 
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new pl9(context, aybVar);
     }
 }

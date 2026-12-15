@@ -1,7 +1,7 @@
 package defpackage;
 
 import com.google.android.gms.common.api.Status;
-public final class bf1 implements hf8 {
+public final class bf1 implements if8 {
     public final byte a;
 
     public bf1(byte b) {

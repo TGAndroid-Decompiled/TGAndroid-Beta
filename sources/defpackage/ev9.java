@@ -1,22 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class ev9 {
-    public final TL_iv.PageBlock a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
+import android.content.Context;
+import android.view.View;
+public final class ev9 extends hic {
+    public static final int b = 0;
 
-    public ev9(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        this.a = pageBlock;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = z2;
+    static {
+        hic.h(new hic());
     }
 
-    public ev9(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, false, false);
+    @Override
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        ((gv9) view).d((wl0) iicVar.H, (dv9) iicVar.I, iicVar.s);
+    }
+
+    @Override
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        gv9 gv9Var = new gv9(context, aybVar);
+        gv9Var.setBackground(new rp9(eyb.u0(eyb.X5, aybVar)));
+        return gv9Var;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

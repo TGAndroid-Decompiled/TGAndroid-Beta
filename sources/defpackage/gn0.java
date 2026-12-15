@@ -256,7 +256,7 @@ public final class gn0 {
             paint = null;
         }
         if (c != null && z) {
-            c.setAlpha((int) io4.y(1.0f, this.f, 255.0f, 1.0f));
+            c.setAlpha((int) jo4.y(1.0f, this.f, 255.0f, 1.0f));
         }
         if (paint != null) {
             paint.setAlpha(255);

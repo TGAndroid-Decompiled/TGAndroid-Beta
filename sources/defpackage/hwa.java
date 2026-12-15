@@ -1,11 +1,12 @@
 package defpackage;
 public final class hwa {
-    public float a;
-    public float b;
-    public boolean c;
+    public static final hwa b;
+    public final xl4 a = new xl4((byte) 1);
 
-    public hwa(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    static {
+        hwa hwaVar = new hwa();
+        synchronized (hwa.class) {
+            b = hwaVar;
+        }
     }
 }

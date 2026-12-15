@@ -1,35 +1,39 @@
 package defpackage;
+public final class qs3 implements a69 {
+    public static final Object c = new Object();
+    public volatile a69 a;
+    public volatile Object b;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class qs3 extends vh0 {
-    public vs3 d;
-
-    @Override
-    public final ig9 a() {
-        vs3 vs3Var = new vs3(dlc.t0, this.a);
-        this.d = vs3Var;
-        vs3Var.r = this;
-        return vs3Var;
+    public static a69 a(a69 a69Var) {
+        if (a69Var instanceof qs3) {
+            return a69Var;
+        }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = a69Var;
+        return obj;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        vs3 vs3Var = this.d;
-        Context context = getContext();
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        ArrayList arrayList = vs3Var.f;
-        xs3 xs3Var = new xs3(context, vs3Var.c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            xs3Var.a((ws3) arrayList.get(i4));
-            xs3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight, Integer.MIN_VALUE));
-            ((ws3) arrayList.get(i4)).e = i3;
-            i3 += xs3Var.getMeasuredHeight();
+    public final Object mo22get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.mo22get();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
+                }
+            }
+            return obj;
         }
-        vs3Var.n = i3;
+        return obj2;
     }
 }

@@ -12,34 +12,34 @@ import java.util.Locale;
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
-public final class at0 extends FrameLayout implements xbd, hp5 {
+public final class at0 extends FrameLayout implements zbd, ip5 {
     public boolean E;
     public boolean F;
     public boolean G;
     public final int a;
     public final long b;
-    public final yxb c;
+    public final ayb c;
     public final ws0 d;
-    public final ybd e;
+    public final acd e;
     public final jd f;
     public final wb h;
     public final FrameLayout n;
     public final o61 r;
     public final int s;
-    public tbd w;
+    public vbd w;
     public final Rect x;
     public int y;
 
-    public at0(Context context, int i, long j, yxb yxbVar, ws0 ws0Var) {
+    public at0(Context context, int i, long j, ayb aybVar, ws0 ws0Var) {
         super(context);
         this.x = new Rect();
         this.F = true;
         this.a = i;
         this.b = j;
-        this.c = yxbVar;
+        this.c = aybVar;
         this.d = ws0Var;
-        this.e = new ybd(this, bm.p);
-        this.s = cyb.u0(cyb.X5, yxbVar);
+        this.e = new acd(this, bm.p);
+        this.s = eyb.u0(eyb.X5, aybVar);
         jd jdVar = new jd(context, ws0Var);
         this.f = jdVar;
         jdVar.setFillViewport(true);
@@ -48,20 +48,20 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
         wb wbVar = new wb((byte) 2, context, this);
         this.h = wbVar;
         jdVar.addView(wbVar, new FrameLayout.LayoutParams(-1, -2));
-        addView(jdVar, h3f.c(-1.0f, -1));
+        addView(jdVar, j3f.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.n = frameLayout;
-        o61 i2 = j4c.i(24, yxbVar, context, true);
+        o61 i2 = l4c.i(24, aybVar, context, true);
         this.r = i2;
         i2.setOnClickListener(new k1(this, (byte) 23));
-        frameLayout.addView(i2, h3f.d(-1, 48.0f, 119, 16.0f, 12.0f, 16.0f, 12.0f));
-        addView(frameLayout, h3f.e(-1, -2, 80));
+        frameLayout.addView(i2, j3f.d(-1, 48.0f, 119, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(frameLayout, j3f.e(-1, -2, 80));
         k();
     }
 
     @Override
-    public final void a(sob sobVar, RectF rectF) {
-        sobVar.b = true;
+    public final void a(vob vobVar, RectF rectF) {
+        vobVar.b = true;
     }
 
     @Override
@@ -71,23 +71,23 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
 
     public final void c() {
         g();
-        tbd tbdVar = this.w;
-        if (tbdVar != null) {
-            kbd g = nbd.g(tbdVar);
+        vbd vbdVar = this.w;
+        if (vbdVar != null) {
+            mbd g = pbd.g(vbdVar);
             if (g != null) {
                 g.p = null;
             }
-            tbd tbdVar2 = this.w;
-            kbd g2 = nbd.g(tbdVar2);
+            vbd vbdVar2 = this.w;
+            mbd g2 = pbd.g(vbdVar2);
             if (g2 != null && g2.o) {
-                nbd.i();
+                pbd.i();
                 g2.p = null;
-                nbd.a.remove(g2.a);
-                tbdVar2.n();
-                tbdVar2.f = null;
-                tbdVar2.g = null;
-                tbdVar2.d = null;
-                nbd.F();
+                pbd.a.remove(g2.a);
+                vbdVar2.n();
+                vbdVar2.f = null;
+                vbdVar2.g = null;
+                vbdVar2.d = null;
+                pbd.F();
             }
             this.w = null;
         }
@@ -117,13 +117,13 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
             this.G = true;
             this.w.m(getWidth());
             i();
-            tbd tbdVar = this.w;
-            int[] iArr = ecd.a;
-            yxb yxbVar = this.c;
-            if (yxbVar != null) {
-                o = yxbVar.a();
+            vbd vbdVar = this.w;
+            int[] iArr = gcd.a;
+            ayb aybVar = this.c;
+            if (aybVar != null) {
+                o = aybVar.a();
             } else {
-                o = cyb.I.o();
+                o = eyb.I.o();
             }
             try {
                 JSONObject jSONObject = new JSONObject();
@@ -133,28 +133,28 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
                     str = "light";
                 }
                 jSONObject.put("colorScheme", str);
-                JSONObject u = fy0.u(yxbVar, true);
+                JSONObject u = fy0.u(aybVar, true);
                 if (u != null) {
                     jSONObject.put("params", u);
                 }
-                JSONObject f = ecd.f();
+                JSONObject f = gcd.f();
                 f.put("padding", "8px 16px");
                 jSONObject.put("text", f);
                 d = jSONObject.toString();
             } catch (Exception e) {
-                bg4.g(e, true);
-                d = ecd.d(o);
+                cg4.g(e, true);
+                d = gcd.d(o);
             }
-            tbdVar.k(d);
-            tbd tbdVar2 = this.w;
-            ybd ybdVar = this.e;
-            ybdVar.b(tbdVar2);
-            ybdVar.q(true);
-            kbd g = nbd.g(this.w);
+            vbdVar.k(d);
+            vbd vbdVar2 = this.w;
+            acd acdVar = this.e;
+            acdVar.b(vbdVar2);
+            acdVar.q(true);
+            mbd g = pbd.g(this.w);
             if (g != null) {
                 g.p = this;
             }
-            nbd.u(this.w);
+            pbd.u(this.w);
             wb wbVar = this.h;
             wbVar.requestLayout();
             wbVar.invalidate();
@@ -164,12 +164,12 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
     public final void g() {
         if (this.G) {
             this.G = false;
-            ybd ybdVar = this.e;
-            ybdVar.q(false);
-            ybdVar.r();
-            tbd tbdVar = this.w;
-            if (tbdVar != null) {
-                nbd.r(tbdVar);
+            acd acdVar = this.e;
+            acdVar.q(false);
+            acdVar.r();
+            vbd vbdVar = this.w;
+            if (vbdVar != null) {
+                pbd.r(vbdVar);
             }
         }
     }
@@ -191,7 +191,7 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
     public final void i() {
         if (this.w != null && getHeight() > 0) {
             float f = bm.p;
-            tbd tbdVar = this.w;
+            vbd vbdVar = this.w;
             Rect rect = this.x;
             float f2 = rect.top / f;
             float f3 = rect.bottom / f;
@@ -200,14 +200,14 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
             float f6 = this.y / f;
             float M = bm.M(72.0f) / f;
             float height = getHeight() / f;
-            synchronized (tbdVar) {
+            synchronized (vbdVar) {
                 String format = String.format(Locale.US, "{\"device\":{\"top\":%.2f,\"right\":%.2f,\"bottom\":%.2f,\"left\":%.2f},\"content\":{\"top\":%.2f,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":0},\"viewportHeight\":%.2f}", Float.valueOf(f2), Float.valueOf(f5), Float.valueOf(f3), Float.valueOf(f4), Float.valueOf(f6), Float.valueOf(M), Float.valueOf(height));
-                if (format.equals(tbdVar.w)) {
+                if (format.equals(vbdVar.w)) {
                     return;
                 }
-                tbdVar.w = format;
-                tbdVar.x = true;
-                bm.f3(new sbd(tbdVar, (byte) 1));
+                vbdVar.w = format;
+                vbdVar.x = true;
+                bm.f3(new ubd(vbdVar, (byte) 1));
             }
         }
     }
@@ -226,12 +226,12 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
             zs0 zs0Var2 = ws0Var.a;
             TLRPC.User X1 = zs0Var2.getMessagesController().X1(Long.valueOf(zs0Var2.a));
             if (X1 != null && X1.bot_has_main_app) {
-                M0 = hi6.M0(2131746350, null);
+                M0 = ii6.M0(2131746350, null);
             } else {
-                M0 = hi6.M0(2131752987, null);
+                M0 = ii6.M0(2131752987, null);
             }
         } else {
-            M0 = hi6.M0(2131744475, null);
+            M0 = ii6.M0(2131744475, null);
         }
         this.r.i(M0, false, true);
     }
@@ -253,9 +253,9 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        tbd tbdVar = this.w;
-        if (tbdVar != null && this.G) {
-            tbdVar.m(i);
+        vbd vbdVar = this.w;
+        if (vbdVar != null && this.G) {
+            vbdVar.m(i);
             i();
         }
         bm.f3(new uz(this, (byte) 27));
@@ -282,8 +282,8 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
     }
 
     public void setWidget(TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        tbd tbdVar;
-        ConcurrentHashMap concurrentHashMap = nbd.a;
+        vbd vbdVar;
+        ConcurrentHashMap concurrentHashMap = pbd.a;
         if (tL_botProfileWidget != null && tL_botProfileWidget.payload != null) {
             StringBuilder sb = new StringBuilder("tg-widget:profile/");
             int i = this.a;
@@ -297,26 +297,26 @@ public final class at0 extends FrameLayout implements xbd, hp5 {
             sb.append(tL_botProfileWidget.can_query ? 1 : 0);
             sb.append(tL_botProfileWidget.background_query ? 1 : 0);
             String sb2 = sb.toString();
-            ConcurrentHashMap concurrentHashMap2 = nbd.a;
-            kbd kbdVar = (kbd) concurrentHashMap2.get(sb2);
-            if (kbdVar == null) {
-                kbd kbdVar2 = new kbd(sb2, i, j, tL_botProfileWidget);
-                concurrentHashMap2.put(sb2, kbdVar2);
-                zl7 a0 = zl7.a0(kbdVar2.b);
-                a0.a.b(new r8d(a0, kbdVar2, (byte) 9));
+            ConcurrentHashMap concurrentHashMap2 = pbd.a;
+            mbd mbdVar = (mbd) concurrentHashMap2.get(sb2);
+            if (mbdVar == null) {
+                mbd mbdVar2 = new mbd(sb2, i, j, tL_botProfileWidget);
+                concurrentHashMap2.put(sb2, mbdVar2);
+                am7 a0 = am7.a0(mbdVar2.b);
+                a0.a.b(new j8d(a0, mbdVar2, (byte) 10));
             } else {
-                kbdVar.s = tL_botProfileWidget.public_data_hash;
-                nbd.a(kbdVar, nbd.D(tL_botProfileWidget.chat_data), nbd.D(tL_botProfileWidget.public_data));
+                mbdVar.s = tL_botProfileWidget.public_data_hash;
+                pbd.a(mbdVar, pbd.D(tL_botProfileWidget.chat_data), pbd.D(tL_botProfileWidget.public_data));
             }
-            tbdVar = nbd.h(sb2);
+            vbdVar = pbd.h(sb2);
         } else {
-            tbdVar = null;
+            vbdVar = null;
         }
-        if (tbdVar == this.w) {
+        if (vbdVar == this.w) {
             return;
         }
         c();
-        this.w = tbdVar;
+        this.w = vbdVar;
         f();
     }
 

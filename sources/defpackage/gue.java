@@ -1,41 +1,110 @@
 package defpackage;
-public abstract class gue {
-    public static final void a(jc1 jc1Var, qz2 qz2Var, boolean z) {
-        Object g;
-        djc djcVar;
-        Object r = jc1Var.r();
-        Throwable f = jc1Var.f(r);
-        if (f != null) {
-            g = new an9(f);
-        } else {
-            g = jc1Var.g(r);
+
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class gue extends AbstractList implements c5f {
+    public boolean a = true;
+
+    @Override
+    public boolean add(Object obj) {
+        h();
+        return super.add(obj);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
+    }
+
+    @Override
+    public void clear() {
+        h();
+        super.clear();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (z) {
-            qz2Var.getClass();
-            xr3 xr3Var = (xr3) qz2Var;
-            rz2 rz2Var = xr3Var.e;
-            Object obj = xr3Var.h;
-            d03 context = rz2Var.getContext();
-            Object c = etd.c(context, obj);
-            if (c != etd.a) {
-                djcVar = dpe.c(rz2Var, context, c);
-            } else {
-                djcVar = null;
-            }
-            try {
-                rz2Var.resumeWith(g);
-                if (djcVar != null && !djcVar.S()) {
-                    return;
-                }
-                etd.a(context, c);
-                return;
-            } catch (Throwable th) {
-                if (djcVar == null || djcVar.S()) {
-                    etd.a(context, c);
-                }
-                throw th;
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
             }
         }
-        qz2Var.resumeWith(g);
+        return true;
+    }
+
+    public final void h() {
+        if (this.a) {
+            return;
+        }
+        zad.b();
+    }
+
+    @Override
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        h();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public final boolean zza() {
+        return this.a;
+    }
+
+    @Override
+    public final void zzb() {
+        this.a = false;
+    }
+
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
     }
 }

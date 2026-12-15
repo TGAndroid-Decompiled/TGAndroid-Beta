@@ -2,56 +2,42 @@ package defpackage;
 
 import android.view.WindowInsets;
 public class hdd extends gdd {
-    public uw5 o;
-    public uw5 p;
-    public uw5 q;
+    public vw5 n;
 
-    public hdd(ndd nddVar, WindowInsets windowInsets) {
-        super(nddVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
+    public hdd(pdd pddVar, WindowInsets windowInsets) {
+        super(pddVar, windowInsets);
+        this.n = null;
     }
 
     @Override
-    public uw5 h() {
-        uw5 uw5Var = this.p;
-        if (uw5Var == null) {
-            uw5 c = uw5.c(this.c.getMandatorySystemGestureInsets());
-            this.p = c;
-            return c;
+    public pdd b() {
+        return pdd.h(null, this.c.consumeStableInsets());
+    }
+
+    @Override
+    public pdd c() {
+        return pdd.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override
+    public final vw5 i() {
+        vw5 vw5Var = this.n;
+        if (vw5Var == null) {
+            WindowInsets windowInsets = this.c;
+            vw5 b = vw5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            this.n = b;
+            return b;
         }
-        return uw5Var;
+        return vw5Var;
     }
 
     @Override
-    public uw5 j() {
-        uw5 uw5Var = this.o;
-        if (uw5Var == null) {
-            uw5 c = uw5.c(this.c.getSystemGestureInsets());
-            this.o = c;
-            return c;
-        }
-        return uw5Var;
+    public boolean n() {
+        return this.c.isConsumed();
     }
 
     @Override
-    public uw5 l() {
-        uw5 uw5Var = this.q;
-        if (uw5Var == null) {
-            uw5 c = uw5.c(this.c.getTappableElementInsets());
-            this.q = c;
-            return c;
-        }
-        return uw5Var;
-    }
-
-    @Override
-    public ndd m(int i, int i2, int i3, int i4) {
-        return ndd.h(null, this.c.inset(i, i2, i3, i4));
-    }
-
-    @Override
-    public void s(uw5 uw5Var) {
+    public void s(vw5 vw5Var) {
+        this.n = vw5Var;
     }
 }

@@ -3,32 +3,33 @@ package defpackage;
 import android.util.Pair;
 public final class h67 implements Runnable {
     public final byte a;
-    public final j67 b;
+    public final k67 b;
     public final Pair c;
-    public final bh6 d;
-    public final oz6 e;
+    public final pz6 d;
 
-    public h67(j67 j67Var, Pair pair, bh6 bh6Var, oz6 oz6Var, byte b) {
+    public h67(k67 k67Var, Pair pair, pz6 pz6Var, byte b) {
         this.a = b;
-        this.b = j67Var;
+        this.b = k67Var;
         this.c = pair;
-        this.d = bh6Var;
-        this.e = oz6Var;
+        this.d = pz6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        oz6 oz6Var = this.e;
-        bh6 bh6Var = this.d;
+        pz6 pz6Var = this.d;
         Pair pair = this.c;
-        j67 j67Var = this.b;
+        k67 k67Var = this.b;
         switch (b) {
             case 0:
-                j67Var.b.i.s(((Integer) pair.first).intValue(), (z57) pair.second, bh6Var, oz6Var);
+                zc3 zc3Var = k67Var.b.i;
+                int intValue = ((Integer) pair.first).intValue();
+                a67 a67Var = (a67) pair.second;
+                a67Var.getClass();
+                zc3Var.k(intValue, a67Var, pz6Var);
                 return;
             default:
-                j67Var.b.i.u(((Integer) pair.first).intValue(), (z57) pair.second, bh6Var, oz6Var);
+                k67Var.b.i.i(((Integer) pair.first).intValue(), (a67) pair.second, pz6Var);
                 return;
         }
     }

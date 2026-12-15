@@ -1,323 +1,256 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Looper;
 import java.util.ArrayList;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Intro;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class xb5 extends e implements nv7 {
-    public eva a;
-    public wjc b;
-    public d61 c;
-    public final int[] d;
-    public final String[] e;
-    public boolean f;
-    public int h;
-    public TL_account.TL_businessGreetingMessage n;
-    public boolean r;
-    public boolean s;
-    public int w;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.web.HttpGetFileTask;
+import org.webrtc.VideoFrame;
+public final class xb5 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public xb5() {
-        super(null);
-        int[] iArr = {7, 14, 21, 28};
-        this.d = iArr;
-        this.h = -4;
-        this.w = 7;
-        this.e = new String[iArr.length];
-        int i = 0;
-        while (true) {
-            int[] iArr2 = this.d;
-            if (i < iArr2.length) {
-                this.e[i] = hi6.G(iArr2[i], "DaysSchedule", new Object[0]);
-                i++;
-            } else {
+    public xb5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run() {
+        iy5 iy5Var;
+        EGLDisplay eGLDisplay;
+        EGLSurface eGLSurface;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yb5 yb5Var = (yb5) obj;
+                yb5Var.b.h3.O(true);
+                yb5Var.a0(true);
                 return;
-            }
-        }
-    }
-
-    public final void a0(boolean z) {
-        if (this.a == null) {
-            return;
-        }
-        this.a.a(c0(), z);
-    }
-
-    public final void b0(ArrayList arrayList, rjc rjcVar) {
-        String M0 = hi6.M0(2131752750, null);
-        String M02 = hi6.M0(2131752748, null);
-        gic gicVar = new gic(2);
-        gicVar.m = M0;
-        gicVar.p = M02;
-        gicVar.n = "RestrictedEmoji";
-        gicVar.o = "👋";
-        arrayList.add(gicVar);
-        gic i = gic.i(1, hi6.M0(2131752744, null));
-        i.N(this.r);
-        arrayList.add(i);
-        arrayList.add(gic.E(null));
-        if (this.r) {
-            ca9 d = da9.f(this.currentAccount).d("hello");
-            if (d != null) {
-                gic gicVar2 = new gic(17);
-                gicVar2.H = d;
-                arrayList.add(gicVar2);
-            } else {
-                gic c = gic.c(2, 2131232031, hi6.M0(2131752749, null));
-                c.r = true;
-                arrayList.add(c);
-            }
-            arrayList.add(gic.E(null));
-            arrayList.add(gic.v(hi6.M0(2131752663, null)));
-            gic y = gic.y(3, hi6.M0(2131752756, null));
-            y.N(this.s);
-            arrayList.add(y);
-            gic y2 = gic.y(4, hi6.M0(2131752751, null));
-            y2.N(!this.s);
-            arrayList.add(y2);
-            arrayList.add(gic.E(null));
-            this.c.a(arrayList, rjcVar, true);
-            arrayList.add(gic.E(hi6.M0(2131752745, null)));
-            arrayList.add(gic.v(hi6.M0(2131752747, null)));
-            int i2 = 0;
-            while (true) {
-                int[] iArr = this.d;
-                if (i2 < iArr.length) {
-                    if (iArr[i2] == this.w) {
-                        break;
+            case 1:
+                gc5 gc5Var = (gc5) obj;
+                gc5Var.p = false;
+                if (gc5Var.e != 0) {
+                    gc5Var.j();
+                    if (gc5Var.q) {
+                        gc5Var.q = false;
+                        gc5Var.b();
+                        return;
                     }
-                    i2++;
-                } else {
-                    i2 = -1;
-                    break;
+                    if (gc5Var.e == 3) {
+                        gc5Var.d();
+                    } else {
+                        gc5Var.c();
+                    }
+                    gc5Var.a.invalidate();
+                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) gc5Var.b.a;
+                    boolean z = ChatAttachAlertPhotoLayout.W1;
+                    chatAttachAlertPhotoLayout.X0();
+                    chatAttachAlertPhotoLayout.o();
+                    return;
                 }
-            }
-            bi3 bi3Var = new bi3(this, (byte) 17);
-            gic gicVar3 = new gic(14);
-            gicVar3.q = this.e;
-            gicVar3.A = i2;
-            gicVar3.D = bi3Var;
-            gicVar3.C = -1L;
-            arrayList.add(gicVar3);
-            arrayList.add(gic.E(hi6.M0(2131752746, null)));
-        }
-    }
-
-    public final boolean c0() {
-        boolean z;
-        d61 d61Var;
-        if (this.f) {
-            boolean z2 = this.r;
-            TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = this.n;
-            if (tL_businessGreetingMessage != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z2 != z || (z2 && tL_businessGreetingMessage != null && (tL_businessGreetingMessage.no_activity_days != this.w || tL_businessGreetingMessage.recipients.exclude_selected != this.s || ((d61Var = this.c) != null && d61Var.g())))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final View createView(Context context) {
-        TL_account.TL_businessRecipients tL_businessRecipients;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(hi6.M0(2131752750, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 23));
-        this.a = this.simpleActionBar.C(1, hi6.M0(2131745586, null), null, null);
-        a0(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        d61 d61Var = new d61(this, new wb5(this, (byte) 0));
-        this.c = d61Var;
-        d61Var.n = true;
-        TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = this.n;
-        if (tL_businessGreetingMessage == null) {
-            tL_businessRecipients = null;
-        } else {
-            tL_businessRecipients = tL_businessGreetingMessage.recipients;
-        }
-        d61Var.j(tL_businessRecipients);
-        wjc wjcVar = new wjc(this, new gy4(this, (byte) 9), new vb5(this, (byte) 2), null);
-        this.b = wjcVar;
-        wjcVar.y1();
-        this.b.setSectionsDrawBackground(true);
-        wjc wjcVar2 = this.b;
-        wjcVar2.h3.r = false;
-        frameLayout.addView(wjcVar2, h3f.c(-1.0f, -1));
-        e0();
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    public final void d0() {
-        if (!this.a.y.f) {
-            if (!c0()) {
-                finishFragment();
                 return;
-            }
-            ca9 d = da9.f(this.currentAccount).d("hello");
-            if (this.r) {
-                if (d == null) {
-                    gy0.APP_ERROR.a();
-                    View I1 = this.b.I1(2);
-                    int i = -this.h;
-                    this.h = i;
-                    bm.D3(i, I1, null);
+            case 2:
+                gf5 gf5Var = (gf5) obj;
+                vf5 vf5Var = gf5Var.f;
+                td5 td5Var = vf5Var.h1;
+                tt5 tt5Var = gf5Var.d;
+                if (tt5Var != null) {
+                    td5Var.L0 = tt5Var;
+                    td5Var.r1 = null;
+                    td5Var.s1 = null;
+                    gf5Var.d = null;
+                }
+                TLRPC.Chat M0 = mj7.s1(vf5Var.j1.a).M0(Long.valueOf(-gf5Var.e));
+                tt5 a = tt5.a(0, M0);
+                tt5 a2 = tt5.a(1, M0);
+                if (tt5.e(gf5Var.b) == null) {
+                    a2 = tt5.e(gf5Var.c);
+                }
+                td5Var.setCreateThumbFromParent(false);
+                td5Var.H(null, a, a2, true);
+                gf5Var.c = null;
+                gf5Var.b = null;
+                bm.Y3(vf5Var.F1);
+                gf5Var.a(1.0f);
+                return;
+            case 3:
+                wb wbVar = ((jf5) obj).g;
+                if (wbVar != null) {
+                    wbVar.invalidate();
                     return;
-                } else if (!this.c.k(this.b)) {
+                }
+                return;
+            case 4:
+                ((xf5) obj).invalidate();
+                return;
+            case 5:
+                hg5 hg5Var = (hg5) obj;
+                GroupCallMessage groupCallMessage = hg5Var.I;
+                if (groupCallMessage != null) {
+                    hg5Var.a.a(groupCallMessage.isSendDelayed(), true);
+                    hg5Var.b.a(hg5Var.I.isSendError(), true);
                     return;
                 }
-            }
-            this.a.b(true);
-            TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-            TL_account.updateBusinessGreetingMessage updatebusinessgreetingmessage = new TL_account.updateBusinessGreetingMessage();
-            if (this.r) {
-                TL_account.TL_inputBusinessGreetingMessage tL_inputBusinessGreetingMessage = new TL_account.TL_inputBusinessGreetingMessage();
-                updatebusinessgreetingmessage.message = tL_inputBusinessGreetingMessage;
-                tL_inputBusinessGreetingMessage.shortcut_id = d.a;
-                tL_inputBusinessGreetingMessage.recipients = this.c.e();
-                updatebusinessgreetingmessage.message.no_activity_days = this.w;
-                updatebusinessgreetingmessage.flags |= 1;
-                if (Y1 != null) {
-                    Y1.flags2 |= 4;
-                    TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = new TL_account.TL_businessGreetingMessage();
-                    Y1.business_greeting_message = tL_businessGreetingMessage;
-                    tL_businessGreetingMessage.shortcut_id = d.a;
-                    tL_businessGreetingMessage.recipients = this.c.f();
-                    Y1.business_greeting_message.no_activity_days = this.w;
+                return;
+            case 6:
+                ((wg5) obj).requestLayout();
+                return;
+            case 7:
+                ((dh5) obj).h(true);
+                return;
+            case 8:
+                mh5 mh5Var = (mh5) obj;
+                int i = mh5.W;
+                nh5 nh5Var = mh5Var.V;
+                kh5 kh5Var = nh5Var.b;
+                if (kh5Var != null) {
+                    if (kh5Var.a.contains(mh5Var) || nh5Var.b.c.contains(mh5Var)) {
+                        nh5Var.b.i(false);
+                        return;
+                    }
+                    return;
                 }
-            } else if (Y1 != null) {
-                Y1.flags2 &= -5;
-                Y1.business_greeting_message = null;
-            }
-            getConnectionsManager().sendRequest(updatebusinessgreetingmessage, new r75(this, (byte) 1));
-            getMessagesStorage().p2(Y1, false);
-        }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        rjc rjcVar;
-        if (i == rv7.H1) {
-            wjc wjcVar = this.b;
-            if (wjcVar != null && (rjcVar = wjcVar.h3) != null) {
-                rjcVar.O(true);
-            }
-            a0(true);
-        } else if (i == rv7.G0) {
-            e0();
-        }
-    }
-
-    public final void e0() {
-        boolean z;
-        int i;
-        boolean z2;
-        rjc rjcVar;
-        TL_account.TL_businessRecipients tL_businessRecipients;
-        if (this.f) {
-            return;
-        }
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        if (Y1 == null) {
-            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
-            return;
-        }
-        TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = Y1.business_greeting_message;
-        this.n = tL_businessGreetingMessage;
-        if (tL_businessGreetingMessage != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.r = z;
-        if (tL_businessGreetingMessage != null) {
-            i = tL_businessGreetingMessage.no_activity_days;
-        } else {
-            i = 7;
-        }
-        this.w = i;
-        if (tL_businessGreetingMessage != null) {
-            z2 = tL_businessGreetingMessage.recipients.exclude_selected;
-        } else {
-            z2 = true;
-        }
-        this.s = z2;
-        d61 d61Var = this.c;
-        if (d61Var != null) {
-            if (tL_businessGreetingMessage == null) {
-                tL_businessRecipients = null;
-            } else {
-                tL_businessRecipients = tL_businessGreetingMessage.recipients;
-            }
-            d61Var.j(tL_businessRecipients);
-        }
-        wjc wjcVar = this.b;
-        if (wjcVar != null && (rjcVar = wjcVar.h3) != null) {
-            rjcVar.O(true);
-        }
-        a0(true);
-        this.f = true;
-    }
-
-    @Override
-    public final dg9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onBackPressed(boolean z) {
-        if (c0()) {
-            if (z) {
-                if (!this.r) {
-                    d0();
-                    return false;
+                return;
+            case 9:
+                xh5 xh5Var = (xh5) obj;
+                xh5Var.Q0 = null;
+                xh5Var.setVisibleParticipant(true);
+                return;
+            case 10:
+                hj5 hj5Var = (hj5) obj;
+                hj5Var.x = null;
+                hj5Var.y = null;
+                hj5Var.E = null;
+                hj5Var.F = null;
+                hj5Var.H = null;
+                hj5Var.G = null;
+                hj5Var.I = 0.0d;
+                hj5Var.f0(false, true);
+                hj5Var.d.n(null, null, hj5Var.r, null);
+                hj5Var.f.setAnimation(hj5Var.Q);
+                hj5Var.Q.I(0);
+                return;
+            case 11:
+                zu2.u(null, 2131749099, m41.b0(((rj5) obj).c), 2131624000, 36);
+                return;
+            case 12:
+                vl3 vl3Var = ((b6a) ((ol5) obj)).f0;
+                if (!vl3Var.x0.canScrollVertically(-1)) {
+                    vl3Var.w0.g1(0, 0);
+                    return;
                 }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = hi6.M0(2131743393, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = hi6.M0(2131752743, null);
-                alertDialog$Builder.j(hi6.M0(2131754201, null), new vb5(this, (byte) 0));
-                alertDialog$Builder.g(hi6.M0(2131747222, null), new vb5(this, (byte) 1));
-                showDialog(deVar);
-            }
-            return false;
+                return;
+            case 13:
+                ((sm5) obj).b.a();
+                return;
+            case 14:
+                ln0 ln0Var = (ln0) obj;
+                Utilities.g.b(new pj4(ln0Var, new ArrayList(((ym5) ln0Var.c).f), ((ym5) ln0Var.c).r, (byte) 22));
+                return;
+            case 15:
+                ((xl4) obj).w();
+                return;
+            case 16:
+                HttpGetFileTask.b((HttpGetFileTask) obj);
+                return;
+            case 17:
+                ((d83) obj).requestLayout();
+                return;
+            case 18:
+                ((st5) ((uk) obj).b).e(null);
+                return;
+            case 19:
+                ((ImageReceiver) obj).invalidate();
+                return;
+            case 20:
+                ov5 ov5Var = (ov5) obj;
+                hb9 hb9Var = ov5Var.l1;
+                if (ov5Var.n1) {
+                    hb9Var.getAnimatedDrawable().G(0);
+                    hb9Var.setAnimation(ov5Var.o1);
+                    hb9Var.d();
+                    return;
+                }
+                return;
+            case 21:
+                jy5 jy5Var = (jy5) obj;
+                iy5 iy5Var2 = jy5Var.J;
+                int i2 = eyb.X5;
+                int v0 = eyb.v0(null, i2, false);
+                int i3 = iy5.E;
+                iy5Var2.a(2131231542, 17, v0, true);
+                jy5Var.J.c();
+                iy5 iy5Var3 = jy5Var.J;
+                iy5Var3.b(iy5Var3.w, 23, true);
+                jy5Var.J.d();
+                Intro.a(eyb.v0(null, i2, false));
+                return;
+            case 22:
+                long currentTimeMillis = System.currentTimeMillis();
+                jy5 jy5Var2 = (jy5) ((hy5) obj).b;
+                Intro.setPage(jy5Var2.I);
+                Intro.setDate(((float) (currentTimeMillis - jy5Var2.K)) / 1000.0f);
+                Intro.onDrawFrame(0);
+                iy5 iy5Var4 = jy5Var2.J;
+                if (iy5Var4 != null && iy5Var4.isAlive() && (eGLDisplay = (iy5Var = jy5Var2.J).c) != null && (eGLSurface = iy5Var.f) != null) {
+                    try {
+                        iy5Var.b.eglSwapBuffers(eGLDisplay, eGLSurface);
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            case 23:
+                jy5 jy5Var3 = (jy5) ((xv0) obj).c;
+                jy5Var3.presentFragment(new lo6(), true);
+                jy5Var3.N = true;
+                return;
+            case 24:
+                ((iy5) obj).finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
+                }
+                return;
+            case 25:
+                sy5 sy5Var = (sy5) obj;
+                sy5Var.f.e.smoothScrollTo(0, sy5Var.getHeight());
+                return;
+            case 26:
+                ((VideoFrame.I420Buffer) obj).release();
+                return;
+            case 27:
+                pn4 pn4Var = (pn4) obj;
+                f46 f46Var = (f46) pn4Var.c;
+                if (f46Var == f46.b) {
+                    pn4Var.a(f46.a, true);
+                    return;
+                } else if (f46Var == f46.c) {
+                    pn4Var.a(f46.d, true);
+                    return;
+                } else {
+                    return;
+                }
+            case 28:
+                y46 y46Var = ((zk8) obj).B1;
+                if (y46Var != null) {
+                    y46Var.D0();
+                    return;
+                }
+                return;
+            default:
+                ((u11) obj).b();
+                return;
         }
-        return super.onBackPressed(z);
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, rv7.H1);
-        getNotificationCenter().b(this, rv7.G0);
-        da9.f(this.currentAccount).h();
-        e0();
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, rv7.H1);
-        getNotificationCenter().n(this, rv7.G0);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

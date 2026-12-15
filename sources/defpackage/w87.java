@@ -1,9 +1,15 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.Display;
-public abstract class w87 {
-    public static void a(Display display, Point point) {
-        display.getRealSize(point);
+import android.widget.PopupWindow;
+public final class w87 implements PopupWindow.OnDismissListener {
+    public final y87 a;
+
+    public w87(y87 y87Var) {
+        this.a = y87Var;
+    }
+
+    @Override
+    public final void onDismiss() {
+        this.a.c();
     }
 }

@@ -1,38 +1,34 @@
 package defpackage;
 public final class jj9 implements Runnable {
     public final byte a;
-    public final kj9 b;
+    public final pj9 b;
 
-    public jj9(kj9 kj9Var, byte b) {
+    public jj9(pj9 pj9Var, byte b) {
         this.a = b;
-        this.b = kj9Var;
+        this.b = pj9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        kj9 kj9Var = this.b;
+        pj9 pj9Var = this.b;
         switch (b) {
             case 0:
-                mj9 mj9Var = kj9Var.b.d;
-                if (mj9Var != null) {
-                    mj9Var.postRunnable(mj9Var.x);
+                oj9 oj9Var = pj9Var.a;
+                if (oj9Var != null) {
+                    oj9Var.u();
                     return;
                 }
                 return;
             case 1:
-                mj9 mj9Var2 = kj9Var.b.d;
-                if (mj9Var2 != null) {
-                    mj9Var2.postRunnable(mj9Var2.x);
-                    return;
-                }
+                pj9Var.c.a(pj9Var.r);
+                nj9 nj9Var = pj9Var.d;
+                nj9Var.getClass();
+                nj9Var.postRunnable(new mj9(nj9Var, (byte) 1));
+                pj9Var.d = null;
                 return;
             default:
-                oj9 oj9Var = kj9Var.b;
-                mj9 mj9Var3 = oj9Var.d;
-                mj9Var3.getClass();
-                mj9Var3.postRunnable(new lj9(mj9Var3, (byte) 1));
-                oj9Var.d = null;
+                pj9Var.c.q(pj9Var.y);
                 return;
         }
     }

@@ -1,65 +1,90 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ge8 implements hx5 {
-    public final ef8 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+public final class ge8 extends FrameLayout {
+    public final byte a;
+    public final ff8 b;
 
-    public ge8(ef8 ef8Var) {
-        this.a = ef8Var;
+    public ge8(ff8 ff8Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = ff8Var;
     }
 
     @Override
-    public final void I(tu6 tu6Var, xoc xocVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        boolean z3;
-        k5 accountInstance3;
-        ef8 ef8Var = this.a;
-        TL_stories.StoryItem storyItem = ef8Var.p1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            storyItem.dialogId = ef8Var.c1;
-            if (tu6Var.b) {
-                accountInstance3 = ef8Var.getAccountInstance();
-                String str = tu6Var.I;
-                long j2 = ef8Var.c1;
-                ArrayList arrayList = tu6Var.n;
-                qga.a0(tu6Var.x, i, j2, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, xocVar, tu6Var.a, str, null, arrayList, null, storyItem, z, false, tu6Var.M);
-            } else if (tu6Var.h != null) {
-                accountInstance2 = ef8Var.getAccountInstance();
-                qga.Y(accountInstance2, tu6Var.h, tu6Var.c, null, ef8Var.c1, null, null, null, tu6Var.n, tu6Var.r, null, tu6Var.x, null, xocVar, z, i, false, tu6Var.a, null, 0L, j, 0L, null);
-            } else if (tu6Var.I != null) {
-                accountInstance = ef8Var.getAccountInstance();
-                qga.Y(accountInstance, tu6Var.I, tu6Var.c, null, ef8Var.c1, null, null, null, tu6Var.n, tu6Var.r, null, tu6Var.x, null, xocVar, z, i, false, tu6Var.a, null, 0L, j, 0L, null);
-            }
-            if (j <= 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            ef8Var.U(z3);
+    public final void dispatchDraw(Canvas canvas) {
+        int x;
+        byte b = this.a;
+        float f = 1.0f;
+        ff8 ff8Var = this.b;
+        switch (b) {
+            case 0:
+                if (ff8Var.g2.getVisibility() == 0 && ff8Var.g2.getLayoutParams().width != (x = (int) (((ff8Var.b2.getX() + ff8Var.b2.getMeasuredWidth()) - ff8Var.g2.getX()) + bm.M(10.0f)))) {
+                    ff8Var.g2.getLayoutParams().width = x;
+                    ff8Var.g2.invalidate();
+                    ff8Var.g2.requestLayout();
+                }
+                super.dispatchDraw(canvas);
+                return;
+            case 1:
+                super.dispatchDraw(canvas);
+                if (ff8Var.e1 && ff8Var.s0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - ff8Var.s0.c()) - bm.M(6.0f), 0.0f);
+                    gn gnVar = ff8Var.u0;
+                    if (!ff8Var.w0) {
+                        f = 0.0f;
+                    }
+                    float e = gnVar.e(false, f);
+                    canvas.scale(e, e, ff8Var.s0.c() / 2.0f, bm.M(20.0f));
+                    io ioVar = ff8Var.s0;
+                    ioVar.C = 255;
+                    ioVar.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                if (ff8Var.e1 && ff8Var.r0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - ff8Var.r0.c()) - bm.M(6.0f), 0.0f);
+                    gn gnVar2 = ff8Var.t0;
+                    if (!ff8Var.v0) {
+                        f = 0.0f;
+                    }
+                    float e2 = gnVar2.e(false, f);
+                    canvas.scale(e2, e2, ff8Var.r0.c() / 2.0f, bm.M(20.0f));
+                    io ioVar2 = ff8Var.r0;
+                    ioVar2.C = 255;
+                    ioVar2.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final int getClassGuid() {
-        return this.a.a2;
-    }
-
-    @Override
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        return bm.X(this.a.getContext());
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
+    public final boolean verifyDrawable(Drawable drawable) {
+        byte b = this.a;
+        ff8 ff8Var = this.b;
+        switch (b) {
+            case 1:
+                if (drawable == ff8Var.s0 || super.verifyDrawable(drawable)) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if (drawable == ff8Var.r0 || super.verifyDrawable(drawable)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.verifyDrawable(drawable);
+        }
     }
 }

@@ -1,18 +1,18 @@
 package defpackage;
 public final class lh3 {
-    public final m99 a;
+    public final n99 a;
     public final byte b;
     public final byte c;
 
-    public lh3(m99 m99Var, int i, int i2) {
-        l7f.a(m99Var, "Null dependency anInterface.");
-        this.a = m99Var;
+    public lh3(n99 n99Var, int i, int i2) {
+        n7f.a(n99Var, "Null dependency anInterface.");
+        this.a = n99Var;
         this.b = i;
         this.c = i2;
     }
 
-    public static lh3 a(m99 m99Var) {
-        return new lh3(m99Var, 1, 0);
+    public static lh3 a(n99 n99Var) {
+        return new lh3(n99Var, 1, 0);
     }
 
     public static lh3 b(Class cls) {
@@ -56,7 +56,7 @@ public final class lh3 {
                 if (b2 == 2) {
                     str2 = "deferred";
                 } else {
-                    i57.a(ps9.j(b2, "Unsupported injection: "));
+                    j57.a(qs9.j(b2, "Unsupported injection: "));
                     return null;
                 }
             } else {
@@ -69,6 +69,6 @@ public final class lh3 {
     }
 
     public lh3(int i, int i2, Class cls) {
-        this(m99.a(cls), i, i2);
+        this(n99.a(cls), i, i2);
     }
 }

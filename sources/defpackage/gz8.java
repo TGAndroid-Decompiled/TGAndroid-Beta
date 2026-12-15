@@ -1,52 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
+import android.graphics.Paint;
 import org.telegram.ui.ProfileActivity;
-public final class gz8 implements uf2 {
-    public final TLRPC.Chat a;
-    public final xf2 b;
-    public final ProfileActivity c;
+public final class gz8 extends Paint {
+    public final byte a;
+    public final Object b;
 
-    public gz8(ProfileActivity profileActivity, TLRPC.Chat chat, xf2 xf2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = xf2Var;
+    public gz8(Object obj, byte b) {
+        super(1);
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.M;
-        long j = -profileActivity.f1;
-        if (profileActivity.F2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
-        }
-        undoView.m(j, user, i);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 != null && (chat = this.a) != null && profileActivity.e1 != 0) {
-            xf2 xf2Var = this.b;
-            if (xf2Var.R && xf2Var.getParentLayout() != null) {
-                for (e eVar : xf2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof ih1) {
-                        ih1 ih1Var = (ih1) eVar;
-                        ih1Var.a1();
-                        bm.f3(new ua8(ih1Var, X1, chat, (byte) 18));
-                        return;
-                    }
-                }
-            }
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.setAlpha(i);
+                ((ProfileActivity) obj).fragmentView.invalidate();
+                return;
+            default:
+                super.setAlpha(i);
+                jx9 jx9Var = (jx9) obj;
+                jx9Var.a.setAlpha(Math.round(i * 0.2f));
+                jx9Var.invalidate();
+                return;
         }
     }
 }

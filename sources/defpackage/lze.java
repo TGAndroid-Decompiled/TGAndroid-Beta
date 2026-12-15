@@ -1,35 +1,17 @@
 package defpackage;
-public final class lze extends the {
-    private static final lze zzb;
+public final class lze implements gz7 {
+    public static final lze a = new Object();
 
     static {
-        ?? theVar = new the();
-        zzb = theVar;
-        the.k(lze.class, theVar);
-    }
-
-    public static lze n() {
-        return zzb;
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new vfe(zzb);
-                }
-                return new the();
-            }
-            return new lqe(zzb, "\u0004\u0000", null);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

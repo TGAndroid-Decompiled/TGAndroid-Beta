@@ -63,7 +63,7 @@ public final class nu2 extends ou2 {
             try {
                 this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
             } catch (ClassCastException e) {
-                bg4.g(e, true);
+                cg4.g(e, true);
                 this.i = this.d;
             }
         } catch (ClassCastException unused) {

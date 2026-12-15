@@ -1,32 +1,34 @@
 package defpackage;
-public final class ohc implements Runnable {
+public final class ohc implements vd {
     public final byte a;
-    public final thc b;
-    public final byte[] c;
+    public final vhc b;
 
-    public ohc(thc thcVar, byte[] bArr, byte b) {
+    public ohc(vhc vhcVar, byte b) {
         this.a = b;
-        this.b = thcVar;
-        this.c = bArr;
+        this.b = vhcVar;
     }
 
     @Override
-    public final void run() {
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        byte[] bArr = this.c;
-        thc thcVar = this.b;
+        vhc vhcVar = this.b;
         switch (b) {
             case 0:
-                thcVar.n0(bArr);
+                vhcVar.finishFragment();
+                return;
+            case 1:
+                vhcVar.C0();
+                vhcVar.finishFragment();
+                return;
+            case 2:
+                vhcVar.R = "";
+                vhcVar.F0(false);
+                return;
+            case 3:
+                vhcVar.j0();
                 return;
             default:
-                thcVar.x0();
-                thcVar.V = bArr;
-                thcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                thc thcVar2 = new thc(9, thcVar.U);
-                thcVar2.K = thcVar.K;
-                thcVar2.J = thcVar.J;
-                thcVar.presentFragment(thcVar2, true);
+                vhcVar.p0();
                 return;
         }
     }

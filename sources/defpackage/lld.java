@@ -1,26 +1,37 @@
 package defpackage;
-public final class lld extends zuf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public lld(int i, Object[] objArr) {
+import java.util.Iterator;
+public final class lld extends bxf {
+    public final transient xld h;
+    public final transient nld n;
+
+    public lld(xld xldVar, nld nldVar) {
         super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+        this.h = xldVar;
+        this.n = nldVar;
     }
 
     @Override
-    public final Object get(int i) {
-        jjf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.r ? 1 : 0;
+        this.h.getClass();
+        return 1;
     }
 }

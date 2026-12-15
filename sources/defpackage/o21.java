@@ -41,7 +41,7 @@ public abstract class o21 {
             Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
                 @Override
                 public final void uncaughtException(Thread thread, Throwable th) {
-                    bg4.i(th, false);
+                    cg4.i(th, false);
                     Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
                     if (uncaughtExceptionHandler != null) {
                         uncaughtExceptionHandler.uncaughtException(thread, th);
@@ -67,27 +67,27 @@ public abstract class o21 {
     }
 
     public static boolean b() {
-        rx8 rx8Var;
+        sx8 sx8Var;
         if (!mj0.n) {
             a.t();
             a();
             a.q();
-            if (mj0.h().j() && (rx8Var = mj0.l) != null) {
-                ArrayList arrayList = rx8Var.h;
+            if (mj0.h().j() && (sx8Var = mj0.l) != null) {
+                ArrayList arrayList = sx8Var.h;
                 int size = arrayList.size();
                 int i2 = 0;
                 while (i2 < size) {
                     Object obj = arrayList.get(i2);
                     i2++;
-                    ArrayList arrayList2 = ((qx8) obj).b.b;
+                    ArrayList arrayList2 = ((rx8) obj).b.b;
                     int size2 = arrayList2.size();
                     int i3 = 0;
                     while (i3 < size2) {
                         Object obj2 = arrayList2.get(i3);
                         i3++;
-                        px8 px8Var = (px8) obj2;
-                        for (String str : lj7.s1(dlc.t0).n4.J3.f) {
-                            if (Objects.equals(px8Var.c, str)) {
+                        qx8 qx8Var = (qx8) obj2;
+                        for (String str : mj7.s1(glc.t0).n4.J3.f) {
+                            if (Objects.equals(qx8Var.c, str)) {
                                 return true;
                             }
                         }

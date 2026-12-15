@@ -1,16 +1,11 @@
 package defpackage;
-public enum x4c extends a7c {
+public enum x4c extends c7c {
     public x4c() {
-        super("ScriptDataEscapeStartDash", 20);
+        super("Data", 0);
     }
 
     @Override
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        if (ul1Var.m('-')) {
-            k4cVar.f('-');
-            k4cVar.a(a7c.N);
-            return;
-        }
-        k4cVar.c = a7c.f;
+    public final void c(defpackage.m4c r7, defpackage.ul1 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x4c.c(m4c, ul1):void");
     }
 }

@@ -1,15 +1,15 @@
 package defpackage;
-public final class ucf implements fz7 {
+public final class ucf implements gz7 {
     public static final ucf a = new Object();
 
     static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)));
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
+            hz7 hz7Var = (hz7) obj2;
             throw null;
         }
         throw new ClassCastException();

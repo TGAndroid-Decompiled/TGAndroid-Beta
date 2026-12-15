@@ -6,16 +6,16 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 public final class q {
-    public ut4 b;
-    public ut4 c;
-    public ut4 d;
+    public vt4 b;
+    public vt4 c;
+    public vt4 d;
     public float e;
     public float f;
     public float g;
     public float h;
     public float i;
     public long j;
-    public final ut4[] a = new ut4[4];
+    public final vt4[] a = new vt4[4];
     public float k = 1.0f;
     public final ArrayList l = new ArrayList();
     public final Paint m = new Paint(1);
@@ -23,7 +23,7 @@ public final class q {
 
     public q() {
         for (int i = 0; i < 4; i++) {
-            this.a[i] = new ut4(i);
+            this.a[i] = new vt4(i);
         }
     }
 
@@ -35,9 +35,9 @@ public final class q {
     }
 
     public final void b(int i, boolean z) {
-        ut4 ut4Var;
-        ut4 ut4Var2 = this.b;
-        if (ut4Var2 != null && ut4Var2.i == i) {
+        vt4 vt4Var;
+        vt4 vt4Var2 = this.b;
+        if (vt4Var2 != null && vt4Var2.i == i) {
             return;
         }
         if (VoIPService.getSharedInstance() == null && this.b == null) {
@@ -45,13 +45,13 @@ public final class q {
             return;
         }
         if (z) {
-            ut4Var = this.b;
+            vt4Var = this.b;
         } else {
-            ut4Var = null;
+            vt4Var = null;
         }
-        this.c = ut4Var;
+        this.c = vt4Var;
         this.b = this.a[i];
-        if (ut4Var != null) {
+        if (vt4Var != null) {
             this.k = 0.0f;
         } else {
             this.k = 1.0f;

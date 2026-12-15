@@ -1,6 +1,12 @@
 package defpackage;
+public final class led {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
 
-import java.util.EnumMap;
-public interface led {
-    bl0 i(String str, kg0 kg0Var, EnumMap enumMap);
+    public led(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
+    }
 }

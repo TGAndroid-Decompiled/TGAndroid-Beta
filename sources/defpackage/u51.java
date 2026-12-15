@@ -12,18 +12,18 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.tgnet.tl.TL_account;
 public final class u51 extends FrameLayout {
-    public final vva a;
-    public final kza b;
-    public final vva c;
-    public final yxb d;
+    public final wva a;
+    public final lza b;
+    public final wva c;
+    public final ayb d;
     public boolean e;
     public TL_account.TL_businessChatLink f;
 
-    public u51(Context context, yxb yxbVar) {
+    public u51(Context context, ayb aybVar) {
         super(context);
         int i;
         int i2;
-        this.d = yxbVar;
+        this.d = aybVar;
         setWillNotDraw(false);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
@@ -31,47 +31,47 @@ public final class u51 extends FrameLayout {
         imageView.setPadding(bm.M(9.0f), bm.M(9.0f), bm.M(9.0f), bm.M(9.0f));
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         int M = bm.M(36.0f);
-        int i3 = cyb.xi;
-        ShapeDrawable H = cyb.H(M, cyb.v0(null, i3, false));
-        azb M2 = ezb.M(i3);
+        int i3 = eyb.xi;
+        ShapeDrawable H = eyb.H(M, eyb.v0(null, i3, false));
+        czb M2 = gzb.M(i3);
         imageView.setBackground(H);
-        ezb.j(imageView, H, M2, null, null);
+        gzb.j(imageView, H, M2, null, null);
         imageView.setOnClickListener(new k1(this, (byte) 27));
-        addView(imageView, h3f.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
-        vva vvaVar = new vva(context);
-        this.a = vvaVar;
-        vvaVar.setTextSize(15);
-        ezb.W(vvaVar, cyb.A6, null);
-        if (hi6.a0) {
+        addView(imageView, j3f.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
+        wva wvaVar = new wva(context);
+        this.a = wvaVar;
+        wvaVar.setTextSize(15);
+        gzb.W(wvaVar, eyb.A6, null);
+        if (ii6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        vvaVar.setGravity(i);
-        addView(vvaVar, h3f.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
-        vva vvaVar2 = new vva(context);
-        this.c = vvaVar2;
-        vvaVar2.setTextSize(14);
-        int i4 = cyb.t6;
-        ezb.W(vvaVar2, i4, null);
-        if (hi6.a0) {
+        wvaVar.setGravity(i);
+        addView(wvaVar, j3f.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
+        wva wvaVar2 = new wva(context);
+        this.c = wvaVar2;
+        wvaVar2.setTextSize(14);
+        int i4 = eyb.t6;
+        gzb.W(wvaVar2, i4, null);
+        if (ii6.a0) {
             i2 = 3;
         } else {
             i2 = 5;
         }
-        vvaVar2.setGravity(i2);
-        addView(vvaVar2, h3f.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
-        kza kzaVar = new kza(context);
-        this.b = kzaVar;
-        kzaVar.setTextSize(1, 13.0f);
-        kzaVar.setMaxLines(1);
-        kzaVar.setEllipsize(TextUtils.TruncateAt.END);
-        ezb.X(kzaVar, i4, yxbVar);
-        kzaVar.setGravity(hi6.a0 ? 5 : 3);
-        kzaVar.r = false;
-        kzaVar.setUseAlphaForEmoji(false);
-        rv7.i(kzaVar);
-        addView(kzaVar, h3f.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
+        wvaVar2.setGravity(i2);
+        addView(wvaVar2, j3f.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
+        lza lzaVar = new lza(context);
+        this.b = lzaVar;
+        lzaVar.setTextSize(1, 13.0f);
+        lzaVar.setMaxLines(1);
+        lzaVar.setEllipsize(TextUtils.TruncateAt.END);
+        gzb.X(lzaVar, i4, aybVar);
+        lzaVar.setGravity(ii6.a0 ? 5 : 3);
+        lzaVar.r = false;
+        lzaVar.setUseAlphaForEmoji(false);
+        sv7.i(lzaVar);
+        addView(lzaVar, j3f.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
     }
 
     @Override
@@ -79,13 +79,13 @@ public final class u51 extends FrameLayout {
         float f;
         super.onDraw(canvas);
         if (this.e) {
-            Paint T0 = cyb.T0(this.d);
+            Paint T0 = eyb.T0(this.d);
             if (T0 == null) {
-                T0 = cyb.h0;
+                T0 = eyb.h0;
             }
             Paint paint = T0;
             float f2 = 64.0f;
-            if (hi6.a0) {
+            if (ii6.a0) {
                 f = 0.0f;
             } else {
                 f = 64.0f;
@@ -93,7 +93,7 @@ public final class u51 extends FrameLayout {
             float M = bm.M(f);
             float measuredHeight = getMeasuredHeight() - 1;
             int width = getWidth();
-            if (!hi6.a0) {
+            if (!ii6.a0) {
                 f2 = 0.0f;
             }
             canvas.drawRect(M, measuredHeight, width - bm.M(f2), getMeasuredHeight(), paint);
@@ -103,13 +103,13 @@ public final class u51 extends FrameLayout {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = hi6.a0;
-        vva vvaVar = this.c;
-        vva vvaVar2 = this.a;
+        boolean z2 = ii6.a0;
+        wva wvaVar = this.c;
+        wva wvaVar2 = this.a;
         if (z2) {
-            vvaVar2.setPadding(vvaVar.getTextWidth(), 0, 0, 0);
+            wvaVar2.setPadding(wvaVar.getTextWidth(), 0, 0, 0);
         } else {
-            vvaVar2.setPadding(0, 0, vvaVar.getTextWidth(), 0);
+            wvaVar2.setPadding(0, 0, wvaVar.getTextWidth(), 0);
         }
     }
 

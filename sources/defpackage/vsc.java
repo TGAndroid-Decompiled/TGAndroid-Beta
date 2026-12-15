@@ -1,34 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public abstract class vsc {
-    public void b(View view, int i, int i2) {
-        wb7 wb7Var = (wb7) view;
-        wb7Var.i();
-        wb7Var.l(false);
+import android.content.Context;
+public final class vsc extends etc {
+    public final ftc v0;
+
+    public vsc(ftc ftcVar, Context context, boolean z, int i, ayb aybVar) {
+        super(i, aybVar, context, z);
+        this.v0 = ftcVar;
     }
 
-    public boolean c(int i) {
-        return false;
-    }
-
-    public abstract View d(int i);
-
-    public abstract int e();
-
-    public CharSequence g(int i) {
-        return "";
-    }
-
-    public int h(int i) {
-        return 0;
-    }
-
-    public void a(ArrayList arrayList) {
-    }
-
-    public int f(int i) {
-        return i;
+    @Override
+    public final void g(float f, int i, int i2) {
+        int i3;
+        boolean z;
+        super.g(f, i, i2);
+        if (f <= 0.5f) {
+            i3 = i;
+        } else {
+            i3 = i2;
+        }
+        if (i < i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.v0.z(i3, z);
     }
 }

@@ -1,94 +1,169 @@
 package defpackage;
 
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.Iterator;
-import java.util.Set;
-public final class ffd extends afd implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final ffd x;
-    public transient efd n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class ffd extends cfd implements List, RandomAccess, j$.util.List {
+    public static final dfd n = new dfd(gfd.s, 0);
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new ffd(objArr, objArr);
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public ffd(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public final boolean contains(Object obj) {
-        if (obj != null) {
-            int length = this.s.length;
-            return false;
+        if (indexOf(obj) >= 0) {
+            return true;
         }
         return false;
     }
 
     @Override
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    if (containsAll(set)) {
+        Object next;
+        Object next2;
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            Object obj2 = get(i);
+                            Object obj3 = list.get(i);
+                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
+                            }
+                        }
                         return true;
                     }
-                    return false;
+                    dfd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
                 }
-            } catch (ClassCastException | NullPointerException unused) {
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    public int h(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
     }
 
     @Override
     public final int hashCode() {
-        return 0;
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
     }
 
     @Override
-    public final int i() {
-        return 0;
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     @Override
     public final Iterator iterator() {
-        efd efdVar = this.n;
-        if (efdVar == null) {
-            bfd bfdVar = dfd.n;
-            efdVar = efd.s;
-            this.n = efdVar;
+        return listIterator(0);
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        return efdVar.listIterator(0);
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
     }
 
     @Override
-    public final int j() {
-        return 0;
+    public final ListIterator listIterator() {
+        return listIterator(0);
     }
 
     @Override
-    public final Object[] k() {
-        return this.r;
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final int size() {
-        return 0;
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public ffd subList(int i, int i2) {
+        wef.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return gfd.s;
+        }
+        return new efd(this, i, i3);
+    }
+
+    @Override
+    public final dfd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return n;
+            }
+            return new dfd(this, i);
+        }
+        wu3.g(wef.c(i, size, "index"));
+        return null;
     }
 }

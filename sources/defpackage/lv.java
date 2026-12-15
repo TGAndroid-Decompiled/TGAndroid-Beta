@@ -12,8 +12,8 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.AnimatedArrowDrawable;
 import org.telegram.ui.o;
-public final class lv extends View implements Drawable.Callback, ewb {
-    public final gp5 a;
+public final class lv extends View implements Drawable.Callback, gwb {
+    public final hp5 a;
     public final ay b;
     public yw c;
     public int d;
@@ -21,11 +21,11 @@ public final class lv extends View implements Drawable.Callback, ewb {
     public final AnimatedArrowDrawable f;
     public TL_iv.pageBlockDetails h;
 
-    public lv(Activity activity, gp5 gp5Var, ay ayVar) {
+    public lv(Activity activity, hp5 hp5Var, ay ayVar) {
         super(activity);
-        this.a = gp5Var;
+        this.a = hp5Var;
         this.b = ayVar;
-        this.f = new AnimatedArrowDrawable(cyb.v0(null, cyb.s6, false), true);
+        this.f = new AnimatedArrowDrawable(eyb.v0(null, eyb.s6, false), true);
     }
 
     @Override
@@ -65,15 +65,15 @@ public final class lv extends View implements Drawable.Callback, ewb {
             return;
         }
         canvas.save();
-        gp5 gp5Var = this.a;
-        gp5Var.getClass();
+        hp5 hp5Var = this.a;
+        hp5Var.getClass();
         canvas.translate(bm.M(18.0f), ((getMeasuredHeight() - bm.M(13.0f)) - 1) / 2);
         this.f.draw(canvas);
         canvas.restore();
         if (this.c != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(gp5Var, canvas, this, 0);
+            o.s(hp5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
@@ -93,14 +93,14 @@ public final class lv extends View implements Drawable.Callback, ewb {
         if (ywVar != null && (g = o.g(this.a, this.b, ywVar)) != null) {
             spannableStringBuilder.append(g).append((CharSequence) ", ");
         }
-        spannableStringBuilder.append((CharSequence) hi6.M0(2131754864, null)).append((CharSequence) ", ");
+        spannableStringBuilder.append((CharSequence) ii6.M0(2131754864, null)).append((CharSequence) ", ");
         TL_iv.pageBlockDetails pageblockdetails = this.h;
         if (pageblockdetails != null && pageblockdetails.open) {
             i = 2131754861;
         } else {
             i = 2131754865;
         }
-        spannableStringBuilder.append((CharSequence) hi6.M0(i, null));
+        spannableStringBuilder.append((CharSequence) ii6.M0(i, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -115,17 +115,17 @@ public final class lv extends View implements Drawable.Callback, ewb {
         TL_iv.pageBlockDetails pageblockdetails = this.h;
         if (pageblockdetails != null) {
             TL_iv.RichText richText = pageblockdetails.title;
-            gp5 gp5Var = this.a;
-            int h = ct8.h(gp5Var, 54.0f, size);
+            hp5 hp5Var = this.a;
+            int h = dt8.h(hp5Var, 54.0f, size);
             TL_iv.pageBlockDetails pageblockdetails2 = this.h;
             ay ayVar = this.b;
             if (ayVar != null && ayVar.H) {
-                alignment = kab.a();
+                alignment = lab.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             lvVar = this;
-            yw n = o.n(gp5Var, lvVar, null, richText, h, 0, pageblockdetails2, alignment, 0, this.b);
+            yw n = o.n(hp5Var, lvVar, null, richText, h, 0, pageblockdetails2, alignment, 0, this.b);
             lvVar.c = n;
             if (n != null) {
                 M = Math.max(M, lvVar.c.d.getHeight() + bm.M(21.0f));

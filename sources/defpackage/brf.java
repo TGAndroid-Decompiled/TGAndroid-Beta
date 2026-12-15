@@ -1,35 +1,16 @@
 package defpackage;
-public final class brf extends luf {
-    private static final brf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private long zzg;
+public final class brf {
+    public final tjf a;
+    public final ijf b;
+    public final gsf c;
+    public final otd d;
+    public final otd e;
 
-    static {
-        ?? lufVar = new luf();
-        zzb = lufVar;
-        luf.e(brf.class, lufVar);
-    }
-
-    @Override
-    public final Object h(int i, luf lufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new kuf(zzb);
-                }
-                return new luf();
-            }
-            return new iwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", elf.E, "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public brf(mo2 mo2Var) {
+        this.a = (tjf) mo2Var.b;
+        this.b = (ijf) mo2Var.c;
+        this.c = (gsf) mo2Var.d;
+        this.d = (otd) mo2Var.e;
+        this.e = (otd) mo2Var.f;
     }
 }

@@ -1,18 +1,60 @@
 package defpackage;
-public abstract class iud {
-    public static final xb4 a;
-    public static final xb4 b;
-    public static final xb4[] c;
 
-    static {
-        xb4 xb4Var = new xb4("GET_CREDENTIAL", 1L);
-        a = xb4Var;
-        xb4 xb4Var2 = new xb4("CREDENTIAL_REGISTRY", 1L);
-        xb4 xb4Var3 = new xb4("CLEAR_REGISTRY", 2L);
-        xb4 xb4Var4 = new xb4("CLEAR_CREATION_OPTIONS", 1L);
-        xb4 xb4Var5 = new xb4("CLEAR_CREDENTIAL_STATE", 1L);
-        xb4 xb4Var6 = new xb4("CREATE_CREDENTIAL", 3L);
-        b = xb4Var6;
-        c = new xb4[]{xb4Var, xb4Var2, xb4Var3, xb4Var4, xb4Var5, xb4Var6, new xb4("REGISTER_CREATION_OPTIONS", 1L), new xb4("REGISTER_EXPORT", 1L), new xb4("IMPORT_CREDENTIALS", 1L), new xb4("SIGNAL_CREDENTIAL_STATE", 1L), new xb4("CLEAR_EXPORT", 1L), new xb4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new xb4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new xb4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class iud extends c4 implements Parcelable {
+    public static final Parcelable.Creator<iud> CREATOR = new fpd((byte) 25);
+    public final String a;
+    public final String b;
+    public final String c;
+
+    public iud(String str, String str2, String str3) {
+        l7f.h(str);
+        this.a = str;
+        l7f.h(str2);
+        this.b = str2;
+        l7f.h(str3);
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof iud)) {
+            return false;
+        }
+        iud iudVar = (iud) obj;
+        if (this.a.equals(iudVar.a) && j6f.a(iudVar.b, this.b) && j6f.a(iudVar.c, this.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String str = this.a;
+        int i = 0;
+        for (char c : str.toCharArray()) {
+            i += c;
+        }
+        String trim = str.trim();
+        int length = trim.length();
+        if (length > 25) {
+            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
+        }
+        return o40.l(l4c.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 2, this.a);
+        o9f.l(parcel, 3, this.b);
+        o9f.l(parcel, 4, this.c);
+        o9f.s(parcel, r);
     }
 }

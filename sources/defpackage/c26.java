@@ -1,22 +1,30 @@
 package defpackage;
-public final class c26 extends sw4 implements iw4 {
-    public static final c26 a = new sw4(3, f26.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class c26 extends an9 implements hw4 {
+    public yu7 b;
+    public ij2 c;
+    public byte d;
+    public Object e;
+    public final g26 f;
+
+    public c26(qz2 qz2Var, g26 g26Var) {
+        super(2, qz2Var);
+        this.f = g26Var;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        f26 f26Var = (f26) obj;
-        if (obj2 == null) {
-            int i = f26.c;
-            do {
-                v = f26Var.v();
-                if (!(v instanceof qv5)) {
-                    throw null;
-                }
-            } while (f26Var.K(v) < 0);
-            s1f.c(f26Var, true, new z16(f26Var));
-            throw null;
-        }
-        throw new ClassCastException();
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        c26 c26Var = new c26(qz2Var, this.f);
+        c26Var.e = obj;
+        return c26Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((c26) create((hha) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c26.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

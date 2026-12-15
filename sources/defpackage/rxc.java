@@ -1,139 +1,82 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class rxc implements Runnable {
-    public final byte a;
-    public final vxc b;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class rxc extends FrameLayout {
+    public final utc a;
+    public qxc b;
+    public int c;
+    public final TextView d;
+    public final TextView e;
+    public int f;
 
-    public rxc(vxc vxcVar, byte b) {
-        this.a = b;
-        this.b = vxcVar;
+    public rxc(Activity activity, utc utcVar) {
+        super(activity);
+        this.a = utcVar;
+        setWillNotDraw(true);
+        qxc qxcVar = new qxc(activity, utcVar);
+        this.b = qxcVar;
+        addView(qxcVar, j3f.a(53.5f, 53.5f, 1));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setGravity(1);
+        textView.setTextSize(1, 11.0f);
+        textView.setTextColor(-1);
+        textView.setImportantForAccessibility(2);
+        addView(textView, j3f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setGravity(1);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setTextColor(-1);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, j3f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        textView.setVisibility(8);
+        textView2.setVisibility(8);
     }
 
-    @Override
-    public final void run() {
-        vxc vxcVar;
-        oy oyVar;
-        int i;
-        byte b = this.a;
-        vxc vxcVar2 = this.b;
-        switch (b) {
-            case 0:
-                if (!vxcVar2.Q && vxcVar2.V <= 0.0f && (vxcVar = ((fyc) vxcVar2.a.e).O) != null) {
-                    bm.E2(vxcVar);
-                    return;
-                }
-                return;
-            default:
-                if (vxcVar2.e0 == 8) {
-                    vxcVar2.e0 = -1;
-                    vxcVar2.invalidate();
-                    try {
-                        vxcVar2.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    fyc fycVar = (fyc) vxcVar2.a.e;
-                    String trim = fycVar.n.trim();
-                    if (!trim.isEmpty() && fycVar.c == 4) {
-                        c cVar = fycVar.b;
-                        wxc wxcVar = new wxc(fycVar, (byte) 4);
-                        vxc vxcVar3 = fycVar.O;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        int i2 = ChatActivityEnterView.U7;
-                        yxb yxbVar = chatActivityEnterView.K4;
-                        gw1 gw1Var = chatActivityEnterView.E3;
-                        jy1 jy1Var = chatActivityEnterView.K0;
-                        if (jy1Var != null && jy1Var.getWidth() > 0) {
-                            bd7 bd7Var = chatActivityEnterView.M0;
-                            if (bd7Var != null) {
-                                bd7Var.f(false);
-                            }
-                            bm.r(chatActivityEnterView.o6);
-                            fz1 fz1Var = new fz1(chatActivityEnterView, chatActivityEnterView.getContext(), yxbVar, vxcVar3);
-                            chatActivityEnterView.M0 = fz1Var;
-                            fz1Var.setOnDismissListener(new ix1(chatActivityEnterView, (byte) 0));
-                            if (vxcVar3 != null) {
-                                oyVar = new oy(vxcVar3);
-                            } else {
-                                oyVar = null;
-                            }
-                            boolean z = true;
-                            oy oyVar2 = oyVar;
-                            boolean[] zArr = new boolean[1];
-                            if (oyVar2 != null) {
-                                bd7 bd7Var2 = chatActivityEnterView.M0;
-                                ?? obj = new Object();
-                                obj.c = zArr;
-                                obj.d = oyVar2;
-                                obj.b = new float[4];
-                                bd7Var2.m0 = obj;
-                                bd7Var2.n0 = oyVar2;
-                            }
-                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                            tL_message.out = true;
-                            tL_message.peer_id = lj7.s1(chatActivityEnterView.R).y1(chatActivityEnterView.F3);
-                            tL_message.from_id = lj7.s1(chatActivityEnterView.R).y1(dlc.h(chatActivityEnterView.R).e());
-                            CharSequence[] charSequenceArr = {new SpannableStringBuilder(trim)};
-                            ab7.d(charSequenceArr[0], true);
-                            tL_message.entities.addAll(py6.d0(chatActivityEnterView.R).Y(charSequenceArr, true, true));
-                            tL_message.message = charSequenceArr[0].toString();
-                            ab7 ab7Var = chatActivityEnterView.I3;
-                            if (ab7Var != null && !ab7Var.p) {
-                                TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
-                                ab7 ab7Var2 = chatActivityEnterView.J3;
-                                if (ab7Var2 != null) {
-                                    tL_messageReplyHeader.flags |= 2;
-                                    tL_messageReplyHeader.reply_to_top_id = ab7Var2.f1();
-                                }
-                                tL_messageReplyHeader.flags |= 16;
-                                tL_messageReplyHeader.reply_to_msg_id = chatActivityEnterView.I3.f1();
-                                tL_message.reply_to = tL_messageReplyHeader;
-                            }
-                            ab7 ab7Var3 = new ab7(chatActivityEnterView.R, tL_message, false, false);
-                            ab7 ab7Var4 = chatActivityEnterView.I3;
-                            if (ab7Var4 != null && !ab7Var4.p) {
-                                ab7Var3.C = ab7Var4;
-                            }
-                            ab7Var3.B0 = true;
-                            ab7Var3.X2 = Boolean.TRUE;
-                            ab7Var3.D = 0;
-                            ab7Var3.n0(null);
-                            ab7Var3.w1 = true;
-                            chatActivityEnterView.M0.r(io4.t(ab7Var3));
-                            jx1 jx1Var = new jx1(chatActivityEnterView, zArr, wxcVar, trim, (byte) 0);
-                            chatActivityEnterView.M0.s(jy1Var, true, new x81(jx1Var, (byte) 11));
-                            if (chatActivityEnterView.F3 >= 0) {
-                                chatActivityEnterView.M0.a(gw1Var);
-                                chatActivityEnterView.M0.p(chatActivityEnterView.l7);
-                            }
-                            s06 I = s06.I(chatActivityEnterView, yxbVar, jy1Var);
-                            if (gw1Var == null || !rlc.D(gw1Var.h())) {
-                                z = false;
-                            }
-                            if (gw1Var != null && gw1Var.L4()) {
-                                if (z) {
-                                    i = 2131745148;
-                                } else {
-                                    i = 2131745499;
-                                }
-                                I.b(2131232087, hi6.M0(i, null), new hk1(chatActivityEnterView, jx1Var, (byte) 25), false);
-                            }
-                            if (!z && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
-                                I.b(2131231515, hi6.M0(2131745217, null), new hp1(jx1Var, (byte) 13), false);
-                            }
-                            I.b0();
-                            chatActivityEnterView.M0.q(I);
-                            chatActivityEnterView.M0.show();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void a(int i) {
+        this.b.a = new eb9(2131623946, i, i, true, null);
+        this.b.b = new eb9(2131623946, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public final void b(int i, int i2, int i3, boolean z) {
+        qxc qxcVar = new qxc(getContext(), this.a);
+        if (i == 2131623963) {
+            eb9 eb9Var = new eb9(i, i2, i2, true, null);
+            qxcVar.c = eb9Var;
+            eb9Var.N(qxcVar);
+        } else {
+            qxcVar.a = new eb9(i, i2, i2, true, null);
+            eb9 eb9Var2 = new eb9(i, i2, i2, true, null);
+            qxcVar.b = eb9Var2;
+            eb9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
         }
+        qxcVar.a(i3, z, false);
+        qxcVar.setAlpha(0.0f);
+        qxcVar.setOnBtnClickedListener(this.b.y);
+        addView(qxcVar, j3f.a(53.5f, 53.5f, 1));
+        qxc qxcVar2 = this.b;
+        this.b = qxcVar;
+        qxcVar.animate().alpha(1.0f).setDuration(250L).start();
+        qxcVar2.animate().alpha(0.0f).setDuration(250L).setListener(new a98((Object) this, (Object) qxcVar2, (byte) 26)).start();
+    }
+
+    public final void c(int i) {
+        this.b.a = new eb9(2131624203, i, i, true, null);
+        this.b.b = new eb9(2131624203, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public final void d(int r17, boolean r18, boolean r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rxc.d(int, boolean, boolean):void");
+    }
+
+    public void setOnBtnClickedListener(pxc pxcVar) {
+        this.b.setOnBtnClickedListener(pxcVar);
     }
 }

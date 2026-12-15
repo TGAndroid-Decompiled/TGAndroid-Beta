@@ -169,6 +169,6 @@ public class NumberTextView extends View {
         a(this.f, false);
     }
 
-    public void setOnTextWidthProgressChangedListener(py7 py7Var) {
+    public void setOnTextWidthProgressChangedListener(qy7 qy7Var) {
     }
 }

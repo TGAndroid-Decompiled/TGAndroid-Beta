@@ -20,7 +20,7 @@ public final class lt0 implements DialogInterface.OnCancelListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((pl7) obj).run();
+                ((ql7) obj).run();
                 return;
             case 1:
                 ((HttpGetFileTask) obj).cancel(true);
@@ -62,19 +62,19 @@ public final class lt0 implements DialogInterface.OnCancelListener {
                 ((w63) obj).J = false;
                 return;
             case 10:
-                ((u95) obj).c("AUTH_CANCELED");
+                ((v95) obj).c("AUTH_CANCELED");
                 return;
             case 11:
-                ((uc6) obj).b();
+                ((vc6) obj).b();
                 return;
             case 12:
                 ((CancellationTokenSource) obj).cancel();
                 return;
             case 13:
-                ((ou6) obj).f = true;
+                ((pu6) obj).f = true;
                 return;
             default:
-                ((xxc) obj).run();
+                ((iwc) obj).run();
                 return;
         }
     }

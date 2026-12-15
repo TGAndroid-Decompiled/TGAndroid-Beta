@@ -6,25 +6,25 @@ public final class za0 {
     public Object b;
     public Object c;
     public Object d;
-    public Object e = new e2c();
+    public Object e = new g2c();
     public Object f;
     public Object g;
     public Object h;
     public Object i;
     public Object j;
 
-    public za0(q94 q94Var, l94 l94Var, wqb wqbVar, int i, int i2, int i3, int i4) {
-        this.a = q94Var;
-        this.c = l94Var;
-        this.d = wqbVar;
-        this.f = wqbVar.a(q94Var.t, new pr3(this, (byte) 2));
-        this.g = new wnb(this, i);
-        this.h = new xnb(this, i2);
-        this.i = new ynb(this, i3);
-        this.j = new znb(this, i4);
+    public za0(r94 r94Var, m94 m94Var, arb arbVar, int i, int i2, int i3, int i4) {
+        this.a = r94Var;
+        this.c = m94Var;
+        this.d = arbVar;
+        this.f = arbVar.a(r94Var.t, new qr3(this, (byte) 2));
+        this.g = new znb(this, i);
+        this.h = new aob(this, i2);
+        this.i = new bob(this, i3);
+        this.j = new cob(this, i4);
         j40 j40Var = new j40(this, (byte) 3);
         this.b = j40Var;
-        q94Var.m.a(j40Var);
+        r94Var.m.a(j40Var);
     }
 
     public final void a(String str, String str2) {
@@ -32,7 +32,7 @@ public final class za0 {
         if (hashMap != null) {
             hashMap.put(str, str2);
         } else {
-            prb.b("Property \"autoMetadata\" has not been set");
+            trb.b("Property \"autoMetadata\" has not been set");
         }
     }
 
@@ -43,7 +43,7 @@ public final class za0 {
         } else {
             str = "";
         }
-        if (((j64) this.e) == null) {
+        if (((k64) this.e) == null) {
             str = str.concat(" encodedPayload");
         }
         if (((Long) this.f) == null) {
@@ -56,9 +56,9 @@ public final class za0 {
             str = str.concat(" autoMetadata");
         }
         if (str.isEmpty()) {
-            return new ab0((String) this.a, (Integer) this.c, (j64) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+            return new ab0((String) this.a, (Integer) this.c, (k64) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
         }
-        prb.b("Missing required properties:".concat(str));
+        trb.b("Missing required properties:".concat(str));
         return null;
     }
 }

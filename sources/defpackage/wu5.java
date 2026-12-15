@@ -1,14 +1,13 @@
 package defpackage;
-public final class wu5 extends v2 {
-    public final yu5 d;
-
-    public wu5(yu5 yu5Var, int i) {
-        super(yu5Var.size(), i);
-        this.d = yu5Var;
+public final class wu5 extends ru5 {
+    @Override
+    public final su5 a(Object obj) {
+        c(obj);
+        return this;
     }
 
-    @Override
-    public final Object a(int i) {
-        return this.d.get(i);
+    public final ji9 f() {
+        this.c = true;
+        return zu5.o(this.b, this.a);
     }
 }

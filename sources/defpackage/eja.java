@@ -1,41 +1,27 @@
 package defpackage;
-
-import java.util.Locale;
-import java.util.UUID;
 public final class eja {
-    public final z1c a;
-    public final dnc b;
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final jm4 a;
+    public final sm4 b;
+    public final ika c;
+    public final x74 d;
+    public final d03 e;
 
-    public eja(z1c z1cVar, dnc dncVar) {
-        z1cVar.getClass();
-        dncVar.getClass();
-        this.a = z1cVar;
-        this.b = dncVar;
+    public eja(jm4 jm4Var, sm4 sm4Var, ika ikaVar, x74 x74Var, d03 d03Var) {
+        jm4Var.getClass();
+        sm4Var.getClass();
+        ikaVar.getClass();
+        x74Var.getClass();
+        d03Var.getClass();
+        this.a = jm4Var;
+        this.b = sm4Var;
+        this.c = ikaVar;
+        this.d = x74Var;
+        this.e = d03Var;
     }
 
-    public final xia a(xia xiaVar) {
-        String str;
-        int i;
-        String str2;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = nnb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        if (xiaVar != null && (str2 = xiaVar.b) != null) {
-            str = str2;
-        } else {
-            str = lowerCase;
-        }
-        if (xiaVar != null) {
-            i = xiaVar.c + 1;
-        } else {
-            i = 0;
-        }
-        int i2 = i;
-        this.a.getClass();
-        return new xia(lowerCase, str, i2, z1c.a().b);
+    public final java.lang.Object a(defpackage.rz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eja.a(rz2):java.lang.Object");
     }
 }

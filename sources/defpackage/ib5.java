@@ -1,45 +1,45 @@
 package defpackage;
 
-import android.view.View;
-public final class ib5 implements View.OnClickListener {
+import org.telegram.ui.Wallet.c;
+public final class ib5 implements ov7 {
     public final byte a;
-    public final sb5 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public ib5(sb5 sb5Var, byte b) {
+    public ib5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = sb5Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
         byte b = this.a;
-        sb5 sb5Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                if (!sb5Var.a() && !sb5Var.d) {
-                    sb5Var.d = false;
-                    if (!sb5Var.f) {
-                        sb5Var.f = true;
-                        sb5Var.b.c();
-                    }
-                    if (!sb5Var.e) {
-                        sb5Var.a.dismiss();
-                        return;
-                    }
+                c cVar = (c) obj3;
+                eb5 eb5Var = (eb5) obj2;
+                Runnable[] runnableArr = (Runnable[]) obj;
+                if (((int[]) obj4)[0] == 2 && cVar.A() >= eb5Var.c) {
+                    runnableArr[0].run();
                     return;
                 }
                 return;
             default:
-                if (!sb5Var.a() && !sb5Var.d) {
-                    sb5Var.d = false;
-                    if (!sb5Var.f) {
-                        sb5Var.f = true;
-                        sb5Var.b.c();
-                    }
-                    if (!sb5Var.e) {
-                        sb5Var.a.dismiss();
-                        return;
-                    }
+                sv7 sv7Var = (sv7) obj3;
+                ov7[] ov7VarArr = (ov7[]) obj2;
+                Runnable runnable = (Runnable) obj;
+                if (((m95) obj4).b() != null) {
+                    sv7Var.n(ov7VarArr[0], 258);
+                    runnable.run();
                     return;
                 }
                 return;

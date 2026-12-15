@@ -1,127 +1,92 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-public final class v8b extends FrameLayout {
-    public final yxb a;
-    public final Drawable b;
-    public final Drawable c;
-    public final TextView d;
-    public final jo e;
-    public SpannableString f;
-    public boolean h;
-    public int n;
-    public final gn r;
+import org.telegram.tgnet.tl.TL_stars;
+public final class v8b extends hic {
+    public static final int b = 0;
 
-    public v8b(Context context, yxb yxbVar) {
-        super(context);
-        int i;
-        this.r = new gn(this, 0L, 500L, f73.h);
-        this.a = yxbVar;
-        Drawable e = o40.e(context, 2131232787);
-        this.b = e;
-        ezb.x(this, e, cyb.b5, yxbVar, PorterDuff.Mode.SRC_IN);
-        this.c = o40.e(context, 2131232786);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.d = textView;
-        ct8.w(textView, 1, 15.0f);
-        ezb.X(textView, cyb.A6, yxbVar);
-        addView(textView, h3f.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
-        jo joVar = new jo(context, false, false, false);
-        this.e = joVar;
-        joVar.setTextSize(bm.M(15.0f));
-        ezb.U(joVar, cyb.t6, yxbVar);
-        if (hi6.a0) {
-            i = 3;
+    static {
+        hic.h(new hic());
+    }
+
+    public static iic i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
+        String e;
+        iic M = iic.M(v8b.class);
+        M.d = i;
+        M.A = i2;
+        long j = tL_starsTopupOption.stars;
+        M.C = j;
+        M.m = ii6.H(' ', "StarsCount", (int) j);
+        if (tL_starsTopupOption.loadingStorePrice) {
+            e = null;
         } else {
-            i = 5;
+            e = mj0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
         }
-        joVar.setGravity(i);
-        addView(joVar, h3f.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+        M.n = e;
+        M.H = tL_starsTopupOption;
+        return M;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
         float f;
-        float M;
-        float f2;
-        Paint paint;
-        int i;
-        super.onDraw(canvas);
-        float e = this.r.e(false, this.n);
-        if (hi6.a0) {
+        w8b w8bVar = (w8b) view;
+        int i = iicVar.A;
+        CharSequence charSequence = iicVar.m;
+        CharSequence charSequence2 = iicVar.n;
+        jo joVar = w8bVar.e;
+        TextView textView = w8bVar.d;
+        boolean equals = TextUtils.equals(textView.getText(), charSequence);
+        w8bVar.n = i;
+        if (!equals) {
+            w8bVar.r.e(true, i);
+        }
+        textView.setText(charSequence);
+        if (charSequence2 == null) {
+            if (w8bVar.f == null) {
+                SpannableString spannableString = new SpannableString("x");
+                w8bVar.f = spannableString;
+                spannableString.setSpan(new rh6(bm.M(55.0f), joVar), 0, w8bVar.f.length(), 33);
+            }
+            charSequence2 = w8bVar.f;
+        }
+        joVar.setText(charSequence2);
+        if (ii6.a0) {
             f = -1.0f;
         } else {
             f = 1.0f;
         }
-        float M2 = bm.M(24.0f);
-        float M3 = bm.M(24.0f);
-        float M4 = bm.M(2.5f);
-        if (hi6.a0) {
-            M = (getWidth() - bm.M(19.0f)) - M2;
+        if (equals) {
+            textView.animate().translationX(f * (i - 1) * bm.M(2.66f)).setDuration(320L).setInterpolator(f73.h).start();
         } else {
-            M = bm.M(19.0f);
+            textView.setTranslationX(f * (i - 1) * bm.M(2.66f));
         }
-        int ceil = (int) Math.ceil(e);
-        while (true) {
-            ceil--;
-            f2 = 0.0f;
-            if (ceil < 0) {
-                break;
-            }
-            float i2 = Utilities.i(e - ceil, 1.0f, 0.0f);
-            float f3 = (((ceil - 1) - (1.0f - i2)) * M4 * f) + M;
-            float measuredHeight = (getMeasuredHeight() - M3) / 2.0f;
-            int i3 = (int) f3;
-            int i4 = (int) measuredHeight;
-            int i5 = (int) (f3 + M2);
-            int i6 = (int) (measuredHeight + M3);
-            Drawable drawable = this.b;
-            drawable.setBounds(i3, i4, i5, i6);
-            int i7 = (int) (i2 * 255.0f);
-            drawable.setAlpha(i7);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i3, i4, i5, i6);
-            drawable2.setAlpha(i7);
-            drawable2.draw(canvas);
-        }
-        if (this.h) {
-            yxb yxbVar = this.a;
-            if (yxbVar != null) {
-                paint = yxbVar.c("paintDivider");
-            } else {
-                paint = null;
-            }
-            if (paint == null) {
-                paint = cyb.h0;
-            }
-            Paint paint2 = paint;
-            if (!hi6.a0) {
-                f2 = bm.M(22.0f);
-            }
-            float measuredHeight2 = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (hi6.a0) {
-                i = bm.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight(), paint2);
-        }
+        w8bVar.h = z;
+        w8bVar.invalidate();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    public final boolean c(iic iicVar, iic iicVar2) {
+        if (iicVar.A == iicVar2.A && iicVar.d == iicVar2.d && TextUtils.equals(iicVar.n, iicVar2.n)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new w8b(context, aybVar);
+    }
+
+    @Override
+    public final boolean e(iic iicVar, iic iicVar2) {
+        if (iicVar.d == iicVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

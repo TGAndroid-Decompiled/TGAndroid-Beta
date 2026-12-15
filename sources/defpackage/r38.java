@@ -1,38 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class r38 extends View {
-    public int a;
-    public float b;
-    public final s38 c;
+import android.view.ViewGroup;
+public final class r38 extends jg9 {
+    public final Context c;
+    public final t38 d;
 
-    public r38(s38 s38Var, Context context) {
-        super(context);
-        this.c = s38Var;
-        setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-        setLayoutParams(new qg9(-2, 0));
+    public r38(t38 t38Var, Context context) {
+        this.d = t38Var;
+        this.c = context;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        s38 s38Var = this.c;
-        Paint paint = s38Var.h3;
-        s38Var.g3.setColor(this.a);
-        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
-        if (this.b != 0.0f) {
-            min -= (paint.getStrokeWidth() + bm.M(3.0f)) * this.b;
+    public final void t(fh9 fh9Var, int i) {
+        float f;
+        s38 s38Var = (s38) fh9Var.a;
+        ViewGroup.LayoutParams layoutParams = s38Var.getLayoutParams();
+        t38 t38Var = this.d;
+        layoutParams.height = ((t38Var.getHeight() - t38Var.getPaddingTop()) - t38Var.getPaddingBottom()) / 2;
+        rf8 rf8Var = t38Var.j3;
+        if (rf8Var != null) {
+            s38Var.a = rf8Var.b(i);
+            s38Var.invalidate();
+            if (t38Var.i3 == i) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            s38Var.b = f;
+            s38Var.invalidate();
         }
-        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
-        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
-        s38.H1(width, height, min, this.a, canvas);
-        if (this.b != 0.0f) {
-            paint.setColor(this.a);
-            paint.setAlpha(255);
-            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - bm.M(2.0f), paint);
-        }
+    }
+
+    @Override
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        return new fh9(new s38(this.d, this.c));
     }
 }

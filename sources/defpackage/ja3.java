@@ -1,6 +1,6 @@
 package defpackage;
 public interface ja3 {
-    Object a(gw4 gw4Var, rz2 rz2Var);
+    Object a(hw4 hw4Var, rz2 rz2Var);
 
-    jq4 getData();
+    kq4 getData();
 }

@@ -15,7 +15,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-public abstract class kt2 implements q6d {
+public abstract class kt2 implements s6d {
     public final Object a;
     public final Object b;
     public final Object c;
@@ -25,7 +25,7 @@ public abstract class kt2 implements q6d {
             case 1:
                 this.b = new AtomicInteger(0);
                 this.c = new AtomicBoolean(false);
-                this.a = new vl4((byte) 14);
+                this.a = new wl4((byte) 14);
                 return;
             case 2:
                 this.a = new Paint(2);
@@ -34,7 +34,7 @@ public abstract class kt2 implements q6d {
                 return;
             default:
                 this.a = new Paint(2);
-                this.b = new xla(Shader.TileMode.REPEAT);
+                this.b = new yla(Shader.TileMode.REPEAT);
                 this.c = new float[4];
                 return;
         }
@@ -47,13 +47,13 @@ public abstract class kt2 implements q6d {
         } else {
             z = false;
         }
-        j7f.k(z);
+        l7f.k(z);
         if (cancellationToken.isCancellationRequested()) {
             return Tasks.forCanceled();
         }
         final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        ((vl4) this.a).L(new Runnable() {
+        ((wl4) this.a).L(new Runnable() {
             @Override
             public final void run() {
                 Callable callable2 = callable;
@@ -84,7 +84,7 @@ public abstract class kt2 implements q6d {
                             taskCompletionSource2.setResult(call);
                         }
                     } catch (RuntimeException e) {
-                        throw new an7("Internal error has occurred when executing ML Kit tasks", e);
+                        throw new bn7("Internal error has occurred when executing ML Kit tasks", e);
                     }
                 } catch (Exception e2) {
                     if (cancellationToken2.isCancellationRequested()) {
@@ -112,22 +112,22 @@ public abstract class kt2 implements q6d {
         return taskCompletionSource.getTask();
     }
 
-    public final void b(Canvas canvas, Bitmap bitmap, e6d e6dVar) {
+    public final void b(Canvas canvas, Bitmap bitmap, g6d g6dVar) {
         Paint paint = (Paint) this.c;
         paint.setShader(null);
         paint.setColor(-16777216);
-        paint.setAlpha(e6dVar.a);
-        RectF rectF = e6dVar.b;
-        float f = e6dVar.e;
+        paint.setAlpha(g6dVar.a);
+        RectF rectF = g6dVar.b;
+        float f = g6dVar.e;
         float width = bitmap.getWidth() * f;
         float height = bitmap.getHeight() * f;
-        int floor = (int) Math.floor((rectF.left - e6dVar.f) / width);
-        int ceil = (int) Math.ceil((rectF.right - e6dVar.f) / width);
-        int ceil2 = (int) Math.ceil((rectF.bottom - e6dVar.g) / height);
-        for (int floor2 = (int) Math.floor((rectF.top - e6dVar.g) / height); floor2 < ceil2; floor2++) {
+        int floor = (int) Math.floor((rectF.left - g6dVar.f) / width);
+        int ceil = (int) Math.ceil((rectF.right - g6dVar.f) / width);
+        int ceil2 = (int) Math.ceil((rectF.bottom - g6dVar.g) / height);
+        for (int floor2 = (int) Math.floor((rectF.top - g6dVar.g) / height); floor2 < ceil2; floor2++) {
             for (int i = floor; i < ceil; i++) {
                 canvas.save();
-                canvas.translate((i * width) + e6dVar.f, (floor2 * height) + e6dVar.g);
+                canvas.translate((i * width) + g6dVar.f, (floor2 * height) + g6dVar.g);
                 canvas.scale(f, f);
                 canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
                 canvas.restore();
@@ -135,35 +135,35 @@ public abstract class kt2 implements q6d {
         }
     }
 
-    public final void c(Canvas canvas, e6d e6dVar) {
-        int i = e6dVar.a;
+    public final void c(Canvas canvas, g6d g6dVar) {
+        int i = g6dVar.a;
         Paint paint = (Paint) this.a;
         if (i >= 255) {
             paint.setXfermode(ot2.a);
             paint.setAlpha(255);
         } else {
             paint.setXfermode(null);
-            paint.setAlpha(e6dVar.a);
+            paint.setAlpha(g6dVar.a);
         }
-        canvas.drawRect(e6dVar.b, paint);
+        canvas.drawRect(g6dVar.b, paint);
     }
 
     public abstract void d();
 
     public abstract void e();
 
-    public final boolean f(Bitmap bitmap, e6d e6dVar) {
-        xla xlaVar = (xla) this.b;
-        boolean c = xlaVar.c(bitmap);
-        xlaVar.d.setLocalMatrix(e6dVar.d);
-        Matrix matrix = e6dVar.d;
+    public final boolean f(Bitmap bitmap, g6d g6dVar) {
+        yla ylaVar = (yla) this.b;
+        boolean c = ylaVar.c(bitmap);
+        ylaVar.d.setLocalMatrix(g6dVar.d);
+        Matrix matrix = g6dVar.d;
         float[] fArr = (float[]) this.c;
-        xla.d(matrix, fArr);
+        yla.d(matrix, fArr);
         boolean z = false;
-        if (xla.a(fArr[0]) && xla.a(fArr[1])) {
+        if (yla.a(fArr[0]) && yla.a(fArr[1])) {
             z = true;
         }
-        xlaVar.b(z);
+        ylaVar.b(z);
         return c;
     }
 
@@ -174,9 +174,9 @@ public abstract class kt2 implements q6d {
         } else {
             z = false;
         }
-        j7f.k(z);
+        l7f.k(z);
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        ((vl4) this.a).L(new l1e(this, taskCompletionSource, (byte) 19), executor);
+        ((wl4) this.a).L(new n1e(this, taskCompletionSource, (byte) 19), executor);
         taskCompletionSource.getTask();
     }
 }

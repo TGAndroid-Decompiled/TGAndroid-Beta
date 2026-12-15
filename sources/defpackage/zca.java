@@ -1,83 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-public final class zca extends nsc {
-    public boolean x0;
-    public final eda y0;
-    public final eda z0;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
+import java.util.ArrayList;
+public final class zca extends gca {
+    public final qmb O;
+    public final fda P;
 
-    public zca(eda edaVar, Context context) {
+    public zca(fda fdaVar, qmb qmbVar, Context context) {
         super(context);
-        this.z0 = edaVar;
-        this.y0 = edaVar;
-    }
-
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (this.x0 && this.y0.y <= 0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
-    }
-
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (this.x0 && this.y0.y <= 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return false;
+        this.P = fdaVar;
+        this.O = qmbVar;
+        this.x = -1;
+        this.F = new ArrayList();
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.J = new GestureDetector(new eca(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, hp2.o(-16777216, 160)});
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.z0.getCurrentTopOffset();
-        if (y < currentTopOffset && motionEvent.getAction() == 0) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        eda edaVar = this.z0;
-        currentTopOffset = edaVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = edaVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - edaVar.d) > bm.M(1.0f)) {
-                return false;
+    public final void b(int i) {
+        mmb mmbVar;
+        fda fdaVar = this.P;
+        ada adaVar = fdaVar.F;
+        if (!fdaVar.x) {
+            if (adaVar.getCurrentItem() != i) {
+                try {
+                    adaVar.x(i, false);
+                } catch (Throwable th) {
+                    cg4.g(th, true);
+                    adaVar.getAdapter().g();
+                    adaVar.x(i, false);
+                }
             }
-            return A(motionEvent);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        eda edaVar = this.z0;
-        currentTopOffset = edaVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = edaVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - edaVar.d) > bm.M(1.0f)) {
-                return false;
+            qmb qmbVar = this.O;
+            if (qmbVar.O0 != null && (mmbVar = qmbVar.u0) != null) {
+                if (i < 10) {
+                    mmbVar.i(false);
+                } else if (i >= this.F.size() - 10) {
+                    qmbVar.u0.i(true);
+                }
             }
-            return B(motionEvent);
         }
-        return false;
     }
 }

@@ -1,28 +1,76 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.style.ImageSpan;
-public final class dlb extends ImageSpan {
-    public final Drawable a;
+import android.app.Activity;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
+public final class dlb extends e {
+    public final byte a;
+    public final xlb b;
 
-    public dlb(Drawable drawable, Drawable drawable2) {
-        super(drawable);
-        this.a = drawable2;
+    public dlb(xlb xlbVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = xlbVar;
+                super(null);
+                this.currentAccount = xlbVar.c;
+                return;
+            default:
+                this.b = xlbVar;
+                return;
+        }
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(0.0f, bm.M(1.0f) + ((i5 - i3) / 2));
-        this.a.setAlpha(paint.getAlpha());
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        xlb xlbVar = this.b;
+        switch (b) {
+            case 0:
+                return xlbVar.b;
+            default:
+                return xlbVar.b;
+        }
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
+    public final ayb getResourceProvider() {
+        byte b = this.a;
+        xlb xlbVar = this.b;
+        switch (b) {
+            case 0:
+                return new yv0(xlbVar.a, (byte) 8);
+            default:
+                return new yv0(xlbVar.a, (byte) 9);
+        }
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
+        }
     }
 }

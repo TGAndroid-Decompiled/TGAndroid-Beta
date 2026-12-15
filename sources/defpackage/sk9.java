@@ -1,73 +1,157 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class sk9 {
-    public final double a;
-    public final double b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayBlockingQueue f;
-    public final ThreadPoolExecutor g;
-    public final ofc h;
-    public final qq4 i;
-    public int j;
-    public long k;
+import android.app.Activity;
+import android.app.Application;
+import android.app.Fragment;
+import android.os.Build;
+import android.os.Bundle;
+public class sk9 extends Fragment {
+    public static final int b = 0;
+    public lx8 a;
 
-    public sk9(ofc ofcVar, nka nkaVar, qq4 qq4Var) {
-        double d = nkaVar.d;
-        double d2 = nkaVar.e;
-        this.a = d;
-        this.b = d2;
-        this.c = nkaVar.f * 1000;
-        this.h = ofcVar;
-        this.i = qq4Var;
-        this.d = SystemClock.elapsedRealtime();
-        int i = (int) d;
-        this.e = i;
-        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
-        this.f = arrayBlockingQueue;
-        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
-        this.j = 0;
-        this.k = 0L;
+    public static final class a implements Application.ActivityLifecycleCallbacks {
+        public static final rk9 Companion = new Object();
+
+        public static final void registerIn(Activity activity) {
+            Companion.getClass();
+            rk9.a(activity);
+        }
+
+        @Override
+        public void onActivityCreated(Activity activity, Bundle bundle) {
+            activity.getClass();
+        }
+
+        @Override
+        public void onActivityDestroyed(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override
+        public void onActivityPaused(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override
+        public void onActivityPostCreated(Activity activity, Bundle bundle) {
+            activity.getClass();
+            int i = sk9.b;
+            qk9.a(activity, o96.ON_CREATE);
+        }
+
+        @Override
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            int i = sk9.b;
+            qk9.a(activity, o96.ON_RESUME);
+        }
+
+        @Override
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            int i = sk9.b;
+            qk9.a(activity, o96.ON_START);
+        }
+
+        @Override
+        public void onActivityPreDestroyed(Activity activity) {
+            activity.getClass();
+            int i = sk9.b;
+            qk9.a(activity, o96.ON_DESTROY);
+        }
+
+        @Override
+        public void onActivityPrePaused(Activity activity) {
+            activity.getClass();
+            int i = sk9.b;
+            qk9.a(activity, o96.ON_PAUSE);
+        }
+
+        @Override
+        public void onActivityPreStopped(Activity activity) {
+            activity.getClass();
+            int i = sk9.b;
+            qk9.a(activity, o96.ON_STOP);
+        }
+
+        @Override
+        public void onActivityResumed(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override
+        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+            activity.getClass();
+            bundle.getClass();
+        }
+
+        @Override
+        public void onActivityStarted(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override
+        public void onActivityStopped(Activity activity) {
+            activity.getClass();
+        }
     }
 
-    public final int a() {
-        int max;
-        if (this.k == 0) {
-            this.k = System.currentTimeMillis();
+    public final void a(o96 o96Var) {
+        if (Build.VERSION.SDK_INT < 29) {
+            Activity activity = getActivity();
+            activity.getClass();
+            qk9.a(activity, o96Var);
         }
-        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
-        int size = this.f.size();
-        int i = this.j;
-        if (size == this.e) {
-            max = Math.min(100, i + currentTimeMillis);
-        } else {
-            max = Math.max(0, i - currentTimeMillis);
-        }
-        if (this.j != max) {
-            this.j = max;
-            this.k = System.currentTimeMillis();
-        }
-        return max;
     }
 
-    public final void b(m90 m90Var, TaskCompletionSource taskCompletionSource) {
-        boolean z;
-        String str = "Sending report through Google DataTransport: " + m90Var.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str, null);
+    @Override
+    public final void onActivityCreated(Bundle bundle) {
+        super.onActivityCreated(bundle);
+        a(o96.ON_CREATE);
+    }
+
+    @Override
+    public final void onDestroy() {
+        super.onDestroy();
+        a(o96.ON_DESTROY);
+        this.a = null;
+    }
+
+    @Override
+    public final void onPause() {
+        super.onPause();
+        a(o96.ON_PAUSE);
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        lx8 lx8Var = this.a;
+        if (lx8Var != null) {
+            ((mx8) lx8Var.b).a();
         }
-        if (SystemClock.elapsedRealtime() - this.d < 2000) {
-            z = true;
-        } else {
-            z = false;
+        a(o96.ON_RESUME);
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        lx8 lx8Var = this.a;
+        if (lx8Var != null) {
+            mx8 mx8Var = (mx8) lx8Var.b;
+            int i = mx8Var.a + 1;
+            mx8Var.a = i;
+            if (i == 1 && mx8Var.d) {
+                mx8Var.f.e(o96.ON_START);
+                mx8Var.d = false;
+            }
         }
-        this.h.a(new ya0(null, m90Var.a, mv8.c, null), new ug(this, taskCompletionSource, z, m90Var, (byte) 6));
+        a(o96.ON_START);
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        a(o96.ON_STOP);
     }
 }

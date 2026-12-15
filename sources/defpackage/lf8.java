@@ -1,18 +1,58 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class lf8 {
-    public final String a;
-    public final long b;
-    public final List c;
-    public final List d;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class lf8 extends vb9 {
+    public static final String c;
+    public final float b;
 
-    public lf8(String str, long j, ArrayList arrayList, List list) {
-        this.a = str;
-        this.b = j;
-        this.c = DesugarCollections.unmodifiableList(arrayList);
-        this.d = DesugarCollections.unmodifiableList(list);
+    static {
+        String str = pmc.a;
+        c = "1";
+    }
+
+    public lf8(float f) {
+        boolean z;
+        if (f >= 0.0f && f <= 100.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m7f.e("percent must be in the range of [0, 100]", z);
+        this.b = f;
+    }
+
+    @Override
+    public final boolean b() {
+        if (this.b != -1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(vb9.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof lf8)) {
+            return false;
+        }
+        if (this.b != ((lf8) obj).b) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
+    }
+
+    public lf8() {
+        this.b = -1.0f;
     }
 }

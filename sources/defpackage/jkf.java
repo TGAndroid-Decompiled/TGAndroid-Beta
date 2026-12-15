@@ -1,64 +1,47 @@
 package defpackage;
 public abstract class jkf {
-    public frf a(lrf lrfVar) {
-        frf frfVar;
-        frf frfVar2 = frf.d;
-        synchronized (lrfVar) {
-            frfVar = lrfVar.b;
-            if (frfVar != frfVar2) {
-                lrfVar.b = frfVar2;
-            }
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-        return frfVar;
-    }
-
-    public jrf b(lrf lrfVar) {
-        jrf jrfVar;
-        jrf jrfVar2 = jrf.c;
-        synchronized (lrfVar) {
-            jrfVar = lrfVar.c;
-            if (jrfVar != jrfVar2) {
-                lrfVar.c = jrfVar2;
+        if (i >= 0) {
+            if (i2 < 0) {
+                qqf.b(String.valueOf(i2).length() + 15, i2, "negative size: ");
+                return;
             }
+            a = dmf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = dmf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
-        return jrfVar;
+        throw new IndexOutOfBoundsException(a);
     }
 
-    public void c(jrf jrfVar, jrf jrfVar2) {
-        jrfVar.b = jrfVar2;
-    }
-
-    public void d(jrf jrfVar, Thread thread) {
-        jrfVar.a = thread;
-    }
-
-    public boolean e(lrf lrfVar, frf frfVar, frf frfVar2) {
-        synchronized (lrfVar) {
-            if (lrfVar.b == frfVar) {
-                lrfVar.b = frfVar2;
-                return true;
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = dmf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
             }
-            return false;
+        } else {
+            c = c(i, i3, "start index");
         }
+        throw new IndexOutOfBoundsException(c);
     }
 
-    public boolean f(lrf lrfVar, Object obj, Object obj2) {
-        synchronized (lrfVar) {
-            if (lrfVar.a == obj) {
-                lrfVar.a = obj2;
-                return true;
-            }
-            return false;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return dmf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-    }
-
-    public boolean g(lrf lrfVar, jrf jrfVar, jrf jrfVar2) {
-        synchronized (lrfVar) {
-            if (lrfVar.c == jrfVar) {
-                lrfVar.c = jrfVar2;
-                return true;
-            }
-            return false;
+        if (i2 >= 0) {
+            return dmf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
+        qqf.b(String.valueOf(i2).length() + 15, i2, "negative size: ");
+        return null;
     }
 }

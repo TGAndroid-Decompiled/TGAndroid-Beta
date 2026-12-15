@@ -1,20 +1,22 @@
 package defpackage;
-
-import android.content.Context;
 public abstract class p3f {
-    public static qs2 a(String str, String str2) {
-        jb0 jb0Var = new jb0(str, str2);
-        ps2 b = qs2.b(jb0.class);
-        b.e = true;
-        b.f = new os2(jb0Var, (byte) 1);
-        return b.b();
-    }
-
-    public static qs2 b(String str, vu3 vu3Var) {
-        ps2 b = qs2.b(jb0.class);
-        b.e = true;
-        b.a(lh3.b(Context.class));
-        b.f = new u64(str, vu3Var, (byte) 17);
-        return b.b();
+    public static final void a(yrc yrcVar, op opVar, q96 q96Var) {
+        AutoCloseable autoCloseable;
+        opVar.getClass();
+        q96Var.getClass();
+        zrc zrcVar = yrcVar.a;
+        synchronized (zrcVar.a) {
+            autoCloseable = (AutoCloseable) zrcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+        }
+        n2a n2aVar = (n2a) autoCloseable;
+        if (n2aVar != null && !n2aVar.c) {
+            n2aVar.a(opVar, q96Var);
+            p96 p96Var = ((aa6) q96Var).b;
+            if (p96Var != p96.b && p96Var.compareTo(p96.d) < 0) {
+                q96Var.a(new xe3(q96Var, opVar, (byte) 1));
+            } else {
+                opVar.g();
+            }
+        }
     }
 }

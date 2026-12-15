@@ -1,22 +1,17 @@
 package defpackage;
+public final class ryd implements gz7 {
+    public static final ryd a = new Object();
 
-import java.util.AbstractMap;
-public final class ryd extends oxd {
-    public final xyd r;
-
-    public ryd(xyd xydVar) {
-        super((byte) 4);
-        this.r = xydVar;
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        fzd fzdVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(fzdVar.c.x.get(i), fzdVar.d.get(i));
-    }
-
-    @Override
-    public final int size() {
-        return this.r.s.d.size();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,158 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
 import android.view.Surface;
 import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class wg6 extends TextureView implements n0a, TextureView.SurfaceTextureListener {
-    public final wl4 a;
+public final class wg6 implements o0a, TextureView.SurfaceTextureListener {
+    public final in8 a;
     public volatile Surface b;
-    public volatile boolean c;
-    public int d;
-    public int e;
+    public boolean c;
 
-    public wg6(Context context, wl4 wl4Var) {
-        super(context);
-        this.a = wl4Var;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
-    }
-
-    @Override
-    public final void a(int i, int i2) {
-        bm.f3(new au(this, i, i2, (byte) 9));
+    public wg6(in8 in8Var) {
+        this.a = in8Var;
+        in8Var.setSurfaceTextureListener(this);
+        SurfaceTexture surfaceTexture = in8Var.getSurfaceTexture();
+        if (surfaceTexture != null) {
+            this.b = new Surface(surfaceTexture);
+        }
     }
 
     @Override
     public final boolean b() {
-        return this.c;
+        return true;
     }
 
-    public final void c() {
-        boolean z;
-        if (isAttachedToWindow() && getWindowVisibility() == 0 && isShown()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-    }
-
-    @Override
-    public Surface getSurface() {
-        return this.b;
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        c();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int defaultSize = View.getDefaultSize(Integer.MAX_VALUE, i);
-        int defaultSize2 = View.getDefaultSize(Integer.MAX_VALUE, i2);
-        int i4 = this.d;
-        if (i4 > 0 && (i3 = this.e) > 0 && defaultSize > 0 && defaultSize2 > 0) {
-            float f = i4 / i3;
-            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
+    public final void c(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            if (surfaceTexture != null) {
+                jz9.I(this, new g86(surfaceTexture, (byte) 7));
+                return;
+            }
             return;
         }
-        setMeasuredDimension(defaultSize, defaultSize2);
+        this.c = true;
+        Surface surface = this.b;
+        this.b = null;
+        jz9.I(this, new vg6(surface, surfaceTexture, (byte) 1));
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.b;
     }
 
     @Override
     public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (this.c) {
+            return;
+        }
         this.b = new Surface(surfaceTexture);
-        iz9.I(this, null);
+        jz9.I(this, null);
     }
 
     @Override
     public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            return false;
+        }
         Surface surface = this.b;
         this.b = null;
-        iz9.I(this, new ug6(surface, surfaceTexture, (byte) 2));
+        jz9.I(this, new vg6(surface, surfaceTexture, (byte) 0));
         return false;
     }
 
     @Override
     public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int i;
-        qg6 qg6Var = (qg6) this.a.b;
-        if (!qg6Var.y) {
-            qg6Var.onFirstFrameRendered();
-        }
-        wg6 wg6Var = qg6Var.e;
-        if (wg6Var != null && wg6Var.isAvailable() && ye6.e(512)) {
-            int videoWidth = qg6Var.e.getVideoWidth();
-            int videoHeight = qg6Var.e.getVideoHeight();
-            if (videoWidth > 0 && videoHeight > 0) {
-                if (qg6Var.e.getMeasuredWidth() < qg6Var.getMeasuredWidth() || qg6Var.e.getMeasuredHeight() < qg6Var.getMeasuredHeight()) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    if (elapsedRealtime - qg6Var.n >= 100) {
-                        qg6Var.n = elapsedRealtime;
-                        int i2 = 48;
-                        if (videoWidth >= videoHeight) {
-                            i = Math.max(1, Math.round((videoHeight * 48) / videoWidth));
-                        } else {
-                            i2 = Math.max(1, Math.round((videoWidth * 48) / videoHeight));
-                            i = 48;
-                        }
-                        Bitmap bitmap = qg6Var.h;
-                        if (bitmap == null || bitmap.getWidth() != i2 || qg6Var.h.getHeight() != i) {
-                            qg6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-                        }
-                        try {
-                            qg6Var.e.getBitmap(qg6Var.h);
-                            Utilities.stackBlurBitmap(qg6Var.h, 3);
-                            n91 n91Var = qg6Var.f;
-                            n91Var.c = qg6Var.h;
-                            n91Var.invalidate();
-                        } catch (Exception e) {
-                            bg4.g(e, true);
-                        }
-                    }
-                }
-            }
-        }
     }
 
     @Override
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        c();
-    }
-
-    @Override
-    public final void onWindowVisibilityChanged(int i) {
-        boolean z;
-        super.onWindowVisibilityChanged(i);
-        if (isAttachedToWindow() && i == 0 && isShown()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
+    public final void a(int i, int i2) {
     }
 
     @Override

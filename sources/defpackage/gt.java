@@ -10,18 +10,18 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class gt extends e implements nv7 {
+public final class gt extends e implements ov7 {
     public int E;
     public int F;
     public int G;
     public int H;
     public final byte I;
     public boolean J;
-    public final to6 a;
+    public final uo6 a;
     public ft b;
-    public b64 c;
-    public nb6 d;
-    public dg9 e;
+    public c64 c;
+    public ob6 d;
+    public eg9 e;
     public final HashSet f;
     public final ArrayList h;
     public boolean n;
@@ -33,7 +33,7 @@ public final class gt extends e implements nv7 {
 
     public gt(int i) {
         super(null);
-        this.a = new to6();
+        this.a = new uo6();
         this.f = new HashSet();
         this.h = new ArrayList();
         this.I = i;
@@ -42,19 +42,19 @@ public final class gt extends e implements nv7 {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(cyb.xi));
-        hashSet.add(Integer.valueOf(cyb.Bi));
-        hashSet.add(Integer.valueOf(cyb.Ai));
-        hashSet.add(Integer.valueOf(cyb.v6));
-        hashSet.add(Integer.valueOf(cyb.t6));
-        hashSet.add(Integer.valueOf(cyb.A6));
-        hashSet.add(Integer.valueOf(cyb.X6));
-        hashSet.add(Integer.valueOf(cyb.c6));
-        hashSet.add(Integer.valueOf(cyb.n8));
-        hashSet.add(Integer.valueOf(cyb.u8));
-        hashSet.add(Integer.valueOf(cyb.p8));
-        hashSet.add(Integer.valueOf(cyb.m8));
-        hashSet.add(Integer.valueOf(cyb.X5));
+        hashSet.add(Integer.valueOf(eyb.xi));
+        hashSet.add(Integer.valueOf(eyb.Bi));
+        hashSet.add(Integer.valueOf(eyb.Ai));
+        hashSet.add(Integer.valueOf(eyb.v6));
+        hashSet.add(Integer.valueOf(eyb.t6));
+        hashSet.add(Integer.valueOf(eyb.A6));
+        hashSet.add(Integer.valueOf(eyb.X6));
+        hashSet.add(Integer.valueOf(eyb.c6));
+        hashSet.add(Integer.valueOf(eyb.n8));
+        hashSet.add(Integer.valueOf(eyb.u8));
+        hashSet.add(Integer.valueOf(eyb.p8));
+        hashSet.add(Integer.valueOf(eyb.m8));
+        hashSet.add(Integer.valueOf(eyb.X5));
     }
 
     public final void c0() {
@@ -62,9 +62,9 @@ public final class gt extends e implements nv7 {
         boolean z;
         if (!this.J && !this.r) {
             this.J = true;
-            b64 b64Var = this.c;
-            if (b64Var != null && !this.n) {
-                b64Var.b();
+            c64 c64Var = this.c;
+            if (c64Var != null && !this.n) {
+                c64Var.b();
             }
             ft ftVar = this.b;
             if (ftVar != null) {
@@ -99,45 +99,45 @@ public final class gt extends e implements nv7 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        bva bvaVar = this.simpleActionBar;
+        cva cvaVar = this.simpleActionBar;
         byte b = this.I;
         if (b == 0) {
-            bvaVar.setTitle(hi6.M0(2131754113, null));
+            cvaVar.setTitle(ii6.M0(2131754113, null));
         } else if (b == 5) {
-            bvaVar.setTitle(hi6.M0(2131754119, null));
+            cvaVar.setTitle(ii6.M0(2131754119, null));
         } else {
-            bvaVar.setTitle(hi6.M0(2131754118, null));
+            cvaVar.setTitle(ii6.M0(2131754118, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 2));
         this.b = new ft(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        b64 b64Var = new b64(context, null);
-        this.c = b64Var;
+        c64 c64Var = new c64(context, null);
+        this.c = c64Var;
         if (b == 0) {
-            b64Var.setText(hi6.M0(2131754110, null));
+            c64Var.setText(ii6.M0(2131754110, null));
         } else {
-            b64Var.setText(hi6.M0(2131754115, null));
+            c64Var.setText(ii6.M0(2131754115, null));
         }
         boolean z = this.J;
-        b64 b64Var2 = this.c;
+        c64 c64Var2 = this.c;
         if (z) {
-            b64Var2.b();
+            c64Var2.b();
         } else {
-            b64Var2.c();
+            c64Var2.c();
         }
-        dg9 dg9Var = new dg9(context, null);
-        this.e = dg9Var;
-        dg9Var.setFocusable(true);
+        eg9 eg9Var = new eg9(context, null);
+        this.e = eg9Var;
+        eg9Var.setFocusable(true);
         this.e.setEmptyView(this.c);
-        dg9 dg9Var2 = this.e;
-        nb6 nb6Var = new nb6(1, false);
-        this.d = nb6Var;
-        dg9Var2.setLayoutManager(nb6Var);
+        eg9 eg9Var2 = this.e;
+        ob6 ob6Var = new ob6(1, false);
+        this.d = ob6Var;
+        eg9Var2.setLayoutManager(ob6Var);
         this.e.y1();
         this.e.setSectionsDrawBackground(true);
-        frameLayout.addView(this.e, h3f.c(-1.0f, -1));
-        frameLayout.addView(this.c, h3f.c(-1.0f, -1));
+        frameLayout.addView(this.e, j3f.c(-1.0f, -1));
+        frameLayout.addView(this.c, j3f.c(-1.0f, -1));
         this.e.setAdapter(this.b);
         this.e.setOnItemClickListener(new u(this, (byte) 4));
         this.e.setOnScrollListener(new y(this, (byte) 2));
@@ -171,9 +171,9 @@ public final class gt extends e implements nv7 {
             this.r = z;
             this.J = false;
             this.n = true;
-            b64 b64Var = this.c;
-            if (b64Var != null) {
-                b64Var.c();
+            c64 c64Var = this.c;
+            if (c64Var != null) {
+                c64Var.c();
             }
             e0();
             ft ftVar = this.b;
@@ -188,11 +188,11 @@ public final class gt extends e implements nv7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        dg9 dg9Var;
+        eg9 eg9Var;
         dt dtVar;
         TLRPC.StickerSetCovered stickersSet;
         ArrayList arrayList;
-        if (i == rv7.a1) {
+        if (i == sv7.a1) {
             ArrayList arrayList2 = new ArrayList((List) objArr[0]);
             int size = arrayList2.size() - 1;
             while (true) {
@@ -222,17 +222,17 @@ public final class gt extends e implements nv7 {
                     ftVar.p(this.y, arrayList2.size());
                 }
             }
-        } else if (i == rv7.z0 && (dg9Var = this.e) != null) {
-            int childCount = dg9Var.getChildCount();
+        } else if (i == sv7.z0 && (eg9Var = this.e) != null) {
+            int childCount = eg9Var.getChildCount();
             for (int i4 = 0; i4 < childCount; i4++) {
                 View childAt = this.e.getChildAt(i4);
                 if ((childAt instanceof dt) && (stickersSet = (dtVar = (dt) childAt).getStickersSet()) != null) {
-                    boolean D0 = py6.d0(this.currentAccount).D0(stickersSet.set.id, true);
+                    boolean D0 = qy6.d0(this.currentAccount).D0(stickersSet.set.id, true);
                     if (D0) {
                         this.a.l(stickersSet.set.id);
-                        z49 z49Var = dtVar.f;
-                        if (z49Var != null) {
-                            z49Var.a(false, true);
+                        a59 a59Var = dtVar.f;
+                        if (a59Var != null) {
+                            a59Var.a(false, true);
                         }
                     }
                     dtVar.a(D0, true, false);
@@ -278,19 +278,19 @@ public final class gt extends e implements nv7 {
     }
 
     @Override
-    public final dg9 getListViewForSimpleGlass() {
+    public final eg9 getListViewForSimpleGlass() {
         return this.e;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new gzb(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.W6));
-        b64 b64Var = this.c;
-        int i = cyb.b6;
-        arrayList.add(new gzb(b64Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
-        arrayList.add(new gzb(this.e, 0, new Class[]{mh6.class}, new String[]{"progressBar"}, (Drawable[]) null, (fzb) null, i));
-        arrayList.add(new gzb(this.e, 196608, new Class[]{dt.class}, new String[]{"addButton"}, (Drawable[]) null, (fzb) null, cyb.zi));
+        arrayList.add(new izb(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.W6));
+        c64 c64Var = this.c;
+        int i = eyb.b6;
+        arrayList.add(new izb(c64Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, i));
+        arrayList.add(new izb(this.e, 0, new Class[]{nh6.class}, new String[]{"progressBar"}, (Drawable[]) null, (hzb) null, i));
+        arrayList.add(new izb(this.e, 196608, new Class[]{dt.class}, new String[]{"addButton"}, (Drawable[]) null, (hzb) null, eyb.zi));
         return arrayList;
     }
 
@@ -304,16 +304,16 @@ public final class gt extends e implements nv7 {
         super.onFragmentCreate();
         c0();
         e0();
-        rv7.f(this.currentAccount).b(this, rv7.a1);
-        rv7.f(this.currentAccount).b(this, rv7.z0);
+        sv7.f(this.currentAccount).b(this, sv7.a1);
+        sv7.f(this.currentAccount).b(this, sv7.z0);
         return true;
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        rv7.f(this.currentAccount).n(this, rv7.a1);
-        rv7.f(this.currentAccount).n(this, rv7.z0);
+        sv7.f(this.currentAccount).n(this, sv7.a1);
+        sv7.f(this.currentAccount).n(this, sv7.z0);
     }
 
     @Override
@@ -328,12 +328,12 @@ public final class gt extends e implements nv7 {
     @Override
     public final void onThemeColorsChanged() {
         try {
-            b64 b64Var = this.c;
-            if (b64Var != null) {
-                b64Var.setProgressBarColor(cyb.v0(null, cyb.b6, false));
+            c64 c64Var = this.c;
+            if (c64Var != null) {
+                c64Var.setProgressBarColor(eyb.v0(null, eyb.b6, false));
             }
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 

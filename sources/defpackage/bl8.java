@@ -1,61 +1,63 @@
 package defpackage;
 
 import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
 import android.view.ViewGroup;
-import java.lang.reflect.Method;
 import org.telegram.ui.PhotoViewer;
-public final class bl8 extends AnimatorListenerAdapter {
+public final class bl8 extends Fade {
     public final byte a;
-    public final cl8 b;
+    public final boolean b;
+    public final boolean c;
+    public final PhotoViewer d;
 
-    public bl8(cl8 cl8Var, byte b) {
+    public bl8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = cl8Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        cl8 cl8Var = this.b;
         switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) cl8Var.b;
-                photoViewer.R1.getNextView().setText((CharSequence) null);
-                zk8 zk8Var = photoViewer.U1;
-                zk8Var.l0 = false;
-                if (zk8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) zk8Var.o0.getLayoutParams()).topMargin = zk8Var.m0;
-                    zk8Var.m0 = -1;
-                    zk8Var.requestLayout();
-                    return;
-                }
+            case 1:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
                 return;
             default:
-                ((PhotoViewer) cl8Var.b).R1.setTranslationY(0.0f);
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
                 return;
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         switch (this.a) {
             case 0:
-                zk8 zk8Var = ((PhotoViewer) this.b.b).U1;
-                Method method = zk8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(zk8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        bg4.g(e, true);
-                        return;
-                    }
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.R1) {
+                    onAppear.addListener(new c48(this, (byte) 16));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new tf6(this, (byte) 14));
                 }
-                return;
+                return onAppear;
             default:
-                super.onAnimationStart(animator);
-                return;
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.R1) {
+                    onDisappear.addListener(new c48(this, (byte) 17));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new tf6(this, (byte) 15));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

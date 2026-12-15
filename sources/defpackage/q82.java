@@ -28,12 +28,12 @@ public final class q82 implements TextWatcher {
         } else {
             i = v82Var.y0;
         }
-        eh9 M = v82Var.L.M(i);
+        fh9 M = v82Var.L.M(i);
         if (M != null && v82Var.O != null) {
             for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                 editable.removeSpan(imageSpan);
             }
-            qy3.l(editable, p82Var.getEditField().getPaint().getFontMetricsInt(), false);
+            ry3.l(editable, p82Var.getEditField().getPaint().getFontMetricsInt(), false);
             v82Var.O.setDirection(1);
             v82Var.O.setDelegate(p82Var);
             v82Var.O.setTranslationY(M.a.getY());

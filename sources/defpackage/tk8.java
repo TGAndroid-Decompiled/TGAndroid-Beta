@@ -1,21 +1,15 @@
 package defpackage;
+public final class tk8 implements Runnable {
+    public final byte a;
+    public final w41 b;
 
-import android.media.MediaFormat;
-import org.telegram.ui.PhotoViewer;
-public final class tk8 implements bpc {
-    public final PhotoViewer a;
-
-    public tk8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public tk8(w41 w41Var, byte b) {
+        this.a = b;
+        this.b = w41Var;
     }
 
     @Override
-    public final void b(long j, long j2, hs4 hs4Var, MediaFormat mediaFormat) {
-        tpc tpcVar;
-        PhotoViewer photoViewer = this.a;
-        if (!photoViewer.I4 || (tpcVar = photoViewer.G2) == null) {
-            return;
-        }
-        bm.f3(new g28(this, tpcVar, (byte) 28));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tk8.run():void");
     }
 }

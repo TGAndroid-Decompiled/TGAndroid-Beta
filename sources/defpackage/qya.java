@@ -1,15 +1,39 @@
 package defpackage;
 
-import android.graphics.Paint;
 import android.graphics.RectF;
-import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public final class qya {
-    public int g;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final Paint c = new Paint();
-    public final ArrayList e = new ArrayList();
-    public float f = 1.0f;
-    public final float h = 1000.0f / bm.r;
-    public final float[] d = new float[800];
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final rya g;
+
+    public qya(rya ryaVar) {
+        this.g = ryaVar;
+    }
+
+    public final void a(long j, boolean z) {
+        RectF rectF;
+        rya ryaVar = this.g;
+        RectF rectF2 = ryaVar.a;
+        qed qedVar = Utilities.c;
+        this.e = j + 2000 + qedVar.nextInt(1000);
+        if (z) {
+            rectF = ryaVar.b;
+        } else {
+            rectF = rectF2;
+        }
+        float abs = Math.abs(((int) qedVar.nextLong()) % rectF.width()) + rectF.left;
+        float f = rectF.top;
+        this.a = abs;
+        this.b = Math.abs(((int) qedVar.nextLong()) % rectF.height()) + f;
+        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        qedVar.nextInt(50);
+        this.f = 0.0f;
+    }
 }

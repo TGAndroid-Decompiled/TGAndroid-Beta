@@ -1,51 +1,33 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
 public final class aja {
-    public static final aja a = new Object();
-    public static final wl4 b;
+    public final gja a;
+    public final rs b;
 
-    static {
-        h36 h36Var = new h36();
-        h36Var.a(zia.class, d90.a);
-        h36Var.a(fja.class, e90.a);
-        h36Var.a(o93.class, b90.a);
-        h36Var.a(rs.class, a90.a);
-        h36Var.a(sk.class, z80.a);
-        h36Var.a(gx8.class, c90.a);
-        h36Var.d = true;
-        b = new wl4(h36Var, (byte) 12);
+    public aja(gja gjaVar, rs rsVar) {
+        this.a = gjaVar;
+        this.b = rsVar;
     }
 
-    public static rs a(im4 im4Var) {
-        String valueOf;
-        im4Var.a();
-        Context context = im4Var.a;
-        context.getClass();
-        String packageName = context.getPackageName();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        if (Build.VERSION.SDK_INT >= 28) {
-            valueOf = String.valueOf(packageInfo.getLongVersionCode());
-        } else {
-            valueOf = String.valueOf(packageInfo.versionCode);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof aja) {
+                aja ajaVar = (aja) obj;
+                if (!this.a.equals(ajaVar.a) || !this.b.equals(ajaVar.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
         }
-        String str = valueOf;
-        im4Var.a();
-        String str2 = im4Var.c.b;
-        str2.getClass();
-        Build.MODEL.getClass();
-        Build.VERSION.RELEASE.getClass();
-        packageName.getClass();
-        String str3 = packageInfo.versionName;
-        if (str3 == null) {
-            str3 = str;
-        }
-        Build.MANUFACTURER.getClass();
-        im4Var.a();
-        gx8 g = t4.g(context);
-        im4Var.a();
-        return new rs(str2, new sk(packageName, str3, str, g, t4.d(context)));
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (i84.SESSION_START.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + i84.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

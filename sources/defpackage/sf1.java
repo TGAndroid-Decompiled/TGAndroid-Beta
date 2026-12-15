@@ -20,9 +20,9 @@ public final class sf1 extends Drawable {
         this.a = (byte) 2;
         this.b = 0.75f;
         this.c = o40.e(context, 2131231179);
-        tub tubVar = new tub(String.valueOf(i), 8.0f, bm.q1("fonts/num.otf"));
-        this.d = tubVar;
-        tubVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        vub vubVar = new vub(String.valueOf(i), 8.0f, bm.q1("fonts/num.otf"));
+        this.d = vubVar;
+        vubVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
@@ -40,35 +40,35 @@ public final class sf1 extends Drawable {
                 RectF rectF = bm.P;
                 rectF.set(getBounds());
                 tf1Var.a(this.b, canvas, rectF, null);
-                hqb hqbVar = (hqb) drawable;
-                if (hqbVar != null) {
-                    hqbVar.c = tf1Var.a;
+                lqb lqbVar = (lqb) drawable;
+                if (lqbVar != null) {
+                    lqbVar.c = tf1Var.a;
                     int i2 = tf1Var.f;
                     float f = (((i << 1) + i2) * tf1Var.g) - i;
                     int i3 = (int) (i2 * 0.5f);
                     int width = getBounds().width();
                     int height = getBounds().height();
-                    float f2 = width / hqbVar.e;
-                    float f3 = height / hqbVar.f;
-                    if (hqbVar.s) {
+                    float f2 = width / lqbVar.e;
+                    float f3 = height / lqbVar.f;
+                    if (lqbVar.s) {
                         min = Math.max(f2, f3);
                     } else {
                         min = Math.min(f2, f3);
                     }
                     matrix.reset();
                     matrix.setScale(1.0f / min, 0.0f, i / 2.0f, 0.0f);
-                    matrix.setTranslate((f - hqbVar.getBounds().left) - (i / min), 0.0f);
+                    matrix.setTranslate((f - lqbVar.getBounds().left) - (i / min), 0.0f);
                     tf1Var.b.setLocalMatrix(matrix);
                     int i4 = i3 / 2;
-                    hqbVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
-                    hqbVar.draw(canvas);
+                    lqbVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
+                    lqbVar.draw(canvas);
                 }
                 tf1Var.o.invalidate();
                 return;
             case 1:
                 float f4 = this.b;
                 canvas.drawRoundRect(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, f4, f4, (Paint) obj);
-                au3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), bm.M(36.0f), bm.M(36.0f), 17);
+                bu3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), bm.M(36.0f), bm.M(36.0f), 17);
                 drawable.draw(canvas);
                 return;
             default:
@@ -76,7 +76,7 @@ public final class sf1 extends Drawable {
                 canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
                 drawable.setBounds(bounds);
                 drawable.draw(canvas);
-                ((tub) obj).c(bounds.centerX() - (((tub) obj).c / 2.0f), bm.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
+                ((vub) obj).c(bounds.centerX() - (((vub) obj).c / 2.0f), bm.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
                 canvas.restore();
                 return;
         }
@@ -160,10 +160,10 @@ public final class sf1 extends Drawable {
     private final void c(ColorFilter colorFilter) {
     }
 
-    public sf1(tf1 tf1Var, hqb hqbVar) {
+    public sf1(tf1 tf1Var, lqb lqbVar) {
         this.a = (byte) 0;
         this.d = tf1Var;
-        this.c = hqbVar;
+        this.c = lqbVar;
     }
 
     public sf1(Context context, float f) {
@@ -171,7 +171,7 @@ public final class sf1 extends Drawable {
         Paint paint = new Paint(1);
         this.d = paint;
         this.c = context.getResources().getDrawable(2131232158);
-        paint.setColor(cyb.p1(0.1552f, -16777216));
+        paint.setColor(eyb.p1(0.1552f, -16777216));
         this.b = f;
     }
 }

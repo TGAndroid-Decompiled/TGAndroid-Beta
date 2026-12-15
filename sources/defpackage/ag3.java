@@ -3,9 +3,9 @@ public final class ag3 implements Comparable {
     public final boolean a;
     public final boolean b;
 
-    public ag3(hs4 hs4Var, int i) {
-        this.a = (hs4Var.e & 1) != 0;
-        this.b = d37.c(i, false);
+    public ag3(is4 is4Var, int i) {
+        this.a = (is4Var.e & 1) != 0;
+        this.b = e37.c(i, false);
     }
 
     @Override

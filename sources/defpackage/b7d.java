@@ -1,64 +1,137 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.WallpapersListActivity;
-public final class b7d extends cg9 {
-    public final Context c;
-    public final WallpapersListActivity d;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class b7d {
+    public String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public int f;
+    public TLRPC.TL_wallPaper g;
+    public float h;
+    public final boolean i;
+    public final boolean j;
+    public TLRPC.WallPaper k;
+    public Bitmap l;
 
-    public b7d(WallpapersListActivity wallpapersListActivity, Context context) {
-        this.d = wallpapersListActivity;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(eh9 eh9Var) {
-        if (eh9Var.f == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.a;
-    }
-
-    @Override
-    public final int d(int i) {
-        int i2;
-        WallpapersListActivity wallpapersListActivity = this.d;
-        i2 = wallpapersListActivity.uploadImageRow;
-        if (i != i2 && i != wallpapersListActivity.h && i != wallpapersListActivity.b && i != wallpapersListActivity.e) {
-            if (i != wallpapersListActivity.f && i != wallpapersListActivity.n) {
-                return 2;
-            }
-            return 3;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.eh9 r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b7d.t(eh9, int):void");
-    }
-
-    @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        View wubVar;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 3) {
-                wubVar = new y32(this, context, (byte) 1);
-                wubVar.setTag(-33024);
-            } else {
-                wubVar = new mvb(context);
-            }
+    public b7d(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
+        int i6;
+        int i7;
+        this.a = str;
+        this.b = i | (-16777216);
+        if (i2 == 0) {
+            i6 = 0;
         } else {
-            wubVar = new wub(context);
+            i6 = i2 | (-16777216);
         }
-        return new eh9(wubVar);
+        this.c = i6;
+        if (i3 == 0) {
+            i7 = 0;
+        } else {
+            i7 = i3 | (-16777216);
+        }
+        this.d = i7;
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.f = i6 == 0 ? 45 : i5;
+        this.h = f;
+        this.i = z;
+    }
+
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.valueOf(this.b));
+        sb.append(this.c);
+        sb.append(this.d);
+        sb.append(this.e);
+        sb.append(this.f);
+        sb.append(this.h);
+        String str = this.a;
+        if (str == null) {
+            str = "";
+        }
+        sb.append(str);
+        return Utilities.a(sb.toString());
+    }
+
+    public final String b() {
+        String str;
+        String str2;
+        String str3 = null;
+        int i = this.c;
+        if (i != 0) {
+            str = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & 255))).toLowerCase();
+        } else {
+            str = null;
+        }
+        int i2 = this.b;
+        String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & 255))).toLowerCase();
+        int i3 = this.d;
+        if (i3 != 0) {
+            str2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & 255))).toLowerCase();
+        } else {
+            str2 = null;
+        }
+        int i4 = this.e;
+        if (i4 != 0) {
+            str3 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & 255))).toLowerCase();
+        }
+        if (str != null) {
+            if (str2 != null) {
+                if (str3 != null) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(lowerCase);
+                    sb.append("~");
+                    sb.append(str);
+                    sb.append("~");
+                    sb.append(str2);
+                    lowerCase = o40.l(sb, "~", str3);
+                } else {
+                    lowerCase = lowerCase + "~" + str + "~" + str2;
+                }
+            } else {
+                String p = jo4.p(lowerCase, "-", str);
+                if (this.g != null) {
+                    StringBuilder m = o40.m(p, "&rotation=");
+                    m.append(bm.t1(this.f, true));
+                    lowerCase = m.toString();
+                } else {
+                    StringBuilder m2 = o40.m(p, "?rotation=");
+                    m2.append(bm.t1(this.f, true));
+                    lowerCase = m2.toString();
+                }
+            }
+        }
+        TLRPC.TL_wallPaper tL_wallPaper = this.g;
+        int i5 = glc.t0;
+        if (tL_wallPaper != null) {
+            String str4 = "https://" + mj7.s1(i5).P2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase;
+            if (this.i) {
+                return str4.concat("&mode=motion");
+            }
+            return str4;
+        }
+        return e37.o(mj7.s1(i5).P2, "/bg/", lowerCase, new StringBuilder("https://"));
+    }
+
+    public b7d(int i, int i2, int i3, int i4, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        this.c = i2 == 0 ? 0 : i2 | (-16777216);
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.h = 1.0f;
+        this.j = true;
+    }
+
+    public b7d(int i, int i2, int i3, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i4;
+        this.f = i4 == 0 ? 0 : i3;
+        this.h = 1.0f;
     }
 }

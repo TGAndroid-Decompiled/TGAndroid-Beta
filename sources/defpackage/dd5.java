@@ -1,20 +1,15 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-import org.telegram.ui.LaunchActivity;
-public final class dd5 extends wf5 {
-    public final OvershootInterpolator d;
-    public int e;
-    public final uf5 f;
+import androidx.recyclerview.widget.RecyclerView;
+public final class dd5 extends vg9 {
+    public final vf5 a;
 
-    public dd5(uf5 uf5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = uf5Var;
-        this.d = new OvershootInterpolator(1.5f);
+    public dd5(vf5 vf5Var) {
+        this.a = vf5Var;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dd5.dispatchDraw(android.graphics.Canvas):void");
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.b.invalidate();
     }
 }

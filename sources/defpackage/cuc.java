@@ -1,44 +1,191 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
-public final class cuc implements ViewTreeObserver.OnPreDrawListener {
-    public final float a;
-    public final float b;
-    public final euc c;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.os.HandlerThread;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.webrtc.EglBase;
+import org.webrtc.GlTextureFrameBuffer;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public abstract class cuc implements VideoSink {
+    public VideoFrame E;
+    public final Object F;
+    public float G;
+    public boolean H;
+    public int I;
+    public final GlTextureFrameBuffer J;
+    public final buc K;
+    public final buc L;
+    public boolean a;
+    public final String b;
+    public final Object c;
+    public d1 d;
+    public final ArrayList e;
+    public final Object f;
+    public long h;
+    public long n;
+    public xtc r;
+    public final zwc s;
+    public zuc w;
+    public final Matrix x;
+    public final Object y;
 
-    public cuc(euc eucVar, float f, float f2) {
-        this.c = eucVar;
-        this.a = f;
-        this.b = f2;
+    public cuc(String str) {
+        zwc zwcVar = new zwc();
+        this.c = new Object();
+        this.e = new ArrayList();
+        this.f = new Object();
+        this.x = new Matrix();
+        this.y = new Object();
+        this.F = new Object();
+        this.J = new GlTextureFrameBuffer(6408);
+        this.K = new buc(this, false);
+        this.L = new buc(this, true);
+        this.b = str;
+        this.s = zwcVar;
+    }
+
+    public final void a(SurfaceTexture surfaceTexture, boolean z) {
+        if (z) {
+            this.L.a(surfaceTexture);
+            synchronized (this.c) {
+                d1 d1Var = this.d;
+                if (d1Var != null) {
+                    d1Var.post(this.L);
+                } else {
+                    cg4.b("can't create background surface. render thread is null");
+                }
+            }
+            return;
+        }
+        this.K.a(surfaceTexture);
+        e(this.K);
+    }
+
+    public final void b(EglBase.Context context, int[] iArr, zuc zucVar) {
+        synchronized (this.c) {
+            if (this.d == null) {
+                c("Initializing VoIPEglRenderer");
+                this.w = zucVar;
+                this.a = false;
+                HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
+                handlerThread.start();
+                d1 d1Var = new d1(handlerThread.getLooper(), new auc((gxb) this), (byte) 14);
+                this.d = d1Var;
+                d1Var.post(new hub((gxb) this, context, iArr, (byte) 25));
+                this.d.post(this.K);
+            } else {
+                throw new IllegalStateException(this.b + "Already initialized");
+            }
+        }
+    }
+
+    public final void c(String str) {
+        Logging.d("VoIPEglRenderer", this.b + str);
+    }
+
+    public final void d(boolean z) {
+        float f;
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            Matrix matrix = this.x;
+            matrix.reset();
+            matrix.preTranslate(0.5f, 0.5f);
+            matrix.preRotate(this.I);
+            if (this.H) {
+                f = -1.0f;
+            } else {
+                f = 1.0f;
+            }
+            matrix.preScale(f, 1.0f);
+            matrix.preScale(1.0f, -1.0f);
+            matrix.preTranslate(-0.5f, -0.5f);
+            Iterator it = arrayList.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    if (!z) {
+                        throw null;
+                    }
+                    it.remove();
+                    throw null;
+                }
+                pfc.e();
+            }
+        }
+    }
+
+    public final void e(Runnable runnable) {
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.post(runnable);
+            }
+        }
+    }
+
+    public final void f(lq3 lq3Var, boolean z) {
+        this.K.a(null);
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.removeCallbacks(this.K);
+                this.d.postAtFrontOfQueue(new ytc(this, z, lq3Var));
+            } else if (lq3Var != null) {
+                lq3Var.run();
+            }
+        }
+    }
+
+    public void g(float f) {
+        long j;
+        c("setFpsReduction: " + f);
+        synchronized (this.f) {
+            long j2 = this.n;
+            if (f <= 0.0f) {
+                j = Long.MAX_VALUE;
+                this.n = Long.MAX_VALUE;
+            } else {
+                j = 1.0E9f / f;
+                this.n = j;
+            }
+            if (j != j2) {
+                this.h = System.nanoTime();
+            }
+        }
+    }
+
+    public final void h(boolean z) {
+        c("setMirrorHorizontally: " + z);
+        synchronized (this.F) {
+            this.H = z;
+        }
+    }
+
+    public final void i(int i) {
+        synchronized (this.F) {
+            this.I = i;
+        }
     }
 
     @Override
-    public final boolean onPreDraw() {
-        euc eucVar = this.c;
-        if (!eucVar.Q) {
-            ValueAnimator valueAnimator = eucVar.e0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+    public void onFrame(VideoFrame videoFrame) {
+        synchronized (this.c) {
+            if (this.d == null) {
+                c("Dropping frame - Not initialized or already released.");
+                return;
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(eucVar.K, 0.0f);
-            eucVar.e0 = ofFloat;
-            ofFloat.addUpdateListener(eucVar.f0);
-            eucVar.e0.setDuration(300L);
-            eucVar.e0.start();
-            float measuredWidth = this.a - ((eucVar.getMeasuredWidth() - (eucVar.getMeasuredWidth() * 0.23f)) / 2.0f);
-            float measuredHeight = this.b - ((eucVar.getMeasuredHeight() - (eucVar.getMeasuredHeight() * 0.23f)) / 2.0f);
-            eucVar.getViewTreeObserver().removeOnPreDrawListener(this);
-            eucVar.setTranslationX(measuredWidth);
-            eucVar.setTranslationY(measuredHeight);
-            eucVar.setScaleX(0.23f);
-            eucVar.setScaleY(0.23f);
-            eucVar.animate().setListener(null).cancel();
-            eucVar.animate().setListener(new hcb(this, (byte) 27)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(f73.f).start();
-            return false;
+            synchronized (this.y) {
+                VideoFrame videoFrame2 = this.E;
+                if (videoFrame2 != null) {
+                    videoFrame2.release();
+                }
+                this.E = videoFrame;
+                videoFrame.retain();
+                this.d.post(new ztc(this, (byte) 0));
+            }
         }
-        eucVar.N = false;
-        eucVar.requestLayout();
-        return false;
     }
 }

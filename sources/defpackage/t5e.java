@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class t5e {
-    public static final t36 a(t36 t36Var) {
-        t36Var.getClass();
-        if (t36Var.d().c()) {
-            return t36Var;
+public final class t5e implements gz7 {
+    public static final t5e a = new Object();
+
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return new iy7(t36Var);
+        throw new ClassCastException();
     }
 }

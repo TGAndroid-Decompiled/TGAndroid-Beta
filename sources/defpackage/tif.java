@@ -1,18 +1,37 @@
 package defpackage;
-public final class tif {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public final class tif extends nuf {
+    private static final tif zzb;
+    private int zzd;
+    private int zze;
+    private double zzf;
+    private double zzg;
+    private double zzh;
+    private double zzi;
 
-    public tif(x4f x4fVar) {
-        this.a = x4fVar.a;
-        this.b = x4fVar.b;
-        this.c = x4fVar.c;
-        this.d = x4fVar.d;
-        this.e = x4fVar.e;
-        this.f = x4fVar.f;
+    static {
+        ?? nufVar = new nuf();
+        zzb = nufVar;
+        nuf.e(tif.class, nufVar);
+    }
+
+    @Override
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new muf(zzb);
+                }
+                return new nuf();
+            }
+            return new kwf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+        }
+        return (byte) 1;
     }
 }

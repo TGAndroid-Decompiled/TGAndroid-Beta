@@ -1,8 +1,6 @@
 package defpackage;
-
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface l36 {
-    String[] names();
+public class l36 extends sha {
+    public l36(int i) {
+        super(qs9.j(i, "An unknown field for index "));
+    }
 }

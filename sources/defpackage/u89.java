@@ -1,32 +1,43 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class u89 extends ViewOutlineProvider {
-    public final byte a;
-    public final v89 b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class u89 extends h89 {
+    public final w89 N;
 
-    public u89(v89 v89Var, byte b) {
-        this.a = b;
-        this.b = v89Var;
+    public u89(w89 w89Var, Activity activity, int i, t89 t89Var) {
+        super(activity, i, t89Var);
+        this.N = w89Var;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        v89 v89Var = this.b;
-        switch (b) {
-            case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(v89Var.n - translationX), Math.round(v89Var.r - translationY), Math.round(v89Var.s - translationX), Math.round(v89Var.w - translationY), v89Var.x);
-                return;
-            default:
-                int height = view.getHeight();
-                int i = v89Var.c0;
-                outline.setRoundRect(v89Var.b0, i, view.getWidth() - v89Var.b0, view.getHeight() - v89Var.d0, ((height - i) - v89Var.d0) / 2.0f);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        w89 w89Var = this.N;
+        float min = Math.min(getHeight(), w89Var.w - (getTranslationY() + getTop()));
+        o14 o14Var = w89Var.y;
+        if (o14Var != null) {
+            o14Var.H = min;
         }
+        w89Var.L = min;
+        if (o14Var != null) {
+            o14Var.V = w89Var.s - o14Var.getLeft();
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        w89 w89Var = this.N;
+        k99 k99Var = w89Var.d;
+        if (k99Var != null && (k99Var.m1 > 0.5f || k99Var.l1 > 0.5f)) {
+            if (motionEvent.getActionMasked() == 1) {
+                k99 k99Var2 = w89Var.d;
+                k99Var2.m1 = 0.0f;
+                k99Var2.invalidate();
+            }
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

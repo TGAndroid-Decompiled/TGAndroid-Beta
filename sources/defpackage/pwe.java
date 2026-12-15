@@ -1,47 +1,17 @@
 package defpackage;
-public final class pwe extends iye {
-    public final int e;
-    public final int f;
+public final class pwe implements gz7 {
+    public static final pwe a = new Object();
 
-    public pwe(byte[] bArr, int i, int i2) {
-        super(bArr);
-        iye.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                StringBuilder sb = new StringBuilder(22);
-                sb.append("Index < 0: ");
-                sb.append(i);
-                throw new ArrayIndexOutOfBoundsException(sb.toString());
-            }
-            StringBuilder sb2 = new StringBuilder(40);
-            sb2.append("Index > length: ");
-            sb2.append(i);
-            sb2.append(", ");
-            sb2.append(i2);
-            throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int i() {
-        return this.f;
-    }
-
-    @Override
-    public final byte k(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int m() {
-        return this.e;
+        throw new ClassCastException();
     }
 }

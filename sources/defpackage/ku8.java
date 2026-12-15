@@ -2,26 +2,77 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.widget.TextView;
-public final class ku8 extends av8 {
-    public final lu8 O;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ku8 extends eg9 {
+    public final Paint g3;
+    private Path h3;
+    public final nu8 i3;
 
-    public ku8(lu8 lu8Var, Context context) {
-        super(context);
-        this.O = lu8Var;
+    public ku8(nu8 nu8Var, Context context) {
+        super(context, null);
+        this.i3 = nu8Var;
+        Paint paint = new Paint(1);
+        this.g3 = paint;
+        paint.setColor(eyb.v0(null, eyb.b5, false));
+        this.h3 = new Path();
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        mu8 mu8Var = this.O.d;
-        TextView textView = this.r;
-        if (textView.getVisibility() == 0) {
-            RectF rectF = bm.P;
-            rectF.set(textView.getLeft(), textView.getTop(), textView.getRight(), textView.getBottom());
-            mu8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, mu8Var.n.P);
-            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), mu8Var.n.o0.f);
-        }
+        this.h3.rewind();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.h3.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
+        int v0 = eyb.v0(null, eyb.b5, false);
+        Paint paint = this.g3;
+        paint.setColor(v0);
+        canvas.drawPath(this.h3, paint);
+        canvas.save();
+        canvas.clipPath(this.h3);
         super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.i3.n.r0 >= 1.0f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.i3.n.r0 >= 1.0f) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        PremiumPreviewFragment premiumPreviewFragment = this.i3.n;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            ArrayList arrayList = premiumPreviewFragment.d;
+            if (i5 < arrayList.size()) {
+                premiumPreviewFragment.N.a((pu8) arrayList.get(i5), false);
+                premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+                ((pu8) arrayList.get(i5)).h = i6;
+                i6 += premiumPreviewFragment.N.getMeasuredHeight();
+                i5++;
+            } else {
+                premiumPreviewFragment.P = i6;
+                return;
+            }
+        }
     }
 }

@@ -1,10 +1,4 @@
 package defpackage;
-
-import java.util.logging.Logger;
-public abstract class ure {
-    public static final int a = 0;
-
-    static {
-        Logger.getLogger(ure.class.getName());
-    }
+public abstract class ure extends ved implements hxe {
+    public static final int b = 0;
 }

@@ -7,13 +7,13 @@ import android.view.View;
 import android.widget.HorizontalScrollView;
 import org.telegram.ui.o;
 public final class qw extends HorizontalScrollView {
-    public final gp5 a;
+    public final hp5 a;
     public final rw b;
 
-    public qw(rw rwVar, Activity activity, gp5 gp5Var) {
+    public qw(rw rwVar, Activity activity, hp5 hp5Var) {
         super(activity);
         this.b = rwVar;
-        this.a = gp5Var;
+        this.a = hp5Var;
     }
 
     @Override
@@ -27,23 +27,23 @@ public final class qw extends HorizontalScrollView {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        ctb ctbVar = this.b.e;
-        ctbVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ctbVar.getMeasuredHeight());
+        ftb ftbVar = this.b.e;
+        ftbVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), ftbVar.getMeasuredHeight());
     }
 
     @Override
     public final void onScrollChanged(int i, int i2, int i3, int i4) {
         super.onScrollChanged(i, i2, i3, i4);
-        gp5 gp5Var = this.a;
-        if (gp5Var.d != null) {
-            gp5Var.d = null;
-            gp5Var.f = null;
+        hp5 hp5Var = this.a;
+        if (hp5Var.d != null) {
+            hp5Var.d = null;
+            hp5Var.f = null;
         }
         this.b.a();
-        fwb fwbVar = ((o) gp5Var).Q0;
-        if (fwbVar != null && fwbVar.w()) {
-            fwbVar.v();
+        hwb hwbVar = ((o) hp5Var).Q0;
+        if (hwbVar != null && hwbVar.w()) {
+            hwbVar.v();
         }
     }
 

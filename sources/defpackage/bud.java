@@ -1,26 +1,13 @@
 package defpackage;
-public final class bud extends upd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public abstract class bud {
+    public static final yb4 a;
+    public static final yb4[] b;
 
-    public bud(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
-
-    @Override
-    public final Object get(int i) {
-        vif.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    static {
+        yb4 yb4Var = new yb4("sms_code_autofill", 2L);
+        yb4 yb4Var2 = new yb4("sms_code_browser", 2L);
+        yb4 yb4Var3 = new yb4("sms_retrieve", 1L);
+        a = yb4Var3;
+        b = new yb4[]{yb4Var, yb4Var2, yb4Var3, new yb4("user_consent", 3L)};
     }
 }

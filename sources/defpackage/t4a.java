@@ -1,83 +1,167 @@
 package defpackage;
 
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import java.util.ArrayList;
-public final class t4a extends bue {
-    public final int a;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+public final class t4a implements sf9 {
+    public final byte a;
     public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final ArrayList f;
-    public final int g;
-    public final int h;
-    public final ArrayList i;
-    public final x4a j;
+    public final FrameLayout c;
 
-    public t4a(x4a x4aVar, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
-        this.j = x4aVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = arrayList;
-        this.g = i6;
-        this.h = i7;
-        this.i = arrayList2;
+    public t4a(FrameLayout frameLayout, int i, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = i;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        ab7 ab7Var;
-        x4a x4aVar = this.j;
-        if (i >= 0 && i2 >= 0) {
-            if (i != this.b || i2 != x4aVar.s) {
-                if (i == this.c && i2 == x4aVar.y) {
-                    return true;
+    public final void c(int i, View view) {
+        boolean z;
+        TLRPC.Chat chat;
+        yd9 yd9Var;
+        TLRPC.Document document;
+        byte b = this.a;
+        int i2 = this.b;
+        FrameLayout frameLayout = this.c;
+        switch (b) {
+            case 0:
+                y4a y4aVar = (y4a) frameLayout;
+                e eVar = y4aVar.H;
+                wy0 wy0Var = y4aVar.c;
+                bb7 E = wy0Var.E(i);
+                if (E != null) {
+                    boolean z2 = false;
+                    if (y4aVar.J.u()) {
+                        y4aVar.J.i(E, view, 0);
+                        rk4 rk4Var = y4aVar.K;
+                        int f1 = E.f1();
+                        rk4Var.a = bb7.B0(E.k);
+                        rk4Var.b = f1;
+                        wy0Var.g(i);
+                        if (!y4aVar.J.u()) {
+                            wy0Var.m(0, ((y4a) wy0Var.d).r);
+                            return;
+                        }
+                        return;
+                    }
+                    if (view instanceof v4a) {
+                        joa joaVar = ((v4a) view).a;
+                        bb7 message = joaVar.getMessage();
+                        TLRPC.Document F0 = message.F0();
+                        if (joaVar.H) {
+                            if (!message.i4() && !bb7.T4(message.k)) {
+                                boolean x = message.x();
+                                if (!x) {
+                                    TLRPC.Message message2 = message.k;
+                                    if (message2 != null && message2.noforwards) {
+                                        z = true;
+                                    } else {
+                                        z = false;
+                                    }
+                                    if (E.k.peer_id.channel_id != 0) {
+                                        chat = mj7.s1(glc.t0).M0(Long.valueOf(E.k.peer_id.channel_id));
+                                    } else {
+                                        chat = null;
+                                    }
+                                    if (chat == null) {
+                                        if (E.k.peer_id.chat_id != 0) {
+                                            chat = mj7.s1(glc.t0).M0(Long.valueOf(E.k.peer_id.chat_id));
+                                        } else {
+                                            chat = null;
+                                        }
+                                    }
+                                    if (chat != null) {
+                                        z = chat.noforwards;
+                                    }
+                                    if (x || z) {
+                                        z2 = true;
+                                    }
+                                    x = z2;
+                                }
+                                if (x) {
+                                    PhotoViewer.r0().T1(null, eVar, null);
+                                    ArrayList arrayList = new ArrayList();
+                                    arrayList.add(message);
+                                    PhotoViewer.r0().T1(null, eVar, null);
+                                    PhotoViewer.r0().n1(arrayList, 0, 0L, 0L, 0L, new Object());
+                                    return;
+                                }
+                                bm.t2(message, y4aVar.G, eVar);
+                            } else {
+                                MediaController.y().Q(message);
+                                return;
+                            }
+                        } else if (!joaVar.G) {
+                            E.P = true;
+                            xf4.H(k5.a(glc.t0).a).Z(F0, E, 0, 0);
+                            joaVar.f(true);
+                            lt3.q(i2).y();
+                        } else {
+                            xf4.H(k5.a(glc.t0).a).g(F0);
+                            joaVar.f(true);
+                        }
+                        y4aVar.d(true);
+                    }
+                    if (view instanceof foa) {
+                        ((foa) view).a();
+                        return;
+                    }
+                    return;
                 }
-            } else {
-                return true;
-            }
+                return;
+            default:
+                naa naaVar = (naa) frameLayout;
+                try {
+                    if (view instanceof v9a) {
+                        v9a v9aVar = (v9a) view;
+                        if (!v9aVar.s && (((yd9Var = v9aVar.y) == null || !yd9Var.a) && i2 != 13 && i2 != 14)) {
+                            if (v9aVar.R && (document = v9aVar.d) != null) {
+                                if (naaVar.a0 == 6) {
+                                    naaVar.o(v9aVar, Long.valueOf(document.id), document, v9aVar.w, null);
+                                } else {
+                                    naaVar.o(v9aVar, null, document, v9aVar.w, null);
+                                }
+                            } else {
+                                naaVar.n(v9aVar, v9aVar.e);
+                            }
+                        } else {
+                            naaVar.k();
+                            naaVar.q(v9aVar, v9aVar.y);
+                        }
+                        if (i2 != 1 && i2 != 11) {
+                            naaVar.performHapticFeedback(3, 1);
+                        } else {
+                            return;
+                        }
+                    } else if (view instanceof ImageView) {
+                        naaVar.n(view, null);
+                        if (i2 != 1 && i2 != 11) {
+                            naaVar.performHapticFeedback(3, 1);
+                        } else {
+                            return;
+                        }
+                    } else if (view instanceof q9a) {
+                        naaVar.h(i, (q9a) view);
+                        if (i2 != 1 && i2 != 11) {
+                            naaVar.performHapticFeedback(3, 1);
+                        } else {
+                            return;
+                        }
+                    } else if (view != null) {
+                        view.callOnClick();
+                        return;
+                    } else {
+                        return;
+                    }
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
         }
-        ab7 ab7Var2 = null;
-        int i3 = this.d;
-        if (i >= i3 && i < this.e) {
-            ab7Var = (ab7) this.f.get(i - i3);
-        } else {
-            int i4 = this.g;
-            if (i >= i4 && i < this.h) {
-                ab7Var = (ab7) this.i.get(i - i4);
-            } else {
-                ab7Var = null;
-            }
-        }
-        int i5 = x4aVar.w;
-        if (i2 >= i5 && i2 < x4aVar.x) {
-            ab7Var2 = (ab7) x4aVar.e.get(i2 - i5);
-        } else {
-            int i6 = x4aVar.E;
-            if (i2 >= i6 && i2 < x4aVar.F) {
-                ab7Var2 = (ab7) x4aVar.f.get(i2 - i6);
-            }
-        }
-        if (ab7Var2 != null && ab7Var != null && ab7Var2.F0() != null && ab7Var.F0() != null && ab7Var2.F0().id == ab7Var.F0().id) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int c() {
-        return this.j.r;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
     }
 }

@@ -1,38 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class cxa implements im7 {
-    public final ArrayList a;
+import j$.util.Objects;
+import java.util.Locale;
+public final class cxa {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public cxa(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((bxa) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                } else if (((bxa) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((bxa) arrayList.get(i)).b;
-                    i++;
-                }
-            }
+    public cxa(long j, int i, long j2) {
+        boolean z;
+        if (j < j2) {
+            z = true;
+        } else {
+            z = false;
         }
-        k7f.f(!z);
-    }
-
-    @Override
-    public final hs4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
+        m7f.f(z);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
@@ -40,20 +25,25 @@ public final class cxa implements im7 {
             return true;
         }
         if (obj != null && cxa.class == obj.getClass()) {
-            return this.a.equals(((cxa) obj).a);
+            cxa cxaVar = (cxa) obj;
+            if (this.a == cxaVar.a && this.b == cxaVar.b && this.c == cxaVar.c) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
     }
 
     public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override
-    public final void b(qz6 qz6Var) {
+        String str = pmc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = dt8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

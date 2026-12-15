@@ -3,150 +3,159 @@ package defpackage;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.graphics.Point;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ScrollView;
 import java.util.ArrayList;
-public class su4 extends ScrollView {
-    public final int a;
-    public final to6 b;
+public final class su4 extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
     public final ArrayList c;
-    public final ru4 d;
-    public int e;
-    public pu4 f;
-    public boolean h;
+    public jj5 d;
+    public final ArrayList e;
+    public int f;
+    public int h;
     public int n;
+    public final tu4 r;
 
-    public su4(Context context, int i) {
+    public su4(tu4 tu4Var, Context context) {
         super(context);
-        this.b = new to6();
+        this.r = tu4Var;
         this.c = new ArrayList();
-        this.a = i;
-        ru4 ru4Var = new ru4(this, context);
-        this.d = ru4Var;
-        setVerticalScrollBarEnabled(false);
-        addView(ru4Var, h3f.c(-2.0f, -1));
-    }
-
-    public void a(ij5 ij5Var) {
-        ru4 ru4Var = this.d;
-        ArrayList arrayList = ru4Var.c;
-        su4 su4Var = ru4Var.r;
-        su4Var.c.add(ij5Var);
-        if (!ij5Var.d) {
-            su4Var.b.k(ij5Var.getUid(), ij5Var);
-        }
-        AnimatorSet animatorSet = ru4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            ru4Var.a.setupEndValues();
-            ru4Var.a.cancel();
-        }
-        ru4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        ru4Var.a = animatorSet2;
-        animatorSet2.addListener(new qu4(ru4Var, (byte) 1));
-        ru4Var.a.setDuration(150L);
-        ru4Var.d = ij5Var;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(ru4Var.d, View.SCALE_X, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(ru4Var.d, View.SCALE_Y, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(ru4Var.d, View.ALPHA, 0.0f, 1.0f));
-        ru4Var.addView(ij5Var);
-    }
-
-    public void b() {
-        ru4 ru4Var = this.d;
-        ArrayList arrayList = ru4Var.c;
-        su4 su4Var = ru4Var.r;
-        su4Var.h = true;
-        ArrayList arrayList2 = su4Var.c;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        arrayList2.clear();
-        ArrayList arrayList4 = ru4Var.e;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList3);
-        for (int i = 0; i < arrayList3.size(); i++) {
-            ((ij5) arrayList3.get(i)).setOnClickListener(null);
-        }
-        AnimatorSet animatorSet = ru4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            ru4Var.a.setupEndValues();
-            ru4Var.a.cancel();
-        }
-        ru4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        ru4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(ru4Var, arrayList3, (byte) 25));
-        arrayList.clear();
-        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-            ij5 ij5Var = (ij5) arrayList3.get(i2);
-            arrayList.add(ObjectAnimator.ofFloat(ij5Var, View.SCALE_X, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(ij5Var, View.SCALE_Y, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(ij5Var, View.ALPHA, 1.0f, 0.0f));
-        }
-        ru4Var.requestLayout();
-    }
-
-    public void c(ij5 ij5Var) {
-        ru4 ru4Var = this.d;
-        ArrayList arrayList = ru4Var.e;
-        ArrayList arrayList2 = ru4Var.c;
-        su4 su4Var = ru4Var.r;
-        su4Var.h = true;
-        if (!ij5Var.d) {
-            su4Var.b.l(ij5Var.getUid());
-        }
-        su4Var.c.remove(ij5Var);
-        ij5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = ru4Var.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            ru4Var.a.cancel();
-        }
-        ru4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        ru4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(ru4Var, ij5Var, (byte) 24));
-        ru4Var.a.setDuration(150L);
-        arrayList.clear();
-        arrayList.add(ij5Var);
-        arrayList2.clear();
-        arrayList2.add(ObjectAnimator.ofFloat(ij5Var, View.SCALE_X, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(ij5Var, View.SCALE_Y, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(ij5Var, View.ALPHA, 1.0f, 0.0f));
-        ru4Var.requestLayout();
+        this.e = new ArrayList();
+        this.f = -1;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        float f = this.e;
-        float y = motionEvent.getY();
-        if (action == 0 && y > f) {
-            return false;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public ViewGroup getSpansContainer() {
-        return this.d;
     }
 
     @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.h) {
-            this.h = false;
-            return false;
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        int E;
+        byte b;
+        int i3;
+        byte b2;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - bm.M(26.0f);
+        int M2 = bm.M(10.0f);
+        int M3 = bm.M(10.0f);
+        byte b3 = 0;
+        if (!this.b) {
+            this.n = 0;
         }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = ps9.v(20.0f, this.n, rect.top);
-        rect.bottom = ps9.v(50.0f, this.n, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    public void setDelegate(pu4 pu4Var) {
-        this.f = pu4Var;
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i4 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i4);
+            if (!(childAt instanceof jj5)) {
+                b2 = b3;
+            } else {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
+                ArrayList arrayList2 = this.e;
+                boolean contains = arrayList2.contains(childAt);
+                if (!contains) {
+                    b2 = b3;
+                    if (childAt.getMeasuredWidth() + i5 > M) {
+                        M2 = qs9.v(8.0f, childAt.getMeasuredHeight(), M2);
+                        i5 = b2;
+                    }
+                } else {
+                    b2 = b3;
+                }
+                if (childAt.getMeasuredWidth() + i6 > M) {
+                    M3 = qs9.v(8.0f, childAt.getMeasuredHeight(), M3);
+                    i6 = b2;
+                }
+                int M4 = bm.M(13.0f) + i5;
+                if (!this.b) {
+                    if (contains) {
+                        childAt.setTranslationX(bm.M(13.0f) + i6);
+                        childAt.setTranslationY(M3);
+                    } else if (!arrayList2.isEmpty()) {
+                        float f = M4;
+                        if (childAt.getTranslationX() != f) {
+                            float[] fArr = new float[1];
+                            fArr[b2] = f;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, View.TRANSLATION_X, fArr));
+                        }
+                        float f2 = M2;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr2 = new float[1];
+                            fArr2[b2] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, View.TRANSLATION_Y, fArr2));
+                        }
+                        this.n = Math.max(this.n, M2);
+                    } else {
+                        childAt.setTranslationX(M4);
+                        childAt.setTranslationY(M2);
+                        this.n = Math.max(this.n, M2);
+                    }
+                }
+                if (!contains) {
+                    i5 = qs9.v(9.0f, childAt.getMeasuredWidth(), i5);
+                }
+                i6 = qs9.v(9.0f, childAt.getMeasuredWidth(), i6);
+            }
+            i4++;
+            b3 = b2;
+        }
+        byte b4 = b3;
+        if (bm.R1()) {
+            E = bm.M(372.0f) / 3;
+        } else {
+            Point point = bm.q;
+            E = dt8.E(158.0f, Math.min(point.x, point.y), 3);
+        }
+        if (M - i5 < E) {
+            M2 += bm.M(40.0f);
+        }
+        if (M - i6 < E) {
+            M3 += bm.M(40.0f);
+        }
+        boolean z = this.b;
+        tu4 tu4Var = this.r;
+        if (!z) {
+            int M5 = bm.M(42.0f) + M3;
+            tu4Var.n = M2;
+            if (this.a != null) {
+                this.h = bm.M(42.0f) + M2;
+                this.a.playTogether(arrayList);
+                b = b4;
+                this.a.addListener(new ru4(this, b));
+                this.f = sv7.f(tu4Var.a).p(null, this.f, true);
+                this.a.start();
+                this.b = true;
+            } else {
+                b = b4;
+                this.h = M5;
+            }
+        } else {
+            b = b4;
+        }
+        int i7 = this.n;
+        if (i7 > 0) {
+            i3 = bm.M(40.0f) + i7;
+        } else {
+            i3 = b;
+        }
+        tu4Var.e = i3;
+        setMeasuredDimension(size, this.h);
+        qu4 qu4Var = tu4Var.f;
+        if (qu4Var != null) {
+            qu4Var.a(tu4Var.e);
+        }
     }
 }

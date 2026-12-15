@@ -1,6 +1,37 @@
 package defpackage;
-public abstract class aud {
-    public static final Object a = new Object();
-    public static boolean b;
-    public static int c;
+
+import java.util.Iterator;
+public final class aud extends rqd {
+    public final transient gud h;
+    public final transient dud n;
+
+    public aud(gud gudVar, dud dudVar) {
+        super((byte) 0);
+        this.h = gudVar;
+        this.n = dudVar;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
+    }
 }

@@ -12,12 +12,12 @@ public final class g91 extends v81 {
     }
 
     @Override
-    public final void t(eh9 eh9Var, int i) {
+    public final void t(fh9 fh9Var, int i) {
         boolean z;
         boolean z2;
         float f;
-        a91 a91Var = (a91) eh9Var.a;
-        eoa eoaVar = (eoa) a91Var.b.getChildAt(0);
+        a91 a91Var = (a91) fh9Var.a;
+        foa foaVar = (foa) a91Var.b.getChildAt(0);
         o81 o81Var = ((c91) this.e.get(i)).d;
         if (o81Var == a91Var.getTag()) {
             z = true;
@@ -31,8 +31,8 @@ public final class g91 extends v81 {
         }
         a91Var.setTag(o81Var);
         j91 j91Var = this.n;
-        ab7 ab7Var = o81Var.f;
-        if (ab7Var == null) {
+        bb7 bb7Var = o81Var.f;
+        if (bb7Var == null) {
             TLRPC.TL_message tL_message = new TLRPC.TL_message();
             tL_message.out = true;
             tL_message.id = i;
@@ -40,7 +40,7 @@ public final class g91 extends v81 {
             TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
             tL_message.from_id = tL_peerUser;
             TLRPC.Peer peer = tL_message.peer_id;
-            long e = dlc.h(j91Var.e.getCurrentAccount()).e();
+            long e = glc.h(j91Var.e.getCurrentAccount()).e();
             tL_peerUser.user_id = e;
             peer.user_id = e;
             tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -52,7 +52,7 @@ public final class g91 extends v81 {
             tL_messageMediaDocument.document = new TLRPC.TL_document();
             tL_message.flags |= 768;
             tL_message.dialog_id = o81Var.b;
-            String E = wf4.E(o81Var.a);
+            String E = xf4.E(o81Var.a);
             TLRPC.Document document = tL_message.media.document;
             document.id = 0L;
             document.access_hash = 0L;
@@ -67,9 +67,9 @@ public final class g91 extends v81 {
             document2.dc_id = 0;
             TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
             if (o81Var.e == null) {
-                sv5 sv5Var = new sv5();
-                o81Var.e = sv5Var;
-                sv5Var.b = true;
+                tv5 tv5Var = new tv5();
+                o81Var.e = tv5Var;
+                tv5Var.b = true;
                 Utilities.e.b(new xw0(j91Var, o81Var, tL_documentAttributeAudio, (byte) 10));
             }
             tL_documentAttributeAudio.flags |= 3;
@@ -77,12 +77,12 @@ public final class g91 extends v81 {
             TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
             tL_documentAttributeFilename.file_name = o81Var.a.getName();
             tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-            ab7 ab7Var2 = new ab7(j91Var.e.getCurrentAccount(), tL_message, false, false);
-            o81Var.f = ab7Var2;
-            ab7Var2.z0 = true;
-            ab7Var = ab7Var2;
+            bb7 bb7Var2 = new bb7(j91Var.e.getCurrentAccount(), tL_message, false, false);
+            o81Var.f = bb7Var2;
+            bb7Var2.z0 = true;
+            bb7Var = bb7Var2;
         }
-        eoaVar.f(ab7Var, z2);
+        foaVar.f(bb7Var, z2);
         boolean z3 = o81Var.e.b;
         boolean z4 = !z3;
         if (!z) {
@@ -91,11 +91,11 @@ public final class g91 extends v81 {
             } else {
                 f = 0.0f;
             }
-            eoaVar.h0 = f;
+            foaVar.h0 = f;
         }
-        if (eoaVar.g0 != z4) {
-            eoaVar.g0 = z4;
-            eoaVar.invalidate();
+        if (foaVar.g0 != z4) {
+            foaVar.g0 = z4;
+            foaVar.invalidate();
         }
         a91Var.d = z2;
         a91Var.c.setText(bm.j0(o81Var.c, false, false));
@@ -103,12 +103,12 @@ public final class g91 extends v81 {
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    public final fh9 x(ViewGroup viewGroup, int i) {
         a91 a91Var = new a91(this, viewGroup.getContext(), (byte) 1);
         a91Var.e = (byte) 3;
         f91 f91Var = new f91(this, viewGroup.getContext(), a91Var);
         f91Var.setCheckForButtonPress(true);
         a91Var.b.addView(f91Var);
-        return new eh9(a91Var);
+        return new fh9(a91Var);
     }
 }

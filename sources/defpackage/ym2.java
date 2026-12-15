@@ -71,7 +71,7 @@ public final class ym2 implements ActionMode.Callback {
             case 0:
                 return true;
             default:
-                if (((yo9) this.b).length() != 0) {
+                if (((zo9) this.b).length() != 0) {
                     return false;
                 }
                 for (int size = menu.size() - 1; size >= 0; size--) {

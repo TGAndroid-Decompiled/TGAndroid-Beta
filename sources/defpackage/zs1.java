@@ -61,7 +61,7 @@ public final class zs1 extends FrameLayout {
         switch (this.a) {
             case 0:
                 super.setVisibility(i);
-                yvf yvfVar = this.b.Jd;
+                awf awfVar = this.b.Jd;
                 boolean z2 = false;
                 if (i == 0) {
                     z = true;
@@ -71,7 +71,7 @@ public final class zs1 extends FrameLayout {
                 if (getMeasuredWidth() > 0) {
                     z2 = true;
                 }
-                yvfVar.s(2, z, z2);
+                awfVar.s(2, z, z2);
                 return;
             default:
                 super.setVisibility(i);

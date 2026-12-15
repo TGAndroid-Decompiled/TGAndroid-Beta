@@ -1,28 +1,17 @@
 package defpackage;
-public final class r8f {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final ixf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class r8f implements gz7 {
+    public static final r8f a = new Object();
 
-    public r8f(f8f f8fVar) {
-        this.a = f8fVar.a;
-        this.b = f8fVar.b;
-        this.c = f8fVar.c;
-        this.d = f8fVar.d;
-        this.e = (ixf) f8fVar.k;
-        this.f = f8fVar.e;
-        this.g = f8fVar.f;
-        this.h = f8fVar.g;
-        this.i = f8fVar.h;
-        this.j = f8fVar.i;
-        this.k = f8fVar.j;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

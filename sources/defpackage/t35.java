@@ -1,69 +1,106 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-public final class t35 extends alc {
-    public final t03 c0;
-    public TL_stories.PrepaidGiveaway d0;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public abstract class t35 extends vy0 {
+    public static final int h1 = 0;
 
-    public t35(Context context) {
-        super(context, 0, 0, false);
-        this.c0 = new t03(context);
-    }
-
-    public TL_stories.PrepaidGiveaway getPrepaidGiveaway() {
-        return this.d0;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
+    public t35(Activity activity, e eVar) {
+        super(activity, true);
         int i;
-        if (this.T) {
-            if (hi6.a0) {
-                M = 0.0f;
+        this.u0 = false;
+        this.t0 = false;
+        LinearLayout k = zu2.k(activity, 1);
+        this.N = k;
+        ?? imageView = new ImageView(activity);
+        imageView.setAutoRepeat(true);
+        imageView.f(2131624321, 120, 120, null);
+        imageView.d();
+        k.addView((View) imageView, j3f.t(160, 160, 49, 17, 30, 17, 0));
+        TextView textView = new TextView(activity);
+        dt8.w(textView, 1, 24.0f);
+        dt8.y(textView, eyb.d5, null, null, 2131749292);
+        k.addView(textView, j3f.t(-2, -2, 49, 17, 18, 17, 0));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        k.addView(linearLayout, j3f.t(-2, -2, 1, 0, 12, 0, 0));
+        int i2 = 0;
+        while (true) {
+            if (i2 < 3) {
+                LinearLayout k2 = zu2.k(activity, 0);
+                if (ii6.a0) {
+                    i = 5;
+                } else {
+                    i = 3;
+                }
+                linearLayout.addView(k2, j3f.t(-2, -2, i, 0, 8, 0, 0));
+                ImageView imageView2 = new ImageView(activity);
+                int i3 = eyb.l5;
+                gzb.s(imageView2, i3, null, PorterDuff.Mode.MULTIPLY);
+                imageView2.setImageResource(2131231630);
+                TextView textView2 = new TextView(activity);
+                textView2.setTextSize(1, 15.0f);
+                gzb.X(textView2, i3, null);
+                textView2.setGravity((ii6.a0 ? 5 : 3) | 16);
+                textView2.setMaxWidth(bm.M(260.0f));
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 == 2) {
+                            textView2.setText(ii6.M0(2131749294, null));
+                        }
+                    } else {
+                        textView2.setText(ii6.M0(2131749295, null));
+                    }
+                } else {
+                    textView2.setText(ii6.M0(2131749296, null));
+                }
+                if (ii6.a0) {
+                    k2.addView(textView2, j3f.o(-2, -2));
+                    k2.addView(imageView2, j3f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
+                } else {
+                    k2.addView(imageView2, j3f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                    k2.addView(textView2, j3f.o(-2, -2));
+                }
+                i2++;
             } else {
-                M = bm.M(70.0f);
+                ?? frameLayout = new FrameLayout(activity);
+                View view = new View(activity);
+                frameLayout.a = view;
+                view.setBackground(wxb.f(eyb.xi, 4.0f));
+                frameLayout.addView(view, j3f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                TextView textView3 = new TextView(activity);
+                frameLayout.b = textView3;
+                textView3.setLines(1);
+                textView3.setSingleLine(true);
+                textView3.setGravity(1);
+                textView3.setEllipsize(TextUtils.TruncateAt.END);
+                textView3.setGravity(17);
+                zu2.s(textView3, eyb.Bi, null, 1, 14.0f);
+                frameLayout.addView(textView3, j3f.e(-2, -2, 17));
+                frameLayout.setBackground(null);
+                frameLayout.setText(ii6.M0(2131749293, null));
+                view.setOnClickListener(new ux4(this, activity, eVar, (byte) 3));
+                k.addView((View) frameLayout, j3f.t(-1, 50, 51, 0, 29, 0, 0));
+                TextView textView4 = new TextView(activity);
+                textView4.setTextSize(1, 14.0f);
+                dt8.y(textView4, eyb.h5, null, null, 2131749298);
+                textView4.setGravity(17);
+                k.addView(textView4, j3f.t(-2, 48, 49, 17, 0, 17, 16));
+                textView4.setOnClickListener(new vh3(this, (byte) 28));
+                return;
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (hi6.a0) {
-                i = bm.M(70.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, cyb.h0);
         }
     }
 
-    public void setImage(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.d0 = prepaidGiveaway;
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        t03 t03Var = this.c0;
-        ad0 ad0Var = this.F;
-        if (z) {
-            ad0Var.f(26);
-            String valueOf = String.valueOf(((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars / 500);
-            t03Var.c = valueOf;
-            t03Var.e = t03Var.b.measureText(valueOf);
-            t03Var.invalidateSelf();
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            ad0Var.f(16);
-            int i = ((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months;
-            if (i == 12) {
-                ad0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                ad0Var.h(-10703110, -12481584);
-            } else {
-                ad0Var.h(-6631068, -11945404);
-            }
-            String valueOf2 = String.valueOf(xo0.h() * prepaidGiveaway.quantity);
-            t03Var.c = valueOf2;
-            t03Var.e = t03Var.b.measureText(valueOf2);
-            t03Var.invalidateSelf();
-        }
-        this.b.i(t03Var);
+    public abstract void z0();
+
+    public void y0() {
     }
 }

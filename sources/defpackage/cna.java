@@ -1,76 +1,51 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class cna extends AnimatorListenerAdapter {
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class cna implements View.OnTouchListener {
     public final byte a;
-    public final boolean b;
-    public final tna c;
+    public final Rect b;
+    public final una c;
 
-    public cna(tna tnaVar, boolean z, byte b) {
+    public cna(una unaVar, byte b) {
         this.a = b;
-        this.c = tnaVar;
-        this.b = z;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        tna tnaVar = this.c;
         switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = tnaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
-                    return;
-                }
+            case 1:
+                this.c = unaVar;
+                this.b = new Rect();
                 return;
             default:
-                if (animator.equals(tnaVar.u1)) {
-                    tnaVar.u1 = null;
-                    return;
-                }
+                this.c = unaVar;
+                this.b = new Rect();
                 return;
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        o8 o8Var;
+        o8 o8Var2;
         byte b = this.a;
-        boolean z = this.b;
-        tna tnaVar = this.c;
+        una unaVar = this.c;
+        Rect rect = this.b;
         switch (b) {
             case 0:
-                AnimatorSet[] animatorSetArr = tnaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        tnaVar.J1[0].setVisibility(4);
+                if (motionEvent.getActionMasked() == 0 && (o8Var = unaVar.A2) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        unaVar.A2.d(true);
                     }
-                    animatorSetArr[0] = null;
-                    return;
                 }
-                return;
+                return false;
             default:
-                FrameLayout frameLayout = tnaVar.m1;
-                if (animator.equals(tnaVar.u1)) {
-                    if (!z) {
-                        tnaVar.i1.setVisibility(4);
-                        FrameLayout frameLayout2 = tnaVar.T1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
-                        }
-                        tnaVar.l1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = unaVar.A2) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        unaVar.A2.d(true);
                     }
-                    tnaVar.u1 = null;
-                    return;
                 }
-                return;
+                return false;
         }
     }
 }

@@ -1,254 +1,115 @@
 package defpackage;
 
-import android.content.ComponentName;
+import android.content.ClipDescription;
 import android.content.ContentProviderClient;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.database.Cursor;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.SurfaceTexture;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Handler;
 import android.os.RemoteException;
 import android.text.TextUtils;
 import android.util.Log;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.io.EOFException;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.ImageView;
+import com.google.android.gms.cast.MediaInfo;
+import j$.util.DesugarCollections;
+import java.io.IOException;
+import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import org.telegram.messenger.Utilities;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.regex.Pattern;
+import org.json.JSONObject;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PhotoViewer;
-public final class xl4 implements iz7, r7a, or4, u9, btc, aq5, hq5, i80, pb4, y59, t58, d50, sd1, yb1, ina, q7, yh8, bqc, q6d, rpc {
+public final class xl4 implements jz7, pr4, u9, me6, iha, hz4, lr6, s7a, p4a, wob, yb1, e49, vm8, v63, zh8, bpc, h31 {
     public final byte a;
-    public Object b;
+    public final Object b;
 
-    public xl4(byte b) {
-        this.a = b;
-        switch (b) {
-            case 14:
-                this.b = new LinkedHashMap(0, 0.75f, true);
-                return;
-            case 28:
-                this.b = new Paint();
-                return;
-            default:
-                this.b = yu5.p();
-                return;
+    public xl4(Context context, v37 v37Var) {
+        this.a = (byte) 18;
+        u37 u37Var = ((l37) v37Var.b).c;
+        DesugarCollections.synchronizedSet(new HashSet());
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.b = new ev6(context, u37Var);
+        } else {
+            this.b = new ev6(context, u37Var);
         }
     }
 
     @Override
-    public final void A2(Object obj) {
-        CharSequence charSequence = (CharSequence) obj;
-        am4 am4Var = (am4) this.b;
-        Handler handler = am4Var.B0;
-        dx3 dx3Var = am4Var.C0;
-        handler.removeCallbacks(dx3Var);
-        TextView textView = am4Var.H0;
-        if (textView != null) {
-            textView.setText(charSequence);
-        }
-        handler.postDelayed(dx3Var, 2000L);
+    public final void A2(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xl4.A2(java.lang.Object):void");
     }
 
     @Override
     public final void B() {
-        int i;
-        int i2;
-        zh8 zh8Var = (zh8) this.b;
-        c8 c8Var = zh8Var.R;
-        if (zh8Var.Z) {
-            i = 2131744980;
+        xr1 xr1Var = (xr1) this.b;
+        View view = xr1Var.a;
+        if (view != null) {
+            view.setPressed(false);
+            xr1Var.a.setSelected(false);
+        }
+        View view2 = xr1Var.n;
+        if (view2 != null && !xr1Var.d) {
+            view2.callOnClick();
+            xr1Var.d = true;
+        }
+    }
+
+    public final void C(HashMap hashMap) {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : hashMap.entrySet()) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(entry.getKey());
+            sb.append(':');
+            sb.append(entry.getValue());
+        }
+        ((SharedPreferences) this.b).edit().putString("market_search_collections", sb.toString()).apply();
+    }
+
+    @Override
+    public final void I(String str) {
+        String c = v11.c(str);
+        if (!TextUtils.isEmpty(c)) {
+            mj7.s1(((fs7) this.b).a).a2().a(c, null, new jn0((byte) 18));
         } else {
-            i = 2131744979;
-        }
-        c8Var.setText(hi6.M0(i, null));
-        c8 c8Var2 = zh8Var.R;
-        if (zh8Var.Z) {
-            i2 = 2131232229;
-        } else {
-            i2 = 2131232218;
-        }
-        c8Var2.setIcon(i2);
-    }
-
-    @Override
-    public final void C(zl5 zl5Var) {
-        vj2 vj2Var = ((ct6) this.b).b1;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new v40(vj2Var, zl5Var, (byte) 0));
+            bm.f3(new ln6((byte) 6));
         }
     }
 
     @Override
-    public final long D() {
-        jlb jlbVar = ((ykb) this.b).H1;
-        if (jlbVar != null) {
-            return jlbVar.getCurrentPosition();
-        }
-        return 0L;
-    }
-
-    @Override
-    public final void E(float f, int i) {
-        ((rd6) this.b).h(f);
-    }
-
-    @Override
-    public final void F1() {
-        ((ct6) this.b).l1 = true;
-    }
-
-    public final byte G() {
-        int read = ((u61) this.b).read();
-        if (read >= 0) {
-            return (byte) read;
-        }
-        throw new EOFException();
-    }
-
-    @Override
-    public final void H(Canvas canvas, e6d e6dVar) {
-        Paint paint = (Paint) this.b;
-        paint.setColor(e6dVar.j);
-        paint.setAlpha(e6dVar.a);
-        canvas.drawRect(e6dVar.b, paint);
-    }
-
-    @Override
-    public final FrameLayout J() {
-        return (ykb) this.b;
-    }
-
-    @Override
-    public final long K() {
-        dib dibVar = ((ykb) this.b).M1;
-        if (dibVar == null) {
-            return 0L;
-        }
-        return dibVar.a0 * ((float) dibVar.h0);
-    }
-
-    @Override
-    public final void K1(float f) {
-        xk8 xk8Var = (xk8) this.b;
-        qf8.e(xk8Var.a).k("-1", f);
-        xk8Var.e.setBrushSize(f);
-    }
-
-    @Override
-    public final void L() {
-        ((ct6) this.b).n1 = true;
-    }
-
-    public final int M() {
-        return ((G() & 255) << 24) | ((G() & 255) << 16) | ((G() & 255) << 8) | (G() & 255);
-    }
-
-    public final int N() {
-        return ((G() & Byte.MAX_VALUE) << 21) | ((G() & Byte.MAX_VALUE) << 14) | ((G() & Byte.MAX_VALUE) << 7) | (G() & Byte.MAX_VALUE);
-    }
-
-    @Override
-    public final void O() {
-        u94 u94Var = ((ct6) this.b).Y;
-        if (u94Var != null) {
-            u94Var.a.j0 = true;
-        }
-    }
-
-    public final void P(long j) {
-        long j2 = 0;
-        while (j2 < j) {
-            long skip = ((u61) this.b).skip(j - j2);
-            if (skip > 0) {
-                j2 += skip;
-            } else {
-                throw new EOFException();
-            }
+    public final void O0() {
+        ah8 ah8Var = ((bh8) this.b).a;
+        if (ah8Var != null) {
+            ((lj8) ah8Var).a.f0.invalidate();
         }
     }
 
     @Override
-    public final void P1(ro7 ro7Var) {
-        r98 r98Var = (r98) this.b;
-        if (!TextUtils.isEmpty(ro7Var.b)) {
-            r98Var.Z[0].setText(ro7Var.b);
-        }
-        if (!TextUtils.isEmpty(ro7Var.d)) {
-            r98Var.Z[1].setText(ro7Var.d);
-        }
-        if (!TextUtils.isEmpty(ro7Var.c)) {
-            r98Var.Z[2].setText(ro7Var.c);
-        }
-        int i = ro7Var.n;
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    r98Var.x = "female";
-                    r98Var.Z[4].setText(hi6.M0(2131747211, null));
-                }
-            } else {
-                r98Var.x = "male";
-                r98Var.Z[4].setText(hi6.M0(2131747150, null));
-            }
-        }
-        if (!TextUtils.isEmpty(ro7Var.m)) {
-            String str = ro7Var.m;
-            r98Var.s = str;
-            String str2 = (String) r98Var.Z0.get(str);
-            if (str2 != null) {
-                r98Var.Z[5].setText(str2);
-            }
-        }
-        if (!TextUtils.isEmpty(ro7Var.l)) {
-            String str3 = ro7Var.l;
-            r98Var.w = str3;
-            String str4 = (String) r98Var.Z0.get(str3);
-            if (str4 != null) {
-                r98Var.Z[6].setText(str4);
-            }
-        }
-        int i2 = ro7Var.k;
-        if (i2 > 0 && ro7Var.j > 0 && ro7Var.i > 0) {
-            r98Var.Z[3].setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(i2), Integer.valueOf(ro7Var.j), Integer.valueOf(ro7Var.i)));
-        }
+    public final uo6 S0() {
+        return null;
     }
 
     @Override
-    public final long T() {
-        dib dibVar = ((ykb) this.b).M1;
-        if (dibVar == null) {
-            return 0L;
-        }
-        return dibVar.Z * ((float) dibVar.h0);
-    }
-
-    @Override
-    public final void W(yd1 yd1Var) {
-        ((ykb) this.b).U(yd1Var);
-    }
-
-    @Override
-    public final boolean b() {
+    public final boolean T1(int i) {
         return true;
     }
 
     @Override
-    public final void c(int i, boolean z) {
-        p35 p35Var = (p35) this.b;
-        if (p35Var.h2 == i) {
-            return;
-        }
-        p35Var.k2 = true;
-        p35Var.h2 = i;
-        p35Var.Z1.g();
-        p35Var.P1.O(true);
+    public final void c(jha jhaVar) {
+        fo5 fo5Var = (fo5) jhaVar;
+        gn5 gn5Var = (gn5) this.b;
+        gn5Var.H.c(gn5Var);
     }
 
     @Override
@@ -260,158 +121,72 @@ public final class xl4 implements iz7, r7a, or4, u9, btc, aq5, hq5, i80, pb4, y5
     public final void close() {
         ContentProviderClient contentProviderClient = (ContentProviderClient) this.b;
         if (contentProviderClient != null) {
-            if (contentProviderClient instanceof AutoCloseable) {
-                contentProviderClient.close();
-            } else if (contentProviderClient instanceof ExecutorService) {
-                a3.h((ExecutorService) contentProviderClient);
-            } else {
-                contentProviderClient.release();
-            }
+            contentProviderClient.release();
         }
     }
 
     @Override
     public final void d() {
-        hi8 hi8Var = (hi8) this.b;
-        hi8Var.a.d0();
-        hi8Var.b.d0();
+        ii8 ii8Var = (ii8) this.b;
+        ii8Var.a.d0();
+        ii8Var.b.d0();
     }
 
     @Override
-    public final void d0(long j) {
-        q94 q94Var;
-        jlb jlbVar = ((ykb) this.b).H1;
-        if (jlbVar != null) {
-            tpc tpcVar = jlbVar.e;
-            if (tpcVar != null && ((q94Var = tpcVar.d) == null || !q94Var.c0())) {
-                return;
-            }
-            jlbVar.m(j);
-        }
+    public final Object e(Object obj, Object obj2) {
+        return ((dw4) this.b).apply(obj2);
     }
 
     @Override
-    public final void dismiss() {
-        ((gj5) this.b).closeOpenMenuOverlay(true);
+    public final void e2(int i, int i2) {
+        ((jg9) this.b).n(i, i2, null);
     }
 
     @Override
-    public final void e(int i) {
-        zo6 zo6Var;
-        ct6 ct6Var = (ct6) this.b;
-        if (Build.VERSION.SDK_INT >= 35 && (zo6Var = ct6Var.d1) != null) {
-            zo6Var.d(i);
-        }
-        vj2 vj2Var = ct6Var.b1;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new be(vj2Var, i, (byte) 5));
-        }
-    }
-
-    @Override
-    public final void f(float f) {
-        fl8 fl8Var;
-        PhotoViewer photoViewer = (PhotoViewer) this.b;
-        if (photoViewer.G2 == null && ((fl8Var = photoViewer.g0) == null || !fl8Var.y)) {
-            return;
-        }
-        if (!photoViewer.I8 && photoViewer.Y7.getVisibility() == 0) {
-            f = ((photoViewer.Z7.getRightProgress() - photoViewer.Z7.getLeftProgress()) * f) + photoViewer.Z7.getLeftProgress();
-        }
-        long z0 = photoViewer.z0();
-        if (z0 == -9223372036854775807L) {
-            photoViewer.a3 = f;
-        } else {
-            photoViewer.C1((int) (f * ((float) z0)));
-        }
-        photoViewer.l2(false);
-        photoViewer.u3 = false;
+    public final void f() {
+        ((vx7) this.b).a();
     }
 
     @Override
     public final void g(Object obj) {
         t9 t9Var = (t9) obj;
-        hu4 hu4Var = (hu4) this.b;
-        du4 du4Var = (du4) hu4Var.F.pollFirst();
-        if (du4Var == null) {
-            Log.w("FragmentManager", "No IntentSenders were started for " + this);
+        iu4 iu4Var = (iu4) this.b;
+        eu4 eu4Var = (eu4) iu4Var.F.pollLast();
+        if (eu4Var == null) {
+            Log.w("FragmentManager", "No Activities were started for result for " + this);
             return;
         }
-        String str = du4Var.a;
-        int i = du4Var.b;
-        dt4 x = hu4Var.c.x(str);
+        String str = eu4Var.a;
+        int i = eu4Var.b;
+        et4 x = iu4Var.c.x(str);
         if (x == null) {
-            Log.w("FragmentManager", "Intent Sender result delivered for unknown Fragment " + str);
+            Log.w("FragmentManager", "Activity result delivered for unknown Fragment " + str);
             return;
         }
         x.x(i, t9Var.a, t9Var.b);
     }
 
     @Override
-    public final void g0(g74 g74Var) {
-        ((ykb) this.b).v0(g74Var);
-    }
-
-    @Override
-    public final float get() {
-        xk8 xk8Var = (xk8) this.b;
-        e21 currentBrush = xk8Var.e.getCurrentBrush();
-        int i = xk8Var.a;
-        if (currentBrush == null) {
-            return qf8.e(i).i;
+    public final void g2(boolean z) {
+        ah8 ah8Var = ((bh8) this.b).a;
+        if (ah8Var != null) {
+            ((lj8) ah8Var).b(z);
         }
-        return qf8.e(i).f("-1", currentBrush.c());
     }
 
     @Override
     public final CharSequence getContentDescription() {
-        hp4 hp4Var = (hp4) this.b;
-        float f = hp4Var.b;
-        return String.valueOf(Math.round((hp4Var.a.getProgress() * (hp4Var.c - f)) + f));
+        StringBuilder sb = new StringBuilder();
+        i93 i93Var = (i93) this.b;
+        sb.append((Object) i93Var.a.getText());
+        sb.append(" ");
+        sb.append((Object) i93Var.b.getText());
+        return sb.toString();
     }
 
     @Override
-    public final void h(float f) {
-        qk8 qk8Var;
-        qk8 qk8Var2;
-        PhotoViewer photoViewer = (PhotoViewer) this.b;
-        fl8 fl8Var = photoViewer.g0;
-        if (fl8Var != null && fl8Var.y && (qk8Var2 = photoViewer.s3) != null) {
-            int i = photoViewer.q3.h - cqc.S;
-            qk8Var2.O = fl8Var;
-            if (qk8Var2.a0 != 0) {
-                qk8Var2.a0 = 0L;
-                qk8Var2.g0 = null;
-                qk8Var2.f0 = null;
-                qk8Var2.e0 = null;
-                qk8Var2.b(-1);
-            }
-            if (i != 0) {
-                qk8Var2.r = i;
-                int i2 = ((int) (i * f)) / 5;
-                if (qk8Var2.n != i2) {
-                    qk8Var2.n = i2;
-                }
-            }
-            String h0 = bm.h0((int) ((fl8Var.getVideoDuration() * f) / 1000), false, false);
-            qk8Var2.E = h0;
-            qk8Var2.F = (int) Math.ceil(qk8Var2.G.measureText(h0));
-            qk8Var2.invalidate();
-            if (qk8Var2.f != null) {
-                Utilities.e.a(qk8Var2.f);
-            }
-            double videoDuration = (f * fl8Var.getVideoDuration()) / 1000.0d;
-            qk8Var2.P = videoDuration;
-            String b = fl8Var.b((int) videoDuration);
-            if (b != null) {
-                qk8Var2.R.e0(b, null, null, null, 0L);
-            }
-        } else if (photoViewer.G2 != null && (qk8Var = photoViewer.s3) != null) {
-            qk8Var.e(photoViewer.S4, f, photoViewer.q3.h - cqc.S);
-        }
-        ((PhotoViewer) this.b).l2(true);
-        ((PhotoViewer) this.b).R2();
+    public final void h(bb7 bb7Var) {
+        ((hmb) ((ff8) this.b).r1).f(true);
     }
 
     @Override
@@ -419,90 +194,216 @@ public final class xl4 implements iz7, r7a, or4, u9, btc, aq5, hq5, i80, pb4, y5
         return false;
     }
 
-    @Override
-    public final void h1() {
-        ((ct6) this.b).u();
+    public final k07 i() {
+        k07 k07Var = (k07) this.b;
+        if (k07Var.a != null) {
+            if (!Double.isNaN(k07Var.d) && k07Var.d < 0.0d) {
+                hi6.j("startTime cannot be negative or NaN.");
+                return null;
+            } else if (!Double.isNaN(k07Var.e)) {
+                if (!Double.isNaN(k07Var.f) && k07Var.f >= 0.0d) {
+                    return k07Var;
+                }
+                hi6.j("preloadTime cannot be negative or Nan.");
+                return null;
+            } else {
+                hi6.j("playbackDuration cannot be NaN.");
+                return null;
+            }
+        }
+        hi6.j("media cannot be null.");
+        return null;
     }
 
     @Override
-    public final void j(boolean z) {
-        vj2 vj2Var = ((ct6) this.b).b1;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new clc((byte) 3, vj2Var, z));
+    public final void invalidate() {
+        ((PhotoViewer) this.b).f0.invalidate();
+    }
+
+    @Override
+    public final mob j(int i, int i2, byte[] bArr) {
+        return qs9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void k(boolean r9, float r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xl4.k(boolean, float):void");
+    }
+
+    @Override
+    public final void l(i31 i31Var, s21 s21Var, ct0 ct0Var, p62 p62Var) {
+        ((rm8) this.b).g(true, s21Var, ct0Var, p62Var);
+    }
+
+    @Override
+    public final void l1(int i, int i2) {
+        ((jg9) this.b).q(i, i2);
+    }
+
+    @Override
+    public final void l2(ArrayList arrayList) {
+        x77 x77Var = (x77) this.b;
+        String str = x77Var.a0;
+        if (str != null) {
+            x77Var.U(str, x77Var.d0, x77Var.e0, x77Var.c0, x77Var.b0);
         }
     }
 
     @Override
-    public final void k(boolean z, float f) {
-        hp4 hp4Var = (hp4) this.b;
-        float f2 = hp4Var.b;
-        float z2 = io4.z(hp4Var.c, f2, f, f2);
-        hp4Var.d = z2;
-        if (z) {
-            so soVar = hp4Var.e;
-            soVar.getClass();
-            soVar.c(null, z2);
+    public final void m(byte[] bArr, int i, int i2, vob vobVar, ew2 ew2Var) {
+        boolean z;
+        h73 a;
+        boolean z2;
+        t68 t68Var = (t68) this.b;
+        t68Var.L(i2 + i, bArr);
+        t68Var.N(i);
+        ArrayList arrayList = new ArrayList();
+        while (t68Var.a() > 0) {
+            if (t68Var.a() >= 8) {
+                z = true;
+            } else {
+                z = false;
+            }
+            m7f.e("Incomplete Mp4Webvtt Top Level box header found.", z);
+            int m = t68Var.m() - 8;
+            if (t68Var.m() == 1987343459) {
+                CharSequence charSequence = null;
+                g73 g73Var = null;
+                while (m > 0) {
+                    if (m >= 8) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    m7f.e("Incomplete vtt cue box header found.", z2);
+                    int m2 = t68Var.m();
+                    int m3 = t68Var.m();
+                    int i3 = m2 - 8;
+                    byte[] bArr2 = t68Var.a;
+                    int i4 = t68Var.b;
+                    String str = pmc.a;
+                    String str2 = new String(bArr2, i4, i3, StandardCharsets.UTF_8);
+                    t68Var.O(i3);
+                    m = (m - 8) - i3;
+                    if (m3 == 1937011815) {
+                        uad uadVar = new uad();
+                        vad.e(str2, uadVar);
+                        g73Var = uadVar.a();
+                    } else if (m3 == 1885436268) {
+                        charSequence = vad.f(null, str2.trim(), Collections.EMPTY_LIST);
+                    }
+                }
+                if (charSequence == null) {
+                    charSequence = "";
+                }
+                if (g73Var != null) {
+                    g73Var.a = charSequence;
+                    g73Var.b = null;
+                    a = g73Var.a();
+                } else {
+                    Pattern pattern = vad.a;
+                    uad uadVar2 = new uad();
+                    uadVar2.c = charSequence;
+                    a = uadVar2.a().a();
+                }
+                arrayList.add(a);
+            } else {
+                t68Var.O(m);
+            }
         }
-        hp4Var.invalidate();
+        ew2Var.accept(new k73(-9223372036854775807L, -9223372036854775807L, arrayList));
     }
 
     @Override
-    public final void l(boolean z) {
-        jlb jlbVar = ((ykb) this.b).H1;
-        if (jlbVar != null) {
-            jlbVar.x(-8713, z);
-        }
+    public final TextureView m0() {
+        return null;
     }
 
     @Override
     public final void n(String str) {
-        ((hi8) this.b).n0(str);
+        ((ii8) this.b).n0(str);
     }
 
     @Override
-    public final void n2() {
-        u94 u94Var = ((ct6) this.b).Y;
-        if (u94Var != null) {
-            u94Var.a();
+    public final void o(i31 i31Var, s21 s21Var, t21 t21Var, dx dxVar) {
+        ((rm8) this.b).g(false, s21Var, t21Var, dxVar);
+    }
+
+    @Override
+    public final boolean onDown(MotionEvent motionEvent) {
+        xr1 xr1Var = (xr1) this.b;
+        View view = xr1Var.a;
+        if (view != null) {
+            view.setPressed(true);
+            xr1Var.a.setSelected(true);
+            xr1Var.a.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
         }
+        return true;
     }
 
     @Override
-    public final FrameLayout o() {
-        return ((ykb) this.b).n1;
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        jv8 jv8Var = (jv8) this.b;
-        hv8 hv8Var = jv8Var.M;
-        bm.r(hv8Var);
-        tpc tpcVar = jv8Var.E;
-        if (tpcVar != null && tpcVar.c0()) {
-            bm.f3(hv8Var);
-        }
-    }
-
-    @Override
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
         return false;
     }
 
     @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        ((jv8) this.b).h();
+    public final void onLongPress(MotionEvent motionEvent) {
+        boolean z;
+        xr1 xr1Var = (xr1) this.b;
+        gw1 gw1Var = xr1Var.x;
+        if (xr1Var.a != null) {
+            gw1Var.i9 = oe0.b(gw1Var, xr1Var.w, gw1Var.l6, gw1Var.c(), gw1Var.Ga);
+            o8 o8Var = gw1Var.i9;
+            if (o8Var != null) {
+                xr1Var.b = o8Var;
+                o8Var.setOnDismissListener(new z6(xr1Var, (byte) 3));
+                gw1Var.A0.H0();
+                gw1Var.C0.R = false;
+                ImageView imageView = xr1Var.w;
+                gw1Var.Lb(imageView);
+                if (imageView != gw1Var.y1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                gw1Var.x6(false, z, 0.3f);
+                gw1Var.D7(false);
+                st1 st1Var = gw1Var.O3;
+                if (st1Var != null) {
+                    st1Var.d(1, true);
+                }
+                UndoView undoView = gw1Var.N3;
+                if (undoView != null) {
+                    undoView.d(1, true);
+                }
+                ws1 ws1Var = gw1Var.a0;
+                if (ws1Var != null && ws1Var.getEditField() != null) {
+                    gw1Var.a0.getEditField().setAllowDrawCursor(false);
+                }
+            }
+        }
     }
 
     @Override
-    public final void p(long j) {
-        ct6 ct6Var = (ct6) this.b;
-        ct6Var.o1 = true;
-        vj2 vj2Var = ct6Var.b1;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new hu(vj2Var, j, (byte) 2));
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        View view;
+        xr1 xr1Var = (xr1) this.b;
+        if (!xr1Var.e && (view = xr1Var.a) != null) {
+            view.callOnClick();
+            xr1Var.e = true;
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int p() {
+        return 2;
     }
 
     @Override
@@ -510,27 +411,61 @@ public final class xl4 implements iz7, r7a, or4, u9, btc, aq5, hq5, i80, pb4, y5
         return 0;
     }
 
-    @Override
-    public final yxb q() {
-        return ((ykb) this.b).h1;
+    public final void q(long j) {
+        HashMap r = r();
+        Integer num = (Integer) r.get(Long.valueOf(j));
+        Long valueOf = Long.valueOf(j);
+        int i = 1;
+        if (num != null) {
+            i = 1 + num.intValue();
+        }
+        r.put(valueOf, Integer.valueOf(i));
+        C(r);
     }
 
     @Override
-    public final boolean q0() {
-        ((ef8) this.b).C0();
-        return true;
+    public final void q0(int i, int i2) {
+        ((jg9) this.b).p(i, i2);
     }
 
     @Override
-    public final yd1 r() {
-        ykb ykbVar = (ykb) this.b;
-        ykbVar.Q1 = true;
-        return ykbVar.Y();
+    public final void q1(boolean z) {
+        ((bh8) this.b).c.setAspectLock(z);
+    }
+
+    public final HashMap r() {
+        String[] split;
+        HashMap hashMap = new HashMap();
+        String string = ((SharedPreferences) this.b).getString("market_search_collections", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split(",")) {
+                int indexOf = str.indexOf(58);
+                if (indexOf > 0) {
+                    try {
+                        hashMap.put(Long.valueOf(Long.parseLong(str.substring(0, indexOf))), Integer.valueOf(Integer.parseInt(str.substring(indexOf + 1))));
+                    } catch (NumberFormatException unused) {
+                    }
+                }
+            }
+        }
+        return hashMap;
     }
 
     @Override
-    public final boolean s(int i) {
-        return false;
+    public final void r2() {
+        ah8 ah8Var = ((bh8) this.b).a;
+        if (ah8Var != null) {
+            PhotoViewer photoViewer = ((lj8) ah8Var).a;
+            if (photoViewer.d2 == 1) {
+                photoViewer.H2 = true;
+                photoViewer.B2();
+            }
+        }
+    }
+
+    @Override
+    public final void s(int i) {
+        ((x77) this.b).f();
     }
 
     @Override
@@ -547,78 +482,95 @@ public final class xl4 implements iz7, r7a, or4, u9, btc, aq5, hq5, i80, pb4, y5
         }
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 10:
-                anb anbVar = anb.e;
-                StringBuffer stringBuffer = new StringBuffer("execution(");
-                stringBuffer.append(((la) this.b).m());
-                stringBuffer.append(")");
-                return stringBuffer.toString();
-            case 18:
-                return "ProviderMetadata{ componentName=" + ((ComponentName) this.b).flattenToShortString() + " }";
-            default:
-                return super.toString();
+    public final String u(Object obj) {
+        StringWriter stringWriter = new StringWriter();
+        try {
+            i36 i36Var = (i36) this.b;
+            o36 o36Var = new o36(stringWriter, i36Var.a, i36Var.b, i36Var.c, i36Var.d);
+            o36Var.h(obj);
+            o36Var.j();
+            o36Var.b.flush();
+        } catch (IOException unused) {
         }
+        return stringWriter.toString();
     }
 
     @Override
-    public final void u(int i, float f, float f2, qb4 qb4Var) {
-        ((rd6) this.b).h(f);
-    }
-
-    @Override
-    public final void v(int i, int i2) {
-        gj5 gj5Var = (gj5) this.b;
-        gj5Var.V = i;
-        bm.Y3(gj5Var.b);
-    }
-
-    @Override
-    public final void v0(zl5 zl5Var) {
-        vj2 vj2Var = ((ct6) this.b).b1;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new v40(vj2Var, zl5Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final yd1 x() {
-        m58 m58Var = ((ykb) this.b).s0;
-        for (int i = 0; i < m58Var.getChildCount(); i++) {
-            if (m58Var.getChildAt(i) instanceof yd1) {
-                return (yd1) m58Var.getChildAt(i);
-            }
-        }
+    public final uo6 u1() {
         return null;
     }
 
+    public final ClipDescription v() {
+        return ((sw5) this.b).getDescription();
+    }
+
+    public final void w() {
+        fo5[] fo5VarArr;
+        fo5[] fo5VarArr2;
+        gn5 gn5Var = (gn5) this.b;
+        int i = gn5Var.I - 1;
+        gn5Var.I = i;
+        if (i > 0) {
+            return;
+        }
+        int i2 = 0;
+        for (fo5 fo5Var : gn5Var.K) {
+            fo5Var.b();
+            i2 += fo5Var.Z.a;
+        }
+        bcc[] bccVarArr = new bcc[i2];
+        int i3 = 0;
+        for (fo5 fo5Var2 : gn5Var.K) {
+            fo5Var2.b();
+            int i4 = fo5Var2.Z.a;
+            int i5 = 0;
+            while (i5 < i4) {
+                fo5Var2.b();
+                bccVarArr[i3] = fo5Var2.Z.a(i5);
+                i5++;
+                i3++;
+            }
+        }
+        gn5Var.J = new ccc(bccVarArr);
+        gn5Var.H.a(gn5Var);
+    }
+
     @Override
-    public final void x1(Exception exc) {
-        jqd.d("MediaCodecAudioRenderer", "Audio sink error", exc);
-        vj2 vj2Var = ((ct6) this.b).b1;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new s40(vj2Var, exc, (byte) 1));
+    public final void w0(bb7 bb7Var) {
+        ((hmb) ((ff8) this.b).r1).f(false);
+    }
+
+    public final ArrayList x() {
+        String[] split;
+        ArrayList arrayList = new ArrayList();
+        String string = ((SharedPreferences) this.b).getString("market_search_recent", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split("\n")) {
+                if (!TextUtils.isEmpty(str)) {
+                    arrayList.add(str);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public final void y(String str) {
+        ArrayList x = x();
+        boolean z = false;
+        for (int size = x.size() - 1; size >= 0; size--) {
+            if (((String) x.get(size)).equalsIgnoreCase(str)) {
+                x.remove(size);
+                z = true;
+            }
+        }
+        if (z) {
+            ((SharedPreferences) this.b).edit().putString("market_search_recent", TextUtils.join("\n", x)).apply();
         }
     }
 
     @Override
-    public final void x2(long j, int i, long j2) {
-        vj2 vj2Var = ((ct6) this.b).b1;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new u40(vj2Var, i, j, j2, (byte) 0));
-        }
-    }
-
-    public final boolean y(android.view.MotionEvent r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xl4.y(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
+    public final void z(int i, int i2) {
+        ((jg9) this.b).j(i, i2);
     }
 
     @Override
@@ -626,65 +578,66 @@ public final class xl4 implements iz7, r7a, or4, u9, btc, aq5, hq5, i80, pb4, y5
     }
 
     @Override
-    public final void F() {
-    }
-
-    @Override
-    public final void I(String str) {
-    }
-
-    @Override
-    public final void S() {
-    }
-
-    @Override
-    public final void a(float f) {
-    }
-
-    @Override
-    public final void i() {
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
     public final void onDismiss() {
     }
 
     @Override
-    public final void onRenderedFirstFrame(ok okVar) {
+    public final void reset() {
     }
 
     @Override
-    public final void onSeekFinished(ok okVar) {
+    public final void P1(so7 so7Var) {
     }
 
     @Override
-    public final void onSeekStarted(ok okVar) {
+    public final void b(dy7 dy7Var) {
     }
 
-    @Override
-    public final void w() {
-    }
-
-    @Override
-    public final void z(ArrayList arrayList) {
-    }
-
-    @Override
-    public final Object mo22get() {
-        return new sh6((Context) ((xw5) this.b).a);
-    }
-
-    public xl4(Object obj, byte b) {
+    public xl4(byte b) {
         this.a = b;
-        this.b = obj;
+        switch (b) {
+            case 21:
+                this.b = new t68();
+                return;
+            default:
+                this.b = new ArrayList();
+                return;
+        }
     }
 
-    public xl4(byte b, boolean z) {
-        this.a = b;
+    public xl4(MediaInfo mediaInfo) {
+        this.a = (byte) 19;
+        k07 k07Var = new k07(mediaInfo, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
+        if (mediaInfo != null) {
+            this.b = k07Var;
+        } else {
+            hi6.j("media cannot be null.");
+            throw null;
+        }
+    }
+
+    public xl4(JSONObject jSONObject) {
+        this.a = (byte) 19;
+        this.b = new k07(jSONObject);
+    }
+
+    public xl4(int i) {
+        this.a = (byte) 5;
+        this.b = mj7.s1(i).a4;
+    }
+
+    public xl4(Context context, GestureDetector.OnGestureListener onGestureListener) {
+        this.a = (byte) 4;
+        this.b = new GestureDetector(context, onGestureListener, null);
+    }
+
+    public xl4(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = (byte) 10;
+        if (Build.VERSION.SDK_INT >= 25) {
+            this.b = new rw5(uri, clipDescription, uri2);
+        } else {
+            this.b = new lp3(uri, clipDescription, uri2, (byte) 12);
+        }
     }
 
     public xl4(Context context, Uri uri) {
@@ -692,16 +645,8 @@ public final class xl4 implements iz7, r7a, or4, u9, btc, aq5, hq5, i80, pb4, y5
         this.b = context.getContentResolver().acquireUnstableContentProviderClient(uri);
     }
 
-    public xl4(Context context, jz4 jz4Var) {
-        this.a = (byte) 4;
-        this.b = new iz4(context, jz4Var);
-    }
-
-    @Override
-    public final void onError(tpc tpcVar, Exception exc) {
-    }
-
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+    public xl4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

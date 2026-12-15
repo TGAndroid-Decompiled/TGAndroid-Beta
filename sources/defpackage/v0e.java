@@ -1,17 +1,7 @@
 package defpackage;
-public final class v0e implements fz7 {
-    public static final v0e a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, new umd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.Collection;
+import java.util.Set;
+public interface v0e extends Collection {
+    Set zza();
 }

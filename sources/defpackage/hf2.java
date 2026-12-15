@@ -16,7 +16,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class hf2 implements nv7 {
+public final class hf2 implements ov7 {
     public int E;
     public int F;
     public final ImageReceiver G;
@@ -56,11 +56,11 @@ public final class hf2 implements nv7 {
     public final int h0;
     public final long i0;
     public final long j0;
-    public final yxb k0;
-    public final xha l0;
+    public final ayb k0;
+    public final yha l0;
     public qm m0;
     public final Paint n;
-    public ns4 n0;
+    public os4 n0;
     public int o0;
     public int p0;
     public float q0;
@@ -70,7 +70,7 @@ public final class hf2 implements nv7 {
     public StaticLayout x;
     public int y;
 
-    public hf2(int i, View view, long j, int i2, int i3, long j2, yxb yxbVar) {
+    public hf2(int i, View view, long j, int i2, int i3, long j2, ayb aybVar) {
         Paint paint = new Paint(1);
         this.e = paint;
         TextPaint textPaint = new TextPaint(1);
@@ -92,9 +92,9 @@ public final class hf2 implements nv7 {
         this.g0 = i2;
         this.h0 = i3;
         this.i0 = j2;
-        this.Y = lj7.s1(i).v2(j);
-        this.k0 = yxbVar;
-        this.l0 = new xha(yxbVar);
+        this.Y = mj7.s1(i).v2(j);
+        this.k0 = aybVar;
+        this.l0 = new yha(aybVar);
         this.G = new ImageReceiver(view);
         paint.setStrokeWidth(bm.O(2.8f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -112,15 +112,15 @@ public final class hf2 implements nv7 {
         ArrayList W0;
         TLRPC.Dialog c;
         TLRPC.Dialog c2;
-        lj7 s1 = lj7.s1(k5.a(dlc.t0).a);
+        mj7 s1 = mj7.s1(k5.a(glc.t0).a);
         SparseArray sparseArray = s1.w;
         iArr[0] = 0;
         iArr[1] = i;
         iArr[2] = i2;
         if (i2 != 0) {
-            qi7 qi7Var = (qi7) s1.L0.get(i2);
-            if (qi7Var != null) {
-                W0 = qi7Var.k;
+            ri7 ri7Var = (ri7) s1.L0.get(i2);
+            if (ri7Var != null) {
+                W0 = ri7Var.k;
             } else {
                 return null;
             }
@@ -137,7 +137,7 @@ public final class hf2 implements nv7 {
         if (z) {
             if (i2 != 0) {
                 for (int i4 = 0; i4 < s1.I0.size(); i4++) {
-                    int i5 = ((qi7) s1.I0.get(i4)).a;
+                    int i5 = ((ri7) s1.I0.get(i4)).a;
                     if (i2 != i5 && (c2 = c(j, i, i5, false, iArr)) != null) {
                         iArr[0] = 1;
                         return c2;
@@ -162,18 +162,18 @@ public final class hf2 implements nv7 {
 
     public final void b(Canvas canvas, int i, int i2) {
         Paint paint;
-        int i3 = cyb.Gl;
-        yxb yxbVar = this.k0;
-        int u0 = cyb.u0(i3, yxbVar);
+        int i3 = eyb.Gl;
+        ayb aybVar = this.k0;
+        int u0 = eyb.u0(i3, aybVar);
         TextPaint textPaint = this.h;
         textPaint.setColor(u0);
-        if (yxbVar != null) {
-            paint = yxbVar.c("paintChatComposeBackground");
+        if (aybVar != null) {
+            paint = aybVar.c("paintChatComposeBackground");
         } else {
             paint = null;
         }
         if (paint == null) {
-            paint = cyb.U0("paintChatComposeBackground");
+            paint = eyb.U0("paintChatComposeBackground");
         }
         int alpha = paint.getAlpha();
         int alpha2 = textPaint.getAlpha();
@@ -437,7 +437,7 @@ public final class hf2 implements nv7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.Dialog dialog;
-        if (this.a0 != 0 && (dialog = (TLRPC.Dialog) lj7.s1(this.f0).T.f(this.a0)) != null) {
+        if (this.a0 != 0 && (dialog = (TLRPC.Dialog) mj7.s1(this.f0).T.f(this.a0)) != null) {
             int i3 = dialog.unread_count;
             boolean z = true;
             this.d0.c(i3, true);
@@ -474,15 +474,15 @@ public final class hf2 implements nv7 {
             this.b = iArr[2];
             this.S = false;
             int i3 = this.f0;
-            TLRPC.Chat M0 = lj7.s1(i3).M0(Long.valueOf(-c.id));
+            TLRPC.Chat M0 = mj7.s1(i3).M0(Long.valueOf(-c.id));
             this.H = M0;
             if (M0 == null) {
-                this.H = lj7.s1(i3).M0(Long.valueOf(c.id));
+                this.H = mj7.s1(i3).M0(Long.valueOf(c.id));
             }
-            ad0 ad0Var = new ad0((yxb) null);
+            ad0 ad0Var = new ad0((ayb) null);
             ad0Var.p(this.H);
-            this.G.d0(st5.a(1, this.H), "50_50", ad0Var, null, dlc.h(0).f(), 0);
-            lj7.s1(i3).r0(c.id, 0, null);
+            this.G.d0(tt5.a(1, this.H), "50_50", ad0Var, null, glc.h(0).f(), 0);
+            mj7.s1(i3).r0(c.id, 0, null);
             int i4 = c.unread_count;
             this.d0.c(i4, false);
             if (i4 > 0) {
@@ -516,12 +516,12 @@ public final class hf2 implements nv7 {
         this.b = iArr[2];
         this.S = false;
         this.H = chat;
-        ad0 ad0Var = new ad0((yxb) null);
+        ad0 ad0Var = new ad0((ayb) null);
         ad0Var.p(this.H);
-        this.G.d0(st5.a(1, this.H), "50_50", ad0Var, null, dlc.h(0).f(), 0);
+        this.G.d0(tt5.a(1, this.H), "50_50", ad0Var, null, glc.h(0).f(), 0);
         int i2 = this.f0;
-        lj7.s1(i2).r0(-chat.id, 0, null);
-        TLRPC.Dialog S0 = lj7.s1(i2).S0(-chat.id);
+        mj7.s1(i2).r0(-chat.id, 0, null);
+        TLRPC.Dialog S0 = mj7.s1(i2).S0(-chat.id);
         if (S0 == null) {
             i = 0;
         } else {
@@ -547,13 +547,13 @@ public final class hf2 implements nv7 {
         boolean z = false;
         this.W = false;
         this.X = false;
-        ns4 ns4Var = null;
+        os4 os4Var = null;
         this.H = null;
         this.a0 = 0L;
         ImageReceiver imageReceiver = this.G;
         imageReceiver.f();
         int i = this.f0;
-        ArrayList l = lj7.s1(i).j4.l(-this.j0);
+        ArrayList l = mj7.s1(i).j4.l(-this.j0);
         if (l != null && l.size() > 1) {
             tL_forumTopic = null;
             for (int i2 = 0; i2 < l.size(); i2++) {
@@ -569,7 +569,7 @@ public final class hf2 implements nv7 {
             this.S = false;
             this.I = tL_forumTopic;
             int i3 = tL_forumTopic.id;
-            yxb yxbVar = this.k0;
+            ayb aybVar = this.k0;
             if (i3 == 1) {
                 es1 es1Var3 = this.b0;
                 if (es1Var3 != null && (qmVar2 = this.m0) != null) {
@@ -577,13 +577,13 @@ public final class hf2 implements nv7 {
                 }
                 this.m0 = null;
                 Context context = this.U.getContext();
-                int i4 = cyb.ld;
-                ns4 c = os4.c(context, 1.0f, cyb.u0(i4, yxbVar), true);
+                int i4 = eyb.ld;
+                os4 c = ps4.c(context, 1.0f, eyb.u0(i4, aybVar), true);
                 if (c != null) {
-                    ns4Var = c;
+                    os4Var = c;
                 }
-                this.n0 = ns4Var;
-                this.o0 = cyb.u0(i4, yxbVar);
+                this.n0 = os4Var;
+                this.o0 = eyb.u0(i4, aybVar);
                 imageReceiver.g0(c);
             } else if (tL_forumTopic.icon_emoji_id != 0) {
                 qm qmVar3 = this.m0;
@@ -594,7 +594,7 @@ public final class hf2 implements nv7 {
                     }
                     qm qmVar5 = new qm(22, i, tL_forumTopic.icon_emoji_id);
                     this.m0 = qmVar5;
-                    int u0 = cyb.u0(cyb.Tc, yxbVar);
+                    int u0 = eyb.u0(eyb.Tc, aybVar);
                     this.p0 = u0;
                     qmVar5.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
                 }
@@ -609,7 +609,7 @@ public final class hf2 implements nv7 {
                     qmVar.o(es1Var4);
                 }
                 this.m0 = null;
-                imageReceiver.g0(os4.e(tL_forumTopic));
+                imageReceiver.g0(ps4.e(tL_forumTopic));
             }
             int i5 = tL_forumTopic.unread_count;
             this.d0.c(i5, false);

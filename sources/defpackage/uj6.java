@@ -1,40 +1,41 @@
 package defpackage;
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
-public final class uj6 implements fw2 {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class uj6 implements RequestDelegate {
     public final byte a;
-    public final bk6 b;
+    public final ck6 b;
 
-    public uj6(bk6 bk6Var, byte b) {
+    public uj6(ck6 ck6Var, byte b) {
         this.a = b;
-        this.b = bk6Var;
+        this.b = ck6Var;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        bk6 bk6Var = this.b;
+        ck6 ck6Var = this.b;
         switch (b) {
             case 0:
-                bk6Var.m((Location) obj);
-                return;
-            default:
-                Integer num = (Integer) obj;
-                bk6Var.getClass();
-                int intValue = num.intValue();
-                if (intValue != 0) {
-                    if (intValue != 1) {
-                        if (intValue == 2) {
-                            Utilities.d.b(new sj6(bk6Var, (byte) 3));
-                            return;
-                        }
-                        return;
-                    }
-                    Utilities.d.b(new vj6(bk6Var, num, (byte) 0));
+                if (tL_error == null) {
+                    ck6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
                     return;
                 }
-                Utilities.d.b(new clc((byte) 25, bk6Var, true));
+                return;
+            case 1:
+                if (tL_error == null) {
+                    ck6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_messages_affectedMessages) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    ck6Var.getMessagesController().X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                    return;
+                }
+                ck6Var.getClass();
                 return;
         }
     }

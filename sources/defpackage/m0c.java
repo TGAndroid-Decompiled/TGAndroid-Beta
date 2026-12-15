@@ -1,147 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-public final class m0c extends mf0 {
-    public Drawable H;
-    public final boolean I;
-    public float J;
-    public float K;
-    public final w0c L;
+import android.graphics.Point;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
+public final class m0c extends sl8 {
+    public final uu6 a;
+    public final n0c b;
 
-    public m0c(w0c w0cVar, Activity activity) {
-        super(activity);
-        this.L = w0cVar;
-        this.I = true;
+    public m0c(n0c n0cVar, uu6 uu6Var) {
+        this.b = n0cVar;
+        this.a = uu6Var;
     }
 
     @Override
-    public Drawable getBackground() {
-        return this.H;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        this.J = 0.0f;
-        this.K = 0.0f;
-        boolean z = this.I;
-        w0c w0cVar = this.L;
-        if (z) {
-            Drawable drawable = this.H;
-            if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof xn7)) {
-                if (drawable instanceof BitmapDrawable) {
-                    if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
-                        canvas.save();
-                        float f = 2.0f / bm.p;
-                        canvas.scale(f, f);
-                        this.H.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                        this.H.draw(canvas);
-                        canvas.restore();
-                    } else {
-                        int measuredHeight = getMeasuredHeight();
-                        float max = Math.max(getMeasuredWidth() / this.H.getIntrinsicWidth(), measuredHeight / this.H.getIntrinsicHeight());
-                        int ceil = (int) Math.ceil(this.H.getIntrinsicWidth() * max * w0cVar.A1);
-                        int ceil2 = (int) Math.ceil(this.H.getIntrinsicHeight() * max * w0cVar.A1);
-                        int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                        int i = (measuredHeight - ceil2) / 2;
-                        this.K = i;
-                        this.H.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
-                        this.H.draw(canvas);
-                    }
-                }
-            } else {
-                drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                this.H.draw(canvas);
+    public final void L(int i, zoc zocVar, boolean z, int i2, int i3, boolean z2) {
+        y0c y0cVar = this.b.a;
+        uu6 uu6Var = this.a;
+        if (uu6Var.h != null) {
+            File A = xf4.A(4);
+            File file = new File(A, Utilities.b.nextInt() + ".jpg");
+            Point e1 = bm.e1();
+            Bitmap H = st5.H(uu6Var.h, null, (float) e1.x, (float) e1.y, true);
+            try {
+                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
             }
-        }
-        if (w0cVar.c2) {
-            if (!w0cVar.c.isFinished() && w0cVar.c.computeScrollOffset()) {
-                if (w0cVar.c.getStartX() < w0cVar.Y1 && w0cVar.c.getStartX() > 0) {
-                    w0cVar.Z1 = w0cVar.c.getCurrX();
-                }
-                w0cVar.Y0();
-                invalidate();
-            }
-            canvas.save();
-            float f2 = -w0cVar.Z1;
-            this.J = f2;
-            canvas.translate(f2, 0.0f);
-            super.onDraw(canvas);
-            canvas.restore();
-        } else {
-            super.onDraw(canvas);
-        }
-        if (w0cVar.O1) {
-            float f3 = w0cVar.p1;
-            if (f3 > 0.0f) {
-                canvas.drawColor(hp2.o(-16777216, (int) (f3 * 255.0f * w0cVar.q1)));
-            }
+            File file2 = new File(uu6Var.h);
+            y0cVar.D1 = new c7d(file2, file2, "");
+            y0cVar.E1 = H;
+            y0cVar.d2 = 0;
+            y0cVar.z0.requestLayout();
+            y0cVar.h1(false);
+            y0cVar.y1 = null;
+            y0cVar.o1();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        w0c w0cVar = this.L;
-        p6d p6dVar = w0cVar.x1;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        p6dVar.getClass();
-        float a = p6d.a(measuredWidth, measuredHeight);
-        w0cVar.A1 = a;
-        if (w0cVar.G1) {
-            setScaleX(a);
-            setScaleY(w0cVar.A1);
-        }
-        if (w0cVar.b == 2) {
-            getMeasuredWidth();
-            getMeasuredHeight();
-        }
-        int measuredWidth2 = getMeasuredWidth() + (getMeasuredHeight() << 16);
-        if (w0cVar.d2 != measuredWidth2) {
-            w0cVar.c2 = false;
-            Bitmap bitmap = w0cVar.E1;
-            if (bitmap != null) {
-                int measuredHeight2 = (int) ((getMeasuredHeight() / w0cVar.E1.getHeight()) * bitmap.getWidth());
-                if (measuredHeight2 - getMeasuredWidth() > 100) {
-                    w0cVar.c2 = true;
-                    w0cVar.b2 = (int) ((w0cVar.E1.getHeight() / getMeasuredHeight()) * getMeasuredWidth());
-                    float measuredWidth3 = (measuredHeight2 - getMeasuredWidth()) / 2.0f;
-                    w0cVar.Z1 = measuredWidth3;
-                    w0cVar.a2 = measuredWidth3;
-                    w0cVar.Y1 = measuredWidth3 * 2.0f;
-                    u(measuredHeight2, getMeasuredHeight());
-                    this.w = true;
-                    w0cVar.Y0();
-                }
-            }
-            if (!w0cVar.c2) {
-                u(-1, -1);
-                this.w = false;
-            }
-        }
-        w0cVar.d2 = measuredWidth2;
-    }
-
-    @Override
-    public void setBackground(Drawable drawable) {
-        this.H = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.H != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final boolean y() {
+        return false;
     }
 }

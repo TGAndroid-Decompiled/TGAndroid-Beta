@@ -17,15 +17,15 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 public final class es1 extends yu1 {
-    public final mza A3;
-    public final uo4 B3;
-    public final mza C3;
+    public final nza A3;
+    public final vo4 B3;
+    public final nza C3;
     public boolean D3;
     private Path E3;
     public boolean F3;
     public int G3;
     public final gw1 H3;
-    public final xha h3;
+    public final yha h3;
     public int i3;
     public final ArrayList j3;
     public final ArrayList k3;
@@ -41,14 +41,14 @@ public final class es1 extends yu1 {
     public boolean u3;
     public final float v3;
     public final Paint w3;
-    public final uo4 x3;
-    public final mza y3;
-    public final uo4 z3;
+    public final vo4 x3;
+    public final nza y3;
+    public final vo4 z3;
 
     public es1(gw1 gw1Var, Context context, ew1 ew1Var) {
         super(gw1Var, context, ew1Var);
         this.H3 = gw1Var;
-        this.h3 = new xha(gw1Var.Ga);
+        this.h3 = new yha(gw1Var.Ga);
         this.j3 = new ArrayList();
         this.k3 = new ArrayList();
         this.l3 = new ArrayList();
@@ -57,13 +57,13 @@ public final class es1 extends yu1 {
         this.v3 = 2000.0f;
         Paint paint = new Paint(1);
         this.w3 = paint;
-        uo4 uo4Var = new uo4(0.0f);
-        this.x3 = uo4Var;
-        mza mzaVar = new mza(uo4Var);
-        mzaVar.h = 0.0f;
-        mzaVar.g = 2000.0f;
-        mzaVar.m = ds1.n(0.0f, 1500.0f, 1.0f);
-        mzaVar.b(new qv3(this) {
+        vo4 vo4Var = new vo4(0.0f);
+        this.x3 = vo4Var;
+        nza nzaVar = new nza(vo4Var);
+        nzaVar.h = 0.0f;
+        nzaVar.g = 2000.0f;
+        nzaVar.m = ds1.n(0.0f, 1500.0f, 1.0f);
+        nzaVar.b(new rv3(this) {
             public final es1 b;
 
             {
@@ -71,7 +71,7 @@ public final class es1 extends yu1 {
             }
 
             @Override
-            public final void a(mza mzaVar2, float f, float f2) {
+            public final void a(nza nzaVar2, float f, float f2) {
                 byte b = r2;
                 es1 es1Var = this.b;
                 switch (b) {
@@ -87,13 +87,13 @@ public final class es1 extends yu1 {
                 }
             }
         });
-        this.y3 = mzaVar;
-        uo4 uo4Var2 = new uo4(0.0f);
-        this.z3 = uo4Var2;
-        mza mzaVar2 = new mza(uo4Var2);
-        mzaVar2.h = 0.0f;
-        mzaVar2.m = ds1.n(0.0f, 400.0f, 0.5f);
-        mzaVar2.b(new qv3(this) {
+        this.y3 = nzaVar;
+        vo4 vo4Var2 = new vo4(0.0f);
+        this.z3 = vo4Var2;
+        nza nzaVar2 = new nza(vo4Var2);
+        nzaVar2.h = 0.0f;
+        nzaVar2.m = ds1.n(0.0f, 400.0f, 0.5f);
+        nzaVar2.b(new rv3(this) {
             public final es1 b;
 
             {
@@ -101,7 +101,7 @@ public final class es1 extends yu1 {
             }
 
             @Override
-            public final void a(mza mzaVar22, float f, float f2) {
+            public final void a(nza nzaVar22, float f, float f2) {
                 byte b = r2;
                 es1 es1Var = this.b;
                 switch (b) {
@@ -117,13 +117,13 @@ public final class es1 extends yu1 {
                 }
             }
         });
-        this.A3 = mzaVar2;
-        uo4 uo4Var3 = new uo4(0.0f);
-        this.B3 = uo4Var3;
-        mza mzaVar3 = new mza(uo4Var3);
-        mzaVar3.h = 0.0f;
-        mzaVar3.m = ds1.n(0.0f, 200.0f, 1.0f);
-        mzaVar3.b(new qv3(this) {
+        this.A3 = nzaVar2;
+        vo4 vo4Var3 = new vo4(0.0f);
+        this.B3 = vo4Var3;
+        nza nzaVar3 = new nza(vo4Var3);
+        nzaVar3.h = 0.0f;
+        nzaVar3.m = ds1.n(0.0f, 200.0f, 1.0f);
+        nzaVar3.b(new rv3(this) {
             public final es1 b;
 
             {
@@ -131,7 +131,7 @@ public final class es1 extends yu1 {
             }
 
             @Override
-            public final void a(mza mzaVar22, float f, float f2) {
+            public final void a(nza nzaVar22, float f, float f2) {
                 byte b = r2;
                 es1 es1Var = this.b;
                 switch (b) {
@@ -147,7 +147,7 @@ public final class es1 extends yu1 {
                 }
             }
         });
-        this.C3 = mzaVar3;
+        this.C3 = nzaVar3;
         this.E3 = new Path();
         this.G3 = 0;
         paint.setStyle(Paint.Style.STROKE);
@@ -180,9 +180,9 @@ public final class es1 extends yu1 {
         }
         gw1Var.A9 = false;
         gw1Var.C0.R = true;
-        sac sacVar = gw1Var.n0;
-        if (sacVar != null) {
-            sacVar.settle(f);
+        uac uacVar = gw1Var.n0;
+        if (uacVar != null) {
+            uacVar.settle(f);
         }
     }
 
@@ -190,8 +190,8 @@ public final class es1 extends yu1 {
         float f;
         float f2;
         TLRPC.Chat chat;
-        va7 S6;
-        ab7 ab7Var;
+        wa7 S6;
+        bb7 bb7Var;
         boolean z;
         ArrayList arrayList;
         TLRPC.Chat chat2;
@@ -249,11 +249,11 @@ public final class es1 extends yu1 {
                             gw1Var.z9 = false;
                             gw1Var.A9 = true;
                             gw1Var.B9 = motionEvent.getX();
-                            sac sacVar = gw1Var.n0;
-                            ValueAnimator valueAnimator = sacVar.K;
+                            uac uacVar = gw1Var.n0;
+                            ValueAnimator valueAnimator = uacVar.K;
                             if (valueAnimator != null) {
                                 valueAnimator.cancel();
-                                sacVar.K = null;
+                                uacVar.K = null;
                             }
                             bm.w1(gw1Var.m1);
                             if (getParent() != null) {
@@ -296,11 +296,11 @@ public final class es1 extends yu1 {
                         float x2 = motionEvent.getX() - pressedChildView.getX();
                         float y = motionEvent.getY() - pressedChildView.getY();
                         if (li2Var.l0()) {
-                            mzc mzcVar = li2Var.E0;
+                            ozc ozcVar = li2Var.E0;
                             float f3 = (x2 - li2Var.z0) - (li2Var.J / 2.0f);
                             float paddingTop = (y - li2Var.A0) - li2Var.getPaddingTop();
-                            lzc lzcVar = mzcVar.m;
-                            if (lzcVar != null && lzcVar.n && mzcVar.w.contains((int) f3, (int) paddingTop)) {
+                            nzc nzcVar = ozcVar.m;
+                            if (nzcVar != null && nzcVar.n && ozcVar.w.contains((int) f3, (int) paddingTop)) {
                                 return;
                             }
                         } else {
@@ -314,10 +314,10 @@ public final class es1 extends yu1 {
                     gw1Var.Ac(0.0f);
                 }
                 gw1Var.x9 = pressedChildView;
-                ab7 a = b7e.a(pressedChildView);
+                bb7 a = d7e.a(pressedChildView);
                 boolean N4 = gw1Var.N4(a);
                 int i = gw1Var.g4;
-                if ((i == 0 || i == 5 || i == 8 || (i == 3 && gw1Var.s4 == gw1Var.getUserConfig().e())) && (((arrayList = gw1Var.p4) == null || !arrayList.contains(a)) && ((gw1Var.Y6(a) != 1 || (ab7.B0(a.k) != gw1Var.d7 && !a.q5())) && ((gw1Var.h != null || a.f1() >= 0) && (((chat2 = gw1Var.e) == null || !bf2.c0(chat2) || N4) && !gw1Var.x7() && (!ab7.e3(a.k) || !a.P3())))))) {
+                if ((i == 0 || i == 5 || i == 8 || (i == 3 && gw1Var.s4 == gw1Var.getUserConfig().e())) && (((arrayList = gw1Var.p4) == null || !arrayList.contains(a)) && ((gw1Var.Y6(a) != 1 || (bb7.B0(a.k) != gw1Var.d7 && !a.q5())) && ((gw1Var.h != null || a.f1() >= 0) && (((chat2 = gw1Var.e) == null || !bf2.c0(chat2) || N4) && !gw1Var.x7() && (!bb7.e3(a.k) || !a.P3())))))) {
                     this.q3 = motionEvent.getPointerId(0);
                     gw1Var.y9 = true;
                     this.o3 = (int) motionEvent.getX();
@@ -358,8 +358,8 @@ public final class es1 extends yu1 {
                 }
                 float f4 = max;
                 gw1Var.Ac(f4);
-                ab7 a2 = b7e.a(gw1Var.x9);
-                if (a2 != null && (a2.i4() || ab7.N4(a2.k))) {
+                bb7 a2 = d7e.a(gw1Var.x9);
+                if (a2 != null && (a2.i4() || bb7.N4(a2.k))) {
                     gw1Var.wd(false, false);
                 }
                 View view = gw1Var.x9;
@@ -388,15 +388,15 @@ public final class es1 extends yu1 {
                     f2 = 0.0f;
                 }
                 if (Math.abs(f2) >= bm.M(50.0f)) {
-                    ab7 a3 = b7e.a(gw1Var.x9);
+                    bb7 a3 = d7e.a(gw1Var.x9);
                     boolean N42 = gw1Var.N4(a3);
                     at1 at1Var = gw1Var.d1;
                     if ((at1Var != null && at1Var.getVisibility() == 0 && ((!gw1Var.X0 || !N42) && !a3.X1)) || ((chat = gw1Var.e) != null && ((bf2.r0(chat) && !gw1Var.g8()) || ((bf2.T(gw1Var.e) && !bf2.w(5, gw1Var.e) && !gw1Var.e.megagroup) || !bf2.n(gw1Var.e))))) {
-                        if (a3.d1() != 0 && (S6 = gw1Var.S6(a3.d1())) != null && (ab7Var = S6.h) != null) {
-                            a3 = ab7Var;
+                        if (a3.d1() != 0 && (S6 = gw1Var.S6(a3.d1())) != null && (bb7Var = S6.h) != null) {
+                            a3 = bb7Var;
                         }
                         gw1Var.F5 = a3;
-                        Bundle j = io4.j(3, "onlySelect", "dialogsType", true);
+                        Bundle j = jo4.j(3, "onlySelect", "dialogsType", true);
                         j.putBoolean("quote", true);
                         j.putBoolean("reply_to", true);
                         gw1Var.Ta(j, a3);
@@ -406,7 +406,7 @@ public final class es1 extends yu1 {
                         om3Var.E2 = gw1Var;
                         gw1Var.presentFragment(om3Var);
                     } else {
-                        gw1Var.cc(b7e.a(gw1Var.x9));
+                        gw1Var.cc(d7e.a(gw1Var.x9));
                     }
                 }
             }
@@ -432,7 +432,7 @@ public final class es1 extends yu1 {
     }
 
     public final void K1(yd2 yd2Var, float f) {
-        va7 currentMessagesGroup = yd2Var.getCurrentMessagesGroup();
+        wa7 currentMessagesGroup = yd2Var.getCurrentMessagesGroup();
         if (currentMessagesGroup == null) {
             return;
         }
@@ -523,7 +523,7 @@ public final class es1 extends yu1 {
 
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        la9 la9Var;
+        ma9 ma9Var;
         a aVar;
         gw1 gw1Var = this.H3;
         vu1 vu1Var = gw1Var.w9;
@@ -532,7 +532,7 @@ public final class es1 extends yu1 {
             bm.r(vu1Var.f0);
             vu1Var.z = false;
         }
-        if (!this.W1 && ((la9Var = gw1Var.za) == null || !la9Var.a())) {
+        if (!this.W1 && ((ma9Var = gw1Var.za) == null || !ma9Var.a())) {
             boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
             aVar = ((e) gw1Var).actionBar;
             if (!aVar.C() && !gw1Var.Y7()) {
@@ -552,7 +552,7 @@ public final class es1 extends yu1 {
         es1 es1Var;
         pu1 pu1Var;
         View view;
-        ab7 messageObject;
+        bb7 messageObject;
         int i5;
         float f;
         gw1 gw1Var = this.H3;
@@ -563,9 +563,9 @@ public final class es1 extends yu1 {
         if (gw1Var.Fb && gw1Var.Eb && getMeasuredHeight() > 0 && getPaddingTop() > 0 && gw1Var.D0 != null) {
             gw1Var.Fb = false;
             gw1Var.C0.G = false;
-            ab7 ab7Var = (ab7) gw1Var.G6[0].get(gw1Var.Gb);
-            if (ab7Var != null) {
-                i5 = gw1Var.M6.indexOf(ab7Var);
+            bb7 bb7Var = (bb7) gw1Var.G6[0].get(gw1Var.Gb);
+            if (bb7Var != null) {
+                i5 = gw1Var.M6.indexOf(bb7Var);
             } else {
                 i5 = -1;
             }
@@ -578,12 +578,12 @@ public final class es1 extends yu1 {
                 }
                 int M = bm.M(f);
                 int measuredHeight = ((getMeasuredHeight() - getPaddingBottom()) - ((int) gw1Var.R9)) - M;
-                int U6 = gw1Var.U6(ab7Var, false);
+                int U6 = gw1Var.U6(bb7Var, false);
                 hs1 hs1Var = gw1Var.C0;
                 if (U6 <= measuredHeight) {
                     hs1Var.h1(i6, 0, true);
                 } else {
-                    hs1Var.h1(i6, Math.max(bm.M(50.0f) + gw1Var.f7(ab7Var), M), false);
+                    hs1Var.h1(i6, Math.max(bm.M(50.0f) + gw1Var.f7(bb7Var), M), false);
                 }
             }
         }
@@ -594,7 +594,7 @@ public final class es1 extends yu1 {
             while (true) {
                 if (i7 < childCount) {
                     view = gw1Var.A0.getChildAt(i7);
-                    if ((view instanceof yd2) && (messageObject = ((yd2) view).getMessageObject()) != null && messageObject.f1() == gw1Var.Gb && ab7.B0(messageObject.k) == gw1Var.l6) {
+                    if ((view instanceof yd2) && (messageObject = ((yd2) view).getMessageObject()) != null && messageObject.f1() == gw1Var.Gb && bb7.B0(messageObject.k) == gw1Var.l6) {
                         break;
                     }
                     i7++;
@@ -935,11 +935,11 @@ public final class es1 extends yu1 {
 
     @Override
     public final void r1(View view, float f, float f2, boolean z) {
-        va7 currentMessagesGroup;
+        wa7 currentMessagesGroup;
         super.r1(view, f, f2, z);
         if (view instanceof yd2) {
             yd2 yd2Var = (yd2) view;
-            ab7 messageObject = yd2Var.getMessageObject();
+            bb7 messageObject = yd2Var.getMessageObject();
             if (!messageObject.K3() && !messageObject.W2() && (currentMessagesGroup = yd2Var.getCurrentMessagesGroup()) != null) {
                 int childCount = getChildCount();
                 for (int i = 0; i < childCount; i++) {
@@ -965,14 +965,14 @@ public final class es1 extends yu1 {
 
     @Override
     public final void requestDisallowInterceptTouchEvent(boolean z) {
-        jv9 k4;
-        ybd ybdVar;
+        kv9 k4;
+        acd acdVar;
         super.requestDisallowInterceptTouchEvent(z);
         View view = this.H3.x9;
         if (view != null) {
-            if ((view instanceof yd2) && (k4 = ((yd2) view).k4()) != null && (ybdVar = k4.g0) != null && k4.h0 && ybdVar.w && !ybdVar.E) {
-                if (ybdVar.x) {
-                    if (!ybdVar.y && (ybdVar.L & 3) != 1) {
+            if ((view instanceof yd2) && (k4 = ((yd2) view).k4()) != null && (acdVar = k4.g0) != null && k4.h0 && acdVar.w && !acdVar.E) {
+                if (acdVar.x) {
+                    if (!acdVar.y && (acdVar.L & 3) != 1) {
                         return;
                     }
                 } else {
@@ -999,11 +999,11 @@ public final class es1 extends yu1 {
     }
 
     @Override
-    public final void setItemAnimator(ng9 ng9Var) {
+    public final void setItemAnimator(og9 og9Var) {
         if (this.W1) {
             return;
         }
-        super.setItemAnimator(ng9Var);
+        super.setItemAnimator(og9Var);
     }
 
     @Override

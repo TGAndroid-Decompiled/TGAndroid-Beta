@@ -12,7 +12,7 @@ public final class lg0 {
 
     public lg0(hn2 hn2Var) {
         this.c = 0;
-        Charset charset = yx5.a;
+        Charset charset = zx5.a;
         this.d = hn2Var;
         hn2Var.b = this;
     }
@@ -35,14 +35,14 @@ public final class lg0 {
         if (((hn2) this.d).b() == i) {
             return;
         }
-        throw ly5.e();
+        throw my5.e();
     }
 
     public final void B(int i) {
         if ((this.a & 7) == i) {
             return;
         }
-        throw ly5.b();
+        throw my5.b();
     }
 
     public final synchronized void C(int i) {
@@ -68,7 +68,7 @@ public final class lg0 {
     }
 
     public final synchronized void E() {
-        int max = Math.max(0, nmc.g(this.a, 65536) - this.b);
+        int max = Math.max(0, pmc.g(this.a, 65536) - this.b);
         int i = this.c;
         if (max >= i) {
             return;
@@ -134,11 +134,11 @@ public final class lg0 {
         return bArr;
     }
 
-    public final void e(Object obj, c3a c3aVar, ta4 ta4Var) {
+    public final void e(Object obj, d3a d3aVar, ua4 ua4Var) {
         int i = this.b;
         this.b = ((this.a >>> 3) << 3) | 4;
         try {
-            c3aVar.h(obj, this, ta4Var);
+            d3aVar.h(obj, this, ua4Var);
             if (this.a == this.b) {
                 return;
             }
@@ -148,13 +148,13 @@ public final class lg0 {
         }
     }
 
-    public final void f(Object obj, c3a c3aVar, ta4 ta4Var) {
+    public final void f(Object obj, d3a d3aVar, ua4 ua4Var) {
         hn2 hn2Var = (hn2) this.d;
         int v = hn2Var.v();
         if (hn2Var.a < 100) {
             int e = hn2Var.e(v);
             hn2Var.a++;
-            c3aVar.h(obj, this, ta4Var);
+            d3aVar.h(obj, this, ua4Var);
             hn2Var.a(0);
             hn2Var.a--;
             hn2Var.d(e);
@@ -163,7 +163,7 @@ public final class lg0 {
         throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
     }
 
-    public final void g(xx5 xx5Var) {
+    public final void g(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -171,15 +171,15 @@ public final class lg0 {
             if (i == 2) {
                 int b = hn2Var.b() + hn2Var.v();
                 do {
-                    xx5Var.add(Boolean.valueOf(hn2Var.f()));
+                    yx5Var.add(Boolean.valueOf(hn2Var.f()));
                 } while (hn2Var.b() < b);
                 A(b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Boolean.valueOf(hn2Var.f()));
+            yx5Var.add(Boolean.valueOf(hn2Var.f()));
             if (hn2Var.c()) {
                 return;
             }
@@ -193,12 +193,12 @@ public final class lg0 {
         return ((hn2) this.d).g();
     }
 
-    public final void i(xx5 xx5Var) {
+    public final void i(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         if ((this.a & 7) == 2) {
             do {
-                xx5Var.add(h());
+                yx5Var.add(h());
                 if (hn2Var.c()) {
                     return;
                 }
@@ -207,10 +207,10 @@ public final class lg0 {
             this.c = u;
             return;
         }
-        throw ly5.b();
+        throw my5.b();
     }
 
-    public final void j(xx5 xx5Var) {
+    public final void j(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -220,14 +220,14 @@ public final class lg0 {
                 G(v);
                 int b = hn2Var.b() + v;
                 do {
-                    xx5Var.add(Double.valueOf(hn2Var.h()));
+                    yx5Var.add(Double.valueOf(hn2Var.h()));
                 } while (hn2Var.b() < b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Double.valueOf(hn2Var.h()));
+            yx5Var.add(Double.valueOf(hn2Var.h()));
             if (hn2Var.c()) {
                 return;
             }
@@ -236,7 +236,7 @@ public final class lg0 {
         this.c = u;
     }
 
-    public final void k(xx5 xx5Var) {
+    public final void k(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -244,15 +244,15 @@ public final class lg0 {
             if (i == 2) {
                 int b = hn2Var.b() + hn2Var.v();
                 do {
-                    xx5Var.add(Integer.valueOf(hn2Var.i()));
+                    yx5Var.add(Integer.valueOf(hn2Var.i()));
                 } while (hn2Var.b() < b);
                 A(b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Integer.valueOf(hn2Var.i()));
+            yx5Var.add(Integer.valueOf(hn2Var.i()));
             if (hn2Var.c()) {
                 return;
             }
@@ -261,9 +261,9 @@ public final class lg0 {
         this.c = u;
     }
 
-    public final Object l(aed aedVar, Class cls, ta4 ta4Var) {
+    public final Object l(ced cedVar, Class cls, ua4 ua4Var) {
         hn2 hn2Var = (hn2) this.d;
-        switch (aedVar.ordinal()) {
+        switch (cedVar.ordinal()) {
             case 0:
                 B(1);
                 return Double.valueOf(hn2Var.h());
@@ -293,13 +293,13 @@ public final class lg0 {
                 return hn2Var.t();
             case 9:
             default:
-                gi6.j("unsupported field type.");
+                hi6.j("unsupported field type.");
                 return null;
             case 10:
                 B(2);
-                c3a a = t59.c.a(cls);
-                zy4 a2 = a.a();
-                f(a2, a, ta4Var);
+                d3a a = u59.c.a(cls);
+                az4 a2 = a.a();
+                f(a2, a, ua4Var);
                 a.c(a2);
                 return a2;
             case 11:
@@ -325,14 +325,14 @@ public final class lg0 {
         }
     }
 
-    public final void m(xx5 xx5Var) {
+    public final void m(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
         if (i != 2) {
             if (i == 5) {
                 do {
-                    xx5Var.add(Integer.valueOf(hn2Var.j()));
+                    yx5Var.add(Integer.valueOf(hn2Var.j()));
                     if (!hn2Var.c()) {
                         u = hn2Var.u();
                     } else {
@@ -342,17 +342,17 @@ public final class lg0 {
                 this.c = u;
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         int v = hn2Var.v();
         F(v);
         int b = hn2Var.b() + v;
         do {
-            xx5Var.add(Integer.valueOf(hn2Var.j()));
+            yx5Var.add(Integer.valueOf(hn2Var.j()));
         } while (hn2Var.b() < b);
     }
 
-    public final void n(xx5 xx5Var) {
+    public final void n(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -362,14 +362,14 @@ public final class lg0 {
                 G(v);
                 int b = hn2Var.b() + v;
                 do {
-                    xx5Var.add(Long.valueOf(hn2Var.k()));
+                    yx5Var.add(Long.valueOf(hn2Var.k()));
                 } while (hn2Var.b() < b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Long.valueOf(hn2Var.k()));
+            yx5Var.add(Long.valueOf(hn2Var.k()));
             if (hn2Var.c()) {
                 return;
             }
@@ -378,14 +378,14 @@ public final class lg0 {
         this.c = u;
     }
 
-    public final void o(xx5 xx5Var) {
+    public final void o(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
         if (i != 2) {
             if (i == 5) {
                 do {
-                    xx5Var.add(Float.valueOf(hn2Var.l()));
+                    yx5Var.add(Float.valueOf(hn2Var.l()));
                     if (!hn2Var.c()) {
                         u = hn2Var.u();
                     } else {
@@ -395,17 +395,17 @@ public final class lg0 {
                 this.c = u;
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         int v = hn2Var.v();
         F(v);
         int b = hn2Var.b() + v;
         do {
-            xx5Var.add(Float.valueOf(hn2Var.l()));
+            yx5Var.add(Float.valueOf(hn2Var.l()));
         } while (hn2Var.b() < b);
     }
 
-    public final void p(xx5 xx5Var) {
+    public final void p(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -413,15 +413,15 @@ public final class lg0 {
             if (i == 2) {
                 int b = hn2Var.b() + hn2Var.v();
                 do {
-                    xx5Var.add(Integer.valueOf(hn2Var.m()));
+                    yx5Var.add(Integer.valueOf(hn2Var.m()));
                 } while (hn2Var.b() < b);
                 A(b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Integer.valueOf(hn2Var.m()));
+            yx5Var.add(Integer.valueOf(hn2Var.m()));
             if (hn2Var.c()) {
                 return;
             }
@@ -430,7 +430,7 @@ public final class lg0 {
         this.c = u;
     }
 
-    public final void q(xx5 xx5Var) {
+    public final void q(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -438,15 +438,15 @@ public final class lg0 {
             if (i == 2) {
                 int b = hn2Var.b() + hn2Var.v();
                 do {
-                    xx5Var.add(Long.valueOf(hn2Var.n()));
+                    yx5Var.add(Long.valueOf(hn2Var.n()));
                 } while (hn2Var.b() < b);
                 A(b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Long.valueOf(hn2Var.n()));
+            yx5Var.add(Long.valueOf(hn2Var.n()));
             if (hn2Var.c()) {
                 return;
             }
@@ -455,14 +455,14 @@ public final class lg0 {
         this.c = u;
     }
 
-    public final void r(xx5 xx5Var) {
+    public final void r(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
         if (i != 2) {
             if (i == 5) {
                 do {
-                    xx5Var.add(Integer.valueOf(hn2Var.o()));
+                    yx5Var.add(Integer.valueOf(hn2Var.o()));
                     if (!hn2Var.c()) {
                         u = hn2Var.u();
                     } else {
@@ -472,17 +472,17 @@ public final class lg0 {
                 this.c = u;
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         int v = hn2Var.v();
         F(v);
         int b = hn2Var.b() + v;
         do {
-            xx5Var.add(Integer.valueOf(hn2Var.o()));
+            yx5Var.add(Integer.valueOf(hn2Var.o()));
         } while (hn2Var.b() < b);
     }
 
-    public final void s(xx5 xx5Var) {
+    public final void s(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -492,14 +492,14 @@ public final class lg0 {
                 G(v);
                 int b = hn2Var.b() + v;
                 do {
-                    xx5Var.add(Long.valueOf(hn2Var.p()));
+                    yx5Var.add(Long.valueOf(hn2Var.p()));
                 } while (hn2Var.b() < b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Long.valueOf(hn2Var.p()));
+            yx5Var.add(Long.valueOf(hn2Var.p()));
             if (hn2Var.c()) {
                 return;
             }
@@ -508,7 +508,7 @@ public final class lg0 {
         this.c = u;
     }
 
-    public final void t(xx5 xx5Var) {
+    public final void t(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -516,15 +516,15 @@ public final class lg0 {
             if (i == 2) {
                 int b = hn2Var.b() + hn2Var.v();
                 do {
-                    xx5Var.add(Integer.valueOf(hn2Var.q()));
+                    yx5Var.add(Integer.valueOf(hn2Var.q()));
                 } while (hn2Var.b() < b);
                 A(b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Integer.valueOf(hn2Var.q()));
+            yx5Var.add(Integer.valueOf(hn2Var.q()));
             if (hn2Var.c()) {
                 return;
             }
@@ -533,7 +533,7 @@ public final class lg0 {
         this.c = u;
     }
 
-    public final void u(xx5 xx5Var) {
+    public final void u(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -541,15 +541,15 @@ public final class lg0 {
             if (i == 2) {
                 int b = hn2Var.b() + hn2Var.v();
                 do {
-                    xx5Var.add(Long.valueOf(hn2Var.r()));
+                    yx5Var.add(Long.valueOf(hn2Var.r()));
                 } while (hn2Var.b() < b);
                 A(b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Long.valueOf(hn2Var.r()));
+            yx5Var.add(Long.valueOf(hn2Var.r()));
             if (hn2Var.c()) {
                 return;
             }
@@ -558,7 +558,7 @@ public final class lg0 {
         this.c = u;
     }
 
-    public final void v(xx5 xx5Var, boolean z) {
+    public final void v(yx5 yx5Var, boolean z) {
         String s;
         int u;
         hn2 hn2Var = (hn2) this.d;
@@ -571,7 +571,7 @@ public final class lg0 {
                     B(2);
                     s = hn2Var.s();
                 }
-                xx5Var.add(s);
+                yx5Var.add(s);
                 if (hn2Var.c()) {
                     return;
                 }
@@ -580,10 +580,10 @@ public final class lg0 {
             this.c = u;
             return;
         }
-        throw ly5.b();
+        throw my5.b();
     }
 
-    public final void w(xx5 xx5Var) {
+    public final void w(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -591,15 +591,15 @@ public final class lg0 {
             if (i == 2) {
                 int b = hn2Var.b() + hn2Var.v();
                 do {
-                    xx5Var.add(Integer.valueOf(hn2Var.v()));
+                    yx5Var.add(Integer.valueOf(hn2Var.v()));
                 } while (hn2Var.b() < b);
                 A(b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Integer.valueOf(hn2Var.v()));
+            yx5Var.add(Integer.valueOf(hn2Var.v()));
             if (hn2Var.c()) {
                 return;
             }
@@ -608,7 +608,7 @@ public final class lg0 {
         this.c = u;
     }
 
-    public final void x(xx5 xx5Var) {
+    public final void x(yx5 yx5Var) {
         int u;
         hn2 hn2Var = (hn2) this.d;
         int i = this.a & 7;
@@ -616,15 +616,15 @@ public final class lg0 {
             if (i == 2) {
                 int b = hn2Var.b() + hn2Var.v();
                 do {
-                    xx5Var.add(Long.valueOf(hn2Var.w()));
+                    yx5Var.add(Long.valueOf(hn2Var.w()));
                 } while (hn2Var.b() < b);
                 A(b);
                 return;
             }
-            throw ly5.b();
+            throw my5.b();
         }
         do {
-            xx5Var.add(Long.valueOf(hn2Var.w()));
+            yx5Var.add(Long.valueOf(hn2Var.w()));
             if (hn2Var.c()) {
                 return;
             }

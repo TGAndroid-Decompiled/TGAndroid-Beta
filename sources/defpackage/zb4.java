@@ -1,25 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class zb4 extends fic {
-    public static final int b = 0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
+public final class zb4 extends AnimatorListenerAdapter {
+    public final bc4 a;
 
-    static {
-        fic.h(new fic());
+    public zb4(bc4 bc4Var) {
+        this.a = bc4Var;
     }
 
     @Override
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        ac4 ac4Var = (ac4) view;
-        ac4Var.a((TLRPC.StickerSetCovered) gicVar.H, z, gicVar.u, false);
-        ac4Var.f.a(gicVar.u, false);
-        ac4Var.setAddOnClickListener(gicVar.E);
-    }
-
-    @Override
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new ac4(context, yxbVar);
+    public final void onAnimationEnd(Animator animator) {
+        bc4 bc4Var = this.a;
+        jt8 jt8Var = bc4Var.n;
+        TextView textView = bc4Var.h;
+        a59 a59Var = bc4Var.f;
+        if (bc4Var.x) {
+            a59Var.setVisibility(4);
+            textView.setVisibility(4);
+            jt8Var.setVisibility(0);
+            return;
+        }
+        if (bc4Var.w) {
+            a59Var.setVisibility(4);
+        } else {
+            textView.setVisibility(4);
+        }
+        jt8Var.setVisibility(8);
     }
 }

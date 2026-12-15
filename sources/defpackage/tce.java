@@ -1,17 +1,23 @@
 package defpackage;
-public final class tce implements fz7 {
-    public static final tce a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class tce extends c4 {
+    public static final Parcelable.Creator<tce> CREATOR = new k5e((byte) 28);
+    public final int a;
+    public final String b;
+
+    public tce(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        o9f.l(parcel, 3, this.b);
+        o9f.s(parcel, r);
     }
 }

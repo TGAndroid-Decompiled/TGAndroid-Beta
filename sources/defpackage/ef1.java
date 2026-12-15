@@ -26,16 +26,16 @@ public abstract class ef1 {
                     if (str.length() != 11) {
                         return;
                     }
-                    gi6.j("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
+                    hi6.j("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
                     return;
                 }
-                gi6.j("Namespace must begin with the prefix \"urn:x-cast:\"");
+                hi6.j("Namespace must begin with the prefix \"urn:x-cast:\"");
                 return;
             }
-            gi6.j("Invalid namespace length");
+            hi6.j("Invalid namespace length");
             return;
         }
-        gi6.j("Namespace cannot be null or empty");
+        hi6.j("Namespace cannot be null or empty");
     }
 
     public static ArrayList c(int[] iArr) {
@@ -43,7 +43,7 @@ public abstract class ef1 {
         int length = iArr.length;
         int i = 0;
         while (i < length) {
-            i = io4.g(iArr[i], i, 1, arrayList);
+            i = jo4.g(iArr[i], i, 1, arrayList);
         }
         return arrayList;
     }

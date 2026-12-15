@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class d0e {
-    public static final xb4 a;
-    public static final xb4[] b;
+public final class d0e implements gz7 {
+    public static final d0e a = new Object();
 
     static {
-        xb4 xb4Var = new xb4("wallet", 1L);
-        xb4 xb4Var2 = new xb4("wallet_biometric_auth_keys", 1L);
-        xb4 xb4Var3 = new xb4("wallet_payment_dynamic_update", 2L);
-        a = xb4Var3;
-        b = new xb4[]{xb4Var, xb4Var2, xb4Var3, new xb4("wallet_1p_initialize_buyflow", 1L), new xb4("wallet_warm_up_ui_process", 1L), new xb4("wallet_get_setup_wizard_intent", 4L), new xb4("wallet_get_payment_card_recognition_intent", 1L)};
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class ah3 implements qmc {
+public final class ah3 implements smc {
     public final byte a;
     public final hh3 b;
 

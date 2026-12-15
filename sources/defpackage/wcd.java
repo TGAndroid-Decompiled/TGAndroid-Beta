@@ -1,44 +1,75 @@
 package defpackage;
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
-public final class wcd extends xcd {
-    public final WindowInsetsAnimation e;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
+import java.util.List;
+public final class wcd extends zcd {
+    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
+    public static final vb4 f = new vb4((byte) 0);
+    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
+    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
 
-    public wcd(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
+    public static void e(View view, add addVar) {
+        ncd i = i(view);
+        if (i != null) {
+            i.b(addVar);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                e(viewGroup.getChildAt(i2), addVar);
+            }
+        }
     }
 
-    public static uw5 e(WindowInsetsAnimation.Bounds bounds) {
-        return uw5.c(bounds.getUpperBound());
+    public static void f(View view, add addVar, pdd pddVar, boolean z) {
+        ncd i = i(view);
+        if (i != null) {
+            i.a = pddVar;
+            if (!z) {
+                i.c(addVar);
+                z = true;
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                f(viewGroup.getChildAt(i2), addVar, pddVar, z);
+            }
+        }
     }
 
-    public static uw5 f(WindowInsetsAnimation.Bounds bounds) {
-        return uw5.c(bounds.getLowerBound());
+    public static void g(View view, pdd pddVar, List list) {
+        ncd i = i(view);
+        if (i != null) {
+            i.d(pddVar, list);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                g(viewGroup.getChildAt(i2), pddVar, list);
+            }
+        }
     }
 
-    public static void g(FrameLayout frameLayout, lcd lcdVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new vcd(lcdVar));
+    public static void h(View view, add addVar, fza fzaVar) {
+        ncd i = i(view);
+        if (i != null) {
+            i.e(addVar, fzaVar);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                h(viewGroup.getChildAt(i2), addVar, fzaVar);
+            }
+        }
     }
 
-    @Override
-    public final long a() {
-        return this.e.getDurationMillis();
-    }
-
-    @Override
-    public final float b() {
-        return this.e.getInterpolatedFraction();
-    }
-
-    @Override
-    public final int c() {
-        return this.e.getTypeMask();
-    }
-
-    @Override
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public static ncd i(View view) {
+        Object tag = view.getTag(2131296700);
+        if (tag instanceof vcd) {
+            return ((vcd) tag).a;
+        }
+        return null;
     }
 }

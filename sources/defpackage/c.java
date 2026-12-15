@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class c implements qmc {
+public final class c implements smc {
     public final byte a;
     public final Object b;
 
@@ -22,7 +22,7 @@ public final class c implements qmc {
     }
 
     private final void b(Object obj, Object obj2) {
-        rjc rjcVar;
+        tjc tjcVar;
         p51 p51Var = (p51) this.b;
         p51Var.M.dismiss();
         p51Var.E = (String) obj;
@@ -32,8 +32,8 @@ public final class c implements qmc {
         p51Var.n.setSticker(p51Var.E);
         p51Var.h0(true);
         za zaVar = p51Var.a;
-        if (zaVar != null && (rjcVar = zaVar.h3) != null) {
-            rjcVar.O(true);
+        if (zaVar != null && (tjcVar = zaVar.h3) != null) {
+            tjcVar.O(true);
         }
     }
 
@@ -41,20 +41,20 @@ public final class c implements qmc {
         TLRPC.Chat M0;
         wa1 wa1Var = (wa1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        rjc rjcVar = (rjc) obj2;
+        tjc tjcVar = (tjc) obj2;
         boolean isEmpty = wa1Var.G.isEmpty();
         ArrayList arrayList2 = wa1Var.x;
         boolean isEmpty2 = arrayList2.isEmpty();
         if (!isEmpty || !isEmpty2) {
-            gic c = gic.c(1, 2131231778, hi6.M0(2131749211, null));
+            iic c = iic.c(1, 2131231778, ii6.M0(2131749211, null));
             c.r = true;
             arrayList.add(c);
             if (!wa1Var.getUserConfig().X && !wa1Var.getMessagesController().F3()) {
-                gic c2 = gic.c(2, 2131231772, hi6.M0(2131749182, null));
+                iic c2 = iic.c(2, 2131231772, ii6.M0(2131749182, null));
                 c2.r = true;
                 arrayList.add(c2);
             }
-            arrayList.add(gic.E(null));
+            arrayList.add(iic.E(null));
         }
         int i = 0;
         if (!isEmpty) {
@@ -68,13 +68,13 @@ public final class c implements qmc {
                 if (l != null && (M0 = wa1Var.getMessagesController().M0(l)) != null) {
                     z91 z91Var = new z91(wa1Var, (byte) 0);
                     int i3 = ua1.b;
-                    gic M = gic.M(ua1.class);
+                    iic M = iic.M(ua1.class);
                     M.H = M0;
                     M.E = z91Var;
                     arrayList.add(M);
                 }
             }
-            arrayList.add(gic.E(null));
+            arrayList.add(iic.E(null));
         }
         if (!isEmpty2) {
             int size2 = arrayList2.size();
@@ -84,16 +84,16 @@ public final class c implements qmc {
                 ta1 ta1Var = (ta1) obj4;
                 t tVar = new t(wa1Var, ta1Var, (byte) 29);
                 int i4 = ra1.b;
-                gic M2 = gic.M(ra1.class);
+                iic M2 = iic.M(ra1.class);
                 M2.H = ta1Var;
                 M2.E = tVar;
                 M2.N(wa1Var.g0(ta1Var.c));
                 arrayList.add(M2);
             }
             if (!wa1Var.F) {
-                arrayList.add(gic.q(-1, 8));
-                arrayList.add(gic.q(-2, 8));
-                arrayList.add(gic.q(-3, 8));
+                arrayList.add(iic.q(-1, 8));
+                arrayList.add(iic.q(-2, 8));
+                arrayList.add(iic.q(-3, 8));
             }
         }
     }
@@ -111,7 +111,7 @@ public final class c implements qmc {
                 runnable.run();
                 return;
             }
-            xw3 editText = xc1Var.getEditText();
+            yw3 editText = xc1Var.getEditText();
             canvas.translate(-editText.q0, 0.0f);
             canvas.saveLayerAlpha(0.0f, 0.0f, dd1Var.H.getWidth(), dd1Var.H.getHeight(), 255, 31);
             rectF.set(0.0f, 1.0f, dd1Var.H.getWidth(), dd1Var.H.getHeight() - 1);
@@ -124,7 +124,7 @@ public final class c implements qmc {
             return;
         }
         Paint c = dd1Var.Q.c(1.0f);
-        xw3 editText2 = xc1Var.getEditText();
+        yw3 editText2 = xc1Var.getEditText();
         if (c != null) {
             i = -1;
         } else {
@@ -135,7 +135,7 @@ public final class c implements qmc {
             runnable.run();
             return;
         }
-        xw3 editText3 = xc1Var.getEditText();
+        yw3 editText3 = xc1Var.getEditText();
         canvas.saveLayerAlpha(0.0f, 0.0f, editText3.getWidth(), editText3.getHeight(), 255, 31);
         runnable.run();
         canvas.drawRect(0.0f, 0.0f, editText3.getWidth(), editText3.getHeight(), c);
@@ -143,55 +143,55 @@ public final class c implements qmc {
     }
 
     private final void e(Object obj, Object obj2) {
-        ((zh1) this.b).E0((ArrayList) obj, (rjc) obj2);
+        ((zh1) this.b).E0((ArrayList) obj, (tjc) obj2);
     }
 
     private final void f(Object obj, Object obj2) {
         int i;
         int i2;
-        ebb ebbVar;
+        fbb fbbVar;
         vk1 vk1Var = (vk1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        rjc rjcVar = (rjc) obj2;
+        tjc tjcVar = (tjc) obj2;
         vk1Var.R0 = -1;
-        TLRPC.Chat M0 = lj7.s1(vk1Var.o0).M0(Long.valueOf(-vk1Var.p0));
-        TLRPC.ChatFull N0 = lj7.s1(vk1Var.o0).N0(-vk1Var.p0);
+        TLRPC.Chat M0 = mj7.s1(vk1Var.o0).M0(Long.valueOf(-vk1Var.p0));
+        TLRPC.ChatFull N0 = mj7.s1(vk1Var.o0).N0(-vk1Var.p0);
         if (N0 != null) {
             i = N0.stats_dc;
         } else {
             i = -1;
         }
         if (vk1Var.b1) {
-            arrayList.add(gic.g(vk1Var.s0));
-            ebb ebbVar2 = vk1Var.l1;
-            if (ebbVar2 != null && !ebbVar2.l) {
-                arrayList.add(gic.h(5, i, ebbVar2));
-                arrayList.add(gic.D(-1, null));
+            arrayList.add(iic.g(vk1Var.s0));
+            fbb fbbVar2 = vk1Var.l1;
+            if (fbbVar2 != null && !fbbVar2.l) {
+                arrayList.add(iic.h(5, i, fbbVar2));
+                arrayList.add(iic.D(-1, null));
             }
-            ebb ebbVar3 = vk1Var.m1;
-            if (ebbVar3 != null && !ebbVar3.l) {
-                arrayList.add(gic.h(2, i, ebbVar3));
-                arrayList.add(gic.D(-2, null));
+            fbb fbbVar3 = vk1Var.m1;
+            if (fbbVar3 != null && !fbbVar3.l) {
+                arrayList.add(iic.h(2, i, fbbVar3));
+                arrayList.add(iic.D(-2, null));
             }
         }
-        if (vk1Var.c1 && (ebbVar = vk1Var.n1) != null && !ebbVar.l) {
-            arrayList.add(gic.h(2, i, ebbVar));
-            arrayList.add(gic.D(-3, null));
+        if (vk1Var.c1 && (fbbVar = vk1Var.n1) != null && !fbbVar.l) {
+            arrayList.add(iic.h(2, i, fbbVar));
+            arrayList.add(iic.D(-3, null));
         }
         if (vk1Var.o1) {
-            arrayList.add(gic.b(hi6.M0(2131748096, null)));
-            arrayList.add(gic.w(vk1Var.p1));
-            arrayList.add(gic.w(vk1Var.q1));
-            arrayList.add(gic.w(vk1Var.r1));
-            arrayList.add(gic.D(-4, vk1Var.u0));
+            arrayList.add(iic.b(ii6.M0(2131748096, null)));
+            arrayList.add(iic.w(vk1Var.p1));
+            arrayList.add(iic.w(vk1Var.q1));
+            arrayList.add(iic.w(vk1Var.r1));
+            arrayList.add(iic.D(-4, vk1Var.u0));
         }
         if (M0 != null && M0.creator) {
             if (vk1Var.b1) {
-                arrayList.add(gic.b(hi6.M0(2131748117, null)));
-                arrayList.add(gic.k(vk1Var.w0));
-                arrayList.add(gic.D(-5, vk1Var.t0));
-                int f = lj7.s1(vk1Var.o0).n4.c2.f();
-                String M02 = hi6.M0(2131748076, null);
+                arrayList.add(iic.b(ii6.M0(2131748117, null)));
+                arrayList.add(iic.k(vk1Var.w0));
+                arrayList.add(iic.D(-5, vk1Var.t0));
+                int f = mj7.s1(vk1Var.o0).n4.c2.f();
+                String M02 = ii6.M0(2131748076, null);
                 boolean z = false;
                 if (vk1Var.r0 < f) {
                     i2 = f;
@@ -207,30 +207,30 @@ public final class c implements qmc {
                     spannableStringBuilder.setSpan(ip2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                     M02 = spannableStringBuilder;
                 }
-                gic i3 = gic.i(1, M02);
+                iic i3 = iic.i(1, M02);
                 if (vk1Var.r0 >= f && vk1Var.j1) {
                     z = true;
                 }
                 i3.N(z);
                 arrayList.add(i3);
-                arrayList.add(gic.D(-8, hi6.M0(2131748075, null)));
+                arrayList.add(iic.D(-8, ii6.M0(2131748075, null)));
             }
             if (vk1Var.c1) {
-                arrayList.add(gic.b(hi6.M0(2131748084, null)));
-                arrayList.add(gic.j(3, vk1Var.C0));
-                arrayList.add(gic.D(-6, vk1Var.v0));
+                arrayList.add(iic.b(ii6.M0(2131748084, null)));
+                arrayList.add(iic.j(3, vk1Var.C0));
+                arrayList.add(iic.D(-6, vk1Var.v0));
             }
         }
-        if (bf2.V(lj7.s1(vk1Var.o0).M0(Long.valueOf(-vk1Var.p0))) && lj7.s1(vk1Var.o0).n4.L2.f) {
-            arrayList.add(bc.i(4, cyb.u0(cyb.dk, vk1Var.n0), fb2.c0(hi6.M0(2131752443, null)), hi6.M0(2131752444, null)));
-            arrayList.add(gic.D(-7, null));
+        if (bf2.V(mj7.s1(vk1Var.o0).M0(Long.valueOf(-vk1Var.p0))) && mj7.s1(vk1Var.o0).n4.L2.f) {
+            arrayList.add(bc.i(4, eyb.u0(eyb.dk, vk1Var.n0), fb2.c0(ii6.M0(2131752443, null)), ii6.M0(2131752444, null)));
+            arrayList.add(iic.D(-7, null));
         }
         if (vk1Var.a1.a()) {
             vk1Var.R0 = arrayList.size();
-            arrayList.add(gic.n(vk1Var.T0, -2));
+            arrayList.add(iic.n(vk1Var.T0, -2));
             return;
         }
-        arrayList.add(gic.D(-10, null));
+        arrayList.add(iic.D(-10, null));
     }
 
     private final void g(Object obj, Object obj2) {
@@ -238,7 +238,7 @@ public final class c implements qmc {
         String str;
         pk1 pk1Var = (pk1) this.b;
         ArrayList arrayList2 = (ArrayList) obj;
-        rjc rjcVar = (rjc) obj2;
+        tjc tjcVar = (tjc) obj2;
         rk1 rk1Var = pk1Var.f;
         int i = pk1Var.d;
         int i2 = rk1.E;
@@ -252,8 +252,8 @@ public final class c implements qmc {
         while (i3 < size) {
             Object obj3 = arrayList.get(i3);
             i3++;
-            int i4 = c9b.b;
-            gic M = gic.M(c9b.class);
+            int i4 = d9b.b;
+            iic M = iic.M(d9b.class);
             M.H = (TL_stars.StarsTransaction) obj3;
             M.r = true;
             arrayList2.add(M);
@@ -264,14 +264,14 @@ public final class c implements qmc {
             str = rk1Var.n;
         }
         if (!TextUtils.isEmpty(str)) {
-            arrayList2.add(gic.q(arrayList2.size(), 7));
-            arrayList2.add(gic.q(arrayList2.size(), 7));
-            arrayList2.add(gic.q(arrayList2.size(), 7));
+            arrayList2.add(iic.q(arrayList2.size(), 7));
+            arrayList2.add(iic.q(arrayList2.size(), 7));
+            arrayList2.add(iic.q(arrayList2.size(), 7));
         }
     }
 
     private final void h(Object obj, Object obj2) {
-        ((ChatActivityEnterView) this.b).x0((Canvas) obj, (pmc) obj2);
+        ((ChatActivityEnterView) this.b).x0((Canvas) obj, (rmc) obj2);
     }
 
     private final void i(java.lang.Object r21, java.lang.Object r22) {

@@ -1,17 +1,32 @@
 package defpackage;
-public final class b8e implements fz7 {
-    public static final b8e a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+import java.util.Arrays;
+public final class b8e {
+    public final elf a;
+    public final Boolean b;
+    public final gsf c;
+
+    public b8e(byd bydVar) {
+        this.a = (elf) bydVar.b;
+        this.b = (Boolean) bydVar.c;
+        this.c = (gsf) bydVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof b8e)) {
+            return false;
+        }
+        b8e b8eVar = (b8e) obj;
+        if (j6f.a(this.a, b8eVar.a) && j6f.a(this.b, b8eVar.b) && j6f.a(null, null) && j6f.a(this.c, b8eVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

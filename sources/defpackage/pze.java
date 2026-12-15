@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class pze {
-    public static boolean a(defpackage.yd3 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pze.a(yd3, boolean):boolean");
+public final class pze implements gz7 {
+    public static final pze a = new Object();
+
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

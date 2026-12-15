@@ -21,7 +21,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.camera.CameraView;
-public abstract class wn2 extends FrameLayout implements r06 {
+public abstract class wn2 extends FrameLayout implements s06 {
     public final int E;
     public final LinearGradient F;
     public final Matrix G;
@@ -45,7 +45,7 @@ public abstract class wn2 extends FrameLayout implements r06 {
     public float a0;
     public final s83 b;
     public float b0;
-    public final r79 c;
+    public final s79 c;
     public float c0;
     public CameraView d;
     public float d0;
@@ -69,8 +69,8 @@ public abstract class wn2 extends FrameLayout implements r06 {
     public vn2 r;
     public boolean r0;
     public vn2 s;
-    public s2c s0;
-    public jv8 t0;
+    public u2c s0;
+    public kv8 t0;
     public boolean u0;
     public long v0;
     public final Paint w;
@@ -81,7 +81,7 @@ public abstract class wn2 extends FrameLayout implements r06 {
 
     public wn2(Activity activity, cn0 cn0Var, FrameLayout frameLayout, s83 s83Var) {
         super(activity);
-        this.c = new r79(new sn2(this, (byte) 1));
+        this.c = new s79(new sn2(this, (byte) 1));
         this.f = new mn2(".");
         ArrayList arrayList = new ArrayList();
         this.h = arrayList;
@@ -143,7 +143,7 @@ public abstract class wn2 extends FrameLayout implements r06 {
         drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
         drawable.draw(canvas);
         if (f > 0.0f) {
-            canvas.drawColor(cyb.p1(drawable.getAlpha() * f, -16777216));
+            canvas.drawColor(eyb.p1(drawable.getAlpha() * f, -16777216));
         }
         canvas.restore();
     }
@@ -228,8 +228,8 @@ public abstract class wn2 extends FrameLayout implements r06 {
             float f12 = gnVar.c;
             mn2 mn2Var = this.f;
             if (f12 == mn2Var.c && gnVarArr[0].c == mn2Var.d[0]) {
-                r79 r79Var = this.c;
-                if (!r79Var.b && r79Var.d.c <= 0.0f) {
+                s79 s79Var = this.c;
+                if (!s79Var.b && s79Var.d.c <= 0.0f) {
                     setCameraNeedsBlur(false);
                     h(canvas);
                     return;
@@ -488,7 +488,7 @@ public abstract class wn2 extends FrameLayout implements r06 {
     }
 
     public final void g(float f, Canvas canvas, RectF rectF, View view) {
-        r79 r79Var;
+        s79 s79Var;
         TextureView textureView;
         Bitmap bitmap;
         if (view != null) {
@@ -514,11 +514,11 @@ public abstract class wn2 extends FrameLayout implements r06 {
                 view.draw(canvas);
             }
             if (f > 0.0f) {
-                canvas.drawColor(cyb.p1(view.getAlpha() * f, -16777216));
+                canvas.drawColor(eyb.p1(view.getAlpha() * f, -16777216));
             }
             canvas.restore();
-            if (view == this.d && (r79Var = this.c) != null) {
-                r79Var.a(canvas, rectF);
+            if (view == this.d && (s79Var = this.c) != null) {
+                s79Var.a(canvas, rectF);
             }
         }
     }
@@ -535,17 +535,17 @@ public abstract class wn2 extends FrameLayout implements r06 {
         return this.P;
     }
 
-    public ArrayList<dib> getContent() {
-        ArrayList<dib> arrayList = new ArrayList<>();
+    public ArrayList<gib> getContent() {
+        ArrayList<gib> arrayList = new ArrayList<>();
         ArrayList arrayList2 = this.h;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList2.get(i);
             i++;
-            dib dibVar = ((vn2) obj).n;
-            if (dibVar != null) {
-                arrayList.add(dibVar);
+            gib gibVar = ((vn2) obj).n;
+            if (gibVar != null) {
+                arrayList.add(gibVar);
             }
         }
         return arrayList;
@@ -557,11 +557,11 @@ public abstract class wn2 extends FrameLayout implements r06 {
 
     public long getDuration() {
         vn2 mainPart;
-        dib dibVar;
-        if (!this.o0 || (mainPart = getMainPart()) == null || (dibVar = mainPart.n) == null) {
+        gib gibVar;
+        if (!this.o0 || (mainPart = getMainPart()) == null || (gibVar = mainPart.n) == null) {
             return 1L;
         }
-        return Math.max(Math.min((dibVar.W - dibVar.V) * ((float) dibVar.h0), 59500L), 1L);
+        return Math.max(Math.min((gibVar.W - gibVar.V) * ((float) gibVar.h0), 59500L), 1L);
     }
 
     public int getFilledCount() {
@@ -601,9 +601,9 @@ public abstract class wn2 extends FrameLayout implements r06 {
             Object obj = arrayList.get(i);
             i++;
             vn2 vn2Var2 = (vn2) obj;
-            dib dibVar = vn2Var2.n;
-            if (dibVar != null && dibVar.K) {
-                long j2 = dibVar.h0;
+            gib gibVar = vn2Var2.n;
+            if (gibVar != null && gibVar.K) {
+                long j2 = gibVar.h0;
                 un2 un2Var = vn2Var2.d;
                 if (un2Var != null && un2Var.getDuration() > 0) {
                     j2 = vn2Var2.d.getDuration();
@@ -627,7 +627,7 @@ public abstract class wn2 extends FrameLayout implements r06 {
         while (true) {
             ArrayList arrayList2 = this.h;
             if (i < arrayList2.size()) {
-                i = io4.g(((vn2) arrayList2.get(i)).a, i, 1, arrayList);
+                i = jo4.g(((vn2) arrayList2.get(i)).a, i, 1, arrayList);
             } else {
                 return arrayList;
             }
@@ -657,8 +657,8 @@ public abstract class wn2 extends FrameLayout implements r06 {
         getPosition();
         vn2 mainPart = getMainPart();
         if (mainPart != null) {
-            dib dibVar = mainPart.n;
-            j = dibVar.X + (dibVar.V * ((float) dibVar.h0));
+            gib gibVar = mainPart.n;
+            j = gibVar.X + (gibVar.V * ((float) gibVar.h0));
         }
         return getPosition() + j;
     }
@@ -756,8 +756,8 @@ public abstract class wn2 extends FrameLayout implements r06 {
         }
     }
 
-    public final boolean l(dib dibVar) {
-        if (dibVar.K) {
+    public final boolean l(gib gibVar) {
+        if (gibVar.K) {
             ArrayList arrayList = this.h;
             int size = arrayList.size();
             int i = 0;
@@ -767,16 +767,16 @@ public abstract class wn2 extends FrameLayout implements r06 {
                 }
                 Object obj = arrayList.get(i);
                 i++;
-                dib dibVar2 = ((vn2) obj).n;
-                if (dibVar2 != null && dibVar2.K && dibVar2.P > 0.0f) {
-                    dibVar.P = 0.0f;
+                gib gibVar2 = ((vn2) obj).n;
+                if (gibVar2 != null && gibVar2.K && gibVar2.P > 0.0f) {
+                    gibVar.P = 0.0f;
                     break;
                 }
             }
         }
         vn2 vn2Var = this.r;
         if (vn2Var != null) {
-            vn2Var.a(dibVar);
+            vn2Var.a(gibVar);
         }
         q();
         requestLayout();
@@ -802,14 +802,14 @@ public abstract class wn2 extends FrameLayout implements r06 {
         }
     }
 
-    public final void n(dib dibVar) {
-        if (dibVar != null && dibVar.T != null) {
-            o(dibVar.S);
+    public final void n(gib gibVar) {
+        if (gibVar != null && gibVar.T != null) {
+            o(gibVar.S);
             int i = 0;
             while (true) {
                 ArrayList arrayList = this.h;
                 if (i < arrayList.size()) {
-                    ((vn2) arrayList.get(i)).a((dib) dibVar.T.get(i));
+                    ((vn2) arrayList.get(i)).a((gib) gibVar.T.get(i));
                     i++;
                 } else {
                     return;
@@ -906,7 +906,7 @@ public abstract class wn2 extends FrameLayout implements r06 {
     @Override
     public final void onMeasure(int i, int i2) {
         vn2 vn2Var;
-        dib dibVar;
+        gib gibVar;
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
@@ -931,8 +931,8 @@ public abstract class wn2 extends FrameLayout implements r06 {
                         break;
                     }
                 }
-                if (vn2Var != null && (dibVar = vn2Var.n) != null && (i3 = dibVar.k0) > 0 && (i4 = dibVar.l0) > 0) {
-                    if (dibVar.Q % 90 == 1) {
+                if (vn2Var != null && (gibVar = vn2Var.n) != null && (i3 = gibVar.k0) > 0 && (i4 = gibVar.l0) > 0) {
+                    if (gibVar.Q % 90 == 1) {
                         i4 = i3;
                         i3 = i4;
                     }
@@ -1030,7 +1030,7 @@ public abstract class wn2 extends FrameLayout implements r06 {
         }
         this.d = cameraView;
         if (cameraView != null) {
-            addView(cameraView, h3f.e(-1, -1, 119));
+            addView(cameraView, j3f.e(-1, -1, 119));
         }
         CameraView cameraView3 = this.d;
         if (cameraView3 != null) {
@@ -1119,8 +1119,8 @@ public abstract class wn2 extends FrameLayout implements r06 {
         }
     }
 
-    public void setPreviewView(jv8 jv8Var) {
-        this.t0 = jv8Var;
+    public void setPreviewView(kv8 kv8Var) {
+        this.t0 = kv8Var;
     }
 
     public void setResetState(Runnable runnable) {
@@ -1129,10 +1129,10 @@ public abstract class wn2 extends FrameLayout implements r06 {
 
     @Override
     public void setScrimHidden(boolean z) {
-        io4.a(this, z);
+        jo4.a(this, z);
     }
 
-    public void setTimelineView(s2c s2cVar) {
-        this.s0 = s2cVar;
+    public void setTimelineView(u2c u2cVar) {
+        this.s0 = u2cVar;
     }
 }

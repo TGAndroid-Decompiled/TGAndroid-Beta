@@ -1,40 +1,35 @@
 package defpackage;
+public final class jib implements Runnable {
+    public final byte a;
+    public final pib b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class jib extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final mib c;
-
-    public jib(mib mibVar, Context context) {
-        super(context);
-        this.c = mibVar;
-        this.a = new Path();
-        this.b = new RectF();
+    public jib(pib pibVar, byte b) {
+        this.a = b;
+        this.b = pibVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        this.a.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
-        kib kibVar = this.c.f;
-        if (kibVar != null) {
-            kibVar.setMaxWidth(getMeasuredWidth() - bm.M(32.0f));
+    public final void run() {
+        byte b = this.a;
+        pib pibVar = this.b;
+        switch (b) {
+            case 0:
+                pibVar.b();
+                return;
+            case 1:
+                bm.f3(new jib(pibVar, (byte) 0));
+                return;
+            case 2:
+                pibVar.dismiss();
+                return;
+            default:
+                ip9 ip9Var = pibVar.I;
+                if (ip9Var != null) {
+                    ip9Var.a(null);
+                    pibVar.I = null;
+                }
+                pibVar.dismiss();
+                return;
         }
     }
 }

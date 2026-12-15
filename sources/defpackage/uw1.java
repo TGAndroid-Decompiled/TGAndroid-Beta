@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class uw1 implements xmc {
+public final class uw1 implements zmc {
     public final byte a = 0;
     public final Object b;
     public final boolean c;
@@ -14,10 +14,10 @@ public final class uw1 implements xmc {
     public final Object i;
     public final Object j;
 
-    public uw1(xz1 xz1Var, Object obj, tu6 tu6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
+    public uw1(xz1 xz1Var, Object obj, uu6 uu6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
         this.h = xz1Var;
         this.b = obj;
-        this.i = tu6Var;
+        this.i = uu6Var;
         this.c = z;
         this.d = i;
         this.e = i2;
@@ -35,7 +35,7 @@ public final class uw1 implements xmc {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
                 int i = ChatActivityEnterView.U7;
-                fx1 fx1Var = new fx1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (wa7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
+                fx1 fx1Var = new fx1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (xa7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
                 if (!chatActivityEnterView.f2(fx1Var)) {
                     fx1Var.run();
                     return;
@@ -43,7 +43,7 @@ public final class uw1 implements xmc {
                 return;
             default:
                 xz1 xz1Var = (xz1) obj3;
-                fx1 fx1Var2 = new fx1(xz1Var, this.b, (tu6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
+                fx1 fx1Var2 = new fx1(xz1Var, this.b, (uu6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
                 if (!xz1Var.a.f2(fx1Var2)) {
                     fx1Var2.run();
                     return;
@@ -52,11 +52,11 @@ public final class uw1 implements xmc {
         }
     }
 
-    public uw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, wa7 wa7Var, boolean z, int i, int i2, Object obj, boolean z2) {
+    public uw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, xa7 xa7Var, boolean z, int i, int i2, Object obj, boolean z2) {
         this.h = chatActivityEnterView;
         this.i = document;
         this.g = str;
-        this.j = wa7Var;
+        this.j = xa7Var;
         this.c = z;
         this.d = i;
         this.e = i2;

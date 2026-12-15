@@ -1,4 +1,5 @@
 package defpackage;
-public interface npb {
-    Object get();
+
+import android.util.AndroidRuntimeException;
+public final class npb extends AndroidRuntimeException {
 }

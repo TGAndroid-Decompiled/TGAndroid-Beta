@@ -23,9 +23,9 @@ public final class x73 extends AnimatorListenerAdapter {
             default:
                 z73Var.a(false);
                 z73Var.j = 0.0f;
-                jd9 jd9Var = z73Var.n;
-                jd9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                jd9Var.setSkipDraw(false);
+                kd9 kd9Var = z73Var.n;
+                kd9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                kd9Var.setSkipDraw(false);
                 z73Var.c.setVisibility(8);
                 z73Var.f();
                 return;

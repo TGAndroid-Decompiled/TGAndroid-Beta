@@ -1,16 +1,19 @@
 package defpackage;
-public abstract class yd6 {
-    public static final xd6 a;
-    public static final xd6 b;
-
-    static {
-        t59 t59Var = t59.c;
-        xd6 xd6Var = null;
-        try {
-            xd6Var = (xd6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+public final class yd6 {
+    public static yx5 a(long j, Object obj) {
+        int i;
+        yx5 yx5Var = (yx5) lkc.h(j, obj);
+        if (!((t3) yx5Var).a) {
+            int size = yx5Var.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            v59 j2 = ((v59) yx5Var).j(i);
+            lkc.o(j, obj, j2);
+            return j2;
         }
-        a = xd6Var;
-        b = new Object();
+        return yx5Var;
     }
 }

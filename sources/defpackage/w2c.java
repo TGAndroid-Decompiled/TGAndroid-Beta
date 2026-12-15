@@ -1,7 +1,11 @@
 package defpackage;
-public final class w2c extends x2c {
-    @Override
-    public final String toString() {
-        return this.c;
+
+import java.util.concurrent.CancellationException;
+public final class w2c extends CancellationException {
+    public final transient x2c a;
+
+    public w2c(String str, x2c x2cVar) {
+        super(str);
+        this.a = x2cVar;
     }
 }

@@ -1,8 +1,17 @@
 package defpackage;
-public interface vyd {
-    public static final int D = 0;
+public final class vyd implements gz7 {
+    public static final vyd a = new Object();
 
     static {
-        iyd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", tze.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", tze.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", tze.ALTERNATIVE_BILLING_ACTION}, null);
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

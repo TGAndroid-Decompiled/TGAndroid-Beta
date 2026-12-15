@@ -1,225 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public class wjc extends dg9 {
-    public nb6 g3;
-    public final rjc h3;
-    public y06 i3;
-    public boolean j3;
-    public boolean k3;
-    public boolean l3;
-    public eh9 m3;
-    public boolean n3;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class wjc extends pa4 {
+    public final byte X;
+    public final Object Y;
 
-    public wjc(Context context, int i, int i2, boolean z, qmc qmcVar, vmc vmcVar, wmc wmcVar, yxb yxbVar, int i3, int i4) {
-        super(context, yxbVar);
-        this.n3 = true;
-        if (i3 == -1) {
-            wh2 wh2Var = new wh2(this, i4);
-            this.g3 = wh2Var;
-            setLayoutManager(wh2Var);
-        } else {
-            ujc ujcVar = new ujc(this, i3, (byte) 0);
-            ujcVar.O = new jqa(this, ujcVar, (byte) 1);
-            this.g3 = ujcVar;
-            setLayoutManager(ujcVar);
-        }
-        rjc rjcVar = new rjc(this, context, i, i2, z, qmcVar, yxbVar);
-        this.h3 = rjcVar;
-        setAdapter(rjcVar);
-        if (vmcVar != null) {
-            setOnItemClickListener(new x0a(this, vmcVar, (byte) 21));
-        }
-        if (wmcVar != null) {
-            setOnItemLongClickListener(new x0a(this, wmcVar, (byte) 22));
-        }
-        vjc vjcVar = new vjc(this);
-        vjcVar.m = false;
-        vjcVar.C = false;
-        vjcVar.o(f73.h);
-        vjcVar.n(350L);
-        setItemAnimator(vjcVar);
-    }
-
-    public final void G1(boolean z) {
-        if (this.l3 == z) {
-            return;
-        }
-        this.l3 = z;
-        this.h3.O = z;
-        bm.e0(this, new hp9(this, (byte) 25));
-    }
-
-    public final int H1(int i) {
-        int i2 = 0;
-        while (true) {
-            rjc rjcVar = this.h3;
-            if (i2 < rjcVar.E.size()) {
-                gic G = rjcVar.G(i2);
-                if (G != null && G.d == i) {
-                    return i2;
-                }
-                i2++;
-            } else {
-                return -1;
-            }
-        }
-    }
-
-    public final View I1(int i) {
-        int i2 = 0;
-        while (true) {
-            rjc rjcVar = this.h3;
-            if (i2 < rjcVar.E.size()) {
-                gic G = rjcVar.G(i2);
-                if (G != null && G.d == i) {
-                    break;
-                }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
-            }
-        }
-        return a1(i2);
-    }
-
-    public final View J1(Object obj) {
-        int i = 0;
-        while (true) {
-            rjc rjcVar = this.h3;
-            if (i < rjcVar.E.size()) {
-                gic G = rjcVar.G(i);
-                if (G != null && G.H == obj) {
-                    break;
-                }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
-        }
-        return a1(i);
-    }
-
-    public boolean K1() {
-        return false;
-    }
-
-    public final void L1(qmc qmcVar, boolean z) {
-        this.k3 = z;
-        y06 y06Var = new y06(new z20(this, (byte) 8));
-        this.i3 = y06Var;
-        y06Var.h(this);
-        this.h3.N = qmcVar;
+    public wjc() {
+        super(100, false);
+        this.X = (byte) 2;
+        this.Y = new Object();
     }
 
     @Override
-    public void dispatchDraw(Canvas canvas) {
-        int i;
-        if (!g1()) {
-            rjc rjcVar = this.h3;
-            ArrayList arrayList = rjcVar.H;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                ojc ojcVar = (ojc) arrayList.get(i2);
-                int i3 = ojcVar.b;
-                if (i3 >= 0) {
-                    int i4 = ojcVar.a;
-                    if (rjcVar.n) {
-                        i = cyb.b5;
-                    } else {
-                        i = cyb.X5;
-                    }
-                    int u0 = cyb.u0(i, rjcVar.x);
-                    if (i3 >= i4 && i4 >= 0 && i3 >= 0) {
-                        int i5 = Integer.MAX_VALUE;
-                        int i6 = Integer.MIN_VALUE;
-                        for (int i7 = 0; i7 < getChildCount(); i7++) {
-                            View childAt = getChildAt(i7);
-                            if (childAt != null) {
-                                int T = RecyclerView.T(childAt);
-                                int top = childAt.getTop();
-                                if (T >= i4 && T <= i3) {
-                                    i5 = Math.min(top, i5);
-                                    i6 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i6);
-                                }
-                            }
-                        }
-                        if (i5 < i6) {
-                            Paint paint = this.t2;
-                            if (paint == null) {
-                                paint = new Paint(1);
-                                this.t2 = paint;
-                            }
-                            paint.setColor(u0);
-                            canvas.drawRect(0.0f, i5, getWidth(), i6, this.t2);
-                        }
-                    }
-                }
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public int getSpanCount() {
-        nb6 nb6Var = this.g3;
-        if (nb6Var instanceof oa4) {
-            return ((oa4) nb6Var).J;
-        }
-        return -1;
-    }
-
-    public void setReorderLongPressEnabled(boolean z) {
-        this.n3 = z;
-    }
-
-    public void setSpanCount(int i) {
-        nb6 nb6Var = this.g3;
-        if (nb6Var instanceof oa4) {
-            ((oa4) nb6Var).x1(i);
-        } else if (nb6Var != null && i != -1) {
-            getContext();
-            ujc ujcVar = new ujc(this, i, (byte) 1);
-            ujcVar.O = new jqa(this, ujcVar, (byte) 2);
-            this.g3 = ujcVar;
-            setLayoutManager(ujcVar);
+    public final iwa B1(int i) {
+        switch (this.X) {
+            case 2:
+                iwa iwaVar = (iwa) this.Y;
+                iwaVar.b = 100.0f;
+                iwaVar.a = 100.0f;
+                return iwaVar;
+            default:
+                return super.B1(i);
         }
     }
 
     @Override
-    public final void z1(int i, float f, boolean z) {
-        A1(new d32(this, (byte) 12), new vb((byte) 13), i, f, z);
+    public final void S(yj2 yj2Var, ch9 ch9Var, View view, v4 v4Var) {
+        pv2 pv2Var;
+        switch (this.X) {
+            case 2:
+                super.S(yj2Var, ch9Var, view, v4Var);
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+                if (collectionItemInfo != null) {
+                    pv2Var = new pv2(collectionItemInfo);
+                } else {
+                    pv2Var = null;
+                }
+                if (pv2Var != null) {
+                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) pv2Var.a;
+                    if (collectionItemInfo2.isHeading()) {
+                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.S(yj2Var, ch9Var, view, v4Var);
+                return;
+        }
     }
 
-    public void M1() {
+    @Override
+    public final int V0(ch9 ch9Var) {
+        byte b = this.X;
+        Object obj = this.Y;
+        switch (b) {
+            case 0:
+                if (((yjc) obj).j3) {
+                    return bm.q.y;
+                }
+                return super.V0(ch9Var);
+            case 1:
+                if (((yjc) obj).j3) {
+                    return bm.q.y;
+                }
+                return super.V0(ch9Var);
+            default:
+                return super.V0(ch9Var);
+        }
     }
 
-    public void N1() {
+    @Override
+    public final void y0(ch9 ch9Var, int[] iArr) {
+        switch (this.X) {
+            case 2:
+                super.y0(ch9Var, iArr);
+                iArr[1] = Math.max(iArr[1], vsa.a(1) << 1);
+                return;
+            default:
+                super.y0(ch9Var, iArr);
+                return;
+        }
     }
 
-    public void O1(eh9 eh9Var) {
+    @Override
+    public final int z() {
+        switch (this.X) {
+            case 2:
+                return 0;
+            default:
+                return super.z();
+        }
     }
 
-    public void P1(eh9 eh9Var) {
-    }
-
-    public void Q1(eh9 eh9Var) {
-    }
-
-    public void R1() {
-    }
-
-    public wjc(Context context, int i, int i2, boolean z, qmc qmcVar, vmc vmcVar, wmc wmcVar, yxb yxbVar) {
-        this(context, i, i2, z, qmcVar, vmcVar, wmcVar, yxbVar, -1, 1);
-    }
-
-    public wjc(e eVar, qmc qmcVar, vmc vmcVar, wmc wmcVar) {
-        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, qmcVar, vmcVar, wmcVar, eVar.getResourceProvider());
+    public wjc(yjc yjcVar, int i, byte b) {
+        super(i, false);
+        this.X = b;
+        this.Y = yjcVar;
     }
 }

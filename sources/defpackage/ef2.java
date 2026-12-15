@@ -13,19 +13,19 @@ public final class ef2 extends lm1 {
     public StaticLayout y0;
     public int z0;
 
-    public ef2(yxb yxbVar, Context context, boolean z) {
-        super(yxbVar, context, z);
+    public ef2(ayb aybVar, Context context, boolean z) {
+        super(aybVar, context, z);
         this.A0 = new RectF();
     }
 
     public static CharSequence j0(CharSequence charSequence, TextPaint textPaint) {
         if (charSequence instanceof Spannable) {
             Spannable spannable = (Spannable) charSequence;
-            for (ny3 ny3Var : (ny3[]) spannable.getSpans(0, spannable.length(), ny3.class)) {
-                spannable.removeSpan(ny3Var);
+            for (oy3 oy3Var : (oy3[]) spannable.getSpans(0, spannable.length(), oy3.class)) {
+                spannable.removeSpan(oy3Var);
             }
         }
-        return qy3.n(charSequence, textPaint.getFontMetricsInt(), false, null, 0, 0.85f, 0);
+        return ry3.n(charSequence, textPaint.getFontMetricsInt(), false, null, 0, 0.85f, 0);
     }
 
     @Override
@@ -36,7 +36,7 @@ public final class ef2 extends lm1 {
             return super.G(i, textPaint, charSequence);
         }
         CharSequence j0 = j0(charSequence, textPaint);
-        StaticLayout staticLayout = new StaticLayout(qy3.n(bm.V2(hi6.M0(2131743922, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(ry3.n(bm.V2(ii6.M0(2131743922, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         this.y0 = staticLayout;
         this.z0 = bm.M(12.0f) + staticLayout.getHeight();
         return new StaticLayout(j0, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
@@ -99,7 +99,7 @@ public final class ef2 extends lm1 {
     }
 
     @Override
-    public sa7 getCurrentPosition() {
+    public ta7 getCurrentPosition() {
         return null;
     }
 

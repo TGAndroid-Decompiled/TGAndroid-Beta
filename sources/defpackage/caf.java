@@ -1,22 +1,17 @@
 package defpackage;
+public final class caf implements gz7 {
+    public static final caf a = new Object();
 
-import com.google.android.recaptcha.internal.zzqv;
-import java.util.ArrayList;
-public abstract class caf {
-    public static int a(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)));
     }
 
-    public static int b(int i, int i2, int i3, int i4) {
-        return bze.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return xtf.o(i) + i2 + i3;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

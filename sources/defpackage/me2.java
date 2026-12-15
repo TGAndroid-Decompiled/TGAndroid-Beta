@@ -32,30 +32,30 @@ public final class me2 implements Runnable {
         this.d = i;
     }
 
-    public me2(lj7 lj7Var, long j, TLRPC.TL_messages_chatFull tL_messages_chatFull, int i, long j2) {
+    public me2(mj7 mj7Var, long j, TLRPC.TL_messages_chatFull tL_messages_chatFull, int i, long j2) {
         this.a = (byte) 2;
-        this.e = lj7Var;
+        this.e = mj7Var;
         this.b = j;
         this.f = tL_messages_chatFull;
         this.d = i;
         this.c = j2;
     }
 
-    public me2(zl7 zl7Var, long j, int i, long j2, vec vecVar) {
+    public me2(am7 am7Var, long j, int i, long j2, xec xecVar) {
         this.a = (byte) 3;
-        this.e = zl7Var;
+        this.e = am7Var;
         this.b = j;
         this.d = i;
         this.c = j2;
-        this.f = vecVar;
+        this.f = xecVar;
     }
 
-    public me2(zl7 zl7Var, long j, int i, mhb mhbVar, long j2) {
+    public me2(am7 am7Var, long j, int i, phb phbVar, long j2) {
         this.a = (byte) 5;
-        this.e = zl7Var;
+        this.e = am7Var;
         this.b = j;
         this.d = i;
-        this.f = mhbVar;
+        this.f = phbVar;
         this.c = j2;
     }
 }

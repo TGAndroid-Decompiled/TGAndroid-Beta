@@ -11,7 +11,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public abstract class fx2 extends yf9 {
+public abstract class fx2 extends zf9 {
     public ArrayList E;
     public final boolean F;
     public byte G;
@@ -24,17 +24,17 @@ public abstract class fx2 extends yf9 {
     public final Context s;
     public final int w;
     public final boolean x;
-    public final to6 y;
-    public final int r = dlc.t0;
+    public final uo6 y;
+    public final int r = glc.t0;
     public float M = 1.0f;
     public final ArrayList O = new ArrayList();
 
-    public fx2(Context context, int i, boolean z, to6 to6Var, int i2) {
+    public fx2(Context context, int i, boolean z, uo6 uo6Var, int i2) {
         boolean z2;
         this.s = context;
         this.w = i;
         this.x = z;
-        this.y = to6Var;
+        this.y = uo6Var;
         if (i2 != 0) {
             z2 = true;
         } else {
@@ -74,7 +74,7 @@ public abstract class fx2 extends yf9 {
     }
 
     @Override
-    public final void G(dg9 dg9Var, float f, int[] iArr) {
+    public final void G(eg9 eg9Var, float f, int[] iArr) {
         iArr[0] = (int) (b() * f);
         iArr[1] = 0;
     }
@@ -115,7 +115,7 @@ public abstract class fx2 extends yf9 {
             if (i < arrayList.size()) {
                 ArrayList arrayList2 = (ArrayList) hashMap.get(arrayList.get(i));
                 if (i2 < arrayList2.size()) {
-                    return lj7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i2)).user_id));
+                    return mj7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i2)).user_id));
                 }
                 return null;
             }
@@ -124,7 +124,7 @@ public abstract class fx2 extends yf9 {
             if (this.G == 2) {
                 if (i == 1) {
                     if (i2 < this.E.size()) {
-                        return lj7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) this.E.get(i2)).user_id));
+                        return mj7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) this.E.get(i2)).user_id));
                     }
                     return null;
                 }
@@ -133,7 +133,7 @@ public abstract class fx2 extends yf9 {
                 if (i6 < arrayList.size()) {
                     ArrayList arrayList3 = (ArrayList) hashMap.get(arrayList.get(i6));
                     if (i2 < arrayList3.size()) {
-                        return lj7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) arrayList3.get(i2)).user_id));
+                        return mj7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) arrayList3.get(i2)).user_id));
                     }
                     return null;
                 }
@@ -171,45 +171,45 @@ public abstract class fx2 extends yf9 {
             TextView textView = new TextView(frameLayout.getContext());
             frameLayout.a = textView;
             zu2.r(textView, 1, 22.0f);
-            ezb.X(textView, cyb.v6, null);
+            gzb.X(textView, eyb.v6, null);
             textView.setGravity(17);
-            frameLayout.addView(textView, h3f.d(-1, -1.0f, 119, 12.0f, 0.0f, 0.0f, 0.0f));
+            frameLayout.addView(textView, j3f.d(-1, -1.0f, 119, 12.0f, 0.0f, 0.0f, 0.0f));
             this.O.add(frameLayout);
             view2 = frameLayout;
         }
-        i96 i96Var = (i96) view2;
+        j96 j96Var = (j96) view2;
         float f = this.N;
         if (f > 0.0f) {
-            i96Var.setLetterTextSize(f);
+            j96Var.setLetterTextSize(f);
         }
-        i96Var.setLetterProgress(this.M);
+        j96Var.setLetterProgress(this.M);
         if (this.G != 2 && !this.I && !this.J) {
             if (i2 != 0 && !this.F) {
                 if (i < arrayList.size()) {
-                    i96Var.setLetter((String) arrayList.get(i));
+                    j96Var.setLetter((String) arrayList.get(i));
                     return view2;
                 }
-                i96Var.setLetter("");
+                j96Var.setLetter("");
                 return view2;
             } else if (i == 0) {
-                i96Var.setLetter("");
+                j96Var.setLetter("");
                 return view2;
             } else {
                 int i4 = i - 1;
                 if (i4 < arrayList.size()) {
-                    i96Var.setLetter((String) arrayList.get(i4));
+                    j96Var.setLetter((String) arrayList.get(i4));
                     return view2;
                 }
-                i96Var.setLetter("");
+                j96Var.setLetter("");
                 return view2;
             }
         }
-        i96Var.setLetter("");
+        j96Var.setLetter("");
         return view2;
     }
 
     @Override
-    public final boolean V(int i, int i2, eh9 eh9Var) {
+    public final boolean V(int i, int i2, fh9 fh9Var) {
         HashMap hashMap;
         ArrayList arrayList;
         if (this.L) {
@@ -263,14 +263,14 @@ public abstract class fx2 extends yf9 {
     }
 
     @Override
-    public final void W(int i, int i2, eh9 eh9Var) {
+    public final void W(int i, int i2, fh9 fh9Var) {
         HashMap hashMap;
         ArrayList arrayList;
         int i3;
         ArrayList arrayList2;
         float f;
-        int i4 = eh9Var.f;
-        View view = eh9Var.a;
+        int i4 = fh9Var.f;
+        View view = fh9Var.a;
         int i5 = 7;
         boolean z = this.F;
         int i6 = this.r;
@@ -281,25 +281,25 @@ public abstract class fx2 extends yf9 {
                     if (i4 != 4) {
                         if (i4 != 7) {
                             if (i4 == 8) {
-                                xz5 xz5Var = (xz5) view;
+                                yz5 yz5Var = (yz5) view;
                                 int i7 = i2 - 2;
                                 if (i7 >= 0 && i7 < by2.r(i6).b0.size()) {
-                                    xz5Var.a((yx2) by2.r(i6).b0.get(i7), null);
+                                    yz5Var.a((yx2) by2.r(i6).b0.get(i7), null);
                                     return;
                                 }
                                 return;
                             }
                             return;
                         }
-                        vl5 vl5Var = (vl5) view;
+                        wl5 wl5Var = (wl5) view;
                         if (this.L && i2 == 1 && i == 1) {
-                            vl5Var.setText(hi6.M0(2131748872, null));
+                            wl5Var.setText(ii6.M0(2131748872, null));
                             return;
                         } else if (this.G == 1) {
-                            vl5Var.setText(hi6.M0(2131744918, null));
+                            wl5Var.setText(ii6.M0(2131744918, null));
                             return;
                         } else {
-                            vl5Var.setText(hi6.M0(2131744919, null));
+                            wl5Var.setText(ii6.M0(2131744919, null));
                             return;
                         }
                     }
@@ -311,52 +311,52 @@ public abstract class fx2 extends yf9 {
                     view.setPadding(0, bm.M(f), 0, bm.M(18.0f));
                     return;
                 }
-                ub5 ub5Var = (ub5) view;
+                vb5 vb5Var = (vb5) view;
                 byte b = this.G;
                 if (b == 0) {
-                    ub5Var.setText(hi6.M0(2131751739, null));
+                    vb5Var.setText(ii6.M0(2131751739, null));
                     return;
                 } else if (b == 1) {
-                    ub5Var.setText(hi6.M0(2131744918, null));
+                    vb5Var.setText(ii6.M0(2131744918, null));
                     return;
                 } else {
-                    ub5Var.setText(hi6.M0(2131744919, null));
+                    vb5Var.setText(ii6.M0(2131744919, null));
                     return;
                 }
             }
-            wub wubVar = (wub) view;
+            yub yubVar = (yub) view;
             boolean z3 = this.x;
             if (!z3 && z) {
-                int i8 = cyb.Rl;
-                wubVar.g(i8, i8);
+                int i8 = eyb.Rl;
+                yubVar.g(i8, i8);
             } else {
-                int i9 = cyb.A6;
-                wubVar.g(i9, i9);
+                int i9 = eyb.A6;
+                yubVar.g(i9, i9);
             }
             if (i == 0) {
                 if (z3) {
                     if (i2 == 0) {
-                        wubVar.r(hi6.M0(2131748872, null), "", false, 2131232738, -14899731, -15431455, false);
+                        yubVar.r(ii6.M0(2131748872, null), "", false, 2131232738, -14899731, -15431455, false);
                         return;
                     } else if (i2 == 1) {
-                        wubVar.r(hi6.M0(2131746011, null), "", false, 2131232726, -11154873, -14175180, false);
+                        yubVar.r(ii6.M0(2131746011, null), "", false, 2131232726, -11154873, -14175180, false);
                         return;
                     } else {
                         return;
                     }
                 } else if (z) {
                     if (this.H) {
-                        wubVar.o(2131232214, hi6.M0(2131752368, null), false);
+                        yubVar.o(2131232214, ii6.M0(2131752368, null), false);
                         return;
                     } else {
-                        wubVar.o(2131232214, hi6.M0(2131748831, null), false);
+                        yubVar.o(2131232214, ii6.M0(2131748831, null), false);
                         return;
                     }
                 } else if (i2 == 0) {
-                    wubVar.r(hi6.M0(2131747984, null), "", false, 2131232737, -14899731, -15431455, false);
+                    yubVar.r(ii6.M0(2131747984, null), "", false, 2131232737, -14899731, -15431455, false);
                     return;
                 } else if (i2 == 1) {
-                    wubVar.r(hi6.M0(2131747997, null), "", false, 2131232727, -11154873, -14175180, false);
+                    yubVar.r(ii6.M0(2131747997, null), "", false, 2131232727, -11154873, -14175180, false);
                     return;
                 } else {
                     return;
@@ -367,22 +367,22 @@ public abstract class fx2 extends yf9 {
             if (str != null) {
                 String str2 = yx2Var.j;
                 if (str2 != null) {
-                    wubVar.k(yx2Var.i + " " + yx2Var.j, false);
+                    yubVar.k(yx2Var.i + " " + yx2Var.j, false);
                     return;
                 } else if (str2 == null) {
-                    wubVar.k(str, false);
+                    yubVar.k(str, false);
                     return;
                 }
             }
-            wubVar.k(yx2Var.j, false);
+            yubVar.k(yx2Var.j, false);
             return;
         }
-        alc alcVar = (alc) view;
-        alcVar.U.a = false;
+        clc clcVar = (clc) view;
+        clcVar.U.a = false;
         if (this.G != 2 && !this.I) {
             i5 = 58;
         }
-        alcVar.b(i5, 1);
+        clcVar.b(i5, 1);
         if (this.G == 2) {
             arrayList2 = this.E;
         } else {
@@ -402,12 +402,12 @@ public abstract class fx2 extends yf9 {
             }
             arrayList2 = (ArrayList) hashMap.get(arrayList.get(i - i3));
         }
-        TLRPC.User X1 = lj7.s1(i6).X1(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i2)).user_id));
-        alcVar.d(X1, null, null, false);
+        TLRPC.User X1 = mj7.s1(i6).X1(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i2)).user_id));
+        clcVar.d(X1, null, null, false);
         if (this.y.h(X1.id) < 0) {
             z2 = false;
         }
-        alcVar.c(z2, false);
+        clcVar.c(z2, false);
     }
 
     public final void Y(int i, boolean z) {
@@ -416,7 +416,7 @@ public abstract class fx2 extends yf9 {
             if (this.E == null || z) {
                 int i2 = this.r;
                 this.E = new ArrayList(by2.r(i2).f0);
-                long j = dlc.h(i2).n;
+                long j = glc.h(i2).n;
                 int size = this.E.size();
                 int i3 = 0;
                 while (true) {
@@ -443,15 +443,15 @@ public abstract class fx2 extends yf9 {
         }
         try {
             int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-            Collections.sort(this.E, new ex2(lj7.s1(i), currentTime, (byte) 0));
+            Collections.sort(this.E, new ex2(mj7.s1(i), currentTime, (byte) 0));
             f();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    public final fh9 x(ViewGroup viewGroup, int i) {
         View view;
         float f;
         Context context = this.s;
@@ -463,7 +463,7 @@ public abstract class fx2 extends yf9 {
                             if (i != 7) {
                                 if (i != 8) {
                                     if (i != 9) {
-                                        view = new zla(context, (ps9) null);
+                                        view = new ama(context, (qs9) null);
                                     } else {
                                         View n82Var = new n82(context, (byte) 5);
                                         n82Var.setId(9);
@@ -471,45 +471,45 @@ public abstract class fx2 extends yf9 {
                                         view = n82Var;
                                     }
                                 } else {
-                                    view = new xz5(context, false);
+                                    view = new yz5(context, false);
                                 }
                             } else {
-                                view = new vl5(this.s, cyb.F6, 21, 14, 5, false, false, null);
+                                view = new wl5(this.s, eyb.F6, 21, 14, 5, false, false, null);
                             }
                         } else {
-                            FrameLayout m7aVar = new m7a(this, context, viewGroup, (byte) 10);
-                            m7aVar.addView(new cy2(context), h3f.e(-1, -2, 17));
-                            m7aVar.setLayoutParams(new qg9(-1, -2));
-                            m7aVar.setTag(-33024);
-                            view = m7aVar;
+                            FrameLayout n7aVar = new n7a(this, context, viewGroup, (byte) 10);
+                            n7aVar.addView(new cy2(context), j3f.e(-1, -2, 17));
+                            n7aVar.setLayoutParams(new rg9(-1, -2));
+                            n7aVar.setTag(-33024);
+                            view = n7aVar;
                         }
                     } else {
-                        View gs3Var = new gs3(context, null);
+                        View hs3Var = new hs3(context, null);
                         float f2 = 72.0f;
-                        if (hi6.a0) {
+                        if (ii6.a0) {
                             f = 28.0f;
                         } else {
                             f = 72.0f;
                         }
                         int M = bm.M(f);
                         int M2 = bm.M(8.0f);
-                        if (!hi6.a0) {
+                        if (!ii6.a0) {
                             f2 = 28.0f;
                         }
-                        gs3Var.setPadding(M, M2, bm.M(f2), bm.M(8.0f));
-                        view = gs3Var;
+                        hs3Var.setPadding(M, M2, bm.M(f2), bm.M(8.0f));
+                        view = hs3Var;
                     }
                 } else {
-                    view = new ub5(context, null);
+                    view = new vb5(context, null);
                 }
             } else {
-                view = new wub(context);
+                view = new yub(context);
             }
         } else {
-            alc alcVar = new alc(context, 58, 1, false);
-            alcVar.setCallCellStyle(58);
-            view = alcVar;
+            clc clcVar = new clc(context, 58, 1, false);
+            clcVar.setCallCellStyle(58);
+            view = clcVar;
         }
-        return new eh9(view);
+        return new fh9(view);
     }
 }

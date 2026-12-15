@@ -1,36 +1,27 @@
 package defpackage;
-public final class x16 extends v16 {
-    public final f26 e;
-    public final y16 f;
-    public final ij2 h;
-    public final Object n;
+public final class x16 extends jc1 {
+    public final g26 r;
 
-    public x16(f26 f26Var, y16 y16Var, ij2 ij2Var, Object obj) {
-        this.e = f26Var;
-        this.f = y16Var;
-        this.h = ij2Var;
-        this.n = obj;
+    public x16(qz2 qz2Var, g26 g26Var) {
+        super(1, qz2Var);
+        this.r = g26Var;
     }
 
     @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        ij2 ij2Var = this.h;
-        ij2 E = f26.E(ij2Var);
-        f26 f26Var = this.e;
-        y16 y16Var = this.f;
-        Object obj = this.n;
-        if (E == null || !f26Var.O(y16Var, E, obj)) {
-            y16Var.a.c(new wd6(2), 2);
-            ij2 E2 = f26.E(ij2Var);
-            if (E2 != null && f26Var.O(y16Var, E2, obj)) {
-                return;
-            }
-            f26Var.f(f26Var.p(y16Var, obj));
+    public final Throwable p(g26 g26Var) {
+        Throwable c;
+        Object v = this.r.v();
+        if ((v instanceof z16) && (c = ((z16) v).c()) != null) {
+            return c;
         }
+        if (v instanceof js2) {
+            return ((js2) v).a;
+        }
+        return g26Var.getCancellationException();
+    }
+
+    @Override
+    public final String y() {
+        return "AwaitContinuation";
     }
 }

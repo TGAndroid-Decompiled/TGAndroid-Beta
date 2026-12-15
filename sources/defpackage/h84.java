@@ -1,16 +1,18 @@
 package defpackage;
-public enum h84 implements qy7 {
-    EVENT_TYPE_UNKNOWN(0),
-    SESSION_START(1);
-    
-    public final boolean a;
+public final class h84 {
+    public final e84[] a;
+    public final long[] b;
+    public final String c;
+    public final String d;
 
-    h84(int i) {
-        this.a = i;
+    public h84(String str, String str2, long[] jArr, e84[] e84VarArr) {
+        this.c = str;
+        this.d = str2;
+        this.b = jArr;
+        this.a = e84VarArr;
     }
 
-    @Override
-    public final int a() {
-        return this.a ? 1 : 0;
+    public final String a() {
+        return this.c + "/" + this.d;
     }
 }

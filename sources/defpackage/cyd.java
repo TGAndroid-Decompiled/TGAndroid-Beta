@@ -1,32 +1,17 @@
 package defpackage;
+public final class cyd implements gz7 {
+    public static final cyd a = new Object();
 
-import j$.util.Objects;
-public final class cyd extends wud {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    public cyd(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        egf.a(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

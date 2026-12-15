@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 public final class mb extends wz0 {
-    public rjc O1;
+    public tjc O1;
     public TLRPC.TL_channelAdminLogEventsFilter P1;
     public ArrayList Q1;
-    public to6 R1;
+    public uo6 R1;
     public final boolean S1;
     public final ms0 T1;
     public boolean U1;
@@ -17,7 +17,7 @@ public final class mb extends wz0 {
     public og1 X1;
     public int Y1;
 
-    public mb(e eVar, TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter, to6 to6Var, boolean z) {
+    public mb(e eVar, TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter, uo6 uo6Var, boolean z) {
         super(eVar.getContext(), eVar, false, true, 2, eVar.getResourceProvider());
         this.P1 = new TLRPC.TL_channelAdminLogEventsFilter();
         this.U1 = false;
@@ -25,8 +25,8 @@ public final class mb extends wz0 {
         this.W1 = false;
         this.q1 = 0.35f;
         G();
-        int i = cyb.c5;
-        int u0 = cyb.u0(i, this.H0);
+        int i = eyb.c5;
+        int u0 = eyb.u0(i, this.H0);
         this.Y1 = u0;
         o0(u0);
         O0();
@@ -69,8 +69,8 @@ public final class mb extends wz0 {
             tL_channelAdminLogEventsFilter2.group_call = true;
             tL_channelAdminLogEventsFilter2.invites = true;
         }
-        if (to6Var != null) {
-            this.R1 = to6Var.clone();
+        if (uo6Var != null) {
+            this.R1 = uo6Var.clone();
         }
         this.S1 = z;
         this.O1.O(false);
@@ -81,23 +81,23 @@ public final class mb extends wz0 {
         ve3Var.n(350L);
         this.j1.setItemAnimator(ve3Var);
         this.j1.setOnItemClickListener(new m0(this, (byte) 5));
-        ms0 ms0Var = new ms0(getContext(), this.H0, (dg9) null);
+        ms0 ms0Var = new ms0(getContext(), this.H0, (eg9) null);
         this.T1 = ms0Var;
         ms0Var.setClickable(true);
         ms0Var.setOrientation(1);
         ms0Var.setPadding(bm.M(10.0f), bm.M(10.0f), bm.M(10.0f), bm.M(10.0f));
-        ezb.h(i, this.H0, ms0Var);
+        gzb.h(i, this.H0, ms0Var);
         o61 o61Var = new o61(this.H0, getContext(), true);
         o61Var.f();
-        o61Var.i(hi6.M0(2131750962, null), false, true);
+        o61Var.i(ii6.M0(2131750962, null), false, true);
         o61Var.setOnClickListener(new k1(this, (byte) 6));
-        ms0Var.addView(o61Var, h3f.r(-1, 48, 87));
+        ms0Var.addView(o61Var, j3f.r(-1, 48, 87));
         ViewGroup viewGroup = this.b;
         int i2 = this.s0;
-        viewGroup.addView(ms0Var, h3f.f(-2.0f, -1, 87, i2, 0, i2, 0));
-        dg9 dg9Var = this.j1;
+        viewGroup.addView(ms0Var, j3f.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        eg9 eg9Var = this.j1;
         int i3 = this.s0;
-        dg9Var.setPadding(i3, 0, i3, bm.M(68.0f));
+        eg9Var.setPadding(i3, 0, i3, bm.M(68.0f));
         this.j1.y1();
     }
 
@@ -107,15 +107,15 @@ public final class mb extends wz0 {
     }
 
     @Override
-    public final cg9 B0(dg9 dg9Var) {
-        rjc rjcVar = new rjc(dg9Var, getContext(), this.a, 0, true, new c(this, (byte) 6), this.H0);
-        this.O1 = rjcVar;
-        return rjcVar;
+    public final dg9 B0(eg9 eg9Var) {
+        tjc tjcVar = new tjc(eg9Var, getContext(), this.a, 0, true, new c(this, (byte) 6), this.H0);
+        this.O1 = tjcVar;
+        return tjcVar;
     }
 
     @Override
     public final CharSequence E0() {
-        return hi6.M0(2131751038, null);
+        return ii6.M0(2131751038, null);
     }
 
     public final String T0(int i) {
@@ -166,7 +166,7 @@ public final class mb extends wz0 {
     public final void U0(ArrayList arrayList) {
         this.Q1 = arrayList;
         if (arrayList != null && this.R1 == null) {
-            this.R1 = new to6();
+            this.R1 = new uo6();
             ArrayList arrayList2 = this.Q1;
             int size = arrayList2.size();
             int i = 0;
@@ -174,12 +174,12 @@ public final class mb extends wz0 {
                 Object obj = arrayList2.get(i);
                 i++;
                 long n = si3.n(((TLRPC.ChannelParticipant) obj).peer);
-                this.R1.k(n, lj7.s1(this.a).X1(Long.valueOf(n)));
+                this.R1.k(n, mj7.s1(this.a).X1(Long.valueOf(n)));
             }
         }
-        rjc rjcVar = this.O1;
-        if (rjcVar != null) {
-            rjcVar.O(true);
+        tjc tjcVar = this.O1;
+        if (tjcVar != null) {
+            tjcVar.O(true);
         }
     }
 
@@ -193,13 +193,13 @@ public final class mb extends wz0 {
     public final void l0() {
         try {
             super.l0();
-            int u0 = cyb.u0(cyb.c5, this.H0);
+            int u0 = eyb.u0(eyb.c5, this.H0);
             if (u0 != this.Y1) {
                 this.Y1 = u0;
                 o0(u0);
             }
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 }

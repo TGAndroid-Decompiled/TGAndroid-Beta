@@ -1,25 +1,29 @@
 package defpackage;
-public final class in9 extends v16 {
-    public final w16 e;
 
-    public in9(w16 w16Var) {
-        this.e = w16Var;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public class in9 implements Parcelable {
+    public static final Parcelable.Creator<in9> CREATOR = new r37((byte) 18);
+    public mr5 a;
+
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof js2;
-        w16 w16Var = this.e;
-        if (z) {
-            w16Var.resumeWith(a9f.a(((js2) v).a));
-        } else {
-            w16Var.resumeWith(eqd.a(v));
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            mr5 mr5Var = this.a;
+            if (mr5Var == null) {
+                mr5Var = new hn9(this);
+                this.a = mr5Var;
+            }
+            parcel.writeStrongBinder(mr5Var.asBinder());
         }
+    }
+
+    public void a(int i, Bundle bundle) {
     }
 }

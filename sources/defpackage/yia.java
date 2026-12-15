@@ -1,42 +1,21 @@
 package defpackage;
-
-import android.os.Bundle;
-import j$.util.Objects;
 public final class yia {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
+    public static final xia Companion = new Object();
+    public final String a;
     public final String b;
-    public final Bundle c;
+    public final int c;
+    public final long d;
 
-    static {
-        String str = nmc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public yia(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    public yia(int i, String str, String str2, int i2, long j) {
+        if (15 == (i & 15)) {
+            this.a = str;
+            this.b = str2;
+            this.c = i2;
+            this.d = j;
+            return;
         }
-        k7f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
+        h7f.a(i, 15, wia.a.d());
+        throw null;
     }
 
     public final boolean equals(Object obj) {
@@ -47,17 +26,26 @@ public final class yia {
             return false;
         }
         yia yiaVar = (yia) obj;
-        if (this.a == yiaVar.a && Objects.equals(this.b, yiaVar.b)) {
+        if (ey5.a(this.a, yiaVar.a) && ey5.a(this.b, yiaVar.b) && this.c == yiaVar.c && this.d == yiaVar.d) {
             return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
+        long j = this.d;
+        return ((zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)));
     }
 
-    public yia(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public yia(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

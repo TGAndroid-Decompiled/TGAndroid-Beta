@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
-public final class o30 extends cg9 {
+public final class o30 extends dg9 {
     public final Activity c;
     public ArrayList d = new ArrayList();
     public String e;
@@ -21,8 +21,8 @@ public final class o30 extends cg9 {
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
-        if (this.n.k2 && eh9Var.b() == 0) {
+    public final boolean D(fh9 fh9Var) {
+        if (this.n.k2 && fh9Var.b() == 0) {
             return false;
         }
         return true;
@@ -39,10 +39,10 @@ public final class o30 extends cg9 {
             f();
             return;
         }
-        sr3 sr3Var = Utilities.g;
+        tr3 tr3Var = Utilities.g;
         m30 m30Var = new m30(this, str, (byte) 0);
         this.f = m30Var;
-        sr3Var.c(m30Var, 300L);
+        tr3Var.c(m30Var, 300L);
     }
 
     @Override
@@ -140,11 +140,11 @@ public final class o30 extends cg9 {
         int size = p30Var.m2.size();
         s20 s20Var = p30Var.t1;
         if (size > 1) {
-            ezb.h(cyb.Aj, p30Var.H0, s20Var);
+            gzb.h(eyb.Aj, p30Var.H0, s20Var);
             view.setVisibility(0);
             x20Var.setPadding(0, x20Var.getPaddingTop(), 0, bm.M(231.0f));
         } else {
-            ezb.h(cyb.Aj, p30Var.H0, s20Var);
+            gzb.h(eyb.Aj, p30Var.H0, s20Var);
             view.setVisibility(0);
             x20Var.setPadding(0, x20Var.getPaddingTop(), 0, 0);
         }
@@ -153,22 +153,22 @@ public final class o30 extends cg9 {
     }
 
     @Override
-    public final void t(defpackage.eh9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o30.t(eh9, int):void");
+    public final void t(defpackage.fh9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o30.t(fh9, int):void");
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    public final fh9 x(ViewGroup viewGroup, int i) {
         Activity activity = this.c;
         int i2 = 1;
         if (i == 1) {
             n82 n82Var = new n82(activity, (byte) 3);
             n82Var.setTag(-33024);
-            return new eh9(n82Var);
+            return new fh9(n82Var);
         }
         if (MediaController.y().D0 == null) {
             i2 = 0;
         }
-        return new eh9(new q30(i2, this.n.H0, activity));
+        return new fh9(new q30(i2, this.n.H0, activity));
     }
 }

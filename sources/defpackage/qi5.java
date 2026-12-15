@@ -1,33 +1,41 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-public final class qi5 implements Runnable {
+import android.view.View;
+public final class qi5 implements View.OnClickListener {
     public final byte a;
-    public final bj5 b;
+    public final cj5 b;
 
-    public qi5(bj5 bj5Var, byte b) {
+    public qi5(cj5 cj5Var, byte b) {
         this.a = b;
-        this.b = bj5Var;
+        this.b = cj5Var;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        bj5 bj5Var = this.b;
+        cj5 cj5Var = this.b;
         switch (b) {
             case 0:
-                bj5Var.finishFragment();
+                cj5Var.Y = null;
+                cj5Var.a0.b();
+                cj5Var.h.b();
+                cj5Var.n0();
+                cj5Var.x0();
+                cj5Var.y0();
                 return;
             case 1:
-                bj5Var.l0();
-                bj5Var.h0();
+                cj5Var.f.r.clearFocus();
+                cj5Var.f.r.requestFocus();
+                bm.H3(cj5Var.f.r);
                 return;
             case 2:
-                bj5Var.getClass();
-                bj5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                cj5Var.t0();
+                return;
+            case 3:
+                cj5Var.s0(cj5Var.p0());
                 return;
             default:
-                bj5Var.n.postOnAnimation(new qi5(bj5Var, (byte) 1));
+                cj5Var.s0(cj5Var.p0());
                 return;
         }
     }

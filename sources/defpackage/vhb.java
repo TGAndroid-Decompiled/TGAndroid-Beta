@@ -1,464 +1,579 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.io.Closeable;
+import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class vhb extends View implements vxb {
-    public static Object J;
-    public static Vector K;
-    public float E;
-    public int F;
-    public CharSequence G;
-    public int H;
-    public ValueAnimator I;
-    public final s83 a;
-    public final TextPaint b;
-    public final PorterDuffColorFilter c;
-    public StaticLayout d;
-    public float e;
-    public xm f;
-    public final nh6 h;
-    private final Path n;
-    public final ArrayList r;
-    public final ArrayList s;
-    public boolean w;
-    public boolean x;
-    public final Object y;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+public final class vhb {
+    public static String L;
+    public static lp3 M;
+    public boolean A;
+    public boolean B;
+    public final ArrayList C;
+    public qhb D;
+    public rd1 E;
+    public float F;
+    public int G;
+    public wn1 H;
+    public kza I;
+    public final bua J;
+    public final Set a;
+    public final String b;
+    public final thb c;
+    public int d;
+    public final Runnable e;
+    public lp3 f;
+    public int g;
+    public boolean h;
+    public final boolean i;
+    public final fg j;
+    public final HashMap k;
+    public int l;
+    public boolean m;
+    public AtomicBoolean n;
+    public final AtomicBoolean o;
+    public wpc p;
+    public ArrayList q;
+    public boolean r;
+    public final TreeMap s;
+    public final HashMap t;
+    public long u;
+    public long v;
+    public long w;
+    public rhb x;
+    public boolean y;
+    public boolean z;
+    public static final long[] K = {30000, 90000};
+    public static final int N = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 2));
 
-    public vhb(Context context, int i, TLObject tLObject, Object obj, boolean z, ArrayList arrayList, s83 s83Var) {
-        super(context);
-        Vector vector;
-        this.H = -12;
-        this.a = s83Var;
-        setMinimumWidth(bm.M(196.0f));
-        setPadding(bm.M(13.0f), bm.M(8.0f), bm.M(13.0f), bm.M(8.0f));
-        int i2 = cyb.c6;
-        wv9 V = cyb.V(cyb.u0(i2, s83Var), 0, 8);
-        azb M = ezb.M(i2);
-        setBackground(V);
-        ezb.j(this, V, null, M, s83Var);
-        setClickable(true);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(bm.M(13.0f));
-        int i3 = cyb.y8;
-        textPaint.setColor(cyb.u0(i3, s83Var));
-        this.c = new PorterDuffColorFilter(cyb.u0(i3, s83Var), PorterDuff.Mode.SRC_IN);
-        nh6 nh6Var = new nh6(s83Var);
-        this.h = nh6Var;
-        nh6Var.setCallback(this);
-        nh6Var.g(cyb.p1(0.2f, -1), cyb.p1(0.05f, -1));
-        Path path = new Path();
-        this.n = path;
-        nh6Var.m(path);
-        nh6Var.k(4.0f);
-        boolean[] zArr = {true};
-        this.y = obj;
-        if (z) {
-            this.r = new ArrayList();
-            this.s = new ArrayList();
-            this.w = false;
-            this.x = false;
-            TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers = new TLRPC.TL_messages_getAttachedStickers();
-            if (tLObject instanceof TLRPC.Photo) {
-                TLRPC.Photo photo = (TLRPC.Photo) tLObject;
-                TLRPC.TL_inputStickeredMediaPhoto tL_inputStickeredMediaPhoto = new TLRPC.TL_inputStickeredMediaPhoto();
-                TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-                tL_inputStickeredMediaPhoto.id = tL_inputPhoto;
-                tL_inputPhoto.id = photo.id;
-                tL_inputPhoto.access_hash = photo.access_hash;
-                byte[] bArr = photo.file_reference;
-                tL_inputPhoto.file_reference = bArr;
-                if (bArr == null) {
-                    tL_inputPhoto.file_reference = new byte[0];
+    public vhb(thb thbVar, f3c f3cVar, String str, fg fgVar, flc flcVar) {
+        Object obj;
+        lp3 l0;
+        String str2;
+        jp3 jp3Var;
+        this.a = DesugarCollections.synchronizedSet(new HashSet());
+        this.d = -1;
+        this.k = new HashMap();
+        this.l = -1;
+        this.o = new AtomicBoolean();
+        int i = 1;
+        this.r = true;
+        this.s = new TreeMap();
+        this.t = new HashMap();
+        this.u = Long.MAX_VALUE;
+        this.C = new ArrayList();
+        this.G = 1;
+        this.J = new bua(this, (byte) 7);
+        this.c = thbVar;
+        this.e = flcVar;
+        this.j = fgVar;
+        this.x = f3cVar;
+        this.i = true;
+        this.d = 1;
+        this.b = thbVar.c().concat("|0");
+        if (str != null) {
+            jp3[] jp3VarArr = DictationAsr.a;
+            boolean[] zArr = {false};
+            lp3 lp3Var = null;
+            if (!TextUtils.isEmpty(str) && (l0 = DictationAsr.l0(null)) != null) {
+                zArr[0] = true;
+                boolean startsWith = str.startsWith("-");
+                if (startsWith) {
+                    str2 = str.substring(1);
+                } else {
+                    str2 = str;
                 }
-                tL_messages_getAttachedStickers.media = tL_inputStickeredMediaPhoto;
-            } else if (tLObject instanceof TLRPC.Document) {
-                TLRPC.Document document = (TLRPC.Document) tLObject;
-                TLRPC.TL_inputStickeredMediaDocument tL_inputStickeredMediaDocument = new TLRPC.TL_inputStickeredMediaDocument();
-                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                tL_inputStickeredMediaDocument.id = tL_inputDocument;
-                tL_inputDocument.id = document.id;
-                tL_inputDocument.access_hash = document.access_hash;
-                byte[] bArr2 = document.file_reference;
-                tL_inputDocument.file_reference = bArr2;
-                if (bArr2 == null) {
-                    tL_inputDocument.file_reference = new byte[0];
+                String[] split = str2.split(",");
+                lp3 p0 = DictationAsr.p0(split[0], l0, true);
+                if (p0 != null && (!startsWith || (!"other".equals(split[0]) && !"nospeech".equals(split[0])))) {
+                    StringBuilder sb = new StringBuilder((String) p0.c);
+                    while (true) {
+                        int length = split.length;
+                        jp3Var = (jp3) p0.b;
+                        if (i >= length) {
+                            break;
+                        }
+                        if (jp3Var.c(split[i]) && !DictationAsr.A(sb.toString(), split[i])) {
+                            sb.append(',');
+                            sb.append(split[i]);
+                        }
+                        i++;
+                    }
+                    lp3Var = new lp3(jp3Var, sb.toString(), (List) l0.d, (byte) 0);
                 }
-                tL_messages_getAttachedStickers.media = tL_inputStickeredMediaDocument;
             }
-            nv0 nv0Var = new nv0(this, obj, arrayList, zArr, i);
-            if (J == obj && (vector = K) != null) {
-                zArr[0] = false;
-                nv0Var.run(vector, null);
+            if (zArr[0]) {
+                StringBuilder p = dt8.p("Dictation: captions: heard before, ", str, " → ");
+                if (lp3Var != null) {
+                    obj = lp3Var;
+                } else {
+                    obj = "no model";
+                }
+                p.append(obj);
+                cg4.b(p.toString());
+                if (lp3Var != null) {
+                    bm.f3(new ghb(this, lp3Var, (byte) 0));
+                    return;
+                }
                 return;
             }
-            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getAttachedStickers, new fi(obj, i, tL_messages_getAttachedStickers, nv0Var, (byte) 10));
-            return;
         }
-        this.w = true;
-        this.x = false;
-        ArrayList arrayList2 = new ArrayList();
-        this.s = arrayList2;
-        arrayList2.addAll(arrayList);
-        if (this.s.size() == 1) {
-            py6.d0(i).m0((TLRPC.InputStickerSet) this.s.get(0), 0, false, false, new uhb(this, (byte) 0));
-            return;
-        }
-        set(this.s.size());
-        a(false);
-    }
-
-    private void set(TLRPC.StickerSetCovered stickerSetCovered) {
-        CharSequence charSequence;
-        String M0;
-        SpannableString spannableString = new SpannableString("x " + stickerSetCovered.set.title);
-        spannableString.setSpan(new es4(cyb.Rc, this.h.a), 0, spannableString.length(), 33);
-        spannableString.setSpan(new dic(bm.o()), 0, spannableString.length(), 33);
-        TLRPC.Document document = stickerSetCovered.cover;
-        if (document == null && (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered)) {
-            ArrayList<TLRPC.Document> arrayList = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i).id == stickerSetCovered.set.thumb_document_id) {
-                    document = arrayList.get(i);
-                }
-            }
-            if (document == null && !arrayList.isEmpty()) {
-                document = arrayList.get(0);
-            }
-        }
-        if (document != null) {
-            spannableString.setSpan(new bn(document, this.b.getFontMetricsInt()), 0, 1, 33);
-            charSequence = spannableString;
+        if (this.b.equals(L)) {
+            bm.f3(new ghb(this, M, (byte) 0));
         } else {
-            charSequence = spannableString.subSequence(2, spannableString.length());
+            g(b(f3cVar.get()), 0);
         }
-        if (this.w) {
-            if (this.x) {
-                M0 = hi6.M0(2131744252, null);
-            } else {
-                M0 = hi6.M0(2131744257, null);
-            }
-        } else {
-            M0 = hi6.M0(2131744249, null);
-        }
-        setText(bm.J2(M0, charSequence, "%s"));
     }
 
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.I;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (z) {
-            boolean z2 = false;
-            this.I = ValueAnimator.ofFloat(this.E, 1.0f);
-            if (this.d == null || Math.abs(getMeasuredHeight() - (getPaddingBottom() + (this.d.getHeight() + getPaddingTop()))) > bm.M(3.0f)) {
-                z2 = true;
-            }
-            this.I.addUpdateListener(new k30((byte) 9, this, z2));
-            this.I.setInterpolator(f73.h);
-            this.I.setStartDelay(150L);
-            this.I.setDuration(400L);
-            this.I.start();
-            return;
-        }
-        this.E = 1.0f;
-        invalidate();
-        post(new x8b(this, (byte) 15));
+    public static int b(long j) {
+        return (int) (Math.max(0L, j) / 30000);
     }
 
-    public final void b(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        set(tL_messages_stickerSet);
-        a(false);
+    public static float[] c(defpackage.thb r39, long r40, long r42, long[] r44, defpackage.vhb r45, java.util.concurrent.atomic.AtomicBoolean r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vhb.c(thb, long, long, long[], vhb, java.util.concurrent.atomic.AtomicBoolean):float[]");
     }
 
-    public final void c(TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        int i2;
-        int size;
-        if (!(tLObject instanceof Vector)) {
-            return;
-        }
-        Vector vector = (Vector) tLObject;
-        J = obj;
-        K = vector;
-        int i3 = 0;
+    public static long i(int[] iArr, int i) {
+        return iArr[((i + 1) << 2) + 2] - iArr[(i << 2) + 3];
+    }
+
+    public static int n(int i, int i2, float[] fArr) {
+        int max = Math.max(0, i);
+        int min = Math.min(fArr.length, i2);
+        int max2 = Math.max(0, Math.min(fArr.length, (max + min) / 2));
+        double d = Double.MAX_VALUE;
         while (true) {
-            int size2 = vector.objects.size();
-            arrayList2 = this.s;
-            arrayList3 = this.r;
-            if (i3 >= size2) {
-                break;
-            }
-            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) vector.objects.get(i3);
-            arrayList3.add(stickerSetCovered);
-            TLRPC.StickerSet stickerSet = stickerSetCovered.set;
-            if (stickerSet != null) {
-                arrayList2.add(py6.b0(stickerSet));
-                TLRPC.StickerSet stickerSet2 = stickerSetCovered.set;
-                if (stickerSet2.emojis) {
-                    this.w = true;
-                } else if (!stickerSet2.masks) {
-                    this.x = true;
+            int i3 = max + 1600;
+            if (i3 <= min) {
+                double d2 = 0.0d;
+                for (int i4 = max; i4 < i3; i4++) {
+                    float f = fArr[i4];
+                    d2 += f * f;
                 }
+                if (d2 < d) {
+                    max2 = max + 800;
+                    d = d2;
+                }
+                max += 800;
+            } else {
+                return max2;
             }
-            i3++;
         }
-        if (arrayList != null) {
-            i2 = arrayList.size();
-        } else {
-            i2 = 0;
-        }
-        if (arrayList3 == null) {
-            size = 0;
-        } else {
-            size = arrayList3.size();
-        }
-        int i4 = i2 + size;
-        if (arrayList2 != null && arrayList != null && !arrayList.isEmpty()) {
-            for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i5);
-                long j = inputStickerSet.id;
-                int i6 = 0;
-                while (true) {
-                    if (i6 < arrayList2.size()) {
-                        if (((TLRPC.InputStickerSet) arrayList2.get(i6)).id != j) {
-                            i6++;
+    }
+
+    public static float t(float[] fArr, float[] fArr2, int i, int i2) {
+        return (fArr[i2 + 1] - fArr[i]) - fArr2[i];
+    }
+
+    public final void a() {
+        if (this.q != null && this.f != null) {
+            String l = l();
+            ArrayList arrayList = this.q;
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                phb phbVar = (phb) obj;
+                if (l.equals(phbVar.b)) {
+                    Integer valueOf = Integer.valueOf(phbVar.a);
+                    TreeMap treeMap = this.s;
+                    if (!treeMap.containsKey(valueOf)) {
+                        this.k.remove(Integer.valueOf(phbVar.a));
+                        ?? obj2 = new Object();
+                        obj2.a = phbVar.f;
+                        obj2.b = phbVar.g;
+                        obj2.c = true;
+                        treeMap.put(Integer.valueOf(phbVar.a), obj2);
+                        int i3 = (phbVar.c > 0L ? 1 : (phbVar.c == 0L ? 0 : -1));
+                        HashMap hashMap = this.t;
+                        if (i3 >= 0) {
+                            hashMap.put(Integer.valueOf(phbVar.a), Long.valueOf(phbVar.c));
                         }
-                    } else {
-                        arrayList2.add(inputStickerSet);
-                        break;
+                        if (phbVar.d >= 0) {
+                            hashMap.put(Integer.valueOf(phbVar.a + 1), Long.valueOf(phbVar.d));
+                        }
+                        long j = phbVar.e;
+                        if (j >= 0) {
+                            this.u = Math.min(this.u, Math.max(j, 1L));
+                        }
+                        if (phbVar.f != null) {
+                            this.A = true;
+                        }
+                        i++;
                     }
                 }
             }
-            this.w = true;
-        }
-        if (i4 == 1) {
-            if (arrayList3.size() >= 1) {
-                set((TLRPC.StickerSetCovered) arrayList3.get(0));
-            } else if (arrayList != null && arrayList.size() >= 1) {
-                zArr[0] = false;
-                py6.d0(i).m0((TLRPC.InputStickerSet) arrayList.get(0), 0, false, false, new uhb(this, (byte) 1));
-                return;
-            } else {
-                set(0);
+            this.q = null;
+            if (i > 0) {
+                o();
             }
+        }
+    }
+
+    public final void d(int i, ohb ohbVar) {
+        AtomicBoolean atomicBoolean;
+        nhb nhbVar = (nhb) this.k.remove(Integer.valueOf(i));
+        AtomicBoolean atomicBoolean2 = new AtomicBoolean();
+        if (nhbVar != null) {
+            atomicBoolean = null;
         } else {
-            set(i4);
+            atomicBoolean = atomicBoolean2;
         }
-        a(zArr[0]);
+        this.n = atomicBoolean;
+        if (this.i) {
+            bua buaVar = this.J;
+            bm.r(buaVar);
+            bm.g3(buaVar, 100L);
+        }
+        long j = i * 30000;
+        new Thread(new vg7(this, nhbVar, ohbVar, j, j + 30000, atomicBoolean2, i), "StoryCaptions").start();
     }
 
-    public final void d(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        set(tL_messages_stickerSet);
-        a(true);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.E;
-        if (f < 1.0f) {
-            nh6 nh6Var = this.h;
-            nh6Var.setAlpha((int) ((1.0f - f) * 255.0f));
-            this.n.rewind();
-            Path path = this.n;
-            float paddingLeft = getPaddingLeft();
-            float paddingTop = getPaddingTop();
-            float measuredWidth = getMeasuredWidth() - getPaddingRight();
-            int paddingTop2 = getPaddingTop();
-            Path.Direction direction = Path.Direction.CW;
-            path.addRect(paddingLeft, paddingTop, measuredWidth, bm.M(12.0f) + paddingTop2, direction);
-            this.n.addRect(getPaddingLeft(), bm.M(16.0f) + getPaddingTop(), (((getMeasuredWidth() - getPaddingRight()) - getPaddingLeft()) * 0.46f) + getPaddingLeft(), bm.M(28.0f) + getPaddingTop(), direction);
-            nh6Var.draw(canvas);
-            invalidate();
+    public final float[] e(thb thbVar, long j, long j2, long[] jArr, AtomicBoolean atomicBoolean) {
+        int i;
+        int length;
+        int i2;
+        long j3 = j2 - j;
+        int max = (int) Math.max(1L, Math.min(N, j3 / 5000));
+        if (max < 2) {
+            return c(thbVar, j, j2, jArr, this, atomicBoolean);
         }
-        if (this.d != null) {
-            float f2 = 0.0f;
-            if (this.E > 0.0f) {
-                canvas.save();
-                float paddingLeft2 = getPaddingLeft();
-                if (!hi6.a0) {
-                    f2 = this.e;
+        long[] jArr2 = new long[max + 1];
+        for (int i3 = 0; i3 <= max; i3++) {
+            jArr2[i3] = ((i3 * j3) / max) + j;
+        }
+        float[][] fArr = new float[max];
+        long[][] jArr3 = new long[max];
+        Thread[] threadArr = new Thread[max];
+        int i4 = 1;
+        for (int i5 = 1; i5 < max; i5++) {
+            long[] jArr4 = new long[1];
+            jArr4[0] = jArr2[i5];
+            jArr3[i5] = jArr4;
+            Thread thread = new Thread(new pu(this, fArr, i5, thbVar, jArr2, jArr3, atomicBoolean, (byte) 19), "StoryCaptions");
+            threadArr[i5] = thread;
+            thread.start();
+        }
+        jArr3[0] = jArr;
+        try {
+            fArr[0] = c(thbVar, j, jArr2[1], jArr, this, atomicBoolean);
+            if (fArr[0] == null) {
+                return null;
+            }
+            int[] iArr = new int[max];
+            int[] iArr2 = new int[max];
+            int i6 = 0;
+            for (int i7 = 0; i7 < max; i7++) {
+                float[] fArr2 = fArr[i7];
+                if (fArr2 == null) {
+                    break;
                 }
-                canvas.translate(paddingLeft2 - f2, getPaddingTop());
-                this.b.setAlpha((int) (this.E * 255.0f));
-                this.d.draw(canvas);
-                bn.drawAnimatedEmojis(canvas, this.d, this.f, 0.0f, null, 0.0f, 0.0f, 0.0f, this.E, this.c);
-                canvas.restore();
+                if (i7 == 0) {
+                    i = 0;
+                } else {
+                    i = (int) ((jArr2[i7] - jArr3[i7][0]) << 4);
+                }
+                iArr[i7] = i;
+                int i8 = max - 1;
+                if (i7 != i8) {
+                    int i9 = i7 + 1;
+                    if (fArr[i9] != null) {
+                        length = (int) ((jArr2[i9] - jArr3[i7][0]) << 4);
+                        iArr2[i7] = length;
+                        i2 = iArr[i7];
+                        if (i2 < 0 && i2 <= fArr2.length && length >= i2 && (length <= fArr2.length || i7 >= i8 || fArr[i7 + 1] == null)) {
+                            int min = Math.min(length, fArr2.length);
+                            iArr2[i7] = min;
+                            i6 += min - iArr[i7];
+                        } else {
+                            return c(thbVar, j, j2, jArr, this, atomicBoolean);
+                        }
+                    }
+                }
+                length = fArr2.length;
+                iArr2[i7] = length;
+                i2 = iArr[i7];
+                if (i2 < 0) {
+                }
+                return c(thbVar, j, j2, jArr, this, atomicBoolean);
+            }
+            float[] fArr3 = new float[i6];
+            int i10 = 0;
+            for (int i11 = 0; i11 < max; i11++) {
+                float[] fArr4 = fArr[i11];
+                if (fArr4 == null) {
+                    break;
+                }
+                int i12 = iArr[i11];
+                System.arraycopy(fArr4, i12, fArr3, i10, iArr2[i11] - i12);
+                i10 += iArr2[i11] - iArr[i11];
+            }
+            return fArr3;
+        } finally {
+            while (i4 < max) {
+                threadArr[i4].join();
+                i4++;
             }
         }
     }
 
-    public l14 getAlert() {
-        ArrayList arrayList = this.s;
-        if (arrayList == null) {
-            int i = -this.H;
-            this.H = i;
-            bm.D3(i, this, null);
-            gy0.APP_ERROR.a();
-            return null;
+    public final void f() {
+        int i;
+        Closeable[] closeableArr;
+        this.h = true;
+        this.p = null;
+        AtomicBoolean atomicBoolean = this.n;
+        if (atomicBoolean != null) {
+            atomicBoolean.set(true);
         }
-        return new l14(null, getContext(), this.a, arrayList);
+        this.o.set(true);
+        bm.r(this.J);
+        this.k.clear();
+        r();
+        synchronized (this.a) {
+            closeableArr = (Closeable[]) this.a.toArray(new Closeable[0]);
+        }
+        for (Closeable closeable : closeableArr) {
+            try {
+                closeable.close();
+            } catch (Throwable unused) {
+            }
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
+    public final void g(int i, int i2) {
+        this.l = i;
+        this.m = true;
+        d(i, new wv2(this, i, SystemClock.elapsedRealtime(), i2));
+    }
+
+    public final long h(long j, long j2) {
+        long j3;
+        String str;
+        int i;
+        long j4;
+        vhb vhbVar = this;
+        long j5 = Long.MAX_VALUE;
+        if (j2 > j) {
+            j3 = j2;
+        } else {
+            j3 = Long.MAX_VALUE;
+        }
+        long j6 = 300000;
+        if (vhbVar.c.a()) {
+            j5 = j + 300000;
+        }
+        long min = Math.min(j3, j5);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j7 = j;
+        int i2 = 0;
+        while (j7 < min && !vhbVar.h) {
+            long[] jArr = {j7};
+            long j8 = j6;
+            str = " ms";
+            final float[] c = c(vhbVar.c, j7, Math.min(j7 + 3000, min), jArr, vhbVar, vhbVar.o);
+            i = i2 + 1;
+            if (c == null) {
+                break;
+            }
+            final int length = c.length;
+            int i3 = -1;
+            if (DictationLid.c != 0) {
+                try {
+                    i3 = ((Integer) DictationLid.a.submit(new Callable() {
+                        @Override
+                        public final Object call() {
+                            return DictationLid.f(length, c);
+                        }
+                    }).get()).intValue();
+                } catch (Exception unused) {
+                }
+            }
+            if (i3 < 0) {
+                cg4.b("Dictation: captions: no Silero VAD to look for speech with");
+                return -2L;
+            }
+            long j9 = j7;
+            if (i3 >= 1000) {
+                cg4.b("Dictation: captions: speech at " + jArr[0] + " ms (" + i3 + " ms of it), found by " + i + " probes from " + j + " ms in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + str);
+                return jArr[0];
+            }
+            if (j9 - j < j8) {
+                j4 = 15000;
+            } else {
+                j4 = 45000;
+            }
+            vhbVar = this;
+            j6 = j8;
+            j7 = j9 + j4;
+            i2 = i;
+        }
+        str = " ms";
+        i = i2;
+        cg4.b("Dictation: captions: no speech from " + j + " ms, " + i + " probes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + str);
+        return -1L;
+    }
+
+    public final void j(int i, nhb nhbVar, lp3 lp3Var, String str) {
+        if (!this.h && this.f == null) {
+            fg fgVar = this.j;
+            if (lp3Var != null) {
+                if (str != null) {
+                    L = this.b;
+                    M = lp3Var;
+                }
+                this.f = lp3Var;
+                a();
+                if (nhbVar != null && nhbVar.a != null && !k(i)) {
+                    this.k.put(Integer.valueOf(i), nhbVar);
+                }
+                if (str != null && fgVar != null) {
+                    fgVar.b(str);
+                }
+                Runnable runnable = this.e;
+                if (runnable != null) {
+                    runnable.run();
+                }
+            } else if (str != null && fgVar != null) {
+                fgVar.b(str);
+            }
+        }
+    }
+
+    public final boolean k(int i) {
+        mhb mhbVar = (mhb) this.s.get(Integer.valueOf(i));
+        if ((mhbVar != null && mhbVar.c) || i * 30000 >= this.u) {
+            return true;
+        }
+        return false;
+    }
+
+    public final String l() {
+        lp3 lp3Var = this.f;
+        StringBuilder sb = new StringBuilder();
+        jp3 jp3Var = (jp3) lp3Var.b;
+        sb.append(jp3Var.a);
+        sb.append(":");
+        sb.append(jp3Var.a((String) lp3Var.c));
+        return "1/30000/1500/".concat(sb.toString());
+    }
+
+    public final void m() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vhb.m():void");
+    }
+
+    public final void o() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vhb.o():void");
+    }
+
+    public final void p(rd1 rd1Var, float f, int i) {
         boolean z;
-        int height;
-        int minimumWidth;
-        if (View.MeasureSpec.getMode(i) == 1073741824) {
+        if (this.E != null && (f != this.F || i != this.G)) {
             z = true;
         } else {
             z = false;
         }
-        int paddingTop = getPaddingTop();
-        int M = bm.M(29.0f);
-        StaticLayout staticLayout = this.d;
-        if (staticLayout == null) {
-            height = bm.M(29.0f);
-        } else {
-            height = staticLayout.getHeight();
+        this.E = rd1Var;
+        this.F = f;
+        this.G = Math.max(1, i);
+        if (z && !this.s.isEmpty()) {
+            o();
         }
-        int paddingBottom = getPaddingBottom() + bm.X1(this.E, M, height) + paddingTop;
-        if (z) {
-            minimumWidth = View.MeasureSpec.getSize(i);
-        } else {
-            minimumWidth = getMinimumWidth();
+    }
+
+    public final void q(long j, long j2, qhb qhbVar) {
+        this.D = qhbVar;
+        if (this.f != null) {
+            this.v = j;
+            this.w = j2;
+            this.y = true;
+            this.B = false;
+            ArrayList arrayList = this.C;
+            if (!arrayList.isEmpty()) {
+                qhbVar.a(arrayList);
+            }
+            m();
         }
-        setMeasuredDimension(minimumWidth, paddingBottom);
-        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-        if (z) {
-            CharSequence charSequence = this.G;
-            if (charSequence != null || (this.d != null && this.F != size)) {
-                if (charSequence == null) {
-                    charSequence = this.d.getText();
-                }
-                setText(charSequence);
-                this.G = null;
-                this.F = size;
+    }
+
+    public final void r() {
+        this.g++;
+        wn1 wn1Var = this.H;
+        if (wn1Var != null) {
+            wn1Var.run();
+            this.H = null;
+        }
+        AtomicBoolean atomicBoolean = this.n;
+        if (atomicBoolean != null && !this.m) {
+            atomicBoolean.set(true);
+            this.n = null;
+        }
+        if (!this.m) {
+            this.l = -1;
+        }
+        Iterator it = this.s.values().iterator();
+        while (it.hasNext()) {
+            if (!((mhb) it.next()).c) {
+                it.remove();
+            }
+        }
+        this.z = false;
+        this.y = false;
+        s();
+        this.D = null;
+    }
+
+    public final void s() {
+        kza kzaVar = this.I;
+        if (kzaVar != null) {
+            DictationAsr.i0(kzaVar);
+            this.I = null;
+            qhb qhbVar = this.D;
+            if (qhbVar != null) {
+                qhbVar.c(0L, 0L, false);
             }
         }
     }
 
-    public void setText(CharSequence charSequence) {
-        float f;
-        if (getMeasuredWidth() <= 0) {
-            this.G = charSequence;
-            return;
-        }
-        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-        if (measuredWidth <= 0) {
-            this.G = charSequence;
-            return;
-        }
-        StaticLayout staticLayout = new StaticLayout(charSequence, this.b, measuredWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() > 0) {
-            f = this.d.getLineLeft(0);
+    public vhb(File file, long j, long j2, ct0 ct0Var) {
+        rq4 rq4Var = new rq4(file.getAbsolutePath(), file, (byte) 27);
+        this.a = DesugarCollections.synchronizedSet(new HashSet());
+        this.d = -1;
+        this.k = new HashMap();
+        this.l = -1;
+        this.o = new AtomicBoolean();
+        this.r = true;
+        this.s = new TreeMap();
+        this.t = new HashMap();
+        this.u = Long.MAX_VALUE;
+        this.C = new ArrayList();
+        this.G = 1;
+        this.J = new bua(this, (byte) 7);
+        this.i = false;
+        this.c = rq4Var;
+        this.e = ct0Var;
+        this.v = j;
+        this.w = j2;
+        String str = rq4Var.c() + "|" + j;
+        this.b = str;
+        if (str.equals(L)) {
+            this.f = M;
         } else {
-            f = 0.0f;
-        }
-        this.e = f;
-        if (this.d.getLineCount() > 0) {
-            this.d.getLineWidth(0);
-        }
-        this.f = bn.update(0, this, this.f, this.d);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            TextPaint textPaint = this.b;
-            if (textPaint != null) {
-                textPaint.setColor(cyb.u0(cyb.y8, this.a));
-                invalidate();
-            }
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.h && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    private void set(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        TLRPC.Document document;
-        CharSequence charSequence;
-        String M0;
-        if (tL_messages_stickerSet == null) {
-            return;
-        }
-        SpannableString spannableString = new SpannableString("x " + tL_messages_stickerSet.set.title);
-        spannableString.setSpan(new es4(cyb.Rc, this.h.a), 0, spannableString.length(), 33);
-        spannableString.setSpan(new dic(bm.o()), 0, spannableString.length(), 33);
-        ArrayList<TLRPC.Document> arrayList = tL_messages_stickerSet.documents;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                document = null;
-                break;
-            } else if (arrayList.get(i).id == tL_messages_stickerSet.set.thumb_document_id) {
-                document = arrayList.get(i);
-                break;
-            } else {
-                i++;
-            }
-        }
-        if (document == null && !arrayList.isEmpty()) {
-            document = arrayList.get(0);
-        }
-        if (document != null) {
-            spannableString.setSpan(new bn(document, this.b.getFontMetricsInt()), 0, 1, 33);
-            charSequence = spannableString;
-        } else {
-            charSequence = spannableString.subSequence(2, spannableString.length());
-        }
-        if (!this.w) {
-            M0 = hi6.M0(2131744249, null);
-        } else if (this.x) {
-            M0 = hi6.M0(2131744252, null);
-        } else {
-            M0 = hi6.M0(2131744257, null);
-        }
-        setText(bm.J2(M0, charSequence, "%s"));
-    }
-
-    private void set(int i) {
-        boolean z = this.w;
-        nh6 nh6Var = this.h;
-        if (!z) {
-            setText(bm.Q2(hi6.G(i, "StoryContainsStickers", new Object[0]), 0, cyb.u0(cyb.Rc, nh6Var.a), null, null));
-        } else if (this.x) {
-            setText(bm.Q2(hi6.G(i, "StoryContainsStickersEmoji", new Object[0]), 0, cyb.u0(cyb.Rc, nh6Var.a), null, null));
-        } else {
-            setText(bm.Q2(hi6.G(i, "StoryContainsEmoji", new Object[0]), 0, cyb.u0(cyb.Rc, nh6Var.a), null, null));
+            new Thread(new w40(this, j, j2, rq4Var, (byte) 16), "StoryCaptions").start();
         }
     }
 }

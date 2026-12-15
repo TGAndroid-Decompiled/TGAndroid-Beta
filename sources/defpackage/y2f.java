@@ -1,6 +1,5 @@
 package defpackage;
-public final class y2f {
-    static {
-        h0f.a();
-    }
+
+import java.util.RandomAccess;
+public abstract class y2f extends gue implements qbf, RandomAccess {
 }

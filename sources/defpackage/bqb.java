@@ -1,7 +1,3 @@
 package defpackage;
-public final class bqb {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
+public final class bqb extends IllegalArgumentException {
 }

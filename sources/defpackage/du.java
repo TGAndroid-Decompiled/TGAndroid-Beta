@@ -30,12 +30,12 @@ public final class du implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.du.run():void");
     }
 
-    public du(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, ab7 ab7Var, boolean z, String str) {
+    public du(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, bb7 bb7Var, boolean z, String str) {
         this.e = oVar;
         this.b = tLObject;
         this.c = i;
         this.f = webPage;
-        this.h = ab7Var;
+        this.h = bb7Var;
         this.d = z;
         this.n = str;
     }

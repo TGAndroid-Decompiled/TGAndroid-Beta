@@ -1,17 +1,36 @@
 package defpackage;
-public final class gme implements fz7 {
-    public static final gme a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, new umd(1)));
+import java.util.Iterator;
+public final class gme extends jke {
+    public final transient sme s;
+    public final transient mme w;
+
+    public gme(sme smeVar, mme mmeVar) {
+        super((byte) 5);
+        this.s = smeVar;
+        this.w = mmeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.s.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.h;
     }
 }

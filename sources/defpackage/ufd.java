@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface ufd extends IInterface {
+public final class ufd extends wed implements wfd {
 }

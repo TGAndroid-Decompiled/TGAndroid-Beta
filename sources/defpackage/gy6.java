@@ -1,36 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class gy6 implements Runnable {
-    public final byte a = 0;
-    public final Object b;
-    public final boolean c;
-    public final ArrayList d;
-    public final byte e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class gy6 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final long c;
+    public final zg0 d;
 
-    public gy6(py6 py6Var, boolean z, int i, ArrayList arrayList) {
-        this.b = py6Var;
-        this.c = z;
-        this.e = i;
-        this.d = arrayList;
+    public gy6(zg0 zg0Var, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = zg0Var;
+        this.b = z;
+        this.c = j;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy6.run():void");
-    }
-
-    public gy6(py6 py6Var, boolean z, ArrayList arrayList, int i) {
-        this.b = py6Var;
-        this.c = z;
-        this.d = arrayList;
-        this.e = i;
-    }
-
-    public gy6(r98 r98Var, ArrayList arrayList, int i, boolean z) {
-        this.b = r98Var;
-        this.d = arrayList;
-        this.e = i;
-        this.c = z;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        zg0 zg0Var = this.d;
+        switch (b) {
+            case 0:
+                bm.f3(new v71((qy6) zg0Var, tLObject, this.b, this.c, (byte) 4));
+                return;
+            default:
+                bm.f3(new v71((mj7) zg0Var, tLObject, this.b, this.c, (byte) 6));
+                return;
+        }
     }
 }

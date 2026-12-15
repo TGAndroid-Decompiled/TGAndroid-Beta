@@ -1,13 +1,20 @@
 package defpackage;
-public final class kpb {
-    public final float a;
-    public final float b;
-    public final float c;
-    public float d;
 
-    public kpb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class kpb {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
+
+    public kpb(View view) {
+        this.a = (TextView) view.findViewById(16908308);
+        this.b = (TextView) view.findViewById(16908309);
+        this.c = (ImageView) view.findViewById(16908295);
+        this.d = (ImageView) view.findViewById(16908296);
+        this.e = (ImageView) view.findViewById(2131296422);
     }
 }

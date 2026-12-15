@@ -1,11 +1,17 @@
 package defpackage;
+public final class z1e implements gz7 {
+    public static final z1e a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public abstract class z1e {
-    public static bp a(Status status) {
-        if (status.c != null) {
-            return new bp(status);
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        return new bp(status);
+        throw new ClassCastException();
     }
 }

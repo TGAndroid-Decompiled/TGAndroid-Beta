@@ -8,14 +8,14 @@ public final class b3 implements Iterator {
     public final Iterator a;
     public Object b = null;
     public Collection c = null;
-    public Iterator d = c16.a;
-    public final rp7 e;
+    public Iterator d = d16.a;
+    public final sp7 e;
     public final byte f;
 
-    public b3(rp7 rp7Var, byte b) {
+    public b3(sp7 sp7Var, byte b) {
         this.f = b;
-        this.e = rp7Var;
-        this.a = rp7Var.e.entrySet().iterator();
+        this.e = sp7Var;
+        this.a = sp7Var.e.entrySet().iterator();
     }
 
     @Override
@@ -41,7 +41,7 @@ public final class b3 implements Iterator {
             case 0:
                 return next;
             default:
-                return new tu5(obj, next);
+                return new uu5(obj, next);
         }
     }
 
@@ -53,7 +53,7 @@ public final class b3 implements Iterator {
         if (collection.isEmpty()) {
             this.a.remove();
         }
-        rp7 rp7Var = this.e;
-        rp7Var.f--;
+        sp7 sp7Var = this.e;
+        sp7Var.f--;
     }
 }

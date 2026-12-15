@@ -1,185 +1,127 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
-public class z4b extends View implements vxb {
-    public y4b a;
-    public final aua b;
-    public int c;
-    public hp9 d;
-    public boolean e;
-    public Paint f;
-    public LinearGradient h;
-    public Matrix n;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class z4b {
+    public boolean B;
+    public Matrix[] C;
+    public float[][] D;
+    public int[] E;
+    public float[] F;
+    public boolean G;
+    public boolean M;
+    public ayb O;
+    public long Q;
+    public long R;
+    public boolean g;
+    public boolean h;
+    public anc l;
+    public boolean m;
+    public final short p;
+    public boolean q;
+    public int z;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public Bitmap[] d = new Bitmap[3];
+    public boolean[] e = new boolean[3];
+    public boolean[] f = new boolean[3];
+    public final Paint i = new Paint();
+    public float j = 0.0f;
+    public float k = 0.0f;
+    public final ArrayList n = new ArrayList();
+    public float o = 1.0f;
+    public byte r = 14;
+    public byte s = 12;
+    public byte t = 10;
+    public float u = 0.85f;
+    public float v = 0.85f;
+    public float w = 0.9f;
+    public short x = 2000;
+    public short y = 1000;
+    public final float A = 1000.0f / bm.r;
+    public boolean H = false;
+    public boolean I = true;
+    public boolean J = false;
+    public boolean K = false;
+    public boolean L = true;
+    public int N = -1;
+    public int P = eyb.Dk;
+    public int S = 0;
 
-    public z4b(Context context) {
-        super(context);
-        int i;
-        if (goa.o() == 2) {
-            i = 200;
-        } else if (goa.o() == 1) {
-            i = 100;
-        } else {
-            i = 50;
-        }
-        this.b = new aua(this, (byte) 1);
-        this.e = true;
-        this.a = new y4b(i);
-        a();
+    public z4b(int i) {
+        this.p = i;
+        this.B = i < 50;
     }
 
-    public void a() {
-        y4b y4bVar = this.a;
-        y4bVar.N = 100;
-        y4bVar.L = true;
-        y4bVar.G = true;
-        y4bVar.J = true;
-        y4bVar.H = true;
-        y4bVar.r = (byte) 4;
-        y4bVar.w = 0.98f;
-        y4bVar.v = 0.98f;
-        y4bVar.u = 0.98f;
-        y4bVar.c();
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z4b.a():void");
     }
 
-    public final void b(float f) {
-        float f2;
-        if (f < 60.0f) {
-            f2 = 5.0f;
-        } else if (f < 180.0f) {
-            f2 = 9.0f;
-        } else {
-            f2 = 15.0f;
+    public int b() {
+        int i = this.N;
+        int i2 = this.P;
+        ayb aybVar = this.O;
+        if (i == 100) {
+            return hp2.o(eyb.u0(i2, aybVar), 200);
         }
-        AnimatorSet animatorSet = new AnimatorSet();
-        daa daaVar = new daa(this, (byte) 16);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, f2);
-        ofFloat.addUpdateListener(daaVar);
-        ofFloat.setDuration(600L);
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 1.0f);
-        ofFloat2.addUpdateListener(daaVar);
-        ofFloat2.setDuration(2000L);
-        animatorSet.playTogether(ofFloat, ofFloat2);
-        animatorSet.start();
+        return eyb.u0(i2, aybVar);
     }
 
     public final void c() {
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(12.0f), new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.h = linearGradient;
-        this.f.setShader(linearGradient);
-        this.n = new Matrix();
-    }
-
-    public int getStarsRectWidth() {
-        return bm.M(140.0f);
-    }
-
-    @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        hp9 hp9Var = new hp9(this, (byte) 11);
-        this.d = hp9Var;
-        ye6.a(hp9Var);
-        boolean e = ye6.e(131072);
-        if (this.e != e) {
-            this.e = e;
-            invalidate();
-        }
-    }
-
-    @Override
-    public void onDetachedFromWindow() {
-        HashSet hashSet;
-        super.onDetachedFromWindow();
-        hp9 hp9Var = this.d;
-        if (hp9Var != null && (hashSet = ye6.n) != null) {
-            hashSet.remove(hp9Var);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        if (this.e) {
-            if (this.f != null) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-            }
-            this.a.d(canvas2);
-            if (this.f != null) {
-                canvas2.save();
-                this.n.reset();
-                this.n.postTranslate(0.0f, (getHeight() + 1) - bm.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, getHeight() - bm.M(12.0f), getWidth(), getHeight(), this.f);
-                this.n.reset();
-                this.n.postRotate(180.0f);
-                this.n.postTranslate(0.0f, bm.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, 0.0f, getWidth(), bm.M(12.0f), this.f);
-                canvas2.restore();
-                canvas2.restore();
-            }
-            if (!this.a.g) {
-                invalidate();
-            }
-        }
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int measuredHeight = getMeasuredHeight() + (getMeasuredWidth() << 16);
-        this.a.a.set(0.0f, 0.0f, getStarsRectWidth(), bm.M(140.0f));
-        this.a.a.offset((getMeasuredWidth() - this.a.a.width()) / 2.0f, (getMeasuredHeight() - this.a.a.height()) / 2.0f);
-        this.a.b.set(-bm.M(15.0f), -bm.M(15.0f), bm.M(15.0f) + getMeasuredWidth(), bm.M(15.0f) + getMeasuredHeight());
-        if (this.c != measuredHeight) {
-            this.c = measuredHeight;
-            this.a.f();
-        }
-    }
-
-    public void setPaused(boolean z) {
-        y4b y4bVar = this.a;
-        if (z == y4bVar.g) {
-            return;
-        }
-        y4bVar.g = z;
+        a();
+        boolean z = this.G;
+        short s = this.p;
         if (z) {
-            y4bVar.Q = System.currentTimeMillis();
-            return;
+            int length = this.d.length;
+            this.C = new Matrix[length];
+            this.D = new float[length];
+            this.E = new int[length];
+            this.F = new float[length];
+            for (int i = 0; i < length; i++) {
+                this.C[i] = new Matrix();
+                this.D[i] = new float[s << 1];
+            }
         }
-        for (int i = 0; i < this.a.n.size(); i++) {
-            x4b x4bVar = (x4b) this.a.n.get(i);
-            x4bVar.a = (System.currentTimeMillis() - this.a.Q) + x4bVar.a;
+        ArrayList arrayList = this.n;
+        if (arrayList.isEmpty()) {
+            for (int i2 = 0; i2 < s; i2++) {
+                arrayList.add(new y4b(this));
+            }
         }
-        invalidate();
     }
 
-    @Override
-    public final void updateColors() {
-        aua auaVar = this.b;
-        removeCallbacks(auaVar);
-        postDelayed(auaVar, 150L);
+    public final void d(Canvas canvas) {
+        e(canvas, 1.0f);
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void e(android.graphics.Canvas r19, float r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z4b.e(android.graphics.Canvas, float):void");
+    }
+
+    public final void f() {
+        long currentTimeMillis = System.currentTimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                ((y4b) arrayList.get(i)).b(currentTimeMillis);
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void g() {
+        int u0 = eyb.u0(this.P, this.O);
+        if (this.z != u0) {
+            this.z = u0;
+            a();
+        }
     }
 }

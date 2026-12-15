@@ -1,66 +1,53 @@
 package defpackage;
-
-import java.io.InputStream;
-import java.io.RandomAccessFile;
-public final class p99 extends InputStream {
-    public int a;
+public class p99 {
+    public static final p99 d = new p99(0, 0, (byte) 0);
+    public final byte a;
     public int b;
-    public final r99 c;
+    public int c;
 
-    public p99(r99 r99Var, o99 o99Var) {
-        this.c = r99Var;
-        this.a = r99Var.d(o99Var.b + 4);
-        this.b = o99Var.c;
+    public p99(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr != null) {
-            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
-                int i3 = this.b;
-                if (i3 > 0) {
-                    if (i2 > i3) {
-                        i2 = i3;
+    public final int a() {
+        int i = this.c;
+        if (i != 2) {
+            if (i != 5) {
+                if (i != 29) {
+                    if (i != 42) {
+                        if (i != 22) {
+                            if (i != 23) {
+                                return 0;
+                            }
+                            return 15;
+                        }
+                        return 1073741824;
                     }
-                    int i4 = this.a;
-                    r99 r99Var = this.c;
-                    int d = r99Var.d(i4);
-                    int i5 = d + i2;
-                    int i6 = r99Var.b;
-                    RandomAccessFile randomAccessFile = r99Var.a;
-                    if (i5 <= i6) {
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i2);
-                    } else {
-                        int i7 = i6 - d;
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i7);
-                        randomAccessFile.seek(16L);
-                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-                    }
-                    this.a = r99Var.d(this.a + i2);
-                    this.b -= i2;
-                    return i2;
+                    return 16;
                 }
-                return -1;
+                return 12;
             }
-            throw new ArrayIndexOutOfBoundsException();
+            return 11;
         }
-        xad.f("buffer");
-        return 0;
+        return 10;
     }
 
-    @Override
-    public final int read() {
-        r99 r99Var = this.c;
-        RandomAccessFile randomAccessFile = r99Var.a;
-        if (this.b == 0) {
-            return -1;
+    public final int b() {
+        return this.b | this.c;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(p99.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return qs9.k(sb, this.c, "]");
+            default:
+                return super.toString();
         }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = r99Var.d(this.a + 1);
-        this.b--;
-        return read;
     }
 }

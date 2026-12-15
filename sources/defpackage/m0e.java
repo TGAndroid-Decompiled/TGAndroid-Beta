@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class m0e {
-    public static final xb4[] a = {new xb4("name_ulr_private", 1), new xb4("name_sleep_segment_request", 1), new xb4("get_last_activity_feature_id", 1), new xb4("support_context_feature_id", 1), new xb4("get_current_location", 2), new xb4("get_last_location_with_request", 1), new xb4("set_mock_mode_with_callback", 1), new xb4("set_mock_location_with_callback", 1), new xb4("inject_location_with_callback", 1), new xb4("location_updates_with_callback", 1), new xb4("use_safe_parcelable_in_intents", 1)};
+public final class m0e implements gz7 {
+    public static final m0e a = new Object();
+
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

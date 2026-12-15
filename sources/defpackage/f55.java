@@ -1,31 +1,14 @@
 package defpackage;
 
 import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Matrix;
-public final class f55 {
-    public g55 b;
-    public long c;
-    public final Matrix a = new Matrix();
-    public int d = -1;
-    public int e = -1;
-    public float f = -1.0f;
-    public float g = -1.0f;
+public final class f55 extends BitmapShader {
+    public final Bitmap a;
+    public final g55 b;
+    public final Matrix c;
 
-    public final Matrix a(g55 g55Var, Bitmap bitmap, float f, float f2) {
-        long e = g55Var.e();
-        g55 g55Var2 = this.b;
-        Matrix matrix = this.a;
-        if (g55Var2 == g55Var && this.c == e && this.d == bitmap.getWidth() && this.e == bitmap.getHeight() && this.f == f && this.g == f2) {
-            return matrix;
-        }
-        this.b = g55Var;
-        this.c = e;
-        this.d = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        this.e = height;
-        this.f = f;
-        this.g = f2;
-        g55Var.m(this.d, height, f, f2, matrix);
-        return matrix;
+    public f55(android.graphics.Bitmap r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f55.<init>(android.graphics.Bitmap):void");
     }
 }

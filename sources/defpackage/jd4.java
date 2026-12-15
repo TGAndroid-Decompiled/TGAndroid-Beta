@@ -1,3 +1,5 @@
 package defpackage;
-public interface jd4 {
+public final class jd4 {
+    public id4 a;
+    public int b;
 }

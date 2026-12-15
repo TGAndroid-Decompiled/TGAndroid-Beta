@@ -1,49 +1,48 @@
 package defpackage;
+public final class r5f extends vhe {
+    private static final r5f zzb;
+    private int zzd;
+    private xye zze;
+    private long zzf;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
-public abstract class r5f {
-    public static Intent a(Context context, ComponentName componentName) {
-        String b = b(context, componentName);
-        if (b == null) {
-            return null;
-        }
-        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
-        if (b(context, componentName2) == null) {
-            return Intent.makeMainActivity(componentName2);
-        }
-        return new Intent().setComponent(componentName2);
+    static {
+        ?? vheVar = new vhe();
+        zzb = vheVar;
+        vhe.k(r5f.class, vheVar);
     }
 
-    public static String b(Context context, ComponentName componentName) {
-        int i;
-        String string;
-        PackageManager packageManager = context.getPackageManager();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29) {
-            i = 269222528;
-        } else if (i2 >= 24) {
-            i = 787072;
-        } else {
-            i = 640;
+    public static void n(r5f r5fVar, xye xyeVar) {
+        r5fVar.zze = xyeVar;
+        r5fVar.zzd |= 1;
+    }
+
+    public static void o(r5f r5fVar, long j) {
+        r5fVar.zzd |= 2;
+        r5fVar.zzf = j;
+    }
+
+    public static g5f p() {
+        return (g5f) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new xfe(zzb);
+                }
+                return new vhe();
+            }
+            return new nqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i);
-        String str = activityInfo.parentActivityName;
-        if (str != null) {
-            return str;
-        }
-        Bundle bundle = activityInfo.metaData;
-        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
-            return null;
-        }
-        if (string.charAt(0) == '.') {
-            return context.getPackageName() + string;
-        }
-        return string;
+        return (byte) 1;
     }
 }

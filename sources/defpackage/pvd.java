@@ -1,17 +1,37 @@
 package defpackage;
-public final class pvd implements fz7 {
-    public static final pvd a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+import java.util.Iterator;
+public final class pvd extends wsd {
+    public final transient zvd h;
+    public final transient tvd n;
+
+    public pvd(zvd zvdVar, tvd tvdVar) {
+        super((byte) 1);
+        this.h = zvdVar;
+        this.n = tvdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

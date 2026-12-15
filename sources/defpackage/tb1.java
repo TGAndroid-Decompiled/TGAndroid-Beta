@@ -1,5 +1,5 @@
 package defpackage;
-public final class tb1 implements qv3 {
+public final class tb1 implements rv3 {
     public final byte a;
     public final zb1 b;
 
@@ -9,7 +9,7 @@ public final class tb1 implements qv3 {
     }
 
     @Override
-    public final void a(mza mzaVar, float f, float f2) {
+    public final void a(nza nzaVar, float f, float f2) {
         float f3;
         byte b = this.a;
         zb1 zb1Var = this.b;

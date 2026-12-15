@@ -1,28 +1,15 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class nlc implements Runnable {
-    public final olc a;
+import android.graphics.RectF;
+public final class nlc {
+    public final vub a;
+    public vub b;
+    public final boolean c;
+    public final RectF d = new RectF();
 
-    public nlc(olc olcVar) {
-        this.a = olcVar;
-    }
-
-    @Override
-    public final void run() {
-        olc olcVar = this.a;
-        int i = olcVar.a;
-        ArrayList arrayList = olcVar.d;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            arrayList.clear();
-            TL_stories.TL_stories_getPeerMaxIDs tL_stories_getPeerMaxIDs = new TL_stories.TL_stories_getPeerMaxIDs();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                tL_stories_getPeerMaxIDs.id.add(lj7.s1(i).j1(((Long) arrayList2.get(i2)).longValue()));
-            }
-            ConnectionsManager.getInstance(i).sendRequestTyped(tL_stories_getPeerMaxIDs, new tc((byte) 0), new bh7(this, arrayList2, (byte) 18));
-        }
+    public nlc(CharSequence charSequence, String str, boolean z) {
+        this.a = new vub(str, 12.0f, null);
+        this.b = new vub(charSequence, 12.0f, bm.o());
+        this.c = z;
     }
 }

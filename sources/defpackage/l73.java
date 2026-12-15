@@ -1,18 +1,18 @@
 package defpackage;
 
 import java.util.List;
-public final class l73 implements job {
-    public static final p61 c = new p61(new y41((byte) 3), dr7.b);
-    public final yu5 a;
+public final class l73 implements mob {
+    public static final p61 c = new p61(new y41((byte) 3), er7.b);
+    public final zu5 a;
     public final long[] b;
 
-    public l73(defpackage.ii9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l73.<init>(ii9):void");
+    public l73(defpackage.ji9 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l73.<init>(ji9):void");
     }
 
     @Override
     public final int b(long j) {
-        int b = nmc.b(this.b, j, false);
+        int b = pmc.b(this.b, j, false);
         if (b < this.a.size()) {
             return b;
         }
@@ -27,18 +27,18 @@ public final class l73 implements job {
         } else {
             z = false;
         }
-        k7f.f(z);
+        m7f.f(z);
         return this.b[i];
     }
 
     @Override
     public final List g(long j) {
-        int f = nmc.f(this.b, j, false);
+        int f = pmc.f(this.b, j, false);
         if (f == -1) {
-            wu5 wu5Var = yu5.b;
-            return ii9.e;
+            xu5 xu5Var = zu5.b;
+            return ji9.e;
         }
-        return (yu5) this.a.get(f);
+        return (zu5) this.a.get(f);
     }
 
     @Override

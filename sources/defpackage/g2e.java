@@ -1,8 +1,9 @@
 package defpackage;
 
-import java.util.List;
-public interface g2e extends List {
-    List c();
-
-    g2e g();
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+public abstract class g2e {
+    public static Drawable a(Context context, int i) {
+        return qm9.d().g(context, i);
+    }
 }

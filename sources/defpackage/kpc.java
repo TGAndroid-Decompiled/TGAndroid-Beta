@@ -1,48 +1,67 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class kpc extends c4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public static final bl6 d = new bl6("VideoInfo", null);
-    public static final Parcelable.Creator<kpc> CREATOR = new i5e((byte) 9);
+import android.content.Context;
+import android.os.Build;
+import android.view.Surface;
+public final class kpc {
+    public final Context a;
+    public boolean b;
+    public hpc c;
+    public boolean d;
+    public Surface e;
+    public float f;
+    public float g;
+    public float h = 1.0f;
+    public int i = 0;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
 
-    public kpc(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public kpc(Context context) {
+        this.a = context;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        Surface surface;
+        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && this.g != 0.0f && surface.isValid()) {
+            this.g = 0.0f;
+            xta.x(this.e, 0.0f);
         }
-        if (!(obj instanceof kpc)) {
-            return false;
-        }
-        kpc kpcVar = (kpc) obj;
-        if (this.b == kpcVar.b && this.a == kpcVar.a && this.c == kpcVar.c) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
+    public final void b() {
+        this.o = -1L;
+        this.l = -1L;
+        this.n = -9223372036854775807L;
+        this.j = 0L;
+        this.k = 0L;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        m9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        m9f.s(parcel, r);
+    public final void c(boolean z) {
+        Surface surface;
+        float f;
+        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && surface.isValid()) {
+            if (this.d) {
+                float f2 = this.f;
+                if (f2 != -1.0f) {
+                    f = f2 * this.h;
+                    if (!z || this.g != f) {
+                        this.g = f;
+                        xta.x(this.e, f);
+                    }
+                    return;
+                }
+            }
+            f = 0.0f;
+            if (!z) {
+            }
+            this.g = f;
+            xta.x(this.e, f);
+        }
     }
 }

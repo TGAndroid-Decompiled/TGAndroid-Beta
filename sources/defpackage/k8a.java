@@ -1,16 +1,27 @@
 package defpackage;
-public final class k8a extends l8a {
-    public final long d;
-    public final long e;
+public final class k8a {
+    public final long a;
+    public final long b;
 
-    public k8a(pb9 pb9Var, long j, long j2, long j3, long j4) {
-        super(pb9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+    public k8a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final l8a a() {
-        return new k8a(this.a, this.b, 0L, this.d, this.e);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && k8a.class == obj.getClass()) {
+            k8a k8aVar = (k8a) obj;
+            if (this.a == k8aVar.a && this.b == k8aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

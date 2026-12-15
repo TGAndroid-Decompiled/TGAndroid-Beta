@@ -4,8 +4,8 @@ public final class ah1 extends cd2 {
     public ct0 X;
     public final ih1 Y;
 
-    public ah1(ih1 ih1Var, dg9 dg9Var, yxb yxbVar) {
-        super(null, dg9Var, yxbVar);
+    public ah1(ih1 ih1Var, eg9 eg9Var, ayb aybVar) {
+        super(null, eg9Var, aybVar);
         this.Y = ih1Var;
         this.W = -1;
     }
@@ -33,7 +33,7 @@ public final class ah1 extends cd2 {
             this.X = null;
         }
         if (o21.a) {
-            bg4.b("admin logs chatItemAnimator disable notifications");
+            cg4.b("admin logs chatItemAnimator disable notifications");
         }
     }
 }

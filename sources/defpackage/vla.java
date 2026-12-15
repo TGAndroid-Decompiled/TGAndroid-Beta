@@ -1,176 +1,254 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public abstract class vla {
-    public static void a(int i, long j, hv0 hv0Var) {
-        TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(j));
-        TLRPC.UserFull Y1 = lj7.s1(i).Y1(j);
-        if (Y1 == null) {
-            lj7.s1(i).f3(X1, 0, true, new u71(hv0Var, i, X1, (byte) 4));
-        } else {
-            b(i, X1, Y1, hv0Var);
+public final class vla extends Drawable implements jz, ov7 {
+    public final Paint a;
+    public final Paint b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public int e;
+    public final qm[] f;
+    public final vub h;
+    public final RectF n;
+    public final boolean r;
+    public final gn s;
+    public boolean w;
+    public boolean x;
+    public hb9 y;
+
+    public vla(TLRPC.User user, TLRPC.Document document) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(null);
+        this.d = imageReceiver2;
+        this.e = 1;
+        this.f = new qm[2];
+        this.n = new RectF();
+        this.s = new gn(new ula(this, (byte) 1), 320L, f73.h, 0);
+        this.r = true;
+        int i = eyb.X5;
+        paint.setColor(eyb.v0(null, i, false));
+        paint2.setColor(eyb.v0(null, i, false));
+        paint2.setShadowLayer(bm.M(2.33f), 0.0f, bm.M(2.0f), eyb.p1(0.18f, -16777216));
+        ad0 ad0Var = new ad0((ayb) null);
+        ad0Var.q(user);
+        imageReceiver.U(user, ad0Var, null);
+        imageReceiver.q0(bm.M(16.0f));
+        TLRPC.PhotoSize x = xf4.x(document.thumbs, 120, false, null, false);
+        imageReceiver2.Z(tt5.b(document), "120_120", tt5.c(x, document), "120_120", ls3.d(document.thumbs, eyb.U6, 0.35f, false), 0L, null, null, 0);
+        this.h = new vub(tlc.r(user), 14.0f, null);
+    }
+
+    @Override
+    public final void a(hb9 hb9Var) {
+        this.y = hb9Var;
+        this.d.p0(hb9Var);
+        this.c.p0(hb9Var);
+    }
+
+    @Override
+    public final void b(ImageReceiver imageReceiver) {
+        this.x = false;
+        this.c.K();
+        this.d.K();
+        sv7.f(glc.t0).n(this, sv7.E1);
+        qm[] qmVarArr = this.f;
+        qm qmVar = qmVarArr[0];
+        if (qmVar != null) {
+            qmVar.o(this.y);
+        }
+        qm qmVar2 = qmVarArr[1];
+        if (qmVar2 != null) {
+            qmVar2.o(this.y);
         }
     }
 
-    public static void b(final int i, final TLRPC.User user, final TLRPC.UserFull userFull, final hv0 hv0Var) {
-        if (userFull.bot_can_manage_emoji_status) {
-            hv0Var.a(Boolean.FALSE, "allowed");
+    @Override
+    public final void c(ImageReceiver imageReceiver) {
+        this.x = true;
+        this.c.I();
+        this.d.I();
+        sv7.f(glc.t0).b(this, sv7.E1);
+        qm[] qmVarArr = this.f;
+        qm qmVar = qmVarArr[0];
+        if (qmVar != null) {
+            qmVar.b(this.y);
+        }
+        qm qmVar2 = qmVarArr[1];
+        if (qmVar2 != null) {
+            qmVar2.b(this.y);
+        }
+    }
+
+    public final void d() {
+        qm qmVar;
+        TLRPC.TL_messages_stickerSet n0 = qy6.d0(glc.t0).n0(new TLRPC.TL_inputStickerSetEmojiDefaultStatuses(), false);
+        if (n0 != null && !n0.documents.isEmpty()) {
+            TLRPC.Document document = n0.documents.get((int) Math.floor(Math.random() * n0.documents.size()));
+            int i = 1 - this.e;
+            this.e = i;
+            qm[] qmVarArr = this.f;
+            qm qmVar2 = qmVarArr[i];
+            if (qmVar2 != null) {
+                qmVar2.o(this.y);
+            }
+            qmVarArr[this.e] = qm.l(glc.t0, 9, document);
+            qmVarArr[this.e].setColorFilter(new PorterDuffColorFilter(eyb.v0(null, eyb.xi, false), PorterDuff.Mode.SRC_IN));
+            if (this.x && (qmVar = qmVarArr[this.e]) != null) {
+                qmVar.b(this.y);
+            }
+            bm.g3(new ula(this, (byte) 0), 2500L);
             return;
         }
-        Context X = bm.X(LaunchActivity.I1);
-        if (X == null) {
-            X = a.b;
-        }
-        final Context context = X;
-        TLRPC.User f = dlc.h(i).f();
-        final boolean[] zArr = new boolean[1];
-        final boolean[] zArr2 = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
-        ula ulaVar = new ula(f);
-        int i2 = cyb.F5;
-        int v0 = cyb.v0(null, i2, false);
-        de deVar = alertDialog$Builder.a;
-        deVar.c0 = ulaVar;
-        deVar.d0 = v0;
-        deVar.e0 = -1;
-        alertDialog$Builder.m(i2, null);
-        alertDialog$Builder.a.U = bm.V2(hi6.a0(null, null, 2131753075, rlc.r(user), rlc.r(user)));
-        alertDialog$Builder.j(hi6.M0(2131753077, null), new vd() {
-            @Override
-            public final void o(de deVar2, int i3) {
-                int i4 = i;
-                boolean p = dlc.h(i4).p();
-                boolean[] zArr3 = zArr2;
-                boolean[] zArr4 = zArr;
-                hv0 hv0Var2 = hv0Var;
-                if (!p) {
-                    new rt8(new e(null), 12, false).show();
-                    if (!zArr3[0] && !zArr4[0]) {
-                        zArr4[0] = true;
-                        hv0Var2.a(Boolean.TRUE, "cancelled");
-                        return;
-                    }
-                    return;
-                }
-                zArr3[0] = true;
-                TLRPC.User user2 = user;
-                vla.e(context, i4, user2.id);
-                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
-                toggleuseremojistatuspermission.bot = lj7.s1(i4).q1(user2);
-                toggleuseremojistatuspermission.enabled = true;
-                ConnectionsManager.getInstance(i4).sendRequest(toggleuseremojistatuspermission, new hw8(zArr4, hv0Var2, userFull));
-            }
-        });
-        alertDialog$Builder.g(hi6.M0(2131753076, null), null);
-        de deVar2 = alertDialog$Builder.a;
-        deVar2.show();
-        deVar2.setOnDismissListener(new e33(zArr2, zArr, context, i, user, hv0Var));
+        this.w = true;
     }
 
-    public static void c() {
-        Context context = a.b;
-        if (context != null) {
-            for (int i = 0; i < 4; i++) {
-                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
-            }
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == sv7.D0 && this.w && this.x) {
+            this.w = false;
+            d();
         }
     }
 
-    public static boolean d(Activity activity, int i, long j) {
-        if (activity == null) {
-            return false;
+    @Override
+    public final void draw(Canvas canvas) {
+        int i;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        qm qmVar;
+        qm qmVar2;
+        int i2;
+        Rect bounds = getBounds();
+        int v0 = eyb.v0(null, eyb.X5, false);
+        Paint paint = this.a;
+        if (paint.getColor() != v0) {
+            paint.setColor(v0);
         }
-        return d37.v("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
-    }
-
-    public static void e(Context context, int i, long j) {
-        if (context == null) {
+        Paint paint2 = this.b;
+        if (paint2.getColor() != v0) {
+            paint2.setColor(v0);
+        }
+        boolean z = this.r;
+        if (z) {
+            i = 48;
+        } else {
+            i = 28;
+        }
+        float M = (bm.M((i + 38) + 6.66f) + this.h.c) / 2.0f;
+        float M2 = bm.M(32.0f) / 2.0f;
+        RectF rectF = this.n;
+        rectF.set(bounds.centerX() - M, bounds.centerY() - M2, bounds.centerX() + M, bounds.centerY() + M2);
+        canvas.drawRoundRect(rectF, M2, M2, paint);
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.i0(rectF.left, rectF.top, bm.M(32.0f), bm.M(32.0f));
+        imageReceiver.h(canvas, null);
+        this.h.c(bm.M(36.0f) + rectF.left, rectF.centerY(), 1.0f, eyb.v0(null, eyb.A6, false), canvas);
+        if (z) {
+            float M3 = rectF.right - bm.M(22.66f);
+            canvas.drawCircle(M3, rectF.centerY(), bm.M(24.0f), paint2);
+            ImageReceiver imageReceiver2 = this.d;
+            imageReceiver2.i0(M3 - bm.M(16.0f), rectF.centerY() - bm.M(16.0f), bm.M(32.0f), bm.M(32.0f));
+            imageReceiver2.h(canvas, null);
             return;
         }
-        SharedPreferences.Editor edit = context.getSharedPreferences("botemojistatus_" + i, 0).edit();
-        edit.putBoolean("requested_" + j, true).apply();
+        float e = this.s.e(false, this.e);
+        canvas.save();
+        canvas.translate((int) (rectF.right - bm.M(30.66f)), (int) (rectF.centerY() - bm.M(12.0f)));
+        int i3 = (e > 1.0f ? 1 : (e == 1.0f ? 0 : -1));
+        int i4 = -1;
+        qm[] qmVarArr = this.f;
+        if (i3 < 0 && (qmVar2 = qmVarArr[0]) != null) {
+            canvas.save();
+            f = 24.0f;
+            if (this.e == 0) {
+                i2 = -1;
+            } else {
+                i2 = 1;
+            }
+            canvas.translate(0.0f, i2 * bm.M(9.0f) * e);
+            float f5 = 1.0f - e;
+            f2 = 1.0f;
+            float f6 = (f5 * 0.4f) + 0.6f;
+            f3 = 12.0f;
+            f4 = 255.0f;
+            canvas.scale(f6, f6, bm.M(12.0f), bm.M(12.0f));
+            qmVar2.setBounds(0, 0, bm.M(24.0f), bm.M(24.0f));
+            qmVar2.setAlpha((int) (f5 * 255.0f));
+            qmVar2.draw(canvas);
+            canvas.restore();
+        } else {
+            f = 24.0f;
+            f2 = 1.0f;
+            f3 = 12.0f;
+            f4 = 255.0f;
+        }
+        if (e > 0.0f && (qmVar = qmVarArr[1]) != null) {
+            canvas.save();
+            if (this.e != 1) {
+                i4 = 1;
+            }
+            canvas.translate(0.0f, (f2 - e) * bm.M(9.0f) * i4);
+            float f7 = (0.4f * e) + 0.6f;
+            canvas.scale(f7, f7, bm.M(f3), bm.M(f3));
+            qmVar.setBounds(0, 0, bm.M(f), bm.M(f));
+            qmVar.setAlpha((int) (e * f4));
+            qmVar.draw(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
     }
 
-    public static void f(final int i, final TLRPC.User user, long j, final int i2, final hv0 hv0Var) {
-        TLRPC.Document e = qm.e(i, j);
-        if (e != null) {
-            g(i, user, e, i2, new nla(hv0Var, e, (byte) 1));
-        } else {
-            qm.g(i).b(j, new nm() {
-                @Override
-                public final void a(TLRPC.Document document) {
-                    bm.f3(new q01(i, user, document, i2, hv0Var));
-                }
-            });
-        }
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public static void g(int i, TLRPC.User user, TLRPC.Document document, int i2, xmc xmcVar) {
-        SpannableStringBuilder V2;
-        if (document instanceof TLRPC.TL_documentEmpty) {
-            xmcVar.a("SUGGESTED_EMOJI_INVALID");
-            return;
-        }
-        Context X = bm.X(LaunchActivity.I1);
-        if (X == null) {
-            X = a.b;
-        }
-        ConnectionsManager.getInstance(i).getCurrentTime();
-        TLRPC.User f = dlc.h(i).f();
-        boolean[] zArr = new boolean[1];
-        boolean[] zArr2 = new boolean[1];
-        if (i2 > 0) {
-            int i3 = i2 / 86400;
-            int i4 = i2 - (86400 * i3);
-            int i5 = i4 / 3600;
-            int round = Math.round((i4 - (i5 * 3600)) / 60.0f);
-            StringBuilder sb = new StringBuilder();
-            if (i3 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(hi6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
-            }
-            if (i5 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(hi6.G(i5, "BotEmojiStatusSetRequestForHour", new Object[0]));
-            }
-            if (round > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(hi6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
-            }
-            V2 = bm.V2(hi6.a0(null, null, 2131753072, rlc.r(user), sb));
-        } else {
-            V2 = bm.V2(hi6.a0(null, null, 2131753073, rlc.r(user)));
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
-        ula ulaVar = new ula(f, document);
-        int i6 = cyb.F5;
-        int v0 = cyb.v0(null, i6, false);
-        de deVar = alertDialog$Builder.a;
-        deVar.c0 = ulaVar;
-        deVar.d0 = v0;
-        deVar.e0 = -1;
-        alertDialog$Builder.m(i6, null);
-        alertDialog$Builder.a.U = V2;
-        alertDialog$Builder.j(hi6.M0(2131753078, null), new zn0(i, zArr2, document, i2, zArr, xmcVar));
-        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
-        de deVar2 = alertDialog$Builder.a;
-        deVar2.show();
-        deVar2.setOnDismissListener(new xf(zArr2, zArr, xmcVar, (byte) 7));
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public vla(TLRPC.User user) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.c = imageReceiver;
+        this.d = new ImageReceiver(null);
+        this.e = 1;
+        this.f = new qm[2];
+        this.n = new RectF();
+        this.s = new gn(new ula(this, (byte) 1), 320L, f73.h, 0);
+        this.r = false;
+        int i = eyb.X5;
+        paint.setColor(eyb.v0(null, i, false));
+        paint2.setColor(eyb.v0(null, i, false));
+        paint2.setShadowLayer(bm.M(2.33f), 0.0f, bm.M(2.0f), eyb.p1(0.18f, -16777216));
+        ad0 ad0Var = new ad0((ayb) null);
+        ad0Var.q(user);
+        imageReceiver.U(user, ad0Var, null);
+        imageReceiver.q0(bm.M(16.0f));
+        d();
+        this.h = new vub(tlc.r(user), 14.0f, null);
     }
 }

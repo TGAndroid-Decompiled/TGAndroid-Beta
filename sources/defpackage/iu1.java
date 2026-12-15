@@ -3,46 +3,46 @@ package defpackage;
 import org.telegram.tgnet.TLRPC;
 public final class iu1 implements Runnable {
     public final byte a;
-    public final ab7 b;
+    public final bb7 b;
 
-    public iu1(qga qgaVar, ab7 ab7Var) {
+    public iu1(rga rgaVar, bb7 bb7Var) {
         this.a = (byte) 2;
-        this.b = ab7Var;
+        this.b = bb7Var;
     }
 
     @Override
     public final void run() {
         TLRPC.Message message;
         byte b = this.a;
-        ab7 ab7Var = this.b;
+        bb7 bb7Var = this.b;
         switch (b) {
             case 0:
-                ab7Var.q = false;
+                bb7Var.q = false;
                 return;
             case 1:
-                adc.f(ab7Var);
+                cdc.f(bb7Var);
                 return;
             case 2:
-                if (ab7Var != null && (message = ab7Var.k) != null) {
+                if (bb7Var != null && (message = bb7Var.k) != null) {
                     message.reqId = 0;
                     return;
                 }
                 return;
             case 3:
-                x50 x50Var = (x50) cyb.Y4.remove(ab7Var);
+                x50 x50Var = (x50) eyb.Y4.remove(bb7Var);
                 if (x50Var != null) {
                     x50Var.i = null;
                     return;
                 }
                 return;
             default:
-                rv7.f(ab7Var.K1).k(118, ab7Var);
+                sv7.f(bb7Var.K1).k(118, bb7Var);
                 return;
         }
     }
 
-    public iu1(ab7 ab7Var, byte b) {
+    public iu1(bb7 bb7Var, byte b) {
         this.a = b;
-        this.b = ab7Var;
+        this.b = bb7Var;
     }
 }

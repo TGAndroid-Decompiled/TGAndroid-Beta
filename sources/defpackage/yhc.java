@@ -1,147 +1,41 @@
 package defpackage;
 
-import android.content.Context;
 import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.net.Uri;
+import android.os.Build;
+import android.os.Trace;
 import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class yhc extends gdf {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
+public abstract class yhc {
+    public static final idf a;
+    public static final ep6 b;
 
     static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
-    }
-
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
-    }
-
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
-        }
-    }
-
-    @Override
-    public final Typeface a(Context context, zr4 zr4Var, Resources resources, int i) {
-        Object obj;
-        as4[] as4VarArr;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            for (as4 as4Var : zr4Var.a) {
-                int i2 = as4Var.f;
-                File c2 = hdf.c(context);
-                if (c2 != null) {
-                    try {
-                        if (hdf.a(c2, resources, i2)) {
-                            try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                    break;
-                                }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, as4Var.e, as4Var.b, as4Var.c)) {
-                            }
-                        }
-                    } finally {
-                        c2.delete();
-                    }
-                }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
-                }
-            }
-            return g(obj);
-        }
-        return null;
-    }
-
-    @Override
-    public final Typeface b(Context context, ds4[] ds4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            int i2 = 0;
-            lva lvaVar = new lva(0);
-            int length = ds4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    ds4 ds4Var = ds4VarArr[i2];
-                    Uri uri = ds4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) lvaVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = hdf.d(context, uri);
-                        lvaVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, ds4Var.b, ds4Var.c, ds4Var.d)) {
-                        break;
-                    }
-                    i2++;
+        ycf.a("TypefaceCompat static init");
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            a = new idf();
+        } else if (i >= 28) {
+            a = new bic();
+        } else if (i >= 26) {
+            a = new bic();
+        } else {
+            if (i >= 24) {
+                if (aic.c == null) {
+                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
                 } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
-                    }
+                    a = new idf();
                 }
             }
+            a = new idf();
         }
-        return null;
+        b = new ep6(16);
+        Trace.endSection();
+    }
+
+    public static android.graphics.Typeface a(android.content.Context r14, defpackage.zr4 r15, android.content.res.Resources r16, int r17, java.lang.String r18, int r19, int r20, defpackage.ir r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yhc.a(android.content.Context, zr4, android.content.res.Resources, int, java.lang.String, int, int, ir):android.graphics.Typeface");
+    }
+
+    public static String b(Resources resources, int i, String str, int i2, int i3) {
+        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

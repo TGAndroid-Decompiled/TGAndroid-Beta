@@ -16,28 +16,28 @@ public final class n20 implements Runnable {
     @Override
     public final void run() {
         FrameLayout frameLayout;
-        yxb yxbVar;
+        ayb aybVar;
         byte b = this.a;
         TLRPC.TL_error tL_error = this.c;
         p30 p30Var = this.b;
         switch (b) {
             case 0:
                 frameLayout = (FrameLayout) p30Var.b;
-                yxbVar = p30Var.H0;
+                aybVar = p30Var.H0;
                 break;
             case 1:
                 frameLayout = (FrameLayout) p30Var.b;
-                yxbVar = p30Var.H0;
+                aybVar = p30Var.H0;
                 break;
             case 2:
                 frameLayout = (FrameLayout) p30Var.b;
-                yxbVar = p30Var.H0;
+                aybVar = p30Var.H0;
                 break;
             default:
                 frameLayout = (FrameLayout) p30Var.b;
-                yxbVar = p30Var.H0;
+                aybVar = p30Var.H0;
                 break;
         }
-        ct8.v(frameLayout, yxbVar, tL_error, false);
+        dt8.v(frameLayout, aybVar, tL_error, false);
     }
 }

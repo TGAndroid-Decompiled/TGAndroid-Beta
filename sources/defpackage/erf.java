@@ -1,13 +1,12 @@
 package defpackage;
 public final class erf {
-    public final Throwable a;
+    public final elf a;
+    public final Long b;
+    public final gsf c;
 
-    static {
-        new erf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
-    }
-
-    public erf(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public erf(byd bydVar) {
+        this.a = (elf) bydVar.b;
+        this.b = (Long) bydVar.c;
+        this.c = (gsf) bydVar.d;
     }
 }

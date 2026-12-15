@@ -1,13 +1,8 @@
 package defpackage;
-public final class bm8 extends ve3 {
-    public final cm8 F;
+public final class bm8 {
+    public final float a;
 
-    public bm8(cm8 cm8Var) {
-        this.F = cm8Var;
-    }
-
-    @Override
-    public final void P(eh9 eh9Var) {
-        this.F.invalidate();
+    public bm8(float f) {
+        this.a = f;
     }
 }

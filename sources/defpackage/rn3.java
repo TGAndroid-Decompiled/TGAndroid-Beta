@@ -1,7 +1,7 @@
 package defpackage;
 public final class rn3 {
-    public eh9 a;
-    public eh9 b;
+    public fh9 a;
+    public fh9 b;
     public int c;
     public int d;
     public int e;

@@ -1,18 +1,17 @@
 package defpackage;
+public final class kef implements gz7 {
+    public static final kef a = new Object();
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-public abstract class kef {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            wta.u(window);
-        } else if (i >= 30) {
-            wta.t(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

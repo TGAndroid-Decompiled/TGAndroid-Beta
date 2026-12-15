@@ -1,39 +1,23 @@
 package defpackage;
-public final class dqb {
-    public char a;
-    public String b;
-    public int c;
-    public int d;
+public abstract class dqb extends rz2 implements rw4 {
+    private final int arity;
 
-    public static void c(char c) {
-        throw new RuntimeException("Unexpected char '" + c + "'.");
+    public dqb(int i, qz2 qz2Var) {
+        super(qz2Var);
+        this.arity = i;
     }
 
-    public final float a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dqb.a():float");
+    @Override
+    public int getArity() {
+        return this.arity;
     }
 
-    public final char b() {
-        int i = this.c;
-        int i2 = this.d;
-        if (i < i2) {
-            i++;
-            this.c = i;
+    @Override
+    public String toString() {
+        if (getCompletion() == null) {
+            sh9.a.getClass();
+            return th9.a(this);
         }
-        if (i == i2) {
-            return (char) 0;
-        }
-        return this.b.charAt(i);
-    }
-
-    public final void d() {
-        while (true) {
-            int i = this.c;
-            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
-                this.a = b();
-            } else {
-                return;
-            }
-        }
+        return super.toString();
     }
 }

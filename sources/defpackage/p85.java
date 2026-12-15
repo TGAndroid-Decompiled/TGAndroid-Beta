@@ -1,53 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.ui.Wallet.c;
-public final class p85 implements Runnable, nv7 {
-    public boolean a;
-    public final rv7 b;
-    public final no6 c;
-    public final c d;
+public final class p85 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final String c;
+    public final long d;
+    public final String e;
+    public final byte[] f;
+    public final smc h;
+    public final c n;
 
-    public p85(rv7 rv7Var, no6 no6Var, c cVar) {
-        this.b = rv7Var;
-        this.c = no6Var;
-        this.d = cVar;
-    }
-
-    public final void a() {
-        if (!this.a) {
-            c cVar = this.d;
-            if (cVar.e != null) {
-                ArrayList arrayList = cVar.K;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    if (((x85) obj).d) {
-                        return;
-                    }
-                }
-                run();
-            }
-        }
+    public p85(c cVar, String str, long j, String str2, byte[] bArr, smc smcVar) {
+        this.n = cVar;
+        this.c = str;
+        this.d = j;
+        this.e = str2;
+        this.f = bArr;
+        this.h = smcVar;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.e4) {
-            a();
-        }
-    }
-
-    @Override
-    public final void run() {
+    public final synchronized void run() {
         if (this.a) {
             return;
         }
-        this.a = true;
-        bm.r(this);
-        this.b.n(this, rv7.e4);
-        this.c.run();
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new xg2(this, this.h, (byte) 19));
     }
 }

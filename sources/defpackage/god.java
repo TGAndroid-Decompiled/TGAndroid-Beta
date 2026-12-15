@@ -1,36 +1,54 @@
 package defpackage;
 
 import java.util.Iterator;
-public final class god extends knd {
-    public final transient ood r;
-    public final transient lod s;
+import java.util.Map;
+public final class god extends mnd {
+    public final transient and r;
+    public final transient Object[] s;
+    public final transient int w;
 
-    public god(ood oodVar, lod lodVar) {
+    public god(and andVar, Object[] objArr, int i) {
         super((byte) 2);
-        this.r = oodVar;
-        this.s = lodVar;
+        this.r = andVar;
+        this.s = objArr;
+        this.w = i;
     }
 
     @Override
     public final boolean contains(Object obj) {
-        if (this.r.get(obj) != null) {
-            return true;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
         }
         return false;
     }
 
     @Override
     public final Iterator iterator() {
-        return this.s.listIterator(0);
+        mmd mmdVar = this.n;
+        if (mmdVar == null) {
+            mmdVar = new cod(this);
+            this.n = mmdVar;
+        }
+        return mmdVar.listIterator(0);
     }
 
     @Override
     public final int p(Object[] objArr) {
-        return this.s.p(objArr);
+        mmd mmdVar = this.n;
+        if (mmdVar == null) {
+            mmdVar = new cod(this);
+            this.n = mmdVar;
+        }
+        return mmdVar.p(objArr);
     }
 
     @Override
     public final int size() {
-        return this.r.h;
+        return this.w;
     }
 }

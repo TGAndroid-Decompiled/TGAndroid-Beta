@@ -1,17 +1,54 @@
 package defpackage;
-public final class f9c extends y06 {
-    public final z9c T;
 
-    public f9c(z9c z9cVar, y9c y9cVar) {
-        super(y9cVar);
-        this.T = z9cVar;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class f9c extends ob6 {
+    public boolean I;
+    public final bac J;
+
+    public f9c(bac bacVar) {
+        this.J = bacVar;
     }
 
     @Override
-    public final boolean r() {
-        if (this.T.y > 0) {
-            return true;
+    public final void a0(yj2 yj2Var, ch9 ch9Var) {
+        boolean z = o21.a;
+        try {
+            super.a0(yj2Var, ch9Var);
+        } catch (IndexOutOfBoundsException e) {
+            cg4.g(e, true);
+            bm.f3(new fub(this, (byte) 16));
         }
-        return false;
+    }
+
+    @Override
+    public final void a1(View view, View view2, int i, int i2) {
+        this.I = true;
+        super.a1(view, view2, i, i2);
+        this.I = false;
+    }
+
+    @Override
+    public final void g1(int i, int i2) {
+        if (this.I) {
+            i2 -= this.J.O.getPaddingTop();
+        }
+        super.g1(i, i2);
+    }
+
+    @Override
+    public final int n0(int r17, defpackage.yj2 r18, defpackage.ch9 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f9c.n0(int, yj2, ch9):int");
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+        if (this.J.y > 0 && i == 1) {
+            super.u0(recyclerView, ch9Var, i);
+            return;
+        }
+        qb6 qb6Var = new qb6(recyclerView.getContext(), 0);
+        qb6Var.a = i;
+        v0(qb6Var);
     }
 }

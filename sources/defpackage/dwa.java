@@ -1,61 +1,99 @@
 package defpackage;
-public final class dwa extends zh0 {
-    public final int F;
-    public final hs4 G;
-    public long H;
-    public boolean I;
 
-    public dwa(ca3 ca3Var, ia3 ia3Var, hs4 hs4Var, int i, Object obj, long j, long j2, long j3, int i2, hs4 hs4Var2) {
-        super(ca3Var, ia3Var, hs4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = hs4Var2;
+import java.util.List;
+public final class dwa implements cb4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public int d;
+    public byte e;
+    public eb4 f;
+    public fcc g;
+
+    public dwa(int i, int i2, String str) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
     }
 
     @Override
-    public final void a() {
-        v1a[] v1aVarArr;
-        xbb xbbVar = this.r;
-        vj2 vj2Var = this.y;
-        vj2Var.getClass();
-        int i = 0;
-        for (v1a v1aVar : (v1a[]) vj2Var.c) {
-            if (v1aVar.I != 0) {
-                v1aVar.I = 0L;
-                v1aVar.C = true;
+    public final int b(db4 db4Var, e31 e31Var) {
+        byte b = this.e;
+        if (b != 1) {
+            if (b == 2) {
+                return -1;
             }
+            trb.a();
+            return 0;
         }
-        dcc P = vj2Var.P(this.F);
-        P.g(this.G);
-        try {
-            long open = xbbVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            yd3 yd3Var = new yd3(xbbVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i != -1) {
-                    this.H = j + i;
-                    i = P.f(yd3Var, Integer.MAX_VALUE, true);
-                } else {
-                    P.a(this.h, 1, (int) j, 0, null);
-                    qse.a(xbbVar);
-                    this.I = true;
-                    return;
-                }
-            }
-        } catch (Throwable th) {
-            qse.a(xbbVar);
-            throw th;
+        fcc fccVar = this.g;
+        fccVar.getClass();
+        int f = fccVar.f(db4Var, 1024, true);
+        if (f == -1) {
+            this.e = (byte) 2;
+            this.g.a(0L, 1, this.d, 0, null);
+            this.d = 0;
+            return 0;
         }
+        this.d += f;
+        return 0;
     }
 
     @Override
-    public final boolean d() {
-        return this.I;
+    public final boolean c(db4 db4Var) {
+        boolean z;
+        int i = this.b;
+        int i2 = this.a;
+        if (i2 != -1 && i != -1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m7f.p(z);
+        t68 t68Var = new t68(i);
+        ((yd3) db4Var).f(t68Var.a, 0, i, false);
+        if (t68Var.H() == i2) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void c() {
+    public final void d(long j, long j2) {
+        if (j != 0 && this.e != 1) {
+            return;
+        }
+        this.e = (byte) 1;
+        this.d = 0;
+    }
+
+    @Override
+    public final List e() {
+        xu5 xu5Var = zu5.b;
+        return ji9.e;
+    }
+
+    @Override
+    public final void f(eb4 eb4Var) {
+        this.f = eb4Var;
+        fcc m0 = eb4Var.m0(1024, 4);
+        this.g = m0;
+        hs4 hs4Var = new hs4();
+        String str = this.c;
+        hs4Var.r = um7.n(str);
+        hs4Var.s = um7.n(str);
+        l4c.v(hs4Var, m0);
+        this.f.C();
+        this.f.w0(new Object());
+        this.e = (byte) 1;
+    }
+
+    @Override
+    public final cb4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

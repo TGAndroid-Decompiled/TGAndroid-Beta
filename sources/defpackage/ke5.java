@@ -1,39 +1,42 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class ke5 extends xm8 {
-    public final uf5 T;
+import android.widget.LinearLayout;
+import org.telegram.ui.LaunchActivity;
+public final class ke5 extends LinearLayout {
+    public boolean a;
+    public final py7 b;
+    public final ge5 c;
+    public final he5 d;
 
-    public ke5(uf5 uf5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = uf5Var;
+    public ke5(LaunchActivity launchActivity, py7 py7Var, ge5 ge5Var, he5 he5Var) {
+        super(launchActivity);
+        this.b = py7Var;
+        this.c = ge5Var;
+        this.d = he5Var;
+        this.a = false;
     }
 
     @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        uf5 uf5Var = this.T;
-        sd5 sd5Var = uf5Var.h1;
-        ud5 ud5Var = uf5Var.o4;
-        if (f > 0.0f) {
-            float x = uf5Var.b.getX() + ud5Var.getX();
-            float y = uf5Var.b.getY() + ud5Var.getY();
-            RectF rectF = bm.P;
-            rectF.set(x, y, sd5Var.getMeasuredWidth() + x, sd5Var.getMeasuredHeight() + y);
-            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-            canvas.translate(x, y);
-            ud5Var.draw(canvas);
-            canvas.restore();
-        }
+    public final void onMeasure(int i, int i2) {
+        this.a = true;
+        py7 py7Var = this.b;
+        py7Var.setItemCount(5);
+        ge5 ge5Var = this.c;
+        ge5Var.setItemCount(5);
+        he5 he5Var = this.d;
+        he5Var.setItemCount(5);
+        py7Var.getLayoutParams().height = bm.M(54.0f) * 5;
+        ge5Var.getLayoutParams().height = bm.M(54.0f) * 5;
+        he5Var.getLayoutParams().height = bm.M(54.0f) * 5;
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
     @Override
-    public final void f() {
-        sd5 sd5Var = this.T.h1;
-        super.f();
-        for (int i = 0; i < sd5Var.getChildCount(); i++) {
-            sd5Var.getChildAt(i).invalidate();
+    public final void requestLayout() {
+        if (this.a) {
+            return;
         }
+        super.requestLayout();
     }
 }

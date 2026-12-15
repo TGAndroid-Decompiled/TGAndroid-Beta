@@ -2,7 +2,7 @@ package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class la1 extends ug9 {
+public final class la1 extends vg9 {
     public boolean a;
     public final wa1 b;
 
@@ -29,11 +29,11 @@ public final class la1 extends ug9 {
             }
         }
         if (i2 != 0 && this.a) {
-            vt4 vt4Var = wa1Var.f;
+            wt4 wt4Var = wa1Var.f;
             if (i2 < 0) {
                 z = true;
             }
-            vt4Var.e(z, true);
+            wt4Var.e(z, true);
         }
         this.a = true;
     }

@@ -1,44 +1,44 @@
 package defpackage;
-public final class ppe extends gqe {
-    public final int d;
-    public final int e;
+public final class ppe extends nuf {
+    private static final ppe zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
+    private int zzj;
+    private int zzk;
+    private int zzl;
+    private int zzm;
+    private int zzn;
+    private int zzo;
+    private boolean zzp;
 
-    public ppe(byte[] bArr, int i, int i2) {
-        super(bArr);
-        gqe.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        ?? nufVar = new nuf();
+        zzb = nufVar;
+        nuf.e(ppe.class, nufVar);
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ps9.j(i, "Index < 0: "));
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new muf(zzb);
+                }
+                return new nuf();
             }
-            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
+            return new kwf(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", aif.h, "zzh", glf.h, "zzi", wle.e, "zzj", wtf.f, "zzk", uuf.n, "zzl", in7.f, "zzm", "zzn", "zzo", "zzp"});
         }
-        return this.b[this.d + i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
-    }
-
-    @Override
-    public final int k() {
-        return this.e;
-    }
-
-    @Override
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        return (byte) 1;
     }
 }

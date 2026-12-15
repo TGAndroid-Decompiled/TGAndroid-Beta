@@ -20,16 +20,16 @@ public final class o22 {
                 p22Var.g(canvas, rectF);
                 return;
             case 1:
-                dg9 dg9Var = (dg9) p22Var.y;
-                int width = dg9Var.getWidth();
-                int height = dg9Var.getHeight();
-                if ((dg9Var.getParent() instanceof ViewGroup) && ((ViewGroup) dg9Var.getParent()).getClipChildren()) {
+                eg9 eg9Var = (eg9) p22Var.y;
+                int width = eg9Var.getWidth();
+                int height = eg9Var.getHeight();
+                if ((eg9Var.getParent() instanceof ViewGroup) && ((ViewGroup) eg9Var.getParent()).getClipChildren()) {
                     canvas.clipRect(0, 0, width, height);
                 }
-                if (dg9Var.getClipToPadding()) {
-                    canvas.clipRect(dg9Var.getPaddingLeft(), dg9Var.getPaddingTop(), width - dg9Var.getPaddingRight(), height - dg9Var.getPaddingBottom());
+                if (eg9Var.getClipToPadding()) {
+                    canvas.clipRect(eg9Var.getPaddingLeft(), eg9Var.getPaddingTop(), width - eg9Var.getPaddingRight(), height - eg9Var.getPaddingBottom());
                 }
-                dg9Var.e(canvas, rectF);
+                eg9Var.e(canvas, rectF);
                 return;
             default:
                 p22Var.f(canvas, rectF);

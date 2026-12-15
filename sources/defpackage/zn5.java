@@ -1,34 +1,35 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
+import j$.util.Objects;
 public final class zn5 {
-    public final yn5 a;
-    public final HashMap b;
-    public final ArrayList c;
-    public String d;
+    public final is4 a;
+    public final String b;
+    public final String c;
 
-    public zn5(yn5 yn5Var, String str, Uri uri, int i) {
-        this.a = yn5Var;
-        HashMap hashMap = new HashMap();
-        this.b = hashMap;
-        hashMap.put(str, uri);
-        this.d = str;
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        if (i != -1) {
-            arrayList.add(Integer.valueOf(i));
+    public zn5(is4 is4Var, String str, String str2) {
+        hs4 a = is4Var.a();
+        a.a = null;
+        a.l = null;
+        this.a = new is4(a);
+        this.b = str;
+        this.c = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof zn5) {
+                zn5 zn5Var = (zn5) obj;
+                if (this.a.equals(zn5Var.a) && Objects.equals(this.b, zn5Var.b) && Objects.equals(this.c, zn5Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    public final kv5 a() {
-        return kv5.q(this.b.keySet());
-    }
-
-    public final Uri b() {
-        Uri uri = (Uri) this.b.get(this.d);
-        uri.getClass();
-        return uri;
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

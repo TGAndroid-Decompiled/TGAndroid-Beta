@@ -26,13 +26,13 @@ public final class p62 implements fw2 {
                 ArrayList arrayList = (ArrayList) obj2;
                 View view = (View) obj;
                 boolean z3 = ChatAttachAlertPhotoLayout.W1;
-                if (view instanceof tg8) {
-                    tg8 tg8Var = (tg8) view;
-                    tu6 photoEntry = tg8Var.getPhotoEntry();
+                if (view instanceof ug8) {
+                    ug8 ug8Var = (ug8) view;
+                    uu6 photoEntry = ug8Var.getPhotoEntry();
                     if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
                         z = true;
                     }
-                    tg8Var.setHasSpoiler(z);
+                    ug8Var.setHasSpoiler(z);
                     return;
                 }
                 return;
@@ -40,13 +40,13 @@ public final class p62 implements fw2 {
                 ArrayList arrayList2 = (ArrayList) obj2;
                 View view2 = (View) obj;
                 boolean z4 = ChatAttachAlertPhotoLayout.W1;
-                if (view2 instanceof tg8) {
-                    tg8 tg8Var2 = (tg8) view2;
-                    tu6 photoEntry2 = tg8Var2.getPhotoEntry();
+                if (view2 instanceof ug8) {
+                    ug8 ug8Var2 = (ug8) view2;
+                    uu6 photoEntry2 = ug8Var2.getPhotoEntry();
                     if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
                         z = true;
                     }
-                    tg8Var2.setHighQuality(z);
+                    ug8Var2.setHighQuality(z);
                     return;
                 }
                 return;

@@ -1,385 +1,242 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
-public abstract class vib extends FrameLayout implements View.OnClickListener {
-    public final gn E;
-    private final Path F;
-    public Bitmap G;
-    public boolean H;
-    public tib a;
-    public tib b;
-    public um5 c;
-    public final FrameLayout d;
-    public final Matrix e;
-    public final float[] f;
-    public final ke8 h;
-    public final s83 n;
-    public ArrayList r;
-    public final Rect s;
-    public final RectF w;
-    public final Paint x;
-    public final gn y;
+import android.widget.TextView;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class vib extends wz0 implements ov7 {
+    public ha4 O1;
+    public final ax3 P1;
+    public final ax3 Q1;
+    public final FrameLayout R1;
+    public final o61 S1;
+    public boolean T1;
+    public boolean U1;
+    public m85 V1;
+    public long W1;
+    public TLRPC.WebPage X1;
+    public boolean Y1;
+    public int Z1;
+    public String a2;
+    public final rib b2;
+    public Pattern c2;
+    public boolean d2;
+    public boolean e2;
+    public boolean f2;
 
-    public vib(Context context, ke8 ke8Var, s83 s83Var) {
-        super(context);
-        this.a = null;
-        this.b = null;
-        this.c = null;
-        this.e = new Matrix();
-        this.f = new float[2];
-        this.s = new Rect();
-        this.w = new RectF();
-        Paint paint = new Paint(1);
-        this.x = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint.setColor(-1);
-        this.F = new Path();
-        this.H = false;
-        this.h = ke8Var;
-        this.n = s83Var;
-        this.y = new gn(ke8Var, 0L, 120L, new LinearInterpolator());
-        this.E = new gn(ke8Var, 0L, 360L, f73.h);
-        setClipChildren(false);
+    public vib(Context context, er5 er5Var, mlb mlbVar, m85 m85Var) {
+        super(context, null, true, true, 2, er5Var);
+        this.b2 = new rib(this, (byte) 0);
+        this.V1 = m85Var;
+        G();
+        O0();
+        this.y1 = bm.M(4.0f);
+        this.z1 = bm.M(-15.0f);
+        ax3 ax3Var = new ax3(context, ii6.M0(2131744189, null), true, false, -1, er5Var);
+        this.P1 = ax3Var;
+        ax3Var.d(new rib(this, (byte) 1));
+        zw3 zw3Var = ax3Var.d;
+        zw3Var.setHandlesColor(-12476440);
+        zw3Var.setCursorColor(-11230757);
+        zw3Var.setText("https://");
+        zw3Var.setSelection(8);
+        TextView textView = new TextView(getContext());
+        textView.setTextSize(1, 12.0f);
+        textView.setTypeface(bm.o());
+        textView.setText(ii6.M0(2131747077, null));
+        textView.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
+        textView.setGravity(17);
+        int i = eyb.i6;
+        int u0 = eyb.u0(i, this.H0);
+        gzb.X(textView, i, er5Var);
+        int M = bm.M(6.0f);
+        int p1 = eyb.p1(0.12f, u0);
+        int p12 = eyb.p1(0.15f, u0);
+        xv9 g0 = eyb.g0(M, M, M, M, p1, p12, p12);
+        czb K = gzb.K(0.12f, i);
+        czb K2 = gzb.K(0.15f, i);
+        textView.setBackground(g0);
+        gzb.j(textView, g0, K, K2, er5Var);
+        t9f.b(textView, 0.1f, 1.5f);
+        ax3Var.addView(textView, j3f.d(-2, 26.0f, 21, 0.0f, 4.0f, 24.0f, 3.0f));
+        teb tebVar = new teb(this, textView, (byte) 22);
+        textView.setOnClickListener(new ly8(this, tebVar, (byte) 28));
+        tebVar.run();
+        zw3Var.addTextChangedListener(new b00(this, tebVar, (byte) 14));
+        ax3 ax3Var2 = new ax3(context, ii6.M0(2131744193, null), true, false, -1, er5Var);
+        this.Q1 = ax3Var2;
+        ax3Var2.d(new rib(this, (byte) 1));
         FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        addView(frameLayout);
-        setLayerType(2, null);
+        this.R1 = frameLayout;
+        o61 o61Var = new o61(er5Var, context, true);
+        this.S1 = o61Var;
+        o61Var.i(ii6.M0(2131744202, null), false, true);
+        o61Var.setOnClickListener(new qib(this, (byte) 1));
+        o61Var.setEnabled(V0(ax3Var.getText().toString()));
+        frameLayout.addView(o61Var, j3f.d(-1, 48.0f, 119, 10.0f, 10.0f, 10.0f, 10.0f));
+        this.q1 = 0.2f;
+        this.E1 = true;
+        this.O0 = true;
+        this.P0 = true;
+        sib sibVar = new sib(this);
+        sibVar.m = false;
+        sibVar.C = false;
+        sibVar.o(f73.h);
+        sibVar.n(350L);
+        this.j1.setItemAnimator(sibVar);
+        eg9 eg9Var = this.j1;
+        int i2 = this.s0;
+        eg9Var.setPadding(i2, 0, i2, 0);
+        this.j1.setOnItemClickListener(new is((ov7) this, context, (Object) mlbVar, (byte) 5));
+        ha4 ha4Var = this.O1;
+        if (ha4Var != null) {
+            ha4Var.O(false);
+        }
     }
 
-    public static ArrayList a(dib dibVar) {
-        if (dibVar != null && dibVar.T0 != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i = 0; i < dibVar.T0.size(); i++) {
-                if (((voc) dibVar.T0.get(i)).N instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
-                    arrayList.add(((voc) dibVar.T0.get(i)).N);
-                }
+    public static boolean W0(TLRPC.WebPage webPage) {
+        if (!(webPage instanceof TLRPC.TL_webPagePending)) {
+            if (!TextUtils.isEmpty(webPage.title) || !TextUtils.isEmpty(webPage.description)) {
+                return false;
             }
-            return arrayList;
+            return true;
         }
-        return null;
-    }
-
-    public abstract void b(boolean z);
-
-    public final void c(TL_stories.StoryItem storyItem, uy3 uy3Var) {
-        ArrayList<TL_stories.MediaArea> arrayList;
-        if (storyItem != null) {
-            arrayList = storyItem.media_areas;
-        } else {
-            arrayList = null;
-        }
-        d(storyItem, arrayList, uy3Var);
-    }
-
-    public final void d(TL_stories.StoryItem storyItem, ArrayList arrayList, uy3 uy3Var) {
-        FrameLayout frameLayout;
-        ckb ckbVar;
-        ArrayList arrayList2 = this.r;
-        if (arrayList != arrayList2 || (arrayList != null && arrayList2 != null && arrayList.size() != this.r.size())) {
-            um5 um5Var = this.c;
-            if (um5Var != null) {
-                um5Var.f(true);
-                this.c = null;
-            }
-            int i = 0;
-            while (true) {
-                int childCount = getChildCount();
-                frameLayout = this.d;
-                if (i >= childCount) {
-                    break;
-                }
-                View childAt = getChildAt(i);
-                if (childAt != frameLayout) {
-                    removeView(childAt);
-                    i--;
-                }
-                i++;
-            }
-            this.b = null;
-            this.E.e(true, 0.0f);
-            invalidate();
-            b(false);
-            this.r = arrayList;
-            if (arrayList == null) {
-                return;
-            }
-            this.H = false;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TL_stories.MediaArea mediaArea = (TL_stories.MediaArea) arrayList.get(i2);
-                if (mediaArea != null && mediaArea.coordinates != null) {
-                    if (mediaArea instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
-                        ckb ckbVar2 = new ckb(getContext(), this, (TL_stories.TL_mediaAreaSuggestedReaction) mediaArea, uy3Var);
-                        if (storyItem != null) {
-                            ckbVar2.c(storyItem.views, false);
-                        }
-                        r9f.a(ckbVar2);
-                        ckbVar = ckbVar2;
-                    } else if (mediaArea instanceof TL_stories.TL_mediaAreaWeather) {
-                        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = (TL_stories.TL_mediaAreaWeather) mediaArea;
-                        ?? tLObject = new TLObject();
-                        tLObject.c = tL_mediaAreaWeather.emoji;
-                        tLObject.d = (float) tL_mediaAreaWeather.temperature_c;
-                        ek6 ek6Var = new ek6(getContext(), bm.p);
-                        ek6Var.setMaxWidth(bm.q.x);
-                        ek6Var.setIsVideo(true);
-                        ek6Var.d(dlc.t0, tLObject.c);
-                        ek6Var.setText(tLObject.a());
-                        ek6Var.e(3, tL_mediaAreaWeather.color);
-                        ckbVar = new uib(getContext(), ek6Var, mediaArea);
-                    } else {
-                        ckbVar = new tib(getContext(), this.h, mediaArea);
-                    }
-                    ckbVar.setOnClickListener(this);
-                    addView(ckbVar);
-                    double d = mediaArea.coordinates.w;
-                }
-            }
-            frameLayout.bringToFront();
-        }
+        return true;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean z;
-        boolean z2;
-        Canvas canvas2;
-        RectF rectF;
-        float f;
-        float f2;
-        tib tibVar;
-        float measuredHeight;
-        boolean z3;
-        if (view == this.d) {
-            tib tibVar2 = this.b;
-            if (tibVar2 != null && tibVar2.s && !tibVar2.x) {
-                z = true;
-            } else {
-                z = false;
-            }
-            float d = this.y.d(z);
-            tib tibVar3 = this.b;
-            if (tibVar3 != null && tibVar3.x) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            float d2 = this.E.d(z2);
-            int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-            RectF rectF2 = this.w;
-            if (i > 0) {
-                rectF = rectF2;
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
-                canvas2.drawColor(cyb.p1(d, 402653184));
-                for (int i2 = 0; i2 < getChildCount(); i2++) {
-                    View childAt = getChildAt(i2);
-                    if (childAt instanceof tib) {
-                        gn gnVar = ((tib) childAt).a;
-                        tib tibVar4 = this.b;
-                        if (childAt == tibVar4 && tibVar4.s) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        float d3 = gnVar.d(z3);
-                        if (d3 > 0.0f) {
-                            canvas2.save();
-                            rectF.set(childAt.getX(), childAt.getY(), childAt.getX() + childAt.getMeasuredWidth(), childAt.getY() + childAt.getMeasuredHeight());
-                            canvas2.rotate(childAt.getRotation(), rectF.centerX(), rectF.centerY());
-                            int i3 = (int) (d3 * 255.0f);
-                            Paint paint = this.x;
-                            paint.setAlpha(i3);
-                            canvas2.drawRoundRect(rectF, rectF.height() * 0.2f, rectF.height() * 0.2f, paint);
-                            canvas2.restore();
-                        }
-                    }
-                }
-                f = 0.2f;
-                canvas2.restore();
-            } else {
-                canvas2 = canvas;
-                rectF = rectF2;
-                f = 0.2f;
-            }
-            if ((z2 || d2 > 0.0f) && this.a != null) {
-                Bitmap bitmap = this.G;
-                if (bitmap == null) {
-                    bitmap = ((ie8) this).J.getPlayingBitmap();
-                    this.G = bitmap;
-                }
-                if (bitmap != null) {
-                    canvas2.drawColor(cyb.p1(d2, 805306368));
-                    canvas2.save();
-                    this.F.rewind();
-                    rectF.set(this.a.getX(), this.a.getY(), this.a.getX() + this.a.getMeasuredWidth(), this.a.getY() + this.a.getMeasuredHeight());
-                    tib tibVar5 = this.a;
-                    if (tibVar5.y) {
-                        f2 = tibVar5.r.a(0.05f);
-                    } else {
-                        f2 = 1.0f;
-                    }
-                    float U1 = bm.U1(1.0f, f2 * 1.05f, d2);
-                    canvas2.scale(U1, U1, rectF.centerX(), rectF.centerY());
-                    canvas2.rotate(this.a.getRotation(), rectF.centerX(), rectF.centerY());
-                    TL_stories.MediaAreaCoordinates mediaAreaCoordinates = this.a.b.coordinates;
-                    if ((mediaAreaCoordinates.flags & 1) != 0) {
-                        measuredHeight = (float) ((mediaAreaCoordinates.radius / 100.0d) * tibVar.getMeasuredWidth());
-                    } else {
-                        measuredHeight = tibVar.getMeasuredHeight() * f;
-                    }
-                    this.F.addRoundRect(rectF, measuredHeight, measuredHeight, Path.Direction.CW);
-                    canvas2.clipPath(this.F);
-                    RectF rectF3 = bm.P;
-                    rectF3.set(0.0f, 0.0f, getWidth(), getHeight());
-                    int width = this.G.getWidth();
-                    int height = this.G.getHeight();
-                    Rect rect = this.s;
-                    rect.set(0, 0, width, height);
-                    canvas2.rotate(-this.a.getRotation(), rectF.centerX(), rectF.centerY());
-                    canvas2.drawBitmap(this.G, rect, rectF3, (Paint) null);
-                    canvas2.restore();
-                    canvas2.save();
-                    canvas2.translate(this.a.getX(), this.a.getY());
-                    canvas2.rotate(this.a.getRotation(), this.a.getPivotX(), this.a.getPivotY());
-                    canvas2.scale(this.a.getScaleX() * U1, this.a.getScaleY() * U1, this.a.getPivotX(), this.a.getPivotY());
-                    this.a.b(canvas2);
-                    canvas2.restore();
-                }
-            } else {
-                Bitmap bitmap2 = this.G;
-                if (bitmap2 != null) {
-                    bitmap2.recycle();
-                    this.G = null;
-                }
-            }
-            invalidate();
-        } else if (view instanceof tib) {
-            canvas.save();
-            canvas.translate(view.getLeft(), view.getTop());
-            canvas.concat(view.getMatrix());
-            ((tib) view).a(canvas);
-            canvas.restore();
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public final void e() {
-        if (!this.H) {
-            this.H = true;
-            for (int i = 0; i < getChildCount(); i++) {
-                View childAt = getChildAt(i);
-                if (childAt instanceof tib) {
-                    tib tibVar = (tib) childAt;
-                    x8b x8bVar = tibVar.I;
-                    if (tibVar.w) {
-                        bm.r(x8bVar);
-                        bm.g3(x8bVar, 400L);
-                    }
-                }
-            }
-        }
-    }
-
-    public Bitmap getPlayingBitmap() {
-        return null;
+    public final dg9 B0(eg9 eg9Var) {
+        ha4 ha4Var = new ha4(this.j1, getContext(), this.a, 0, true, new g9b(this, (byte) 2), this.H0, (byte) 1);
+        this.O1 = ha4Var;
+        return ha4Var;
     }
 
     @Override
-    public final void onClick(android.view.View r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vib.onClick(android.view.View):void");
+    public final CharSequence E0() {
+        return ii6.M0(2131744199, null);
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Bitmap bitmap = this.G;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.G = null;
+    public final void T0(String str) {
+        if (str == null || TextUtils.equals(str, this.a2)) {
+            return;
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt == this.d) {
-                childAt.layout(0, 0, i3 - i, i4 - i2);
-            } else if (childAt instanceof tib) {
-                tib tibVar = (tib) childAt;
-                TL_stories.MediaArea mediaArea = tibVar.b;
-                int measuredWidth = tibVar.getMeasuredWidth();
-                int measuredHeight = tibVar.getMeasuredHeight();
-                tibVar.layout((-measuredWidth) / 2, (-measuredHeight) / 2, measuredWidth / 2, measuredHeight / 2);
-                tibVar.setTranslationX((float) ((mediaArea.coordinates.x / 100.0d) * getMeasuredWidth()));
-                tibVar.setTranslationY((float) ((mediaArea.coordinates.y / 100.0d) * getMeasuredHeight()));
-                tibVar.setRotation((float) mediaArea.coordinates.rotation);
-            } else if (childAt instanceof uib) {
-                uib uibVar = (uib) childAt;
-                TL_stories.MediaArea mediaArea2 = uibVar.a;
-                int measuredWidth2 = uibVar.getMeasuredWidth();
-                int measuredHeight2 = uibVar.getMeasuredHeight();
-                uibVar.layout((-measuredWidth2) / 2, (-measuredHeight2) / 2, measuredWidth2 / 2, measuredHeight2 / 2);
-                uibVar.setTranslationX((float) ((mediaArea2.coordinates.x / 100.0d) * getMeasuredWidth()));
-                uibVar.setTranslationY((float) ((mediaArea2.coordinates.y / 100.0d) * getMeasuredHeight()));
-                uibVar.setRotation((float) mediaArea2.coordinates.rotation);
+        this.a2 = str;
+        boolean V0 = V0(str);
+        rib ribVar = this.b2;
+        bm.r(ribVar);
+        boolean z = this.Y1;
+        if (V0) {
+            if (!z || this.X1 != null) {
+                this.Y1 = true;
+                this.X1 = null;
+                ha4 ha4Var = this.O1;
+                if (ha4Var != null) {
+                    ha4Var.O(true);
+                }
+            }
+            bm.g3(ribVar, 700L);
+        } else if (z || this.X1 != null) {
+            this.Y1 = false;
+            this.X1 = null;
+            if (this.Z1 != 0) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.Z1, true);
+                this.Z1 = 0;
+            }
+            ha4 ha4Var2 = this.O1;
+            if (ha4Var2 != null) {
+                ha4Var2.O(true);
             }
         }
+        this.S1.setEnabled(V0);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            FrameLayout frameLayout = this.d;
-            if (childAt == frameLayout) {
-                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-            } else if (childAt instanceof tib) {
-                tib tibVar = (tib) getChildAt(i3);
-                tibVar.measure(View.MeasureSpec.makeMeasureSpec((int) Math.ceil((tibVar.b.coordinates.w / 100.0d) * size), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.ceil((tibVar.b.coordinates.h / 100.0d) * size2), 1073741824));
-            } else if (childAt instanceof uib) {
-                uib uibVar = (uib) getChildAt(i3);
-                uibVar.measure(View.MeasureSpec.makeMeasureSpec((int) Math.ceil((uibVar.a.coordinates.w / 100.0d) * size), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.ceil((uibVar.a.coordinates.h / 100.0d) * size2), 1073741824));
-            }
+    public final void U0() {
+        this.Y1 = false;
+        this.X1 = null;
+        if (this.Z1 != 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.Z1, true);
+            this.Z1 = 0;
         }
-        setMeasuredDimension(size, size2);
+        ha4 ha4Var = this.O1;
+        if (ha4Var != null) {
+            ha4Var.O(true);
+        }
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        um5 um5Var;
-        if (getChildCount() == 0 || (um5Var = this.c) == null || !um5Var.W) {
+    public final boolean V0(String str) {
+        if (TextUtils.isEmpty(str)) {
             return false;
         }
-        if (motionEvent.getAction() == 1) {
-            um5 um5Var2 = this.c;
-            if (um5Var2 != null) {
-                um5Var2.f(true);
-                this.c = null;
-            }
-            this.b = null;
-            invalidate();
-            b(false);
+        Pattern pattern = this.c2;
+        if (pattern == null) {
+            pattern = Pattern.compile("((https?)://|(www|ftp)\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+([/?]?.+)");
+            this.c2 = pattern;
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+        return pattern.matcher(str).find();
+    }
+
+    public final void X0() {
+        String str;
+        if (!this.S1.e0) {
+            return;
+        }
+        if (this.V1 != null) {
+            xc6 xc6Var = new xc6();
+            xc6Var.c = this.P1.d.getText().toString();
+            if (this.d2) {
+                str = this.Q1.d.getText().toString();
+            } else {
+                str = null;
+            }
+            xc6Var.b = str;
+            xc6Var.d = this.X1;
+            xc6Var.e = this.f2;
+            xc6Var.f = this.e2;
+            this.V1.a(xc6Var);
+            this.V1 = null;
+        }
+        dismiss();
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == sv7.y0 && this.W1 != 0) {
+            uo6 uo6Var = (uo6) objArr[0];
+            for (int i3 = 0; i3 < uo6Var.m(); i3++) {
+                TLRPC.WebPage webPage = (TLRPC.WebPage) uo6Var.n(i3);
+                if (webPage != null && this.W1 == webPage.id) {
+                    if (W0(webPage)) {
+                        webPage = null;
+                    }
+                    this.X1 = webPage;
+                    this.Y1 = false;
+                    this.W1 = 0L;
+                    ha4 ha4Var = this.O1;
+                    if (ha4Var != null) {
+                        ha4Var.O(true);
+                        return;
+                    }
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        bm.w1(this.P1.d);
+        bm.w1(this.Q1.d);
+        super.dismiss();
+        sv7.f(this.a).n(this, sv7.y0);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        sv7.f(this.a).b(this, sv7.y0);
+        bm.g3(new rib(this, (byte) 2), 150L);
     }
 }

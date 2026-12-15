@@ -3,13 +3,13 @@ package defpackage;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
-public class f3 extends lka {
+public class f3 extends mka {
     public final Map b;
-    public final rp7 c;
+    public final sp7 c;
 
-    public f3(rp7 rp7Var, Map map) {
+    public f3(sp7 sp7Var, Map map) {
         super((byte) 0);
-        this.c = rp7Var;
+        this.c = sp7Var;
         map.getClass();
         this.b = map;
     }

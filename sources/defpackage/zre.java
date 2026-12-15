@@ -1,4 +1,16 @@
 package defpackage;
-public abstract class zre extends ted implements nxe {
-    public static final int b = 0;
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class zre implements IInterface {
+    public final IBinder a;
+
+    public zre(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

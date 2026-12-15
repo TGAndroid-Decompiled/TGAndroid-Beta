@@ -1,33 +1,54 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.SharedPreferences;
 public abstract class qhf {
-    public static nef a;
-    public static SharedPreferences b;
-
-    public static SharedPreferences a(Context context) {
-        SharedPreferences sharedPreferences;
-        synchronized (SharedPreferences.class) {
-            sharedPreferences = b;
-            if (sharedPreferences == null) {
-                sharedPreferences = (SharedPreferences) dhf.a(new in7(context, (byte) 4));
-                b = sharedPreferences;
-            }
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-        return sharedPreferences;
+        if (i >= 0) {
+            if (i2 < 0) {
+                hi6.j(qs9.j(i2, "negative size: "));
+                return;
+            }
+            a = thf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = thf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    public static synchronized vgf b(agf agfVar) {
-        vgf vgfVar;
-        synchronized (qhf.class) {
-            nef nefVar = a;
-            if (nefVar == null) {
-                nefVar = new nef((byte) 1);
-                a = nefVar;
-            }
-            vgfVar = (vgf) nefVar.c(agfVar);
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
         }
-        return vgfVar;
+        wu3.g(d(i, i2, "index"));
+    }
+
+    public static void c(int i, int i2, int i3) {
+        String d;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                d = thf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                d = d(i2, i3, "end index");
+            }
+        } else {
+            d = d(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(d);
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return thf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return thf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        hi6.j(qs9.j(i2, "negative size: "));
+        return null;
     }
 }

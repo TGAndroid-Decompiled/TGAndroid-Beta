@@ -1,118 +1,50 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-public final class enf {
-    public static final Charset b = Charset.forName("UTF-8");
-    public static final bn9 c;
-    public static final bn9 d;
-    public static final ConcurrentHashMap e;
-    public static final HashMap f;
-    public static Boolean g;
-    public static Long h;
-    public static final ind i;
-    public final Context a;
-
-    static {
-        bn9 bn9Var = new bn9((Object) Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", (Object) "LogSamplingRules__", (byte) 23);
-        c = bn9Var;
-        d = new bn9((Object) Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", (Object) "LogSampling__", (byte) 23);
-        e = new ConcurrentHashMap();
-        f = new HashMap();
-        g = null;
-        h = null;
-        i = new ind(bn9Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
+import android.os.Parcel;
+public final class enf extends wed {
+    public final kr5 Z(iz7 iz7Var, String str, int i) {
+        Parcel R = R();
+        fwd.b(R, iz7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 2);
+        kr5 T = iz7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    public enf(Context context) {
-        this.a = context;
-        if (context != null) {
-            zld.b(context);
-        }
+    public final kr5 a0(iz7 iz7Var, String str, int i) {
+        Parcel R = R();
+        fwd.b(R, iz7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 4);
+        kr5 T = iz7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    public static long a(long j, String str) {
-        if (str != null && !str.isEmpty()) {
-            byte[] bytes = str.getBytes(b);
-            ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
-            allocate.put(bytes);
-            allocate.putLong(j);
-            return ljf.c(allocate.array());
-        }
-        return ljf.c(ByteBuffer.allocate(8).putLong(j).array());
+    public final kr5 b0(iz7 iz7Var, String str, boolean z, long j) {
+        Parcel R = R();
+        fwd.b(R, iz7Var);
+        R.writeString(str);
+        R.writeInt(z ? 1 : 0);
+        R.writeLong(j);
+        Parcel P = P(R, 7);
+        kr5 T = iz7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    public static boolean b(long j, long j2, long j3) {
-        if (j2 >= 0 && j3 > 0) {
-            if (j < 0) {
-                j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
-            }
-            if (j % j3 >= j2) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean c(Context context) {
-        boolean z;
-        Boolean bool = g;
-        if (bool == null) {
-            if (hed.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            g = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static long d(Context context) {
-        Object obj;
-        long j = 0;
-        Long l = 0L;
-        Long l2 = h;
-        if (l2 == null) {
-            if (context == null) {
-                return 0L;
-            }
-            if (c(context)) {
-                ContentResolver contentResolver = context.getContentResolver();
-                Uri uri = gxf.a;
-                synchronized (gxf.class) {
-                    gxf.c(contentResolver);
-                    obj = gxf.k;
-                }
-                HashMap hashMap = gxf.i;
-                Long l3 = (Long) gxf.a(hashMap, "android_id", l);
-                if (l3 != null) {
-                    j = l3.longValue();
-                } else {
-                    String b2 = gxf.b(contentResolver, "android_id");
-                    if (b2 != null) {
-                        try {
-                            long parseLong = Long.parseLong(b2);
-                            l3 = Long.valueOf(parseLong);
-                            j = parseLong;
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    gxf.e(obj, hashMap, "android_id", l3);
-                }
-                l = Long.valueOf(j);
-            }
-            h = l;
-        } else {
-            l = l2;
-        }
-        return l.longValue();
+    public final kr5 c0(iz7 iz7Var, String str, int i, iz7 iz7Var2) {
+        Parcel R = R();
+        fwd.b(R, iz7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        fwd.b(R, iz7Var2);
+        Parcel P = P(R, 8);
+        kr5 T = iz7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

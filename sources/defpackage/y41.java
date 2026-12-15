@@ -1,5 +1,5 @@
 package defpackage;
-public final class y41 implements cw4 {
+public final class y41 implements dw4 {
     public final byte a;
 
     public y41(byte b) {

@@ -1,83 +1,21 @@
 package defpackage;
 
-import android.content.ComponentName;
+import android.app.Activity;
 import android.content.Intent;
-import android.content.ServiceConnection;
+import android.os.Build;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.util.Log;
-public final class e4a implements ServiceConnection {
-    public or5 a;
-    public final f4a b;
-
-    public e4a(f4a f4aVar) {
-        this.b = f4aVar;
-    }
-
-    public final boolean a() {
-        if (this.a != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean b(Intent intent, Bundle bundle) {
-        boolean z;
-        or5 or5Var = this.a;
-        if (or5Var != null) {
-            mr5 mr5Var = (mr5) or5Var;
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
-            int i = en2.a;
-            if (intent == null) {
-                obtain.writeInt(0);
-            } else {
-                obtain.writeInt(1);
-                intent.writeToParcel(obtain, 0);
-            }
-            obtain.writeInt(1);
-            bundle.writeToParcel(obtain, 0);
-            Parcel a = mr5Var.a(obtain, 1);
-            if (a.readInt() != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            a.recycle();
-            if (z) {
-                return true;
-            }
-        }
-        return false;
-    }
-
+import org.telegram.messenger.GoogleVoiceClientService;
+public abstract class e4a extends Activity {
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        or5 mr5Var;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceConnected");
-        }
-        int i = nr5.a;
-        if (iBinder == null) {
-            mr5Var = null;
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
         } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
-            if (queryLocalInterface instanceof or5) {
-                mr5Var = (or5) queryLocalInterface;
-            } else {
-                mr5Var = new mr5(iBinder);
-            }
+            startService(intent);
         }
-        this.a = mr5Var;
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.a = null;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceDisconnected");
-        }
+        finish();
     }
 }

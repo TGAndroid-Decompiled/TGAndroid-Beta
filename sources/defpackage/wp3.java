@@ -2,30 +2,30 @@ package defpackage;
 public final class wp3 implements Runnable {
     public final byte a = 1;
     public final String b;
-    public final xmc c;
+    public final zmc c;
 
-    public wp3(xmc xmcVar, String str) {
-        this.c = xmcVar;
+    public wp3(zmc zmcVar, String str) {
+        this.c = zmcVar;
         this.b = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        xmc xmcVar = this.c;
+        zmc zmcVar = this.c;
         String str = this.b;
         switch (b) {
             case 0:
-                xmcVar.a(str);
+                zmcVar.a(str);
                 return;
             default:
-                bm.f3(new wz8(xmcVar, v79.c(str, bm.M(240.0f), q74.M, 0.75f, null), (byte) 20));
+                bm.f3(new xz8(zmcVar, w79.c(str, bm.M(240.0f), r74.M, 0.75f, null), (byte) 20));
                 return;
         }
     }
 
-    public wp3(String str, xmc xmcVar) {
+    public wp3(String str, zmc zmcVar) {
         this.b = str;
-        this.c = xmcVar;
+        this.c = zmcVar;
     }
 }

@@ -36,7 +36,7 @@ public final class jp3 {
             if (sb.length() > 0) {
                 sb.append(',');
             }
-            sb.append(DictationAsr.z0(this, str2));
+            sb.append(DictationAsr.A0(this, str2));
         }
         return sb.toString();
     }
@@ -46,8 +46,9 @@ public final class jp3 {
     }
 
     public final boolean c(String str) {
+        String o = DictationAsr.o(str);
         for (String str2 : this.b) {
-            if (str2.equals(str)) {
+            if (str2.equals(o)) {
                 return true;
             }
         }
@@ -84,10 +85,10 @@ public final class jp3 {
                 }
             }
             if (arrayList2.isEmpty()) {
-                String y0 = DictationAsr.y0(arrayList);
-                if (y0 != null) {
-                    arrayList.remove(y0);
-                    arrayList.add(0, y0);
+                String z0 = DictationAsr.z0(arrayList);
+                if (z0 != null) {
+                    arrayList.remove(z0);
+                    arrayList.add(0, z0);
                 }
             } else {
                 int size2 = arrayList.size();

@@ -1,15 +1,22 @@
 package defpackage;
-public final class czd extends Throwable {
-    public final byte a;
+public final class czd {
+    public static final czd c;
+    public static final czd d;
+    public final boolean a;
+    public final RuntimeException b;
 
-    public czd(String str, byte b) {
-        super(str);
-        this.a = b;
+    static {
+        if (uzd.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new czd(false, null);
+        c = new czd(true, null);
     }
 
-    @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public czd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

@@ -1,23 +1,47 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-public final class cj6 implements InputFilter {
-    public final byte a;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class cj6 extends d6 {
+    public final oj6 a;
+
+    public cj6(oj6 oj6Var) {
+        this.a = oj6Var;
+    }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                if (charSequence != null) {
-                    String charSequence2 = charSequence.toString();
-                    if (charSequence2.contains("\n")) {
-                        return charSequence2.replaceAll("\n", "");
-                    }
+    public final void b(int i) {
+        oj6 oj6Var = this.a;
+        if (i == -1) {
+            oj6Var.finishFragment();
+            return;
+        }
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = oj6Var.J0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                oj6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                cg4.g(e, true);
+            }
+        } else if (i == 5) {
+            oj6Var.D0(false);
+        } else if (i == 6) {
+            oj6Var.C0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && oj6Var.F != null) {
+            oj6Var.E0();
+            t65 t65Var = oj6Var.F;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
                 }
-                return null;
-            default:
-                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+            }
+            t65Var.j(i2);
         }
     }
 }

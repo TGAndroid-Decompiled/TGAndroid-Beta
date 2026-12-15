@@ -1,6 +1,6 @@
 package defpackage;
-
-import java.util.ArrayList;
-public abstract class ag9 {
-    public static final ArrayList a = new ArrayList();
+public final class ag9 {
+    public float a;
+    public float b;
+    public float c;
 }

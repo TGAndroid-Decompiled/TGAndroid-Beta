@@ -1,55 +1,17 @@
 package defpackage;
+public final class kue implements gz7 {
+    public static final kue a = new Object();
 
-import java.util.Arrays;
-public final class kue extends ive {
-    public final long a;
-
-    public kue(long j) {
-        this.a = j;
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        ive iveVar = (ive) obj;
-        if (zza() != iveVar.zza()) {
-            return zza() - iveVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        int i = (Math.abs(this.a) > Math.abs(((kue) iveVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((kue) iveVar).a) ? 0 : -1));
-        if (i < 0) {
-            return -1;
-        }
-        if (i > 0) {
-            return 1;
-        }
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && kue.class == obj.getClass() && this.a == ((kue) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        byte b;
-        if (this.a >= 0) {
-            b = 0;
-        } else {
-            b = 32;
-        }
-        return ive.c(b);
+        throw new ClassCastException();
     }
 }

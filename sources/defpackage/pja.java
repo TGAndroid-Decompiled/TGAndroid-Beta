@@ -1,27 +1,22 @@
 package defpackage;
 public final class pja {
-    public final String a;
+    public static final pja a;
+    public static final pja b;
+    public static final pja[] c;
 
-    public pja(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        ?? r0 = new Enum("CRASHLYTICS", 0);
+        a = r0;
+        ?? r1 = new Enum("PERFORMANCE", 1);
+        b = r1;
+        c = new pja[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof pja) && dy5.a(this.a, ((pja) obj).a)) {
-            return true;
-        }
-        return false;
+    public static pja valueOf(String str) {
+        return (pja) Enum.valueOf(pja.class, str);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
+    public static pja[] values() {
+        return (pja[]) c.clone();
     }
 }

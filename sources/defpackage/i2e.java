@@ -1,17 +1,8 @@
 package defpackage;
-public final class i2e implements fz7 {
-    public static final i2e a = new Object();
 
-    static {
-        j4c.y(j4c.n(zmd.class, new wld(1)));
-    }
+import java.util.List;
+public interface i2e extends List {
+    List c();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    i2e g();
 }

@@ -1,67 +1,17 @@
 package defpackage;
+public final class gdf implements gz7 {
+    public static final gdf a = new Object();
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
-public abstract class gdf {
-    public static ds4 e(ds4[] ds4VarArr, int i) {
-        int i2;
-        boolean z;
-        int i3;
-        if ((i & 1) == 0) {
-            i2 = 400;
-        } else {
-            i2 = 700;
-        }
-        if ((i & 2) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ds4 ds4Var = null;
-        int i4 = Integer.MAX_VALUE;
-        for (ds4 ds4Var2 : ds4VarArr) {
-            int abs = Math.abs(ds4Var2.c - i2) << 1;
-            if (ds4Var2.d == z) {
-                i3 = 0;
-            } else {
-                i3 = 1;
-            }
-            int i5 = abs + i3;
-            if (ds4Var == null || i4 > i5) {
-                ds4Var = ds4Var2;
-                i4 = i5;
-            }
-        }
-        return ds4Var;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
     }
 
-    public abstract Typeface a(Context context, zr4 zr4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, ds4[] ds4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
-    }
-
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = hdf.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
         }
-        try {
-            if (hdf.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
-            }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
-        }
-        c.delete();
-        return typeface;
+        throw new ClassCastException();
     }
 }

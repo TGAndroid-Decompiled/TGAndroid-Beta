@@ -1,54 +1,29 @@
 package defpackage;
+public final class eod extends ur2 {
+    public final byte f;
+    public final wr2 h;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class eod extends knd {
-    public final transient ymd r;
-    public final transient Object[] s;
-    public final transient int w;
-
-    public eod(ymd ymdVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = ymdVar;
-        this.s = objArr;
-        this.w = i;
+    public eod(wr2 wr2Var, byte b) {
+        super(wr2Var, (char) 0);
+        this.f = b;
+        this.h = wr2Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
+    public final Object b(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new epd(wr2Var, i);
+            default:
+                Object[] objArr2 = wr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        kmd kmdVar = this.n;
-        if (kmdVar == null) {
-            kmdVar = new aod(this);
-            this.n = kmdVar;
-        }
-        return kmdVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        kmd kmdVar = this.n;
-        if (kmdVar == null) {
-            kmdVar = new aod(this);
-            this.n = kmdVar;
-        }
-        return kmdVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
     }
 }

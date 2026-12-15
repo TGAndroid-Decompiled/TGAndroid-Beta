@@ -8,7 +8,7 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-public final class wc extends View implements vxb {
+public final class wc extends View implements xxb {
     public final ImageReceiver a;
     public final String b;
     public final String c;
@@ -20,10 +20,10 @@ public final class wc extends View implements vxb {
     public StaticLayout r;
     public float s;
     public float w;
-    public final yxb x;
+    public final ayb x;
 
-    public wc(android.content.Context r9, defpackage.tu6 r10, java.lang.String r11, int r12, defpackage.yxb r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wc.<init>(android.content.Context, tu6, java.lang.String, int, yxb):void");
+    public wc(android.content.Context r9, defpackage.uu6 r10, java.lang.String r11, int r12, defpackage.ayb r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wc.<init>(android.content.Context, uu6, java.lang.String, int, ayb):void");
     }
 
     @Override
@@ -116,13 +116,13 @@ public final class wc extends View implements vxb {
     public final void updateColors() {
         TextPaint textPaint = this.n;
         try {
-            int u0 = cyb.u0(cyb.y8, this.x);
+            int u0 = eyb.u0(eyb.y8, this.x);
             this.d.setColor(u0);
             textPaint.setColor(u0);
             textPaint.setAlpha(102);
             invalidate();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 

@@ -23,7 +23,7 @@ public final class my0 extends ty0 {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             return true;
         }
     }

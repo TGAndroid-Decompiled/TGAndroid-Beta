@@ -1,34 +1,34 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stars;
 public final class p1b implements Runnable {
     public final byte a;
-    public final v6b b;
-    public final TL_stars.TL_starGiftUnique c;
+    public final t4b b;
+    public final b25 c;
 
-    public p1b(v6b v6bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public p1b(t4b t4bVar, b25 b25Var, byte b) {
         this.a = b;
-        this.b = v6bVar;
-        this.c = tL_starGiftUnique;
+        this.b = t4bVar;
+        this.c = b25Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        v6b v6bVar = this.b;
+        b25 b25Var = this.c;
+        t4b t4bVar = this.b;
         switch (b) {
             case 0:
-                if (v6bVar instanceof xl9) {
-                    ((xl9) v6bVar).s(tL_starGiftUnique);
-                    return;
+                if (b25Var != null) {
+                    b25Var.dismiss();
+                    t4bVar.M0 = true;
                 }
+                t4bVar.dismiss();
                 return;
             default:
-                if (v6bVar instanceof xl9) {
-                    ((xl9) v6bVar).s(tL_starGiftUnique);
-                    return;
+                if (b25Var != null) {
+                    b25Var.dismiss();
+                    t4bVar.M0 = true;
                 }
+                t4bVar.dismiss();
                 return;
         }
     }

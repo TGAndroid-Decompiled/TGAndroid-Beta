@@ -1,96 +1,207 @@
 package defpackage;
 
 import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
+import android.widget.ImageView;
+import java.util.Locale;
+import org.telegram.ui.PhotoViewer;
 public final class em8 extends FrameLayout {
-    public final s2c a;
-    public final o61 b;
-    public final kw3 c;
-    public tpc d;
-    public long e;
-    public float f;
-    public iy4 h;
-    public xmc n;
-    public Runnable r;
+    public float a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int h;
+    public final vo4 n;
+    public final nza r;
+    public final PhotoViewer s;
 
-    public em8(Context context, yxb yxbVar, cn0 cn0Var) {
+    public em8(Context context, PhotoViewer photoViewer) {
         super(context);
-        this.e = -1L;
-        this.f = 1.39f;
-        a aVar = new a(context, yxbVar);
-        aVar.setBackButtonImage(2131231246);
-        aVar.setTitle(hi6.M0(2131751164, null));
-        aVar.L(-1, false);
-        aVar.K(587202559, false);
-        aVar.setActionBarMenuOnItemClick(new ny5(this, (byte) 22));
-        addView(aVar, h3f.e(-1, -2, 55));
-        s2c s2cVar = new s2c(context, null, null, yxbVar, cn0Var);
-        this.a = s2cVar;
-        s2cVar.Y0 = true;
-        addView(s2cVar, h3f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
-        o61 o61Var = new o61(yxbVar, context, true);
-        this.b = o61Var;
-        o61Var.i(hi6.M0(2131751165, null), false, true);
-        o61Var.f();
-        addView(o61Var, h3f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
-        kw3 kw3Var = new kw3(context, hi6.M0(2131751166, null));
-        this.c = kw3Var;
-        kw3Var.setOnClickListener(new tx4(this, context, yxbVar, (byte) 17));
-        addView(kw3Var, h3f.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
-        s2cVar.setDelegate(new xt4(this));
+        this.s = photoViewer;
+        this.a = 1.0f;
+        this.c = true;
+        vo4 vo4Var = new vo4(0.0f);
+        this.n = vo4Var;
+        nza nzaVar = new nza(vo4Var);
+        nzaVar.m = ds1.n(0.0f, 750.0f, 1.0f);
+        nzaVar.b(new p20(this, (byte) 12));
+        this.r = nzaVar;
+        setWillNotDraw(false);
     }
 
-    public final void a(tu6 tu6Var, tpc tpcVar, yxb yxbVar) {
-        int i;
-        o61 o61Var = this.b;
-        o61Var.a = yxbVar;
-        o61Var.F = false;
-        o61Var.updateColors();
-        int i2 = tu6Var.F;
-        if (i2 > 0 && (i = tu6Var.G) > 0) {
-            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
+    public final void a(float f) {
+        PhotoViewer photoViewer = this.s;
+        photoViewer.o3.setAlpha(f);
+        photoViewer.p3.setAlpha(f);
+        if (this.b) {
+            wva wvaVar = photoViewer.o3;
+            wvaVar.setPivotX(wvaVar.getWidth());
+            wva wvaVar2 = photoViewer.o3;
+            wvaVar2.setPivotY(wvaVar2.getHeight());
+            float f2 = 1.0f - f;
+            float f3 = 1.0f - (0.1f * f2);
+            photoViewer.o3.setScaleX(f3);
+            photoViewer.o3.setScaleY(f3);
+            eqc eqcVar = photoViewer.q3;
+            if (eqcVar.y != f2) {
+                eqcVar.y = f2;
+                eqcVar.v.invalidate();
+                return;
+            }
+            return;
+        }
+        if (this.c) {
+            setTranslationY((1.0f - f) * bm.O(24.0f));
+        }
+        photoViewer.r3.setAlpha(f);
+    }
+
+    public final void b(float f) {
+        if (this.a != f) {
+            this.a = f;
+            a(f);
+        }
+    }
+
+    public final void c(boolean z) {
+        if (this.b != z) {
+            this.b = z;
+            PhotoViewer photoViewer = this.s;
+            if (z) {
+                setTranslationY(0.0f);
+                photoViewer.r3.setAlpha(1.0f);
+            } else {
+                photoViewer.o3.setScaleX(1.0f);
+                photoViewer.o3.setScaleY(1.0f);
+                eqc eqcVar = photoViewer.q3;
+                if (eqcVar.y != 0.0f) {
+                    eqcVar.y = 0.0f;
+                    eqcVar.v.invalidate();
+                }
+            }
+            a(this.a);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.n.a = 0.0f;
+        this.h = 0;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        float f;
+        super.onLayout(z, i, i2, i3, i4);
+        PhotoViewer photoViewer = this.s;
+        vpc vpcVar = photoViewer.G2;
+        if (vpcVar != null) {
+            f = ((float) vpcVar.S()) / ((float) photoViewer.G2.U());
         } else {
-            this.f = 1.39f;
+            f = 0.0f;
         }
-        this.d = tpcVar;
-        long j = tu6Var.d;
-        if (j >= 0) {
-            this.e = j;
-            tpcVar.p0(j, false);
+        if (photoViewer.W2) {
+            photoViewer.q3.h(false, f);
+        }
+        photoViewer.Z7.setProgress(f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        Locale locale;
+        String format;
+        this.d = true;
+        PhotoViewer photoViewer = this.s;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) photoViewer.o3.getLayoutParams();
+        int i4 = this.e;
+        int i5 = this.f;
+        ImageView imageView = photoViewer.p3;
+        if (i4 > i5) {
+            if (imageView.getVisibility() != 0) {
+                photoViewer.p3.setVisibility(0);
+            }
+            i3 = bm.M(48.0f);
+            layoutParams.rightMargin = bm.M(47.0f);
         } else {
-            this.e = tpcVar.S();
+            if (imageView.getVisibility() != 4) {
+                photoViewer.p3.setVisibility(4);
+            }
+            layoutParams.rightMargin = bm.M(12.0f);
+            i3 = 0;
         }
-        String path = tpcVar.G.getPath();
-        long U = tpcVar.U();
-        q94 q94Var = tpcVar.d;
-        q94Var.y1();
-        this.a.o(false, path, U, q94Var.b0);
-        long U2 = tpcVar.U();
-        float max = 2.8f / ((float) Math.max(60L, U2));
-        float max2 = (1.0f - max) * (((float) this.e) / ((float) Math.max(1L, tpcVar.U())));
-        s2c s2cVar = this.a;
-        s2cVar.setVideoLeft(max2);
-        s2cVar.setVideoRight(max2 + max);
-        s2cVar.a1 = 0L;
-        s2cVar.b1 = U2;
-        n2c n2cVar = s2cVar.h;
-        if (n2cVar != null) {
-            n2cVar.a(true);
+        this.d = false;
+        super.onMeasure(i, i2);
+        vpc vpcVar = photoViewer.G2;
+        long j = 0;
+        if (vpcVar != null) {
+            long U = vpcVar.U();
+            if (U != -9223372036854775807L) {
+                j = U;
+            }
+        } else {
+            gl8 gl8Var = photoViewer.g0;
+            if (gl8Var != null && gl8Var.y) {
+                j = gl8Var.getVideoDuration();
+            }
         }
-        s2cVar.k();
+        long j2 = j / 1000;
+        long j3 = j2 / 60;
+        if (j3 > 60) {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
+        } else {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
+        }
+        int ceil = (int) Math.ceil(photoViewer.o3.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
+        nza nzaVar = this.r;
+        nzaVar.d();
+        int i6 = this.h;
+        vo4 vo4Var = this.n;
+        if (i6 != 0) {
+            float f = ceil;
+            if (vo4Var.a != f) {
+                nzaVar.m.i = f;
+                nzaVar.h();
+                this.h = ceil;
+            }
+        }
+        eqc eqcVar = photoViewer.q3;
+        int measuredHeight = getMeasuredHeight();
+        eqcVar.h = ((getMeasuredWidth() - bm.M(16.0f)) - ceil) - i3;
+        eqcVar.i = measuredHeight;
+        View view = eqcVar.v;
+        if (view != null) {
+            view.invalidate();
+        }
+        vo4Var.a = ceil;
+        this.h = ceil;
     }
 
-    public long getTime() {
-        return this.e;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.a < 1.0f) {
+            return false;
+        }
+        PhotoViewer photoViewer = this.s;
+        if (photoViewer.q3.e(motionEvent.getX() - bm.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            photoViewer.r3.invalidate();
+        }
+        return true;
     }
 
-    public void setOnClose(Runnable runnable) {
-        this.r = runnable;
-    }
-
-    public void setOnGalleryImage(xmc xmcVar) {
-        this.n = xmcVar;
+    @Override
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
     }
 }

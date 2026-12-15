@@ -1,16 +1,12 @@
 package defpackage;
 public final class xhd {
-    public final qe6 a;
-    public final xb4[] b;
-    public final boolean c;
-    public final short d;
-    public final fi9 e;
+    public final pid a;
+    public final int b;
+    public final d65 c;
 
-    public xhd(fi9 fi9Var, qe6 qe6Var, xb4[] xb4VarArr, boolean z, int i) {
-        this.e = fi9Var;
-        this.a = qe6Var;
-        this.b = xb4VarArr;
-        this.c = z;
-        this.d = i;
+    public xhd(pid pidVar, int i, d65 d65Var) {
+        this.a = pidVar;
+        this.b = i;
+        this.c = d65Var;
     }
 }

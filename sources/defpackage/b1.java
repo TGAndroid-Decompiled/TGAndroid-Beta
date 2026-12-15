@@ -24,7 +24,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.Switch;
-public final class b1 extends wz0 implements nv7 {
+public final class b1 extends wz0 implements ov7 {
     public boolean A2;
     public String B2;
     public boolean C2;
@@ -32,12 +32,12 @@ public final class b1 extends wz0 implements nv7 {
     public boolean E2;
     public boolean F2;
     public long G2;
-    public clc H2;
+    public elc H2;
     public final int[] I2;
     public final int[] J2;
     public String K2;
-    public db9 L2;
-    public rjc M2;
+    public eb9 L2;
+    public tjc M2;
     public boolean N2;
     public CharSequence O1;
     public i0 O2;
@@ -60,11 +60,11 @@ public final class b1 extends wz0 implements nv7 {
     public CharSequence X1;
     public TL_iv.RichMessage Y1;
     public CharSequence Z1;
-    public xmc a2;
-    public xmc b2;
+    public zmc a2;
+    public zmc b2;
     public long c2;
     public boolean d2;
-    public umc e2;
+    public wmc e2;
     public sx1 f2;
     public final boolean[] g2;
     public final boolean[] h2;
@@ -79,16 +79,16 @@ public final class b1 extends wz0 implements nv7 {
     public final a1 q2;
     public final ImageView r2;
     public final FrameLayout s2;
-    public final zw3 t2;
-    public um5 u2;
+    public final ax3 t2;
+    public vm5 u2;
     public final LinearLayout v2;
     public final o61 w2;
     public final o61 x2;
     public final o61 y2;
     public final FrameLayout z2;
 
-    public b1(Context context, yxb yxbVar) {
-        super(context, null, true, true, 2, yxbVar);
+    public b1(Context context, ayb aybVar) {
+        super(context, null, true, true, 2, aybVar);
         this.g2 = new boolean[1];
         this.h2 = new boolean[1];
         this.I2 = new int[2];
@@ -97,7 +97,7 @@ public final class b1 extends wz0 implements nv7 {
         this.S2 = -1;
         this.U2 = new TLRPC.TL_messages_composeMessageWithAI[3];
         this.V2 = new TLRPC.TL_messages_composeRichMessageWithAI[3];
-        uc Q1 = lj7.s1(this.a).Q1();
+        uc Q1 = mj7.s1(this.a).Q1();
         this.n2 = Q1;
         Q1.b();
         Q1.d = true;
@@ -105,96 +105,96 @@ public final class b1 extends wz0 implements nv7 {
         this.r2 = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231275);
-        int i = cyb.A6;
-        ezb.s(imageView, i, yxbVar, PorterDuff.Mode.SRC_ATOP);
-        wv9 c0 = cyb.c0(cyb.p1(0.1f, cyb.u0(i, this.H0)), 1, -1);
-        azb K = ezb.K(0.1f, i);
+        int i = eyb.A6;
+        gzb.s(imageView, i, aybVar, PorterDuff.Mode.SRC_ATOP);
+        xv9 c0 = eyb.c0(eyb.p1(0.1f, eyb.u0(i, this.H0)), 1, -1);
+        czb K = gzb.K(0.1f, i);
         imageView.setBackground(c0);
-        ezb.j(imageView, c0, null, K, yxbVar);
-        this.k1.addView(imageView, h3f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
-        r9f.b(imageView, 0.1f, 1.5f);
+        gzb.j(imageView, c0, null, K, aybVar);
+        this.k1.addView(imageView, j3f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
+        t9f.b(imageView, 0.1f, 1.5f);
         imageView.setOnClickListener(new b(this, (byte) 9));
         FrameLayout frameLayout = new FrameLayout(context);
         this.o2 = frameLayout;
-        a1 a1Var = new a1(context, this.a, 0, false, yxbVar);
+        a1 a1Var = new a1(context, this.a, 0, false, aybVar);
         this.p2 = a1Var;
         a1Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         int M = bm.M(28.0f);
-        int i2 = cyb.X5;
-        ShapeDrawable Y = cyb.Y(M, cyb.u0(i2, yxbVar));
-        azb M2 = ezb.M(i2);
+        int i2 = eyb.X5;
+        ShapeDrawable Y = eyb.Y(M, eyb.u0(i2, aybVar));
+        czb M2 = gzb.M(i2);
         a1Var.setBackground(Y);
-        ezb.j(a1Var, Y, M2, null, yxbVar);
+        gzb.j(a1Var, Y, M2, null, aybVar);
         a1Var.setRoundRadius(28);
-        a1Var.a(2131232502, hi6.M0(2131754959, null), new h(this, (byte) 3));
-        a1Var.a(2131231885, hi6.M0(2131754960, null), new h(this, (byte) 3));
-        a1Var.a(2131231872, hi6.M0(2131754961, null), new h(this, (byte) 3));
+        a1Var.a(2131232502, ii6.M0(2131754959, null), new h(this, (byte) 3));
+        a1Var.a(2131231885, ii6.M0(2131754960, null), new h(this, (byte) 3));
+        a1Var.a(2131231872, ii6.M0(2131754961, null), new h(this, (byte) 3));
         a1Var.c(1, true);
-        frameLayout.addView(a1Var, h3f.d(-1, -1.0f, 119, 12.0f, 0.0f, 12.0f, 0.0f));
+        frameLayout.addView(a1Var, j3f.d(-1, -1.0f, 119, 12.0f, 0.0f, 12.0f, 0.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.s2 = frameLayout2;
-        zw3 zw3Var = new zw3(context, hi6.M0(2131754043, null), true, false, lj7.s1(this.a).n4.e0.f(), yxbVar);
-        this.t2 = zw3Var;
-        yw3 yw3Var = zw3Var.d;
-        yw3Var.setImeOptions(6);
-        yw3Var.setMaxLines(5);
-        ShapeDrawable Y2 = cyb.Y(bm.M(20.0f), cyb.u0(i2, yxbVar));
-        azb M3 = ezb.M(i2);
-        zw3Var.setBackground(Y2);
-        ezb.j(zw3Var, Y2, M3, null, yxbVar);
-        yw3Var.addTextChangedListener(new v(this));
-        frameLayout2.addView(zw3Var, h3f.c(-2.0f, -1));
+        ax3 ax3Var = new ax3(context, ii6.M0(2131754043, null), true, false, mj7.s1(this.a).n4.e0.f(), aybVar);
+        this.t2 = ax3Var;
+        zw3 zw3Var = ax3Var.d;
+        zw3Var.setImeOptions(6);
+        zw3Var.setMaxLines(5);
+        ShapeDrawable Y2 = eyb.Y(bm.M(20.0f), eyb.u0(i2, aybVar));
+        czb M3 = gzb.M(i2);
+        ax3Var.setBackground(Y2);
+        gzb.j(ax3Var, Y2, M3, null, aybVar);
+        zw3Var.addTextChangedListener(new v(this));
+        frameLayout2.addView(ax3Var, j3f.c(-2.0f, -1));
         frameLayout2.setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
-        yw3Var.setPadding(bm.M(11.0f), bm.M(15.0f), bm.M(53.0f), bm.M(15.0f));
-        a1 a1Var2 = new a1(context, this.a, 0, true, yxbVar);
+        zw3Var.setPadding(bm.M(11.0f), bm.M(15.0f), bm.M(53.0f), bm.M(15.0f));
+        a1 a1Var2 = new a1(context, this.a, 0, true, aybVar);
         this.q2 = a1Var2;
         a1Var2.setDivider(true);
         a1Var2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
         a1Var2.setRoundRadius(12);
-        a1Var2.w = new r(this, yxbVar, context, (byte) 0);
+        a1Var2.w = new r(this, aybVar, context, (byte) 0);
         q1();
         a1Var2.c(-1, true);
-        String C0 = xdc.C0();
+        String C0 = zdc.C0();
         this.j2 = C0;
         if (C0 == null) {
-            this.j2 = hfc.j();
+            this.j2 = jfc.j();
         }
         this.B1 = false;
         this.A1 = bm.M(12.0f);
         this.q1 = 0.35f;
-        int i3 = cyb.U6;
-        o0(cyb.u0(i3, this.H0));
+        int i3 = eyb.U6;
+        o0(eyb.u0(i3, this.H0));
         LinearLayout linearLayout = new LinearLayout(context);
         this.v2 = linearLayout;
         linearLayout.setOrientation(0);
         linearLayout.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(12.0f));
-        linearLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{cyb.p1(0.0f, cyb.u0(i3, this.H0)), cyb.u0(i3, this.H0), cyb.u0(i3, this.H0)}));
-        o61 o61Var = new o61(yxbVar, context, true);
+        linearLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{eyb.p1(0.0f, eyb.u0(i3, this.H0)), eyb.u0(i3, this.H0), eyb.u0(i3, this.H0)}));
+        o61 o61Var = new o61(aybVar, context, true);
         o61Var.setRoundRadius(24);
         this.x2 = o61Var;
         o61Var.setScaleLoading(true);
-        linearLayout.addView(o61Var, h3f.p(-1, 48, 1.0f, 119));
-        o61 i4 = j4c.i(24, yxbVar, context, true);
+        linearLayout.addView(o61Var, j3f.p(-1, 48, 1.0f, 119));
+        o61 i4 = l4c.i(24, aybVar, context, true);
         this.y2 = i4;
         i4.setOnClickListener(new b(this, (byte) 10));
-        i4.setOnLongClickListener(new s(this, yxbVar, context, (byte) 0));
-        linearLayout.addView(i4, h3f.t(48, 48, 5, 10, 0, 0, 0));
-        o61 i5 = j4c.i(24, yxbVar, context, true);
+        i4.setOnLongClickListener(new s(this, aybVar, context, (byte) 0));
+        linearLayout.addView(i4, j3f.t(48, 48, 5, 10, 0, 0, 0));
+        o61 i5 = l4c.i(24, aybVar, context, true);
         this.w2 = i5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(hi6.M0(2131754988, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131754988, null));
         spannableStringBuilder.append((CharSequence) " ");
         int length = spannableStringBuilder.length();
         spannableStringBuilder.append((CharSequence) "x50");
         spannableStringBuilder.setSpan(new t0(), length, spannableStringBuilder.length(), 33);
         i5.setText(spannableStringBuilder);
-        i5.setOnClickListener(new t(this, yxbVar, (byte) 0));
-        FrameLayout.LayoutParams e = h3f.e(-1, -2, 80);
+        i5.setOnClickListener(new t(this, aybVar, (byte) 0));
+        FrameLayout.LayoutParams e = j3f.e(-1, -2, 80);
         int i6 = e.leftMargin;
         int i7 = this.s0;
         e.leftMargin = i6 + i7;
         e.rightMargin += i7;
         this.b.addView(linearLayout, e);
-        FrameLayout.LayoutParams d = h3f.d(-1, 48.0f, 80, 12.0f, 6.0f, 12.0f, 12.0f);
+        FrameLayout.LayoutParams d = j3f.d(-1, 48.0f, 80, 12.0f, 6.0f, 12.0f, 12.0f);
         int i8 = d.leftMargin;
         int i9 = this.s0;
         d.leftMargin = i8 + i9;
@@ -202,16 +202,16 @@ public final class b1 extends wz0 implements nv7 {
         this.b.addView(i5, d);
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.z2 = frameLayout3;
-        FrameLayout.LayoutParams d2 = h3f.d(-1, 200.0f, 80, 0.0f, 0.0f, 0.0f, 60.0f);
+        FrameLayout.LayoutParams d2 = j3f.d(-1, 200.0f, 80, 0.0f, 0.0f, 0.0f, 60.0f);
         int i10 = d2.leftMargin;
         int i11 = this.s0;
         d2.leftMargin = i10 + i11;
         d2.rightMargin += i11;
         this.b.addView(frameLayout3, d2);
         o1(false);
-        dg9 dg9Var = this.j1;
+        eg9 eg9Var = this.j1;
         int i12 = this.s0;
-        dg9Var.setPadding(i12, 0, i12, bm.M(66.0f));
+        eg9Var.setPadding(i12, 0, i12, bm.M(66.0f));
         this.j1.setClipToPadding(false);
         this.j1.y1();
         this.j1.setOnItemClickListener(new u(this, (byte) 0));
@@ -225,7 +225,7 @@ public final class b1 extends wz0 implements nv7 {
         this.j1.setOnScrollListener(new y(this, (byte) 0));
         this.M2.O(false);
         bm.f3(new a(this, (byte) 0));
-        rv7.f(this.a).b(this, rv7.c4);
+        sv7.f(this.a).b(this, sv7.c4);
     }
 
     public static void X0(TL_iv.PageBlock pageBlock, StringBuilder sb) {
@@ -311,7 +311,7 @@ public final class b1 extends wz0 implements nv7 {
                 if (pageBlock instanceof TL_iv.pageBlockTable) {
                     TL_iv.RichText richText = ((TL_iv.pageBlockTable) pageBlock).title;
                     if (richText != null) {
-                        spannableStringBuilder.append((CharSequence) hv9.r(richText, null, true));
+                        spannableStringBuilder.append((CharSequence) iv9.r(richText, null, true));
                         return;
                     }
                     return;
@@ -323,7 +323,7 @@ public final class b1 extends wz0 implements nv7 {
                         }
                         TL_iv.PageListItem pageListItem = pageblocklist.items.get(i);
                         if (pageListItem instanceof TL_iv.TL_pageListItemText) {
-                            spannableStringBuilder.append((CharSequence) hv9.r(((TL_iv.TL_pageListItemText) pageListItem).text, null, true));
+                            spannableStringBuilder.append((CharSequence) iv9.r(((TL_iv.TL_pageListItemText) pageListItem).text, null, true));
                         } else if (pageListItem instanceof TL_iv.TL_pageListItemBlocks) {
                             ArrayList<TL_iv.PageBlock> arrayList = ((TL_iv.TL_pageListItemBlocks) pageListItem).blocks;
                             for (int i2 = 0; i2 < arrayList.size(); i2++) {
@@ -343,7 +343,7 @@ public final class b1 extends wz0 implements nv7 {
                         }
                         TL_iv.PageListOrderedItem pageListOrderedItem = pageblockorderedlist.items.get(i3);
                         if (pageListOrderedItem instanceof TL_iv.TL_pageListOrderedItemText) {
-                            spannableStringBuilder.append((CharSequence) hv9.r(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem).text, null, true));
+                            spannableStringBuilder.append((CharSequence) iv9.r(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem).text, null, true));
                         } else if (pageListOrderedItem instanceof TL_iv.TL_pageListOrderedItemBlocks) {
                             ArrayList<TL_iv.PageBlock> arrayList2 = ((TL_iv.TL_pageListOrderedItemBlocks) pageListOrderedItem).blocks;
                             for (int i4 = 0; i4 < arrayList2.size(); i4++) {
@@ -361,12 +361,12 @@ public final class b1 extends wz0 implements nv7 {
             }
             TL_iv.PageCaption pageCaption = pageBlock.caption;
             if (pageCaption != null) {
-                spannableStringBuilder.append((CharSequence) hv9.r(pageCaption.text, null, true));
+                spannableStringBuilder.append((CharSequence) iv9.r(pageCaption.text, null, true));
                 return;
             }
             return;
         }
-        spannableStringBuilder.append((CharSequence) hv9.r(pageBlock.text, pageBlock, true));
+        spannableStringBuilder.append((CharSequence) iv9.r(pageBlock.text, pageBlock, true));
     }
 
     public static void m1(m41 m41Var, int i) {
@@ -375,37 +375,37 @@ public final class b1 extends wz0 implements nv7 {
         if (m41Var.X() == null) {
             return;
         }
-        gs gsVar = lj7.s1(i).n4;
-        boolean p = dlc.h(i).p();
+        gs gsVar = mj7.s1(i).n4;
+        boolean p = glc.h(i).p();
         if (!p) {
             i2 = 2131624214;
         } else {
             i2 = 2131624012;
         }
-        String M0 = hi6.M0(2131754973, null);
+        String M0 = ii6.M0(2131754973, null);
         if (!p) {
-            a0 = hi6.a0(null, null, 2131754974, Integer.valueOf(gsVar.f0.f()), Integer.valueOf(gsVar.g0.f()));
+            a0 = ii6.a0(null, null, 2131754974, Integer.valueOf(gsVar.f0.f()), Integer.valueOf(gsVar.g0.f()));
         } else {
-            a0 = hi6.a0(null, null, 2131754975, Integer.valueOf(gsVar.g0.f()));
+            a0 = ii6.a0(null, null, 2131754975, Integer.valueOf(gsVar.g0.f()));
         }
         m41Var.I(i2, M0, bm.Q2(a0, -1, 0, new i(m41Var, (byte) 0), null)).j();
     }
 
     @Override
-    public final cg9 B0(dg9 dg9Var) {
-        rjc rjcVar = new rjc(dg9Var, getContext(), this.a, 0, true, new c(this, (byte) 0), this.H0);
-        this.M2 = rjcVar;
-        rjcVar.r = false;
-        return rjcVar;
+    public final dg9 B0(eg9 eg9Var) {
+        tjc tjcVar = new tjc(eg9Var, getContext(), this.a, 0, true, new c(this, (byte) 0), this.H0);
+        this.M2 = tjcVar;
+        tjcVar.r = false;
+        return tjcVar;
     }
 
     @Override
     public final CharSequence E0() {
         if (this.K2 == null) {
-            this.K2 = hi6.M0(2131755003, null);
-            db9 db9Var = new db9(2131624011, bm.M(24.0f), bm.M(24.0f));
-            this.L2 = db9Var;
-            db9Var.F(true);
+            this.K2 = ii6.M0(2131755003, null);
+            eb9 eb9Var = new eb9(2131624011, bm.M(24.0f), bm.M(24.0f));
+            this.L2 = eb9Var;
+            eb9Var.F(true);
             this.L2.G(1);
         }
         return this.K2;
@@ -420,17 +420,17 @@ public final class b1 extends wz0 implements nv7 {
         imageView.setScaleY(bm.U1(0.6f, 1.0f, f2));
     }
 
-    public final void T0(s06 s06Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
-        int i = cyb.y8;
-        int i2 = cyb.z8;
+    public final void T0(t06 t06Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
+        int i = eyb.y8;
+        int i2 = eyb.z8;
         c8 c8Var = new c8(1, this.H0, getContext(), false, false);
         c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
         c8Var.setText(str);
         c8Var.setChecked(z);
-        c8Var.d(cyb.u0(i, this.H0), cyb.u0(i2, this.H0));
-        c8Var.setSelectorColor(cyb.p1(0.12f, cyb.u0(i, this.H0)));
-        c8Var.setOnClickListener(new q(s06Var, z, runnable, (byte) 0));
-        linearLayout.addView(c8Var, h3f.o(-1, -2));
+        c8Var.d(eyb.u0(i, this.H0), eyb.u0(i2, this.H0));
+        c8Var.setSelectorColor(eyb.p1(0.12f, eyb.u0(i, this.H0)));
+        c8Var.setOnClickListener(new q(t06Var, z, runnable, (byte) 0));
+        linearLayout.addView(c8Var, j3f.o(-1, -2));
     }
 
     public final TLRPC.TL_messages_composeMessageWithAI U0(int i) {
@@ -438,7 +438,7 @@ public final class b1 extends wz0 implements nv7 {
         TL_aicompose.InputAiComposeTone fromDefault;
         TLRPC.TL_messages_composeMessageWithAI tL_messages_composeMessageWithAI = new TLRPC.TL_messages_composeMessageWithAI();
         if (i == 0) {
-            tL_messages_composeMessageWithAI.translate_to_lang = hfc.E(this.j2);
+            tL_messages_composeMessageWithAI.translate_to_lang = jfc.E(this.j2);
             TL_aicompose.AiComposeTone aiComposeTone = this.l2;
             if (aiComposeTone != null) {
                 fromDefault = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
@@ -486,7 +486,7 @@ public final class b1 extends wz0 implements nv7 {
             this.S2 = -1;
         }
         this.T2 = false;
-        vva titleTextView = this.k1.getTitleTextView();
+        wva titleTextView = this.k1.getTitleTextView();
         if (titleTextView != null) {
             titleTextView.i(null);
         }
@@ -515,9 +515,9 @@ public final class b1 extends wz0 implements nv7 {
         obj.c = U0.translate_to_lang;
         obj.d = inputAiComposeTone;
         if (selectedTab == 0) {
-            String A0 = xdc.A0(xdc.F0(this.j2, null, null, false));
+            String A0 = zdc.A0(zdc.F0(this.j2, null, null, false));
             if (this.k2 != null) {
-                A0 = d37.o(this.k2, " ", A0, new StringBuilder());
+                A0 = e37.o(this.k2, " ", A0, new StringBuilder());
             }
             obj.e = A0;
         } else if (selectedTab == 1) {
@@ -525,11 +525,11 @@ public final class b1 extends wz0 implements nv7 {
             if (!(selectedTone instanceof u0) && selectedTone != null && !TextUtils.isEmpty(selectedTone.title)) {
                 M0 = selectedTone.title;
             } else {
-                M0 = hi6.M0(2131754960, null);
+                M0 = ii6.M0(2131754960, null);
             }
             obj.e = M0;
         } else {
-            obj.e = hi6.M0(2131754961, null);
+            obj.e = ii6.M0(2131754961, null);
         }
         if (obj.b) {
             obj.e = o40.l(new StringBuilder(), obj.e, " + Emoji");
@@ -631,14 +631,14 @@ public final class b1 extends wz0 implements nv7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.c4) {
+        if (i == sv7.c4) {
             q1();
         }
     }
 
     @Override
     public final void dismiss() {
-        rv7.f(this.a).n(this, rv7.c4);
+        sv7.f(this.a).n(this, sv7.c4);
         uc ucVar = this.n2;
         if (ucVar != null) {
             ucVar.d = false;
@@ -653,10 +653,10 @@ public final class b1 extends wz0 implements nv7 {
         if (this.u2 != null) {
             int i = 0;
             while (true) {
-                dg9 dg9Var = this.j1;
-                if (i < dg9Var.getChildCount()) {
-                    view = dg9Var.getChildAt(i);
-                    gic G = this.M2.G(RecyclerView.T(view) - 1);
+                eg9 eg9Var = this.j1;
+                if (i < eg9Var.getChildCount()) {
+                    view = eg9Var.getChildAt(i);
+                    iic G = this.M2.G(RecyclerView.T(view) - 1);
                     if (G != null && G.c == this.q2) {
                         break;
                     }
@@ -666,9 +666,9 @@ public final class b1 extends wz0 implements nv7 {
                     break;
                 }
             }
-            um5 um5Var = this.u2;
+            vm5 vm5Var = this.u2;
             if (view != null) {
-                um5Var.setVisibility(0);
+                vm5Var.setVisibility(0);
                 view.getLocationInWindow(this.I2);
                 ((View) this.u2.getParent()).getLocationInWindow(this.J2);
                 float scaleY = (view.getScaleY() * view.getHeight()) + (iArr[1] - iArr2[1]);
@@ -676,20 +676,20 @@ public final class b1 extends wz0 implements nv7 {
                     this.u2.setTranslationY(scaleY);
                 }
             } else if (!z) {
-                um5Var.setVisibility(4);
+                vm5Var.setVisibility(4);
             } else {
-                um5Var.setVisibility(4);
+                vm5Var.setVisibility(4);
                 this.u2.f(true);
             }
         }
     }
 
-    public final gic f1(int i, TL_iv.RichMessage richMessage, boolean z) {
+    public final iic f1(int i, TL_iv.RichMessage richMessage, boolean z) {
         if (richMessage == null) {
             richMessage = this.P1;
         }
-        int i2 = ts9.b;
-        gic M = gic.M(ts9.class);
+        int i2 = us9.b;
+        iic M = iic.M(us9.class);
         M.H = richMessage;
         M.d = i;
         M.e = z;
@@ -720,7 +720,7 @@ public final class b1 extends wz0 implements nv7 {
                 tL_inputRichMessage.rtl = richMessage.rtl;
                 tL_inputRichMessage.blocks = new ArrayList<>(richMessage.blocks.size());
                 for (int i = 0; i < richMessage.blocks.size(); i++) {
-                    tL_inputRichMessage.blocks.add(qga.x0(richMessage.blocks.get(i)));
+                    tL_inputRichMessage.blocks.add(rga.x0(richMessage.blocks.get(i)));
                 }
                 ArrayList<TLRPC.Photo> arrayList = richMessage.photos;
                 if (arrayList != null && !arrayList.isEmpty()) {
@@ -768,7 +768,7 @@ public final class b1 extends wz0 implements nv7 {
             }
             tL_messages_composeRichMessageWithAI.text = tL_inputRichMessage;
             if (selectedTab == 0) {
-                tL_messages_composeRichMessageWithAI.translate_to_lang = hfc.E(this.j2);
+                tL_messages_composeRichMessageWithAI.translate_to_lang = jfc.E(this.j2);
                 TL_aicompose.AiComposeTone aiComposeTone = this.l2;
                 if (aiComposeTone != null) {
                     fromDefault = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
@@ -807,7 +807,7 @@ public final class b1 extends wz0 implements nv7 {
                     this.T2 = true;
                     this.C2 = false;
                     o1(true);
-                    vva titleTextView = sz0Var.getTitleTextView();
+                    wva titleTextView = sz0Var.getTitleTextView();
                     titleTextView.i(this.L2);
                     this.L2.start();
                     if (selectedTab == 0) {
@@ -828,7 +828,7 @@ public final class b1 extends wz0 implements nv7 {
         String str3 = "";
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
         CharSequence[] charSequenceArr = {this.O1};
-        tL_textWithEntities.entities = py6.d0(this.a).Y(charSequenceArr, true, true);
+        tL_textWithEntities.entities = qy6.d0(this.a).Y(charSequenceArr, true, true);
         CharSequence charSequence5 = charSequenceArr[0];
         if (charSequence5 != null) {
             str3 = charSequence5.toString();
@@ -845,7 +845,7 @@ public final class b1 extends wz0 implements nv7 {
             this.T2 = true;
             this.C2 = false;
             o1(true);
-            vva titleTextView2 = sz0Var.getTitleTextView();
+            wva titleTextView2 = sz0Var.getTitleTextView();
             titleTextView2.i(this.L2);
             this.L2.start();
             int selectedTab3 = a1Var.getSelectedTab();
@@ -865,7 +865,7 @@ public final class b1 extends wz0 implements nv7 {
             textPaint.setTextSize(bm.M(16.0f));
             int M = bm.q.x - bm.M(64.0f);
             int i4 = this.s0;
-            int b = m4f.b(new StaticLayout(charSequence, textPaint, (M - i4) - i4, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true).getLineCount(), 1, 10);
+            int b = o4f.b(new StaticLayout(charSequence, textPaint, (M - i4) - i4, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true).getLineCount(), 1, 10);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             for (int i5 = 0; i5 < b; i5++) {
                 if (i5 > 0) {
@@ -873,12 +873,12 @@ public final class b1 extends wz0 implements nv7 {
                 }
                 int M2 = bm.M((int) (Math.random() * 50.0d));
                 int length = spannableStringBuilder.length();
-                spannableStringBuilder.append((CharSequence) hi6.M0(2131748497, null));
-                qh6 qh6Var = new qh6(null, M2, 0, null);
-                qh6Var.f = bm.M(6.0f);
-                qh6Var.h = 0.5f;
-                qh6Var.n = true;
-                spannableStringBuilder.setSpan(qh6Var, length, spannableStringBuilder.length(), 33);
+                spannableStringBuilder.append((CharSequence) ii6.M0(2131748497, null));
+                rh6 rh6Var = new rh6(null, M2, 0, null);
+                rh6Var.f = bm.M(6.0f);
+                rh6Var.h = 0.5f;
+                rh6Var.n = true;
+                spannableStringBuilder.setSpan(rh6Var, length, spannableStringBuilder.length(), 33);
             }
             if (selectedTab2 == 0) {
                 this.Q1 = true;
@@ -906,21 +906,21 @@ public final class b1 extends wz0 implements nv7 {
         }
     }
 
-    public final void i1(long j, boolean z, umc umcVar) {
+    public final void i1(long j, boolean z, wmc wmcVar) {
         this.c2 = j;
         this.d2 = z;
-        this.e2 = umcVar;
+        this.e2 = wmcVar;
         if (this.O2 != null) {
             return;
         }
-        ?? avbVar = new avb(21, this.H0, getContext(), false);
-        this.O2 = avbVar;
-        Switch checkBox = avbVar.getCheckBox();
-        int i = cyb.G6;
-        int i2 = cyb.xi;
-        int i3 = cyb.X5;
+        ?? cvbVar = new cvb(21, this.H0, getContext(), false);
+        this.O2 = cvbVar;
+        Switch checkBox = cvbVar.getCheckBox();
+        int i = eyb.G6;
+        int i2 = eyb.xi;
+        int i3 = eyb.X5;
         checkBox.d(i, i2, i3, i3);
-        this.O2.setBackground(cyb.c0(cyb.u0(cyb.d6, this.H0), 2, -1));
+        this.O2.setBackground(eyb.c0(eyb.u0(eyb.d6, this.H0), 2, -1));
         this.O2.setOnClickListener(new b(this, (byte) 8));
     }
 
@@ -933,7 +933,7 @@ public final class b1 extends wz0 implements nv7 {
             }
             X0(richMessage.blocks.get(i), sb);
         }
-        a3f.b(sb.toString(), new d(this, (byte) 0), new e((byte) 0), false);
+        c3f.b(sb.toString(), new d(this, (byte) 0), new e((byte) 0), false);
         q1();
     }
 
@@ -945,7 +945,7 @@ public final class b1 extends wz0 implements nv7 {
         } else {
             Spanned spanned = (Spanned) charSequence;
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence.toString());
-            Class[] clsArr = {wwb.class, um2.class, oza.class, nic.class, mic.class, jic.class, kic.class, ks4.class, iic.class, hic.class, bn.class};
+            Class[] clsArr = {ywb.class, um2.class, pza.class, pic.class, oic.class, lic.class, mic.class, ls4.class, kic.class, jic.class, bn.class};
             for (int i = 0; i < 11; i++) {
                 for (Object obj : spanned.getSpans(0, spanned.length(), clsArr[i])) {
                     spannableStringBuilder.setSpan(obj, spanned.getSpanStart(obj), spanned.getSpanEnd(obj), 33);
@@ -954,21 +954,21 @@ public final class b1 extends wz0 implements nv7 {
             str = spannableStringBuilder;
         }
         this.O1 = str;
-        a3f.b(charSequence.toString(), new d(this, (byte) 1), new e((byte) 1), false);
+        c3f.b(charSequence.toString(), new d(this, (byte) 1), new e((byte) 1), false);
     }
 
     @Override
     public final void l0() {
         try {
             super.l0();
-            int u0 = cyb.u0(cyb.U6, this.H0);
+            int u0 = eyb.u0(eyb.U6, this.H0);
             if (u0 != this.W2) {
                 this.W2 = u0;
                 o0(u0);
-                this.v2.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{cyb.p1(0.0f, u0), u0, u0}));
+                this.v2.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{eyb.p1(0.0f, u0), u0, u0}));
             }
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
@@ -1073,7 +1073,7 @@ public final class b1 extends wz0 implements nv7 {
         int i3 = 0;
         o61 o61Var = this.x2;
         if (z2) {
-            o61Var.setText(hi6.M0(2131747473, null));
+            o61Var.setText(ii6.M0(2131747473, null));
             o61Var.setOnClickListener(new b(this, (byte) 0));
         } else {
             a1 a1Var = this.p2;
@@ -1083,20 +1083,20 @@ public final class b1 extends wz0 implements nv7 {
                 i = 0;
             }
             if (i == 1 && (this.q2.getSelectedTone() instanceof u0) && !TextUtils.equals(this.t2.getText().toString(), this.B2)) {
-                o61Var.setText(hi6.M0(2131754044, null));
+                o61Var.setText(ii6.M0(2131754044, null));
                 o61Var.setOnClickListener(new b(this, (byte) 1));
             } else if (this.b2 == null && this.a2 == null) {
-                o61Var.setText(hi6.M0(2131747473, null));
+                o61Var.setText(ii6.M0(2131747473, null));
                 o61Var.setOnClickListener(new b(this, (byte) 3));
             } else {
-                o61Var.setText(hi6.M0(2131754999, null));
+                o61Var.setText(ii6.M0(2131754999, null));
                 o61Var.setOnClickListener(new b(this, (byte) 2));
             }
         }
         boolean z3 = this.T2;
-        clc clcVar = this.H2;
-        if (clcVar != null) {
-            bm.r(clcVar);
+        elc elcVar = this.H2;
+        if (elcVar != null) {
+            bm.r(elcVar);
             this.H2 = null;
         }
         if (z3 != this.F2) {
@@ -1105,12 +1105,12 @@ public final class b1 extends wz0 implements nv7 {
             } else {
                 max = Math.max(0L, 300 - (SystemClock.uptimeMillis() - this.G2));
             }
-            clc clcVar2 = new clc((byte) 1, this, z3);
-            this.H2 = clcVar2;
+            elc elcVar2 = new elc((byte) 1, this, z3);
+            this.H2 = elcVar2;
             if (max <= 0) {
-                clcVar2.run();
+                elcVar2.run();
             } else {
-                bm.g3(clcVar2, max);
+                bm.g3(elcVar2, max);
             }
         }
         if (z && this.E2 == this.D2) {
@@ -1165,20 +1165,20 @@ public final class b1 extends wz0 implements nv7 {
     public final void p1() {
         float f;
         String str = this.B2;
-        zw3 zw3Var = this.t2;
-        boolean equals = TextUtils.equals(str, zw3Var.d.getText().toString());
+        ax3 ax3Var = this.t2;
+        boolean equals = TextUtils.equals(str, ax3Var.d.getText().toString());
         boolean z = !equals;
         if (this.A2 == z) {
             return;
         }
-        ViewPropertyAnimator animate = zw3Var.d.animate();
+        ViewPropertyAnimator animate = ax3Var.d.animate();
         this.A2 = z;
         if (!equals) {
             f = 1.0f;
         } else {
             f = 0.5f;
         }
-        ct8.t(animate, f, 320L);
+        dt8.t(animate, f, 320L);
         this.M2.O(true);
     }
 
@@ -1222,7 +1222,7 @@ public final class b1 extends wz0 implements nv7 {
         o61 o61Var = this.y2;
         o61Var.setVisibility(i);
         String str2 = null;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(hi6.M0(2131745274, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131745274, null));
         if (this.d2) {
             i2 = 2131231157;
         } else {

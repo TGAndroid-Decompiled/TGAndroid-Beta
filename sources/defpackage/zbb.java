@@ -1,19 +1,71 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public abstract class zbb extends Drawable {
-    public final void a() {
-        tj2 d = tj2.d();
-        tj2.c();
-        d.d.add(this);
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zbb {
+    public final om a;
+    public lp2 b;
+
+    public zbb(int i, View view) {
+        this.a = new om(bm.M(i), view);
     }
 
-    public abstract void c(boolean z);
+    public final om a(TLObject tLObject, int i, boolean z) {
+        if (tLObject instanceof TLRPC.User) {
+            return b((TLRPC.User) tLObject, null, i, z);
+        }
+        if (tLObject instanceof TLRPC.Chat) {
+            return b(null, (TLRPC.Chat) tLObject, i, z);
+        }
+        return b(null, null, i, z);
+    }
 
-    public abstract void d();
+    public final om b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
+        om omVar = this.a;
+        if (chat != null) {
+            if (chat.verified) {
+                lp2 lp2Var = this.b;
+                if (lp2Var == null) {
+                    lp2Var = new lp2(eyb.c1, eyb.g1);
+                }
+                this.b = lp2Var;
+                omVar.g(lp2Var, z);
+                omVar.k(null);
+                return omVar;
+            } else if (si3.f(chat.emoji_status) != 0) {
+                omVar.j(si3.f(chat.emoji_status), z);
+                omVar.k(Integer.valueOf(i));
+                return omVar;
+            }
+        }
+        if (user != null) {
+            if (user.verified) {
+                lp2 lp2Var2 = this.b;
+                if (lp2Var2 == null) {
+                    lp2Var2 = new lp2(eyb.c1, eyb.g1);
+                }
+                this.b = lp2Var2;
+                omVar.g(lp2Var2, z);
+                omVar.k(null);
+                return omVar;
+            } else if (si3.f(user.emoji_status) != 0) {
+                omVar.j(si3.f(user.emoji_status), z);
+                omVar.k(Integer.valueOf(i));
+                return omVar;
+            } else if (user.premium) {
+                omVar.g(wt8.d().e, z);
+                omVar.k(Integer.valueOf(i));
+                return omVar;
+            }
+        }
+        omVar.g(null, z);
+        omVar.k(null);
+        return omVar;
+    }
 
-    public abstract void e();
-
-    public void b(int i) {
+    public zbb(FrameLayout frameLayout) {
+        this(18, frameLayout);
     }
 }

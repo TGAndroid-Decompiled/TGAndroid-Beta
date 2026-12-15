@@ -1,3 +1,4 @@
 package defpackage;
-public final class jz7 extends Exception {
+public interface jz7 {
+    void A2(Object obj);
 }

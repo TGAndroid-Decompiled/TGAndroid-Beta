@@ -1,193 +1,35 @@
 package defpackage;
+public final class ecd {
+    public final ibd a;
+    public final fcd[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final lcd g;
+    public final boolean h;
+    public final boolean i;
 
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import java.util.Locale;
-import org.json.JSONObject;
-public abstract class ecd {
-    public static final int[] a = {cyb.la, cyb.Pc, cyb.Yd, cyb.Rc, cyb.Hd};
-    public static final int[] b = {cyb.lb, cyb.Qc, cyb.dc, cyb.Sc, cyb.Nb};
-    public static final int[] c = {cyb.ob, cyb.pb, cyb.qb};
-
-    public static String a(yxb yxbVar, boolean z) {
-        boolean o;
-        int[] iArr;
-        int i;
-        Object obj;
-        String str = "light";
-        if (yxbVar != null) {
-            o = yxbVar.a();
-        } else {
-            o = cyb.I.o();
-        }
-        if (z) {
-            iArr = b;
-        } else {
-            iArr = a;
-        }
-        try {
-            int b2 = b(yxbVar, z);
-            if (o) {
-                i = -16777216;
-            } else {
-                i = -1;
-            }
-            int s = cyb.s(i, b2);
-            int u0 = cyb.u0(iArr[1], yxbVar);
-            int u02 = cyb.u0(iArr[2], yxbVar);
-            int u03 = cyb.u0(iArr[3], yxbVar);
-            int u04 = cyb.u0(iArr[4], yxbVar);
-            int u05 = cyb.u0(cyb.xi, yxbVar);
-            int u06 = cyb.u0(cyb.Bi, yxbVar);
-            int s2 = cyb.s(s, cyb.p1(0.1f, u04));
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("bg_color", c(s, s));
-            jSONObject.put("text_color", c(u0, s));
-            jSONObject.put("hint_color", c(u02, s));
-            jSONObject.put("link_color", c(u03, s));
-            jSONObject.put("button_color", c(u05, s));
-            jSONObject.put("button_text_color", c(u06, u05));
-            jSONObject.put("secondary_bg_color", c(s2, s));
-            jSONObject.put("accent_text_color", c(u04, s));
-            jSONObject.put("subtitle_text_color", c(u02, s));
-            jSONObject.put("destructive_text_color", c(cyb.u0(cyb.j7, yxbVar), s));
-            jSONObject.put("section_bg_color", c(s, s));
-            jSONObject.put("section_header_text_color", c(u04, s));
-            jSONObject.put("section_separator_color", c(cyb.p1(0.12f, u0), s));
-            jSONObject.put("header_bg_color", c(s2, s));
-            jSONObject.put("bottom_bar_bg_color", c(s2, s));
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("text", c(u04, s));
-            JSONObject jSONObject3 = new JSONObject();
-            if (!o) {
-                obj = "light";
-            } else {
-                obj = "dark";
-            }
-            jSONObject3.put("colorScheme", obj);
-            jSONObject3.put("params", jSONObject);
-            jSONObject3.put("button", jSONObject2);
-            jSONObject3.put("text", f());
-            return jSONObject3.toString();
-        } catch (Exception e) {
-            bg4.g(e, true);
-            StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-            if (o) {
-                str = "dark";
-            }
-            return o40.l(sb, str, "\"}");
-        }
+    public ecd(ibd ibdVar, fcd[] fcdVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, lcd lcdVar, boolean z, boolean z2) {
+        this.g = lcdVar;
+        this.h = z;
+        this.i = z2;
+        this.a = ibdVar;
+        this.b = fcdVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
     }
 
-    public static int b(yxb yxbVar, boolean z) {
-        int i;
-        int i2;
-        int i3;
-        if (z) {
-            i = b[0];
-        } else {
-            i = a[0];
-        }
-        int u0 = cyb.u0(i, yxbVar);
-        if (z) {
-            int[] iArr = c;
-            int i4 = iArr[0];
-            if (yxbVar != null) {
-                i2 = yxbVar.k(i4);
-            } else {
-                i2 = cyb.dm.get(i4);
-            }
-            if (i2 != 0) {
-                int red = Color.red(u0);
-                int green = Color.green(u0);
-                int blue = Color.blue(u0);
-                int i5 = 1;
-                for (int i6 : iArr) {
-                    if (yxbVar != null) {
-                        i3 = yxbVar.k(i6);
-                    } else {
-                        i3 = cyb.dm.get(i6);
-                    }
-                    if (i3 != 0) {
-                        int red2 = Color.red(i3) + red;
-                        int green2 = Color.green(i3) + green;
-                        i5++;
-                        blue = Color.blue(i3) + blue;
-                        green = green2;
-                        red = red2;
-                    }
+    public final boolean a() {
+        if (this.a.e()) {
+            for (fcd fcdVar : this.b) {
+                if (fcdVar.a.e()) {
                 }
-                return Color.argb(Color.alpha(u0), red / i5, green / i5, blue / i5);
             }
+            return true;
         }
-        return u0;
-    }
-
-    public static String c(int i, int i2) {
-        int s = cyb.s(i2, i);
-        return String.format(Locale.US, "#%02x%02x%02x", Integer.valueOf(Color.red(s)), Integer.valueOf(Color.green(s)), Integer.valueOf(Color.blue(s)));
-    }
-
-    public static String d(boolean z) {
-        String str;
-        StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-        if (z) {
-            str = "dark";
-        } else {
-            str = "light";
-        }
-        return o40.l(sb, str, "\"}");
-    }
-
-    public static int e(yxb yxbVar, boolean z) {
-        int i;
-        int[] iArr;
-        int[] iArr2;
-        int i2;
-        int i3 = 0;
-        if (yxbVar == null ? cyb.I.o() : yxbVar.a()) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if (z) {
-            iArr = b;
-        } else {
-            iArr = a;
-        }
-        for (int i4 : iArr) {
-            i = (i * 31) + cyb.u0(i4, yxbVar);
-        }
-        if (z) {
-            for (int i5 : c) {
-                int i6 = i * 31;
-                if (yxbVar != null) {
-                    i2 = yxbVar.k(i5);
-                } else {
-                    i2 = cyb.dm.get(i5);
-                }
-                i = i6 + i2;
-            }
-        }
-        int u0 = (((cyb.u0(cyb.j7, yxbVar) + ((cyb.u0(cyb.Bi, yxbVar) + ((cyb.u0(cyb.xi, yxbVar) + (i * 31)) * 31)) * 31)) * 31) + goa.S0) * 31;
-        TextPaint textPaint = cyb.i2;
-        if (textPaint != null) {
-            i3 = Float.floatToIntBits(textPaint.getTextSize());
-        }
-        return jv9.k0() + ((u0 + i3) * 31);
-    }
-
-    public static JSONObject f() {
-        JSONObject jSONObject = new JSONObject();
-        jSONObject.put("fontSize", goa.S0);
-        TextPaint textPaint = cyb.i2;
-        if (textPaint != null && textPaint.getTextSize() > 0.0f) {
-            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-            jSONObject.put("lineHeight", Math.round(Math.max(1.0f, Math.min(3.0f, ((fontMetrics.descent - fontMetrics.ascent) + fontMetrics.leading) / textPaint.getTextSize())) * 100.0f) / 100.0d);
-        }
-        int round = Math.round(jv9.k0() / bm.p);
-        jSONObject.put("padding", "8px " + round + "px");
-        return jSONObject;
+        return false;
     }
 }

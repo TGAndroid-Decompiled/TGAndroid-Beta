@@ -1,52 +1,98 @@
 package defpackage;
 
+import android.os.SystemClock;
 import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import java.io.IOException;
 public final class rx9 implements Runnable {
-    public final byte a = 2;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final byte a;
+    public final gy9 b;
 
-    public rx9(int i, o61 o61Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, vy0[] vy0VarArr) {
-        this.e = o61Var;
-        this.f = vy0VarArr;
-        this.d = i;
-        this.b = z;
-        this.h = starsSubscription;
-        this.c = z2;
-        this.n = tLObject;
+    public rx9(gy9 gy9Var, byte b) {
+        this.a = b;
+        this.b = gy9Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rx9.run():void");
-    }
-
-    public rx9(fy9 fy9Var, zw9 zw9Var, boolean z, File file, boolean z2, int i, by9 by9Var) {
-        this.e = fy9Var;
-        this.f = zw9Var;
-        this.b = z;
-        this.h = file;
-        this.c = z2;
-        this.d = i;
-        this.n = by9Var;
-    }
-
-    public rx9(qga qgaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
-        this.e = qgaVar;
-        this.b = z;
-        this.f = message;
-        this.h = arrayList;
-        this.c = z2;
-        this.n = arrayList2;
-        this.d = i;
+        switch (this.a) {
+            case 0:
+                gy9 gy9Var = this.b;
+                ax9 ax9Var = gy9Var.V;
+                File file = gy9Var.W;
+                if (ax9Var != null) {
+                    try {
+                        synchronized (ax9Var) {
+                            ax9Var.x = true;
+                            try {
+                                ax9Var.g();
+                            } finally {
+                                ax9Var.x = false;
+                            }
+                        }
+                    } catch (IOException unused) {
+                    }
+                    j9f.c(ax9Var.a);
+                }
+                if (file != null) {
+                    j9f.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                gy9 gy9Var2 = this.b;
+                if (gy9Var2.b0 == 3) {
+                    gy9Var2.q();
+                    return;
+                }
+                return;
+            case 2:
+                gy9 gy9Var3 = this.b;
+                int i = gy9Var3.b0;
+                if (i == 2 || i == 6) {
+                    gy9Var3.K = SystemClock.elapsedRealtime();
+                    rw9 rw9Var = gy9Var3.m;
+                    rw9Var.b("recording started: retainedDurationMs=" + gy9Var3.J);
+                    gy9Var3.x(3);
+                    long j = ((long) gy9Var3.r) - gy9Var3.J;
+                    if (j > 0 && !gy9Var3.E) {
+                        gy9Var3.i.postDelayed(gy9Var3.Y, j);
+                        return;
+                    }
+                    gy9Var3.E = false;
+                    gy9Var3.q();
+                    return;
+                }
+                return;
+            default:
+                gy9 gy9Var4 = this.b;
+                gy9Var4.F = false;
+                rw9 rw9Var2 = gy9Var4.m;
+                rw9Var2.b("recording segment stopped: state=" + qs9.A(gy9Var4.b0) + ", retainedDurationMs=" + gy9Var4.J);
+                if (gy9Var4.D) {
+                    gy9Var4.D = false;
+                    gy9Var4.i();
+                    return;
+                } else if (gy9Var4.B) {
+                    gy9Var4.B = false;
+                    boolean z = gy9Var4.C;
+                    gy9Var4.j.execute(new oi7(gy9Var4, gy9Var4.V, z, gy9Var4.U, (byte) 13));
+                    return;
+                } else if (gy9Var4.b0 == 4) {
+                    try {
+                        File d = gy9Var4.d("round_video_preview_");
+                        gy9Var4.W = d;
+                        gy9Var4.O = System.nanoTime();
+                        rw9 rw9Var3 = gy9Var4.m;
+                        rw9Var3.b("preview snapshot started: file=" + d.getName());
+                        gy9Var4.j.execute(new fq9(gy9Var4, gy9Var4.V, d, (byte) 7));
+                        return;
+                    } catch (IOException e) {
+                        gy9Var4.h(e);
+                        return;
+                    }
+                } else {
+                    return;
+                }
+        }
     }
 }

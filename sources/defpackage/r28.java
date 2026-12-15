@@ -1,8 +1,10 @@
 package defpackage;
+public final class r28 extends td6 {
+    public int g;
+    public char h;
 
-import java.util.Comparator;
-public abstract class r28 implements Comparator {
-    public r28 a() {
-        return new nn9(this);
+    @Override
+    public final void a(l1e l1eVar) {
+        l1eVar.m(this);
     }
 }

@@ -1,3 +1,16 @@
 package defpackage;
-public final class v8e extends ued {
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class v8e implements IInterface {
+    public final IBinder a;
+
+    public v8e(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

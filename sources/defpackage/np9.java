@@ -1,88 +1,193 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.text.SpannableString;
 import android.view.KeyEvent;
-public final class np9 extends mwa {
-    public boolean U;
-    public final Paint V;
-    private final Path W;
-    public final RectF a0;
-    public final tp9 b0;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
+public final class np9 implements q44 {
+    public final up9 a;
 
-    public np9(tp9 tp9Var, Context context) {
-        super(context, null);
-        this.b0 = tp9Var;
-        this.V = new Paint(1);
-        this.W = new Path();
-        this.a0 = new RectF();
+    public np9(up9 up9Var) {
+        this.a = up9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        tp9 tp9Var = this.b0;
-        Rect rect = tp9Var.x;
-        int p1 = cyb.p1(tp9Var.J, tp9Var.getThemedColor(cyb.X5));
-        Paint paint = this.V;
-        paint.setColor(p1);
-        if (tp9Var.F && tp9Var.y != null) {
-            RectF rectF = this.a0;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            rectF.inset(-bm.M(7.0f), -bm.M(7.0f));
-            float U1 = bm.U1(bm.O(22.0f), 0.0f, tp9Var.J);
-            bm.Y1(tp9Var.J, tp9Var.E, rectF, rectF);
-            rect.set(tp9Var.y.getBounds());
-            tp9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            tp9Var.y.s(U1);
-            tp9Var.y.setAlpha((int) ((1.0f - tp9Var.J) * 255.0f));
-            tp9Var.y.draw(canvas);
-            tp9Var.y.setBounds(rect);
-            rectF.inset(bm.M(7.0f), bm.M(7.0f));
-            canvas.drawRoundRect(rectF, U1, U1, paint);
-            if (tp9Var.w != null) {
-                canvas.save();
-                canvas.translate(bm.X1(tp9Var.J, tp9Var.H[0], tp9Var.I[0]), bm.X1(tp9Var.J, tp9Var.H[1], tp9Var.I[1]));
-                canvas.saveLayerAlpha(0.0f, 0.0f, tp9Var.w.getWidth(), tp9Var.w.getHeight(), (int) ((1.0f - tp9Var.J) * 255.0f), 31);
-                tp9Var.w.draw(canvas);
-                canvas.restore();
-                canvas.restore();
-                canvas.save();
-                canvas.translate(bm.U1(rectF.right, (tp9Var.z0.getX() + (tp9Var.b0.getX() + (tp9Var.a0.getX() + tp9Var.Z.getX()))) + tp9Var.z0.getWidth(), tp9Var.J) - tp9Var.w.p2.getWidth(), bm.U1(rectF.bottom, (tp9Var.z0.getY() + (tp9Var.b0.getY() + (tp9Var.a0.getY() + tp9Var.Z.getY()))) + tp9Var.z0.getHeight(), tp9Var.J) - tp9Var.w.p2.getHeight());
-                canvas.saveLayerAlpha(-bm.M(6.0f), -bm.M(6.0f), tp9Var.w.p2.getWidth(), tp9Var.w.p2.getHeight(), (int) ((1.0f - tp9Var.J) * 255.0f), 31);
-                tp9Var.w.p2.draw(canvas);
-                canvas.restore();
-                canvas.restore();
-            }
-            canvas.save();
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
-        }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-        super.dispatchDraw(canvas);
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        int action = keyEvent.getAction();
-        tp9 tp9Var = this.b0;
-        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
-            if (tp9Var.t0()) {
-                zu2.u(null, 2131745642, new m41(tp9Var.Y, tp9Var.getResourceProvider()), 2131623990, 36);
-                return true;
-            }
-        } else if (!tp9Var.Q.k3(keyEvent)) {
-            return super.dispatchKeyEvent(keyEvent);
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        zo9 focusedEditTextOrNull;
+        boolean z = false;
+        up9 up9Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = up9Var.Q.getFocusedEditTextOrNull()) != null) {
+            up9Var.S0 = focusedEditTextOrNull;
+            up9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
         }
+        if (i != 0) {
+            z = true;
+        }
+        up9Var.D0 = z;
+        up9Var.c0(z);
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        zo9 u0 = this.a.u0();
+        if (u0 == null || u0.length() == 0) {
+            return false;
+        }
+        u0.dispatchKeyEvent(new KeyEvent(0, 67));
         return true;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.np9.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    public final void m(String str) {
+        up9 up9Var = this.a;
+        zo9 u0 = up9Var.u0();
+        if (u0 != null) {
+            int v0 = up9Var.v0(u0);
+            try {
+                CharSequence m = ry3.m(str, u0.getPaint().getFontMetricsInt(), false, null, 0);
+                u0.setText(u0.getText().insert(v0, m));
+                int length = v0 + m.length();
+                u0.setSelection(length, length);
+                if (u0 == up9Var.S0) {
+                    up9Var.T0 = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+        this.a.presentFragment(new StickersActivity(5, arrayList));
+    }
+
+    @Override
+    public final void v() {
+        this.a.presentFragment(new StickersActivity(0, null));
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        bn bnVar;
+        up9 up9Var = this.a;
+        zo9 u0 = up9Var.u0();
+        if (u0 != null) {
+            int v0 = up9Var.v0(u0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                if (document != null) {
+                    bnVar = new bn(document, u0.getPaint().getFontMetricsInt());
+                } else {
+                    bnVar = new bn(j, u0.getPaint().getFontMetricsInt());
+                }
+                bnVar.cacheType = qm.f();
+                spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
+                u0.setText(u0.getText().insert(v0, spannableString));
+                int length = v0 + spannableString.length();
+                u0.setSelection(length, length);
+                if (u0 == up9Var.S0) {
+                    up9Var.T0 = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a.D0;
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void g(mgc mgcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i) {
     }
 }

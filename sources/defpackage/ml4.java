@@ -1,59 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ml4 extends bue {
-    public final rl4 a;
-
-    public ml4(rl4 rl4Var) {
-        this.a = rl4Var;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class ml4 extends ve3 {
+    @Override
+    public final void D(fh9 fh9Var) {
+        View view = fh9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(fh9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new g22(this, fh9Var, animate, view, (byte) 3)).start();
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        rl4 rl4Var = this.a;
-        pl4 pl4Var = (pl4) rl4Var.h3.get(i);
-        pl4 pl4Var2 = (pl4) rl4Var.g3.get(i2);
-        if (pl4Var.b(pl4Var2)) {
-            byte b = pl4Var.d;
-            if (b == 4) {
-                TLObject tLObject = pl4Var.f;
-                if (tLObject instanceof TLRPC.User) {
-                    TLObject tLObject2 = pl4Var2.f;
-                    if (tLObject2 instanceof TLRPC.User) {
-                        if (((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id) {
-                            return true;
-                        }
-                        return false;
-                    }
-                }
-                if (tLObject instanceof TLRPC.Chat) {
-                    TLObject tLObject3 = pl4Var2.f;
-                    if ((tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            } else if (b == 6) {
-                return pl4Var.c.equals(pl4Var2.c);
-            } else {
-                if (b == 7) {
-                    return true;
-                }
-                return false;
-            }
-        }
-        return false;
+    public final long K(long j, long j2, long j3) {
+        return 0L;
     }
 
     @Override
-    public final int c() {
-        return this.a.g3.size();
+    public final long L() {
+        return 0L;
     }
 
     @Override
-    public final int d() {
-        return this.a.h3.size();
+    public final long h() {
+        return 220L;
+    }
+
+    @Override
+    public final long j() {
+        return 220L;
+    }
+
+    @Override
+    public final void p(fh9 fh9Var) {
+        super.p(fh9Var);
+        View view = fh9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 public class nk2 extends Drawable {
-    public static final ub4 h = new ub4((byte) 1);
+    public static final vb4 h = new vb4((byte) 1);
     public float a;
     public final float b;
     public long c;
@@ -38,9 +38,9 @@ public class nk2 extends Drawable {
         fArr[0] = Math.max(0.0f, f2 - 20.0f);
         fArr[1] = f2;
         for (int i2 = 0; i2 < 4; i2++) {
-            ub4 ub4Var = h;
-            fArr[1] = (ub4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (ub4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
+            vb4 vb4Var = h;
+            fArr[1] = (vb4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
+            fArr[0] = (vb4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
         }
     }
 

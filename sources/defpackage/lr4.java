@@ -1,209 +1,176 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.text.SpannableStringBuilder;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
 import java.util.HashSet;
-public final class lr4 extends FrameLayout implements vxb {
-    public final boolean a;
-    public final CharSequence b;
-    public final kr4 c;
-    public final an d;
-    public final an e;
-    public final mr4 f;
+public final class lr4 extends View implements xxb {
+    public Matrix E;
+    public io F;
+    public TextPaint a;
+    public TextPaint b;
+    public Paint c;
+    Path d;
+    public float[] e;
+    public vub f;
+    public vub h;
+    public vub n;
+    public LinearGradient r;
+    public LinearGradient s;
+    public Paint w;
+    public Paint x;
+    public Matrix y;
 
-    public lr4(mr4 mr4Var, Context context, boolean z, CharSequence charSequence, ArrayList arrayList, boolean z2) {
-        super(context);
-        CharSequence spannableStringBuilder;
-        int i;
-        int i2;
-        this.f = mr4Var;
-        this.a = z;
-        String M0 = hi6.M0(2131750605, null);
-        String M02 = hi6.M0(2131750604, null);
-        if (charSequence == null) {
-            spannableStringBuilder = "";
-        } else {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
+    public static CharSequence a(CharSequence charSequence) {
+        if ("ALL_CHATS".equals(charSequence.toString())) {
+            return ii6.M0(2131750766, null);
         }
-        ?? view = new View(context);
-        TextPaint textPaint = new TextPaint(1);
-        view.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        view.b = textPaint2;
-        Paint paint = new Paint(1);
-        view.c = paint;
-        view.d = new Path();
-        float[] fArr = new float[8];
-        view.e = fArr;
-        Paint paint2 = new Paint(1);
-        view.w = paint2;
-        Paint paint3 = new Paint(1);
-        view.x = paint3;
-        view.y = new Matrix();
-        view.E = new Matrix();
-        int i3 = cyb.ni;
-        textPaint.setColor(cyb.p1(0.8f, cyb.v0(null, i3, false)));
-        ps9.o(textPaint, bm.M(15.33f));
-        int i4 = cyb.i6;
-        textPaint2.setColor(cyb.v0(null, i4, false));
-        ps9.o(textPaint2, bm.M(17.0f));
-        paint.setColor(cyb.v0(null, cyb.Ci, false));
-        io ioVar = new io(false, true, true);
-        view.F = ioVar;
-        ioVar.n(0.3f, 250L, f73.h);
-        ioVar.setCallback(view);
-        ioVar.w(bm.M(11.66f));
-        ioVar.u(cyb.v0(null, cyb.X5, false));
-        ioVar.x(bm.o());
-        ioVar.b = 1;
-        int p1 = cyb.p1(0.8f, cyb.v0(null, i3, false));
-        int v0 = cyb.v0(null, i4, false);
-        tub tubVar = new tub(kr4.a(M0), 15.33f, bm.o());
-        tubVar.q(view);
-        tubVar.a.setColor(p1);
-        view.f = tubVar;
-        CharSequence a = kr4.a(spannableStringBuilder);
-        tub tubVar2 = new tub(a, 15.33f, bm.o());
-        tubVar2.q(view);
-        TextPaint textPaint3 = tubVar2.a;
-        textPaint3.setColor(v0);
-        view.h = tubVar2;
-        tubVar2.p(ab7.E5(qy3.m(a, textPaint3.getFontMetricsInt(), false, null, 0), arrayList, textPaint3.getFontMetricsInt(), false));
-        if (z2) {
-            i = 26;
-        } else {
-            i = 0;
-        }
-        tubVar2.n(i);
-        tub tubVar3 = new tub(kr4.a(M02), 15.33f, bm.o());
-        tubVar3.q(view);
-        tubVar3.a.setColor(p1);
-        view.n = tubVar3;
-        float M = bm.M(3.0f);
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        float M2 = bm.M(1.0f);
-        fArr[7] = M2;
-        fArr[6] = M2;
-        fArr[5] = M2;
-        fArr[4] = M2;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, bm.M(80.0f), 0.0f, new int[]{-1, 16777215}, new float[]{0.0f, 1.0f}, tileMode);
-        view.r = linearGradient;
-        paint2.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, bm.M(80.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, tileMode);
-        view.s = linearGradient2;
-        paint3.setShader(linearGradient2);
-        paint3.setXfermode(new PorterDuffXfermode(mode));
-        this.c = view;
-        addView((View) view, h3f.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
-        an anVar = new an(context);
-        this.d = anVar;
-        int i5 = cyb.A6;
-        ezb.X(anVar, i5, null);
-        anVar.setTextSize(1, 20.0f);
-        anVar.setTypeface(bm.o());
-        anVar.setGravity(17);
-        anVar.setLineSpacing(bm.M(-1.0f), 1.0f);
-        CharSequence n = qy3.n(new SpannableStringBuilder(charSequence), anVar.getPaint().getFontMetricsInt(), false, null, 0, 0.8f, 0);
-        this.b = n;
-        this.b = ab7.F5(n, arrayList, anVar.getPaint().getFontMetricsInt(), false, 0.8f, 0);
-        anVar.setText(mr4Var.E0());
-        if (z2) {
-            i2 = 26;
-        } else {
-            i2 = 0;
-        }
-        anVar.setCacheType(i2);
-        anVar.setEmojiColor(cyb.u0(cyb.xi, mr4Var.H0));
-        addView(anVar, h3f.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
-        an anVar2 = new an(context);
-        this.e = anVar2;
-        ezb.X(anVar2, i5, null);
-        anVar2.setTextSize(1, 14.0f);
-        anVar2.setLines(2);
-        anVar2.setGravity(17);
-        anVar2.setLineSpacing(0.0f, 1.15f);
-        addView(anVar2, h3f.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
-        a();
-    }
-
-    public final void a() {
-        int i;
-        String str;
-        int i2;
-        mr4 mr4Var = this.f;
-        ArrayList arrayList = mr4Var.X1;
-        boolean z = mr4Var.S1;
-        CharSequence charSequence = this.b;
-        an anVar = this.e;
-        if (z) {
-            anVar.setText(bm.U2(hi6.V(null, null, 2131750591, charSequence)));
-        } else if (this.a) {
-            if (arrayList != null) {
-                i = arrayList.size();
-            } else {
-                i = 0;
-            }
-            kr4 kr4Var = this.c;
-            io ioVar = kr4Var.F;
-            if (i > 0) {
-                str = ps9.j(i, "+");
-            } else {
-                str = "";
-            }
-            ioVar.t(str, false, true);
-            kr4Var.invalidate();
-            if (arrayList != null && !arrayList.isEmpty()) {
-                if (arrayList != null) {
-                    i2 = arrayList.size();
-                } else {
-                    i2 = 0;
-                }
-                anVar.setText(bm.U2(hi6.F("FolderLinkSubtitleChats", i2, charSequence)));
-                return;
-            }
-            anVar.setText(bm.U2(hi6.V(null, null, 2131750595, charSequence)));
-        } else if (arrayList != null && !arrayList.isEmpty()) {
-            anVar.setText(bm.U2(hi6.V(null, null, 2131750596, charSequence)));
-        } else {
-            anVar.setText(bm.U2(hi6.V(null, null, 2131750595, charSequence)));
-        }
+        return charSequence;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(172.0f), 1073741824));
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        Paint paint = this.c;
+        Matrix matrix = this.E;
+        Matrix matrix2 = this.y;
+        vub vubVar = this.n;
+        vub vubVar2 = this.f;
+        io ioVar = this.F;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        vub vubVar3 = this.h;
+        if (vubVar3 != null) {
+            canvas.save();
+            float f7 = vubVar3.c;
+            CharSequence charSequence = ioVar.i;
+            if (charSequence != null && charSequence.length() != 0) {
+                f6 = ioVar.c() + bm.M(15.32f);
+            } else {
+                f6 = 0.0f;
+            }
+            float f8 = f7 + f6;
+            f2 = measuredWidth - (f8 / 2.0f);
+            f = 15.32f;
+            canvas.translate(f2, measuredHeight - (vubVar3.h() / 2.0f));
+            vubVar3.d(canvas);
+            canvas.restore();
+            f3 = f8;
+        } else {
+            f = 15.32f;
+            f2 = measuredWidth;
+            f3 = 0.0f;
+        }
+        CharSequence charSequence2 = ioVar.i;
+        if (charSequence2 != null && charSequence2.length() != 0) {
+            Rect rect = bm.Q;
+            f5 = 2.0f;
+            f4 = measuredHeight;
+            rect.set((int) (vubVar3.c + f2 + bm.M(4.66f)), (int) (measuredHeight - bm.M(9.0f)), (int) (ioVar.c() + vubVar3.c + f2 + bm.M(f)), (int) (f4 + bm.M(9.0f)));
+            RectF rectF = bm.P;
+            rectF.set(rect);
+            canvas.drawRoundRect(rectF, bm.M(9.0f), bm.M(9.0f), paint);
+            rect.offset(-bm.M(0.33f), -bm.M(0.66f));
+            ioVar.setBounds(rect);
+            ioVar.draw(canvas);
+        } else {
+            f4 = measuredHeight;
+            f5 = 2.0f;
+        }
+        float M = bm.M(30.0f);
+        float f9 = (f2 - M) - vubVar2.c;
+        canvas.save();
+        canvas.translate(f9, (f4 - (vubVar2.h() / f5)) + bm.M(1.0f));
+        vubVar2.d(canvas);
+        canvas.restore();
+        float f10 = f2 + f3;
+        if (vubVar != null) {
+            canvas.save();
+            canvas.translate(f10 + M, (f4 - (vubVar.h() / f5)) + bm.M(1.0f));
+            vubVar.d(canvas);
+            canvas.restore();
+            f10 += M + vubVar.c;
+        }
+        float M2 = bm.M(12.0f) + (vubVar3.h() / f5) + f4;
+        canvas.drawRect(0.0f, M2, getMeasuredWidth(), 1.0f + M2, this.a);
+        this.d.rewind();
+        RectF rectF2 = bm.P;
+        float f11 = f3 / f5;
+        float f12 = measuredWidth + f11;
+        rectF2.set((measuredWidth - f11) - bm.M(4.0f), M2 - bm.M(4.0f), bm.M(4.0f) + f12, M2);
+        this.d.addRoundRect(rectF2, this.e, Path.Direction.CW);
+        canvas.drawPath(this.d, paint);
+        canvas.save();
+        float max = Math.max(bm.M(8.0f), f9);
+        matrix2.reset();
+        matrix2.postTranslate(Math.min(f2, max + bm.M(8.0f)), 0.0f);
+        this.r.setLocalMatrix(matrix2);
+        float min = Math.min(getMeasuredWidth() - bm.M(8.0f), f10);
+        matrix.reset();
+        matrix.postTranslate(Math.max(f12, min - bm.M(88.0f)), 0.0f);
+        this.s.setLocalMatrix(matrix);
+        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.w);
+        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x);
+        canvas.restore();
+        canvas.restore();
     }
 
     @Override
     public final void updateColors() {
-        try {
-            an anVar = this.d;
-            if (anVar != null) {
-                int i = cyb.xi;
-                mr4 mr4Var = this.f;
-                int i2 = mr4.w2;
-                anVar.setEmojiColor(cyb.u0(i, mr4Var.H0));
+        Paint paint = this.c;
+        TextPaint textPaint = this.b;
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null && textPaint != null && paint != null) {
+            int i = eyb.ni;
+            textPaint2.setColor(eyb.p1(0.8f, eyb.v0(null, i, false)));
+            int i2 = eyb.i6;
+            textPaint.setColor(eyb.v0(null, i2, false));
+            paint.setColor(eyb.v0(null, eyb.Ci, false));
+            try {
+                io ioVar = this.F;
+                if (ioVar != null) {
+                    ioVar.u(eyb.v0(null, eyb.X5, false));
+                }
+                int p1 = eyb.p1(0.8f, eyb.v0(null, i, false));
+                vub vubVar = this.f;
+                if (vubVar != null) {
+                    vubVar.m(p1);
+                }
+                vub vubVar2 = this.h;
+                if (vubVar2 != null) {
+                    vubVar2.m(eyb.v0(null, i2, false));
+                }
+                vub vubVar3 = this.n;
+                if (vubVar3 != null) {
+                    vubVar3.m(p1);
+                }
+            } catch (Exception e) {
+                cg4.g(e, true);
             }
-        } catch (Exception e) {
-            bg4.g(e, true);
+            invalidate();
         }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.F && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 
     @Override

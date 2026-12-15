@@ -1,20 +1,27 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-public abstract class kse {
-    public static ia3 a(vk9 vk9Var, String str, pb9 pb9Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = odf.d(str, pb9Var.c);
-        long j = pb9Var.a;
-        long j2 = pb9Var.b;
-        String a = vk9Var.a();
-        if (a == null) {
-            a = odf.d(((gi0) vk9Var.b.get(0)).a, pb9Var.c).toString();
-        }
-        String str2 = a;
-        k7f.l(d, "The uri must be set.");
-        return new ia3(d, 1, null, ni9.h, j, j2, str2, i);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kse extends c4 {
+    public static final Parcelable.Creator<kse> CREATOR = new jee((byte) 26);
+    public final int a;
+    public final int b;
+    public final byte[] c;
+
+    public kse(int i, int i2, byte[] bArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = bArr;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        o9f.c(parcel, 3, this.c);
+        o9f.s(parcel, r);
     }
 }

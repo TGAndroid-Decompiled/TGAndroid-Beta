@@ -1,31 +1,19 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class s7f extends emd {
-    public final byte c;
-    public final TaskCompletionSource d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class s7f extends c4 {
+    public static final Parcelable.Creator<s7f> CREATOR = new jxe((byte) 20);
+    public final byte[] a;
 
-    public s7f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public s7f(byte[] bArr) {
+        this.a = bArr;
     }
 
     @Override
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                return;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                return;
-            default:
-                taskCompletionSource.setResult(bundle);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.c(parcel, 2, this.a);
+        o9f.s(parcel, r);
     }
 }

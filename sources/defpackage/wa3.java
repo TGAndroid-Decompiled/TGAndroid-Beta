@@ -1,7 +1,7 @@
 package defpackage;
 public final class wa3 extends rz2 {
     public jb3 a;
-    public jq7 b;
+    public kq7 b;
     public Object c;
     public final jb3 d;
     public int e;

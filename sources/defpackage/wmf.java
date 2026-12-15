@@ -1,45 +1,35 @@
 package defpackage;
+public final class wmf extends nuf {
+    private static final wmf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-public final class wmf implements Iterator {
-    public Map.Entry a;
-    public final Iterator b;
-
-    public wmf(nff nffVar, Iterator it) {
-        this.b = it;
+    static {
+        ?? nufVar = new nuf();
+        zzb = nufVar;
+        nuf.e(wmf.class, nufVar);
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override
-    public final void remove() {
-        boolean z;
-        Map.Entry entry = this.a;
-        if (entry != null) {
-            z = true;
-        } else {
-            z = false;
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new muf(zzb);
+                }
+                return new nuf();
+            }
+            return new kwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", aif.s, "zzf", "zzg"});
         }
-        if (z) {
-            Collection collection = (Collection) entry.getValue();
-            this.b.remove();
-            collection.size();
-            collection.clear();
-            this.a = null;
-            return;
-        }
-        prb.b("no calls to next() since the last call to remove()");
+        return (byte) 1;
     }
 }

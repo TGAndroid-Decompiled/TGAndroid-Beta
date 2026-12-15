@@ -7,10 +7,10 @@ public final class o73 extends ContentObserver {
     public final byte a;
     public final Object b;
 
-    public o73(hpb hpbVar) {
+    public o73(lpb lpbVar) {
         super(new Handler());
         this.a = (byte) 0;
-        this.b = hpbVar;
+        this.b = lpbVar;
     }
 
     @Override
@@ -28,21 +28,21 @@ public final class o73 extends ContentObserver {
         Cursor cursor;
         switch (this.a) {
             case 0:
-                hpb hpbVar = (hpb) this.b;
-                if (hpbVar.b && (cursor = hpbVar.c) != null && !cursor.isClosed()) {
-                    hpbVar.a = hpbVar.c.requery();
+                lpb lpbVar = (lpb) this.b;
+                if (lpbVar.b && (cursor = lpbVar.c) != null && !cursor.isClosed()) {
+                    lpbVar.a = lpbVar.c.requery();
                     return;
                 }
                 return;
             case 1:
-                bm.f3(new kl4(this, (byte) 14));
+                bm.f3(new ll4(this, (byte) 14));
                 return;
             default:
-                ild ildVar = (ild) this.b;
-                synchronized (ildVar.d) {
-                    ildVar.e = null;
+                kld kldVar = (kld) this.b;
+                synchronized (kldVar.d) {
+                    kldVar.e = null;
                 }
-                ((ild) this.b).b();
+                ((kld) this.b).b();
                 return;
         }
     }

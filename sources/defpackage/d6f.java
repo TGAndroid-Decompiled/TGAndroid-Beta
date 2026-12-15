@@ -1,17 +1,11 @@
 package defpackage;
-public final class d6f implements fz7 {
-    public static final d6f a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+public abstract class d6f {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                zad.f(qs9.j(i2, "at index "));
+                return;
+            }
         }
-        throw new ClassCastException();
     }
 }

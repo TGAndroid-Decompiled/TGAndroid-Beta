@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
-public final class gh0 implements pmc {
+public final class gh0 implements rmc {
     public final byte a;
     public final Object b;
 
@@ -24,13 +24,13 @@ public final class gh0 implements pmc {
             case 2:
                 return Boolean.valueOf(((EditTextBoldCursor) obj).x());
             case 3:
-                return ((hu5) obj).getCloseIntoObject();
+                return ((iu5) obj).getCloseIntoObject();
             case 4:
-                return Boolean.valueOf(((xw3) obj).x());
+                return Boolean.valueOf(((yw3) obj).x());
             case 5:
                 return ((ProfileActivity) obj).getSimpleMenuOverlay();
             default:
-                return ((c0a) obj).K;
+                return ((d0a) obj).K;
         }
     }
 }

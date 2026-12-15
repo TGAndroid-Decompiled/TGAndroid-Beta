@@ -1,26 +1,17 @@
 package defpackage;
+public final class mpe implements gz7 {
+    public static final mpe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mpe extends c4 {
-    public static final Parcelable.Creator<mpe> CREATOR = new hee((byte) 15);
-    public final String a;
-    public final String b;
-    public final long c;
-
-    public mpe(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
+    static {
+        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 2, this.a);
-        m9f.l(parcel, 3, this.b);
-        m9f.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        m9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

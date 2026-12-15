@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.File;
-public final class va3 extends zpb implements gw4 {
+public final class va3 extends dqb implements hw4 {
     public final byte a;
     public byte b;
     public Object c;
@@ -33,12 +33,12 @@ public final class va3 extends zpb implements gw4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         switch (b) {
             case 0:
-                return ((va3) create((kq4) obj, (qz2) obj2)).invokeSuspend(mjcVar);
+                return ((va3) create((lq4) obj, (qz2) obj2)).invokeSuspend(ojcVar);
             default:
-                return ((va3) create((nx8) obj, (qz2) obj2)).invokeSuspend(mjcVar);
+                return ((va3) create((ox8) obj, (qz2) obj2)).invokeSuspend(ojcVar);
         }
     }
 

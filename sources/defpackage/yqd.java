@@ -1,3 +1,3 @@
 package defpackage;
-public final class yqd extends bn9 {
+public final class yqd extends wed {
 }

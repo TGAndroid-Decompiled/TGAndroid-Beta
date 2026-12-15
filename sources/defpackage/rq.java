@@ -10,7 +10,7 @@ public class rq extends SeekBar {
 
     public rq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968924);
-        j1c.a(getContext(), this);
+        l1c.a(getContext(), this);
         sq sqVar = new sq(this);
         this.a = sqVar;
         sqVar.z(attributeSet, 2130968924);

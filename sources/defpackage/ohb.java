@@ -1,4 +1,4 @@
 package defpackage;
 public interface ohb {
-    long get();
+    void a(nhb nhbVar, boolean z);
 }

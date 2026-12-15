@@ -1,36 +1,76 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class yx7 implements Runnable {
-    public final byte a;
-    public final zx7 b;
-    public final String c;
+import j$.util.Objects;
+public final class yx7 extends na {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public dy7 g;
+    public int h;
+    public boolean i;
 
-    public yx7(zx7 zx7Var, String str, byte b) {
-        this.a = b;
-        this.b = zx7Var;
-        this.c = str;
+    public static yx7 b(int i, String str, boolean z) {
+        ?? naVar = new na(1, true);
+        naVar.c = i;
+        naVar.e = str;
+        naVar.i = z;
+        return naVar;
+    }
+
+    public static yx7 c(int i, String str, String str2) {
+        ?? naVar = new na(5, true);
+        naVar.c = i;
+        naVar.e = str;
+        naVar.f = str2;
+        return naVar;
+    }
+
+    public static yx7 d(int i, String str) {
+        ?? naVar = new na(4, true);
+        naVar.c = i;
+        naVar.e = str;
+        return naVar;
     }
 
     @Override
-    public final void run() {
-        boolean z = true;
-        switch (this.a) {
-            case 0:
-                zx7 zx7Var = this.b;
-                String str = this.c;
-                zx7Var.getClass();
-                bm.f3(new yx7(zx7Var, str, (byte) 1));
-                return;
-            default:
-                zx7 zx7Var2 = this.b;
-                String str2 = this.c;
-                p4a p4aVar = zx7Var2.h;
-                int i = zx7Var2.n.s;
-                p4aVar.g(str2, true, (i == 1 || i == 3) ? false : false, true, false, 0L, false, 0, 0);
-                Utilities.g.b(new fj7(zx7Var2, str2, new ArrayList(zx7Var2.n.x), (byte) 19));
-                return;
+    public final boolean a(na naVar) {
+        if (this != naVar) {
+            if (yx7.class == naVar.getClass()) {
+                yx7 yx7Var = (yx7) naVar;
+                if (this.c == yx7Var.c && this.d == yx7Var.d && this.h == yx7Var.h && this.i == yx7Var.i && Objects.equals(this.e, yx7Var.e) && Objects.equals(this.f, yx7Var.f) && this.g == yx7Var.g) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && yx7.class == obj.getClass()) {
+                yx7 yx7Var = (yx7) obj;
+                if (this.c == yx7Var.c && this.h == yx7Var.h) {
+                    if (this.a != 8) {
+                        if (this.d == yx7Var.d && Objects.equals(this.e, yx7Var.e)) {
+                            if (this.a != 6 && !Objects.equals(this.f, yx7Var.f)) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    if (this.g == yx7Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

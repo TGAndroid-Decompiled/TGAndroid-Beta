@@ -1,25 +1,40 @@
 package defpackage;
-public final class o3e extends l2e {
-    @Override
-    public final void a(long j, Object obj) {
-        ((xpd) ((e0e) lfe.l(j, obj))).a = false;
+public abstract class o3e {
+    public static final Object a(ng3[] ng3VarArr, dqb dqbVar) {
+        if (ng3VarArr.length == 0) {
+            return y54.a;
+        }
+        he0 he0Var = new he0(ng3VarArr);
+        jc1 jc1Var = new jc1(1, f1f.a(dqbVar));
+        jc1Var.s();
+        int length = ng3VarArr.length;
+        fe0[] fe0VarArr = new fe0[length];
+        for (int i = 0; i < length; i++) {
+            ng3 ng3Var = ng3VarArr[i];
+            ng3Var.start();
+            fe0 fe0Var = new fe0(he0Var, jc1Var);
+            fe0Var.f = u1f.c(ng3Var, true, fe0Var);
+            fe0VarArr[i] = fe0Var;
+        }
+        ge0 ge0Var = new ge0(fe0VarArr);
+        for (int i2 = 0; i2 < length; i2++) {
+            fe0 fe0Var2 = fe0VarArr[i2];
+            fe0Var2.getClass();
+            cy.a.putObjectVolatile(fe0Var2, fe0.n, ge0Var);
+        }
+        if (!(jc1Var.r() instanceof av7)) {
+            ge0Var.b();
+        } else {
+            jc1Var.v(ge0Var);
+        }
+        return jc1Var.q();
     }
 
-    @Override
-    public final void b(nyd nydVar, nyd nydVar2, long j) {
-        e0e e0eVar = (e0e) lfe.l(j, nydVar);
-        e0e e0eVar2 = (e0e) lfe.l(j, nydVar2);
-        int size = e0eVar.size();
-        int size2 = e0eVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((xpd) e0eVar).a) {
-                e0eVar = e0eVar.f(size2 + size);
-            }
-            e0eVar.addAll(e0eVar2);
-        }
-        if (size > 0) {
-            e0eVar2 = e0eVar;
-        }
-        lfe.d(j, nydVar, e0eVar2);
+    public static final java.lang.Object b(java.util.Collection r4, defpackage.rz2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o3e.b(java.util.Collection, rz2):java.lang.Object");
+    }
+
+    public static final java.lang.Object c(defpackage.s16[] r6, defpackage.rz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o3e.c(s16[], rz2):java.lang.Object");
     }
 }

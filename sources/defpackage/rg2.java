@@ -19,7 +19,7 @@ public final class rg2 implements ResultCallback {
         List list = (List) obj;
         ArrayList d = this.a.d(7);
         vg2 vg2Var = this.b;
-        rv7.f(vg2Var.a).d(new kc2(this, d, (byte) 7));
+        sv7.f(vg2Var.a).d(new kc2(this, d, (byte) 7));
         vg2Var.Q1 = false;
     }
 

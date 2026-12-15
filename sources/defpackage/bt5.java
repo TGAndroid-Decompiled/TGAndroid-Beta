@@ -1,29 +1,51 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class bt5 {
-    public final int a;
-    public final rt5 b;
+import java.util.ArrayList;
+public final class bt5 implements Runnable {
+    public final byte a = 0;
+    public final String b;
+    public final int c;
+    public final boolean d;
 
-    public bt5(rt5 rt5Var, int i) {
-        this.b = rt5Var;
-        this.a = i;
+    public bt5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
     }
 
-    public final void a(nh4 nh4Var, final String str, final long j, final long j2, final boolean z) {
-        this.b.u.put(str, new long[]{j, j2});
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j3 = nh4Var.S;
-        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
-            return;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                sv7.f(i).k(142, str, Boolean.valueOf(z));
+                return;
+            default:
+                mbd mbdVar = (mbd) pbd.a.get(str);
+                if (mbdVar != null && mbdVar.v != null) {
+                    if (pbd.g.contains(mbdVar)) {
+                        mbdVar.M = i;
+                        mbdVar.v.m(i);
+                        return;
+                    }
+                    mbdVar.M = i;
+                    mbdVar.N = z;
+                    ArrayList arrayList = pbd.f;
+                    arrayList.remove(mbdVar);
+                    arrayList.add(mbdVar);
+                    pbd.o();
+                    return;
+                }
+                return;
         }
-        nh4Var.S = elapsedRealtime;
-        final int i = this.a;
-        bm.f3(new Runnable() {
-            @Override
-            public final void run() {
-                rv7.f(i).k(rv7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
-            }
-        });
+    }
+
+    public bt5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

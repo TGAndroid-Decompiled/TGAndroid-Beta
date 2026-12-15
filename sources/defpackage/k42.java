@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class k42 extends cg9 {
+public final class k42 extends dg9 {
     public final Context c;
     public ArrayList d = new ArrayList();
     public ArrayList e = new ArrayList();
@@ -19,8 +19,8 @@ public final class k42 extends cg9 {
     }
 
     @Override
-    public final boolean D(eh9 eh9Var) {
-        if (eh9Var.f == 0) {
+    public final boolean D(fh9 fh9Var) {
+        if (fh9Var.f == 0) {
             return true;
         }
         return false;
@@ -57,11 +57,11 @@ public final class k42 extends cg9 {
     }
 
     @Override
-    public final void t(eh9 eh9Var, int i) {
+    public final void t(fh9 fh9Var, int i) {
         boolean z;
         TLRPC.User user;
-        if (eh9Var.f == 0) {
-            n42 n42Var = (n42) eh9Var.a;
+        if (fh9Var.f == 0) {
+            n42 n42Var = (n42) fh9Var.a;
             if (i != b() - 2) {
                 z = true;
             } else {
@@ -92,7 +92,7 @@ public final class k42 extends cg9 {
     }
 
     @Override
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    public final fh9 x(ViewGroup viewGroup, int i) {
         View n42Var;
         Context context = this.c;
         if (i != 0) {
@@ -101,12 +101,12 @@ public final class k42 extends cg9 {
                 n42Var.setTag(-33024);
             } else {
                 n42Var = new View(context);
-                n42Var.setLayoutParams(new qg9(-1, bm.M(56.0f)));
+                n42Var.setLayoutParams(new rg9(-1, bm.M(56.0f)));
                 n42Var.setTag(-33024);
             }
         } else {
             n42Var = new n42(context, this.n.c);
         }
-        return new eh9(n42Var);
+        return new fh9(n42Var);
     }
 }

@@ -59,7 +59,7 @@ public final class yy implements Runnable {
                         }
                         return;
                     } catch (Exception e) {
-                        bg4.g(e, true);
+                        cg4.g(e, true);
                         return;
                     }
                 }

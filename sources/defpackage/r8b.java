@@ -1,61 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.PorterDuff;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewPropertyAnimator;
 import android.widget.ImageView;
-public final class r8b extends FrameLayout {
-    public final jo a;
-    public final ImageView b;
-    public int c;
-    public boolean d;
+public final class r8b extends hic {
+    public static final int b = 0;
 
-    public r8b(Context context) {
-        super(context);
-        jo joVar = new jo(context, false, false, false);
-        this.a = joVar;
-        joVar.getDrawable().r(true, true);
-        joVar.setTextSize(bm.M(15.0f));
-        addView(joVar, h3f.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230874);
-        addView(imageView, h3f.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
+    static {
+        hic.h(new hic());
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c = Integer.MAX_VALUE;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        boolean z2;
         int i;
-        super.onDraw(canvas);
-        if (this.d) {
-            if (hi6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(22.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (hi6.a0) {
-                i = bm.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), cyb.h0);
+        int i2;
+        int i3;
+        s8b s8bVar = (s8b) view;
+        ImageView imageView = s8bVar.b;
+        jo joVar = s8bVar.a;
+        int i4 = s8bVar.c;
+        int i5 = iicVar.d;
+        if (i4 == i5) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
+        s8bVar.c = i5;
+        joVar.c(iicVar.m, z2, true);
+        if (iicVar.r) {
+            i = eyb.i6;
+        } else {
+            i = eyb.A6;
+        }
+        eyb.t0(i);
+        if (iicVar.r) {
+            i2 = eyb.i6;
+        } else {
+            i2 = eyb.A6;
+        }
+        gzb.U(joVar, i2, null);
+        if (iicVar.r) {
+            i3 = eyb.i6;
+        } else {
+            i3 = eyb.A6;
+        }
+        gzb.s(imageView, i3, null, PorterDuff.Mode.SRC_IN);
+        float f = 180.0f;
+        if (z2) {
+            ViewPropertyAnimator animate = imageView.animate();
+            if (iicVar.f) {
+                f = 0.0f;
+            }
+            animate.rotation(f).setDuration(340L).setInterpolator(f73.h);
+        } else {
+            if (iicVar.f) {
+                f = 0.0f;
+            }
+            imageView.setRotation(f);
+        }
+        s8bVar.d = z;
+        s8bVar.setWillNotDraw(!z);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new s8b(context);
     }
 }

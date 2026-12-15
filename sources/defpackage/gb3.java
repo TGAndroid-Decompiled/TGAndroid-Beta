@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.File;
-public final class gb3 extends n56 implements sv4 {
+public final class gb3 extends o56 implements tv4 {
     public final byte b;
     public final Object c;
 
@@ -18,16 +18,16 @@ public final class gb3 extends n56 implements sv4 {
                 Throwable th = (Throwable) obj;
                 jb3 jb3Var = (jb3) this.c;
                 if (th != null) {
-                    jb3Var.h.W(new sl4(th));
+                    jb3Var.h.W(new tl4(th));
                 }
-                if (jb3Var.j.b != zl5.d) {
-                    ((eh4) jb3Var.j.getValue()).close();
+                if (jb3Var.j.b != am5.d) {
+                    ((fh4) jb3Var.j.getValue()).close();
                 }
-                return mjc.a;
+                return ojc.a;
             default:
                 File file = (File) obj;
                 file.getClass();
-                return new mp7(((oz2) this.c).a, file);
+                return new np7(((oz2) this.c).a, file);
         }
     }
 }

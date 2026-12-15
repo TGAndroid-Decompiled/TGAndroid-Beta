@@ -1,9 +1,8 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
+import android.view.Choreographer;
 public abstract class t39 {
-    public static Handler a(Looper looper) {
-        return Handler.createAsync(looper);
+    public static void a(Runnable runnable) {
+        Choreographer.getInstance().postFrameCallback(new iv4(runnable, (byte) 2));
     }
 }

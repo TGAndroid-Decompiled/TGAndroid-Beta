@@ -1,35 +1,36 @@
 package defpackage;
+public final class k84 {
+    public final double a;
+    public final j84 b = new j84(9.0d);
+    public final j84 c = new j84(3.0d);
+    public final j84 d = new j84(9.0d);
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class k84 extends c4 {
-    public static final Parcelable.Creator<k84> CREATOR = new dpd((byte) 12);
-    public String a;
-    public String b;
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof k84) {
-            k84 k84Var = (k84) obj;
-            if (h6f.a(this.a, k84Var.a) && h6f.a(this.b, k84Var.b)) {
-                return true;
-            }
-        }
-        return false;
+    public k84(double d) {
+        this.a = d;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public final double a() {
+        j84 j84Var = this.c;
+        if (j84Var.c >= 0.001d) {
+            return Math.min(j84Var.a(), this.b.a());
+        }
+        return this.a;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 1, this.a);
-        m9f.l(parcel, 2, this.b);
-        m9f.s(parcel, r);
+    public final double b() {
+        j84 j84Var = this.d;
+        if (j84Var.c >= 0.001d) {
+            return j84Var.a();
+        }
+        return 100.0d;
+    }
+
+    public final void c(double d, long j) {
+        if (j <= 0) {
+            return;
+        }
+        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
+        this.c.b(1.0d, max);
+        this.b.b(1.0d, max);
     }
 }

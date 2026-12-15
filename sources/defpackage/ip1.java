@@ -7,9 +7,9 @@ public final class ip1 implements Runnable {
     public final Object c;
     public final Object d;
 
-    public ip1(qmc qmcVar, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+    public ip1(smc smcVar, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
         this.a = (byte) 25;
-        this.b = qmcVar;
+        this.b = smcVar;
         this.d = updates;
         this.c = tL_error;
     }

@@ -1,10 +1,21 @@
 package defpackage;
-public final class wk6 {
-    public final long a;
-    public final vk6 b;
+public enum wk6 implements r59 {
+    REASON_UNKNOWN(0),
+    MESSAGE_TOO_OLD(1),
+    CACHE_FULL(2),
+    PAYLOAD_TOO_BIG(3),
+    MAX_RETRIES_REACHED(4),
+    INVALID_PAYLOD(5),
+    SERVER_ERROR(6);
+    
+    public final byte a;
 
-    public wk6(long j, vk6 vk6Var) {
-        this.a = j;
-        this.b = vk6Var;
+    wk6(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

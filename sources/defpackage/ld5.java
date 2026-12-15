@@ -1,20 +1,24 @@
 package defpackage;
 
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public final class ld5 extends UndoView {
-    public final uf5 k0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class ld5 extends TextView {
+    public final RectF a;
+    public final vf5 b;
 
-    public ld5(uf5 uf5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = uf5Var;
+    public ld5(vf5 vf5Var, Context context) {
+        super(context);
+        this.b = vf5Var;
+        this.a = new RectF();
     }
 
     @Override
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        if (this.k0.p2 != null) {
-            return;
-        }
-        super.k(j, i, obj, obj2, runnable, runnable2);
+    public final void onDraw(Canvas canvas) {
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), this.b.V2);
+        super.onDraw(canvas);
     }
 }

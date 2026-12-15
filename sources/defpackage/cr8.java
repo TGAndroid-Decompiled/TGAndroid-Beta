@@ -2,54 +2,77 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 public final class cr8 extends yd2 {
-    public final byte je;
-    public final int ke;
-    public final int le;
+    private final Path je;
+    public final Paint ke;
+    public final byte[] le;
+    public final int me;
+    public final int ne;
+    public final er8 oe;
 
-    public cr8(Context context, int i, yxb yxbVar, int i2, int i3, byte b) {
-        super(context, i, false, null, yxbVar);
-        this.je = b;
-        this.ke = i2;
-        this.le = i3;
+    public cr8(er8 er8Var, Context context, int i, ayb aybVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, aybVar);
+        this.oe = er8Var;
+        this.le = bArr;
+        this.me = i2;
+        this.ne = i3;
+        this.je = new Path();
+        this.ke = new Paint(1);
     }
 
     @Override
     public final void i1(Canvas canvas) {
-        switch (this.je) {
-            case 0:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
-                return;
-            default:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
-                return;
+        this.V4 = 0;
+        this.W4 = this.T4.size() - 1;
+        this.X4 = (-bm.M(7.0f)) * this.oe.E;
+        super.i1(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        canvas.save();
+        int X1 = X1(this.le);
+        float W1 = W1(X1);
+        float V1 = V1(X1);
+        RectF rectF = bm.P;
+        rectF.set(getPollButtonsLeft(), W1, getPollButtonsRight(), V1);
+        float f2 = rectF.top;
+        float M = bm.M(3.0f);
+        er8 er8Var = this.oe;
+        if (er8Var.W) {
+            f = -bm.M(3.0f);
+        } else {
+            f = 0.0f;
         }
+        rectF.top = bm.U1(M, f, er8Var.E) + f2;
+        float f3 = rectF.bottom;
+        boolean z = er8Var.W;
+        float M2 = bm.M(3.0f);
+        if (!z) {
+            M2 = bm.U1(M2, 0.0f, er8Var.E);
+        }
+        rectF.bottom = f3 + M2;
+        this.je.rewind();
+        this.je.addRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.ke;
+        paint.setColor(0);
+        paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(0.66f), eyb.p1(er8Var.E * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        canvas.clipPath(this.je);
+        c1(canvas);
+        canvas.restore();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        switch (this.je) {
-            case 0:
-                setMeasuredDimension(this.ke, this.le);
-                return;
-            default:
-                setMeasuredDimension(this.ke, this.le);
-                return;
-        }
+        setMeasuredDimension(this.me, this.ne);
     }
 
     @Override
     public final void setPressed(boolean z) {
-        byte b = this.je;
-    }
-
-    private final void m4(boolean z) {
-    }
-
-    private final void n4(boolean z) {
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
-public interface mae {
-    Object a();
+public final class mae implements gz7 {
+    public static final mae a = new Object();
 
-    void b(Object obj);
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, mqd mqdVar);
-
-    void d(nyd nydVar, nyd nydVar2);
-
-    int e(nyd nydVar);
-
-    boolean f(nyd nydVar, nyd nydVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

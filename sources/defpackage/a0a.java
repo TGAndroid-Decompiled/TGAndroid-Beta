@@ -1,55 +1,62 @@
 package defpackage;
 
-import android.widget.OverScroller;
-import org.telegram.ui.ActionBar.a;
-public final class a0a implements Runnable {
-    public final byte a;
-    public final b0a b;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class a0a implements e55, sm0 {
+    public final RenderNode a;
+    public final un9 b;
+    public boolean c;
 
-    public a0a(b0a b0aVar, byte b) {
-        this.a = b;
-        this.b = b0aVar;
+    public a0a(un9 un9Var) {
+        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
+        this.a = renderNode;
+        this.b = un9Var;
+        float max = Math.max(0.0f, ((((bm.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        renderNode.setPivotX(0.0f);
+        renderNode.setPivotY(0.0f);
+        renderNode.setScaleX(5.0f);
+        renderNode.setScaleY(5.0f);
     }
 
     @Override
-    public final void run() {
-        float f;
-        byte b = this.a;
-        b0a b0aVar = this.b;
-        switch (b) {
-            case 0:
-                b0aVar.requestLayout();
-                return;
-            default:
-                c0a c0aVar = b0aVar.P;
-                OverScroller overScroller = b0aVar.r;
-                float f2 = 0.0f;
-                if (overScroller.computeScrollOffset()) {
-                    int currY = overScroller.getCurrY();
-                    float f3 = -b0aVar.f();
-                    float f4 = currY;
-                    b0aVar.k(f4);
-                    if ((f4 <= f3 || currY >= 0) && !overScroller.isFinished()) {
-                        if (currY >= 0) {
-                            f = Math.min(overScroller.getCurrVelocity(), bm.M(1200.0f));
-                        } else {
-                            f = -Math.min(overScroller.getCurrVelocity(), bm.M(2400.0f));
-                        }
-                        overScroller.abortAnimation();
-                        if (currY < 0) {
-                            f2 = f3;
-                        }
-                        b0aVar.l(f2, f, 380.0f);
-                        return;
-                    }
-                    b0aVar.postOnAnimation(b0aVar.s);
-                    return;
-                }
-                if (c0aVar.e0 + c0aVar.i0 < a.getCurrentActionBarHeight() + c0aVar.R.b && c0aVar.i0 > (-b0aVar.f())) {
-                    b0aVar.l(-b0aVar.f(), 0.0f, 180.0f);
-                    return;
-                }
-                return;
+    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        if (m45.f().a && canvas.isHardwareAccelerated()) {
+            canvas.drawRenderNode(this.a);
+        } else {
+            canvas.drawColor(-14933463);
         }
+        canvas.restore();
+    }
+
+    public final void a(int i, int i2) {
+        if (!this.c && i > 0 && i2 > 0 && m45.f().a) {
+            int i3 = (i + 4) / 5;
+            int i4 = (i2 + 4) / 5;
+            this.a.setPosition(0, 0, i3, i4);
+            this.c = true;
+            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
+            try {
+                beginRecording.scale(0.2f, 0.2f);
+                this.b.k(beginRecording);
+            } finally {
+                this.a.endRecording();
+                this.c = false;
+            }
+        }
+    }
+
+    @Override
+    public final rm0 b() {
+        return new zz9(this);
+    }
+
+    @Override
+    public final void c(rm0 rm0Var) {
     }
 }

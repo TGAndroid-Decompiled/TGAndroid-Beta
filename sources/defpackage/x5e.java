@@ -1,17 +1,15 @@
 package defpackage;
-public final class x5e implements fz7 {
-    public static final x5e a = new Object();
+public abstract class x5e {
+    public static final r5e a;
+    public static final r5e b;
 
     static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+        r5e r5eVar = null;
+        try {
+            r5eVar = (r5e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = r5eVar;
+        b = new Object();
     }
 }

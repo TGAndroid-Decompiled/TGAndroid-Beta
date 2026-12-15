@@ -1,60 +1,11 @@
 package defpackage;
+public abstract class xqd {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
+    public static long d = 1;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public abstract class xqd extends Binder implements IInterface {
-    @Override
-    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i > 16777215) {
-            if (super.onTransact(i, parcel, parcel2, i2)) {
-                return true;
-            }
-        } else {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        }
-        h3e h3eVar = (h3e) this;
-        if (i != 1) {
-            boolean z = false;
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            return false;
-                        }
-                        String stringFlagValue = h3eVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
-                        parcel2.writeNoException();
-                        parcel2.writeString(stringFlagValue);
-                        return true;
-                    }
-                    long longFlagValue = h3eVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
-                    parcel2.writeNoException();
-                    parcel2.writeLong(longFlagValue);
-                    return true;
-                }
-                int intFlagValue = h3eVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
-                parcel2.writeNoException();
-                parcel2.writeInt(intFlagValue);
-                return true;
-            }
-            String readString = parcel.readString();
-            int i3 = fwd.a;
-            if (parcel.readInt() != 0) {
-                z = true;
-            }
-            boolean booleanFlagValue = h3eVar.getBooleanFlagValue(readString, z, parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(booleanFlagValue ? 1 : 0);
-            return true;
-        }
-        h3eVar.init(hz7.T(parcel.readStrongBinder()));
-        parcel2.writeNoException();
-        return true;
-    }
-
-    @Override
-    public IBinder asBinder() {
-        return this;
+    public static synchronized java.lang.ClassLoader a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xqd.a():java.lang.ClassLoader");
     }
 }

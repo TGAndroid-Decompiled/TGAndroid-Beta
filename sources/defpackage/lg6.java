@@ -1,91 +1,72 @@
 package defpackage;
+public abstract class lg6 {
+    public final jz7 a;
+    public boolean b;
+    public int c = -1;
+    public final dq7 d;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class lg6 extends View {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final gn d;
-    public boolean e;
-
-    public lg6(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new gn(this, 0L, 320L, f73.h);
-        r9f.a(this);
-        this.a = context.getResources().getDrawable(2131231755).mutate();
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint2.setColor(-65536);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setStyle(style);
-        paint.setColor(-1);
+    public lg6(dq7 dq7Var, jz7 jz7Var) {
+        this.d = dq7Var;
+        this.a = jz7Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        if (!z2) {
-            this.d.a(z);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(!this.e);
-        int width = getWidth();
-        Drawable drawable = this.a;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
-        Rect bounds = drawable.getBounds();
-        float width2 = (bounds.width() * 0.325f) + bounds.left;
-        float height = (bounds.height() * 0.152f) + bounds.top;
-        float height2 = bounds.bottom - (bounds.height() * 0.152f);
-        float width3 = bounds.right - (bounds.width() * 0.101f);
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            Paint paint = this.c;
-            paint.setStrokeWidth(bm.M(4.0f));
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-            drawable.draw(canvas);
-            if (this.e) {
-                canvas.drawLine(width3 - bm.M(4.0f), height2 - bm.M(4.0f), bm.U1(width3 - bm.M(4.0f), bm.M(4.0f) + width2, d), bm.U1(height2 - bm.M(4.0f), bm.M(4.0f) + height, d), paint);
-                canvas2 = canvas;
+    public final void a(boolean z) {
+        int i;
+        boolean z2;
+        boolean z3;
+        if (z != this.b) {
+            this.b = z;
+            if (z) {
+                i = 1;
             } else {
-                canvas2 = canvas;
-                canvas2.drawLine(width2 + bm.M(4.0f), height + bm.M(4.0f), bm.U1(bm.M(4.0f) + width2, width3 - bm.M(4.0f), d), bm.U1(bm.M(4.0f) + height, height2 - bm.M(4.0f), d), paint);
+                i = -1;
             }
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            drawable.draw(canvas2);
-        }
-        if (i > 0) {
-            Paint paint2 = this.b;
-            paint2.setStrokeWidth(bm.M(2.0f));
-            if (this.e) {
-                canvas2.drawLine(width3, height2, bm.U1(width3, width2, d), bm.U1(height2, height, d), paint2);
-                return;
+            dq7 dq7Var = this.d;
+            int i2 = dq7Var.c;
+            dq7Var.c = i + i2;
+            if (!dq7Var.d) {
+                dq7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = dq7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        if (i2 == 0 && i3 > 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        if (i2 > 0 && i3 == 0) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (z2) {
+                            dq7Var.e();
+                        } else if (z3) {
+                            dq7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        dq7Var.d = false;
+                    }
+                }
             }
-            canvas.drawLine(width2, height, bm.U1(width2, width3, d), bm.U1(height, height2, d), paint2);
+            if (this.b) {
+                dq7Var.c(this);
+            }
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), 1073741824));
+    public boolean d(y96 y96Var) {
+        return false;
+    }
+
+    public boolean e() {
+        return true;
+    }
+
+    public void c() {
     }
 }

@@ -1,60 +1,57 @@
 package defpackage;
-public final class xjf extends luf {
-    private static final xjf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-
-    static {
-        ?? lufVar = new luf();
-        zzb = lufVar;
-        luf.e(xjf.class, lufVar);
-    }
-
-    public static wjf l() {
-        return (wjf) zzb.j();
-    }
-
-    public static void m(xjf xjfVar, int i) {
-        xjfVar.zzd |= 2;
-        xjfVar.zzf = i;
-    }
-
-    public static void n(xjf xjfVar, int i) {
-        xjfVar.zzd |= 4;
-        xjfVar.zzg = i;
-    }
-
-    public static void o(xjf xjfVar, boolean z) {
-        xjfVar.zzd |= 8;
-        xjfVar.zzh = z;
-    }
-
-    public static void p(xjf xjfVar, int i) {
-        xjfVar.zze = i - 1;
-        xjfVar.zzd |= 1;
-    }
-
-    @Override
-    public final Object h(int i, luf lufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+public abstract class xjf {
+    public static String a(kye kyeVar) {
+        StringBuilder sb = new StringBuilder(kyeVar.i());
+        for (int i = 0; i < kyeVar.i(); i++) {
+            byte h = kyeVar.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
                         }
-                        return zzb;
+                    } else {
+                        sb.append("\\\\");
                     }
-                    return new kuf(zzb);
+                } else {
+                    sb.append("\\'");
                 }
-                return new luf();
+            } else {
+                sb.append("\\\"");
             }
-            return new iwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", bm2.x, "zzf", "zzg", "zzh"});
         }
-        return (byte) 1;
+        return sb.toString();
     }
 }

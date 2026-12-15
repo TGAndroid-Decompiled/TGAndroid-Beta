@@ -22,7 +22,7 @@ public abstract class af0 {
         synchronized (af0.class) {
             executorService = a;
             if (executorService == null) {
-                String str = nmc.a;
+                String str = pmc.a;
                 executorService = Executors.newSingleThreadExecutor(new bu2("ExoPlayer:BackgroundExecutor", (byte) 1));
                 a = executorService;
             }

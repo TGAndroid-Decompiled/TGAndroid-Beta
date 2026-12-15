@@ -1,3 +1,4 @@
 package defpackage;
-public interface rv4 extends hw4 {
+public interface rv4 extends iw4 {
+    Object invoke();
 }

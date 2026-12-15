@@ -1,75 +1,167 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class fa4 {
-    public boolean a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public int d;
-    public int e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public final class fa4 extends c4 {
+    public static final Parcelable.Creator<fa4> CREATOR = new jee((byte) 23);
+    public final String a;
+    public final byte[] b;
+    public final byte[][] c;
+    public final byte[][] d;
+    public final byte[][] e;
+    public final byte[][] f;
+    public final int[] h;
+    public final byte[][] n;
 
-    public final void a(yd2 yd2Var) {
-        TLRPC.Message message;
-        String str;
-        int parentWidth;
+    public fa4(String str, byte[] bArr, byte[][] bArr2, byte[][] bArr3, byte[][] bArr4, byte[][] bArr5, int[] iArr, byte[][] bArr6) {
+        this.a = str;
+        this.b = bArr;
+        this.c = bArr2;
+        this.d = bArr3;
+        this.e = bArr4;
+        this.f = bArr5;
+        this.h = iArr;
+        this.n = bArr6;
+    }
+
+    public static List b(int[] iArr) {
+        if (iArr == null) {
+            return Collections.EMPTY_LIST;
+        }
+        ArrayList arrayList = new ArrayList(iArr.length);
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = jo4.g(iArr[i], i, 1, arrayList);
+        }
+        Collections.sort(arrayList);
+        return arrayList;
+    }
+
+    public static List c(byte[][] bArr) {
+        if (bArr == null) {
+            return Collections.EMPTY_LIST;
+        }
+        ArrayList arrayList = new ArrayList(bArr.length);
+        for (byte[] bArr2 : bArr) {
+            arrayList.add(Base64.encodeToString(bArr2, 3));
+        }
+        Collections.sort(arrayList);
+        return arrayList;
+    }
+
+    public static void d(StringBuilder sb, String str, byte[][] bArr) {
         String str2;
-        SpannableStringBuilder e = rgb.e(new Object[0], 2131750833, false);
-        ab7 messageObject = yd2Var.getMessageObject();
-        if (messageObject != null && (message = messageObject.k) != null) {
-            TLRPC.MessageMedia messageMedia = message.media;
-            if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
-                TLRPC.User X1 = lj7.s1(yd2Var.d6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
-                if (X1 == null) {
-                    str = "DELETED";
-                } else {
-                    str = X1.first_name;
+        sb.append(str);
+        sb.append("=");
+        if (bArr == null) {
+            str2 = "null";
+        } else {
+            sb.append("(");
+            int length = bArr.length;
+            boolean z = true;
+            int i = 0;
+            while (i < length) {
+                byte[] bArr2 = bArr[i];
+                if (!z) {
+                    sb.append(", ");
                 }
-                if (bm.R1()) {
-                    parentWidth = bm.R0();
-                } else {
-                    parentWidth = yd2Var.getParentWidth();
-                }
-                int i = (int) (parentWidth * 0.4f);
-                int ceil = (int) Math.ceil(cyb.R2.measureText(hi6.M0(2131750459, null).concat(" ")));
-                if (str == null) {
-                    str = "";
-                }
-                String str3 = (String) TextUtils.ellipsize(str.replace('\n', ' '), cyb.S2, i - ceil, TextUtils.TruncateAt.END);
-                String M0 = hi6.M0(2131750455, null);
-                int indexOf = M0.indexOf("%1$s");
-                String format = String.format(M0, str3);
-                if (indexOf >= 0) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
-                    spannableStringBuilder.setSpan(new dic(bm.o()), indexOf, str3.length() + indexOf, 33);
-                    str2 = spannableStringBuilder;
-                } else {
-                    str2 = format;
-                }
-                TextPaint textPaint = cyb.T2;
-                int M = bm.M(10.0f);
-                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                this.b = new StaticLayout(e, textPaint, M + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
-                this.c = new StaticLayout(str2, textPaint, bm.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str2, 0, str2.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
-                this.e = 0;
-                this.h = bm.M(4.0f);
-                this.i = bm.M(12.0f);
-                this.e = (int) zu2.f(this.h, 2.0f, bm.M(4.0f) + this.c.getHeight() + bm.M(2.0f) + this.b.getHeight() + bm.M(4.0f), this.e);
-                this.d = yd2Var.getExtraTextX() + bm.M(20.0f) + bm.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
-                return;
+                sb.append("'");
+                sb.append(Base64.encodeToString(bArr2, 3));
+                sb.append("'");
+                i++;
+                z = false;
+            }
+            str2 = ")";
+        }
+        sb.append(str2);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof fa4) {
+            fa4 fa4Var = (fa4) obj;
+            if (ckf.a(this.a, fa4Var.a) && Arrays.equals(this.b, fa4Var.b) && ckf.a(c(this.c), c(fa4Var.c)) && ckf.a(c(this.d), c(fa4Var.d)) && ckf.a(c(this.e), c(fa4Var.e)) && ckf.a(c(this.f), c(fa4Var.f)) && ckf.a(b(this.h), b(fa4Var.h)) && ckf.a(c(this.n), c(fa4Var.n))) {
+                return true;
             }
         }
-        this.h = bm.M(4.0f);
-        this.i = bm.M(12.0f);
-        this.e = 0;
-        this.d = 0;
+        return false;
+    }
+
+    public final String toString() {
+        String sb;
+        StringBuilder m = o40.m("ExperimentTokens", "(");
+        String str = this.a;
+        if (str == null) {
+            sb = "null";
+        } else {
+            StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2);
+            sb2.append("'");
+            sb2.append(str);
+            sb2.append("'");
+            sb = sb2.toString();
+        }
+        m.append(sb);
+        m.append(", direct=");
+        byte[] bArr = this.b;
+        if (bArr == null) {
+            m.append("null");
+        } else {
+            m.append("'");
+            m.append(Base64.encodeToString(bArr, 3));
+            m.append("'");
+        }
+        m.append(", ");
+        d(m, "GAIA", this.c);
+        m.append(", ");
+        d(m, "PSEUDO", this.d);
+        m.append(", ");
+        d(m, "ALWAYS", this.e);
+        m.append(", ");
+        d(m, "OTHER", this.f);
+        m.append(", ");
+        m.append("weak");
+        m.append("=");
+        int[] iArr = this.h;
+        if (iArr == null) {
+            m.append("null");
+        } else {
+            m.append("(");
+            int length = iArr.length;
+            boolean z = true;
+            int i = 0;
+            while (i < length) {
+                int i2 = iArr[i];
+                if (!z) {
+                    m.append(", ");
+                }
+                m.append(i2);
+                i++;
+                z = false;
+            }
+            m.append(")");
+        }
+        m.append(", ");
+        d(m, "directs", this.n);
+        m.append(")");
+        return m.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 2, this.a);
+        o9f.c(parcel, 3, this.b);
+        o9f.d(parcel, 4, this.c);
+        o9f.d(parcel, 5, this.d);
+        o9f.d(parcel, 6, this.e);
+        o9f.d(parcel, 7, this.f);
+        o9f.g(parcel, 8, this.h);
+        o9f.d(parcel, 9, this.n);
+        o9f.s(parcel, r);
     }
 }

@@ -78,10 +78,10 @@ public final class sq extends vj2 {
         super.z(attributeSet, 2130968924);
         rq rqVar = this.r;
         Context context = rqVar.getContext();
-        int[] iArr = ya9.g;
-        bn9 v = bn9.v(context, attributeSet, iArr, 2130968924);
+        int[] iArr = za9.g;
+        cn9 v = cn9.v(context, attributeSet, iArr, 2130968924);
         TypedArray typedArray = (TypedArray) v.c;
-        rrc.k(rqVar, rqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, 2130968924);
+        trc.k(rqVar, rqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, 2130968924);
         Drawable p = v.p(0);
         if (p != null) {
             rqVar.setThumb(p);
@@ -102,7 +102,7 @@ public final class sq extends vj2 {
         }
         rqVar.invalidate();
         if (typedArray.hasValue(3)) {
-            this.x = bu3.b(typedArray.getInt(3, -1), this.x);
+            this.x = cu3.b(typedArray.getInt(3, -1), this.x);
             this.E = true;
         }
         if (typedArray.hasValue(2)) {

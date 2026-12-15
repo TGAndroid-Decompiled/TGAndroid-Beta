@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class d91 extends tsa {
+public final class d91 extends usa {
     public final e91 H0;
 
     public d91(e91 e91Var, Context context, it2 it2Var, int i) {

@@ -1,47 +1,40 @@
 package defpackage;
-
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.EditText;
 public final class nc7 implements Runnable {
     public final byte a;
-    public final bd7 b;
-    public final EditText c;
+    public final cd7 b;
 
-    public nc7(bd7 bd7Var, EditText editText, byte b) {
+    public nc7(cd7 cd7Var, byte b) {
         this.a = b;
-        this.b = bd7Var;
-        this.c = editText;
+        this.b = cd7Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        EditText editText = this.c;
-        bd7 bd7Var = this.b;
+        cd7 cd7Var = this.b;
         switch (b) {
             case 0:
-                if (!bd7Var.t0) {
-                    try {
-                        Window window = bd7Var.getWindow();
-                        WindowManager.LayoutParams attributes = window.getAttributes();
-                        attributes.flags &= -131073;
-                        window.setAttributes(attributes);
-                        bd7Var.t0 = true;
-                    } catch (Exception e) {
-                        bg4.g(e, true);
-                    }
+                cd7Var.l();
+                return;
+            case 1:
+                cd7Var.getClass();
+                cza.f(false);
+                cza czaVar = cd7Var.i0;
+                if (czaVar != null) {
+                    czaVar.b(cd7Var.F);
                 }
-                bm.g3(new nc7(bd7Var, editText, (byte) 1), 100L);
+                bm.f3(new nc7(cd7Var, (byte) 0));
+                return;
+            case 2:
+                cza.f(false);
+                cza czaVar2 = cd7Var.i0;
+                if (czaVar2 != null) {
+                    czaVar2.b(cd7Var.F);
+                }
+                bm.f3(new nc7(cd7Var, (byte) 3));
                 return;
             default:
-                bm.H3(editText);
-                if (bd7Var.W != null) {
-                    bd7Var.b(bd7Var.r0);
-                    bd7Var.X.setScaleX(bd7Var.W.getScaleX());
-                    bd7Var.X.setScaleY(bd7Var.W.getScaleY());
-                    return;
-                }
+                cd7Var.k();
                 return;
         }
     }

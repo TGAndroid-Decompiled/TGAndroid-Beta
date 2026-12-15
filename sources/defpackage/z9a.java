@@ -1,25 +1,24 @@
 package defpackage;
+public final class z9a implements Runnable {
+    public final byte a;
+    public final a00 b;
 
-import android.content.Context;
-public final class z9a extends qcb {
-    public final c9a I3;
-
-    public z9a(c9a c9aVar, Context context, int i, yxb yxbVar) {
-        super(i, yxbVar, context);
-        this.I3 = c9aVar;
+    public z9a(a00 a00Var, byte b) {
+        this.a = b;
+        this.b = a00Var;
     }
 
     @Override
-    public final boolean I1() {
-        if (!ye6.e(16388) && this.I3.G.a0 != 4) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        a00 a00Var = this.b;
+        switch (b) {
+            case 0:
+                bm.H3(((d9a) a00Var.g2).h);
+                return;
+            default:
+                a00Var.requestFocus();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void O1(int i) {
-        super.O1(i);
-        this.I3.d(false);
     }
 }

@@ -37,7 +37,7 @@ public final class vq0 {
                         this.e.add(uq0Var);
                     }
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                 }
             }
         }
@@ -98,7 +98,7 @@ public final class vq0 {
     }
 
     public final void e() {
-        rv7.f(this.b).k(rv7.N3, new Object[0]);
+        sv7.f(this.b).k(sv7.N3, new Object[0]);
     }
 
     public final void f() {
@@ -129,7 +129,7 @@ public final class vq0 {
                 jSONObject.put("done", uq0Var.h);
                 jSONObject.put("mime", uq0Var.e);
             } catch (Exception e) {
-                bg4.g(e, true);
+                cg4.g(e, true);
             }
             hashSet.add(jSONObject.toString());
         }

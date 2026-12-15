@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class fc2 implements fzb {
+public final class fc2 implements hzb {
     public final byte a;
 
     public fc2(e eVar, byte b) {

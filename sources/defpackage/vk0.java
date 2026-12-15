@@ -23,12 +23,12 @@ public final class vk0 implements DialogInterface.OnClickListener {
                 }
                 return;
             default:
-                ((am4) obj).D0.e(true);
+                ((bm4) obj).D0.e(true);
                 return;
         }
     }
 
-    public vk0(am4 am4Var) {
-        this.b = am4Var;
+    public vk0(bm4 bm4Var) {
+        this.b = bm4Var;
     }
 }

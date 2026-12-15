@@ -30,7 +30,7 @@ public final class cx2 implements TextWatcher {
                 }
             }
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 

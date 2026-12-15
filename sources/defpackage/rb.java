@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class rb implements xmc {
+public final class rb implements zmc {
     public final byte a;
     public final fc b;
 

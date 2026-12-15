@@ -1,46 +1,17 @@
 package defpackage;
+public final class yke implements gz7 {
+    public static final yke a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class yke extends c4 {
-    public static final Parcelable.Creator<yke> CREATOR = new hee((byte) 5);
-    public final int a;
-    public final String b;
-    public final byte[] c;
-    public final String d;
-
-    public yke(int i, String str, String str2, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = bArr;
-        this.d = str2;
-    }
-
-    public final String toString() {
-        Object valueOf;
-        byte[] bArr = this.c;
-        if (bArr == null) {
-            valueOf = "null";
-        } else {
-            valueOf = Integer.valueOf(bArr.length);
-        }
-        String obj = valueOf.toString();
-        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
-        sb.append(this.a);
-        sb.append(",");
-        sb.append(this.b);
-        sb.append(", size=");
-        return o40.l(sb, obj, "]");
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m9f.l(parcel, 3, this.b);
-        m9f.c(parcel, 4, this.c);
-        m9f.l(parcel, 5, this.d);
-        m9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

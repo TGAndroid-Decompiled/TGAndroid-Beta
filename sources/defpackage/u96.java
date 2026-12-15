@@ -1,4 +1,6 @@
 package defpackage;
-public interface u96 extends w96 {
-    void b(x96 x96Var, n96 n96Var);
+
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class u96 {
+    public static final AtomicBoolean a = new AtomicBoolean(false);
 }

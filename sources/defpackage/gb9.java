@@ -1,206 +1,46 @@
 package defpackage;
 
-import android.widget.ImageView;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.ImageReceiver;
-public class gb9 extends ImageView {
-    public HashMap a;
-    public db9 b;
-    public eb9 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Integer h;
-    public boolean n;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class gb9 extends Drawable {
+    public final byte a;
+    public final byte b;
+    public final hb9 c;
 
-    public final void a() {
-        db9 db9Var = this.b;
-        if (db9Var != null) {
-            db9Var.stop();
-        }
-        eb9 eb9Var = this.c;
-        if (eb9Var != null) {
-            eb9Var.K();
-            this.c = null;
-        }
-        this.b = null;
-        setImageDrawable(null);
-    }
-
-    public final boolean b() {
-        db9 db9Var = this.b;
-        if (db9Var != null && db9Var.l0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        db9 db9Var = this.b;
-        if (db9Var != null || this.c != null) {
-            this.f = true;
-            if (this.e) {
-                if (db9Var != null) {
-                    db9Var.start();
-                }
-                eb9 eb9Var = this.c;
-                if (eb9Var != null) {
-                    eb9Var.w0(false);
-                }
-            }
-        }
-    }
-
-    public final void e(int i, int i2, int i3) {
-        f(i, i2, i3, null);
-    }
-
-    public final void f(int i, int i2, int i3, int[] iArr) {
-        setAnimation(new db9(i, bm.M(i2), bm.M(i3), false, iArr));
-    }
-
-    public final void g(int r19, int r20, org.telegram.tgnet.TLRPC.Document r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gb9.g(int, int, org.telegram.tgnet.TLRPC$Document):void");
-    }
-
-    public db9 getAnimatedDrawable() {
-        return this.b;
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.c;
-    }
-
-    public final void h(int i, String str) {
-        HashMap hashMap = this.a;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            this.a = hashMap;
-        }
-        hashMap.put(str, Integer.valueOf(i));
-        db9 db9Var = this.b;
-        if (db9Var != null) {
-            db9Var.M(i, str);
-        }
-    }
-
-    public final void i() {
-        db9 db9Var = this.b;
-        if (db9Var != null || this.c != null) {
-            this.f = false;
-            if (this.e) {
-                if (db9Var != null) {
-                    db9Var.stop();
-                }
-                eb9 eb9Var = this.c;
-                if (eb9Var != null) {
-                    eb9Var.x0();
-                }
-            }
-        }
+    public gb9(hb9 hb9Var, int i, int i2) {
+        this.c = hb9Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        eb9 eb9Var = this.c;
-        if (eb9Var != null) {
-            eb9Var.I();
-            if (this.f) {
-                this.c.w0(false);
-            }
-        }
-        db9 db9Var = this.b;
-        if (db9Var != null) {
-            db9Var.setCallback(this);
-            if (this.f) {
-                this.b.start();
-            }
-        }
+    public final void draw(Canvas canvas) {
+        Rect rect = bm.Q;
+        int centerX = getBounds().centerX();
+        float f = this.a;
+        int M = centerX - (bm.M(f) / 2);
+        int centerY = getBounds().centerY();
+        float f2 = this.b;
+        rect.set(M, centerY - (bm.M(f2) / 2), (bm.M(f) / 2) + getBounds().centerX(), (bm.M(f2) / 2) + getBounds().centerY());
+        hb9 hb9Var = this.c;
+        hb9Var.c.j0(rect);
+        hb9Var.c.h(canvas, null);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        db9 db9Var = this.b;
-        if (db9Var != null) {
-            db9Var.stop();
-        }
-        eb9 eb9Var = this.c;
-        if (eb9Var != null) {
-            eb9Var.K();
-        }
-    }
-
-    public void setAnimation(db9 db9Var) {
-        if (this.b == db9Var) {
-            return;
-        }
-        eb9 eb9Var = this.c;
-        if (eb9Var != null) {
-            eb9Var.K();
-            this.c = null;
-        }
-        this.b = db9Var;
-        db9Var.N(this);
-        if (this.d) {
-            this.b.G(1);
-        }
-        HashMap hashMap = this.a;
-        if (hashMap != null) {
-            this.b.a0 = true;
-            for (Map.Entry entry : hashMap.entrySet()) {
-                db9 db9Var2 = this.b;
-                Integer num = (Integer) entry.getValue();
-                num.getClass();
-                db9Var2.s.put((String) entry.getKey(), num);
-                db9Var2.C();
-            }
-            this.b.j();
-        }
-        this.b.F(true);
-        setImageDrawable(this.b);
-    }
-
-    public void setAutoRepeat(boolean z) {
-        this.d = z;
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public void setImageResource(int i) {
-        super.setImageResource(i);
-        this.b = null;
+    public final void setAlpha(int i) {
+        this.c.c.setAlpha(i / 255.0f);
     }
 
-    public void setLayerNum(Integer num) {
-        this.h = num;
-        eb9 eb9Var = this.c;
-        if (eb9Var != null) {
-            eb9Var.m0(num.intValue());
-        }
-    }
-
-    public void setOnAnimationEndListener(Runnable runnable) {
-        db9 db9Var = this.b;
-        if (db9Var != null) {
-            db9Var.u0 = runnable;
-        }
-    }
-
-    public void setOnlyLastFrame(boolean z) {
-        this.n = z;
-    }
-
-    public void setProgress(float f) {
-        db9 db9Var = this.b;
-        if (db9Var != null) {
-            db9Var.P(true, f);
-        }
-    }
-
-    public void c() {
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.c.p1 = colorFilter;
     }
 }

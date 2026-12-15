@@ -1,46 +1,52 @@
 package defpackage;
-public final class spd extends upd {
-    public final transient int h;
-    public final transient int n;
-    public final upd r;
 
-    public spd(upd updVar, int i, int i2) {
-        super((byte) 0);
-        this.r = updVar;
-        this.h = i;
-        this.n = i2;
-    }
-
-    @Override
-    public final Object get(int i) {
-        vif.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final upd subList(int i, int i2) {
-        vif.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+import java.util.Arrays;
+public abstract class spd {
+    public static lx4[] a(lx4[] lx4VarArr, lx4[] lx4VarArr2, long[] jArr) {
+        lx4[] lx4VarArr3 = (lx4[]) lx4VarArr2.clone();
+        Arrays.sort(lx4VarArr3, new v23((byte) 22));
+        long[] jArr2 = new long[lx4VarArr3.length];
+        for (int i = 0; i < lx4VarArr3.length; i++) {
+            jArr2[i] = lx4VarArr3[i].b();
+        }
+        lx4[] lx4VarArr4 = new lx4[lx4VarArr.length];
+        int i2 = 0;
+        boolean z = false;
+        for (lx4 lx4Var : lx4VarArr) {
+            long b = lx4Var.b();
+            int binarySearch = Arrays.binarySearch(jArr2, b);
+            if (binarySearch >= 0) {
+                if (lx4Var.c(lx4VarArr3[binarySearch])) {
+                    lx4VarArr3[binarySearch] = lx4Var;
+                }
+                z = true;
+            } else {
+                if (Arrays.binarySearch(jArr, b) >= 0) {
+                    lx4VarArr4[i2] = lx4Var;
+                    i2++;
+                }
+                z = true;
+            }
+        }
+        lx4[] lx4VarArr5 = new lx4[lx4VarArr3.length];
+        int i3 = 0;
+        for (lx4 lx4Var2 : lx4VarArr3) {
+            if (Arrays.binarySearch(jArr, lx4Var2.b()) >= 0) {
+                lx4VarArr5[i3] = lx4Var2;
+                i3++;
+            }
+        }
+        v23 v23Var = lx4.k;
+        Arrays.sort(lx4VarArr5, 0, i3, v23Var);
+        if (!z) {
+            for (int i4 = 0; i4 < i3; i4++) {
+                lx4 lx4Var3 = lx4VarArr5[i4];
+                int binarySearch2 = Arrays.binarySearch(lx4VarArr, lx4Var3, v23Var);
+                if (binarySearch2 >= 0 && lx4VarArr[binarySearch2] == lx4Var3) {
+                }
+            }
+            return lx4VarArr;
+        }
+        return my4.e(lx4VarArr4, i2, lx4VarArr5, 0, i3);
     }
 }

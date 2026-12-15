@@ -1,44 +1,24 @@
 package defpackage;
+public final class sn7 extends q2 implements Runnable {
+    public final Runnable n;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class sn7 extends pn7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
-
-    public sn7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public sn7(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
     }
 
     @Override
-    public final void close() {
-        a3.g(this);
+    public final String j() {
+        return "task=[" + this.n + "]";
     }
 
     @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        pgc pgcVar = new pgc(Executors.callable(runnable, null));
-        return new qn7(pgcVar, this.b.schedule(pgcVar, j, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        rn7 rn7Var = new rn7(runnable);
-        return new qn7(rn7Var, this.b.scheduleAtFixedRate(rn7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        rn7 rn7Var = new rn7(runnable);
-        return new qn7(rn7Var, this.b.scheduleWithFixedDelay(rn7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        pgc pgcVar = new pgc(callable);
-        return new qn7(pgcVar, this.b.schedule(pgcVar, j, timeUnit));
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Throwable th) {
+            m(th);
+            throw th;
+        }
     }
 }

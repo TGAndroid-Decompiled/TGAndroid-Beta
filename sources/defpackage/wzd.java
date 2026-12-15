@@ -1,15 +1,17 @@
 package defpackage;
-public final class wzd {
-    public static final wzd a;
-    public static final wzd[] b;
+public final class wzd implements gz7 {
+    public static final wzd a = new Object();
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new wzd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)));
     }
 
-    public static wzd[] values() {
-        return (wzd[]) b.clone();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

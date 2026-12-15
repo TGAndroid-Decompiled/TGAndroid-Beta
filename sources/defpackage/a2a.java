@@ -1,52 +1,37 @@
 package defpackage;
+public final class a2a {
+    public final long a;
+    public final long b;
+    public final long c;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-public final class a2a extends h2 {
-    public static final xl4 f;
-    public static final xl4 h;
-    public static final xl4 n;
-    public List e;
-
-    static {
-        rb4 rb4Var = new rb4(a2a.class, "SampleToChunkBox.java");
-        f = rb4Var.e(rb4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
-        h = rb4Var.e(rb4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
-        n = rb4Var.e(rb4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
-        rb4Var.e(rb4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
+    public a2a(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = n6e.a(g1f.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new z1a(g1f.g(byteBuffer), g1f.g(byteBuffer), g1f.g(byteBuffer)));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (z1a z1aVar : this.e) {
-            byteBuffer.putInt((int) z1aVar.a);
-            byteBuffer.putInt((int) z1aVar.b);
-            byteBuffer.putInt((int) z1aVar.c);
+        if (obj == null || a2a.class != obj.getClass()) {
+            return false;
         }
+        a2a a2aVar = (a2a) obj;
+        if (this.a == a2aVar.a && this.c == a2aVar.c && this.b == a2aVar.b) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final long getContentSize() {
-        return (this.e.size() * 12) + 8;
+    public final int hashCode() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = this.c;
+        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
     }
 
     public final String toString() {
-        zha b = rb4.b(n, this, this);
-        bl9.a().getClass();
-        bl9.b(b);
-        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
+        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

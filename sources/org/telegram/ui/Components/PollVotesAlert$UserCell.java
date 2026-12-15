@@ -10,15 +10,15 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public class PollVotesAlert$UserCell extends LinearLayout implements vxb {
+public class PollVotesAlert$UserCell extends LinearLayout implements xxb {
     public ArrayList E;
-    public final pr8 F;
+    public final qr8 F;
     public final mf0 a;
-    public final vva b;
+    public final wva b;
     public final TextView c;
     public final TextView d;
     public final ad0 e;
-    public final ybb f;
+    public final zbb f;
     public TLRPC.User h;
     public TLRPC.Chat n;
     public CharSequence r;
@@ -27,43 +27,43 @@ public class PollVotesAlert$UserCell extends LinearLayout implements vxb {
     public boolean x;
     public float y;
 
-    public PollVotesAlert$UserCell(pr8 pr8Var, Context context) {
+    public PollVotesAlert$UserCell(qr8 qr8Var, Context context) {
         super(context);
-        this.F = pr8Var;
+        this.F = qr8Var;
         this.y = 1.0f;
         setOrientation(0);
         setLayoutDirection(3);
         setWillNotDraw(false);
         setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        this.e = new ad0((yxb) null);
+        this.e = new ad0((ayb) null);
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(18.0f));
-        addView(mf0Var, h3f.t(34, 34, 16, 0, 0, 11, 0));
-        vva vvaVar = new vva(context);
-        this.b = vvaVar;
-        int i = cyb.d5;
-        ezb.W(vvaVar, i, null);
-        vvaVar.setTypeface(bm.o());
-        vvaVar.setTextSize(16);
-        vvaVar.setGravity((hi6.a0 ? 5 : 3) | 16);
-        addView(vvaVar, h3f.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
+        addView(mf0Var, j3f.t(34, 34, 16, 0, 0, 11, 0));
+        wva wvaVar = new wva(context);
+        this.b = wvaVar;
+        int i = eyb.d5;
+        gzb.W(wvaVar, i, null);
+        wvaVar.setTypeface(bm.o());
+        wvaVar.setTextSize(16);
+        wvaVar.setGravity((ii6.a0 ? 5 : 3) | 16);
+        addView(wvaVar, j3f.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.c = textView;
-        ezb.X(textView, cyb.l5, null);
+        gzb.X(textView, eyb.l5, null);
         textView.setTextSize(1, 13.0f);
-        addView(textView, h3f.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
+        addView(textView, j3f.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
-        ezb.X(textView2, i, null);
+        gzb.X(textView2, i, null);
         textView2.setTextSize(1, 13.0f);
-        addView(textView2, h3f.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
-        this.f = new ybb(20, vvaVar);
+        addView(textView2, j3f.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
+        this.f = new zbb(20, wvaVar);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(cyb.t9));
+        hashSet.add(Integer.valueOf(eyb.t9));
     }
 
     public float getPlaceholderAlpha() {
@@ -95,9 +95,9 @@ public class PollVotesAlert$UserCell extends LinearLayout implements vxb {
         int M3;
         int M4;
         int i;
-        pr8 pr8Var = this.F;
-        RectF rectF = pr8Var.C1;
-        Paint paint = pr8Var.w1;
+        qr8 qr8Var = this.F;
+        RectF rectF = qr8Var.C1;
+        Paint paint = qr8Var.w1;
         float f = 0.0f;
         if (this.x || this.y != 0.0f) {
             paint.setAlpha((int) (this.y * 255.0f));
@@ -110,7 +110,7 @@ public class PollVotesAlert$UserCell extends LinearLayout implements vxb {
                 M = bm.M(65.0f);
                 M2 = bm.M(60.0f);
             }
-            if (hi6.a0) {
+            if (ii6.a0) {
                 M = (getMeasuredWidth() - M) - M2;
             }
             rectF.set(M, measuredHeight - bm.M(4.0f), M + M2, bm.M(4.0f) + measuredHeight);
@@ -122,25 +122,25 @@ public class PollVotesAlert$UserCell extends LinearLayout implements vxb {
                 M3 = bm.M(131.0f);
                 M4 = bm.M(80.0f);
             }
-            if (hi6.a0) {
+            if (ii6.a0) {
                 M3 = (getMeasuredWidth() - M3) - M4;
             }
             rectF.set(M3, measuredHeight - bm.M(4.0f), M3 + M4, bm.M(4.0f) + measuredHeight);
             canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
         }
         if (this.s) {
-            if (!hi6.a0) {
+            if (!ii6.a0) {
                 f = bm.M(64.0f);
             }
             float f2 = f;
             float measuredHeight2 = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (hi6.a0) {
+            if (ii6.a0) {
                 i = bm.M(64.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight() - 1, cyb.h0);
+            canvas.drawLine(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight() - 1, eyb.h0);
         }
     }
 
@@ -157,27 +157,27 @@ public class PollVotesAlert$UserCell extends LinearLayout implements vxb {
     @Override
     public final void updateColors() {
         boolean z;
-        ybb ybbVar = this.f;
-        if (ybbVar != null) {
+        zbb zbbVar = this.f;
+        if (zbbVar != null) {
             try {
-                om omVar = ybbVar.a;
+                om omVar = zbbVar.a;
                 if (omVar != null) {
                     z = true;
                 } else {
                     z = false;
                 }
                 if (z && omVar.G != null) {
-                    int i = cyb.t9;
-                    pr8 pr8Var = this.F;
-                    pn pnVar = pr8.H1;
-                    omVar.k(Integer.valueOf(cyb.u0(i, pr8Var.H0)));
-                    vva vvaVar = this.b;
-                    if (vvaVar != null) {
-                        vvaVar.invalidate();
+                    int i = eyb.t9;
+                    qr8 qr8Var = this.F;
+                    pn pnVar = qr8.H1;
+                    omVar.k(Integer.valueOf(eyb.u0(i, qr8Var.H0)));
+                    wva wvaVar = this.b;
+                    if (wvaVar != null) {
+                        wvaVar.invalidate();
                     }
                 }
             } catch (Exception e) {
-                bg4.g(e, true);
+                cg4.g(e, true);
             }
         }
     }

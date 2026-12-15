@@ -1,33 +1,30 @@
 package defpackage;
-public final class ijf extends luf {
-    private static final ijf zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? lufVar = new luf();
-        zzb = lufVar;
-        luf.e(ijf.class, lufVar);
+import java.util.Arrays;
+public final class ijf {
+    public final fjf a;
+    public final Integer b;
+
+    public ijf(sgc sgcVar) {
+        this.a = (fjf) sgcVar.b;
+        this.b = (Integer) sgcVar.c;
     }
 
-    @Override
-    public final Object h(int i, luf lufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new kuf(zzb);
-                }
-                return new luf();
-            }
-            return new iwf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", suf.r});
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return (byte) 1;
+        if (!(obj instanceof ijf)) {
+            return false;
+        }
+        ijf ijfVar = (ijf) obj;
+        if (j6f.a(this.a, ijfVar.a) && j6f.a(this.b, ijfVar.b) && j6f.a(null, null) && j6f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

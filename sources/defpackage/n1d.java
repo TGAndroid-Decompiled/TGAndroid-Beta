@@ -1,35 +1,26 @@
 package defpackage;
+public final class n1d implements Runnable {
+    public final byte a;
+    public final q1d b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-public final class n1d extends FrameLayout {
-    private final Path a;
-
-    public n1d(Context context) {
-        super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+    public n1d(q1d q1dVar, byte b) {
+        this.a = b;
+        this.b = q1dVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
+    public final void run() {
+        byte b = this.a;
+        q1d q1dVar = this.b;
+        switch (b) {
+            case 0:
+                q1dVar.performClick();
+                return;
+            default:
+                q1dVar.h.invalidate();
+                q1dVar.n.invalidate();
+                q1dVar.e.invalidate();
+                return;
+        }
     }
 }

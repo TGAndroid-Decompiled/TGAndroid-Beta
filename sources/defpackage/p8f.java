@@ -1,17 +1,10 @@
 package defpackage;
-public final class p8f implements fz7 {
-    public static final p8f a = new Object();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+public abstract class p8f {
+    public static sx5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            sx5 sx5Var = sx5.d;
+            return sx5.d;
         }
-        throw new ClassCastException();
+        return new sx5(i, i2 - 1, 1);
     }
 }

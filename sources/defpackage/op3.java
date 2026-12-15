@@ -22,7 +22,7 @@ public final class op3 {
     public volatile boolean p;
     public volatile int q;
     public volatile String r;
-    public sq3 s;
+    public tq3 s;
 
     public op3(qp3 qp3Var, lp3 lp3Var, np3 np3Var, wf wfVar) {
         StringBuilder sb = new StringBuilder();
@@ -40,7 +40,7 @@ public final class op3 {
             int length = iArr.length;
             int i = 0;
             while (i < length) {
-                i = io4.g(iArr[i], i, 1, this.f);
+                i = jo4.g(iArr[i], i, 1, this.f);
             }
             this.g = np3Var.b;
             this.h = np3Var;
@@ -86,14 +86,14 @@ public final class op3 {
                         op3Var.h = new np3(i3, str3, iArr2);
                     }
                     wf wfVar = op3Var.d;
-                    br3 br3Var = (br3) wfVar.c;
+                    cr3 cr3Var = (cr3) wfVar.c;
                     int i5 = wfVar.b;
                     lp3 lp3Var = (lp3) wfVar.d;
-                    if (!br3Var.i && i5 == br3Var.s) {
+                    if (!cr3Var.i && i5 == cr3Var.s) {
                         String q2 = DictationAsr.q(str4, str5, z2);
-                        br3Var.r = q2;
+                        cr3Var.r = q2;
                         if (!q2.trim().isEmpty()) {
-                            op3 op3Var2 = br3Var.o;
+                            op3 op3Var2 = cr3Var.o;
                             if (op3Var2 != null) {
                                 str2 = op3Var2.r;
                             } else {
@@ -102,15 +102,15 @@ public final class op3 {
                             if (str2 == null) {
                                 str2 = lp3Var.s();
                             }
-                            br3Var.n(str2);
+                            cr3Var.n(str2);
                         }
                         if (i4 <= 0) {
                             length = str4.length();
                         } else {
                             length = DictationAsr.q(str4, str5.substring(0, i4), z2).length();
                         }
-                        if (!br3Var.h) {
-                            br3Var.d.k(length, br3Var.r);
+                        if (!cr3Var.h) {
+                            cr3Var.d.k(length, cr3Var.r);
                         }
                     }
                     if (runnable2 != null) {

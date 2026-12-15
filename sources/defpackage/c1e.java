@@ -1,8 +1,13 @@
 package defpackage;
-
-import java.util.Comparator;
-public abstract class c1e implements Comparator {
-    public c1e a() {
-        return new a2e(this);
+public abstract class c1e {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            hi6.j(o40.i(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
+        }
+        hi6.h(i3, zu2.n("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class t9e implements fz7 {
+public final class t9e implements gz7 {
     public static final t9e a = new Object();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
-    }
+    public static final se4 b = new se4("identifyLanguageConfidenceThreshold", o40.o(l4c.o(dod.class, new wmd(1))));
+    public static final se4 c = new se4("identifyAllLanguagesConfidenceThreshold", o40.o(l4c.o(dod.class, new wmd(2))));
+    public static final se4 d = new se4("confidenceThreshold", o40.o(l4c.o(dod.class, new wmd(3))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, null);
+        hz7Var.a(c, null);
+        hz7Var.a(d, ((ewe) obj).a);
     }
 }

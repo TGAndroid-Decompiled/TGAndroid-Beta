@@ -32,11 +32,11 @@ public final class un2 extends VideoPlayerHolderBase {
                 vn2Var.p.invalidate();
                 return;
             default:
-                iqc iqcVar = (iqc) obj;
-                TextureView textureView = iqcVar.K;
-                if (textureView != null && !iqcVar.G) {
+                kqc kqcVar = (kqc) obj;
+                TextureView textureView = kqcVar.K;
+                if (textureView != null && !kqcVar.G) {
                     textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new hcb(this, (byte) 24)).setDuration(200L);
+                    textureView.animate().alpha(1.0f).setListener(new icb(this, (byte) 24)).setDuration(200L);
                     return;
                 }
                 return;
@@ -47,12 +47,12 @@ public final class un2 extends VideoPlayerHolderBase {
     public final void onStateChanged(boolean z, int i) {
         switch (this.a) {
             case 1:
-                iqc iqcVar = (iqc) this.b;
-                un2 un2Var = iqcVar.I;
+                kqc kqcVar = (kqc) this.b;
+                un2 un2Var = kqcVar.I;
                 if (un2Var != null) {
                     if (i == 4) {
                         un2Var.seekTo(0L);
-                        iqcVar.I.play();
+                        kqcVar.I.play();
                         return;
                     } else if (i == 1) {
                         un2Var.play();

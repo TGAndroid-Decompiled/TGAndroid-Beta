@@ -14,13 +14,13 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 public abstract class v32 extends FrameLayout {
-    public static final sva c0 = new sva(new p32((byte) 2), new p32((byte) 3));
+    public static final tva c0 = new tva(new p32((byte) 2), new p32((byte) 3));
     public Runnable E;
     public Runnable F;
     public u32 G;
-    public mza H;
+    public nza H;
     public int I;
-    public dz4 J;
+    public ez4 J;
     public boolean K;
     public boolean L;
     public boolean M;
@@ -36,7 +36,7 @@ public abstract class v32 extends FrameLayout {
     public long W;
     public Object a;
     public float a0;
-    public final wl4 b;
+    public final xl4 b;
     public float b0;
     public boolean c;
     public boolean d;
@@ -46,7 +46,7 @@ public abstract class v32 extends FrameLayout {
     public float n;
     public float r;
     public boolean s;
-    public mza w;
+    public nza w;
     public boolean x;
     public uw0 y;
 
@@ -63,7 +63,7 @@ public abstract class v32 extends FrameLayout {
         this.T = false;
         this.U = bm.M(60.0f);
         this.V = true;
-        this.b = new wl4(context, new t32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
+        this.b = new xl4(context, new t32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
         Point point = bm.q;
         if (point.x > point.y) {
             f = 8.0f;
@@ -210,25 +210,25 @@ public abstract class v32 extends FrameLayout {
     }
 
     public final void e(float f, boolean z, Runnable runnable) {
-        mza mzaVar;
+        nza nzaVar;
         if (this.K && !z) {
             f = (-getOffsetY()) + getTopActionBarOffsetY();
         }
-        if (this.r != f && ((mzaVar = this.H) == null || ((float) mzaVar.m.i) != f)) {
+        if (this.r != f && ((nzaVar = this.H) == null || ((float) nzaVar.m.i) != f)) {
             this.n = f;
-            mza mzaVar2 = this.w;
-            if (mzaVar2 != null) {
-                mzaVar2.d();
+            nza nzaVar2 = this.w;
+            if (nzaVar2 != null) {
+                nzaVar2.d();
             }
-            mza mzaVar3 = this.H;
-            if (mzaVar3 != null) {
-                mzaVar3.d();
+            nza nzaVar3 = this.H;
+            if (nzaVar3 != null) {
+                nzaVar3.d();
             }
-            mza mzaVar4 = new mza(this, c0, f);
-            mzaVar4.m = ds1.n(f, 1200.0f, 1.0f);
-            mzaVar4.a(new g31(this, runnable, (byte) 2));
-            this.H = mzaVar4;
-            mzaVar4.h();
+            nza nzaVar4 = new nza(this, c0, f);
+            nzaVar4.m = ds1.n(f, 1200.0f, 1.0f);
+            nzaVar4.a(new g31(this, runnable, (byte) 2));
+            this.H = nzaVar4;
+            nzaVar4.h();
             return;
         }
         if (runnable != null) {
@@ -314,8 +314,8 @@ public abstract class v32 extends FrameLayout {
         }
     }
 
-    public void setIsKeyboardVisible(dz4 dz4Var) {
-        this.J = dz4Var;
+    public void setIsKeyboardVisible(ez4 ez4Var) {
+        this.J = ez4Var;
     }
 
     public void setOffsetY(final float f) {
@@ -324,9 +324,9 @@ public abstract class v32 extends FrameLayout {
             this.h = f;
             return;
         }
-        mza mzaVar = this.w;
-        if (mzaVar != null) {
-            mzaVar.d();
+        nza nzaVar = this.w;
+        if (nzaVar != null) {
+            nzaVar.d();
         }
         final float f2 = this.f;
         final float f3 = f - f2;
@@ -336,15 +336,15 @@ public abstract class v32 extends FrameLayout {
             z = false;
         }
         if (!this.s) {
-            mza mzaVar2 = this.w;
-            if (mzaVar2 != null) {
-                mzaVar2.d();
+            nza nzaVar2 = this.w;
+            if (nzaVar2 != null) {
+                nzaVar2.d();
             }
-            mza mzaVar3 = new mza(new uo4(f2));
-            mzaVar3.m = ds1.n(f, 1400.0f, 1.0f);
-            mzaVar3.b(new qv3() {
+            nza nzaVar3 = new nza(new vo4(f2));
+            nzaVar3.m = ds1.n(f, 1400.0f, 1.0f);
+            nzaVar3.b(new rv3() {
                 @Override
-                public final void a(mza mzaVar4, float f4, float f5) {
+                public final void a(nza nzaVar4, float f4, float f5) {
                     float f6;
                     v32 v32Var = v32.this;
                     v32Var.f = f4;
@@ -357,27 +357,27 @@ public abstract class v32 extends FrameLayout {
                         f6 = (f4 - f8) / f7;
                     }
                     if (z) {
-                        v32Var.r = m4f.a(v32Var.r - (Math.max(0.0f, f7) * f6), (-v32Var.f) + v32Var.e, (v32Var.getHeight() - v32Var.f) + v32Var.e);
+                        v32Var.r = o4f.a(v32Var.r - (Math.max(0.0f, f7) * f6), (-v32Var.f) + v32Var.e, (v32Var.getHeight() - v32Var.f) + v32Var.e);
                     }
-                    mza mzaVar5 = v32Var.H;
-                    if (mzaVar5 != null) {
-                        nza nzaVar = mzaVar5.m;
+                    nza nzaVar5 = v32Var.H;
+                    if (nzaVar5 != null) {
+                        oza ozaVar = nzaVar5.m;
                         float f9 = v32Var.e;
-                        if (((float) nzaVar.i) == (-f8) + f9) {
-                            nzaVar.i = (-f) + f9;
+                        if (((float) ozaVar.i) == (-f8) + f9) {
+                            ozaVar.i = (-f) + f9;
                         }
                     }
                     v32Var.c();
                 }
             });
-            mzaVar3.a(new s32(this, f, (byte) 0));
-            this.w = mzaVar3;
-            mzaVar3.h();
+            nzaVar3.a(new s32(this, f, (byte) 0));
+            this.w = nzaVar3;
+            nzaVar3.h();
             return;
         }
         this.f = f;
         if (z) {
-            this.r = m4f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+            this.r = o4f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
         }
         c();
     }

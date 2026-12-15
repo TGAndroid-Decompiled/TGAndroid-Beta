@@ -1,6 +1,17 @@
 package defpackage;
-public @interface c0e {
-    int zza();
+public final class c0e implements gz7 {
+    public static final c0e a = new Object();
 
-    wzd zzb() default wzd.a;
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hz7 hz7Var = (hz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

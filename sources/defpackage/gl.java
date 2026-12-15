@@ -28,16 +28,16 @@ public final class gl implements Callable {
                 try {
                     return (Boolean) ((ll) obj).run();
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return Boolean.FALSE;
                 }
             case 1:
                 o13 o13Var = (o13) ((ne1) obj).f;
                 o13Var.getClass();
-                v37.v();
-                u37 u37Var = o13Var.c;
-                String str = (String) u37Var.b;
-                if (!new File((File) ((gh4) u37Var.c).c, str).exists()) {
+                w37.v();
+                v37 v37Var = o13Var.c;
+                String str = (String) v37Var.b;
+                if (!new File((File) ((hh4) v37Var.c).c, str).exists()) {
                     if (o13Var.e() == null || !o13Var.j.c()) {
                         z = false;
                     }
@@ -45,23 +45,23 @@ public final class gl implements Callable {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
                     }
-                    new File((File) ((gh4) u37Var.c).c, str).delete();
+                    new File((File) ((hh4) v37Var.c).c, str).delete();
                 }
                 return Boolean.valueOf(z);
             case 2:
-                return new p16((JsReplyProxyBoundaryInterface) obj);
+                return new q16((JsReplyProxyBoundaryInterface) obj);
             case 3:
-                ud1 ud1Var = (ud1) ((qq4) obj).c;
+                ud1 ud1Var = (ud1) ((rq4) obj).c;
                 pv2 pv2Var = (pv2) ud1Var.e;
-                hla hlaVar = (hla) ud1Var.b;
+                ila ilaVar = (ila) ud1Var.b;
                 String str2 = (String) pv2Var.a;
-                v37.w();
+                w37.w();
                 try {
-                    HashMap U = pv2.U(hlaVar);
+                    HashMap U = pv2.U(ilaVar);
                     lp3 lp3Var = new lp3(str2, U);
                     lp3Var.z("User-Agent", "Crashlytics Android SDK/20.1.1");
                     lp3Var.z("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
-                    pv2.P(lp3Var, hlaVar);
+                    pv2.P(lp3Var, ilaVar);
                     String concat = "Requesting settings from ".concat(str2);
                     if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                         Log.d("FirebaseCrashlytics", concat, null);

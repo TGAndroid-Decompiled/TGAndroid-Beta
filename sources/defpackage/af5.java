@@ -1,101 +1,138 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class af5 implements id9 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final uf5 c;
+public final class af5 extends due {
+    public final vf5 a;
 
-    public af5(uf5 uf5Var) {
-        this.c = uf5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    public af5(vf5 vf5Var) {
+        this.a = vf5Var;
     }
 
     @Override
-    public final void m(View view, xd9 xd9Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = xd9Var.f;
-        if (str == null) {
-            str = "👍";
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = xd9Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
-        }
-        uf5 uf5Var = this.c;
-        uf5Var.o1(tL_textWithEntities);
-        ae5 ae5Var = uf5Var.w1;
-        if (ae5Var.o()) {
-            ae5Var.k();
-        } else {
-            ae5Var.l();
-        }
-        z73 reactionsWindow = uf5Var.z1.getReactionsWindow();
-        if (reactionsWindow != null && !reactionsWindow.r) {
-            uf5Var.z1.getReactionsWindow().e();
-            uf5Var.z1.k();
-        }
-    }
-
-    @Override
-    public final boolean n() {
-        return false;
-    }
-
-    @Override
-    public final boolean o() {
-        return false;
-    }
-
-    @Override
-    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        Paint paint = this.b;
-        if (i2 > 0) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
-        }
-        if (Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
-            uf5 uf5Var = this.c;
-            if (uf5Var.C4 != null) {
-                canvas.save();
-                if (i2 > 0) {
-                    this.a.rewind();
-                    this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                    this.a.close();
-                    canvas.clipPath(this.a);
-                } else {
-                    canvas.clipRect(rectF);
-                }
-                canvas.translate(-uf5Var.z1.getX(), -uf5Var.z1.getY());
-                float f4 = uf5Var.D4;
-                canvas.scale(f4, f4);
-                canvas.drawRenderNode(uf5Var.C4);
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override
-    public final boolean y() {
+    public final boolean a(int i, int i2) {
         return true;
     }
 
     @Override
-    public final void u() {
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        vf5 vf5Var = this.a;
+        qf5 qf5Var = vf5Var.E1;
+        int i8 = qf5Var.x;
+        if (i8 >= 0) {
+            if (i == vf5Var.S4) {
+                if (i2 != i8) {
+                    if (i2 != i8) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i8) {
+                return false;
+            }
+        }
+        int i9 = qf5Var.y;
+        if (i9 >= 0) {
+            if (i == vf5Var.f5) {
+                if (i2 != i9) {
+                    if (i2 != i9) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i9) {
+                return false;
+            }
+        }
+        int i10 = qf5Var.E;
+        if (i10 >= 0) {
+            if (i == vf5Var.g5) {
+                if (i2 != i10) {
+                    if (i2 != i10) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i10) {
+                return false;
+            }
+        }
+        int i11 = qf5Var.L;
+        if (i11 >= 0) {
+            if (i == vf5Var.R4) {
+                if (i2 != i11) {
+                    if (i2 != i11) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i11) {
+                return false;
+            }
+        }
+        int i12 = qf5Var.K;
+        if (i12 >= 0) {
+            if (i == vf5Var.e5) {
+                if (i2 != i12) {
+                    if (i2 != i12) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i12) {
+                return false;
+            }
+        }
+        int i13 = qf5Var.J;
+        if (i13 < 0 || i13 != i2 || i != vf5Var.d5) {
+            int i14 = vf5Var.y2 - 1;
+            int i15 = qf5Var.G - 1;
+            if (i == i14) {
+                if (i2 != i15) {
+                    return false;
+                }
+            } else if (i2 != i15) {
+                if (i2 >= qf5Var.H && i2 < qf5Var.I && i >= (i7 = vf5Var.b5) && i < vf5Var.c5) {
+                    return ((af2) vf5Var.u2.get(i - i7)).equals((af2) vf5Var.f2.get(i2 - qf5Var.H));
+                }
+                if (i2 >= qf5Var.d && i2 < qf5Var.e && i >= (i6 = vf5Var.T4) && i < vf5Var.U4) {
+                    TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) vf5Var.t2.get(i - i6);
+                    if (bb7.C1(groupCallParticipant.peer) == bb7.C1(((TLRPC.GroupCallParticipant) vf5Var.P2.g.get(i2 - qf5Var.d)).peer)) {
+                        if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
+                            return false;
+                        }
+                    } else {
+                        return false;
+                    }
+                } else if (i2 >= qf5Var.f && i2 < qf5Var.h && i >= (i5 = vf5Var.V4) && i < vf5Var.W4) {
+                    return ((Long) vf5Var.v2.get(i - i5)).equals((Long) vf5Var.P2.j.get(i2 - qf5Var.f));
+                } else {
+                    if (i2 >= qf5Var.n && i2 < qf5Var.r && i >= (i4 = vf5Var.X4) && i < vf5Var.Y4) {
+                        return ((Long) vf5Var.w2.get(i - i4)).equals((Long) vf5Var.P2.m.get(i2 - qf5Var.n));
+                    }
+                    if (i2 >= qf5Var.s && i2 < qf5Var.w && i >= (i3 = vf5Var.Z4) && i < vf5Var.a5) {
+                        return ((Long) vf5Var.x2.get(i - i3)).equals((Long) vf5Var.P2.l.get(i2 - qf5Var.s));
+                    }
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.E1.G;
+    }
+
+    @Override
+    public final int d() {
+        return this.a.y2;
     }
 }

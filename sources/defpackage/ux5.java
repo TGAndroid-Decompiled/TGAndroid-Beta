@@ -1,34 +1,17 @@
 package defpackage;
 public final class ux5 {
-    public final int a;
-    public final int b;
+    public volatile boolean a;
+    public volatile int b;
 
-    public ux5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ux5.class == obj.getClass()) {
-            ux5 ux5Var = (ux5) obj;
-            if (this.a == ux5Var.a && this.b == ux5Var.b) {
-                return true;
+    public final int a() {
+        if (!this.a) {
+            synchronized (this) {
+                if (!this.a) {
+                    this.b = gla.a.getInt("round_video_video_bitrate", 1200000);
+                    this.a = true;
+                }
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return ps9.k(sb, this.b, ")");
+        return this.b;
     }
 }

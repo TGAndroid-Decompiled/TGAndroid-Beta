@@ -1,56 +1,25 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class tg5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final vg5 b;
+import java.util.ArrayList;
+import org.webrtc.RendererCommon;
+public final class tg5 implements RendererCommon.RendererEvents {
+    public final wg5 a;
 
-    public tg5(vg5 vg5Var, byte b) {
-        this.a = b;
-        this.b = vg5Var;
+    public tg5(wg5 wg5Var) {
+        this.a = wg5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = 0.0f;
-        int i = 0;
-        vg5 vg5Var = this.b;
-        switch (b) {
-            case 0:
-                vg5Var.F = false;
-                vg5Var.invalidate();
-                return;
-            case 1:
-                ug5 ug5Var = vg5Var.b0;
-                if (!vg5Var.W) {
-                    f = 1.0f;
-                }
-                vg5Var.a0 = f;
-                ug5Var.setAlpha(f);
-                if (vg5Var.W) {
-                    i = 8;
-                }
-                ug5Var.setVisibility(i);
-                vg5Var.a.invalidate();
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                vg5Var.H0 = null;
-                rg5 rg5Var = vg5Var.a;
-                rg5Var.setRotationY(0.0f);
-                if (!vg5Var.I0) {
-                    rg5Var.d.a();
-                    return;
-                }
-                return;
-            case 3:
-                vg5Var.F = false;
-                return;
-            default:
-                vg5Var.F = false;
-                return;
+    public final void onFirstFrameRendered() {
+        ArrayList arrayList = this.a.m0;
+        for (int i = 0; i < arrayList.size(); i++) {
+            bm.r((Runnable) arrayList.get(i));
+            ((Runnable) arrayList.get(i)).run();
         }
+        arrayList.clear();
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class gzd implements fz7 {
-    public static final gzd a = new Object();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)));
+import java.util.concurrent.Executor;
+public final class gzd {
+    public static final gzd d = new gzd();
+    public final Runnable a;
+    public final Executor b;
+    public gzd c;
+
+    public gzd() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public gzd(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

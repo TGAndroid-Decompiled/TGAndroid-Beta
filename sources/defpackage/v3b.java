@@ -1,43 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class v3b extends FrameLayout {
-    public final w3b a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class v3b {
+    public final jk a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final ik c;
 
-    public v3b(w3b w3bVar, Context context) {
-        super(context);
-        this.a = w3bVar;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        View childAt;
-        super.onLayout(z, i, i2, i3, i4);
-        w3b w3bVar = this.a;
-        io5 io5Var = w3bVar.i;
-        if (io5Var != null && io5Var.d.getChildCount() >= 2 && w3bVar.u != null && w3bVar.n != null) {
-            View childAt2 = io5Var.d.getChildAt(1);
-            float f = 0.0f;
-            float f2 = 0.0f;
-            while (childAt2 != null) {
-                if (childAt2 != w3bVar.n) {
-                    f += childAt2.getLeft() - childAt2.getScrollX();
-                    f2 += childAt2.getTop() - childAt2.getScrollY();
-                    if (childAt2.getParent() instanceof View) {
-                        childAt2 = (View) childAt2.getParent();
-                    } else {
-                        childAt2 = null;
-                    }
-                } else {
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) w3bVar.u.getLayoutParams();
-                    w3bVar.u.setTranslationY(((f2 - w3bVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - w3bVar.u.getMeasuredHeight());
-                    w3bVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + ((f - w3bVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - bm.M(12.0f));
-                    return;
-                }
+    public v3b(jk jkVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = jkVar;
+        this.b = tL_payments_paymentFormStarGift;
+        e7b[][] e7bVarArr = e7b.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
             }
+        } else {
+            j = 0;
+        }
+        jk jkVar2 = jk.a;
+        if (jkVar == jkVar2) {
+            this.c = ik.h(j, jkVar2);
+            return;
+        }
+        jk jkVar3 = jk.b;
+        if (jkVar == jkVar3) {
+            this.c = ik.j(j, jkVar3);
+        } else {
+            this.c = ik.j(0L, jkVar2);
         }
     }
 }

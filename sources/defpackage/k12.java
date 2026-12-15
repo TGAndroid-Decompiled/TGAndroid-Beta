@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.KeyEvent;
-public final class k12 implements umc {
+public final class k12 implements wmc {
     public final byte a;
     public final KeyEvent.Callback b;
 

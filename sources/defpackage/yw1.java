@@ -31,17 +31,17 @@ public final class yw1 implements View.OnClickListener {
         boolean z;
         ChatActivityEnterView chatActivityEnterView = this.b;
         int i = ChatActivityEnterView.U7;
-        SharedPreferences.Editor edit = lj7.s1(chatActivityEnterView.R).a4.edit();
+        SharedPreferences.Editor edit = mj7.s1(chatActivityEnterView.R).a4.edit();
         if (zk0.d(chatActivityEnterView.E3.t8)) {
             edit.putBoolean(Calendar.getInstance().get(1) + "show_gift_for_" + chatActivityEnterView.E3.a(), false);
         } else {
             edit.putBoolean("show_gift_for_" + chatActivityEnterView.E3.a(), false);
         }
-        if (lj7.s1(chatActivityEnterView.R).n4.L0.f && lj7.s1(chatActivityEnterView.R).n4.K0.f) {
+        if (mj7.s1(chatActivityEnterView.R).n4.L0.f && mj7.s1(chatActivityEnterView.R).n4.K0.f) {
             edit.putBoolean("show_gift_for_" + chatActivityEnterView.E3.a(), false);
         }
         edit.apply();
-        TLRPC.UserFull Y1 = lj7.s1(chatActivityEnterView.R).Y1(dlc.h(chatActivityEnterView.R).e());
+        TLRPC.UserFull Y1 = mj7.s1(chatActivityEnterView.R).Y1(glc.h(chatActivityEnterView.R).e());
         if ((chatActivityEnterView.getParentFragment().t8 == null || !chatActivityEnterView.getParentFragment().t8.display_gifts_button) && (Y1 == null || !Y1.display_gifts_button)) {
             bm.U3(chatActivityEnterView.z2, false);
         }
@@ -80,8 +80,8 @@ public final class yw1 implements View.OnClickListener {
         az1 az1Var;
         String str;
         e02 e02Var;
-        xe9 xe9Var;
-        gb9 gb9Var;
+        ye9 ye9Var;
+        hb9 hb9Var;
         boolean z4;
         float f2;
         float f3;
@@ -92,7 +92,7 @@ public final class yw1 implements View.OnClickListener {
         float f6;
         float f7;
         float f8;
-        vxc vxcVar;
+        yxc yxcVar;
         byte b2 = this.a;
         TLRPC.Peer peer2 = null;
         int i8 = 0;
@@ -172,15 +172,15 @@ public final class yw1 implements View.OnClickListener {
                     qy1 qy1Var = chatActivityEnterView2.r0;
                     if (qy1Var != null) {
                         qy1Var.e = false;
-                        qy1Var.l(new mza[0]);
+                        qy1Var.l(new nza[0]);
                         return;
                     }
-                    lj7 s1 = lj7.s1(chatActivityEnterView2.R);
+                    mj7 s1 = mj7.s1(chatActivityEnterView2.R);
                     if (chatActivityEnterView2.Q7) {
                         peer = chatActivityEnterView2.O3.g();
                     } else {
-                        lj7.s1(chatActivityEnterView2.R).M0(Long.valueOf(-chatActivityEnterView2.F3));
-                        TLRPC.ChatFull N0 = lj7.s1(chatActivityEnterView2.R).N0(-chatActivityEnterView2.F3);
+                        mj7.s1(chatActivityEnterView2.R).M0(Long.valueOf(-chatActivityEnterView2.F3));
+                        TLRPC.ChatFull N0 = mj7.s1(chatActivityEnterView2.R).N0(-chatActivityEnterView2.F3);
                         if (N0 != null) {
                             peer2 = N0.default_send_as;
                         }
@@ -247,23 +247,23 @@ public final class yw1 implements View.OnClickListener {
                     }
                     final qy1 qy1Var3 = chatActivityEnterView2.r0;
                     View view2 = qy1Var3.v;
-                    dg9 dg9Var = qy1Var3.w;
+                    eg9 eg9Var = qy1Var3.w;
                     TLRPC.Peer peer5 = qy1Var3.s;
-                    uga ugaVar = qy1Var3.p;
-                    s86 s86Var = qy1Var3.u;
+                    vga vgaVar = qy1Var3.p;
+                    t86 t86Var = qy1Var3.u;
                     ArrayList arrayList = qy1Var3.A;
                     int size = arrayList.size();
                     int i14 = 0;
                     while (i14 < size) {
                         Object obj = arrayList.get(i14);
                         i14++;
-                        ((mza) obj).d();
+                        ((nza) obj).d();
                     }
                     arrayList.clear();
-                    s86Var.setPivotX(bm.M(8.0f));
-                    s86Var.setPivotY(s86Var.getMeasuredHeight() - bm.M(8.0f));
-                    ugaVar.setPivotX(0.0f);
-                    ugaVar.setPivotY(0.0f);
+                    t86Var.setPivotX(bm.M(8.0f));
+                    t86Var.setPivotY(t86Var.getMeasuredHeight() - bm.M(8.0f));
+                    vgaVar.setPivotX(0.0f);
+                    vgaVar.setPivotY(0.0f);
                     ArrayList<TLRPC.TL_sendAsPeer> arrayList2 = qy1Var3.t.peers;
                     if (peer5 != null) {
                         int M = bm.M(54.0f);
@@ -275,7 +275,7 @@ public final class yw1 implements View.OnClickListener {
                         while (i15 < arrayList2.size()) {
                             TLRPC.Peer peer6 = arrayList2.get(i15).peer;
                             View view3 = view2;
-                            dg9 dg9Var2 = dg9Var;
+                            eg9 eg9Var2 = eg9Var;
                             long j = peer6.channel_id;
                             if (j == 0 || j != peer5.channel_id) {
                                 long j2 = peer6.user_id;
@@ -284,17 +284,17 @@ public final class yw1 implements View.OnClickListener {
                                     if (j3 == 0 || j3 != peer5.chat_id) {
                                         i15++;
                                         view2 = view3;
-                                        dg9Var = dg9Var2;
+                                        eg9Var = eg9Var2;
                                     }
                                 }
                             }
-                            if (i15 != arrayList2.size() - 1 && dg9Var2.getMeasuredHeight() < size2) {
-                                i5 = dg9Var2.getMeasuredHeight() % M;
+                            if (i15 != arrayList2.size() - 1 && eg9Var2.getMeasuredHeight() < size2) {
+                                i5 = eg9Var2.getMeasuredHeight() % M;
                             } else {
                                 i5 = 0;
                             }
                             qy1Var3.x.g1(i15, (size2 - ((arrayList2.size() - 2) * M)) + bm.M(7.0f) + i5);
-                            if (dg9Var2.computeVerticalScrollOffset() > 0) {
+                            if (eg9Var2.computeVerticalScrollOffset() > 0) {
                                 view3.animate().cancel();
                                 view3.animate().alpha(1.0f).setDuration(150L).start();
                             }
@@ -304,14 +304,14 @@ public final class yw1 implements View.OnClickListener {
                         c = 3;
                         c2 = 2;
                     }
-                    s86Var.setScaleX(0.25f);
-                    s86Var.setScaleY(0.25f);
-                    ugaVar.setAlpha(0.25f);
-                    mza mzaVar = new mza(s86Var, mza.q);
-                    mzaVar.m = ds1.n(1.0f, 750.0f, 1.0f);
-                    mzaVar.b(new qv3() {
+                    t86Var.setScaleX(0.25f);
+                    t86Var.setScaleY(0.25f);
+                    vgaVar.setAlpha(0.25f);
+                    nza nzaVar = new nza(t86Var, nza.q);
+                    nzaVar.m = ds1.n(1.0f, 750.0f, 1.0f);
+                    nzaVar.b(new rv3() {
                         @Override
-                        public final void a(mza mzaVar2, float f11, float f12) {
+                        public final void a(nza nzaVar2, float f11, float f12) {
                             byte b3 = r2;
                             qy1 qy1Var4 = qy1Var3;
                             switch (b3) {
@@ -324,12 +324,12 @@ public final class yw1 implements View.OnClickListener {
                             }
                         }
                     });
-                    mza mzaVar2 = new mza(s86Var, mza.r);
-                    mzaVar2.m = ds1.n(1.0f, 750.0f, 1.0f);
+                    nza nzaVar2 = new nza(t86Var, nza.r);
+                    nzaVar2.m = ds1.n(1.0f, 750.0f, 1.0f);
                     final byte b3 = b;
-                    mzaVar2.b(new qv3() {
+                    nzaVar2.b(new rv3() {
                         @Override
-                        public final void a(mza mzaVar22, float f11, float f12) {
+                        public final void a(nza nzaVar22, float f11, float f12) {
                             byte b32 = b3;
                             qy1 qy1Var4 = qy1Var3;
                             switch (b32) {
@@ -342,20 +342,20 @@ public final class yw1 implements View.OnClickListener {
                             }
                         }
                     });
-                    ov3 ov3Var = mza.v;
-                    mza mzaVar3 = new mza(s86Var, ov3Var);
-                    mzaVar3.m = ds1.n(1.0f, 750.0f, 1.0f);
-                    mza mzaVar4 = new mza(ugaVar, ov3Var);
-                    mzaVar4.m = ds1.n(1.0f, 750.0f, 1.0f);
-                    mza[] mzaVarArr = new mza[4];
-                    mzaVarArr[0] = mzaVar;
-                    mzaVarArr[1] = mzaVar2;
-                    mzaVarArr[c2] = mzaVar3;
-                    mzaVarArr[c] = mzaVar4;
-                    for (mza mzaVar5 : Arrays.asList(mzaVarArr)) {
-                        arrayList.add(mzaVar5);
-                        mzaVar5.a(new g31(qy1Var3, mzaVar5, (byte) 6));
-                        mzaVar5.h();
+                    pv3 pv3Var = nza.v;
+                    nza nzaVar3 = new nza(t86Var, pv3Var);
+                    nzaVar3.m = ds1.n(1.0f, 750.0f, 1.0f);
+                    nza nzaVar4 = new nza(vgaVar, pv3Var);
+                    nzaVar4.m = ds1.n(1.0f, 750.0f, 1.0f);
+                    nza[] nzaVarArr = new nza[4];
+                    nzaVarArr[0] = nzaVar;
+                    nzaVarArr[1] = nzaVar2;
+                    nzaVarArr[c2] = nzaVar3;
+                    nzaVarArr[c] = nzaVar4;
+                    for (nza nzaVar5 : Arrays.asList(nzaVarArr)) {
+                        arrayList.add(nzaVar5);
+                        nzaVar5.a(new g31(qy1Var3, nzaVar5, (byte) 6));
+                        nzaVar5.h();
                     }
                     qy1 qy1Var4 = chatActivityEnterView2.r0;
                     chatActivityEnterView2.t0 = i;
@@ -391,9 +391,9 @@ public final class yw1 implements View.OnClickListener {
                 kb kbVar2 = chatActivityEnterView.V;
                 if (kbVar2 == null || !kbVar2.f) {
                     if (by1Var.x) {
-                        s06 s06Var = chatActivityEnterView.u7;
-                        if (s06Var != null) {
-                            s06Var.v();
+                        t06 t06Var = chatActivityEnterView.u7;
+                        if (t06Var != null) {
+                            t06Var.v();
                             chatActivityEnterView.u7 = null;
                             return;
                         }
@@ -406,13 +406,13 @@ public final class yw1 implements View.OnClickListener {
                             } else {
                                 frameLayout = chatActivityEnterView;
                             }
-                            s06 s06Var2 = new s06(frameLayout, chatActivityEnterView.K4, by1Var, false, false, true);
-                            s06Var2.p0 = bm.M(280.0f);
-                            gw1.D6(new f97(s06Var2, chatActivityEnterView.F0), gw1Var2.h, true, true, true, true);
-                            s06Var2.l0 = true;
-                            s06Var2.p = new hk1(chatActivityEnterView, s06Var2, (byte) 26);
-                            chatActivityEnterView.u7 = s06Var2;
-                            s06Var2.c0();
+                            t06 t06Var2 = new t06(frameLayout, chatActivityEnterView.K4, by1Var, false, false, true);
+                            t06Var2.p0 = bm.M(280.0f);
+                            gw1.D6(new g97(t06Var2, chatActivityEnterView.F0), gw1Var2.h, true, true, true, true);
+                            t06Var2.l0 = true;
+                            t06Var2.p = new hk1(chatActivityEnterView, t06Var2, (byte) 26);
+                            chatActivityEnterView.u7 = t06Var2;
+                            t06Var2.c0();
                             return;
                         }
                         return;
@@ -449,10 +449,10 @@ public final class yw1 implements View.OnClickListener {
                             z = false;
                         }
                         if (gw1Var2 != null) {
-                            um5 um5Var = gw1Var2.N1;
-                            if (um5Var != null) {
-                                if (um5Var.W) {
-                                    um5Var.f(true);
+                            vm5 vm5Var = gw1Var2.N1;
+                            if (vm5Var != null) {
+                                if (vm5Var.W) {
+                                    vm5Var.f(true);
                                 }
                                 z3 = true;
                             } else {
@@ -585,22 +585,22 @@ public final class yw1 implements View.OnClickListener {
                         chatActivityEnterView.n0 = yy1Var2;
                         cv cvVar = yy1Var2.c;
                         chatActivityEnterView.getContext();
-                        cvVar.setLayoutManager(new nb6());
+                        cvVar.setLayoutManager(new ob6());
                         cv cvVar2 = chatActivityEnterView.n0.c;
-                        ?? ig9Var = new ig9();
-                        ig9Var.c = new ArrayList();
-                        ig9Var.d = new ArrayList();
-                        ig9Var.e = new ArrayList();
-                        chatActivityEnterView.o0 = ig9Var;
-                        cvVar2.setAdapter(ig9Var);
+                        ?? jg9Var = new jg9();
+                        jg9Var.c = new ArrayList();
+                        jg9Var.d = new ArrayList();
+                        jg9Var.e = new ArrayList();
+                        chatActivityEnterView.o0 = jg9Var;
+                        cvVar2.setAdapter(jg9Var);
                         chatActivityEnterView.n0.c.setOnItemClickListener(new zy1(chatActivityEnterView));
                         chatActivityEnterView.n0.c.setOnItemLongClickListener(new oy1(chatActivityEnterView));
                         chatActivityEnterView.n0.setClipToPadding(false);
-                        chatActivityEnterView.b2.addView(chatActivityEnterView.n0, h3f.e(-1, -1, 80));
+                        chatActivityEnterView.b2.addView(chatActivityEnterView.n0, j3f.e(-1, -1, 80));
                         chatActivityEnterView.n0.setVisibility(8);
-                        to6 to6Var = chatActivityEnterView.x7;
-                        if (to6Var != null) {
-                            chatActivityEnterView.o0.E(to6Var);
+                        uo6 uo6Var = chatActivityEnterView.x7;
+                        if (uo6Var != null) {
+                            chatActivityEnterView.o0.E(uo6Var);
                         }
                         chatActivityEnterView.s2();
                     }
@@ -643,8 +643,8 @@ public final class yw1 implements View.OnClickListener {
                 }
             case 12:
                 int i25 = ChatActivityEnterView.U7;
-                bd7 bd7Var = chatActivityEnterView.M0;
-                if (bd7Var == null || bd7Var.u0) {
+                cd7 cd7Var = chatActivityEnterView.M0;
+                if (cd7Var == null || cd7Var.u0) {
                     AnimatorSet animatorSet = chatActivityEnterView.i3;
                     if ((animatorSet == null || !animatorSet.isRunning()) && chatActivityEnterView.g0 == null) {
                         chatActivityEnterView.D1();
@@ -696,9 +696,9 @@ public final class yw1 implements View.OnClickListener {
                 if (animatorSet2 == null || !animatorSet2.isRunning()) {
                     int[] iArr2 = chatActivityEnterView.R1;
                     int[] iArr3 = chatActivityEnterView.Q1;
-                    if (chatActivityEnterView.J1 && !chatActivityEnterView.T1 && (xe9Var = chatActivityEnterView.i1) != null && chatActivityEnterView.Q3 != null && xe9Var.getVisibility() == 0 && chatActivityEnterView.i1.getWidth() > 0 && (gb9Var = chatActivityEnterView.h1) != null) {
+                    if (chatActivityEnterView.J1 && !chatActivityEnterView.T1 && (ye9Var = chatActivityEnterView.i1) != null && chatActivityEnterView.Q3 != null && ye9Var.getVisibility() == 0 && chatActivityEnterView.i1.getWidth() > 0 && (hb9Var = chatActivityEnterView.h1) != null) {
                         if (chatActivityEnterView.i1.S0 == null) {
-                            gb9Var.getLocationInWindow(iArr3);
+                            hb9Var.getLocationInWindow(iArr3);
                             chatActivityEnterView.i1.getLocationInWindow(iArr2);
                             float width = (chatActivityEnterView.h1.getWidth() / 2.0f) + (iArr3[0] - iArr2[0]);
                             TLRPC.TL_document tL_document = chatActivityEnterView.Q3;
@@ -730,46 +730,46 @@ public final class yw1 implements View.OnClickListener {
                             chatActivityEnterView.F5.setInterpolator(f73.g);
                             chatActivityEnterView.F5.addUpdateListener(new zw1(chatActivityEnterView, (byte) 0));
                             chatActivityEnterView.F5.start();
-                            fyc fycVar = chatActivityEnterView.r1;
-                            if (fycVar != null && (vxcVar = fycVar.O) != null && vxcVar.Q) {
-                                vxcVar.Q = false;
-                                vxcVar.e0 = -1;
-                                vxcVar.invalidate();
+                            hyc hycVar = chatActivityEnterView.r1;
+                            if (hycVar != null && (yxcVar = hycVar.O) != null && yxcVar.Q) {
+                                yxcVar.Q = false;
+                                yxcVar.e0 = -1;
+                                yxcVar.invalidate();
                             }
-                            xe9 xe9Var2 = chatActivityEnterView.i1;
+                            ye9 ye9Var2 = chatActivityEnterView.i1;
                             py1 py1Var = new py1(chatActivityEnterView);
-                            RectF rectF = xe9Var2.f0;
-                            h5b h5bVar = xe9Var2.I0;
-                            if (xe9Var2.S0 == null && !xe9Var2.W0) {
-                                int width2 = xe9Var2.getWidth();
-                                int height2 = xe9Var2.getHeight();
-                                if (xe9Var2.d0 && width2 > 0 && height2 > 0) {
-                                    xe9Var2.setPlaying(false);
-                                    xe9Var2.p0 = false;
-                                    xe9Var2.W = false;
+                            RectF rectF = ye9Var2.f0;
+                            i5b i5bVar = ye9Var2.I0;
+                            if (ye9Var2.S0 == null && !ye9Var2.W0) {
+                                int width2 = ye9Var2.getWidth();
+                                int height2 = ye9Var2.getHeight();
+                                if (ye9Var2.d0 && width2 > 0 && height2 > 0) {
+                                    ye9Var2.setPlaying(false);
+                                    ye9Var2.p0 = false;
+                                    ye9Var2.W = false;
                                     try {
                                         Bitmap createBitmap = Bitmap.createBitmap(width2, height2, Bitmap.Config.ARGB_8888);
                                         float f11 = width2;
                                         rectF.set(0.0f, 0.0f, f11, height2);
-                                        xe9Var2.b(new Canvas(createBitmap), rectF, 1.0f);
+                                        ye9Var2.b(new Canvas(createBitmap), rectF, 1.0f);
                                         int[] iArr4 = new int[width2 * height2];
                                         createBitmap.getPixels(iArr4, 0, width2, 0, 0, width2, height2);
                                         int i32 = width2;
                                         int i33 = height2;
-                                        xe9Var2.Z0 = xe9Var2.f();
+                                        ye9Var2.Z0 = ye9Var2.f();
                                         if (width < f11 / 2.0f) {
                                             z4 = true;
                                         } else {
                                             z4 = false;
                                         }
-                                        xe9Var2.Y0 = z4;
+                                        ye9Var2.Y0 = z4;
                                         int max = Math.max(1, Math.round(bm.p * 0.75f));
                                         int i34 = 0;
                                         for (int i35 = 0; i35 < i33; i35 += max) {
                                             for (int i36 = 0; i36 < i32; i36 += max) {
                                                 int i37 = iArr4[(i35 * i32) + i36];
                                                 if ((i37 >>> 24) > 60) {
-                                                    if (xe9Var2.e(i37)) {
+                                                    if (ye9Var2.e(i37)) {
                                                         i34++;
                                                     } else {
                                                         i8++;
@@ -787,11 +787,11 @@ public final class yw1 implements View.OnClickListener {
                                         } else {
                                             f3 = 0.0f;
                                         }
-                                        h5bVar.a();
-                                        h5bVar.T = 0.0f;
-                                        h5bVar.S = 0.0f;
-                                        h5bVar.e(xe9Var2.Z0);
-                                        h5bVar.b = h5b.l(cyb.u0(cyb.Je, xe9Var2.a), xe9Var2.Z0);
+                                        i5bVar.a();
+                                        i5bVar.T = 0.0f;
+                                        i5bVar.S = 0.0f;
+                                        i5bVar.e(ye9Var2.Z0);
+                                        i5bVar.b = i5b.l(eyb.u0(eyb.Je, ye9Var2.a), ye9Var2.Z0);
                                         float f12 = bm.p;
                                         int i38 = 0;
                                         int i39 = 0;
@@ -805,20 +805,20 @@ public final class yw1 implements View.OnClickListener {
                                                 if ((i42 >>> 24) > 60) {
                                                     i40++;
                                                     int i45 = i40 * 7;
-                                                    float c4 = xe9.c(i45 + 3);
-                                                    if (xe9Var2.e(i42)) {
+                                                    float c4 = ye9.c(i45 + 3);
+                                                    if (ye9Var2.e(i42)) {
                                                         f7 = f2;
                                                     } else {
                                                         f7 = f3;
                                                     }
                                                     if (c4 <= f7) {
-                                                        if (xe9Var2.Y0) {
+                                                        if (ye9Var2.Y0) {
                                                             f8 = i41 / f11;
                                                         } else {
                                                             f8 = 1.0f - (i41 / f11);
                                                         }
-                                                        float c5 = xe9.c(i45 + 13) * 0.04f;
-                                                        float c6 = xe9.c(i45 + 11);
+                                                        float c5 = ye9.c(i45 + 13) * 0.04f;
+                                                        float c6 = ye9.c(i45 + 11);
                                                         float f13 = c6 - 0.5f;
                                                         f5 = f2;
                                                         float f14 = max;
@@ -826,12 +826,12 @@ public final class yw1 implements View.OnClickListener {
                                                         float f15 = (f13 * f14) + i41;
                                                         float f16 = i38;
                                                         i7 = i38;
-                                                        float c7 = xe9.c(i45 + 12) - 0.5f;
+                                                        float c7 = ye9.c(i45 + 12) - 0.5f;
                                                         float f17 = (c7 * f14) + f16;
                                                         f6 = f3;
                                                         float j4 = ds1.j(c6, 0.25f, 0.25f, width - f15, f15);
                                                         f4 = height;
-                                                        xe9Var2.I0.j(f15, f17, j4, Math.min(f17, f4) - (((xe9.c(i45 + 14) * 9.0f) + 3.0f) * f12), o40.y(c7, 4.0f, f12, width), o40.y(f13, 4.0f, f12, f4), j4c.f(f8, 0.3f, 0.8f, (xe9.c(i45 + 15) * 0.2f) + 0.45f), ((c5 + (0.42f * f8)) * 760.0f) / 1000.0f);
+                                                        ye9Var2.I0.j(f15, f17, j4, Math.min(f17, f4) - (((ye9.c(i45 + 14) * 9.0f) + 3.0f) * f12), o40.y(c7, 4.0f, f12, width), o40.y(f13, 4.0f, f12, f4), l4c.f(f8, 0.3f, 0.8f, (ye9.c(i45 + 15) * 0.2f) + 0.45f), ((c5 + (0.42f * f8)) * 760.0f) / 1000.0f);
                                                         i39++;
                                                         i41 += i6;
                                                         height = f4;
@@ -860,11 +860,11 @@ public final class yw1 implements View.OnClickListener {
                                             i38 += max;
                                             i33 = i33;
                                         }
-                                        xe9Var2.S0 = createBitmap;
-                                        xe9Var2.T0 = i39;
-                                        xe9Var2.V0 = py1Var;
-                                        xe9Var2.U0 = SystemClock.uptimeMillis();
-                                        xe9Var2.invalidate();
+                                        ye9Var2.S0 = createBitmap;
+                                        ye9Var2.T0 = i39;
+                                        ye9Var2.V0 = py1Var;
+                                        ye9Var2.U0 = SystemClock.uptimeMillis();
+                                        ye9Var2.invalidate();
                                         return;
                                     } catch (Throwable unused5) {
                                         py1Var.a();
@@ -919,7 +919,7 @@ public final class yw1 implements View.OnClickListener {
                 if (e02Var3 != null && !e02Var3.e()) {
                     e02 e02Var4 = chatActivityEnterView.O3;
                     j02 j02Var = chatActivityEnterView.G0;
-                    e02Var4.S0(j02Var, ((vva) j02Var.c).getText(), true);
+                    e02Var4.S0(j02Var, ((wva) j02Var.c).getText(), true);
                     return;
                 }
                 return;

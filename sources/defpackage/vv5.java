@@ -1,40 +1,45 @@
 package defpackage;
-public final class vv5 implements c8a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final uv5 d;
+public final class vv5 implements y7a {
+    public final qd a;
+    public final qd b;
+    public long c;
 
-    public vv5(long j, long j2, long j3) {
-        this.d = new uv5(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = m5f.a(j3 - j2, j);
-    }
-
-    @Override
-    public final long a() {
-        return this.b;
-    }
-
-    @Override
-    public final long b() {
-        return this.a;
-    }
-
-    @Override
-    public final long c(long j) {
-        uv5 uv5Var = this.d;
-        qd qdVar = uv5Var.b;
-        if (qdVar.b == 0) {
-            return -9223372036854775807L;
+    public vv5(long j, long[] jArr, long[] jArr2) {
+        boolean z;
+        qd qdVar;
+        qd qdVar2;
+        if (jArr.length == jArr2.length) {
+            z = true;
+        } else {
+            z = false;
         }
-        return qdVar.g0(nmc.c(uv5Var.a, j));
+        m7f.f(z);
+        int length = jArr2.length;
+        if (length > 0 && jArr2[0] > 0) {
+            int i = length + 1;
+            qdVar = new qd(i, (byte) 9);
+            this.a = qdVar;
+            qdVar2 = new qd(i, (byte) 9);
+            this.b = qdVar2;
+            qdVar.W(0L);
+            qdVar2.W(0L);
+        } else {
+            qdVar = new qd(length, (byte) 9);
+            this.a = qdVar;
+            qdVar2 = new qd(length, (byte) 9);
+            this.b = qdVar2;
+        }
+        qdVar.X(jArr);
+        qdVar2.X(jArr2);
+        this.c = j;
     }
 
     @Override
     public final boolean d() {
-        return this.d.d();
+        if (this.b.b > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -43,17 +48,37 @@ public final class vv5 implements c8a {
     }
 
     @Override
-    public final w7a f(long j) {
-        return this.d.f(j);
-    }
-
-    @Override
-    public final int g() {
-        return this.c;
+    public final x7a f(long j) {
+        qd qdVar = this.b;
+        if (qdVar.b == 0) {
+            a8a a8aVar = a8a.c;
+            return new x7a(a8aVar, a8aVar);
+        }
+        int c = pmc.c(qdVar, j);
+        long g0 = qdVar.g0(c);
+        qd qdVar2 = this.a;
+        a8a a8aVar2 = new a8a(g0, qdVar2.g0(c));
+        if (g0 != j && c != qdVar.b - 1) {
+            int i = c + 1;
+            return new x7a(a8aVar2, new a8a(qdVar.g0(i), qdVar2.g0(i)));
+        }
+        return new x7a(a8aVar2, a8aVar2);
     }
 
     @Override
     public final long h() {
-        return this.d.c;
+        return this.c;
+    }
+
+    public final void i(long j, long j2) {
+        qd qdVar = this.b;
+        int i = qdVar.b;
+        qd qdVar2 = this.a;
+        if (i == 0 && j > 0) {
+            qdVar2.W(0L);
+            qdVar.W(0L);
+        }
+        qdVar2.W(j2);
+        qdVar.W(j);
     }
 }

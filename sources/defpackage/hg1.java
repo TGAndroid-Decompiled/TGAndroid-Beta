@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 public final class hg1 extends FrameLayout {
     public static final int f = 0;
-    public final fd6 a;
+    public final gd6 a;
     public final gg1 b;
     public Integer c;
     public ValueAnimator d;
@@ -21,47 +21,47 @@ public final class hg1 extends FrameLayout {
         ig1Var.G = this;
         setPadding(bm.M(18.0f), bm.M(10.0f), bm.M(18.0f), bm.M(17.0f));
         setClipChildren(false);
-        fd6 fd6Var = new fd6(activity, null);
-        this.a = fd6Var;
-        fd6Var.setTextSize(1, 15.0f);
-        int i2 = cyb.z6;
-        ezb.X(fd6Var, i2, null);
-        if (hi6.a0) {
+        gd6 gd6Var = new gd6(activity, null);
+        this.a = gd6Var;
+        gd6Var.setTextSize(1, 15.0f);
+        int i2 = eyb.z6;
+        gzb.X(gd6Var, i2, null);
+        if (ii6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        fd6Var.setGravity(i);
-        int i3 = cyb.D6;
-        ezb.G(fd6Var, i3, null);
-        int i4 = cyb.E6;
-        ezb.C(fd6Var, i4, null);
-        fd6Var.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
+        gd6Var.setGravity(i);
+        int i3 = eyb.D6;
+        gzb.G(gd6Var, i3, null);
+        int i4 = eyb.E6;
+        gzb.C(gd6Var, i4, null);
+        gd6Var.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
         gg1 gg1Var = new gg1((byte) 0, activity, this);
         ig1Var.H = gg1Var;
         this.b = gg1Var;
         gg1Var.setTextSize(1, 15.0f);
-        ezb.X(gg1Var, i2, null);
-        gg1Var.setGravity(hi6.a0 ? 5 : 3);
-        ezb.G(gg1Var, i3, null);
-        ezb.C(gg1Var, i4, null);
+        gzb.X(gg1Var, i2, null);
+        gg1Var.setGravity(ii6.a0 ? 5 : 3);
+        gzb.G(gg1Var, i3, null);
+        gzb.C(gg1Var, i4, null);
         gg1Var.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
-        addView(fd6Var, h3f.e(-1, -2, 48));
-        addView(gg1Var, h3f.e(-1, -2, 48));
+        addView(gd6Var, j3f.e(-1, -2, 48));
+        addView(gg1Var, j3f.e(-1, -2, 48));
         if (ig1Var.y != 0) {
-            String M0 = hi6.M0(2131752913, null);
+            String M0 = ii6.M0(2131752913, null);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
             int indexOf = M0.indexOf(42);
             int lastIndexOf = M0.lastIndexOf(42);
             if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
                 spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
                 spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-                spannableStringBuilder.setSpan(new kic("https://fragment.com", (vwb) null), indexOf, lastIndexOf - 1, 33);
+                spannableStringBuilder.setSpan(new mic("https://fragment.com", (xwb) null), indexOf, lastIndexOf - 1, 33);
             }
-            fd6Var.setText(spannableStringBuilder);
+            gd6Var.setText(spannableStringBuilder);
             return;
         }
-        fd6Var.setText(bm.V2(hi6.M0(2131743218, null)));
+        gd6Var.setText(bm.V2(ii6.M0(2131743218, null)));
     }
 
     public final void a() {
@@ -84,15 +84,15 @@ public final class hg1 extends FrameLayout {
         }
         final int i2 = intValue;
         int M = bm.M(27.0f);
-        fd6 fd6Var = this.a;
-        int height = fd6Var.getHeight() + M;
+        gd6 gd6Var = this.a;
+        int height = gd6Var.getHeight() + M;
         if (gg1Var.getVisibility() == 0 && !TextUtils.isEmpty(gg1Var.getText())) {
             i = bm.M(8.0f) + gg1Var.getMeasuredHeight();
         } else {
             i = 0;
         }
         final int i3 = height + i;
-        final float translationY = fd6Var.getTranslationY();
+        final float translationY = gd6Var.getTranslationY();
         if (gg1Var.getVisibility() == 0 && !TextUtils.isEmpty(gg1Var.getText())) {
             f2 = bm.M(8.0f) + gg1Var.getMeasuredHeight();
         } else {

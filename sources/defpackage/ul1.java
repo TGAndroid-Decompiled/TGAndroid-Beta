@@ -23,7 +23,7 @@ public final class ul1 {
             b();
             return;
         }
-        gi6.j("Must be true");
+        hi6.j("Must be true");
         throw null;
     }
 

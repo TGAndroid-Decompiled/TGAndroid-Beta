@@ -1,101 +1,149 @@
 package defpackage;
 
-import android.media.VolumeProvider;
-import android.os.Build;
-public final class o14 {
-    public byte a;
-    public int b;
-    public int c;
-    public final Object d;
-    public Object e;
-    public Object f;
+import android.app.Activity;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+public final class o14 extends View {
+    public static final long g0 = System.currentTimeMillis();
+    public static final String[] h0 = new String[100];
+    public float E;
+    public long F;
+    public final RectF G;
+    public float H;
+    public float I;
+    public final pv9 J;
+    private final Path K;
+    public float L;
+    public final RectF M;
+    public final RectF N;
+    public final WeakHashMap O;
+    private final Path P;
+    public final int[] Q;
+    public LinearGradient R;
+    public final Paint S;
+    public final Paint.FontMetrics T;
+    public c89 U;
+    public float V;
+    public float W;
+    public final jv8 a;
+    public float a0;
+    public u89 b;
+    public long b0;
+    public final Paint c;
+    public long c0;
+    public final Paint d;
+    public boolean d0;
+    public final TextPaint e;
+    public final int[] e0;
+    public final int[] f;
+    public final RectF f0;
+    public final int[] h;
+    public final HashMap n;
+    public final ArrayList r;
+    public final ArrayList s;
+    public final ArrayList w;
+    public float x;
+    public float y;
 
-    public o14(lp3 lp3Var, int i, int i2, int i3, String str) {
-        this.f = lp3Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = str;
+    public o14(Activity activity, jv8 jv8Var) {
+        super(activity);
+        this.c = new Paint(1);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        this.f = new int[2];
+        this.h = new int[2];
+        this.n = new HashMap();
+        this.r = new ArrayList();
+        this.s = new ArrayList();
+        this.w = new ArrayList();
+        this.G = new RectF();
+        this.H = Float.NaN;
+        this.I = -1.0f;
+        this.J = new pv9();
+        this.K = new Path();
+        this.L = Float.NaN;
+        this.M = new RectF();
+        this.N = new RectF();
+        this.O = new WeakHashMap();
+        this.P = new Path();
+        this.Q = new int[2];
+        this.S = new Paint(1);
+        this.T = new Paint.FontMetrics();
+        this.V = Float.NaN;
+        this.a0 = 0.45f;
+        this.e0 = new int[2];
+        this.f0 = new RectF();
+        this.a = jv8Var;
+        textPaint.setTypeface(bm.o());
+        textPaint.setTextSize(bm.M(10.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final int a(int i) {
-        qm7 qm7Var = (qm7) ((qm7) this.e).a.get(i);
-        int i2 = 1;
-        int i3 = 2;
-        if (this.a != 2) {
-            if (qm7Var == null) {
-                c();
-            } else {
-                this.a = (byte) 2;
-                this.e = qm7Var;
-                this.c = 1;
-                i2 = i3;
-            }
-        } else {
-            if (qm7Var != null) {
-                this.e = qm7Var;
-                this.c++;
-            } else if (i == 65038) {
-                c();
-            } else if (i != 65039) {
-                qm7 qm7Var2 = (qm7) this.e;
-                if (qm7Var2.b != null) {
-                    i3 = 3;
-                    if (this.c == 1) {
-                        if (d()) {
-                            this.f = (qm7) this.e;
-                            c();
-                        } else {
-                            c();
-                        }
-                    } else {
-                        this.f = qm7Var2;
-                        c();
-                    }
-                } else {
-                    c();
-                }
-            }
-            i2 = i3;
-        }
-        this.b = i;
-        return i2;
+    public static float b(float[] fArr, long j) {
+        float min = Math.min(1.0f, ((float) (j - fArr[2])) / 180.0f);
+        float f = fArr[1];
+        float max = 1.0f - Math.max(0.0f, Math.min(1.0f, min));
+        return ((1.0f - ((max * max) * max)) * (fArr[0] - f)) + f;
     }
 
-    public final VolumeProvider b() {
-        o14 o14Var;
-        if (((VolumeProvider) this.e) == null) {
-            if (Build.VERSION.SDK_INT >= 30) {
-                o14Var = this;
-                o14Var.e = new tyc(o14Var, this.a, this.b, this.c, (String) this.d);
-            } else {
-                o14Var = this;
-                o14Var.e = new uyc(o14Var, o14Var.a, o14Var.b, o14Var.c);
-            }
-        } else {
-            o14Var = this;
-        }
-        return (VolumeProvider) o14Var.e;
+    public final boolean a(android.graphics.Canvas r38, android.view.ViewGroup r39, java.util.ArrayList r40, long r41) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o14.a(android.graphics.Canvas, android.view.ViewGroup, java.util.ArrayList, long):boolean");
     }
 
-    public final void c() {
-        this.a = (byte) 1;
-        this.e = (qm7) this.d;
-        this.c = 0;
-    }
-
-    public final boolean d() {
-        nm7 b = ((qm7) this.e).b.b();
-        int a = b.a(6);
-        if ((a != 0 && b.b.get(a + b.a) != 0) || this.b == 65039) {
-            return true;
-        }
+    @Override
+    public final boolean hasOverlappingRendering() {
         return false;
     }
 
-    public o14(qm7 qm7Var) {
-        this.a = (byte) 1;
-        this.d = qm7Var;
-        this.e = qm7Var;
+    @Override
+    public final void onDraw(android.graphics.Canvas r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o14.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = 0;
+        if (this.y >= 0.5f) {
+            if (this.G.contains(motionEvent.getX(), motionEvent.getY())) {
+                if (motionEvent.getActionMasked() == 1) {
+                    int i2 = 0;
+                    while (true) {
+                        ArrayList arrayList = this.r;
+                        if (i >= arrayList.size()) {
+                            break;
+                        }
+                        n14 n14Var = (n14) arrayList.get(i);
+                        if (!n14Var.d) {
+                            if (Math.abs(motionEvent.getX() - n14Var.b) < bm.M(34.0f) / 2.0f) {
+                                k99 k99Var = ((w89) this.a.b).d;
+                                ArrayList arrayList2 = k99Var.J;
+                                if (i2 >= 0 && i2 < arrayList2.size()) {
+                                    arrayList2.remove(i2);
+                                    k99Var.c();
+                                    k99Var.i0();
+                                }
+                                invalidate();
+                                return true;
+                            }
+                            i2++;
+                        }
+                        i++;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
     }
 }

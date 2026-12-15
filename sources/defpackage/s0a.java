@@ -1,18 +1,23 @@
 package defpackage;
-public final class s0a {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
 
-    static {
-        String str = nmc.a;
-        c = "0";
-        d = "1";
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class s0a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final List a;
+
+    public s0a(List list) {
+        this.a = list;
     }
 
-    public s0a(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override
+    public final Object call(long j) {
+        return RtpTransceiver.d(j, this.a);
+    }
+
+    @Override
+    public final void run(long j) {
+        RtpSender.c(j, this.a);
     }
 }

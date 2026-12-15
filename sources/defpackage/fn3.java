@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import java.util.ArrayList;
-public class fn3 extends rjc {
+public class fn3 extends tjc {
     public final int Q;
     public final int R;
     public final boolean S;
@@ -27,8 +27,8 @@ public class fn3 extends rjc {
     public boolean j0;
     public final bi3 k0;
 
-    public fn3(dg9 dg9Var, Context context, int i, int i2, boolean z, yxb yxbVar) {
-        super(dg9Var, context, i, 0, true, null, yxbVar);
+    public fn3(eg9 eg9Var, Context context, int i, int i2, boolean z, ayb aybVar) {
+        super(eg9Var, context, i, 0, true, null, aybVar);
         this.U = new ArrayList();
         this.V = new ArrayList();
         this.W = new ArrayList();
@@ -40,21 +40,21 @@ public class fn3 extends rjc {
         this.R = i2;
         this.S = z;
         this.T = new en3(i, new an3(this, (byte) 1));
-        this.Z = bm.G2(bm.Q2(hi6.M0(2131754162, null), -1, 0, new qf0(this, yxbVar, context), null), true);
+        this.Z = bm.G2(bm.Q2(ii6.M0(2131754162, null), -1, 0, new qf0(this, aybVar, context), null), true);
         O(false);
-        py6.d0(i).P0(true);
+        qy6.d0(i).P0(true);
     }
 
     public final void W() {
         boolean isEmpty = TextUtils.isEmpty(this.h0);
-        dg9 dg9Var = this.d;
+        eg9 eg9Var = this.d;
         if (!isEmpty) {
-            if (this.e0 && !this.c0 && dg9Var != null) {
+            if (this.e0 && !this.c0 && eg9Var != null) {
                 int i = 0;
                 while (true) {
-                    if (i >= dg9Var.getChildCount()) {
+                    if (i >= eg9Var.getChildCount()) {
                         break;
-                    } else if (dg9Var.getChildAt(i) instanceof qo4) {
+                    } else if (eg9Var.getChildAt(i) instanceof ro4) {
                         if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
                             X(true);
                         }
@@ -65,9 +65,9 @@ public class fn3 extends rjc {
             }
         } else {
             if (!this.j0) {
-                if (dg9Var != null) {
-                    for (int i2 = 0; i2 < dg9Var.getChildCount(); i2++) {
-                        if (!(dg9Var.getChildAt(i2) instanceof qo4)) {
+                if (eg9Var != null) {
+                    for (int i2 = 0; i2 < eg9Var.getChildCount(); i2++) {
+                        if (!(eg9Var.getChildAt(i2) instanceof ro4)) {
                         }
                     }
                 }

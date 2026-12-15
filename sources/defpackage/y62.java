@@ -33,10 +33,10 @@ public final class y62 extends h72 {
         int childCount = x20Var.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = x20Var.getChildAt(i);
-            if (childAt instanceof tg8) {
-                tg8 tg8Var = (tg8) childAt;
-                tg8Var.a.getImageReceiver().v0(true, true);
-                tg8Var.k(true);
+            if (childAt instanceof ug8) {
+                ug8 ug8Var = (ug8) childAt;
+                ug8Var.a.getImageReceiver().v0(true, true);
+                ug8Var.k(true);
             }
         }
     }
@@ -54,20 +54,20 @@ public final class y62 extends h72 {
     }
 
     @Override
-    public final void L(int i, xoc xocVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, zoc zocVar, boolean z, int i2, int i3, boolean z2) {
         b32 b32Var = this.c.d;
         ArrayList arrayList = ChatAttachAlertPhotoLayout.X1;
         if (!arrayList.isEmpty() && !b32Var.W0) {
-            if (xocVar != null && i >= 0 && i < arrayList.size()) {
-                ((tu6) arrayList.get(i)).s = xocVar;
+            if (zocVar != null && i >= 0 && i < arrayList.size()) {
+                ((uu6) arrayList.get(i)).s = zocVar;
             }
             e eVar = b32Var.k1;
             if (!(eVar instanceof gw1) || !((gw1) eVar).z()) {
                 int size = arrayList.size();
                 for (int i4 = 0; i4 < size; i4++) {
-                    tu6 tu6Var = (tu6) ChatAttachAlertPhotoLayout.X1.get(i4);
-                    if (tu6Var.x <= 0) {
-                        bm.e(tu6Var.I);
+                    uu6 uu6Var = (uu6) ChatAttachAlertPhotoLayout.X1.get(i4);
+                    if (uu6Var.x <= 0) {
+                        bm.e(uu6Var.I);
                     }
                 }
             }
@@ -104,7 +104,7 @@ public final class y62 extends h72 {
     }
 
     @Override
-    public final vt5 k(int i) {
+    public final wt5 k(int i) {
         return null;
     }
 
@@ -142,13 +142,13 @@ public final class y62 extends h72 {
             if (arrayList.size() == 1) {
                 int size = arrayList.size();
                 for (int i = 0; i < size; i++) {
-                    tu6 tu6Var = (tu6) ChatAttachAlertPhotoLayout.X1.get(i);
-                    new File(tu6Var.I).delete();
-                    if (tu6Var.h != null) {
-                        new File(tu6Var.h).delete();
+                    uu6 uu6Var = (uu6) ChatAttachAlertPhotoLayout.X1.get(i);
+                    new File(uu6Var.I).delete();
+                    if (uu6Var.h != null) {
+                        new File(uu6Var.h).delete();
                     }
-                    if (tu6Var.c != null) {
-                        new File(tu6Var.c).delete();
+                    if (uu6Var.c != null) {
+                        new File(uu6Var.c).delete();
                     }
                 }
                 ChatAttachAlertPhotoLayout.X1.clear();

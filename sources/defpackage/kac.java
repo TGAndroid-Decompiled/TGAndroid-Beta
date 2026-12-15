@@ -1,36 +1,36 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class kac extends AnimatorListenerAdapter {
+public final class kac implements Runnable {
     public final byte a;
-    public final sac b;
+    public final uac b;
 
-    public kac(sac sacVar, byte b) {
+    public kac(uac uacVar, byte b) {
         this.a = b;
-        this.b = sacVar;
+        this.b = uacVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
+        ob6 ob6Var;
         byte b = this.a;
-        sac sacVar = this.b;
+        uac uacVar = this.b;
         switch (b) {
             case 0:
-                if (sacVar.b0 == animator) {
-                    sacVar.b0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                if (sacVar.k0 == animator) {
-                    sacVar.k0 = null;
-                }
-                sacVar.b(1.0f);
+                uacVar.P = null;
+                uacVar.j();
                 return;
             default:
-                if (sacVar.K == animator) {
-                    sacVar.K = null;
+                long j = uacVar.b;
+                if (!uacVar.d && uacVar.y > 0.0f && (ob6Var = (ob6) uacVar.r.getLayoutManager()) != null && ob6Var.M0() >= uacVar.s.c.size() - 3) {
+                    if (uacVar.i()) {
+                        uacVar.j();
+                        return;
+                    }
+                    b9c b9cVar = mj7.s1(uacVar.a).j4;
+                    long j2 = -j;
+                    if (!b9cVar.e(j2)) {
+                        b9cVar.o(j2);
+                        return;
+                    }
                     return;
                 }
                 return;

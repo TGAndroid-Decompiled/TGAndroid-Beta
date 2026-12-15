@@ -1,17 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-public final class xfd implements ym4 {
-    public static final vi0 b = new vi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
-    public final sed a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class xfd extends c4 {
+    public static final Parcelable.Creator<xfd> CREATOR = new r37((byte) 24);
+    public final ArrayList a;
 
-    public xfd(Context context, sed sedVar, b53 b53Var, qfd qfdVar, String str, String str2) {
-        context.getClass();
-        str.getClass();
-        str2.getClass();
-        this.a = sedVar;
-        t16 t16Var = new t16();
-        mf3 mf3Var = as3.a;
-        xoe.c(t16Var, sp6.a);
+    public xfd(ArrayList arrayList) {
+        arrayList.getClass();
+        this.a = arrayList;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = o9f.r(parcel, 20293);
+        o9f.p(parcel, 1, this.a);
+        o9f.s(parcel, r);
     }
 }

@@ -1,44 +1,55 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
-public abstract class bad {
-    public static final boolean a;
-    public static final WeakHashMap b;
+import java.util.ArrayList;
+public abstract class bad extends Thread {
+    public final v9d a;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public bad(String str, v9d v9dVar, int i) {
+        super(str);
+        this.a = v9dVar;
     }
 
-    public static void a(WebView webView, String str, Set set, aad aadVar) {
-        if (ead.c.b()) {
-            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new xz0(new zz8(aadVar, (byte) 23)));
-            return;
-        }
-        nfc.g("This method is not supported by the current version of the framework and the current WebView APK");
-    }
+    public abstract void a();
 
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static gad c(WebView webView) {
-        if (ead.e.b() && a) {
-            WeakHashMap weakHashMap = b;
-            gad gadVar = (gad) weakHashMap.get(webView);
-            if (gadVar == null) {
-                gad gadVar2 = new gad(fad.a.createWebView(webView));
-                weakHashMap.put(webView, gadVar2);
-                return gadVar2;
+    @Override
+    public final void run() {
+        wl4 wl4Var = this.a.d;
+        int i = 0;
+        if (wl4Var != null) {
+            ArrayList arrayList = (ArrayList) wl4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                y95 y95Var = (y95) obj;
+                try {
+                    try {
+                        y95Var.getClass();
+                    } catch (Throwable unused) {
+                        y95Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
             }
-            return gadVar;
         }
-        return new gad(fad.a.createWebView(webView));
+        a();
+        if (wl4Var != null) {
+            ArrayList arrayList2 = (ArrayList) wl4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                y95 y95Var2 = (y95) obj2;
+                try {
+                    try {
+                        y95Var2.getClass();
+                    } catch (Throwable unused3) {
+                        y95Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
+        }
     }
 }

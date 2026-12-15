@@ -1,10 +1,6 @@
 package defpackage;
-public final class jq5 {
-    public final double a;
-    public final double b;
 
-    public jq5(double d, double d2) {
-        this.a = d;
-        this.b = d2;
-    }
+import android.view.MotionEvent;
+public interface jq5 {
+    boolean a(MotionEvent motionEvent, w65 w65Var);
 }

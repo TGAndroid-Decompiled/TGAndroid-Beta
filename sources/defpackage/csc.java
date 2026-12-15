@@ -1,8 +1,14 @@
 package defpackage;
-public final class csc {
-    public final ls1 a;
 
-    public csc(ls1 ls1Var) {
-        this.a = ls1Var;
+import java.util.LinkedHashMap;
+public final class csc {
+    public final LinkedHashMap a = new LinkedHashMap();
+
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        for (yrc yrcVar : linkedHashMap.values()) {
+            yrcVar.a();
+        }
+        linkedHashMap.clear();
     }
 }

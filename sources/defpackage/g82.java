@@ -1,34 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stars;
-public final class g82 implements xmc {
+public final class g82 implements zmc {
     public final byte a;
-    public final xmc b;
+    public final zmc b;
 
-    public g82(xmc xmcVar, byte b) {
+    public g82(zmc zmcVar, byte b) {
         this.a = b;
-        this.b = xmcVar;
+        this.b = zmcVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        xmc xmcVar = this.b;
+        zmc zmcVar = this.b;
         switch (b) {
             case 0:
-                xmcVar.a(new yp8((String) obj));
+                zmcVar.a(new zp8((String) obj));
                 return;
             case 1:
-                x5d x5dVar = (x5d) obj;
-                if (x5dVar != null) {
-                    xmcVar.a(x5dVar);
+                z5d z5dVar = (z5d) obj;
+                if (z5dVar != null) {
+                    zmcVar.a(z5dVar);
                     return;
                 }
                 return;
             case 2:
                 String str = (String) obj;
-                eb5.m("disconnect session", str);
-                xmcVar.a(str);
+                fb5.m("disconnect session", str);
+                zmcVar.a(str);
                 return;
             case 3:
                 int[] iArr = (int[]) obj;
@@ -36,13 +36,13 @@ public final class g82 implements xmc {
                 if (iArr.length >= 1 && iArr[0] == 0) {
                     z = true;
                 }
-                xmcVar.a(Boolean.valueOf(z));
+                zmcVar.a(Boolean.valueOf(z));
                 return;
             case 4:
-                xmcVar.a((TL_stars.StarGift) obj);
+                zmcVar.a((TL_stars.StarGift) obj);
                 return;
             default:
-                xmcVar.a((Boolean) obj);
+                zmcVar.a((Boolean) obj);
                 return;
         }
     }

@@ -1,54 +1,43 @@
 package defpackage;
+public abstract class gtd {
+    public static final zk9 a = new zk9("NO_THREAD_ELEMENTS", (byte) 1);
+    public static final jp2 b = new jp2((byte) 6);
+    public static final jp2 c = new jp2((byte) 7);
+    public static final jp2 d = new jp2((byte) 8);
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
-public abstract class gtd extends BasePendingResult {
-    public ajd o;
-    public final boolean p;
-    public final ui9 q;
-
-    public gtd(ui9 ui9Var, boolean z) {
-        super(null);
-        this.q = ui9Var;
-        this.p = z;
-    }
-
-    @Override
-    public final dn9 d(Status status) {
-        return new psd(status, (byte) 1);
-    }
-
-    public abstract void n();
-
-    public final zod o() {
-        ajd ajdVar = this.o;
-        if (ajdVar == null) {
-            ajd ajdVar2 = new ajd(this, (byte) 3);
-            this.o = ajdVar2;
-            return ajdVar2;
-        }
-        return ajdVar;
-    }
-
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = this.q.i.iterator();
-                while (it2.hasNext()) {
-                    ((ti9) it2.next()).f();
+    public static final void a(d03 d03Var, Object obj) {
+        if (obj != a) {
+            if (obj instanceof o1c) {
+                zz2[] zz2VarArr = ((o1c) obj).b;
+                int length = zz2VarArr.length - 1;
+                if (length < 0) {
+                    return;
                 }
-            } else {
-                throw d37.l(it);
+                zz2 zz2Var = zz2VarArr[length];
+                throw null;
             }
+            d03Var.fold(null, c).getClass();
+            pfc.e();
         }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (fod unused) {
-            a(new psd(new Status(2100, null, null, null), (byte) 1));
+    }
+
+    public static final Object b(d03 d03Var) {
+        Object fold = d03Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(d03 d03Var, Object obj) {
+        if (obj == null) {
+            obj = b(d03Var);
         }
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return d03Var.fold(new o1c(((Number) obj).intValue(), d03Var), d);
+        }
+        pfc.e();
+        return null;
     }
 }

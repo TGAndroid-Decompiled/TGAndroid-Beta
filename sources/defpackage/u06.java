@@ -1,85 +1,111 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.view.View;
-public final class u06 implements Animator.AnimatorListener {
-    public final int E;
-    public final eh9 F;
-    public final y06 G;
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final eh9 e;
-    public final byte f;
-    public final ValueAnimator h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w = false;
-    public boolean x = false;
-    public float y;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import androidx.recyclerview.widget.RecyclerView;
+public final class u06 implements ug9 {
+    public final byte a = 1;
+    public final Object b;
 
-    public u06(y06 y06Var, eh9 eh9Var, int i, float f, float f2, float f3, float f4, int i2, eh9 eh9Var2) {
-        this.G = y06Var;
-        this.E = i2;
-        this.F = eh9Var2;
-        this.f = i;
-        this.e = eh9Var;
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new lf0(this, (byte) 7));
-        ofFloat.setTarget(eh9Var.a);
-        ofFloat.addListener(this);
-        this.y = 0.0f;
-    }
-
-    public final void a(Animator animator) {
-        if (!this.x) {
-            this.e.q(true);
-        }
-        this.x = true;
+    public u06(eg9 eg9Var, Context context) {
+        this.b = eg9Var;
+        yl4 yl4Var = new yl4(context, new xf9(this));
+        eg9Var.L1 = yl4Var;
+        ((jz4) yl4Var.b).t = false;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        this.y = 1.0f;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        a(animator);
-        if (!this.w) {
-            int i = this.E;
-            eh9 eh9Var = this.F;
-            y06 y06Var = this.G;
-            if (i <= 0) {
-                y06Var.y.a(y06Var.I, eh9Var);
-            } else {
-                y06Var.a.add(eh9Var.a);
-                this.n = true;
-                if (i > 0) {
-                    y06Var.I.post(new vw4(y06Var, this, i));
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                z06 z06Var = (z06) this.b;
+                ex3 ex3Var = z06Var.J;
+                ((GestureDetector) z06Var.O.b).onTouchEvent(motionEvent);
+                VelocityTracker velocityTracker = z06Var.K;
+                if (velocityTracker != null) {
+                    velocityTracker.addMovement(motionEvent);
                 }
-            }
-            View view = y06Var.N;
-            View view2 = eh9Var.a;
-            if (view == view2 && view2 == view) {
-                y06Var.N = null;
-            }
+                if (z06Var.x != -1) {
+                    int actionMasked = motionEvent.getActionMasked();
+                    int findPointerIndex = motionEvent.findPointerIndex(z06Var.x);
+                    if (findPointerIndex >= 0) {
+                        z06Var.j(actionMasked, findPointerIndex, motionEvent);
+                    }
+                    fh9 fh9Var = z06Var.c;
+                    if (fh9Var != null) {
+                        int i = 0;
+                        if (actionMasked != 1) {
+                            if (actionMasked != 2) {
+                                if (actionMasked != 3) {
+                                    if (actionMasked == 6) {
+                                        int actionIndex = motionEvent.getActionIndex();
+                                        if (motionEvent.getPointerId(actionIndex) == z06Var.x) {
+                                            if (actionIndex == 0) {
+                                                i = 1;
+                                            }
+                                            z06Var.x = motionEvent.getPointerId(i);
+                                            z06Var.t(z06Var.F, actionIndex, motionEvent);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                VelocityTracker velocityTracker2 = z06Var.K;
+                                if (velocityTracker2 != null) {
+                                    velocityTracker2.clear();
+                                }
+                            } else if (findPointerIndex >= 0) {
+                                z06Var.t(z06Var.F, findPointerIndex, motionEvent);
+                                z06Var.p(fh9Var);
+                                z06Var.I.removeCallbacks(ex3Var);
+                                ex3Var.run();
+                                z06Var.I.invalidate();
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                        z06Var.q(null, 0);
+                        z06Var.x = -1;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final void onAnimationRepeat(Animator animator) {
+    public final boolean b(androidx.recyclerview.widget.RecyclerView r22, android.view.MotionEvent r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u06.b(androidx.recyclerview.widget.RecyclerView, android.view.MotionEvent):boolean");
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
+    public final void c(boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    ((z06) obj).q(null, 0);
+                    return;
+                }
+                return;
+            default:
+                ((eg9) obj).O0(true);
+                return;
+        }
+    }
+
+    public u06(z06 z06Var) {
+        this.b = z06Var;
+    }
+
+    private final void d(RecyclerView recyclerView, MotionEvent motionEvent) {
     }
 }

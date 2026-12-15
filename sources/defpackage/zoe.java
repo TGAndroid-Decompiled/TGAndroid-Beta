@@ -1,17 +1,26 @@
 package defpackage;
-public final class zoe implements fz7 {
-    public static final zoe a = new Object();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)));
+public abstract class zoe {
+    public static b03 a(b03 b03Var, c03 c03Var) {
+        c03Var.getClass();
+        if (ey5.a(b03Var.getKey(), c03Var)) {
+            return b03Var;
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            gz7 gz7Var = (gz7) obj2;
-            throw null;
+    public static d03 b(b03 b03Var, c03 c03Var) {
+        c03Var.getClass();
+        if (ey5.a(b03Var.getKey(), c03Var)) {
+            return v54.a;
         }
-        throw new ClassCastException();
+        return b03Var;
+    }
+
+    public static d03 c(b03 b03Var, d03 d03Var) {
+        d03Var.getClass();
+        if (d03Var == v54.a) {
+            return b03Var;
+        }
+        return (d03) d03Var.fold(b03Var, new jp2((byte) 1));
     }
 }
